@@ -1,0 +1,17 @@
+.layout {
+ position: relative;
+ z-index: 1;
+}
+
+
+
+.btn-menu-custom {
+    background-color:transparent;
+    border:none
+}
+.collapsed_menu {
+    width: 100%;
+    position: absolute;
+    z-index: 2;
+    background: rgb(245, 28, 28);
+}

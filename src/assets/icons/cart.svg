@@ -1,0 +1,7 @@
+<svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="25" cy="25" r="25" transform="matrix(-1 0 0 1 50 0)" fill="#E21B33" fill-opacity="0.1"/>
+<path d="M14.208 14.7915L16.6347 15.2115L17.7582 28.5967C17.848 29.6898 18.7615 30.5287 19.8582 30.5252H32.5853C33.6318 30.5275 34.5197 29.7575 34.6678 28.7215L35.775 21.0705C35.8987 20.2153 35.3048 19.422 34.4508 19.2983C34.3762 19.2878 17.0243 19.282 17.0243 19.282" stroke="#E21B33" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27.4785 23.5938H30.7137" stroke="#E21B33" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19.3466 34.5696C19.6977 34.5696 19.9812 34.8542 19.9812 35.2042C19.9812 35.5554 19.6977 35.8401 19.3466 35.8401C18.9954 35.8401 18.7119 35.5554 18.7119 35.2042C18.7119 34.8542 18.9954 34.5696 19.3466 34.5696Z" fill="#E21B33" stroke="#E21B33" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M32.5067 34.5696C32.8579 34.5696 33.1426 34.8542 33.1426 35.2042C33.1426 35.5554 32.8579 35.8401 32.5067 35.8401C32.1556 35.8401 31.8721 35.5554 31.8721 35.2042C31.8721 34.8542 32.1556 34.5696 32.5067 34.5696Z" fill="#E21B33" stroke="#E21B33" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

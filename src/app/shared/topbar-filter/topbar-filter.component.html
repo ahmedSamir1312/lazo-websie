@@ -1,0 +1,106 @@
+ 
+    
+   
+    <!-- <button type="button" class="btn btn-menu-custom"(click)="isCollapsed = !isCollapsed"
+            [attr.aria-expanded]="!isCollapsed" [attr.aria-controls]="data.name"> {{data.name}} 
+    </button> 
+    
+    <div [id]="data.name" class="collapsed_menu" [collapse]="isCollapsed">
+        <div class="well well-lg">{{data.name}}</div>
+        <div class="well well-lg">{{data.name}}</div>
+        <div class="well well-lg">{{data.name}}</div>
+        <div class="well well-lg">{{data.name}}</div>
+        <div class="well well-lg">{{data.name}}</div>
+    </div>
+       -->
+  
+       <!-- @for (item of items; track item) { 
+        <button type="button" class="btn btn-menu-custom" (click)="filter(item)"> {{item}}</button>   
+     }
+     
+     @if(data.length!=0 ) {
+         <div  class="collapsed_menu">
+             @for(d of data ;track d) {
+                 <div class="well well-lg">{{d}}</div>
+             }
+         </div>
+     }
+  -->
+
+
+  <button mat-button [matMenuTriggerFor]="menu" class="my-full-width-menu">Menu</button>
+  <mat-menu #menu="matMenu">
+    <button mat-menu-item>Item 1</button>
+    <button mat-menu-item>Item 2</button>
+    <button mat-menu-item>Item 3</button>
+    <button mat-menu-item>Item 4</button>
+  </mat-menu>
+
+
+  <button mat-button [matMenuTriggerFor]="menu2" class="my-full-width-menu">Menu</button>
+  <mat-menu #menu2="matMenu">
+    <button mat-menu-item>Item 1</button>
+    <button mat-menu-item>Item 2</button>
+    <button mat-menu-item>Item 3</button>
+    <button mat-menu-item>Item 4</button>
+  </mat-menu>
+  <!-- <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #516BEB;">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="#">Coding Yaar</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Link</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Dropdown
+            </a>
+            <div class="dropdown-menu">
+              <ul style="color:red">
+                <li><a class="dropdown-item" href="#">Action</a></li>
+                <li><a class="dropdown-item" href="#">Mega Menu Link</a></li>
+                <li><a class="dropdown-item" href="#">Mega Menu Link</a></li>
+                <li><a class="dropdown-item" href="#">Mega Menu Link</a></li>
+                <li><a class="dropdown-item" href="#">Mega Menu Link</a></li>
+  
+              </ul>
+              <ul>
+                <li><a class="dropdown-item" href="#">Another action</a></li>
+                <li><a class="dropdown-item" href="#">Mega Menu Link</a></li>
+                <li><a class="dropdown-item" href="#">Mega Menu Link</a></li>
+                <li><a class="dropdown-item" href="#">Mega Menu Link</a></li>
+                <li><a class="dropdown-item" href="#">Mega Menu Link</a></li>
+  
+              </ul>
+              <ul>
+                <li><a class="dropdown-item" href="#">Something else here</a></li>
+                <li><a class="dropdown-item" href="#">Mega Menu Link</a></li>
+                <li><a class="dropdown-item" href="#">Mega Menu Link</a></li>
+                <li><a class="dropdown-item" href="#">Mega Menu Link</a></li>
+                <li><a class="dropdown-item" href="#">Mega Menu Link</a></li>
+  
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link disabled">Disabled</a>
+          </li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+          <button class="btn btn-outline-light" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+  
+  <p class="mt-5 text-center">Get a step-by-step written explanation here: <a href="https://codingyaar.com/bootstrap-mega-menu-1/" target="_blank">Bootstrap 5 Mega Menu</a> </p>
+  
+  <p class="mt-5 text-center">Get a step-by-step video explanation here: <a href="https://youtu.be/V5MquVuKlU4" target="_blank">Bootstrap 5 Mega Menu</a> </p> -->

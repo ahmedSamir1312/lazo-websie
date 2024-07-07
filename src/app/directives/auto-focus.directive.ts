@@ -1,5 +1,5 @@
 import { Directive, ElementRef } from '@angular/core';
-import { timer } from 'rxjs';
+// import { timer } from 'rxjs';
 
 @Directive({
   selector: '[appAutoFocus]',
