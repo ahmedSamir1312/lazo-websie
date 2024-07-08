@@ -1,25 +1,29 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { CollapseModule } from 'ngx-bootstrap/collapse';
-import {MatMenuModule} from '@angular/material/menu';
+import {MatMenuModule, MatMenuTrigger} from '@angular/material/menu';
+import { AutoFocusDirective } from '../../directives/auto-focus.directive';
 @Component({
   selector: 'app-topbar-filter',
   standalone: true,
-  imports: [CollapseModule , MatMenuModule  ],
+  imports: [CollapseModule , MatMenuModule ,AutoFocusDirective],
   templateUrl: './topbar-filter.component.html',
   styleUrl: './topbar-filter.component.scss'
 })
 export class TopbarFilterComponent implements OnInit {
-  
+  @ViewChild('menuTrigger' ,{static:false}) menu!: MatMenuTrigger
+  @ViewChild('menuTrigger2',{static:false}) menu2!: MatMenuTrigger
+
+  @ViewChild('search',{static:false})search!:ElementRef;
   constructor(){ }
   ngOnInit(): void {
     
-
+ 
   }
 
   items:any =['Categories','Occasions'] 
   data:any=[]
 
-  filter(type:any) {
+  Filter(type:any) {
     switch (type) {
       case 'Categories' : {
         this.data=[]
@@ -41,5 +45,9 @@ export class TopbarFilterComponent implements OnInit {
         break ;
       } ;
     }
+  }
+
+  Search() {
+    // console.log("search" , this.search.nativeElement.value)
   }
 }

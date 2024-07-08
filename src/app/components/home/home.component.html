@@ -1,0 +1,18 @@
+<!-- <p> 
+    Hello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello World
+</p> -->
+ 
+<div class="banners"> 
+    <owl-carousel-o [options]="customOptions">
+        @for(slide of slidesStore ; track slide ) {
+            <!-- <div class="col-12">  -->
+                <ng-template carouselSlide [id]="slide.id">
+                    <div class="banner">  
+                    <img  [src]="slide.path" [alt]="slide.alt" [title]="slide.title" >
+                    </div>
+                </ng-template> 
+            <!-- </div>  -->
+      }
+    </owl-carousel-o>
+</div>
+ 

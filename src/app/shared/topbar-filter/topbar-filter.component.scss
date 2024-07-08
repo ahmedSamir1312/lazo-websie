@@ -1,8 +1,59 @@
  
-// .btn-menu-custom {
-//     background-color:transparent;
-//     border:none
-// }
+.filter {
+  background-color: #FAFAFA;
+  padding:10px;
+  box-shadow: 0 10px 6px -6px #f2f2f2;
+  min-height: 70px;
+  .left {
+ 
+    ul {
+      li {
+        display: inline-block;
+        margin-right: 20px;    
+        // button {
+        //   &:active , &:focus{
+        //     color:red ;
+        //     img {
+        //       transform: rotate(180deg);
+        //       // transition: transform 1s ease-in-out;
+        //     }
+        //   }
+        // }
+      }
+    }
+  }
+}
+
+.right {
+  display: flex;
+  justify-content: center;
+  input {
+    border :1px solid #E6E9EC;
+    padding: 10px ;
+    text-indent: 25px;
+    order:2;
+    &::placeholder {
+      color :#B0BAC3;
+    }
+
+    &:focus {
+      outline: none ;
+      box-shadow: none;
+      caret-color: #E21B33;
+    }
+  }
+  button {
+    position: relative;
+    bottom: 2px;
+    left: 33px;
+    order: 1;
+ }
+}
+.btn-menu-custom {
+    background-color:transparent;
+    border:none
+}
+
 // .collapsed_menu {
 //     width: 100%;
 //     position: absolute;
@@ -100,6 +151,7 @@
 //       overflow-y: scroll;
 //     }
 //   }
+ 
   ///////////////////////
   @media (min-width: 576px) {
     button.mat-menu-item {
