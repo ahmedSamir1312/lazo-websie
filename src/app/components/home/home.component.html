@@ -1,18 +1,84 @@
-<!-- <p> 
-    Hello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello WorldHello World
-</p> -->
- 
-<div class="banners"> 
+<section class="banners"> 
     <owl-carousel-o [options]="customOptions">
         @for(slide of slidesStore ; track slide ) {
-            <!-- <div class="col-12">  -->
-                <ng-template carouselSlide [id]="slide.id">
-                    <div class="banner">  
-                    <img  [src]="slide.path" [alt]="slide.alt" [title]="slide.title" >
+            <ng-template carouselSlide [id]="slide.id">
+                <div class="banner">  
+                <img  [src]="slide.path" [alt]="slide.alt" [title]="slide.title" >
+                </div>
+            </ng-template> 
+        }
+    </owl-carousel-o>
+</section>
+
+<section class="categories"> 
+    <div class="row my-4"> 
+        <div class="col-md-6 col-9 align-self-center"> <h1 class="fw-bold mb-0"> Explore Categories </h1> </div>
+        <!-- <div class="col-md-6 col-3 text-end text-danger fw-bold align-self-center"> <a> See All </a> </div> -->
+    </div>
+  <!-- <h1 class="text-center text-danger"> {{'Categories Coming Soon'}} </h1> -->
+  <div> 
+    <app-category></app-category>
+  </div>
+</section>
+
+<section class="sellers"> 
+    <div class="row my-4">
+        <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Top sellers </h1> </div>
+        <div class="col-md-6 col-4 text-end text-danger fw-bold align-self-center"> <a> See All </a> </div>
+    </div>
+    <div class="seller_carousel">  
+        <owl-carousel-o [options]="SellerOptions">
+            @for(item of seller_arr ; track item ) {
+                <ng-template carouselSlide [id]="item.id">
+                    <div class="card ">
+                        <app-product [data]="{type:'seller',values:item}"> </app-product>
                     </div>
                 </ng-template> 
-            <!-- </div>  -->
-      }
+            }     
+        </owl-carousel-o>
+    </div>
+</section>
+
+<section class="occasions">
+    <div class="row my-4"> 
+        <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Gift by Occasion </h1> </div>
+        <!-- <div class="col-md-6 col-4 text-end text-danger fw-bold align-self-center"> <a> See All </a> </div> -->
+    </div>
+    <h1 class="text-center text-danger"> {{'Occasions Coming Soon'}} </h1>
+</section> 
+
+<section class="product_carousel">  
+   <div class="row my-4"> 
+        <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Best products </h1> </div>
+        <div class="col-md-6 col-4 text-end text-danger fw-bold align-self-center"> <a> See All </a> </div>
+    </div>
+    <owl-carousel-o [options]="ProductOptions">
+        @for(item of product_arr ; track item ) {
+            <ng-template carouselSlide [id]="item.id">
+                <div class="card">
+                    <app-product [data]="{type:'product',values:item}"> </app-product>
+                </div>
+            </ng-template> 
+        }
     </owl-carousel-o>
-</div>
+</section>
+
+<section class="product_carousel">  
+    <div class="row my-4"> 
+         <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Best Services </h1> </div>
+         <div class="col-md-6 col-4 text-end text-danger fw-bold align-self-center"> <a> See All </a> </div>
+     </div>
+     <owl-carousel-o [options]="ProductOptions">
+         @for(item of product_arr ; track item ) {
+             <ng-template carouselSlide [id]="item.id">
+                 <div class="card">
+                     <app-product [data]="{type:'service',values:item}"> </app-product>
+                 </div>
+             </ng-template> 
+         }
+     </owl-carousel-o>
+</section>
+ 
+
+ 
  
