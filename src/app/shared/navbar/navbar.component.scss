@@ -3,3 +3,10 @@
    padding: 10px; 
 }
 
+.navbar-nav {
+   @media (max-width:425px) { 
+      justify-content: space-between !important;
+      width: 100% !important;
+      margin-bottom: 10px;
+   } 
+}

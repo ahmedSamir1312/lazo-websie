@@ -1,7 +1,7 @@
 @if(items && type!='seller') { <!-- product or service -->
     <section class="product"> 
         <img [src]="items.path">
-        <div class="p-2"> 
+        <div [ngClass]="{'p-2':isMobile  ,'p-3':!isMobile}">   
             <div class="details">
                 <h2 class="mb-1"> {{items?.name}}</h2>
                 <h3 class="text-danger mb-1">
@@ -22,7 +22,7 @@
 @else if(items && type=='seller') {   <!-- best seller -->
     <section class="seller"> 
         <img [src]="items.path"> 
-        <div class="p-2"> 
+        <div [ngClass]="{'p-2':isMobile  ,'p-3':!isMobile}"> 
             <div class="d-flex">
                 <div class="seller_img align-self-center"> 
                     <img src="../../../assets/test/seller/seller.svg" height="45px" width="45px" title="product"> 

@@ -1,9 +1,31 @@
 .banners {
     .banner {
-        // height: 300px;
         img {
             border-radius: 10px;
         }
     }
 }
+
+.categories , .occasions{
+   
+    .category , .occasion {
+        background-color: #E9EAEF;
+        border :1px solid #E9EAEF;
+        border-radius: 5px;
+        
+       .details {
+            position: relative;
+            top:30% ;
+            @media (max-width: 768px) { top:10%; } 
+       }
+    }
+
+   .occasion { 
+        .details { 
+            @media (max-width: 768px) { top:25%; } 
+        }
+    }
+
+}
+ 
  

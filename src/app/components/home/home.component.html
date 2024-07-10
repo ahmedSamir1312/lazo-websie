@@ -3,7 +3,7 @@
         @for(slide of slidesStore ; track slide ) {
             <ng-template carouselSlide [id]="slide.id">
                 <div class="banner">  
-                <img  [src]="slide.path" [alt]="slide.alt" [title]="slide.title" >
+                <img [src]="slide.path" [alt]="slide.alt" [title]="slide.title" >
                 </div>
             </ng-template> 
         }
@@ -44,7 +44,11 @@
         <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Gift by Occasion </h1> </div>
         <!-- <div class="col-md-6 col-4 text-end text-danger fw-bold align-self-center"> <a> See All </a> </div> -->
     </div>
-    <h1 class="text-center text-danger"> {{'Occasions Coming Soon'}} </h1>
+
+    <div> 
+       <app-occasions></app-occasions> 
+    </div>
+    <!-- <h1 class="text-center text-danger"> {{'Occasions Coming Soon'}} </h1> -->
 </section> 
 
 <section class="product_carousel">  

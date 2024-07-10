@@ -1,20 +1,28 @@
 import { Component, Input,  OnInit } from '@angular/core';
 // import { FeatherModule } from 'angular-feather';
-
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-product',
   standalone: true,
-  imports: [ ], //FeatherModule
+  imports: [CommonModule], //FeatherModule
   templateUrl: './product.component.html',
   styleUrl: './product.component.scss'
 })
 
 export class ProductComponent implements OnInit{
+  isMobile:boolean=false ;
   @Input('data') data:any;
   items:any=[];
   type:any='';
-  constructor() {
-    
+  constructor(private observer:BreakpointObserver) {
+    this.observer.observe(['(max-width:500px)']).subscribe((screenSizes: any) => {  
+      if (screenSizes.matches) {
+        this.isMobile = true;
+      } else {
+        this.isMobile = false;
+      }
+    })
   } 
   ngOnInit(): void {
     this.type=this.data.type;

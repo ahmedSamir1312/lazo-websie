@@ -1,15 +1,17 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { CategoryComponent } from '../category/category.component';
 import { ProductComponent } from '../../shared/product/product.component';
+import { OccasionsComponent } from '../occasions/occasions.component';
  
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports:[CarouselModule ,ProductComponent ,CategoryComponent],  
+  imports:[CarouselModule ,ProductComponent ,CategoryComponent , OccasionsComponent],   
   templateUrl: './home.component.html',
-  styleUrl: './home.component.scss'
+  styleUrl: './home.component.scss',
+  encapsulation: ViewEncapsulation.None
 })
 export class HomeComponent implements OnInit{
 

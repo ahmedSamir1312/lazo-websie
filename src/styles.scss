@@ -5,33 +5,54 @@
 @import 'ngx-owl-carousel-o/lib/styles/scss/owl.theme.default';
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
-
-.mat-mdc-menu-panel {
-  min-width: 100vw !important;
-  max-width: 100vw !important;
-  margin: auto;
-}
-
-.mat-elevation-z8, .mat-mdc-elevation-specific.mat-elevation-z8 {
-  box-shadow: 0px 5px 5px -3px #dcdcdc33, 0px 8px 10px 1px #dcdcdc33, 0px 3px 14px 2px #dcdcdc33;
-}
-
-// cdk-overlay-connected-position-bounding-box. left: 23.0938px;
-.cdk-overlay-connected-position-bounding-box {
-  align-items: center !important;
-  left:0px  !important;
  
-}
 
-.cdk-overlay-pane {
-  top: 150.297px !important;
-}
-
-
+//////////////////////Public Style///////////////////////////
+ 
 .card {
   border-color: #E6E9EC;
   border-radius:10px;
 }
+
+.h-100 {
+  height: 100%; 
+ } 
+
+.sm-my-4 {
+  @media (max-width: 768px) { margin: 25px 0px; } 
+}
+
+.sm-mt-4 {  
+  @media (max-width: 768px) { margin-top: 25px; }
+}
+
+
+////////////////////////Mega-Menu////////////////////
+// .cdk-overlay-container {
+//   // position: absolute;
+// }
+// .mat-mdc-menu-panel {
+//   min-width: 95vw !important;
+//   max-width: 95vw !important;
+//   margin: auto;
+// }
+
+// .mat-elevation-z8, .mat-mdc-elevation-specific.mat-elevation-z8 {
+//   box-shadow: 0px 5px 5px -3px #dcdcdc33, 0px 8px 10px 1px #dcdcdc33, 0px 3px 14px 2px #dcdcdc33;
+// }
+
+// // cdk-overlay-connected-position-bounding-box. left: 23.0938px;
+// .cdk-overlay-connected-position-bounding-box {
+//   align-items: center !important;
+//   left:0px  !important;
+ 
+// }
+
+// .cdk-overlay-pane {
+//   top: 150.297px !important;
+//   left: 40px !important;
+// }
+ 
 //////////////////////Owl-Carousel///////////////////////////
 .banners , .product_carousel , .seller_carousel {
 
@@ -39,7 +60,7 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
       z-index: 2;
       height:auto;
       border-radius: 10px;
-      @media (min-width: 1440px) { height: 300px;  } 
+      @media (min-width: 1440px) { height: 310px;  } 
   }
   
   .owl-theme .owl-dots  {
@@ -131,4 +152,4 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
   }
 }
  
-//////////////////////Owl-Carousel///////////////////////////
+ 
