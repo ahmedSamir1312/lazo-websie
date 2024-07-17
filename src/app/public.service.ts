@@ -1,0 +1,27 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+ 
+import { environment } from '../environments/environment';
+import { BehaviorSubject, Observable, Subject } from 'rxjs';
+@Injectable({
+  providedIn: 'root'
+})
+export class PublicService {
+  
+ public homeBanners= new BehaviorSubject<Array<any>>([]);
+ public homeCategories= new BehaviorSubject<Array<any>>([]);
+ public homeOccasions= new BehaviorSubject<Array<any>>([]);
+ 
+ public homeTopRatedProducts= new BehaviorSubject<Array<any>>([]);
+ public homeTopRatedProviders= new BehaviorSubject<Array<any>>([]);
+ public homeTopRatedServices= new BehaviorSubject<Array<any>>([]);
+
+ constructor(private http:HttpClient) {}
+  Home(){
+    return this.http.get(`${environment.endpoint}/home`)
+  }
+
+  allCategoris() {
+    return this.http.get(`${environment.endpoint}/categories`)
+  }
+}

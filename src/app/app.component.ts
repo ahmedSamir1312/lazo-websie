@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { PublicService } from './public.service';
 
 @Component({
   selector: 'app-root',
@@ -8,6 +9,26 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
+  data:any=[];
   title = 'lazo-website';
+  constructor(private public_service:PublicService) {}
+  ngOnInit(): void {
+    this.HomeData();
+  }
+
+  HomeData(){
+    this.public_service.Home().subscribe((res:any)=>{ 
+      this.data=res['data']
+      console.log("Home",this.data)
+      this.public_service.homeBanners.next(res?.data?.banners)
+      this.public_service.homeCategories.next(res?.data?.categories);
+      this.public_service.homeOccasions.next(res?.data?.occasions)
+      this.public_service.homeTopRatedProducts.next(res?.data?.top_rated_products);
+      this.public_service.homeTopRatedProviders.next(res?.data?.top_rated_providers);
+      this.public_service.homeTopRatedServices.next(res?.data?.top_rated_services);
+ 
+    }) 
+  }
+ 
 }

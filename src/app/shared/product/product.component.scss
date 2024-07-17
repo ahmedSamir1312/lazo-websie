@@ -1,5 +1,11 @@
 .seller_img {
     position: relative;
+    height: 55px;
+    width: 55px;
+    img {
+      height: 100%;
+      border-radius: 50%;
+    }
 }
 
 .overlay {

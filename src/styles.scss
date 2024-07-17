@@ -60,14 +60,18 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
       z-index: 2;
       height:auto;
       border-radius: 10px;
-      @media (min-width: 1440px) { height: 310px;  } 
+      @media (min-width: 1440px) { 
+        height: 340px; 
+       // height: 500px; 
+      } 
   }
   
   .owl-theme .owl-dots  {
     margin-top: 0 !important; 
     z-index: 3;
     position: relative;
-    bottom: 23px;
+    // bottom: 23px;
+    bottom:45px;
     @media (max-width: 768px) {  display:none !important;  } 
     .owl-dot {
       span {
@@ -97,12 +101,17 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 //multiple silde product , service ,seller
 .product_carousel , .seller_carousel { 
 
-  .owl-carousel .owl-item img[title="product"]  {
-    width:auto !important ;
-    display: inline !important ;
-    // border-radius: 10px;
+  .owl-carousel .owl-item {
+    img[title="product"]  {
+      width:auto !important ;
+      display: inline !important ;
+    }
+    img {
+      max-height: 150px;
+     // max-height: 200px;
+    }
   }
-
+ 
   .owl-nav {
     display:block !important;
     @media (max-width: 768px) {  display:none !important;  } 
@@ -139,7 +148,7 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
     .owl-next {  
       right: -30px; 
       img{
-        left:0px;
+        left:1px;
       }
     }
   }
@@ -151,5 +160,32 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
      display:none !important;
   }
 }
+
+////////////////////////////////////////////////////
+.main_filter {
+  .panel-group {
+    border:1px solid #E9EAEF ;
+    border-radius: 5px;
+    .card {
+      border-color:transparent ;
+      .card-header {
+         color: #000;
+         border-bottom: none;
+         background-color: transparent;
+   
+         .accordion-toggle {
+           .btn-link {
+             color:#000;
+             text-decoration: none;
+             font-weight:500;
+             font-size: 18px;
+           }
+         }
+      }
+     }
+  }
  
- 
+  
+
+   
+}
