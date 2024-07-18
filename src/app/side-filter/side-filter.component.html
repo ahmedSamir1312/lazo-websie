@@ -1,0 +1,54 @@
+ 
+<form [formGroup]="form"> 
+<accordion>
+
+    <!-- <div class="title p-3"> <h2 class="mb-0"> <img class="me-1" src="assets/icons/Filter.svg" height="22px"> Filter</h2> </div> -->
+    <accordion-group heading="Filter" [isOpen]="true" class="filter_title"> 
+        <accordion-group heading="Categories" [isOpen]="true">
+            @for(category of Categories.controls; track category ){ 
+                <ng-container formArrayName="categories_ids"> 
+                <input [id]="'category'+$index" type="checkbox" [formControlName]="$index">
+                <label [for]="'category'+$index" class="col-12">
+                    <span></span>
+                    {{categories[$index].name}}
+                </label>
+                </ng-container>
+            }
+            </accordion-group>
+        
+            <accordion-group heading="Occasions" [isOpen]="true">
+            @for(occasion of Occasions.controls; track occasion ){ 
+                <ng-container formArrayName="occasions_ids"> 
+                <input [id]="'occasion'+$index" type="checkbox" [formControlName]="$index">
+                <label [for]="'occasion'+$index" class="col-12">
+                    <span></span>
+                    {{occasions[$index].name}}
+                </label>
+                </ng-container>
+            }
+            </accordion-group>
+        
+            <accordion-group heading="Rating" [isOpen]="true">
+            @for(rate of Rates.controls; track rate ){ 
+                <ng-container formArrayName="ratings"> 
+                <input [id]="'rate'+$index" type="checkbox" [formControlName]="$index">
+                <label [for]="'rate'+$index" class="col-12">
+                    <span></span>
+                    <img class="me-2" src="assets/icons/Star.svg" height="16px" width="16px">  {{rates[$index]}}
+                </label>
+                </ng-container> 
+            }
+            </accordion-group>
+        
+            <div class="col-12 text-center">
+            <div class="my-4 mx-3">
+                <button class="btn btn-danger w-100 p-2 mb-2" (click)="applyForm()"> Apply </button>
+                <button class="btn btn-outline-danger w-100 mt-2 p-2" (click)="resetForm()"> Reset </button>
+            </div>
+            </div>
+    </accordion-group>
+   
+
+</accordion>
+</form>
+ 

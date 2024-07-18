@@ -25,33 +25,6 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 .sm-mt-4 {  
   @media (max-width: 768px) { margin-top: 25px; }
 }
-
-
-////////////////////////Mega-Menu////////////////////
-// .cdk-overlay-container {
-//   // position: absolute;
-// }
-// .mat-mdc-menu-panel {
-//   min-width: 95vw !important;
-//   max-width: 95vw !important;
-//   margin: auto;
-// }
-
-// .mat-elevation-z8, .mat-mdc-elevation-specific.mat-elevation-z8 {
-//   box-shadow: 0px 5px 5px -3px #dcdcdc33, 0px 8px 10px 1px #dcdcdc33, 0px 3px 14px 2px #dcdcdc33;
-// }
-
-// // cdk-overlay-connected-position-bounding-box. left: 23.0938px;
-// .cdk-overlay-connected-position-bounding-box {
-//   align-items: center !important;
-//   left:0px  !important;
- 
-// }
-
-// .cdk-overlay-pane {
-//   top: 150.297px !important;
-//   left: 40px !important;
-// }
  
 //////////////////////Owl-Carousel///////////////////////////
 .banners , .product_carousel , .seller_carousel {
@@ -108,7 +81,6 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
     }
     img {
       max-height: 150px;
-     // max-height: 200px;
     }
   }
  
@@ -161,31 +133,122 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
   }
 }
 
-////////////////////////////////////////////////////
+////////////////////////Filter Page////////////////////////////
+// .main_filter {
+//   .panel-group {
+//     border:1px solid #E9EAEF ;
+//     border-radius: 5px;
+
+//     .panel   { //:not(:first-of-type)
+//       .card {
+//         border-color:transparent ;
+//         .card-header {
+//            color: #000;
+//            border-bottom: none;
+//            background-color: transparent;
+//            padding-bottom: 0px;
+//            padding-left: 5px;
+//            .accordion-toggle {
+//              .btn-link {
+//                color:#000;
+//                text-decoration: none;
+//                font-weight:500;
+//                font-size: 18px;
+//              }
+//            }
+//         }
+//         .card-body {
+//           padding-top:0px
+//         }
+//        }
+//     } 
+     
+//     .panel.filter_title{
+//       .card-header {
+//         padding :10px ;
+//       }
+//       .card-body {
+//         // padding :0px;
+//         padding:0 0px 10px 20px;
+//       }
+//     }
+//   }
+ 
+   
+// }
 .main_filter {
-  .panel-group {
+.panel-group {
     border:1px solid #E9EAEF ;
     border-radius: 5px;
-    .card {
-      border-color:transparent ;
-      .card-header {
-         color: #000;
-         border-bottom: none;
-         background-color: transparent;
-   
-         .accordion-toggle {
-           .btn-link {
-             color:#000;
-             text-decoration: none;
-             font-weight:500;
-             font-size: 18px;
+    // .panel[heading="Filter"]{
+    //   .card {
+    //     border-color:transparent ;
+    //     .card-header {
+        
+    //        padding : 0px;
+         
+         
+    //     }
+    //     .card-body {
+    //       padding : 0px;
+    //     }
+    //    }
+    // }
+    .panel   { //:not(.panel[heading="Filter"])
+      .card {
+        border-color:transparent ;
+        .card-header {
+           color: #000;
+           border-bottom: none;
+           background-color: transparent;
+           padding-bottom: 0px;
+           padding-left: 5px;
+           .accordion-toggle {
+             .btn-link {
+               color:#000;
+               text-decoration: none;
+               font-weight:500;
+               font-size: 18px;
+             }
            }
-         }
-      }
-     }
+        }
+        .card-body {
+          padding-top:0px;
+          // padding: 10px;
+          // padding:0 20px 10px 20px;
+        }
+       }
+    } 
   }
- 
-  
+  }
 
-   
-}
+  accordion-group[heading="Filter"] {
+ 
+    .panel-heading:first-of-type {
+      pointer-events: none;
+      // padding : 0px;
+    }
+
+    //  .card {
+    //     border-color:transparent ;
+    //     .card-header {
+        
+    //        padding : 0px;
+         
+         
+    //     }
+    //     .card-body {
+    //       padding : 0px;
+    //     }
+    //    }
+    
+  }
+
+  accordion-group:not(accordion-group[heading="Filter"]) {
+ 
+    .panel-heading:first-of-type {
+      pointer-events: auto;
+    }
+
+    
+  }

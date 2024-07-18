@@ -1,17 +1,18 @@
-import { Component, OnInit } from '@angular/core';
-// import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { AccordionModule } from 'ngx-bootstrap/accordion';
+import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { SideFilterComponent } from '../../side-filter/side-filter.component';
+ 
 @Component({
   selector: 'app-filter',
   standalone: true,
-  imports: [AccordionModule],
-  templateUrl: './filter.component.html',
-  styleUrl: './filter.component.scss'
+  imports: [SideFilterComponent],
+  templateUrl: './filter.component.html', 
+  styleUrl: './filter.component.scss',
+  encapsulation: ViewEncapsulation.None
 })
 export class FilterComponent implements OnInit {
-  constructor() {}
+  constructor(){} 
   ngOnInit(): void {
  
   }
-
-}
+  
+} 
