@@ -1,0 +1,136 @@
+label {
+    display: flex; 
+    align-items: center; 
+    color: #8088A4;
+    position: relative;
+ 
+    & > span {
+       width: 20px;
+       height: 20px;
+       display: flex;
+       justify-content: center;
+       border: 2px solid #8088A4;
+       margin-right: 15px;
+       border-radius: 3px;
+       transition: all .3s;
+     }
+
+     &:not(:last-of-type){
+        &::after {
+            content:'';
+            position: absolute;
+            width: 100%;
+            height:1px;
+            top:30px;
+            background-color:#E9EAEF;
+        }
+    } 
+  
+  }
+
+ 
+  
+  input {
+    width: 0;
+    height: 0;
+    opacity: 0;
+ 
+    &:checked + label  {
+       color: #E21B33;
+       & > span {
+          border: 10px solid #E21B33;
+          animation: bounce 250ms;
+          &::before {
+             content: '';
+             position: absolute;
+             top: 6px;
+             left: 3px;
+             padding: 5px 2px;
+             border-right: 3px solid transparent;
+             border-bottom: 3px solid transparent;
+             transform: rotate(45deg);
+             transform-origin: 0% 100%;
+             animation: checked-box 125ms 250ms forwards;
+             filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(7500%) hue-rotate(142deg) brightness(102%) contrast(102%);
+           }
+       }
+    }
+  }
+   
+  @keyframes checked-box {
+    0% {
+      width: 0;
+      height: 0;
+      border-color: #212121;
+      transform: translate(0,0) rotate(45deg);
+    }
+    33% {
+      width: 4px;
+      height: 0;
+      border-color: #212121;
+      transform: translate(0,0) rotate(45deg);
+    }
+    100% {
+      width: 4px;
+      height: 8px;
+      border-color: #212121;
+      transform: translate(0,-8px) rotate(45deg);
+    }
+  }
+  
+  @keyframes bounce {
+    0% {
+      transform: scale(1);
+    }
+    33% {
+      transform: scale(.7);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+
+
+  // .panel-group {
+  //   border:1px solid #E9EAEF ;
+  //   border-radius: 5px;
+  //   .panel[heading="Filter"]{
+  //     .card {
+  //       border-color:transparent ;
+  //       .card-header {
+        
+  //          padding : 0px;
+         
+         
+  //       }
+  //       .card-body {
+  //         padding : 0px;
+  //       }
+  //      }
+  //   }
+  //   .panel:not(.panel[heading="Filter"])  { //:not(:first-of-type)
+  //     .card {
+  //       border-color:transparent ;
+  //       .card-header {
+  //          color: #000;
+  //          border-bottom: none;
+  //          background-color: transparent;
+  //          padding-bottom: 0px;
+  //          padding-left: 5px;
+  //          .accordion-toggle {
+  //            .btn-link {
+  //              color:#000;
+  //              text-decoration: none;
+  //              font-weight:500;
+  //              font-size: 18px;
+  //            }
+  //          }
+  //       }
+  //       .card-body {
+  //         // padding-top:0px;
+  //         padding:0 20px 10px 20px;
+  //       }
+  //      }
+  //   } 
+  // }
