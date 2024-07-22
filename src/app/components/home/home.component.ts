@@ -4,7 +4,8 @@ import { CategoryComponent } from '../category/category.component';
 import { ProductComponent } from '../../shared/product/product.component';
 import { OccasionsComponent } from '../occasions/occasions.component';
 import { map } from 'rxjs';
-import { PublicService } from '../../public.service';
+import { PublicService } from '../services/public.service';
+ 
  
 
 @Component({
@@ -29,7 +30,6 @@ export class HomeComponent implements OnInit{
     mouseDrag: true,
     touchDrag: true,
     pullDrag: true,
-    
     navSpeed: 700,
     navText: ['',''],
     dots: true,

@@ -51,36 +51,40 @@
     <!-- <h1 class="text-center text-danger"> {{'Occasions Coming Soon'}} </h1> -->
 </section> 
 
-<section class="product_carousel">  
+<section class="products">  
    <div class="row my-4"> 
         <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Best products </h1> </div>
         <div class="col-md-6 col-4 text-end text-danger fw-bold align-self-center"> <a> See All </a> </div>
     </div>
-    <owl-carousel-o [options]="ProductOptions">
-        @for(product of product_arr ; track product ) {
-            <ng-template carouselSlide [id]="product?.id">
-                <div class="card">
-                    <app-product [data]="{type:'product',values:product}"> </app-product>
-                </div>
-            </ng-template> 
-        }
-    </owl-carousel-o>
+    <div class="product_carousel"> 
+        <owl-carousel-o [options]="ProductOptions">
+            @for(product of product_arr ; track product ) {
+                <ng-template carouselSlide [id]="product?.id">
+                    <div class="card">
+                        <app-product [data]="{type:'product',values:product}"> </app-product>
+                    </div>
+                </ng-template> 
+            }
+        </owl-carousel-o>
+    </div>  
 </section>
 
-<section class="product_carousel">  
+<section class="services">  
     <div class="row my-4"> 
          <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Best Services </h1> </div>
          <div class="col-md-6 col-4 text-end text-danger fw-bold align-self-center"> <a> See All </a> </div>
      </div>
-     <owl-carousel-o [options]="ProductOptions">
-         @for(service of service_arr ; track service ) {
-             <ng-template carouselSlide [id]="service?.id">
-                 <div class="card">
-                     <app-product [data]="{type:'service',values:service}"> </app-product>
-                 </div>
-             </ng-template> 
-         }
-     </owl-carousel-o>
+     <div class="product_carousel">
+        <owl-carousel-o [options]="ProductOptions">
+            @for(service of service_arr ; track service ) {
+                <ng-template carouselSlide [id]="service?.id">
+                    <div class="card">
+                        <app-product [data]="{type:'service',values:service}"> </app-product>
+                    </div>
+                </ng-template> 
+            }
+        </owl-carousel-o>
+     </div> 
 </section>
  
 

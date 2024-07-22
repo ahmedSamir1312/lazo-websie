@@ -1,18 +1,22 @@
 import { Component, OnInit } from '@angular/core';
 import { map } from 'rxjs';
-import { PublicService } from '../../public.service';
+ 
+import { HttpClientModule } from '@angular/common/http';
+import { Router, RouterModule } from '@angular/router';
+import { PublicService } from '../services/public.service';
+import { FilterService } from '../services/filter.service';
  
 @Component({
   selector: 'app-category',
   standalone: true,
-  imports: [ ],
+  imports: [HttpClientModule ,RouterModule ],
   templateUrl: './category.component.html',
   styleUrl: './category.component.scss',
  
 })
 export class CategoryComponent implements OnInit {  
   categories:any=[];
-  constructor(private public_service:PublicService) {}
+  constructor(private public_service:PublicService , private filter_service:FilterService , private router:Router) {}
   ngOnInit(): void {
    this.categoryList();
   }
@@ -20,9 +24,14 @@ export class CategoryComponent implements OnInit {
   categoryList(){
     this.public_service.homeCategories.pipe(map((response:any)=>response)).subscribe((categories:any)=>{
       this.categories=categories;
-     // console.log("homeCategories",this.categories)
+      //console.log("homeCategories",this.categories)
     })
   }
+ 
 
+  filterHomePage(category_name:any , category_id:any){
+    this.filter_service.setRefreshTitle({type:'category',value:category_name ,id:[category_id]})
+    this.router.navigate(['/filter'], {queryParams: { 'category': category_id}});   
+   }
  
 }

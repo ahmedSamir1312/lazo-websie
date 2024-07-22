@@ -1,17 +1,21 @@
 import { Component, OnInit } from '@angular/core';
 import { map } from 'rxjs';
-import { PublicService } from '../../public.service';
+ 
+import { HttpClientModule } from '@angular/common/http';
+import { Router, RouterModule } from '@angular/router';
+import { PublicService } from '../services/public.service';
+import { FilterService } from '../services/filter.service';
 
 @Component({
   selector: 'app-occasions',
   standalone: true,
-  imports: [],
+  imports: [HttpClientModule ,RouterModule],
   templateUrl: './occasions.component.html',
   styleUrl: './occasions.component.scss'
 })
 export class OccasionsComponent implements OnInit {
   occasions:any=[];
-  constructor(private public_service:PublicService) {}
+  constructor(private public_service:PublicService , private filter_service:FilterService , private router:Router) {}
   ngOnInit(): void {
     this.occasionsList();
   }
@@ -22,4 +26,11 @@ export class OccasionsComponent implements OnInit {
     //  console.log("homeOccasions",this.occasions)
     })
   }
+
+  filterHomePage(occasion_name:any , occasion_id:any){
+    this.filter_service.setRefreshTitle({type:'occasion',value:occasion_name,id:[occasion_id]})
+    this.router.navigate(['/filter'], {queryParams: { 'occasion': occasion_id } });   
+ 
+   }
 }
+ 

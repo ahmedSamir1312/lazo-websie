@@ -1,8 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
  
-import { environment } from '../environments/environment';
-import { BehaviorSubject, Observable, Subject } from 'rxjs';
+ 
+import { BehaviorSubject } from 'rxjs';
+import { environment } from '../../../environments/environment';
 @Injectable({
   providedIn: 'root'
 })
@@ -18,7 +19,7 @@ export class PublicService {
 
  constructor(private http:HttpClient) {}
   Home(){
-    return this.http.get(`${environment.endpoint}/home`)
+    return this.http.get(`${environment.endpoint}/home?from_web=${1}`)
   }
 
   allCategoris() {

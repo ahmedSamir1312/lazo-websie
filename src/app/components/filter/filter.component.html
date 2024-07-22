@@ -1,12 +1,56 @@
 <section class="main_filter"> 
   <div class="row"> 
-    <div class="col-12 align-self-center my-3"> <h1 class="fw-bold mb-0">  <img src="assets/icons/Arrow_Left.svg">  Title </h1> </div>
-       
+    <div class="col-md-8 col-12 align-self-center my-4"> 
+      <h1 class="fw-bold mb-0">   
+        @if(title?.title){
+          <a [routerLink]="['/']">   
+            <img src="assets/icons/Arrow_Left.svg">  
+            {{title?.title|titlecase}} - {{title?.value|titlecase}}
+          </a>
+        }
+      </h1>
+     </div>
+    <div class="col-md-4 col-12 align-self-center my-4"> 
+      
+    </div> 
+   <!-- 
+    no tabs in case of categories 
+   -->
     <div class="col-lg-3 col-md-4 col-12"> 
          <app-side-filter></app-side-filter>
     </div>
     <div class="col-lg-9 col-md-8 col-12">
-      
+      @if(items.length!=0){
+        <div class="row">
+          @for(item of items ; track item) {
+            <div class="col-xl-3 col-lg-4 col-md-6 col-6"> 
+                <!-- @if(title!='occasion') { // topseller and category
+                  <app-product [data]="{type:'seller',values:item}"> </app-product>
+                }
+                @else if(title=='occasion') { // occasion 
+                  <app-product [data]="{type:'product',values:item}"> </app-product>
+                } -->
+                <div class="card mb-4">
+                  <app-product [data]="{type:(title?.title=='occasion'?'product':'seller'),values:item}"> </app-product>
+                </div>
+              
+            </div>
+          }
+        </div>
+       
+      }
+      @else {
+        <div class="row"> 
+          <div class="col-12 my-5">
+             <div class="text-center m-auto" style="height: 100vh;">
+                 <img src="assets/shared/no-search-image.png"> 
+                 <h2 class="fw-bold"> No Data Found </h2>
+                 <h4 class="text-secondary"> Please refine your search using common words to <br> get accurate results. </h4>
+             </div>
+          </div>
+        </div> 
+      } 
+     
     </div>
   </div> 
 </section>

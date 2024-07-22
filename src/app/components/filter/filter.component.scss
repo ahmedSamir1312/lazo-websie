@@ -2,6 +2,23 @@
    background-color: #E9EAEF ;
  }
  
+ a {
+    text-decoration: none;
+    color: #000;
+ }
  
- //@media (max-width: 768px) { margin: 25px 0px; } 
-  
+ .product , .seller {
+   img.coverImg {
+      max-height: 150px;
+      width: 100%;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+    }
+
+    .seller_img {
+      img {
+        width: 100%;
+      }
+    
+    }
+ }

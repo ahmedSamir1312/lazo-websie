@@ -2,10 +2,12 @@ import { Component, Input,  OnInit } from '@angular/core';
 // import { FeatherModule } from 'angular-feather';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { CommonModule } from '@angular/common';
+import { MissingImageDirective } from '../../directives/missing-image.directive';
+ 
 @Component({
   selector: 'app-product',
   standalone: true,
-  imports: [CommonModule], //FeatherModule
+  imports: [CommonModule ,MissingImageDirective], //FeatherModule
   templateUrl: './product.component.html',
   styleUrl: './product.component.scss'
 })
@@ -27,7 +29,7 @@ export class ProductComponent implements OnInit{
   ngOnInit(): void {
     this.type=this.data.type;
     this.items=this.data.values;
-  //  console.log("items",this.items )
+  //  console.log("ProductComponent",this.items ,this.type)
   }
   
 }

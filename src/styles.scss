@@ -8,10 +8,28 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
  
 
 //////////////////////Public Style///////////////////////////
+.form-group {
  
+  input.form-control {
+    border :1px solid #E6E9EC;
+    padding: 10px ;
+   
+   
+    &::placeholder {
+      color :#B0BAC3;
+    }
+
+    &:focus {
+      outline: none ;
+      box-shadow: none;
+      caret-color: #E21B33;
+    }
+  }
+}
+
 .card {
   border-color: #E6E9EC;
-  border-radius:10px;
+  border-radius:5px;
 }
 
 .h-100 {
@@ -25,6 +43,11 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 .sm-mt-4 {  
   @media (max-width: 768px) { margin-top: 25px; }
 }
+
+a , button {
+  cursor: pointer;
+}
+ 
  
 //////////////////////Owl-Carousel///////////////////////////
 .banners , .product_carousel , .seller_carousel {
@@ -32,8 +55,8 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
   .owl-carousel .owl-stage-outer { 
       z-index: 2;
       height:auto;
-      border-radius: 10px;
-      @media (min-width: 1440px) { 
+      border-radius:5px;
+      @media (min-width: 1440px) {  
         height: 340px; 
        // height: 500px; 
       } 
@@ -133,76 +156,21 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
   }
 }
 
-////////////////////////Filter Page////////////////////////////
-// .main_filter {
-//   .panel-group {
-//     border:1px solid #E9EAEF ;
-//     border-radius: 5px;
-
-//     .panel   { //:not(:first-of-type)
-//       .card {
-//         border-color:transparent ;
-//         .card-header {
-//            color: #000;
-//            border-bottom: none;
-//            background-color: transparent;
-//            padding-bottom: 0px;
-//            padding-left: 5px;
-//            .accordion-toggle {
-//              .btn-link {
-//                color:#000;
-//                text-decoration: none;
-//                font-weight:500;
-//                font-size: 18px;
-//              }
-//            }
-//         }
-//         .card-body {
-//           padding-top:0px
-//         }
-//        }
-//     } 
-     
-//     .panel.filter_title{
-//       .card-header {
-//         padding :10px ;
-//       }
-//       .card-body {
-//         // padding :0px;
-//         padding:0 0px 10px 20px;
-//       }
-//     }
-//   }
+////////////////////////Side Filter Page////////////////////////////
  
-   
-// }
 .main_filter {
-.panel-group {
+  .panel-group {
     border:1px solid #E9EAEF ;
     border-radius: 5px;
-    // .panel[heading="Filter"]{
-    //   .card {
-    //     border-color:transparent ;
-    //     .card-header {
-        
-    //        padding : 0px;
-         
-         
-    //     }
-    //     .card-body {
-    //       padding : 0px;
-    //     }
-    //    }
-    // }
-    .panel   { //:not(.panel[heading="Filter"])
+    .panel {  
       .card {
         border-color:transparent ;
-        .card-header {
+         .card-header {
            color: #000;
            border-bottom: none;
            background-color: transparent;
            padding-bottom: 0px;
-           padding-left: 5px;
+           padding: 12px;
            .accordion-toggle {
              .btn-link {
                color:#000;
@@ -213,42 +181,72 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
            }
         }
         .card-body {
-          padding-top:0px;
-          // padding: 10px;
-          // padding:0 20px 10px 20px;
+          // padding : 2px 8px;
+          padding: 0px;
         }
-       }
+      }
     } 
   }
-  }
+  
 
   accordion-group[heading="Filter"] {
- 
-    .panel-heading:first-of-type {
+   .panel-heading:first-of-type {
       pointer-events: none;
-      // padding : 0px;
-    }
+      background-color: #F4F5F7 !important;
+      @media (max-width:425px) {  pointer-events: auto; } 
+      .accordion-toggle {
+        display: flex;
+        button {
+          order:2; 
+        }
 
-    //  .card {
-    //     border-color:transparent ;
-    //     .card-header {
-        
-    //        padding : 0px;
-         
-         
-    //     }
-    //     .card-body {
-    //       padding : 0px;
-    //     }
-    //    }
-    
+        span {
+          order:1; 
+          align-self:center;
+          img {
+            height: 22px;
+            width: 22px;
+          }
+
+        }
+      }
+    }
   }
 
   accordion-group:not(accordion-group[heading="Filter"]) {
- 
+    .card {
+      margin-top: 10px; 
+
+      .card-body {
+        padding : 0px 20px !important;
+      }
+    }
     .panel-heading:first-of-type {
       pointer-events: auto;
+      padding:5px !important;
+      background-color: transparent !important;
+      // background-color: yellow !important;
+      margin-top:5px;
     }
 
+    .accordion-toggle {
+      display: flex;
+      justify-content: space-between;
+      button {
+        order:1 !important; 
+      }
+
+      span {
+        margin-right: 12px;
+        order:1 !important; 
+        align-self:center;
+        img {
+          filter: brightness(0) saturate(100%) invert(14%) sepia(88%) saturate(5453%) hue-rotate(347deg) brightness(94%) contrast(87%);
+        }
+      }
+    }
+ 
     
   }
+
+}

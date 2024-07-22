@@ -10,8 +10,8 @@
             <div class="sub-nav-column  container">
               <ul class="collection row">
                 @for(category of categories ; track category ){
-                  <li class="collection-item col-md-4">
-                      <a> {{(category?.name_en || '') | titlecase}} <img src="assets/icons/down-arrow.svg" height="16px"> </a>
+                  <li class="collection-item col-md-4"  >
+                      <a (click)="filterTopbar('category',category)"> {{(category?.name_en || '') | titlecase}} <img src="assets/icons/down-arrow.svg" height="16px"> </a>
                   </li>
                 } 
               </ul>  
@@ -26,8 +26,8 @@
             <div class="sub-nav-column container">
               <ul class="collection row">
                 @for(occasion of occasions ; track occasion ){
-                  <li class=" collection-item col-md-4"> 
-                    <a> {{(occasion?.name_en || '') | titlecase}} <img src="assets/icons/down-arrow.svg" height="16px"> </a>
+                  <li class=" collection-item col-md-4" > 
+                    <a  (click)="filterTopbar('occasion',occasion)"> {{(occasion?.name_en || '') | titlecase}} <img src="assets/icons/down-arrow.svg" height="16px"> </a>
                   </li>
                 } 
               </ul>
@@ -46,12 +46,18 @@
       </div>
 
       <div class="filter text-end"> 
-        <button class="btn btn-sm btn-danger" mat-button [matMenuTriggerFor]="menu">Menu <mat-icon>arrow_drop_down</mat-icon> </button>
+        <!-- <button class="btn btn-sm btn-danger" mat-button [matMenuTriggerFor]="menu">Menu <mat-icon>arrow_drop_down</mat-icon> </button>
         <mat-menu #menu="matMenu">
           <button mat-menu-item>Item 1</button>
           <button mat-menu-item>Item 2</button>
-        </mat-menu>
-       </div>
+        </mat-menu> -->
+
+        <select class="form-control text-danger"> 
+          <option> rrr</option>
+          <option> rrr</option>
+          <option> rrr</option>
+        </select>
+      </div>
     
     </div>
      

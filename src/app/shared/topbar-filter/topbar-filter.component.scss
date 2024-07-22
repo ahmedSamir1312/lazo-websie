@@ -101,22 +101,16 @@ a{
   .search {
     max-height: 70px;
 
-    .form-group {
+   .form-group {
       position: relative;
       bottom: 26px;
-      input {
-        border :1px solid #E6E9EC;
-        padding: 10px ;
+       input {
+    //     border :1px solid #E6E9EC;
+    //     padding: 10px ;
         text-indent: 28px;
        
         &::placeholder {
-          color :#B0BAC3;
-        }
-    
-        &:focus {
-          outline: none ;
-          box-shadow: none;
-          caret-color: #E21B33;
+        color :#B0BAC3;
         }
       }
     }
@@ -146,5 +140,21 @@ a{
  
  
  
- 
+ select {
+  background-color: #FDE9EB;
+  border: none;
+  &:focus , &:active {
+    background-color: #FDE9EB;
+    outline:none ; 
+    border:none;
+    box-shadow: none;
+  }
+
+  option {
+    padding:20px;
+    width: 100px;
+    background-color:#fff ; 
+    color:#000;
+  }
+ }
  
