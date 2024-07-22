@@ -30,7 +30,7 @@ export class CategoryComponent implements OnInit {
  
 
   filterHomePage(category_name:any , category_id:any){
-    this.filter_service.setRefreshTitle({type:'category',value:category_name ,id:[category_id]})
+    this.filter_service.setRefreshTitle({title:'category',value:category_name ,id:[category_id]})
     this.router.navigate(['/filter'], {queryParams: { 'category': category_id}});   
    }
  

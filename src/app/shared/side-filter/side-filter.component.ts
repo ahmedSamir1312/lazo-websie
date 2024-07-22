@@ -4,7 +4,7 @@ import { AccordionModule } from 'ngx-bootstrap/accordion';
 import { map } from 'rxjs';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { AccordionRotateImageDirective } from '../../directives/accordion-rotate-image';
-import { ActivatedRoute, NavigationEnd, Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, NavigationStart, Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { PublicService } from '../../components/services/public.service';
 import { FilterService } from '../../components/services/filter.service';
@@ -44,8 +44,13 @@ export class SideFilterComponent implements OnInit {
       ratings:this.formBuilder.array(rate),
     })
     // console.clear()
-  
+//     this.router.events.subscribe(event => {
+//       if (event instanceof NavigationStart) {
+//          console.log("NavigationEnd NavigationEnd")
+//    } 
+//  })
      this.route.queryParams.subscribe((params:any) => { //.filter((params:any) => params.order)
+      console.log("route changesssss")
         let values:any[]= Object.values(params).map((i) => Number(i));
         console.log("params", values); 
           switch(Object.keys(params)[0]){ 

@@ -19,20 +19,11 @@ export class FilterComponent implements OnInit {
   public items:any =[]
  
   constructor(private filter_service:FilterService , private router:Router){
-//      this.router.events.subscribe(event => {
-//      if (event instanceof NavigationStart) {
-//         console.log("NavigationEnd NavigationEnd")
-//   } 
-// })
+
     this.filter_service.getRefreshTitle().subscribe((data:any)=>{
      this.title=data 
-      
-    //  if(data) {
-    //   console.log("getRefreshResult ",{type:data?.value,id:[data?.id]})
-    //   this.filter_service.setSideFilterRefresh({type:data?.value,id:[data?.id]})
-    // }
-    
-    })
+      console.log("data",data)
+   })
 
     this.filter_service.getRefreshResult().subscribe((items:any)=>{
       this.items=items 
