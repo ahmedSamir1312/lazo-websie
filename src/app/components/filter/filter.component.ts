@@ -17,7 +17,7 @@ import { NavigationEnd, NavigationStart, Router, RouterModule } from '@angular/r
 export class FilterComponent implements OnInit {
   public title:any='';
   public items:any =[]
- 
+  public sidebar:any;
   constructor(private filter_service:FilterService , private router:Router){
 
     this.filter_service.getRefreshTitle().subscribe((data:any)=>{
@@ -29,6 +29,12 @@ export class FilterComponent implements OnInit {
       this.items=items 
      // console.log("getRefreshResult" ,items)
     })
+
+    // this.filter_service.getSideFilterRefresh().subscribe((items:any)=>{
+    //  console.log("side side" ,items)
+    // })
+
+     
 
   } 
   ngOnInit(): void {

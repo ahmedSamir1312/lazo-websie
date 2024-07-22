@@ -26,49 +26,69 @@ export class SideFilterComponent implements OnInit {
   public type_field:any='' ;
   public type_value:any=''
   filter_result:any=[]
- 
+  test:boolean=false
+  // @Input('sidebar') sidebar:any;
   constructor(private public_service:PublicService ,private filter_service:FilterService ,private formBuilder:FormBuilder , private route:ActivatedRoute ,private router:Router) {
-    this.categoryList();
-    this.occasionsList();
-
-    const cats = this.categories.map((control:any) => this.formBuilder.control(false));
-    const occa = this.occasions.map((control:any) => this.formBuilder.control(false));
-    const rate = this.rates.map((control:any) => this.formBuilder.control(false));
- 
-    this.form = this.formBuilder.group({ 
-      price_from:[null,Validators.required],
-      price_to:[null,Validators.required],
-      is_promoted:[1,Validators.required],
-      categories_ids: this.formBuilder.array(cats), 
-      occasions_ids: this.formBuilder.array(occa), 
-      ratings:this.formBuilder.array(rate),
-    })
+     
     // console.clear()
 //     this.router.events.subscribe(event => {
 //       if (event instanceof NavigationStart) {
 //          console.log("NavigationEnd NavigationEnd")
 //    } 
 //  })
+this.categoryList();
+this.occasionsList();
+
+
+
+const cats = this.categories.map((control:any) => this.formBuilder.control(false));
+const occa = this.occasions.map((control:any) => this.formBuilder.control(false));
+const rate = this.rates.map((control:any) => this.formBuilder.control(false));
+
+   this.form = this.formBuilder.group({ 
+        price_from:[null,Validators.required],
+        price_to:[null,Validators.required],
+        is_promoted:[1,Validators.required],
+        categories_ids: this.formBuilder.array(cats), 
+        occasions_ids: this.formBuilder.array(occa), 
+        ratings:this.formBuilder.array(rate),
+      })
+
      this.route.queryParams.subscribe((params:any) => { //.filter((params:any) => params.order)
       console.log("route changesssss")
+      this.test=true
+      // this.filter_service.getSideFilterRefresh().subscribe((items:any)=>{
+      //   console.log("side side" ,items)
+      //   // if(items) {
+      //   //   this.rolecategories=items?.id 
+      //   // }
+      //  }) 
         let values:any[]= Object.values(params).map((i) => Number(i));
         console.log("params", values); 
+    
           switch(Object.keys(params)[0]){ 
             case 'category': {
+              this.form.controls['categories_ids'].reset()
               this.type_field='category';
               this.rolecategories=values  //  because there is no side filter for categories in case there is category param
               this.filterSellers({categories_ids: this.rolecategories ,from_web:1})
             break ;
             };
             case 'occasion': {
+              this.form.controls['occasions_ids'].reset()
               this.type_field='occasion';
               this.roleoccasions=values
               this.filterProductService({occasions_ids:this.roleoccasions, type:'products',from_web:1})
               break ;
               }
           }
+          console.log(", this.roleoccasions this.roleoccasions this.roleoccasions this.roleoccasions this.roleoccasions")
+          this.patchValue();
       });
       
+
+   
+
       //  this.filter_service.getSideFilterRefresh().subscribe((res:any)=>{
       //   console.log("res ",res )
       //  switch(res?.title){ 
@@ -97,13 +117,14 @@ export class SideFilterComponent implements OnInit {
     
    ///////////////////////////////////////////////////////
    
-   
-  }
+  //  console.log("sidebar sidebar sidebar",this.sidebar)
+  } 
  
   ngOnInit(): void {
+
  
 
-    this.patchValue();
+    
  
     if(this.type_field!='seller') {
       this.form.patchValue({
@@ -123,7 +144,7 @@ export class SideFilterComponent implements OnInit {
     this.filter_service.filterTopSeller(form).subscribe((res:any)=>{
      this.filter_result=res?.data?.providers['data']
      this.filter_service.setRefreshResult(this.filter_result)
-     // this.filter_service.setRefreshTitle({title:this.type_field , value:res?.data?.category_name})
+      // this.filter_service.setRefreshTitle({title:this.type_field , value:res?.data?.category_name})
     })
   }
 
@@ -131,7 +152,7 @@ export class SideFilterComponent implements OnInit {
     this.filter_service.filterTopProductService(form).subscribe((res:any)=>{
       this.filter_result=res?.data?.products['data']
       this.filter_service.setRefreshResult(this.filter_result)
-     // this.filter_service.setRefreshTitle({title:this.type_field,value:res?.data?.occasion_name})
+      // this.filter_service.setRefreshTitle({title:this.type_field,value:res?.data?.occasion_name})
     })
   }
 
@@ -163,6 +184,7 @@ export class SideFilterComponent implements OnInit {
   }
   
   patchValue() {
+
     this.categories.map((perm:any, i:any) => {
       if (this.rolecategories.indexOf(perm.id) !== -1) {
         this.Categories.at(i).patchValue(true)
@@ -173,6 +195,7 @@ export class SideFilterComponent implements OnInit {
       if (this.roleoccasions.indexOf(perm.id) !== -1) {
         this.Occasions.at(i).patchValue(true)
       }
+      console.log("roleoccasions",this.roleoccasions)
     })
  
   }

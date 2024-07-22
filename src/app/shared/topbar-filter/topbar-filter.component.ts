@@ -60,6 +60,7 @@ export class TopbarFilterComponent implements OnInit {
  
        this.router.navigate(['/filter'], {queryParams: { occasion: obj?.id } });  
        this.filter_service.setRefreshTitle({title:type,value:obj?.name,id:[obj?.id]})
+       this.filter_service.setSideFilterRefresh({title:type,value:obj?.name,id:[obj?.id]})
       // this.filter_service.setSideFilterRefresh({title:type,value:obj?.name,id:[obj?.id]})
        break ;
       }
