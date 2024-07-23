@@ -30,7 +30,7 @@ export class SideFilterComponent implements OnInit {
 
   values:any=[]
   constructor(private public_service:PublicService ,private filter_service:FilterService ,private formBuilder:FormBuilder , private route:ActivatedRoute ,private router:Router) {
-  
+    // this.filter_result = [] ;
     this.categoryList();
     this.occasionsList();
 
@@ -72,51 +72,92 @@ export class SideFilterComponent implements OnInit {
     });
 
     this.route.queryParams.subscribe((params:any) => {  
-      this.values= Object.values(params).map((i) => Number(i));
-      switch(Object.keys(params)[0]){ 
-        case 'category': {
-          this.type_field='category';
-          // there is no side filter for categories in case there is category queryParam
-          this.form.controls['categories_ids'].reset()
-          this.filterSellers({categories_ids:this.values ,from_web:1})
-        break ;
-        };
-        case 'occasion': {
-          this.form.controls['occasions_ids'].reset()
-          this.type_field='occasion';
-          this.roleoccasions=this.values
-          this.filterProductService({occasions_ids:this.roleoccasions, type:this.tabValue,from_web:1})
+       
+      if(Object.keys(params)[0]!='type'){  // (filter for) => category / occasion  
+        this.values= Object.values(params).map((i) => Number(i));
+        switch(Object.keys(params)[0]){ 
+          case 'category': {
+            this.type_field='category';
+            this.form.patchValue({
+              price_from:null,
+              price_to:null
+            }) 
+            // there is no side filter for categories in case there is category queryParam
+            this.form.controls['categories_ids'].reset()
+            this.filterSellers({categories_ids:this.values ,from_web:1})
           break ;
+          };
+          case 'occasion': {
+            this.form.patchValue({
+              is_promoted:null
+            })
+            this.form.controls['occasions_ids'].reset()
+            this.type_field='occasion';
+            this.roleoccasions=this.values
+            this.filterProductService({occasions_ids:this.roleoccasions, type:this.tabValue,from_web:1})
+            break ;
+          }
+        }
+        this.patchValue();
+      }
+
+      else { // (filter for) => top_seller / best_products / best_services /search_results
+
+        this.form.reset() ;
+        this.filter_service.setRefreshTitle({title:Object.values(params)[0],value:null})
+
+        switch(Object.values(params)[0]) {
+          case 'top_seller' : {
+            this.type_field ='top_seller' ;
+            this.form.patchValue({
+              price_from:null,
+              price_to:null
+            }) 
+            this.filterSellers({page:1 ,from_web:1})
+            break ;
+          };
+          case 'best_products' : {
+            this.type_field ='best_products' ;
+            this.form.patchValue({
+              is_promoted:null
+            })
+            this.filterProductService({page:1, type:'products',from_web:1})
+            break ;
+          };
+          case 'best_services' : {
+            this.type_field ='best_services' ;
+            this.form.patchValue({
+              is_promoted:null
+            })
+            this.filterProductService({page:1, type:'services',from_web:1})
+            break ;
+          }
         }
       }
-      this.patchValue();
     });
-    
-   
   } 
  
  
   ngOnInit(): void {
-  
-   if(this.type_field!='seller') {
-      this.form.patchValue({
-        is_promoted:null
-      })
-    }
-    else if (this.type_field=='seller'){
-      this.form.patchValue({
-        price_from:null,
-        price_to:null
-      }) 
-    }
   }
  
 
   filterSellers(form:any) {
     this.filter_service.filterTopSeller(form).subscribe((res:any)=>{
-     this.filter_result=res?.data?.providers['data']
-     this.filter_service.setRefreshResult(this.filter_result)
-     this.filter_service.setRefreshTitle({title:this.type_field , value:res?.data?.category_name}) // to show title after refresh  , this is not good way to get title backend should make separate api get name by id 
+ 
+     if(Object.keys(form)[0]=='categories_ids') {
+        this.filter_result=res?.data?.providers['data'] 
+        // this.filter_service.setRefreshResult(this.filter_result)
+        this.filter_service.setRefreshTitle({title:this.type_field , value:res?.data?.category_name}) // to show title after refresh  , this is not good way to get title backend should make separate api get name by id 
+        
+      }
+     else {
+       this.filter_result=res?.data['data']
+       this.filter_service.setRefreshResult(this.filter_result)  
+      }
+
+    //  this.filter_service.setRefreshResult(this.filter_result)  
+    //  console.log("topppp selller 222",this.filter_result)
     })
   }
 
@@ -132,9 +173,13 @@ export class SideFilterComponent implements OnInit {
           break ;
         }
       }
-    
+
       this.filter_service.setRefreshResult(this.filter_result)
-      this.filter_service.setRefreshTitle({title:this.type_field,value:res?.data?.occasion_name}) // to show title after refresh  , this is not good way to get title backend should make separate api get name by id 
+
+      if(Object.keys(form)[0]=='occasions_ids') {
+        this.filter_service.setRefreshTitle({title:this.type_field,value:res?.data?.occasion_name}) // to show title after refresh  , this is not good way to get title backend should make separate api get name by id 
+      }
+     
     })
   }
 
@@ -152,6 +197,7 @@ export class SideFilterComponent implements OnInit {
     })
   }
  
+  
   //////////////////////////////
   get Categories():any {
     return this.form.get('categories_ids') as FormArray;
@@ -191,20 +237,37 @@ export class SideFilterComponent implements OnInit {
       price_to : this.form.value.price_to ,
       categories_ids:selectedCategories,
       occasions_ids:selectedOccasions,
-      ratings:selectedRatings
+      ratings:selectedRatings,
+      page:1,
+      from_web:1
     }
 
-    if(this.type_field=='occasion') {
-      sendForm.type=this.tabValue 
-    }
+    // if(this.type_field=='occasion' || this.type_field=='best_products' || this.type_field=='best_services') {
+    //   sendForm.type=this.tabValue 
+    // }
     
-   console.log("sendForm",sendForm)
-    // this.router.navigate(['/filter'] );  
-    // this.form.reset()
+    console.log("sendForm",sendForm)
+    switch(this.type_field) {
+      case 'occasion' :  
+      case 'best_products' :
+      case 'best_services' :{
+        sendForm.type=this.tabValue 
+        this.filterProductService(sendForm) 
+        break ;
+      };
+      
+      case 'category' :  
+      case 'top_seller': {
+        this.filterSellers(sendForm) 
+        break ;
+      };
+    }
+ 
+    // this.form.reset()  ; sendForm={}
   }
 
   resetForm(){
     this.form.reset();
-    // console.log(this.form.value)
+    console.log(this.form.value)
   }
 } 

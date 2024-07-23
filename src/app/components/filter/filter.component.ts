@@ -15,9 +15,11 @@ import { MatTabsModule } from '@angular/material/tabs';
   encapsulation: ViewEncapsulation.None
 })
 export class FilterComponent implements OnInit {
-  public title:any='';
+  public address:any='';
+  public sub_address:any='';
   public items:any =[]
  
+  public showItems:boolean=false ;
  
   statusLabel:any;
   statusIndex:any;
@@ -26,11 +28,26 @@ export class FilterComponent implements OnInit {
   constructor(private filter_service:FilterService , private router:Router){
 
     this.filter_service.getRefreshTitle().subscribe((data:any)=>{
-     this.title=data 
+      if(data.title=='top_seller' || data?.title=='best_products'|| data?.title=='best_services' || data?.title=='search_results') {
+       let new_title=data?.title.split('_')
+       this.address =new_title[0]+' '+new_title[1]
+       this.sub_address='';
+      }
+      else {
+        this.address=data?.title ;
+        this.sub_address=data?.value ;
+      }
+     
     })
 
     this.filter_service.getRefreshResult().subscribe((items:any)=>{
-      this.items=items 
+      if(items && items.length!=0) {
+        this.showItems=true
+        this.items=items 
+      }
+      else {
+        this.showItems=false
+      }
      // console.log("getRefreshResult" ,items)
     })
 
@@ -43,7 +60,7 @@ export class FilterComponent implements OnInit {
   ngOnInit(): void {
      
   }
-
+  
   resetShowItem(event:any) {
     this.count++;
     this.statusLabel =(event.tab.textLabel).toLowerCase() 

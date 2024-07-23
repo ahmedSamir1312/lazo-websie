@@ -46,13 +46,13 @@ export class TopbarFilterComponent implements OnInit {
   filterTopbar(type:any , obj:any){
     switch(type){
       case 'category' : {
-       this.filter_service.setRefreshTitle({title:type,value:obj?.name,id:[obj?.id]})
+       this.filter_service.setRefreshTitle({title:type,value:obj?.name})
        this.router.navigate(['/filter'], {queryParams: { category: obj?.id } });  
         break ;
       }
       case 'occasion' : {
        
-       this.filter_service.setRefreshTitle({title:type,value:obj?.name,id:[obj?.id]})
+       this.filter_service.setRefreshTitle({title:type,value:obj?.name})
        this.router.navigate(['/filter'], {queryParams: { occasion: obj?.id } });  
        break ;
       }

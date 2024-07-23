@@ -8,7 +8,7 @@
                 <img class="ms-1" src="assets/icons/Filter.svg"> 
             </span>
     
-            @if(type_field=='occasion') {
+            @if( type_field=='occasion' || type_field=='best_products' || type_field=='best_services' ) {
                 <accordion-group heading="Price" class="accordion-child" [isOpen]="true"  accordionRotateImage>
                     <span accordion-heading>
                         <img src="../../assets/icons/down-arrow.svg"> 
@@ -28,7 +28,7 @@
                 </accordion-group>
             }
      
-            @if( type_field!='occasion' ) {
+            @if( type_field=='category' || type_field=='top_seller' ) {
                 <accordion-group heading="Promotion" class="accordion-child" [isOpen]="true" accordionRotateImage>
                     <span accordion-heading >
                         <img src="../../assets/icons/down-arrow.svg"> 
@@ -48,7 +48,7 @@
                 </accordion-group>
             }
           
-            @if(type_field=='occasion') {
+            @if(type_field!='category') { <!-- side category filter disappear in case of filter by category -->
             <accordion-group heading="Categories" class="accordion-child" [isOpen]="true" accordionRotateImage>
                 <span accordion-heading >
                     <img src="../../assets/icons/down-arrow.svg"> 
