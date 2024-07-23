@@ -1,19 +1,17 @@
 import { Component, ElementRef,  OnInit, ViewChild } from '@angular/core';
-import { CollapseModule } from 'ngx-bootstrap/collapse';
-import {MatMenuModule } from '@angular/material/menu';
- 
-import {MatIconModule} from '@angular/material/icon';
- 
-import { map } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { HttpClientModule } from '@angular/common/http';
+import { CollapseModule } from 'ngx-bootstrap/collapse';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatIconModule } from '@angular/material/icon';
+import { map } from 'rxjs';
 import { PublicService } from '../../components/services/public.service';
 import { FilterService } from '../../components/services/filter.service';
 @Component({
   selector: 'app-topbar-filter',
   standalone: true,
-  imports: [ CommonModule,CollapseModule , MatMenuModule , MatIconModule , HttpClientModule ,RouterModule],
+  imports: [ CommonModule , HttpClientModule ,RouterModule,CollapseModule , MatMenuModule , MatIconModule],
   templateUrl: './topbar-filter.component.html',
   styleUrl: './topbar-filter.component.scss'
 })
@@ -46,26 +44,19 @@ export class TopbarFilterComponent implements OnInit {
 
    
   filterTopbar(type:any , obj:any){
-   
-  
-  
     switch(type){
       case 'category' : {
-    
-       this.router.navigate(['/filter'], {queryParams: { category: obj?.id } });  
        this.filter_service.setRefreshTitle({title:type,value:obj?.name,id:[obj?.id]})
+       this.router.navigate(['/filter'], {queryParams: { category: obj?.id } });  
         break ;
       }
       case 'occasion' : {
- 
-       this.router.navigate(['/filter'], {queryParams: { occasion: obj?.id } });  
+       
        this.filter_service.setRefreshTitle({title:type,value:obj?.name,id:[obj?.id]})
-       this.filter_service.setSideFilterRefresh({title:type,value:obj?.name,id:[obj?.id]})
-      // this.filter_service.setSideFilterRefresh({title:type,value:obj?.name,id:[obj?.id]})
+       this.router.navigate(['/filter'], {queryParams: { occasion: obj?.id } });  
        break ;
       }
        
     }
-
   }
 }

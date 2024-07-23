@@ -1,7 +1,9 @@
 .seller_img {
-    position: relative;
-    height: 55px;
-    width: 55px;
+  position: relative;
+  height: 50px;
+  width: 50px;
+  border: 1px solid #e6e9ec;
+  border-radius: 50%;
     img {
       height: 100%;
       border-radius: 50%;
@@ -13,3 +15,8 @@
     top:10px ;
     right:10px;
 }
+
+h2 {
+  line-height: 25px; 
+}
+ 

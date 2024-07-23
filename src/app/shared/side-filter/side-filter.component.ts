@@ -4,7 +4,7 @@ import { AccordionModule } from 'ngx-bootstrap/accordion';
 import { map } from 'rxjs';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { AccordionRotateImageDirective } from '../../directives/accordion-rotate-image';
-import { ActivatedRoute, NavigationEnd, NavigationStart, Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, NavigationStart, ParamMap, Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { PublicService } from '../../components/services/public.service';
 import { FilterService } from '../../components/services/filter.service';
@@ -26,107 +26,79 @@ export class SideFilterComponent implements OnInit {
   public type_field:any='' ;
   public type_value:any=''
   filter_result:any=[]
-  test:boolean=false
-  // @Input('sidebar') sidebar:any;
+  tabValue:any
+
+  values:any=[]
   constructor(private public_service:PublicService ,private filter_service:FilterService ,private formBuilder:FormBuilder , private route:ActivatedRoute ,private router:Router) {
-     
-    // console.clear()
-//     this.router.events.subscribe(event => {
-//       if (event instanceof NavigationStart) {
-//          console.log("NavigationEnd NavigationEnd")
-//    } 
-//  })
-this.categoryList();
-this.occasionsList();
+  
+    this.categoryList();
+    this.occasionsList();
 
+    const cats = this.categories.map((control:any) => this.formBuilder.control(false));
+    const occa = this.occasions.map((control:any) => this.formBuilder.control(false));
+    const rate = this.rates.map((control:any) => this.formBuilder.control(false));
 
-
-const cats = this.categories.map((control:any) => this.formBuilder.control(false));
-const occa = this.occasions.map((control:any) => this.formBuilder.control(false));
-const rate = this.rates.map((control:any) => this.formBuilder.control(false));
-
-   this.form = this.formBuilder.group({ 
+    this.form = this.formBuilder.group({ 
         price_from:[null,Validators.required],
         price_to:[null,Validators.required],
         is_promoted:[1,Validators.required],
         categories_ids: this.formBuilder.array(cats), 
         occasions_ids: this.formBuilder.array(occa), 
         ratings:this.formBuilder.array(rate),
-      })
-
-     this.route.queryParams.subscribe((params:any) => { //.filter((params:any) => params.order)
-      console.log("route changesssss")
-      this.test=true
-      // this.filter_service.getSideFilterRefresh().subscribe((items:any)=>{
-      //   console.log("side side" ,items)
-      //   // if(items) {
-      //   //   this.rolecategories=items?.id 
-      //   // }
-      //  }) 
-        let values:any[]= Object.values(params).map((i) => Number(i));
-        console.log("params", values); 
+    })
     
-          switch(Object.keys(params)[0]){ 
-            case 'category': {
-              this.form.controls['categories_ids'].reset()
-              this.type_field='category';
-              this.rolecategories=values  //  because there is no side filter for categories in case there is category param
-              this.filterSellers({categories_ids: this.rolecategories ,from_web:1})
-            break ;
-            };
-            case 'occasion': {
-              this.form.controls['occasions_ids'].reset()
-              this.type_field='occasion';
-              this.roleoccasions=values
-              this.filterProductService({occasions_ids:this.roleoccasions, type:'products',from_web:1})
+    this.filter_service.getTabRefreshRefresh().subscribe((res:any)=>{ 
+      this.tabValue=res
+      if(this.tabValue) {
+        this.filterProductService({occasions_ids:this.values, type:this.tabValue,from_web:1})
+      }
+      else {
+        if(sessionStorage.getItem("tab") !=null) {
+          switch (sessionStorage.getItem("tab")) {
+            case '0' : {
+              this.tabValue='products';
               break ;
-              }
+            } ;
+            case '1' : {
+              this.tabValue='services';
+              break ;
+            } ;
           }
-          console.log(", this.roleoccasions this.roleoccasions this.roleoccasions this.roleoccasions this.roleoccasions")
-          this.patchValue();
-      });
-      
+        }
+        else {
+          this.tabValue='products'
+        }
+      }  
+    });
 
-   
-
-      //  this.filter_service.getSideFilterRefresh().subscribe((res:any)=>{
-      //   console.log("res ",res )
-      //  switch(res?.title){ 
-      //     case 'category': {
-      //     this.type_field='category';
-      //       this.rolecategories=res?.id;
-      //      this.filterSellers({categories_ids: this.rolecategories ,from_web:1})
-         
-      //     break ;
-      //      };
-      //      case 'occasion': {
-           
-      //      this.type_field='occasion';
-      //       this.roleoccasions=res?.id;
-      //      this.filterProductService({occasions_ids:this.roleoccasions, type:'products',from_web:1})
-        
-      //      break ;
-      //     }
-      //  }
-         
-       
-      // })
-
-     
+    this.route.queryParams.subscribe((params:any) => {  
+      this.values= Object.values(params).map((i) => Number(i));
+      switch(Object.keys(params)[0]){ 
+        case 'category': {
+          this.type_field='category';
+          // there is no side filter for categories in case there is category queryParam
+          this.form.controls['categories_ids'].reset()
+          this.filterSellers({categories_ids:this.values ,from_web:1})
+        break ;
+        };
+        case 'occasion': {
+          this.form.controls['occasions_ids'].reset()
+          this.type_field='occasion';
+          this.roleoccasions=this.values
+          this.filterProductService({occasions_ids:this.roleoccasions, type:this.tabValue,from_web:1})
+          break ;
+        }
+      }
+      this.patchValue();
+    });
     
-    
-   ///////////////////////////////////////////////////////
    
-  //  console.log("sidebar sidebar sidebar",this.sidebar)
   } 
  
+ 
   ngOnInit(): void {
-
- 
-
-    
- 
-    if(this.type_field!='seller') {
+  
+   if(this.type_field!='seller') {
       this.form.patchValue({
         is_promoted:null
       })
@@ -144,15 +116,25 @@ const rate = this.rates.map((control:any) => this.formBuilder.control(false));
     this.filter_service.filterTopSeller(form).subscribe((res:any)=>{
      this.filter_result=res?.data?.providers['data']
      this.filter_service.setRefreshResult(this.filter_result)
-      // this.filter_service.setRefreshTitle({title:this.type_field , value:res?.data?.category_name})
+     this.filter_service.setRefreshTitle({title:this.type_field , value:res?.data?.category_name}) // to show title after refresh  , this is not good way to get title backend should make separate api get name by id 
     })
   }
 
   filterProductService(form:any) {
     this.filter_service.filterTopProductService(form).subscribe((res:any)=>{
-      this.filter_result=res?.data?.products['data']
+      switch(form?.type) {
+        case 'products': {
+          this.filter_result=res?.data?.products['data'] ;
+          break ;
+        };
+        case 'services': {
+          this.filter_result=res?.data?.services['data'] ;
+          break ;
+        }
+      }
+    
       this.filter_service.setRefreshResult(this.filter_result)
-      // this.filter_service.setRefreshTitle({title:this.type_field,value:res?.data?.occasion_name})
+      this.filter_service.setRefreshTitle({title:this.type_field,value:res?.data?.occasion_name}) // to show title after refresh  , this is not good way to get title backend should make separate api get name by id 
     })
   }
 
@@ -195,9 +177,7 @@ const rate = this.rates.map((control:any) => this.formBuilder.control(false));
       if (this.roleoccasions.indexOf(perm.id) !== -1) {
         this.Occasions.at(i).patchValue(true)
       }
-      console.log("roleoccasions",this.roleoccasions)
     })
- 
   }
 
   applyForm() {
@@ -205,6 +185,7 @@ const rate = this.rates.map((control:any) => this.formBuilder.control(false));
     const selectedOccasions= this.form.value.occasions_ids.map((checked:any, i:any) => checked ? this.occasions[i].id : null).filter((value:any) => value !== null);
     const selectedRatings= this.form.value.ratings.map((checked:any, i:any) => checked ? this.rates[i]: null).filter((value:any) => value !== null);
     let sendForm = {
+      type:null,
       is_promoted:this.form.value.is_promoted,
       price_from : this.form.value.price_from ,
       price_to : this.form.value.price_to ,
@@ -212,7 +193,12 @@ const rate = this.rates.map((control:any) => this.formBuilder.control(false));
       occasions_ids:selectedOccasions,
       ratings:selectedRatings
     }
-  console.log("sendForm",sendForm)
+
+    if(this.type_field=='occasion') {
+      sendForm.type=this.tabValue 
+    }
+    
+   console.log("sendForm",sendForm)
     // this.router.navigate(['/filter'] );  
     // this.form.reset()
   }

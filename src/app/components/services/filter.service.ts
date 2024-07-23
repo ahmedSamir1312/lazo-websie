@@ -18,9 +18,9 @@ export class FilterService {
 
 
     
-  private sideFilterRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
-  public getSideFilterRefresh(): Observable<any> { return this.sideFilterRefresh.asObservable()}  //recieve
-  public setSideFilterRefresh(value: any):void { this.sideFilterRefresh.next(value)} //send
+  private tabRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
+  public getTabRefreshRefresh(): Observable<any> { return this.tabRefresh.asObservable()}  //recieve
+  public setTabRefreshRefresh(value: any):void { this.tabRefresh.next(value)} //send
   constructor(private http:HttpClient) {}
 
 

@@ -8,245 +8,284 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
  
 
 //////////////////////Public Style///////////////////////////
-.form-group {
- 
-  input.form-control {
-    border :1px solid #E6E9EC;
-    padding: 10px ;
-   
-   
-    &::placeholder {
-      color :#B0BAC3;
-    }
+  .form-group {
+  
+    input.form-control {
+      border :1px solid #E6E9EC;
+      padding: 10px ;
+    
+    
+      &::placeholder {
+        color :#B0BAC3;
+      }
 
-    &:focus {
-      outline: none ;
-      box-shadow: none;
-      caret-color: #E21B33;
+      &:focus {
+        outline: none ;
+        box-shadow: none;
+        caret-color: #E21B33;
+      }
     }
   }
-}
 
-.card {
-  border-color: #E6E9EC;
-  border-radius:5px;
-}
+  .card {
+    border-color: #E6E9EC;
+    border-radius:5px;
+  }
 
-.h-100 {
-  height: 100%; 
- } 
+  .h-100 {
+    height: 100%; 
+  } 
 
-.sm-my-4 {
-  @media (max-width: 768px) { margin: 25px 0px; } 
-}
+  .sm-my-4 {
+    @media (max-width: 768px) { margin: 25px 0px; } 
+  }
 
-.sm-mt-4 {  
-  @media (max-width: 768px) { margin-top: 25px; }
-}
+  .sm-mt-4 {  
+    @media (max-width: 768px) { margin-top: 25px; }
+  }
 
-a , button {
-  cursor: pointer;
-}
- 
- 
-//////////////////////Owl-Carousel///////////////////////////
-.banners , .product_carousel , .seller_carousel {
-
-  .owl-carousel .owl-stage-outer { 
-      z-index: 2;
-      height:auto;
-      border-radius:5px;
-      @media (min-width: 1440px) {  
-        height: 340px; 
-       // height: 500px; 
-      } 
+  a , button {
+    cursor: pointer;
   }
   
-  .owl-theme .owl-dots  {
-    margin-top: 0 !important; 
-    z-index: 3;
-    position: relative;
-    // bottom: 23px;
-    bottom:45px;
-    @media (max-width: 768px) {  display:none !important;  } 
-    .owl-dot {
-      span {
-        width: 35px;
-        height: 4px;
-        margin: 5px 7px;
-        background: #fff;
-        display: block;
-        transition: opacity 200ms ease;
-        border-radius: 2px;
-              
-        &:hover {
-          background: #E6E9EC;
-        }
-      }
+//////////////////////Owl-Carousel///////////////////////////
+  .banners , .product_carousel , .seller_carousel {
 
-      &.active {
+    .owl-carousel .owl-stage-outer { 
+        z-index: 2;
+        height:auto;
+        border-radius:5px;
+        @media (min-width: 1440px) {  
+          height: 340px; 
+        // height: 500px; 
+        } 
+    }
+    
+    .owl-theme .owl-dots  {
+      margin-top: 0 !important; 
+      z-index: 3;
+      position: relative;
+      // bottom: 23px;
+      bottom:45px;
+      @media (max-width: 768px) {  display:none !important;  } 
+      .owl-dot {
         span {
-          background: #E21B33 !important;
+          width: 35px;
+          height: 4px;
+          margin: 5px 7px;
+          background: #fff;
+          display: block;
+          transition: opacity 200ms ease;
+          border-radius: 2px;
+                
+          &:hover {
+            background: #E6E9EC;
+          }
+        }
+
+        &.active {
+          span {
+            background: #E21B33 !important;
+          }
         }
       }
     }
-  }
 
-}
+  }
 
 //multiple silde product , service ,seller
-.product_carousel , .seller_carousel { 
+  .product_carousel , .seller_carousel { 
 
-  .owl-carousel .owl-item {
-    img[title="product"]  {
-      width:auto !important ;
-      display: inline !important ;
+    .owl-carousel .owl-item {
+      img[title="product"]  {
+        width:auto !important ;
+        display: inline !important ;
+      }
+      img {
+        max-height: 150px;
+      }
     }
-    img {
-      max-height: 150px;
-    }
-  }
- 
-  .owl-nav {
-    display:block !important;
-    @media (max-width: 768px) {  display:none !important;  } 
+  
+    .owl-nav {
+      display:block !important;
+      @media (max-width: 768px) {  display:none !important;  } 
 
-    .owl-prev , .owl-next { 
-      @media (min-width: 992px) {   bottom: 120px !important;  } 
-      @media (min-width: 1024px) {   bottom: 125px !important;  } 
-      @media (min-width: 1440px) {   bottom: 165px !important;  } 
-      position: absolute;
-      bottom: 0px;
-      height: 22px;
-      width: 22px;
-      border-radius: 50%;
-    
-      img{
-        position: relative;
-        bottom:4px; 
+      .owl-prev , .owl-next { 
+        @media (min-width: 992px) {   bottom: 120px !important;  } 
+        @media (min-width: 1024px) {   bottom: 125px !important;  } 
+        @media (min-width: 1440px) {   bottom: 165px !important;  } 
+        position: absolute;
+        bottom: 0px;
+        height: 22px;
+        width: 22px;
+        border-radius: 50%;
+      
+        img{
+          position: relative;
+          bottom:4px; 
+        }
+
+        &:active , &:hover {
+          background-color: #FDE9EB;
+          transition:background-color 0.2s ease-in-out;
+          img {
+            transition:filter 0.2s ease-in-out;
+            filter: brightness(0) saturate(100%) invert(13%) sepia(96%) saturate(3678%) hue-rotate(345deg) brightness(110%) contrast(89%);
+          }
+        }
       }
 
-      &:active , &:hover {
-        background-color: #FDE9EB;
-        transition:background-color 0.2s ease-in-out;
-        img {
-          transition:filter 0.2s ease-in-out;
-          filter: brightness(0) saturate(100%) invert(13%) sepia(96%) saturate(3678%) hue-rotate(345deg) brightness(110%) contrast(89%);
+      .owl-prev { 
+        left: -30px; 
+      }
+
+      .owl-next {  
+        right: -30px; 
+        img{
+          left:1px;
         }
       }
     }
 
-    .owl-prev { 
-      left: -30px; 
-    }
-
-    .owl-next {  
-      right: -30px; 
-      img{
-        left:1px;
-      }
-    }
-  }
-
-}
- 
-.seller_carousel { 
-  .owl-nav {
-     display:none !important;
-  }
-}
-
-////////////////////////Side Filter Page////////////////////////////
- 
-.main_filter {
-  .panel-group {
-    border:1px solid #E9EAEF ;
-    border-radius: 5px;
-    .panel {  
-      .card {
-        border-color:transparent ;
-         .card-header {
-           color: #000;
-           border-bottom: none;
-           background-color: transparent;
-           padding-bottom: 0px;
-           padding: 12px;
-           .accordion-toggle {
-             .btn-link {
-               color:#000;
-               text-decoration: none;
-               font-weight:500;
-               font-size: 18px;
-             }
-           }
-        }
-        .card-body {
-          // padding : 2px 8px;
-          padding: 0px;
-        }
-      }
-    } 
   }
   
+  .seller_carousel { 
+    .owl-nav {
+      display:none !important;
+    }
+  }
 
-  accordion-group[heading="Filter"] {
-   .panel-heading:first-of-type {
-      pointer-events: none;
-      background-color: #F4F5F7 !important;
-      @media (max-width:425px) {  pointer-events: auto; } 
+ ///////////// Accordion - Side Filter Page /////////////
+ 
+  .main_filter {
+    .panel-group {
+      border:1px solid #E9EAEF ;
+      border-radius: 5px;
+      .panel {  
+        .card {
+          border-color:transparent ;
+          .card-header {
+            color: #000;
+            border-bottom: none;
+            background-color: transparent;
+            padding-bottom: 0px;
+            padding: 12px;
+            .accordion-toggle {
+              .btn-link {
+                color:#000;
+                text-decoration: none;
+                font-weight:500;
+                font-size: 18px;
+              }
+            }
+          }
+          .card-body {
+            // padding : 2px 8px;
+            padding: 0px;
+          }
+        }
+      } 
+    }
+    
+
+    accordion-group[heading="Filter"] {
+    .panel-heading:first-of-type {
+        pointer-events: none;
+        background-color: #F4F5F7 !important;
+        @media (max-width:425px) {  pointer-events: auto; } 
+        .accordion-toggle {
+          display: flex;
+          button {
+            order:2; 
+          }
+
+          span {
+            order:1; 
+            align-self:center;
+            img {
+              height: 22px;
+              width: 22px;
+            }
+
+          }
+        }
+      }
+    }
+
+    accordion-group:not(accordion-group[heading="Filter"]) {
+      .card {
+        margin-top: 10px; 
+
+        .card-body {
+          padding : 0px 20px !important;
+        }
+      }
+      .panel-heading:first-of-type {
+        pointer-events: auto;
+        padding:5px !important;
+        background-color: transparent !important;
+        // background-color: yellow !important;
+        margin-top:5px;
+      }
+
       .accordion-toggle {
         display: flex;
+        justify-content: space-between;
         button {
-          order:2; 
+          order:1 !important; 
         }
 
         span {
-          order:1; 
+          margin-right: 12px;
+          order:1 !important; 
           align-self:center;
           img {
-            height: 22px;
-            width: 22px;
+            filter: brightness(0) saturate(100%) invert(14%) sepia(88%) saturate(5453%) hue-rotate(347deg) brightness(94%) contrast(87%);
           }
-
         }
       }
+  
+      
+    }
+  
+  }
+
+ /////////////////////////Tabs//////////////////////////
+
+  .mat-mdc-tab.mdc-tab {
+    max-width: 120px;
+    @media (max-width:768px) { max-width:50% } 
+    .mdc-tab__text-label { 
+      color:#8088A4 !important;
+    }
+
+    .mdc-tab__ripple::before {  
+      background-color:#56575a!important; 
+    }
+
+  }
+  
+  .mat-mdc-tab.mdc-tab--active   { 
+    .mdc-tab__text-label {
+      color:red !important;
+    }
+
+    .mdc-tab__ripple::before {  
+      background-color:#d32435f5 !important; 
     }
   }
 
-  accordion-group:not(accordion-group[heading="Filter"]) {
-    .card {
-      margin-top: 10px; 
-
-      .card-body {
-        padding : 0px 20px !important;
-      }
-    }
-    .panel-heading:first-of-type {
-      pointer-events: auto;
-      padding:5px !important;
-      background-color: transparent !important;
-      // background-color: yellow !important;
-      margin-top:5px;
-    }
-
-    .accordion-toggle {
-      display: flex;
-      justify-content: space-between;
-      button {
-        order:1 !important; 
-      }
-
-      span {
-        margin-right: 12px;
-        order:1 !important; 
-        align-self:center;
-        img {
-          filter: brightness(0) saturate(100%) invert(14%) sepia(88%) saturate(5453%) hue-rotate(347deg) brightness(94%) contrast(87%);
-        }
-      }
-    }
+  .mat-mdc-tab .mdc-tab-indicator__content--underline {
+    border-color: red !important;
+    top: 2px;
+    position: relative;
+  }
+  
+  .mat-mdc-tab-labels {
+    border-bottom:2px solid #E9E9E9;
+  }
  
-    
+  .mat-mdc-tab-ripple {
+    visibility: hidden ; 
   }
-
-}
+ 
