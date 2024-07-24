@@ -1,10 +1,10 @@
-import { Component, Input, input, OnInit } from '@angular/core';
+import { Component , OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AccordionModule } from 'ngx-bootstrap/accordion';
 import { map } from 'rxjs';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { AccordionRotateImageDirective } from '../../directives/accordion-rotate-image';
-import { ActivatedRoute, NavigationEnd, NavigationStart, ParamMap, Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { PublicService } from '../../components/services/public.service';
 import { FilterService } from '../../components/services/filter.service';
@@ -27,8 +27,10 @@ export class SideFilterComponent implements OnInit {
   public type_value:any=''
   filter_result:any=[]
   tabValue:any
-
+  searchSelection:any
   values:any=[]
+
+  public searchInputValue:any=''
   constructor(private public_service:PublicService ,private filter_service:FilterService ,private formBuilder:FormBuilder , private route:ActivatedRoute ,private router:Router) {
     // this.filter_result = [] ;
     this.categoryList();
@@ -41,7 +43,7 @@ export class SideFilterComponent implements OnInit {
     this.form = this.formBuilder.group({ 
         price_from:[null,Validators.required],
         price_to:[null,Validators.required],
-        is_promoted:[1,Validators.required],
+        is_promoted:[0,Validators.required],
         categories_ids: this.formBuilder.array(cats), 
         occasions_ids: this.formBuilder.array(occa), 
         ratings:this.formBuilder.array(rate),
@@ -65,14 +67,18 @@ export class SideFilterComponent implements OnInit {
             } ;
           }
         }
-        else {
-          this.tabValue='products'
-        }
+        // else {
+        //   this.tabValue='products'
+        // }
       }  
     });
 
     this.route.queryParams.subscribe((params:any) => {  
-       
+      if(Object.values(params)[1]) { // for search word
+        this.searchInputValue=Object.values(params)[1]
+        console.log("Search",this.searchInputValue)
+      }
+     
       if(Object.keys(params)[0]!='type'){  // (filter for) => category / occasion  
         this.values= Object.values(params).map((i) => Number(i));
         switch(Object.keys(params)[0]){ 
@@ -113,23 +119,25 @@ export class SideFilterComponent implements OnInit {
               price_from:null,
               price_to:null
             }) 
-            this.filterSellers({page:1 ,from_web:1})
+            this.filterSellers({page:1 ,from_web:1 , search_by_name: this.searchInputValue? this.searchInputValue:null})
             break ;
           };
           case 'best_products' : {
             this.type_field ='best_products' ;
+            this.searchSelection ='products';
             this.form.patchValue({
               is_promoted:null
             })
-            this.filterProductService({page:1, type:'products',from_web:1})
+            this.filterProductService({page:1, type:'products',from_web:1  , search_by_name: this.searchInputValue? this.searchInputValue:null})
             break ;
           };
           case 'best_services' : {
             this.type_field ='best_services' ;
+             this.searchSelection ='services'
             this.form.patchValue({
               is_promoted:null
             })
-            this.filterProductService({page:1, type:'services',from_web:1})
+            this.filterProductService({page:1, type:'services',from_web:1  , search_by_name: this.searchInputValue? this.searchInputValue:null})
             break ;
           }
         }
@@ -156,7 +164,7 @@ export class SideFilterComponent implements OnInit {
        this.filter_service.setRefreshResult(this.filter_result)  
       }
 
-    //  this.filter_service.setRefreshResult(this.filter_result)  
+     this.filter_service.setRefreshResult(this.filter_result)  
     //  console.log("topppp selller 222",this.filter_result)
     })
   }
@@ -227,19 +235,21 @@ export class SideFilterComponent implements OnInit {
   }
 
   applyForm() {
+   
     const selectedCategories= this.form.value.categories_ids.map((checked:any, i:any) => checked ? this.categories[i].id : null).filter((value:any) => value !== null);
     const selectedOccasions= this.form.value.occasions_ids.map((checked:any, i:any) => checked ? this.occasions[i].id : null).filter((value:any) => value !== null);
     const selectedRatings= this.form.value.ratings.map((checked:any, i:any) => checked ? this.rates[i]: null).filter((value:any) => value !== null);
     let sendForm = {
-      type:null,
+      categories_ids:selectedCategories, // don't change sendForm arrange we will send categories_ids first if it exists
+      occasions_ids:selectedOccasions,
+      ratings:selectedRatings,
       is_promoted:this.form.value.is_promoted,
       price_from : this.form.value.price_from ,
       price_to : this.form.value.price_to ,
-      categories_ids:selectedCategories,
-      occasions_ids:selectedOccasions,
-      ratings:selectedRatings,
+      type:null,
       page:1,
-      from_web:1
+      from_web:1,
+      search_by_name:this.searchInputValue?this.searchInputValue:null
     }
 
     // if(this.type_field=='occasion' || this.type_field=='best_products' || this.type_field=='best_services') {
@@ -248,25 +258,38 @@ export class SideFilterComponent implements OnInit {
     
     console.log("sendForm",sendForm)
     switch(this.type_field) {
-      case 'occasion' :  
-      case 'best_products' :
-      case 'best_services' :{
-        sendForm.type=this.tabValue 
+      case 'occasion' :  {
+        sendForm.type=this.tabValue  //get type from tabs
         this.filterProductService(sendForm) 
         break ;
       };
-      
+      case 'best_products' :
+      case 'best_services' :{
+          sendForm.type=this.searchSelection   //get type from select box
+          this.filterProductService(sendForm) 
+          this.router.navigate(['/filter']).then(()=>{
+            this.searchInputValue=null ;
+            this.public_service.setPublicSearchRefresh(true);
+          }) 
+          break ;
+      };
+       
       case 'category' :  
       case 'top_seller': {
+        this.router.navigate(['/filter']).then(()=>{
+          this.searchInputValue=null ;
+          this.public_service.setPublicSearchRefresh(true);
+        }) 
         this.filterSellers(sendForm) 
         break ;
       };
     }
- 
+   
     // this.form.reset()  ; sendForm={}
   }
 
   resetForm(){
+    this.public_service.setPublicSearchRefresh(true);
     this.form.reset();
     console.log(this.form.value)
   }

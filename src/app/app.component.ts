@@ -13,7 +13,9 @@ import { PublicService } from './components/services/public.service';
 export class AppComponent implements OnInit {
   data:any=[];
   title = 'lazo-website';
-  constructor(private public_service:PublicService) {}
+  constructor(private public_service:PublicService ) {  
+ 
+  }
   ngOnInit(): void {
     this.HomeData();
   }

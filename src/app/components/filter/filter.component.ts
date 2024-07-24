@@ -20,27 +20,31 @@ export class FilterComponent implements OnInit {
   public items:any =[]
  
   public showItems:boolean=false ;
- 
+  public result:any ;
+
   statusLabel:any;
   statusIndex:any;
-  count =  0; 
+  count = 0; 
   matTabGroup!: any;
   constructor(private filter_service:FilterService , private router:Router){
 
     this.filter_service.getRefreshTitle().subscribe((data:any)=>{
-      if(data.title=='top_seller' || data?.title=='best_products'|| data?.title=='best_services' || data?.title=='search_results') {
-       let new_title=data?.title.split('_')
+      this.result=data?.title ;
+      console.log("result",this.result)
+      if(this.result=='top_seller' || this.result=='best_products'|| this.result=='best_services' || this.result=='search_results') {
+       let new_title=this.result.split('_')
        this.address =new_title[0]+' '+new_title[1]
        this.sub_address='';
       }
       else {
-        this.address=data?.title ;
+        this.address=this.result;
         this.sub_address=data?.value ;
       }
      
     })
-
+    
     this.filter_service.getRefreshResult().subscribe((items:any)=>{
+      console.log("getRefreshResult" ,items)
       if(items && items.length!=0) {
         this.showItems=true
         this.items=items 
@@ -48,7 +52,7 @@ export class FilterComponent implements OnInit {
       else {
         this.showItems=false
       }
-     // console.log("getRefreshResult" ,items)
+    
     })
 
     if(sessionStorage.getItem('tab')){

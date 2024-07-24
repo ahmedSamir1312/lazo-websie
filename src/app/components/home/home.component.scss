@@ -12,19 +12,22 @@
         background-color: #E9EAEF;
         border :1px solid #E9EAEF;
         border-radius: 5px;
-        
+        display: flex;
+        justify-content: center;
+        padding: 10px;
        .details {
-            position: relative;
-            top:30% ;
-            @media (max-width: 768px) { top:10%; } 
+            // position: relative;
+            // top:30% ;
+            // @media (max-width: 768px) { top:10%; } 
+            align-self: center;
        }
     }
 
-   .occasion { 
-        .details { 
-            @media (max-width: 768px) { top:25%; } 
-        }
-    }
+//    .occasion { 
+//         .details { 
+//             // @media (max-width: 768px) { top:25%; } 
+//         }
+//     }
 
 }
  

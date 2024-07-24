@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { CategoryComponent } from '../category/category.component';
 import { ProductComponent } from '../../shared/product/product.component';
@@ -123,7 +123,11 @@ export class HomeComponent implements OnInit{
   product_arr:any=[];
   service_arr:any=[];
 
-  constructor(private public_service:PublicService) {}
+  constructor(private public_service:PublicService , private router:Router) { 
+   // this.router.events.subscribe((res:any)=>{
+      
+   // })
+    }
 
   ngOnInit(): void {
 

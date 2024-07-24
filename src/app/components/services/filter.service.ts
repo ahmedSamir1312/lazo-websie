@@ -33,7 +33,7 @@ export class FilterService {
       else if(Array.isArray(value) && value.length!=0) {
         for(let i=0 ; i<value.length ; i++)
         if(value[i]!='') {
-          formData.append( key+'['+i+']'  , value[i])
+          formData.append( key+'['+i+']' , value[i])
         }
       }
     }
@@ -49,7 +49,7 @@ export class FilterService {
       else if(Array.isArray(value) && value.length!=0) {
         for(let i=0 ; i<value.length ; i++)
         if(value[i]!='') {
-          formData.append( key+'['+i+']'  , value[i])
+         formData.append( key+'['+i+']' , value[i])
         }
       }
     }

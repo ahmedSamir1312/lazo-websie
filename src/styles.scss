@@ -3,6 +3,7 @@
 //     "node_modules/bootstrap-icons/font/bootstrap-icons.css",
 @import 'ngx-owl-carousel-o/lib/styles/scss/owl.carousel';
 @import 'ngx-owl-carousel-o/lib/styles/scss/owl.theme.default';
+@import "@ng-select/ng-select/themes/default.theme.css";
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
  
@@ -29,7 +30,7 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 
   .card {
     border-color: #E6E9EC;
-    border-radius:5px;
+    border-radius:10px;
   }
 
   .h-100 {
@@ -289,3 +290,71 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
     visibility: hidden ; 
   }
  
+
+  //////////////////////////////////////////////////
+  .ng-clear-wrapper {  //hide x button
+    display: none !important;
+  }
+
+  // .ng-select.ng-select-single .ng-select-container .ng-value-container .ng-input {  // disable input 
+  //   pointer-events: none;  
+  // }
+
+  .ng-select .ng-select-container .ng-value-container .ng-input>input {
+    display: none;
+  }
+
+
+  .ng-dropdown-panel .ng-dropdown-panel-items .ng-option { // style option alignment
+    text-align: left;
+  }
+
+  .ng-select.ng-select-single .ng-select-container {
+    background: #fce8ea;
+    border-color: #fce8ea;
+    color: #dc3545;
+ 
+  }
+
+  .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected, .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected.ng-option-marked  { // option select 
+    color: #dc3545;
+    background-color: #fce8ea;
+  }
+
+
+  .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-marked { // option hover 
+    
+    background-color: #d5d5d530;
+  //  color:gray;
+   
+  }
+
+  .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected .ng-option-label , .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected .ng-option-label, .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected.ng-option-marked .ng-option-label{
+    font-weight: 400;
+  }
+
+  .ng-dropdown-panel {
+    border: none ; 
+    border-top: 1px solid #E6E9EC !important;
+  }
+
+  .ng-select.ng-select-focused:not(.ng-select-opened) > .ng-select-container {
+    border-color: transparent;
+    box-shadow: none;
+  }
+ 
+  .ng-select .ng-arrow-wrapper .ng-arrow  , .ng-select .ng-arrow-wrapper:hover .ng-arrow  { 
+    filter: brightness(0) saturate(100%) invert(23%) sepia(45%) saturate(5931%) hue-rotate(341deg) brightness(88%) contrast(102%) !important;
+  }
+ 
+
+  .ng-select .ng-select-container .ng-value-container {
+    align-items: center;
+    padding-left: 15px;
+    padding-right: 15px;
+
+    @media (max-width: 768px) {
+      padding-left: 10px;
+      padding-right: 10px;
+    } 
+}

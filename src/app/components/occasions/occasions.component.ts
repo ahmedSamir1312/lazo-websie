@@ -30,7 +30,7 @@ export class OccasionsComponent implements OnInit {
   filterHomePage(occasion_name:any , occasion_id:any){
     this.filter_service.setRefreshTitle({title:'occasion',value:occasion_name })
     this.router.navigate(['/filter'], {queryParams: { 'occasion': occasion_id } });   
- 
+    this.public_service.setPublicSearchRefresh(true);
    }
 }
  
