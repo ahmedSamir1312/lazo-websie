@@ -11,10 +11,12 @@ import { FilterService } from '../../components/services/filter.service';
 import { LocalSearchPipe } from '../../pipes/local-search.pipe';
 import { FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
+
+import {MatInputModule} from '@angular/material/input';
 @Component({
   selector: 'app-topbar-filter',
   standalone: true,
-  imports: [ CommonModule ,FormsModule, HttpClientModule ,RouterModule,CollapseModule , MatMenuModule , MatIconModule ,NgSelectModule, LocalSearchPipe],
+  imports: [ CommonModule ,FormsModule, HttpClientModule ,RouterModule,CollapseModule , MatMenuModule , MatIconModule ,NgSelectModule, MatInputModule, LocalSearchPipe],
   templateUrl: './topbar-filter.component.html',
   styleUrl: './topbar-filter.component.scss'
 })
@@ -35,6 +37,8 @@ export class TopbarFilterComponent implements OnInit {
     //     this.searchText=' '
     //    }
     // });
+
+
     this.public_service.getPublicSearchRefresh().subscribe((res)=>{
       console.log("reset search",res)
       if(res) {
@@ -64,7 +68,7 @@ export class TopbarFilterComponent implements OnInit {
 
   filterTopbar(type:any , obj:any){
   // this.searchText='';
-  this.public_service.setPublicSearchRefresh(true);
+  //this.public_service.setPublicSearchRefresh(true);
     switch(type){
       case 'category' : {
        this.filter_service.setRefreshTitle({title:type,value:obj?.name})

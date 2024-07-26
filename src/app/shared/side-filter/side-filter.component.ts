@@ -67,9 +67,9 @@ export class SideFilterComponent implements OnInit {
             } ;
           }
         }
-        // else {
-        //   this.tabValue='products'
-        // }
+        else {
+          this.tabValue='products'
+        }
       }  
     });
 
@@ -84,12 +84,13 @@ export class SideFilterComponent implements OnInit {
         switch(Object.keys(params)[0]){ 
           case 'category': {
             this.type_field='category';
+            this.rolecategories=this.values
             this.form.patchValue({
               price_from:null,
               price_to:null
             }) 
             // there is no side filter for categories in case there is category queryParam
-            this.form.controls['categories_ids'].reset()
+            // this.form.controls['categories_ids'].reset()
             this.filterSellers({categories_ids:this.values ,from_web:1})
           break ;
           };
@@ -153,18 +154,30 @@ export class SideFilterComponent implements OnInit {
   filterSellers(form:any) {
     this.filter_service.filterTopSeller(form).subscribe((res:any)=>{
  
-     if(Object.keys(form)[0]=='categories_ids') {
-        this.filter_result=res?.data?.providers['data'] 
-        // this.filter_service.setRefreshResult(this.filter_result)
-        this.filter_service.setRefreshTitle({title:this.type_field , value:res?.data?.category_name}) // to show title after refresh  , this is not good way to get title backend should make separate api get name by id 
+    //  if(Object.keys(form)[0]=='categories_ids') {
+    //     this.filter_result=res?.data?.providers['data'] 
+    //     // this.filter_service.setRefreshResult(this.filter_result)
+    //     this.filter_service.setRefreshTitle({title:this.type_field , value:res?.data?.category_name}) // to show title after refresh  , this is not good way to get title backend should make separate api get name by id 
         
-      }
-     else {
-       this.filter_result=res?.data['data']
-       this.filter_service.setRefreshResult(this.filter_result)  
-      }
+    //   }
+    //  else {
+    //    this.filter_result=res?.data['data']
+    //    this.filter_service.setRefreshResult(this.filter_result)  
+    //   }
 
+     //this.filter_service.setRefreshResult(this.filter_result)  
+
+     if(res?.data?.providers=='undefined') {
+       this.filter_result=res?.data?.providers['data'] 
+      // this.filter_service.setRefreshResult(this.filter_result)
+      this.filter_service.setRefreshTitle({title:this.type_field , value:res?.data?.category_name}) // to show title after refresh  , this is not good way to get title backend should make separate api get name by id 
+      
+    }
+    else {
+     this.filter_result=res?.data['data']
      this.filter_service.setRefreshResult(this.filter_result)  
+    }
+
     //  console.log("topppp selller 222",this.filter_result)
     })
   }
@@ -267,19 +280,21 @@ export class SideFilterComponent implements OnInit {
       case 'best_services' :{
           sendForm.type=this.searchSelection   //get type from select box
           this.filterProductService(sendForm) 
-          this.router.navigate(['/filter']).then(()=>{
+        //  this.router.navigate(['/filter'])
+          //.then(()=>{
             this.searchInputValue=null ;
-            this.public_service.setPublicSearchRefresh(true);
-          }) 
-          break ;
+          //  this.public_service.setPublicSearchRefresh(true);
+        //  }) 
+         break ;
       };
        
       case 'category' :  
       case 'top_seller': {
-        this.router.navigate(['/filter']).then(()=>{
-          this.searchInputValue=null ;
-          this.public_service.setPublicSearchRefresh(true);
-        }) 
+      //  this.router.navigate(['/filter'])
+        //.then(()=>{
+         // this.searchInputValue=null ;
+       //   this.public_service.setPublicSearchRefresh(true);
+       // }) 
         this.filterSellers(sendForm) 
         break ;
       };
@@ -289,7 +304,7 @@ export class SideFilterComponent implements OnInit {
   }
 
   resetForm(){
-    this.public_service.setPublicSearchRefresh(true);
+  //  this.public_service.setPublicSearchRefresh(true);
     this.form.reset();
     console.log(this.form.value)
   }

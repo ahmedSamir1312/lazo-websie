@@ -3,7 +3,7 @@
         @for(banner of banners_arr ; track banner ) {
             <ng-template carouselSlide [id]="banner?.id">
                 <div class="banner">  
-                <img [src]="banner?.imagePath" [alt]="banner?.id" >
+                <img [src]="banner?.imagePath" [alt]="banner?.id" onerror="this.src='assets/main_banner.svg'">
                 </div>
             </ng-template> 
         }
