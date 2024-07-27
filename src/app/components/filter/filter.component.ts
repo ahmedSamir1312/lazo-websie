@@ -5,11 +5,12 @@ import { CommonModule } from '@angular/common';
 import { ProductComponent } from '../../shared/product/product.component';
 import { Router, RouterModule } from '@angular/router';
 import { MatTabsModule } from '@angular/material/tabs';
+import { TabsComponent } from '../tabs/tabs.component';
  
 @Component({
   selector: 'app-filter',
   standalone: true,
-  imports: [CommonModule,RouterModule ,SideFilterComponent ,ProductComponent ,MatTabsModule],
+  imports: [CommonModule,RouterModule ,SideFilterComponent ,ProductComponent ,TabsComponent,MatTabsModule],
   templateUrl: './filter.component.html', 
   styleUrl: './filter.component.scss',
   encapsulation: ViewEncapsulation.None
@@ -22,18 +23,17 @@ export class FilterComponent implements OnInit {
   public showItems:boolean=false ;
   public result:any ;
 
-  statusLabel:any;
-  statusIndex:any;
-  count = 0; 
-  matTabGroup!: any;
+  // statusLabel:any;
+  // statusIndex:any;
+  // count = 0; 
+  // matTabGroup!: any;
   constructor(private filter_service:FilterService , private router:Router){
 
     this.filter_service.getRefreshTitle().subscribe((data:any)=>{
       this.result=data?.title ;
-      console.log("result",this.result)
-      if(this.result=='top_seller' || this.result=='best_products'|| this.result=='best_services' || this.result=='search_results') {
+      if(this.result=='top_seller' || this.result=='best_products'|| this.result=='best_services' || this.result=='search_results' || this.result=='stores' || this.result=='products' ||  this.result=='services') {
        let new_title=this.result.split('_')
-       this.address =new_title[0]+' '+new_title[1]
+       this.address =new_title[0]+' '+(new_title[1]?new_title[1]:'')
        this.sub_address='';
       }
       else {
@@ -44,7 +44,7 @@ export class FilterComponent implements OnInit {
     })
     
     this.filter_service.getRefreshResult().subscribe((items:any)=>{
-      console.log("getRefreshResult" ,items)
+    //  console.log("getRefreshResult" ,items)
       if(items && items.length!=0) {
         this.showItems=true
         this.items=items 
@@ -55,9 +55,14 @@ export class FilterComponent implements OnInit {
     
     })
 
-    if(sessionStorage.getItem('tab')){
-      this.matTabGroup=sessionStorage.getItem('tab')?.toString()
-    }
+
+    // this.filter_service.getTabRefreshRefresh().subscribe((res:any)=>{ 
+    //    console.log(" this.tabValue",res)
+       
+    //    })
+    // if(sessionStorage.getItem('tab')){
+    //   this.matTabGroup=sessionStorage.getItem('tab')?.toString()
+    // }
 
   } 
 
@@ -65,11 +70,11 @@ export class FilterComponent implements OnInit {
      
   }
   
-  resetShowItem(event:any) {
-    this.count++;
-    this.statusLabel =(event.tab.textLabel).toLowerCase() 
-    this.statusIndex =event.index
-    sessionStorage.setItem("tab",this.statusIndex)
-    this.filter_service.setTabRefreshRefresh(this.statusLabel)
-  }
+  // resetShowItem(event:any) {
+  //   this.count++;
+  //   this.statusLabel =(event.tab.textLabel).toLowerCase() 
+  //   this.statusIndex =event.index
+  //   sessionStorage.setItem("tab",this.statusIndex)
+  //   this.filter_service.setTabRefreshRefresh(this.statusLabel)
+  // }
 } 

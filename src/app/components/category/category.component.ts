@@ -5,6 +5,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { Router, RouterModule } from '@angular/router';
 import { PublicService } from '../services/public.service';
 import { FilterService } from '../services/filter.service';
+import { TopService } from '../services/top.service';
  
 @Component({
   selector: 'app-category',
@@ -16,9 +17,17 @@ import { FilterService } from '../services/filter.service';
 })
 export class CategoryComponent implements OnInit {  
   categories:any=[];
-  constructor(private public_service:PublicService , private filter_service:FilterService , private router:Router) {}
+  searchText:any;
+  constructor(private public_service:PublicService , private filter_service:FilterService ,private top_service:TopService , private router:Router) {}
   ngOnInit(): void {
    this.categoryList();
+
+   this.top_service.getPublicSearchRefresh().subscribe((res:any)=>{
+   // console.log("Hommmmmmmmmmmmmmmmmme",res) 
+    if(res){
+      this.searchText=res
+    }
+   })
   }
 
   categoryList(){
@@ -31,9 +40,12 @@ export class CategoryComponent implements OnInit {
 
   filterHomePage(category_name:any , category_id:any){
     this.filter_service.setRefreshTitle({title:'category',value:category_name })
-    this.router.navigate(['/filter'], {queryParams: { 'category': category_id}});  
-    
-    this.public_service.setPublicSearchRefresh(true);
+    if(this.searchText) {
+      this.router.navigate(['/filter'], {queryParams: { 'category': category_id,search:this.searchText} });  
+    }else {
+      this.router.navigate(['/filter'], {queryParams: { 'category': category_id}});  
+      this.top_service.setPublicSearchRefresh(null);
+    }
    }
  
 }

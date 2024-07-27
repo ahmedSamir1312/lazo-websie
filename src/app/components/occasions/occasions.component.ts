@@ -5,6 +5,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { Router, RouterModule } from '@angular/router';
 import { PublicService } from '../services/public.service';
 import { FilterService } from '../services/filter.service';
+import { TopService } from '../services/top.service';
 
 @Component({
   selector: 'app-occasions',
@@ -15,7 +16,16 @@ import { FilterService } from '../services/filter.service';
 })
 export class OccasionsComponent implements OnInit {
   occasions:any=[];
-  constructor(private public_service:PublicService , private filter_service:FilterService , private router:Router) {}
+  searchText:any;
+  constructor(private public_service:PublicService , private filter_service:FilterService ,private top_service:TopService , private router:Router) {
+    this.top_service.getPublicSearchRefresh().subscribe((res:any)=>{
+     // console.log("Hommmmmmmmmmmmmmmmmme",res) 
+      if(res){
+        this.searchText=res
+      }
+     })
+  }
+
   ngOnInit(): void {
     this.occasionsList();
   }
@@ -28,9 +38,15 @@ export class OccasionsComponent implements OnInit {
   }
 
   filterHomePage(occasion_name:any , occasion_id:any){
+    console.log(this.searchText)
     this.filter_service.setRefreshTitle({title:'occasion',value:occasion_name })
-    this.router.navigate(['/filter'], {queryParams: { 'occasion': occasion_id } });   
-    this.public_service.setPublicSearchRefresh(true);
+  
+    if(this.searchText) {
+      this.router.navigate(['/filter'], {queryParams: { 'occasion': occasion_id ,search:this.searchText} });  
+    }else {
+      this.router.navigate(['/filter'], {queryParams: { 'occasion': occasion_id } });   
+      this.top_service.setPublicSearchRefresh(null);
+    }
    }
 }
  

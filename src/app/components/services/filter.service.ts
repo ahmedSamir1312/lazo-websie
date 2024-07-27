@@ -17,17 +17,23 @@ export class FilterService {
   public setRefreshResult(value: any):void { this.filterResultRefresh.next(value)} //send
 
 
+  private sideFilterRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
+  public getSideFilterRefresh(): Observable<any> { return this.sideFilterRefresh.asObservable()}  //recieve
+  public setSideFilterRefresh(value: any):void { this.sideFilterRefresh.next(value)} //send
+
     
   private tabRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
   public getTabRefreshRefresh(): Observable<any> { return this.tabRefresh.asObservable()}  //recieve
   public setTabRefreshRefresh(value: any):void { this.tabRefresh.next(value)} //send
+
+  
   constructor(private http:HttpClient) {}
 
 
   filterTopSeller(form:any){
     const formData:any = new FormData()
     for (const [key, value] of Object.entries(form)) {
-      if(value!=null&& !Array.isArray(value)) {
+      if((value!=null)&& !Array.isArray(value)) {
         formData.append(key,`${value}`)
       }
       else if(Array.isArray(value) && value.length!=0) {

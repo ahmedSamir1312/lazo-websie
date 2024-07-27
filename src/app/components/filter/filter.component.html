@@ -9,7 +9,6 @@
             @if(sub_address) {
               <span> - {{sub_address|titlecase}}</span>
             }
-           
           </a>
         }
       </h1>
@@ -19,14 +18,15 @@
     </div> 
    
     @if(address=='occasion') { 
-    <div class="container mb-5"> 
+      <app-tabs></app-tabs>
+    <!-- <div class="container mb-5"> 
       <div class="col-12">
         <mat-tab-group (selectedTabChange)="resetShowItem($event)" [(selectedIndex)]="matTabGroup">  
           <mat-tab label="Products"></mat-tab>
           <mat-tab label="Services"></mat-tab>
         </mat-tab-group>
       </div>
-    </div>
+    </div> -->
   }
    <!-- 
     no tabs in case of categories 

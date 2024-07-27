@@ -28,7 +28,7 @@
                 <ul class="collection row">
                   @for(occasion of occasions ; track occasion ){
                     <li class=" collection-item col-md-4" > 
-                      <a  (click)="filterTopbar('occasion',occasion)"> {{(occasion?.name_en || '') | titlecase}} <img src="assets/icons/down-arrow.svg" height="16px"> </a>
+                      <a  (click)="filterTopbar('occasion',occasion)">  {{(occasion?.name_en || '') | titlecase}} <img src="assets/icons/down-arrow.svg" height="16px"> </a>
                     </li>
                   } 
                 </ul>
@@ -44,12 +44,12 @@
 
           <div class="filter text-end">   
             <ng-select  [(ngModel)]="searchSelect" (change)="geySelectedValue($event)">    
-              <ng-option value="products"> Proucts </ng-option>   
-              <ng-option value="services"> Services </ng-option>  
-              <ng-option value="stores"> Stores </ng-option>  
+              @for(type of types ; track type) {
+               <ng-option [value]="type" [disabled]="type == 'categories' || type== 'occasions'"> {{type}} </ng-option>   
+              } 
             </ng-select>
           </div>
-        
+         
           <img class="icon" src="assets/icons/Search.svg" alt="search"> 
          
           <div (mouseleave)="cancelSearch=false" (mouseenter)="cancelSearch=true">  
@@ -57,7 +57,7 @@
             <!-- <input type="text" class="form-control" aria-label="Search" name="searchText" placeholder="Search" [(ngModel)]="searchText" (keyup.enter)="onChangeSearch(searchText)" [ngStyle]="{'border-bottom-left-radius': showResults== true ? '0px' : '5px' , 'border-bottom-right-radius': showResults== true ? '0px' : '5px' , 'border-bottom ': showResults== true ? '1px solid transparent' : '1px solid #E6E9EC'}" (focus)="showResults=true"  (blur)="(searchText==' ' || cancelSearch==false) ? showResults=false : showResults=true">  -->
             <mat-form-field class="example-form-field">
               <!-- <mat-label>Clearable input</mat-label> -->
-              <input matInput type="text" aria-label="Search" name="searchText" placeholder="Search" [(ngModel)]="searchText" (keyup.enter)="onChangeSearch(searchText)"  (focus)="showResults=true"  (blur)="(searchText==' ' || cancelSearch==false) ? showResults=false : showResults=true">
+              <input matInput type="text" aria-label="Search" autocomplete="off"  name="searchText" placeholder="Search" [(ngModel)]="searchText" (keyup.enter)="onChangeSearch(searchText)"  (focus)="showResults=true"  (blur)="(searchText==' ' || cancelSearch==false) ? showResults=false : showResults=true">
             </mat-form-field>
 
             <ul class="results_list"  [ngStyle]="{'visibility': showResults== true ? 'visible' : 'hidden'}" > 
