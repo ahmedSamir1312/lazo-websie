@@ -67,10 +67,27 @@ export class TopbarFilterComponent implements OnInit {
             }
             case 'best_services':
             case 'services': {
-              this.searchSelect='services';
-               break ;
+            this.searchSelect='services';
+            break ;
             }
           }
+          break ;
+        }
+
+        case 'web' : {
+          let storedWeb:any = sessionStorage.getItem('web');
+          if(storedWeb) {
+            let storedForm=JSON.parse(storedWeb)  
+            if(storedForm?.type) {
+              this.types=['products' ,'services' , 'stores' ];
+              this.searchSelect=storedForm?.type;
+            }
+            if(storedForm?.is_promoted) {
+              this.types=['products' ,'services' , 'stores' ];
+              this.searchSelect='stores';
+            }
+          }
+         
           break ;
         }
         default : {
@@ -78,12 +95,13 @@ export class TopbarFilterComponent implements OnInit {
          this.searchSelect = 'products' ;
         }
       }
-      
     })
   
     this.top_service.getPublicSearchRefresh().subscribe((res:any)=>{
       if(res) {
         this.searchText=res;
+      }else {
+        this.searchText='';
       }
     })
   }

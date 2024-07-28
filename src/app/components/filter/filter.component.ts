@@ -3,7 +3,7 @@ import { SideFilterComponent } from '../../shared/side-filter/side-filter.compon
 import { FilterService } from '../services/filter.service';
 import { CommonModule } from '@angular/common';
 import { ProductComponent } from '../../shared/product/product.component';
-import { Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatTabsModule } from '@angular/material/tabs';
 import { TabsComponent } from '../tabs/tabs.component';
  
@@ -19,7 +19,7 @@ export class FilterComponent implements OnInit {
   public address:any='';
   public sub_address:any='';
   public items:any =[]
- 
+  
   public showItems:boolean=false ;
   public result:any ;
 
@@ -27,13 +27,13 @@ export class FilterComponent implements OnInit {
   // statusIndex:any;
   // count = 0; 
   // matTabGroup!: any;
-  constructor(private filter_service:FilterService , private router:Router){
+  constructor(private filter_service:FilterService , private router:Router ,private route:ActivatedRoute){
 
     this.filter_service.getRefreshTitle().subscribe((data:any)=>{
       this.result=data?.title ;
-      if(this.result=='top_seller' || this.result=='best_products'|| this.result=='best_services' || this.result=='search_results' || this.result=='stores' || this.result=='products' ||  this.result=='services') {
+      if(this.result=='top_seller' || this.result=='best_products'|| this.result=='best_services' || this.result=='search_results' || this.result=='filter_result' || this.result=='stores' || this.result=='products' ||  this.result=='services') {
        let new_title=this.result.split('_')
-       this.address =new_title[0]+' '+(new_title[1]?new_title[1]:'')
+       this.address =new_title[0]+' '+(new_title[1] ? new_title[1] : '')
        this.sub_address='';
       }
       else {
@@ -54,16 +54,6 @@ export class FilterComponent implements OnInit {
       }
     
     })
-
-
-    // this.filter_service.getTabRefreshRefresh().subscribe((res:any)=>{ 
-    //    console.log(" this.tabValue",res)
-       
-    //    })
-    // if(sessionStorage.getItem('tab')){
-    //   this.matTabGroup=sessionStorage.getItem('tab')?.toString()
-    // }
-
   } 
 
   ngOnInit(): void {

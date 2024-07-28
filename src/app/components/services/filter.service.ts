@@ -30,36 +30,57 @@ export class FilterService {
   constructor(private http:HttpClient) {}
 
 
-  filterTopSeller(form:any){
-    const formData:any = new FormData()
-    for (const [key, value] of Object.entries(form)) {
-      if((value!=null)&& !Array.isArray(value)) {
-        formData.append(key,`${value}`)
-      }
-      else if(Array.isArray(value) && value.length!=0) {
-        for(let i=0 ; i<value.length ; i++)
-        if(value[i]!='') {
-          formData.append( key+'['+i+']' , value[i])
-        }
-      }
-    }
-     return this.http.post(`${environment.endpoint}/top-sellers/filter`,formData)
-  }
-
-  filterTopProductService(form:any){
+  filterTopSeller(form:any,store:any){
+    let storageForm:any ={}
     const formData:any = new FormData()
     for (const [key, value] of Object.entries(form)) {
       if(value!=null&& !Array.isArray(value)) {
         formData.append(key,`${value}`)
+        storageForm[key] = value
       }
       else if(Array.isArray(value) && value.length!=0) {
-        for(let i=0 ; i<value.length ; i++)
-        if(value[i]!='') {
-         formData.append( key+'['+i+']' , value[i])
+        for(let i=0 ; i<value.length ; i++){
+          if(value[i]!='') {
+            formData.append( key+'['+i+']' , value[i])
+            storageForm[key] = value
+          }
         }
       }
     }
-     return this.http.post(`${environment.endpoint}/top-products-services/filter`,formData)
-     
+
+    if(store=='web') {
+      sessionStorage.setItem('web',JSON.stringify(storageForm))
+    }
+    return this.http.post(`${environment.endpoint}/top-sellers/filter`,formData)
+    
+  }
+
+  filterTopProductService(form:any,store:any){
+    let storageForm:any ={}
+    const formData:any = new FormData()
+    for (const [key, value] of Object.entries(form)) {
+      if(value!=null&& !Array.isArray(value)) {
+        formData.append(key,`${value}`)
+        storageForm[key] = value
+      }
+      else if(Array.isArray(value) && value.length!=0) {
+        for(let i=0 ; i<value.length ; i++){
+          if(value[i]!='') {
+            storageForm[key] = value
+            formData.append( key+'['+i+']' , value[i])
+          }
+        }
+      }
+    }
+    
+
+    if(store=='web') {
+      sessionStorage.setItem('web',JSON.stringify(storageForm))
+    }
+   
+    return this.http.post(`${environment.endpoint}/top-products-services/filter`,formData)
+
+    
+    
   }
 }

@@ -20,14 +20,15 @@ export class CategoryComponent implements OnInit {
   searchText:any;
   constructor(private public_service:PublicService , private filter_service:FilterService ,private top_service:TopService , private router:Router) {}
   ngOnInit(): void {
+
    this.categoryList();
 
    this.top_service.getPublicSearchRefresh().subscribe((res:any)=>{
-   // console.log("Hommmmmmmmmmmmmmmmmme",res) 
     if(res){
       this.searchText=res
     }
    })
+
   }
 
   categoryList(){
@@ -42,10 +43,11 @@ export class CategoryComponent implements OnInit {
     this.filter_service.setRefreshTitle({title:'category',value:category_name })
     if(this.searchText) {
       this.router.navigate(['/filter'], {queryParams: { 'category': category_id,search:this.searchText} });  
-    }else {
+    }
+    else {
       this.router.navigate(['/filter'], {queryParams: { 'category': category_id}});  
       this.top_service.setPublicSearchRefresh(null);
     }
-   }
+  }
  
 }
