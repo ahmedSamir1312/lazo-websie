@@ -95,156 +95,167 @@ export class SideFilterComponent implements OnInit {
      
     this.route.queryParams.subscribe((params:any) => {  
      
-      this.values=Object.values(params)  
-      this.values=[Number(...this.values)]
-
-      ////////////////// search word ///////////////////
-
-      this.top_service.getPublicSearchRefresh().subscribe((res)=>{
-        if(res) {
-          this.searchInputValue=res;
-        }
-        else {
-          this.searchInputValue=null
-        }
-      }) 
-
-      if( Object.keys(params)[1] == 'search' && Object.values(params)[1]) {  // to get search input from params in case of reload
-        this.searchInputValue=Object.values(params)[1]
-        this.top_service.setPublicSearchRefresh(this.searchInputValue)
+      if(Object.keys(params).length==0) { //in case of no query params 
+        this.type_field='products'; 
+        this.filter_service.setRefreshTitle({title:'products',value:null})
+        this.filterProductService({page:1, type:'products',from_web:1},'')
       }
+
+      else {
+        this.values=Object.values(params)  
+        this.values=[Number(...this.values)]
+  
+        this.top_service.getPublicSearchRefresh().subscribe((res)=>{
+          if(res) {
+            this.searchInputValue=res;
+          }
+          else {
+            this.searchInputValue=null
+          }
+        }) 
+
+        if( Object.keys(params)[1] == 'search' && Object.values(params)[1]) {  // to get search input from params in case of reload
+          this.searchInputValue=Object.values(params)[1]
+          this.top_service.setPublicSearchRefresh(this.searchInputValue)
+        }
       
-     ////////////////// search word ///////////////////
-      if(Object.keys(params)[0]!='type'){ 
-        switch(Object.keys(params)[0]){ 
-          case 'category': {
-            this.searchSelection =null
-            this.type_field='category';
-            this.rolecategories=  this.values
-            this.form.patchValue({
-              price_from:null,
-              price_to:null
-            }) 
-            this.filterSellers({categories_ids:this.rolecategories ,from_web:1 , search_by_name:(this.searchInputValue?this.searchInputValue:null)} ,'')
-            break ;
-          };
-         
-          case 'occasion': {
-            this.searchSelection =null
-            this.form.controls['occasions_ids'].reset();
-            this.roleoccasions=[]
+        if(Object.keys(params)[0]!='type'){ 
 
-            this.form.patchValue({
-              is_promoted:null
-            })
-            this.type_field='occasion';
-            this.roleoccasions= this.values
-            this.filterProductService({occasions_ids:this.roleoccasions , type:this.tabValue,from_web:1  , search_by_name:(this.searchInputValue?this.searchInputValue:null)} ,'')
-            break ;
-          };
-         
-          case 'web': { 
-            let storedWeb:any = sessionStorage.getItem('web');
-            if(storedWeb) {
-              let storedForm=JSON.parse(storedWeb)  
-              this.type_field ='filter_result';
-              this.searchSelection = null; 
-              this.filter_service.setRefreshTitle({title:'filter_result', value:null})
-            
+          switch(Object.keys(params)[0]){ 
+
+            case 'category': {
+              this.searchSelection =null
+              this.type_field='category';
+              this.rolecategories=  this.values
               this.form.patchValue({
-                price_from : storedForm?.price_from|| null,
-                price_to : storedForm?.price_to|| null,
-                is_promoted: storedForm?.is_promoted,
+                price_from:null,
+                price_to:null
+              }) 
+              this.filterSellers({categories_ids:this.rolecategories ,from_web:1 , search_by_name:(this.searchInputValue?this.searchInputValue:null)} ,'')
+              break ;
+            };
+          
+            case 'occasion': {
+              this.searchSelection =null
+              this.form.controls['occasions_ids'].reset();
+              this.roleoccasions=[]
+
+              this.form.patchValue({
+                is_promoted:null
               })
+              this.type_field='occasion';
+              this.roleoccasions= this.values
+              this.filterProductService({occasions_ids:this.roleoccasions , type:this.tabValue,from_web:1  , search_by_name:(this.searchInputValue?this.searchInputValue:null)} ,'')
+              break ;
+            };
+          
+            case 'web': { 
+              let storedWeb:any = sessionStorage.getItem('web');
+              if(storedWeb) {
+                let storedForm=JSON.parse(storedWeb)  
+                this.type_field ='filter_result';
+                this.searchSelection = null; 
+                this.filter_service.setRefreshTitle({title:'filter_result', value:null})
+              
+                this.form.patchValue({
+                  price_from : storedForm?.price_from|| null,
+                  price_to : storedForm?.price_to|| null,
+                  is_promoted: storedForm?.is_promoted,
+                })
 
-             for (const [key, value] of Object.entries(storedForm)) {
-              switch( key ) {
-                case 'categories_ids' : {
-                  this.rolecategories= value ;
-                 break ;
-                }
-                case 'occasions_ids' : { 
-                  this.roleoccasions = value ;
-                 break ;
-                }
-                case 'ratings' : { 
-                  this.rolerates = value;
+              for (const [key, value] of Object.entries(storedForm)) {
+                switch( key ) {
+                  case 'categories_ids' : {
+                    this.rolecategories= value ;
                   break ;
-                }
+                  }
+                  case 'occasions_ids' : { 
+                    this.roleoccasions = value ;
+                  break ;
+                  }
+                  case 'ratings' : { 
+                    this.rolerates = value;
+                    break ;
+                  }
 
-                case 'type' : { 
-                 this.searchSelection = value;
-                //  this.tabValue = value;
-                 break ;
+                  case 'type' : { 
+                  this.searchSelection = value;
+                  //  this.tabValue = value;
+                  break ;
+                  }
+                  // case 'search_by_name' : { 
+                  //   this.top_service.setPublicSearchRefresh(value)
+                  // }
                 }
-                // case 'search_by_name' : { 
-                //   this.top_service.setPublicSearchRefresh(value)
-                // }
+                
+                }
               }
-               
-              }
+              break ;
             }
-            break ;
+
+          }
+
+          this.patchValue();
+        }
+
+        else { 
+
+          this.form.reset();
+
+          if(this.searchInputValue) {
+            this.filter_service.setRefreshTitle({title:'search_results' ,value:null})
+          }
+
+          else {
+            this.filter_service.setRefreshTitle({title:Object.values(params)[0],value:null})
+          }
+          
+          switch(Object.values(params)[0]) { 
+          
+            case 'top_seller' :
+            case 'stores' : {
+              this.searchSelection =null
+              // this.type_field = this.searchInputValue ? 'search_results': 'top_seller' ;
+              this.type_field = this.searchInputValue ? 'search_results': Object.values(params)[0] ;
+              // console.log("case store , sellers", Object.values(params)[0])
+              this.form.patchValue({
+                price_from:null,
+                price_to:null
+              }) 
+          
+              this.filterSellers({page:1 ,from_web:1 , search_by_name: this.searchInputValue? this.searchInputValue:null} ,'')
+              break ;
+            }; 
+          
+            case 'best_products' :
+            case 'products' : {
+              // this.type_field = this.searchInputValue ? 'search_results':'best_products' ;
+              this.type_field = this.searchInputValue ? 'search_results': Object.values(params)[0] ;
+              // console.log("case products , best_products", Object.values(params)[0])
+              this.searchSelection ='products';
+              this.form.patchValue({
+                is_promoted:null
+              })
+              this.filterProductService({page:1, type:'products',from_web:1  , search_by_name: this.searchInputValue? this.searchInputValue:null},'')
+              break ;
+            };
+          
+            case 'best_services' :
+            case 'services' :  {
+              this.type_field = this.searchInputValue  ? 'search_results': Object.values(params)[0] ;
+              // console.log("case services , best_services", Object.values(params)[0])
+              this.searchSelection ='services'
+              this.form.patchValue({
+                is_promoted:null
+              })
+              this.filterProductService({page:1, type:'services',from_web:1  , search_by_name: this.searchInputValue? this.searchInputValue:null},'')
+              break ;
+            }
           }
         }
 
-        this.patchValue();
       }
 
-      else { 
-
-        this.form.reset();
-
-        if(this.searchInputValue) {
-          this.filter_service.setRefreshTitle({title:'search_results' ,value:null})
-        }
-        else {
-          this.filter_service.setRefreshTitle({title:Object.values(params)[0],value:null})
-        }
-        
-        switch(Object.values(params)[0]) { 
-         
-          case 'top_seller' :
-          case 'stores' : {
-            this.searchSelection =null
-            // this.type_field = this.searchInputValue ? 'search_results': 'top_seller' ;
-            this.type_field = this.searchInputValue ? 'search_results': Object.values(params)[0] ;
-            // console.log("case store , sellers", Object.values(params)[0])
-            this.form.patchValue({
-              price_from:null,
-              price_to:null
-            }) 
-        
-            this.filterSellers({page:1 ,from_web:1 , search_by_name: this.searchInputValue? this.searchInputValue:null} ,'')
-            break ;
-          }; 
-        
-          case 'best_products' :
-          case 'products' : {
-            // this.type_field = this.searchInputValue ? 'search_results':'best_products' ;
-            this.type_field = this.searchInputValue ? 'search_results': Object.values(params)[0] ;
-            // console.log("case products , best_products", Object.values(params)[0])
-            this.searchSelection ='products';
-            this.form.patchValue({
-              is_promoted:null
-            })
-            this.filterProductService({page:1, type:'products',from_web:1  , search_by_name: this.searchInputValue? this.searchInputValue:null},'')
-            break ;
-          };
-         
-          case 'best_services' :
-          case 'services' :  {
-            this.type_field = this.searchInputValue  ? 'search_results': Object.values(params)[0] ;
-            // console.log("case services , best_services", Object.values(params)[0])
-             this.searchSelection ='services'
-            this.form.patchValue({
-              is_promoted:null
-            })
-            this.filterProductService({page:1, type:'services',from_web:1  , search_by_name: this.searchInputValue? this.searchInputValue:null},'')
-            break ;
-          }
-        }
-      }
     });
   } 
  

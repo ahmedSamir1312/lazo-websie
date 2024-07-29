@@ -112,8 +112,7 @@ export class TopbarFilterComponent implements OnInit {
     this.filterList();
   }
 
-  ///////////////////////// Mega Menu Filter ///////////////////////////////
-
+ 
   filterList(){
     this.public_service.homeCategories.pipe(map((response:any)=>response)).subscribe((categories:any)=>{
       this.categories=categories;
@@ -164,7 +163,8 @@ export class TopbarFilterComponent implements OnInit {
   }
 
   onChangeSearch(value:any){
-   
+    this.setHistory(this.searchText);
+
     this.searchArr = this.results.filter((val:any) => {
       val.toLowerCase().includes(value)
     })
@@ -182,71 +182,65 @@ export class TopbarFilterComponent implements OnInit {
 
     switch(this.searchSelect) {
 
-        case 'products' : {
-          if(this.searchText) {
-            this.router.navigate(['/filter'], {queryParams: { type:'products',search:this.searchText}}); //best_products
-          }
-          else {
-            this.top_service.setPublicSearchRefresh(null);
-            this.router.navigate(['/filter'], {queryParams: { type:'products'} });  
-          }
-          break ;
+      case 'products' : {
+        if(this.searchText) {
+          this.router.navigate(['/filter'], {queryParams: { type:'products',search:this.searchText}}); //best_products
         }
+        else {
+          this.top_service.setPublicSearchRefresh(null);
+          this.router.navigate(['/filter'], {queryParams: { type:'products'} });  
+        }
+        break ;
+      }
+    
+      case 'services' : {
+        if(this.searchText) {
+          this.router.navigate(['/filter'], {queryParams: { type:'services',search:this.searchText}}); //best_services
+        }
+        else {
+          this.top_service.setPublicSearchRefresh(null);
+          this.router.navigate(['/filter'], {queryParams: { type:'services'} });  
+        }
+        break ;
+      }
+
+      case 'stores' : {
+  
+        if(this.searchText) {
+          this.router.navigate(['/filter'], {queryParams: { type:'stores',search:this.searchText}}); //top_seller
+        }
+        else {
+          this.top_service.setPublicSearchRefresh(null);
+          this.router.navigate(['/filter'], {queryParams: { type:'stores'}});    
+        }
+        break ;
+      } 
+  
+      // case 'categories' : {
+  
+      //   if(this.searchText) {
+      //    this.router.navigate(['/filter'], {queryParams: { category:this.selectedValue,search:this.searchText}}); 
+      //   }else {
+      //     this.top_service.setPublicSearchRefresh(null);
+      //     this.router.navigate(['/filter'], {queryParams: { category:this.selectedValue}});    
+      //   }
       
-        case 'services' : {
-          if(this.searchText) {
-            this.router.navigate(['/filter'], {queryParams: { type:'services',search:this.searchText}}); //best_services
-          }
-          else {
-            this.top_service.setPublicSearchRefresh(null);
-            this.router.navigate(['/filter'], {queryParams: { type:'services'} });  
-          }
-          break ;
-        }
+      //   break ;
+      // } 
+
+      // case 'occasions' : {
   
-        case 'stores' : {
-    
-          if(this.searchText) {
-            this.router.navigate(['/filter'], {queryParams: { type:'stores',search:this.searchText}}); //top_seller
-          }
-          else {
-            this.top_service.setPublicSearchRefresh(null);
-            this.router.navigate(['/filter'], {queryParams: { type:'stores'}});    
-          }
-          break ;
-        } 
-   
-        // case 'categories' : {
-    
-        //   if(this.searchText) {
-        //    this.router.navigate(['/filter'], {queryParams: { category:this.selectedValue,search:this.searchText}}); 
-        //   }else {
-        //     this.top_service.setPublicSearchRefresh(null);
-        //     this.router.navigate(['/filter'], {queryParams: { category:this.selectedValue}});    
-        //   }
-       
-        //   break ;
-        // } 
-  
-        // case 'occasions' : {
-    
-        //   if(this.searchText) {
-        //    this.router.navigate(['/filter'], {queryParams: { occasion:this.selectedValue,search:this.searchText}}); 
-        //   }else {
-        //     this.top_service.setPublicSearchRefresh(null);
-        //     this.router.navigate(['/filter'], {queryParams: { occasion:this.selectedValue}});    
-        //   }
-       
-        //   break ;
-        // } 
-       
+      //   if(this.searchText) {
+      //    this.router.navigate(['/filter'], {queryParams: { occasion:this.selectedValue,search:this.searchText}}); 
+      //   }else {
+      //     this.top_service.setPublicSearchRefresh(null);
+      //     this.router.navigate(['/filter'], {queryParams: { occasion:this.selectedValue}});    
+      //   }
+      
+      //   break ;
+      // } 
+      
     }
-   
-
-    ///////////////////History////////////////////////
-
-      this.setHistory(this.searchText) 
-
  
   }
 
@@ -279,18 +273,19 @@ export class TopbarFilterComponent implements OnInit {
       this.showResults=true;
       this.showHistoryList=true;
     }
+
     else if (this.searchText=='') {
-      console.log("empty")
+     // console.log("empty")
       this.showResults=false;
       this.showHistoryList=false;
-      this.top_service.setPublicSearchRefresh(null) 
-      this.router.navigate(['/filter'], {queryParams: { type:this.selectedValue} }); 
+      // this.top_service.setPublicSearchRefresh(null) 
+     // this.router.navigate(['/filter'], {queryParams: { type:this.selectedValue} }); 
     }
+
     else {
       this.showResults=false;
       this.showHistoryList=false;
     }
-
     // console.log("results",this.results)
   }
 
