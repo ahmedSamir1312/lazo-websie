@@ -43,7 +43,7 @@
         <div class="form-group">
 
           <div class="filter text-end">   
-            <ng-select  [(ngModel)]="searchSelect" (change)="geySelectedValue($event)">    
+            <ng-select  [(ngModel)]="searchSelect" (change)="searchInputFilterValue($event) ; onChangeSearch(searchText)">    
               @for(type of types ; track type) {
                <ng-option [value]="type" [disabled]="type == 'categories' || type== 'occasions'"> {{type}} </ng-option>   
               } 
@@ -52,28 +52,38 @@
          
           <img class="icon" src="assets/icons/Search.svg" alt="search"> 
          
-          <div (mouseleave)="cancelSearch=false" (mouseenter)="cancelSearch=true">  
+          <div (mouseleave)="showHistoryList=false" (mouseenter)="showHistoryList=true && results.length!=0">  
 
-            <!-- <input type="text" class="form-control" aria-label="Search" name="searchText" placeholder="Search" [(ngModel)]="searchText" (keyup.enter)="onChangeSearch(searchText)" [ngStyle]="{'border-bottom-left-radius': showResults== true ? '0px' : '5px' , 'border-bottom-right-radius': showResults== true ? '0px' : '5px' , 'border-bottom ': showResults== true ? '1px solid transparent' : '1px solid #E6E9EC'}" (focus)="showResults=true"  (blur)="(searchText==' ' || cancelSearch==false) ? showResults=false : showResults=true">  -->
+            <!-- <input type="text" class="form-control" aria-label="Search" name="searchText" placeholder="Search" [(ngModel)]="searchText" (keyup.enter)="onChangeSearch(searchText)" [ngStyle]="{'border-bottom-left-radius': showResults== true ? '0px' : '5px' , 'border-bottom-right-radius': showResults== true ? '0px' : '5px' , 'border-bottom ': showResults== true ? '1px solid transparent' : '1px solid #E6E9EC'}" (focus)="showResults=true"  (blur)="(searchText==' ' || showHistoryList==false) ? showResults=false : showResults=true">  -->
             <mat-form-field class="example-form-field">
-              <!-- <mat-label>Clearable input</mat-label> -->
-              <input matInput type="text" aria-label="Search" autocomplete="off"  name="searchText" placeholder="Search" [(ngModel)]="searchText" (keyup.enter)="onChangeSearch(searchText)"  (focus)="showResults=true"  (blur)="(searchText==' ' || cancelSearch==false) ? showResults=false : showResults=true">
+              <input matInput type="text" aria-label="Search" autocomplete="off"  name="searchText" placeholder="Search" 
+              [(ngModel)]="searchText"
+              (keyup.enter)="onChangeSearch(searchText)" 
+              (keyup)="getHistory(searchText)"
+              (focus)="getHistory(searchText) "
+              (blur)="  (searchText==' ' || showHistoryList==false) ? showResults=false : showResults=true" 
+              > 
+            
+              <!-- 
+              (keyup)="getHistory() ; setHistory(searchText) ; (searchText==' ' || showHistoryList==false || (results.length==0)) ? showResults=false : showResults=true"
+              (focus)="setHistory(searchText) ; (results.length!=0) ? showResults=true : showResults=false " 
+              (blur)="setHistory(searchText) ; (searchText==' ' || showHistoryList==false) ? showResults=false : showResults=true" 
+              -->
+           
             </mat-form-field>
 
-            <ul class="results_list"  [ngStyle]="{'visibility': showResults== true ? 'visible' : 'hidden'}" > 
+            <ul class="results_list"  [ngStyle]="{'visibility': (showResults== true) ? 'visible' : 'hidden'}" > 
               <li> <span> {{'Your recent searches'|titlecase}}</span> <a class="text-danger" (click)="clearHistory()" class="text-danger float-end"> Clear all </a> </li>
               @for(result of results|search:searchText ;track result) {
-            
-                <li (click)="getHistoryValue(result)" [ngStyle]="{'pointer-events': result== 'no result found' ? 'none' : 'auto' , 'color': result== 'no result found' ? '#8088A4' : '#000' }"> 
+                <li (click)=" showResults=false; showHistoryList=false; searchText=result ; onChangeSearch(searchText) " 
+                   [ngStyle]="{'pointer-events': result== 'no result found' ? 'none' : 'auto' , 'color': result== 'no result found' ? '#8088A4' : '#000' }"> 
                   <a> {{result |titlecase}} </a> 
                 </li>
               }
             </ul>
           </div>
-
         </div>
      </div>
-    
     </div>    
   </div>
 </div>

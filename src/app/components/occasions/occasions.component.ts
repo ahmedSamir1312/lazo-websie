@@ -41,12 +41,12 @@ export class OccasionsComponent implements OnInit {
     console.log(this.searchText)
     this.filter_service.setRefreshTitle({title:'occasion',value:occasion_name })
   
-    if(this.searchText) {
-      this.router.navigate(['/filter'], {queryParams: { 'occasion': occasion_id ,search:this.searchText} });  
-    }else {
+    // if(this.searchText) {
+    //   this.router.navigate(['/filter'], {queryParams: { 'occasion': occasion_id ,search:this.searchText} });  
+    // }else {
       this.router.navigate(['/filter'], {queryParams: { 'occasion': occasion_id } });   
       this.top_service.setPublicSearchRefresh(null);
-    }
+    //}
    }
 }
  

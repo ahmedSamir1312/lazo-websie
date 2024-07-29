@@ -41,13 +41,13 @@ export class CategoryComponent implements OnInit {
 
   filterHomePage(category_name:any , category_id:any){
     this.filter_service.setRefreshTitle({title:'category',value:category_name })
-    if(this.searchText) {
-      this.router.navigate(['/filter'], {queryParams: { 'category': category_id,search:this.searchText} });  
-    }
-    else {
+    // if(this.searchText) {
+    //   this.router.navigate(['/filter'], {queryParams: { 'category': category_id,search:this.searchText} });  
+    // }
+    // else {
       this.router.navigate(['/filter'], {queryParams: { 'category': category_id}});  
       this.top_service.setPublicSearchRefresh(null);
-    }
+   // }
   }
  
 }

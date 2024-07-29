@@ -11,9 +11,9 @@ import { FilterService } from '../../components/services/filter.service';
 import { LocalSearchPipe } from '../../pipes/local-search.pipe';
 import { FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
-
-import {MatInputModule} from '@angular/material/input';
+import { MatInputModule } from '@angular/material/input';
 import { TopService } from '../../components/services/top.service';
+
 @Component({
   selector: 'app-topbar-filter',
   standalone: true,
@@ -22,35 +22,37 @@ import { TopService } from '../../components/services/top.service';
   styleUrl: './topbar-filter.component.scss'
 })
 export class TopbarFilterComponent implements OnInit {
- @ViewChild('search',{static:false}) search!:ElementRef;
-  categories:any=[];
-  occasions:any=[]
-  showResults:boolean=false;
-  public results:any=['result one' , 'result two' , 'result three']
-  types:any=['products' ,'services' , 'stores']
-  searchSelect:any="products"
-  searchText:any='';
-  searchArr:any=[];
-  cancelSearch!:boolean;
-  constructor(private public_service:PublicService , private filter_service:FilterService , private top_service:TopService  , private route:ActivatedRoute , private router:Router ,private location: LocationStrategy) {
- 
-    // this.filter_service.getSideFilterRefresh().subscribe((res:any)=>{
-    //   console.log("sideForm ",res)
-    // })
+  @ViewChild('search',{static:false}) search!:ElementRef;
 
+  public categories:any=[];
+  public occasions:any=[]
+
+  public types:any=['products' ,'services' , 'stores']
+  public searchSelect:any="products"
+  public selectedValue:any;
+
+  public searchText:any='';
+  public searchArr:any=[];
+  public showHistoryList!:boolean;
+
+  public showResults:boolean=false;
+  public results:any= [] //['result one' , 'result two' , 'result three']
+
+  constructor(private public_service:PublicService , private filter_service:FilterService , private top_service:TopService  , private route:ActivatedRoute , private router:Router ,private location: LocationStrategy) {
+   
     this.route.queryParams.subscribe((params:any) => {  
       this.selectedValue =Object.values(params)[0]
       switch(Object.keys(params)[0]) {
-        case 'category' : {
-          this.types=['products' ,'services' , 'stores' ,'categories'];
-          this.searchSelect='categories';
-          break ;
-        } ;
-        case 'occasion' : {
-          this.types=['products' ,'services' , 'stores' ,'occasions'];
-          this.searchSelect='occasions';
-          break ;
-        }
+        // case 'category' : {
+        //   this.types=['products' ,'services' , 'stores' ,'categories'];
+        //   this.searchSelect='categories';
+        //   break ;
+        // } ;
+        // case 'occasion' : {
+        //   this.types=['products' ,'services' , 'stores' ,'occasions'];
+        //   this.searchSelect='occasions';
+        //   break ;
+        // }
         case 'type' : {
           this.types=['products' ,'services' , 'stores' ];
           let type=Object.values(params)[0]
@@ -79,11 +81,11 @@ export class TopbarFilterComponent implements OnInit {
           if(storedWeb) {
             let storedForm=JSON.parse(storedWeb)  
             if(storedForm?.type) {
-              this.types=['products' ,'services' , 'stores' ];
+             // this.types=['products' ,'services' , 'stores' ];
               this.searchSelect=storedForm?.type;
             }
             if(storedForm?.is_promoted) {
-              this.types=['products' ,'services' , 'stores' ];
+            //  this.types=['products' ,'services' , 'stores' ];
               this.searchSelect='stores';
             }
           }
@@ -91,7 +93,7 @@ export class TopbarFilterComponent implements OnInit {
           break ;
         }
         default : {
-         this.types=['products' ,'services' , 'stores'];
+        //  this.types=['products' ,'services' , 'stores'];
          this.searchSelect = 'products' ;
         }
       }
@@ -125,46 +127,54 @@ export class TopbarFilterComponent implements OnInit {
   
   }
  
-  public selectedValue:any;
   filterTopbar(type:any , obj:any){
     this.selectedValue=obj?.id
     this.filter_service.setRefreshTitle({title:type,value:obj?.name})
     this.filter_service.setSideFilterRefresh({title:type,value:obj?.name})
     switch(type){
       case 'category' : {
-        if(this.searchText) {
-          this.router.navigate(['/filter'], {queryParams: { category:obj?.id,search:this.searchText}}); 
-          return ;
-        }
-        else {
-          this.router.navigate(['/filter'], {queryParams: { category:obj?.id} });  
-        }
+        // if(this.searchText) {
+        //   this.router.navigate(['/filter'], {queryParams: { category:obj?.id,search:this.searchText}}); 
+        //   return ;
+        // }
+       // else {
+        this.top_service.setPublicSearchRefresh(null)
+        this.router.navigate(['/filter'], {queryParams: { category:obj?.id} });  
+           
+     //   }
         break ;
       }
       case 'occasion' : {
-        if(this.searchText) {
-          this.router.navigate(['/filter'], {queryParams: { occasion: obj?.id,search:this.searchText}}); 
-          return ;
-        }
-        else {
+        // if(this.searchText) {
+        //   this.router.navigate(['/filter'], {queryParams: { occasion: obj?.id,search:this.searchText}}); 
+        //   return ;
+        // }
+        // else {
+          this.top_service.setPublicSearchRefresh(null)
           this.router.navigate(['/filter'], {queryParams: { occasion: obj?.id} });  
-        }
+        // }
         break ;
       }
        
     }
   }
- 
+  
+  searchInputFilterValue(event:any) {
+    this.searchSelect=event
+  }
+
   onChangeSearch(value:any){
+   
     this.searchArr = this.results.filter((val:any) => {
       val.toLowerCase().includes(value)
     })
    
-    if(value==' ') {
-      this.showResults=false;
+    if(value==" ") {
+      // this.showResults=false;
       this.searchText=''
-      this.top_service.setPublicSearchRefresh('')
+      this.top_service.setPublicSearchRefresh(null)
     }
+
     else {
       this.searchText=value
       this.top_service.setPublicSearchRefresh(value)
@@ -172,100 +182,122 @@ export class TopbarFilterComponent implements OnInit {
 
     switch(this.searchSelect) {
 
-      case 'products' : {
-        if(this.searchText) {
-          this.router.navigate(['/filter'], {queryParams: { type:'products',search:this.searchText}}); //best_products
-        }else {
-          this.top_service.setPublicSearchRefresh(null);
-          this.router.navigate(['/filter'], {queryParams: { type:'products'} });  
+        case 'products' : {
+          if(this.searchText) {
+            this.router.navigate(['/filter'], {queryParams: { type:'products',search:this.searchText}}); //best_products
+          }
+          else {
+            this.top_service.setPublicSearchRefresh(null);
+            this.router.navigate(['/filter'], {queryParams: { type:'products'} });  
+          }
+          break ;
         }
-        break ;
-      }
+      
+        case 'services' : {
+          if(this.searchText) {
+            this.router.navigate(['/filter'], {queryParams: { type:'services',search:this.searchText}}); //best_services
+          }
+          else {
+            this.top_service.setPublicSearchRefresh(null);
+            this.router.navigate(['/filter'], {queryParams: { type:'services'} });  
+          }
+          break ;
+        }
+  
+        case 'stores' : {
     
-      case 'services' : {
-        if(this.searchText) {
-          this.router.navigate(['/filter'], {queryParams: { type:'services',search:this.searchText}}); //best_services
-        }else {
-          this.top_service.setPublicSearchRefresh(null);
-          this.router.navigate(['/filter'], {queryParams: { type:'services'} });  
-        }
-        break ;
-      }
-
-      case 'stores' : {
+          if(this.searchText) {
+            this.router.navigate(['/filter'], {queryParams: { type:'stores',search:this.searchText}}); //top_seller
+          }
+          else {
+            this.top_service.setPublicSearchRefresh(null);
+            this.router.navigate(['/filter'], {queryParams: { type:'stores'}});    
+          }
+          break ;
+        } 
+   
+        // case 'categories' : {
+    
+        //   if(this.searchText) {
+        //    this.router.navigate(['/filter'], {queryParams: { category:this.selectedValue,search:this.searchText}}); 
+        //   }else {
+        //     this.top_service.setPublicSearchRefresh(null);
+        //     this.router.navigate(['/filter'], {queryParams: { category:this.selectedValue}});    
+        //   }
+       
+        //   break ;
+        // } 
   
-        if(this.searchText) {
-          this.router.navigate(['/filter'], {queryParams: { type:'stores',search:this.searchText}}); //top_seller
-        }else {
-          this.top_service.setPublicSearchRefresh(null);
-          this.router.navigate(['/filter'], {queryParams: { type:'stores'}});    
-        }
-        break ;
-      } 
-
-      case 'categories' : {
-  
-        if(this.searchText) {
-         this.router.navigate(['/filter'], {queryParams: { category:this.selectedValue,search:this.searchText}}); 
-        }else {
-          this.top_service.setPublicSearchRefresh(null);
-          this.router.navigate(['/filter'], {queryParams: { category:this.selectedValue}});    
-        }
-     
-        break ;
-      } 
-
-      case 'occasions' : {
-  
-        if(this.searchText) {
-         this.router.navigate(['/filter'], {queryParams: { occasion:this.selectedValue,search:this.searchText}}); 
-        }else {
-          this.top_service.setPublicSearchRefresh(null);
-          this.router.navigate(['/filter'], {queryParams: { occasion:this.selectedValue}});    
-        }
-     
-        break ;
-      } 
-     
+        // case 'occasions' : {
+    
+        //   if(this.searchText) {
+        //    this.router.navigate(['/filter'], {queryParams: { occasion:this.selectedValue,search:this.searchText}}); 
+        //   }else {
+        //     this.top_service.setPublicSearchRefresh(null);
+        //     this.router.navigate(['/filter'], {queryParams: { occasion:this.selectedValue}});    
+        //   }
+       
+        //   break ;
+        // } 
+       
     }
+   
+
+    ///////////////////History////////////////////////
+
+      this.setHistory(this.searchText) 
+
  
   }
 
-  getHistoryValue(text:any) {
-    this.searchText=text
-    this.showResults=false;
-   // console.log("text",text)
+  setHistory(value:any) {
+    let parse_history:any =[];
+    let stored_history:any =localStorage.getItem('history') ;
+    if(stored_history) { // array exists in browser
+      parse_history =JSON.parse(stored_history)
+      if(parse_history.length!=0 && parse_history.length<3 && value!='' && (!parse_history.includes(value))) {
+        parse_history.push(value)
+        localStorage.setItem('history',JSON.stringify(parse_history)) 
+      }
+    }
+    else {
+      if(value!='') {  
+        parse_history.push(value) 
+        localStorage.setItem('history',JSON.stringify(parse_history))
+      }   
+    }
+  }
+
+  getHistory(value:any) {
+    let history_pipe =sessionStorage.getItem('history_pipe')
+    let stored_history:any =localStorage.getItem('history') ;
+    if(stored_history) { 
+      this.results=JSON.parse(stored_history)
+    }
+   
+    if((this.results.length!=0  && this.searchText!='') && (this.results[this.results.length-1] != this.searchText) && history_pipe && history_pipe !='false') {
+      this.showResults=true;
+      this.showHistoryList=true;
+    }
+    else if (this.searchText=='') {
+      console.log("empty")
+      this.showResults=false;
+      this.showHistoryList=false;
+      this.top_service.setPublicSearchRefresh(null) 
+      this.router.navigate(['/filter'], {queryParams: { type:this.selectedValue} }); 
+    }
+    else {
+      this.showResults=false;
+      this.showHistoryList=false;
+    }
+
+    // console.log("results",this.results)
   }
 
   clearHistory(){
-    alert('clearHistory')
+    localStorage.removeItem('history')
+    sessionStorage.removeItem('history_pipe')
+    this.results=[]
   }
 
-  geySelectedValue(event:any) {
-    this.searchSelect=event
-    console.log("dsdasdasd")
-  }
-
- 
-  SearchFilter() {
-   
-    switch(this.searchSelect) {
-      case 'products' : {
-        this.router.navigate(['/filter'], {queryParams: { type:'best_products'} }); 
-        break ;
-      };
-      case 'services' : {
-        this.router.navigate(['/filter'], {queryParams: { type:'best_services'} });  
-        break ;
-      }
-      case 'stores' : {
-        this.router.navigate(['/filter'], {queryParams: { type:'top_seller'} });  
-        break ;
-      }
-      
-    }
- 
-    this.filter_service.setRefreshTitle({title:'search_results',value:null}) 
- 
-  }
 }

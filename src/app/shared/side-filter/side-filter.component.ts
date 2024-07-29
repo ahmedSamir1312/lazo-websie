@@ -154,7 +154,7 @@ export class SideFilterComponent implements OnInit {
               this.form.patchValue({
                 price_from : storedForm?.price_from|| null,
                 price_to : storedForm?.price_to|| null,
-                is_promoted: storedForm?.is_promoted|| null,
+                is_promoted: storedForm?.is_promoted,
               })
 
              for (const [key, value] of Object.entries(storedForm)) {
@@ -189,7 +189,6 @@ export class SideFilterComponent implements OnInit {
         }
 
         this.patchValue();
-        // console.log("formmmm22",this.form.value)
       }
 
       else { 
@@ -210,7 +209,7 @@ export class SideFilterComponent implements OnInit {
             this.searchSelection =null
             // this.type_field = this.searchInputValue ? 'search_results': 'top_seller' ;
             this.type_field = this.searchInputValue ? 'search_results': Object.values(params)[0] ;
-            console.log("case store , sellers", Object.values(params)[0])
+            // console.log("case store , sellers", Object.values(params)[0])
             this.form.patchValue({
               price_from:null,
               price_to:null
@@ -224,7 +223,7 @@ export class SideFilterComponent implements OnInit {
           case 'products' : {
             // this.type_field = this.searchInputValue ? 'search_results':'best_products' ;
             this.type_field = this.searchInputValue ? 'search_results': Object.values(params)[0] ;
-            console.log("case products , best_products", Object.values(params)[0])
+            // console.log("case products , best_products", Object.values(params)[0])
             this.searchSelection ='products';
             this.form.patchValue({
               is_promoted:null
@@ -252,7 +251,6 @@ export class SideFilterComponent implements OnInit {
  
   ngOnInit(): void {
   }
- 
 
   filterSellers(form:any ,storeForm:any) {
     this.filter_service.filterTopSeller(form,storeForm).subscribe((res:any)=>{
@@ -436,7 +434,7 @@ export class SideFilterComponent implements OnInit {
     }
     this.filter_service.setRefreshTitle({title:'filter_result', value:null})
     
-    console.log("sendForm",this.sendForm)
+    //  console.log("sendForm",this.sendForm)
   
   }
 
@@ -453,22 +451,20 @@ export class SideFilterComponent implements OnInit {
       let storedForm=JSON.parse(storedWeb)  
 
       if(storedForm?.is_promoted) {
-       this.router.navigate(['/filter'], {queryParams: { type:'stores' } }).then(()=>{
-       // this.filterSellers(this.sendForm,'') ;
-        sessionStorage.removeItem('web');
-       }) 
-       
+       this.router.navigate(['/filter'], {queryParams: { type:'stores' } }) 
+       sessionStorage.removeItem('web');
       }
       else {
         if(storedForm?.type) {
-          this.router.navigate(['/filter'], {queryParams: { type : storedForm?.type} }).then(()=>{
-           // this.filterProductService(this.sendForm,'') ;
-            sessionStorage.removeItem('web');
-           }) 
-         
+          this.router.navigate(['/filter'], {queryParams: { type : storedForm?.type} }) 
+           sessionStorage.removeItem('web');
         }
       }
     }
-   // console.log(this.form.value)
+
+    this.form.patchValue({
+      is_promoted:0
+    })
+    
   }
 } 
