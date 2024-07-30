@@ -1,10 +1,10 @@
 @if(items && type!='seller') { <!-- product or service -->
     <section class="product"> 
-        <img class="coverImg" [src]="items?.imagePath"  alt="no imagePath" appMissingImage> 
+        <img class="coverImg" [src]="items?.imagePath"  alt="no imagePath"  appMissingImage>  
         <div class="pt-2" [ngClass]="{'px-2 pb-2':isMobile  ,'pb-3 px-3':!isMobile}">   
             <div class="details">
-                <h2 class="mb-1"> {{items?.name}}</h2>
-                <h3 class="text-danger mb-1">
+                <h2 class="mb-1 name"> {{items?.name}}</h2>
+                <h3 class="text-danger mb-1 price">
                     @if((items?.price && !items?.price_after_discount)|| items?.price == items?.price_after_discount){ 
                       <span class="fw-bold"> {{'SAR '+items?.price}} </span>
                     }
@@ -27,9 +27,9 @@
 }
 @else if(items && type=='seller') {   <!-- best seller -->
     <section class="seller"> 
-        <img class="coverImg" [src]="items?.coverImagePath" alt="coverImage" appMissingImage> <!--  onerror="this.src='assets/no-image.svg'" --> 
+        <img class="coverImg" [src]="items?.coverImagePath" alt="coverImage"  appMissingImage> 
         <div class="pt-2" [ngClass]="{'px-2 pb-2':isMobile  ,'pb-3 px-3':!isMobile}">   
-            <div class="d-flex">
+            <div class="d-flex">   
                 <div class="seller_img align-self-center"> 
                     <img [src]="items?.imagePath" onerror="this.src='assets/no-user.svg'"> <!-- title="product"--> 
                 </div>
@@ -38,8 +38,8 @@
                     <img src="assets/icons/promoted.svg" height="30px" width="30px" title="product"> 
                 </div> 
                 }
-                <div class="align-self-center ms-2">
-                    <h2 class="mb-0"> {{(items?.name|titlecase)}}</h2>
+                <div class="align-self-center ms-2 card_name">
+                    <h2 class="mb-0 name"> {{(items?.name|titlecase)}}</h2>
                     <img class="mb-1 me-1" src="assets/icons/Star.svg" height="15px" width="15px" title="product">  <span class="text-secondary">{{items?.overall_rating ?( items?.overall_rating+'.0') : 0 }} </span> 
                 </div>
             </div>

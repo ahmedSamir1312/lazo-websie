@@ -10,6 +10,14 @@
     }
 }
 
+.card_name {
+  overflow-wrap: break-word; 
+  word-wrap: break-word;
+  hyphens: auto;
+  max-width:130px;
+  @media (max-width:500px) {  max-width:120px; }
+}
+
 .overlay {
     position: absolute;
     top:10px ;
@@ -19,4 +27,17 @@
 h2 {
   line-height: 25px; 
 }
- 
+  
+.name , .price{
+  line-height: 1.25em;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  word-break:keep-all;
+  overflow: hidden;
+  transition: all 5s ease-in-out;
+  white-space: nowrap;
+  &:hover{
+    overflow: visible; 
+    white-space: normal;
+  }
+}

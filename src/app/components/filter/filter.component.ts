@@ -93,7 +93,7 @@ export class FilterComponent implements OnInit {
      
       if(Object.keys(params).length==0) { //in case of no query params 
         this.filter_service.setRefreshTitle({title:'products',value:null})
-        this.filterProductService({page:1, type:'products',from_web:1})
+        this.filterProductService({page:1, type:'products',from_web:1 , limit:16})
       }
 
       else {
@@ -114,7 +114,7 @@ export class FilterComponent implements OnInit {
             case 'category': {
               this.occasionTobBarTitle=false;
               this.refreshSideBarTitle=false;
-              this.filterSellers({categories_ids:this.values ,from_web:1 , search_by_name:(this.searchInputValue?this.searchInputValue:null)})
+              this.filterSellers({categories_ids:this.values ,from_web:1 ,search_by_name:(this.searchInputValue?this.searchInputValue:null)})
               break ;
             };
           
@@ -164,7 +164,7 @@ export class FilterComponent implements OnInit {
             case 'stores' : {
               this.occasionTobBarTitle=false;
               this.refreshSideBarTitle=false;
-              this.filterSellers({page:1 ,from_web:1 , search_by_name: this.searchInputValue? this.searchInputValue:null})
+              this.filterSellers({page:1 ,from_web:1  , limit:16, search_by_name: this.searchInputValue? this.searchInputValue:null})
               break ;
             }; 
           
@@ -172,7 +172,7 @@ export class FilterComponent implements OnInit {
             case 'products' : {
               this.occasionTobBarTitle=false;
               this.refreshSideBarTitle=false;
-              this.filterProductService({page:1, type:'products',from_web:1  , search_by_name: this.searchInputValue? this.searchInputValue:null})
+              this.filterProductService({page:1, type:'products',from_web:1  ,search_by_name: this.searchInputValue? this.searchInputValue:null})
               break ;
             };
           
@@ -180,7 +180,7 @@ export class FilterComponent implements OnInit {
             case 'services' :  {
               this.occasionTobBarTitle=false;
               this.refreshSideBarTitle=false;
-              this.filterProductService({page:1, type:'services',from_web:1  , search_by_name: this.searchInputValue? this.searchInputValue:null})
+              this.filterProductService({page:1, type:'services',from_web:1  ,search_by_name: this.searchInputValue? this.searchInputValue:null})
               break ;
             }
           }

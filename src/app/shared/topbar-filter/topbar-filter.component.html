@@ -42,7 +42,7 @@
         
         <div class="form-group">
 
-          <div class="filter text-end">   
+          <div class="filter text-end"   >   
             <ng-select  [(ngModel)]="searchSelect" (change)="searchInputFilterValue($event) ; onChangeSearch(searchText)">    
               @for(type of types ; track type) {
                <ng-option [value]="type" [disabled]="type == 'categories' || type== 'occasions'"> {{type}} </ng-option>   
@@ -70,9 +70,9 @@
               (blur)="setHistory(searchText) ; (searchText==' ' || showHistoryList==false) ? showResults=false : showResults=true" 
               -->
            
-            </mat-form-field>
-
-            <ul class="results_list"  [ngStyle]="{'visibility': (showResults== true) ? 'visible' : 'hidden'}" > 
+            </mat-form-field> 
+            <!-- [ngStyle]="{'visibility': (showResults== true) ? 'visible' : 'hidden' , 'z-index': (showResults== true) ? '1005' : '1000'}" -->
+            <ul class="results_list"  [ngStyle]="{'display': (showResults== true) ? 'block' : 'none'}" > 
               <li> <span> {{'Your recent searches'|titlecase}}</span> <a class="text-danger" (click)="clearHistory()" class="text-danger float-end"> Clear all </a> </li>
               @for(result of results|search:searchText ;track result) {
                 <li (click)=" showResults=false; showHistoryList=false; searchText=result ; onChangeSearch(searchText) " 
