@@ -47,6 +47,6 @@ export class OccasionsComponent implements OnInit {
       this.router.navigate(['/filter'], {queryParams: { 'occasion': occasion_id } });   
       this.top_service.setPublicSearchRefresh(null);
     //}
-   }
+  }
 }
  

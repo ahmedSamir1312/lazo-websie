@@ -23,4 +23,5 @@ export class PublicService {
   allCategoris() {
     return this.http.get(`${environment.endpoint}/categories`)
   }
+
 }

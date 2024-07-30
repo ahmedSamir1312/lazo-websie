@@ -5,12 +5,12 @@ import { BehaviorSubject, Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class TopService {
-  private searchRefresh:BehaviorSubject<any> = new BehaviorSubject<any>(false);
+  private searchRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
   public getPublicSearchRefresh(): Observable<any> { return this.searchRefresh.asObservable()}  //recieve
   public setPublicSearchRefresh(value: any):void { this.searchRefresh.next(value)} //send
 
-  private topFilterRefresh:BehaviorSubject<any> = new BehaviorSubject<any>(false);
-  public getTopFilterRefreshRefresh(): Observable<any> { return this.topFilterRefresh.asObservable()}  //recieve
-  public setTopFilterRefreshRefresh(value: any):void { this.topFilterRefresh.next(value)} //send
+  private topFilterRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
+  public getTopFilterRefresh(): Observable<any> { return this.topFilterRefresh.asObservable()}  //recieve
+  public setTopFilterRefresh(value: any):void { this.topFilterRefresh.next(value)} //send
   constructor() { }
 }

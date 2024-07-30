@@ -61,7 +61,7 @@
         </div>
       }
       </div> -->
-      @if(showItems) {
+      <!-- @if(showItems) { -->
 
         <div
         infinite-scroll
@@ -70,7 +70,7 @@
         [infiniteScrollThrottle]="throttle"
         (scrolled)="onScrollDown($event)"> <!--parent-->
         <div class="row">
-          @for(item of items ; track item) {
+          @for(item of filter_result ; track item) {
             <div class="col-xl-3 col-lg-4 col-md-6 col-6"> 
                 <div class="card mb-4">
                   <app-product [data]="{type:(address=='occasion'?'product':'seller'),values:item}"> </app-product>
@@ -80,7 +80,7 @@
         </div>
       </div>
        
-      }
+      <!-- }
 
       @else { 
         <div class="row"> 
@@ -92,7 +92,7 @@
              </div>
           </div>
         </div> 
-      } 
+      }  -->
     </div>
   </div> 
 </section>

@@ -42,7 +42,7 @@ export class TabsComponent implements OnInit{
     this.statusLabel =(event.tab.textLabel).toLowerCase() 
     this.statusIndex =event.index
     sessionStorage.setItem("tab",this.statusIndex)
-    this.filter_service.setTabRefreshRefresh(this.statusLabel)
+    this.filter_service.setTabRefresh(this.statusLabel)
     
     if(this.searchText) {  
       this.router.navigate(['/filter'], {queryParams: { 'occasion': this.occasion_id ,role:this.statusLabel } });  

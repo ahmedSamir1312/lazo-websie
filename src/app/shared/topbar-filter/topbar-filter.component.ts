@@ -111,7 +111,6 @@ export class TopbarFilterComponent implements OnInit {
   ngOnInit(): void {
     this.filterList();
   }
-
  
   filterList(){
     this.public_service.homeCategories.pipe(map((response:any)=>response)).subscribe((categories:any)=>{
@@ -129,7 +128,8 @@ export class TopbarFilterComponent implements OnInit {
   filterTopbar(type:any , obj:any){
     this.selectedValue=obj?.id
     this.filter_service.setRefreshTitle({title:type,value:obj?.name})
-    this.filter_service.setSideFilterRefresh({title:type,value:obj?.name})
+    this.top_service.setTopFilterRefresh({title:type,value:obj?.name})
+    
     switch(type){
       case 'category' : {
         // if(this.searchText) {
@@ -154,17 +154,20 @@ export class TopbarFilterComponent implements OnInit {
         // }
         break ;
       }
-       
     }
+
+    this.showResults=false;
+    this.showHistoryList=false;
   }
   
   searchInputFilterValue(event:any) {
     this.searchSelect=event
+    this.top_service.setTopFilterRefresh({title:this.searchSelect,value:null})
   }
 
   onChangeSearch(value:any){
     this.setHistory(this.searchText);
-
+ 
     this.searchArr = this.results.filter((val:any) => {
       val.toLowerCase().includes(value)
     })
