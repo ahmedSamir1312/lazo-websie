@@ -1,25 +1,24 @@
 import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
-import { SideFilterComponent } from '../../shared/side-filter/side-filter.component';
-import { FilterService } from '../services/filter.service';
+import { SideFilterComponent } from '../side-filter/side-filter.component';
+import { FilterService } from '../../../services/filter.service';
 import { CommonModule } from '@angular/common';
-import { ProductComponent } from '../../shared/product/product.component';
+import { ProductComponent } from '../../../shared/product/product.component';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatTabsModule } from '@angular/material/tabs';
-import { TabsComponent } from '../tabs/tabs.component';
-// import { MatPaginatorModule } from '@angular/material/paginator';
+import { TabsComponent } from '../tabs-filter/tabs-filter.component';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
-import { TopService } from '../services/top.service';
-import { map } from 'rxjs';
-import { PublicService } from '../services/public.service';
+import { TopService } from '../../../services/top.service';
+import { PublicService } from '../../../services/public.service';
+
 @Component({
-  selector: 'app-filter',
+  selector: 'app-filter-page',
   standalone: true,
   imports: [CommonModule,RouterModule ,SideFilterComponent ,ProductComponent ,InfiniteScrollModule,TabsComponent,MatTabsModule],
-  templateUrl: './filter.component.html', 
-  styleUrl: './filter.component.scss',
+  templateUrl: './filter-page.component.html',
+  styleUrl: './filter-page.component.scss',
   encapsulation: ViewEncapsulation.None
 })
-export class FilterComponent implements OnInit {
+export class FilterPageComponent  implements OnInit {
   public address:any='';
   public sub_address:any='';
   public address_result:any ;
@@ -29,10 +28,11 @@ export class FilterComponent implements OnInit {
   tabValue:any;
   values:any=[];
   public searchInputValue:any;
+ 
+  public scroll_form:any={}
 
-
-  @Input() pageIndex:number =1;
-  paginator:any=100;
+  // @Input() pageIndex:number =1;
+  // paginator:any=100;
   throttle = 300;
   scrollDistance = 2;
   scrollUpDistance = 2;
@@ -93,7 +93,8 @@ export class FilterComponent implements OnInit {
      
       if(Object.keys(params).length==0) { //in case of no query params 
         this.filter_service.setRefreshTitle({title:'products',value:null})
-        this.filterProductService({page:1, type:'products',from_web:1 , limit:16})
+        this.scroll_form={page:1, type:'products',from_web:1 }
+        this.filterProductService(this.scroll_form)
       }
 
       else {
@@ -114,14 +115,16 @@ export class FilterComponent implements OnInit {
             case 'category': {
               this.occasionTobBarTitle=false;
               this.refreshSideBarTitle=false;
-              this.filterSellers({categories_ids:this.values ,from_web:1 ,search_by_name:(this.searchInputValue?this.searchInputValue:null)})
+              this.scroll_form = {categories_ids:this.values ,from_web:1 ,search_by_name:(this.searchInputValue?this.searchInputValue:null)}
+              this.filterSellers(this.scroll_form)
               break ;
             };
           
             case 'occasion': {
               this.occasionTobBarTitle=true;
               this.refreshSideBarTitle=false;
-              this.filterProductService({occasions_ids:this.values , type:this.tabValue,from_web:1  , search_by_name:(this.searchInputValue?this.searchInputValue:null)})
+              this.scroll_form={occasions_ids:this.values , type:this.tabValue,from_web:1  , search_by_name:(this.searchInputValue?this.searchInputValue:null)}
+              this.filterProductService(this.scroll_form)
               break ;
             };
           
@@ -135,10 +138,12 @@ export class FilterComponent implements OnInit {
               
                 let storedForm=JSON.parse(storedWeb)  
             
-                if( storedForm.type) {  
-                  this.filterProductService( storedForm)
+                if( storedForm.type) { 
+                  this.scroll_form= storedForm
+                  this.filterProductService(this.scroll_form)
                 }
                 else {
+                  this.scroll_form=storedForm
                   this.filterSellers(storedForm) 
                 }
 
@@ -164,7 +169,8 @@ export class FilterComponent implements OnInit {
             case 'stores' : {
               this.occasionTobBarTitle=false;
               this.refreshSideBarTitle=false;
-              this.filterSellers({page:1 ,from_web:1  , limit:16, search_by_name: this.searchInputValue? this.searchInputValue:null})
+              this.scroll_form = {page:1 ,from_web:1 , search_by_name: this.searchInputValue? this.searchInputValue:null}
+              this.filterSellers(this.scroll_form)
               break ;
             }; 
           
@@ -172,7 +178,8 @@ export class FilterComponent implements OnInit {
             case 'products' : {
               this.occasionTobBarTitle=false;
               this.refreshSideBarTitle=false;
-              this.filterProductService({page:1, type:'products',from_web:1  ,search_by_name: this.searchInputValue? this.searchInputValue:null})
+              this.scroll_form ={page:1, type:'products',from_web:1  ,search_by_name: this.searchInputValue? this.searchInputValue:null}
+              this.filterProductService(this.scroll_form)
               break ;
             };
           
@@ -180,7 +187,8 @@ export class FilterComponent implements OnInit {
             case 'services' :  {
               this.occasionTobBarTitle=false;
               this.refreshSideBarTitle=false;
-              this.filterProductService({page:1, type:'services',from_web:1  ,search_by_name: this.searchInputValue? this.searchInputValue:null})
+              this.scroll_form = {page:1, type:'services',from_web:1  ,search_by_name: this.searchInputValue? this.searchInputValue:null}
+              this.filterProductService(this.scroll_form)
               break ;
             }
           }
@@ -235,21 +243,60 @@ export class FilterComponent implements OnInit {
   }
  
   ////////////////////////////////////////////////////////////////////////
-
-  getMoreItems(){}
  
   onScrollDown(event:any) {
     this.scrollIndex+=1
-    this.arrIndx+=15
+    this.arrIndx+=16
     console.log("scrolled down!", this.scrollIndex)
     //this.newFunc(this.scrollIndex)
-    
+ 
+    if(this.address_result=='top_seller' || this.address_result=='occasion' || this.address_result=='best_products'|| this.address_result=='best_services' || this.address_result=='search_results' || this.address_result=='filter_result' || this.address_result=='stores' || this.address_result=='products' ||  this.address_result=='services') {
+     this.scroll_form.page= this.scrollIndex
+     console.log("filterProductService" , this.scroll_form)
+      this.filter_service.filterTopProductService(this.scroll_form).subscribe((res:any)=>{
+        switch(this.scroll_form?.type) {
+          case 'products': {
+            this.filter_result.push(...res?.data?.products['data']) ;
+            break ;
+          };
+          case 'services': {
+            this.filter_result.push(...res?.data?.services['data']) ;
+            break ;
+          }
+        }
+  
+        if(!this.refreshSideBarTitle && this.occasionTobBarTitle) {
+          this.filter_service.setRefreshTitle({title:'occasion',value:res?.data?.occasion_name}) // to show title after refresh  , this is not good way to get title backend should make separate api get name by id 
+        }
+        else if (this.refreshSideBarTitle && !this.occasionTobBarTitle) {
+          this.filter_service.setRefreshTitle({title:'filter_result', value:null})
+        }
+       
+      })
+    }
+    else {
+      this.filter_service.filterTopSeller(this.scroll_form).subscribe((res:any)=>{
+        if(res?.data?.providers) {
+          this.filter_result.push(...res?.data?.providers['data']) 
+  
+          if(!this.refreshSideBarTitle) {
+            this.filter_service.setRefreshTitle({title:'category', value:res?.data?.category_name}) // to show title after refresh  , this is not good way to get title backend should make separate api get name by id 
+          }else {
+            this.filter_service.setRefreshTitle({title:'filter_result', value:null})
+          }
+        
+        }
+        else {
+          this.filter_result.push(...res?.data['data'])
+        }
+     }) 
+    }
   }
 
-  onPaginateChange(event:any){
-    this.pageIndex=event.pageIndex+1
-    console.log("onPaginateChange",event,this.pageIndex)
-    console.log(this.pageIndex)
-    // this.getBestProducts()
-  }  
-} 
+  // onPaginateChange(event:any){
+  //   this.pageIndex=event.pageIndex+1
+  //   console.log("onPaginateChange",event,this.pageIndex)
+  //   console.log(this.pageIndex)
+  //   // this.getBestProducts()
+  // }  
+}  

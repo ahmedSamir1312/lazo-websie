@@ -11,12 +11,10 @@ export class MissingImageDirective {
 
   @HostListener("error")
    onError() {
-   
-     this.el.nativeElement.src="../../../assets/no-image.svg";  //placeholder error img 
-     this.el.nativeElement.style.maxHeight='150px';
-     this.el.nativeElement.style.width='100%';
-    // this.el.nativeElement.style.borderRadius='5px';
-   
+    this.el.nativeElement.src="../../../assets/no-image.svg";  //placeholder error img 
+    this.el.nativeElement.style.backgroundColor='#fde9eb';
+    this.el.nativeElement.style.minHeight='135px';
+    this.el.nativeElement.style.width='100%';
   }
 }
  

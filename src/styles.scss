@@ -91,18 +91,22 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
     }
 
   }
-
+  
 //multiple silde product , service ,seller
   .product_carousel , .seller_carousel { 
 
     .owl-carousel .owl-item {
+
+    //  img {
+    //  height:135px;
+    // }
+
       img[title="product"]  {
         width:auto !important ;
         display: inline !important ;
+        //  height: 135px;
       }
-      img {
-        max-height: 150px;
-      }
+ 
     }
   
     .owl-nav {
@@ -159,7 +163,6 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
     }
   }
 
-  
   .owl-carousel.owl-drag .owl-item {
     height: auto !important;
   }

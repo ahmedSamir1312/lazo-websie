@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { NavbarComponent } from '../../shared/navbar/navbar.component';
-import { TopbarFilterComponent } from '../../shared/topbar-filter/topbar-filter.component';
+import { TopbarFilterComponent } from '../../components/filter/topbar-filter/topbar-filter.component';
+ 
 
 @Component({
   selector: 'app-app-layout',

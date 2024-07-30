@@ -3,9 +3,9 @@ import { map } from 'rxjs';
  
 import { HttpClientModule } from '@angular/common/http';
 import { Router, RouterModule } from '@angular/router';
-import { PublicService } from '../services/public.service';
-import { FilterService } from '../services/filter.service';
-import { TopService } from '../services/top.service';
+import { PublicService } from '../../../services/public.service';
+import { FilterService } from '../../../services/filter.service';
+import { TopService } from '../../../services/top.service';
 
 @Component({
   selector: 'app-occasions',

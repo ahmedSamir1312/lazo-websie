@@ -6,13 +6,13 @@ import { CollapseModule } from 'ngx-bootstrap/collapse';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatIconModule } from '@angular/material/icon';
 import { map } from 'rxjs';
-import { PublicService } from '../../components/services/public.service';
-import { FilterService } from '../../components/services/filter.service';
-import { LocalSearchPipe } from '../../pipes/local-search.pipe';
+import { PublicService } from '../../../services/public.service';
+import { FilterService } from '../../../services/filter.service';
+import { LocalSearchPipe } from '../../../pipes/local-search.pipe';
 import { FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { MatInputModule } from '@angular/material/input';
-import { TopService } from '../../components/services/top.service';
+import { TopService } from '../../../services/top.service';
 
 @Component({
   selector: 'app-topbar-filter',

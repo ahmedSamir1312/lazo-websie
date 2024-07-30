@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MatTabsModule } from '@angular/material/tabs';
-import { FilterService } from '../services/filter.service';
-import { ActivatedRoute, Route, Router, RouterModule } from '@angular/router';
+import { FilterService } from '../../../services/filter.service';
+import { ActivatedRoute,  Router, RouterModule } from '@angular/router';
  
 import { CommonModule } from '@angular/common';
 
@@ -9,8 +9,8 @@ import { CommonModule } from '@angular/common';
   selector: 'app-tabs',
   standalone: true,
   imports: [ CommonModule,MatTabsModule ,RouterModule],
-  templateUrl: './tabs.component.html',
-  styleUrl: './tabs.component.scss'
+  templateUrl: './tabs-filter.component.html',
+  styleUrl: './tabs-filter.component.scss'
 })
 export class TabsComponent implements OnInit{
 

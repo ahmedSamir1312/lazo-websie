@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { PublicService } from './components/services/public.service';
+import { PublicService } from './services/public.service';
  
 
 @Component({

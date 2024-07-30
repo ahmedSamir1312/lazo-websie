@@ -7,8 +7,8 @@ import { FeatherModule } from 'angular-feather';
 import { ChevronLeft, ChevronRight} from 'angular-feather/icons';
  
 import { HttpClientModule } from '@angular/common/http';
-import { PublicService } from './components/services/public.service';
-import { FilterService } from './components/services/filter.service';
+import { PublicService } from './services/public.service';
+import { FilterService } from './services/filter.service';
 
 const icons = {
   ChevronRight,

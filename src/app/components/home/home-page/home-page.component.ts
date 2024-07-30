@@ -2,20 +2,20 @@ import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { CategoryComponent } from '../category/category.component';
-import { ProductComponent } from '../../shared/product/product.component';
+import { ProductComponent } from '../../../shared/product/product.component';
 import { OccasionsComponent } from '../occasions/occasions.component';
 import { map } from 'rxjs';
-import { PublicService } from '../services/public.service';
- 
+import { PublicService } from '../../../services/public.service';
+
 @Component({
-  selector: 'app-home',
+  selector: 'app-home-page',
   standalone: true,
   imports:[RouterModule , CarouselModule ,ProductComponent ,CategoryComponent , OccasionsComponent],   
-  templateUrl: './home.component.html',
-  styleUrl: './home.component.scss',
+  templateUrl: './home-page.component.html',
+  styleUrl: './home-page.component.scss',
   encapsulation: ViewEncapsulation.None
 })
-export class HomeComponent implements OnInit{
+export class HomePageComponent implements OnInit{
 
   slidesStore:any = [
     {path:'assets/main_banner.svg' ,id:'1' ,alt:'1' ,title:'test'} ,
@@ -166,3 +166,4 @@ export class HomeComponent implements OnInit{
     })
   }
 }
+

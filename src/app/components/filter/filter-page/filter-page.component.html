@@ -1,0 +1,105 @@
+<section class="main_filter"> 
+    <div class="row"> 
+      <div class="col-md-8 col-12 align-self-center mt-3 mb-4"> 
+        <h1 class="fw-bold mb-0">   
+          @if(address){
+            <a [routerLink]="['/']">   
+              <img src="assets/icons/Arrow_Left.svg">  
+              {{address|titlecase}} 
+              @if(sub_address) {
+                <span> - {{sub_address|titlecase}}</span>
+              }
+            </a>
+          }
+        </h1>
+       </div>
+      <div class="col-md-4 col-12 align-self-center mt-3 mb-4"> 
+        
+      </div> 
+     
+      @if(address=='occasion') { 
+        <app-tabs></app-tabs>
+      <!-- <div class="container mb-5"> 
+        <div class="col-12">
+          <mat-tab-group (selectedTabChange)="resetShowItem($event)" [(selectedIndex)]="matTabGroup">  
+            <mat-tab label="Products"></mat-tab>
+            <mat-tab label="Services"></mat-tab>
+          </mat-tab-group>
+        </div>
+      </div> -->
+      }
+    
+      <div class="col-lg-3 col-md-4 col-12">  
+
+        <app-side-filter></app-side-filter>  
+
+      </div>
+
+      <div class="col-lg-9 col-md-8 col-12">
+        <!-- <div class="row">
+        @for (item of [].constructor(8); track $index) {
+          <div class="col-xl-3 col-lg-4 col-md-6 col-12">  
+            <div class="ph-item">
+              <div class="ph-col-12">
+                  <div class="ph-picture"></div>
+                  <div class="ph-row">
+                      <div class="ph-col-4"></div>
+                      <div class="ph-col-8 empty"></div>
+                      <div class="ph-col-12"></div>
+                  </div>
+              </div>
+              <div class="ph-col-2">
+                  <div class="ph-avatar"></div>
+              </div>
+              <div>
+                  <div class="ph-row">
+                      <div class="ph-col-12"></div>
+                      <div class="ph-col-2"></div>
+                      <div class="ph-col-10 empty"></div>
+                      <div class="ph-col-8 big"></div>
+                      <div class="ph-col-4 big empty"></div>
+                  </div>
+              </div>
+            </div>
+          </div>
+        }
+        </div> -->
+        <!-- @if(showItems) { -->
+          <div
+          infinite-scroll
+          [infiniteScrollDistance]="scrollDistance"
+          [infiniteScrollUpDistance]="scrollUpDistance"
+          [infiniteScrollThrottle]="throttle"
+          (scrolled)="onScrollDown($event)"> <!--parent-->
+            <div class="row">
+              @for(item of filter_result ; track item) {
+                <div class="col-xl-3 col-lg-4 col-md-6 col-6"> 
+                    <div class="card mb-4">
+                      @if(address_result=='stores' ||  address_result=='top_seller' || address_result=='category' ) {  <!--search_results ,filter_result-->
+                        <app-product [data]="{type:'seller',values:item}"> </app-product>
+                      }
+                      @else { 
+                        <app-product [data]="{type:'product',values:item}"> </app-product>
+                      }
+                    </div>
+                </div>
+              }
+            </div>
+          </div>
+         
+        <!-- }
+  
+        @else { 
+          <div class="row"> 
+            <div class="col-12 my-5">
+               <div class="text-center m-auto h-100">
+                   <img src="assets/shared/no-search-image.png"> 
+                   <h2 class="fw-bold"> No Data Found </h2>
+                   <h4 class="text-secondary"> Please refine your search using common words to <br> get accurate results. </h4>
+               </div>
+            </div>
+          </div> 
+        }  -->
+      </div>
+    </div> 
+  </section>

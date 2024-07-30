@@ -3,12 +3,12 @@ import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Va
 import { AccordionModule } from 'ngx-bootstrap/accordion';
 import {  map } from 'rxjs';
 import { MatCheckboxModule } from '@angular/material/checkbox';
-import { AccordionRotateImageDirective } from '../../directives/accordion-rotate-image';
+import { AccordionRotateImageDirective } from '../../../directives/accordion-rotate-image';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { PublicService } from '../../components/services/public.service';
-import { FilterService } from '../../components/services/filter.service';
-import { TopService } from '../../components/services/top.service';
+import { PublicService } from '../../../services/public.service';
+import { FilterService } from '../../../services/filter.service';
+import { TopService } from '../../../services/top.service';
 
 @Component({
   selector: 'app-side-filter',

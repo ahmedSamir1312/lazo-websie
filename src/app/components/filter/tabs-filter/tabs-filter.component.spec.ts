@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TabsComponent } from './tabs.component';
+import { TabsComponent } from './tabs-filter.component';
 
 describe('TabsComponent', () => {
   let component: TabsComponent;
