@@ -5,7 +5,7 @@
                 <div class="col-lg-4 col-md-4 col-6"> 
                     <div class="occasion h-100 " (click)="filterHomePage(occasions[0]?.name_en,occasions[0]?.id)">
                         <div class="details text-center">
-                            <img src="../../../assets/test/category/cat_1.svg">
+                            <img [src]="occasions[0]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
                             <p class="text-center mb-0 mt-2"> {{occasions[0]?.name_en || 'comming soon'}} </p>
                         </div>
                     </div> 
@@ -16,7 +16,7 @@
                         <div class="col-12 mb-4"> 
                             <div class="occasion " (click)="filterHomePage(occasions[1]?.name_en,occasions[1]?.id)">
                                 <div class="details text-center">
-                                    <img src="../../../assets/test/category/cat_1.svg">
+                                    <img [src]="occasions[1]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
                                     <p class="text-center mb-0 mt-2"> {{occasions[1]?.name_en || 'comming soon'}} </p>
                                 </div>
                             </div> 
@@ -24,7 +24,7 @@
                         <div class="col-12"> 
                             <div class="occasion " (click)="filterHomePage(occasions[2]?.name_en,occasions[2]?.id)">
                                 <div class="details text-center">
-                                    <img src="../../../assets/test/category/cat_1.svg">
+                                    <img [src]="occasions[2]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
                                     <p class="text-center mb-0 mt-2"> {{occasions[2]?.name_en || 'comming soon'}}  </p>
                                 </div>
                             </div> 
@@ -35,7 +35,7 @@
                 <div class="col-lg-8 col-6 mt-4">
                     <div class="occasion " (click)="filterHomePage(occasions[3]?.name_en,occasions[3]?.id)">
                         <div class="text-center details">
-                            <img src="../../../assets/test/category/cat_1.svg">
+                            <img [src]="occasions[3]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
                             <p class="text-center mb-0 mt-2">{{occasions[3]?.name_en || 'comming soon'}}  </p>
                         </div>
                     </div>
@@ -44,7 +44,7 @@
                 <div class="col-lg-4 col-6 mt-4">
                     <div class="occasion " (click)="filterHomePage(occasions[4]?.name_en,occasions[4]?.id)">
                         <div class="text-center details">
-                            <img src="../../../assets/test/category/cat_1.svg">
+                            <img [src]="occasions[4]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
                             <p class="text-center mb-0 mt-2">{{occasions[4]?.name_en || 'comming soon'}}  </p>
                         </div>
                     </div>
@@ -59,7 +59,7 @@
                         <div class="col-12 mb-4 sm-my-4">
                             <div class="occasion " (click)="filterHomePage(occasions[5]?.name_en,occasions[5]?.id)">
                                 <div class="text-center details">
-                                    <img src="../../../assets/test/category/cat_1.svg">
+                                    <img [src]="occasions[5]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
                                     <p class="text-center mb-0 mt-2"> {{occasions[5]?.name_en || 'comming soon'}}  </p>
                                 </div>
                             </div>
@@ -69,7 +69,7 @@
                                 <div class="col-lg-6 col-6">
                                     <div class="occasion h-100 " (click)="filterHomePage(occasions[6]?.name_en,occasions[6]?.id)">
                                         <div class="text-center details">
-                                            <img src="../../../assets/test/category/cat_1.svg">
+                                            <img [src]="occasions[6]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
                                             <p class="text-center mb-0 mt-2">{{occasions[6]?.name_en || 'comming soon'}}  </p>
                                         </div>
                                     </div>
@@ -79,7 +79,7 @@
                                         <div class="col-12"> 
                                             <div class="occasion  mb-4" (click)="filterHomePage(occasions[7]?.name_en,occasions[7]?.id)">
                                                 <div class="text-center details">
-                                                    <img src="../../../assets/test/category/cat_1.svg">
+                                                    <img [src]="occasions[7]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
                                                     <p class="text-center mb-0 mt-2"> {{occasions[7]?.name_en || 'comming soon'}} </p>
                                                 </div>
                                             </div>
@@ -87,7 +87,7 @@
                                          <div class="col-12"> 
                                             <div class="occasion " (click)="filterHomePage(occasions[8]?.name_en,occasions[8]?.id)">
                                                 <div class="text-center details">
-                                                    <img src="../../../assets/test/category/cat_1.svg">
+                                                    <img [src]="occasions[8]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
                                                     <p class="text-center mb-0 mt-2"> {{occasions[8]?.name_en || 'comming soon'}}</p>
                                                 </div>
                                             </div>
@@ -105,7 +105,7 @@
                         <div class="col-lg-4 col-6 sm-mt-4">
                             <div class="occasion  mb-4" (click)="filterHomePage(occasions[9]?.name_en,occasions[9]?.id)">
                                 <div class="text-center details">
-                                    <img src="../../../assets/test/category/cat_1.svg">
+                                    <img [src]="occasions[9]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
                                     <p class="text-center mb-0 mt-2"> {{occasions[9]?.name_en || 'comming soon'}} </p>
                                 </div>
                             </div>
@@ -113,7 +113,7 @@
                         <div class="col-lg-8 col-6 sm-mt-4">
                             <div class="occasion " (click)="filterHomePage(occasions[10]?.name_en,occasions[10]?.id)">
                                 <div class="text-center details">
-                                    <img src="../../../assets/test/category/cat_1.svg">
+                                    <img [src]="occasions[10]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
                                     <p class="text-center mb-0 mt-2"> {{occasions[10]?.name_en || 'comming soon'}} </p>
                                 </div>
                             </div>
@@ -121,7 +121,7 @@
                         <div class="col-6">
                             <div class="occasion  h-100" (click)="filterHomePage(occasions[11]?.name_en,occasions[11]?.id)">
                                 <div class="text-center details">
-                                    <img src="../../../assets/test/category/cat_1.svg">
+                                    <img [src]="occasions[11]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
                                     <p class="text-center mb-0 mt-2"> {{occasions[11]?.name_en || 'comming soon'}} </p>
                                 </div>
                             </div>
@@ -130,17 +130,17 @@
                         <div class="col-6"> 
                             <div class="row"> 
                                 <div class="col-12">
-                                    <div class="occasion  mb-4" (click)="filterHomePage(occasions[12]?.name_en,occasions[12]?.id)">
+                                    <div class="occasion mb-4" (click)="filterHomePage(occasions[12]?.name_en,occasions[12]?.id)">
                                         <div class="text-center details">
-                                            <img src="../../../assets/test/category/cat_1.svg">
+                                            <img [src]="occasions[12]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
                                             <p class="text-center mb-0 mt-2"> {{occasions[12]?.name_en || 'comming soon'}} </p>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-12">
-                                    <div class="occasion " (click)="filterHomePage(occasions[13]?.name_en,occasions[13]?.id)"> 
+                                    <div class="occasion" (click)="filterHomePage(occasions[13]?.name_en,occasions[13]?.id)"> 
                                         <div class="text-center details">
-                                            <img src="../../../assets/test/category/cat_1.svg">
+                                            <img [src]="occasions[13]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
                                             <p class="text-center mb-0 mt-2"> {{occasions[13]?.name_en || 'comming soon'}} </p>
                                         </div> 
                                     </div>

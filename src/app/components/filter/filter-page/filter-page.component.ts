@@ -224,7 +224,7 @@ export class FilterPageComponent  implements OnInit {
     this.showList=true;
     this.filter_service.filterTopSeller(form).subscribe((res:any)=>{
     this.showList=false;
-    this.toastr.success( res?.message , 'sucess', { timeOut: 2000,positionClass: 'toast-bottom-right'});
+   // this.toastr.success( res?.message , 'sucess', { timeOut: 2000,positionClass: 'toast-bottom-right'});
     if(res?.status) { 
       if(res.data.providers) {
         this.filter_result=res?.data?.providers['data'] 
@@ -241,9 +241,11 @@ export class FilterPageComponent  implements OnInit {
         this.filter_result=res?.data['data']
       }
     }
+
     // else {
     //   this.toastr.error( res?.message , 'error', { timeOut: 2000,positionClass: 'toast-bottom-right'});
     // }
+
    },(err:any)=>{
     this.showList=false;
     this.toastr.error(err.error.errors[0] , 'error', { timeOut: 2000,positionClass: 'toast-bottom-right'});
@@ -258,7 +260,7 @@ export class FilterPageComponent  implements OnInit {
     this.showList=false;
       if(res?.status) { 
 
-        this.toastr.success( res?.message , 'sucess', { timeOut: 2000,positionClass: 'toast-bottom-right'});
+       // this.toastr.success( res?.message , 'sucess', { timeOut: 2000,positionClass: 'toast-bottom-right'});
 
         switch(form?.type) {
           case 'products': {
@@ -281,9 +283,11 @@ export class FilterPageComponent  implements OnInit {
           this.filter_service.setRefreshTitle({title:'filter_result', value:null})
         }
       } 
+
       // else {
       //   this.toastr.error( res?.message , 'error', { timeOut: 2000,positionClass: 'toast-bottom-right'});
       // }
+      
     },
     (err:any)=>{
       this.showList=false;

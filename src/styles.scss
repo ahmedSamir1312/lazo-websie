@@ -65,9 +65,11 @@ body { margin: 0; }
     @media (max-width: 768px) { margin-top: 25px; }
   }
 
-  a , button {
+  a , button , .pointer {
     cursor: pointer;
   }
+
+
   
 //////////////////////Owl-Carousel///////////////////////////
   .banners , .product_carousel , .seller_carousel {
@@ -110,7 +112,7 @@ body { margin: 0; }
   
 //multiple silde product , service ,seller
   .product_carousel , .seller_carousel { 
-    
+
     .owl-carousel.owl-drag .owl-item {
        height: auto !important;
     }
@@ -182,9 +184,7 @@ body { margin: 0; }
       display:none !important;
     }
   }
-
-   
-  
+ 
  ///////////// Accordion - Side Filter Page /////////////
  
   .main_filter {
@@ -318,8 +318,7 @@ body { margin: 0; }
   .mat-mdc-tab-ripple {
     visibility: hidden ; 
   }
- 
-
+  
  ////////////////////////ng-select//////////////////////////
  
   .ng-select  {
@@ -483,6 +482,8 @@ body { margin: 0; }
 .mat-mdc-paginator {
   color:#8088a4; 
 }
+
+ ////////////////////////////PH ITEMS/////////////////////////////
 
 .ph-item {
   border-radius: 8px ;
