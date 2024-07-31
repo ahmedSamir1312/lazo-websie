@@ -140,7 +140,7 @@ export class HomePageComponent implements OnInit{
 
   homeBanners(){
     this.public_service.homeBanners.pipe(map((response:any)=>response)).subscribe((banners:any)=>{
-      this.banners_arr=banners;
+      this.banners_arr=banners ;
     //  console.log("homeBanners",this.banners_arr)
     })
   }

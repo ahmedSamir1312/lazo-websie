@@ -15,14 +15,10 @@
 html, body {
    height: 100%;  
    font-family: myFirstFont !important;
- }
-body { margin: 0; }
- 
-.ph-item {
-  border-radius: 8px ;
 }
 
-
+body { margin: 0; }
+ 
 .mat-h1, .mat-headline-5, .mat-typography .mat-h1, .mat-typography .mat-headline-5, .mat-typography h1 {
   font-family: myFirstFont !important;
  
@@ -114,6 +110,10 @@ body { margin: 0; }
   
 //multiple silde product , service ,seller
   .product_carousel , .seller_carousel { 
+    
+    .owl-carousel.owl-drag .owl-item {
+       height: auto !important;
+    }
 
     .owl-carousel .owl-item {
 
@@ -183,9 +183,7 @@ body { margin: 0; }
     }
   }
 
-  .owl-carousel.owl-drag .owl-item {
-    height: auto !important;
-  }
+   
   
  ///////////// Accordion - Side Filter Page /////////////
  
@@ -484,4 +482,8 @@ body { margin: 0; }
 
 .mat-mdc-paginator {
   color:#8088a4; 
+}
+
+.ph-item {
+  border-radius: 8px ;
 }

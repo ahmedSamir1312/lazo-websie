@@ -1,4 +1,5 @@
 <section class="banners"> 
+    @if(banners_arr.length!=0) {
     <owl-carousel-o [options]="customOptions">
         @for(banner of banners_arr ; track banner ) {
             <ng-template carouselSlide [id]="banner?.id">
@@ -8,7 +9,24 @@
             </ng-template> 
         }
     </owl-carousel-o>
+    }
+    @else {
+    <owl-carousel-o  [options]="customOptions"  >
+        @for(banner of [].constructor(2); track banner ) {
+            <ng-template carouselSlide >
+                <div class="banner ph-item col-12" style="height:400px ;margin-bottom:0px; ">
+                    <div class="ph-col-12">
+                        <div class="ph-picture" style="height: 100%;"></div>
+                    </div>
+                </div>
+            </ng-template> 
+        }
+    </owl-carousel-o>
+   }
 </section>
+
+ 
+ 
 
 <section class="categories"> 
     <div class="row my-5"> 
