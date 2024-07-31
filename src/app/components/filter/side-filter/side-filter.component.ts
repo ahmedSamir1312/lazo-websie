@@ -314,7 +314,7 @@ export class SideFilterComponent implements OnInit {
       price_from : this.form.value.price_from ,
       price_to : this.form.value.price_to ,
       type:null,
-      page:1,
+      // page:1,
       from_web:1,
       search_by_name:this.searchInputValue?this.searchInputValue:null
     }

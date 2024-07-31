@@ -29,7 +29,7 @@ export class ProductComponent implements OnInit{
   ngOnInit(): void {
     this.type=this.data.type;
     this.items=this.data.values;
-  //  console.log("ProductComponent",this.items ,this.type)
+  //  console.log("ProductComponent", this.items , this.type)
   }
   
 }

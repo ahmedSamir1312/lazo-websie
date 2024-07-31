@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, Input, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
 import { SideFilterComponent } from '../side-filter/side-filter.component';
 import { FilterService } from '../../../services/filter.service';
 import { CommonModule } from '@angular/common';
@@ -6,42 +6,47 @@ import { ProductComponent } from '../../../shared/product/product.component';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatTabsModule } from '@angular/material/tabs';
 import { TabsComponent } from '../tabs-filter/tabs-filter.component';
-import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import { TopService } from '../../../services/top.service';
 import { PublicService } from '../../../services/public.service';
-
+import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+ import { ToastrModule, ToastrService } from 'ngx-toastr';
+import { timer } from 'rxjs';
+ // import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 @Component({
   selector: 'app-filter-page',
   standalone: true,
-  imports: [CommonModule,RouterModule ,SideFilterComponent ,ProductComponent ,InfiniteScrollModule,TabsComponent,MatTabsModule],
+  imports: [CommonModule , RouterModule ,SideFilterComponent ,ProductComponent , MatPaginatorModule  ,TabsComponent,MatTabsModule , ToastrModule ],   //InfiniteScrollModule
   templateUrl: './filter-page.component.html',
   styleUrl: './filter-page.component.scss',
   encapsulation: ViewEncapsulation.None
 })
 export class FilterPageComponent  implements OnInit {
+  @ViewChild('paginator') paginator!:MatPaginator;
+  @Input() pageIndex:number =1;
+  public total:any=16;
+
   public address:any='';
   public sub_address:any='';
   public address_result:any ;
  
   public showItems:boolean=false ;
-  filter_result:any=[];
-  tabValue:any;
-  values:any=[];
+  public filter_result:any=[];
+  public tabValue:any;
+  public values:any=[];
   public searchInputValue:any;
  
   public scroll_form:any={}
-
-  // @Input() pageIndex:number =1;
-  // paginator:any=100;
-  throttle = 300;
-  scrollDistance = 2;
-  scrollUpDistance = 2;
-  scrollIndex:number=0;
-  arrIndx:number=0;
-  
+  public showList!:boolean ;
+  public filterType:any='';
+  // throttle = 300;
+  // scrollDistance = 2;
+  // scrollUpDistance = 2; 
+  // scrollIndex:number=0;
+  // arrIndx:number=0;
+  managePagination:boolean=true;
   refreshSideBarTitle:boolean=false
   occasionTobBarTitle:boolean=false
-  constructor(private filter_service:FilterService ,private public_service:PublicService ,private top_service:TopService , private router:Router ,private route:ActivatedRoute){
+  constructor(private filter_service:FilterService ,private public_service:PublicService ,private top_service:TopService , private router:Router ,private route:ActivatedRoute , private toastr: ToastrService){ //, private toastr: ToastrService
 
     this.filter_service.getRefreshTitle().subscribe((data:any)=>{
       this.address_result=data?.title ;
@@ -90,10 +95,17 @@ export class FilterPageComponent  implements OnInit {
     })  
    
     this.route.queryParams.subscribe((params:any) => {  
+      this.managePagination =true ;
+      timer(400).subscribe(()=>{
+        if(this.paginator) {
+          this.paginator.firstPage();
+        }
+        
+      })
      
       if(Object.keys(params).length==0) { //in case of no query params 
         this.filter_service.setRefreshTitle({title:'products',value:null})
-        this.scroll_form={page:1, type:'products',from_web:1 }
+        this.scroll_form={type:'products',from_web:1 }
         this.filterProductService(this.scroll_form)
       }
 
@@ -169,7 +181,7 @@ export class FilterPageComponent  implements OnInit {
             case 'stores' : {
               this.occasionTobBarTitle=false;
               this.refreshSideBarTitle=false;
-              this.scroll_form = {page:1 ,from_web:1 , search_by_name: this.searchInputValue? this.searchInputValue:null}
+              this.scroll_form = {from_web:1 , search_by_name: this.searchInputValue? this.searchInputValue:null}
               this.filterSellers(this.scroll_form)
               break ;
             }; 
@@ -178,7 +190,7 @@ export class FilterPageComponent  implements OnInit {
             case 'products' : {
               this.occasionTobBarTitle=false;
               this.refreshSideBarTitle=false;
-              this.scroll_form ={page:1, type:'products',from_web:1  ,search_by_name: this.searchInputValue? this.searchInputValue:null}
+              this.scroll_form ={type:'products',from_web:1  ,search_by_name: this.searchInputValue? this.searchInputValue:null}
               this.filterProductService(this.scroll_form)
               break ;
             };
@@ -187,7 +199,7 @@ export class FilterPageComponent  implements OnInit {
             case 'services' :  {
               this.occasionTobBarTitle=false;
               this.refreshSideBarTitle=false;
-              this.scroll_form = {page:1, type:'services',from_web:1  ,search_by_name: this.searchInputValue? this.searchInputValue:null}
+              this.scroll_form = {type:'services',from_web:1  ,search_by_name: this.searchInputValue? this.searchInputValue:null}
               this.filterProductService(this.scroll_form)
               break ;
             }
@@ -197,15 +209,26 @@ export class FilterPageComponent  implements OnInit {
     });
 
   } 
-
+ 
+  // ngAfterViewInit() : void {
+    // this.paginator.pageIndex = 1;
+    // this.paginator.firstPage()
+  // }
+ 
   ngOnInit(): void {
   } 
-  
+ 
   filterSellers(form:any) {
+    this.managePagination =false ;
+    this.filterType='seller'
+    this.showList=true;
     this.filter_service.filterTopSeller(form).subscribe((res:any)=>{
+    this.showList=false;
+    this.toastr.success( res?.message , 'sucess', { timeOut: 2000,positionClass: 'toast-bottom-right'});
+    if(res?.status) { 
       if(res.data.providers) {
         this.filter_result=res?.data?.providers['data'] 
-
+        this.total=res?.data?.providers?.total
         if(!this.refreshSideBarTitle) {
           this.filter_service.setRefreshTitle({title:'category', value:res?.data?.category_name}) // to show title after refresh  , this is not good way to get title backend should make separate api get name by id 
         }else {
@@ -214,89 +237,121 @@ export class FilterPageComponent  implements OnInit {
       
       }
       else {
+        this.total=res?.data?.total
         this.filter_result=res?.data['data']
       }
+    }
+    // else {
+    //   this.toastr.error( res?.message , 'error', { timeOut: 2000,positionClass: 'toast-bottom-right'});
+    // }
+   },(err:any)=>{
+    this.showList=false;
+    this.toastr.error(err.error.errors[0] , 'error', { timeOut: 2000,positionClass: 'toast-bottom-right'});
    }) 
   }
 
   filterProductService(form:any) {
+    this.managePagination =false ;
+    this.filterType='product'
+    this.showList=true;
     this.filter_service.filterTopProductService(form).subscribe((res:any)=>{
-      switch(form?.type) {
-        case 'products': {
-          this.filter_result=res?.data?.products['data'] ;
-          break ;
-        };
-        case 'services': {
-          this.filter_result=res?.data?.services['data'] ;
-          break ;
-        }
-      }
+    this.showList=false;
+      if(res?.status) { 
 
-      if(!this.refreshSideBarTitle && this.occasionTobBarTitle) {
-        this.filter_service.setRefreshTitle({title:'occasion',value:res?.data?.occasion_name}) // to show title after refresh  , this is not good way to get title backend should make separate api get name by id 
-      }
-      else if (this.refreshSideBarTitle && !this.occasionTobBarTitle) {
-        this.filter_service.setRefreshTitle({title:'filter_result', value:null})
-      }
-     
+        this.toastr.success( res?.message , 'sucess', { timeOut: 2000,positionClass: 'toast-bottom-right'});
+
+        switch(form?.type) {
+          case 'products': {
+            this.total=res?.data?.products?.total
+            this.filter_result=res?.data?.products['data'] ;
+            break ;
+          };
+          case 'services': {
+            this.total=res?.data?.services?.total
+            this.filter_result=res?.data?.services['data'] ;
+            break ;
+          }
+        }
+
+        if(!this.refreshSideBarTitle && this.occasionTobBarTitle) {
+          this.filter_service.setRefreshTitle({title:'occasion',value:res?.data?.occasion_name}) // to show title after refresh  , this is not good way to get title backend should make separate api get name by id 
+        }
+
+        else if (this.refreshSideBarTitle && !this.occasionTobBarTitle) {
+          this.filter_service.setRefreshTitle({title:'filter_result', value:null})
+        }
+      } 
+      // else {
+      //   this.toastr.error( res?.message , 'error', { timeOut: 2000,positionClass: 'toast-bottom-right'});
+      // }
+    },
+    (err:any)=>{
+      this.showList=false;
+      this.toastr.error(err.error.errors[0] , 'error', { timeOut: 2000,positionClass: 'toast-bottom-right'});
     })
   }
  
   ////////////////////////////////////////////////////////////////////////
  
-  onScrollDown(event:any) {
-    this.scrollIndex+=1
-    this.arrIndx+=16
-    console.log("scrolled down!", this.scrollIndex)
-    //this.newFunc(this.scrollIndex)
+  // onScrollDown(event:any) {
+  //   this.scrollIndex+=1
+  //   this.arrIndx+=16
+  //   console.log("scrolled down!", this.scrollIndex)
+  //   //this.newFunc(this.scrollIndex)
  
-    if(this.address_result=='top_seller' || this.address_result=='occasion' || this.address_result=='best_products'|| this.address_result=='best_services' || this.address_result=='search_results' || this.address_result=='filter_result' || this.address_result=='stores' || this.address_result=='products' ||  this.address_result=='services') {
-     this.scroll_form.page= this.scrollIndex
-     console.log("filterProductService" , this.scroll_form)
-      this.filter_service.filterTopProductService(this.scroll_form).subscribe((res:any)=>{
-        switch(this.scroll_form?.type) {
-          case 'products': {
-            this.filter_result.push(...res?.data?.products['data']) ;
-            break ;
-          };
-          case 'services': {
-            this.filter_result.push(...res?.data?.services['data']) ;
-            break ;
-          }
-        }
+  //   if(this.address_result=='top_seller' || this.address_result=='occasion' || this.address_result=='best_products'|| this.address_result=='best_services' || this.address_result=='search_results' || this.address_result=='filter_result' || this.address_result=='stores' || this.address_result=='products' ||  this.address_result=='services') {
+  //    this.scroll_form.page= this.scrollIndex
+  //    console.log("filterProductService" , this.scroll_form)
+  //     this.filter_service.filterTopProductService(this.scroll_form).subscribe((res:any)=>{
+  //       switch(this.scroll_form?.type) {
+  //         case 'products': {
+  //           this.filter_result.push(...res?.data?.products['data']) ;
+  //           break ;
+  //         };
+  //         case 'services': {
+  //           this.filter_result.push(...res?.data?.services['data']) ;
+  //           break ;
+  //         }
+  //       }
   
-        if(!this.refreshSideBarTitle && this.occasionTobBarTitle) {
-          this.filter_service.setRefreshTitle({title:'occasion',value:res?.data?.occasion_name}) // to show title after refresh  , this is not good way to get title backend should make separate api get name by id 
-        }
-        else if (this.refreshSideBarTitle && !this.occasionTobBarTitle) {
-          this.filter_service.setRefreshTitle({title:'filter_result', value:null})
-        }
+  //       if(!this.refreshSideBarTitle && this.occasionTobBarTitle) {
+  //         this.filter_service.setRefreshTitle({title:'occasion',value:res?.data?.occasion_name}) // to show title after refresh  , this is not good way to get title backend should make separate api get name by id 
+  //       }
+  //       else if (this.refreshSideBarTitle && !this.occasionTobBarTitle) {
+  //         this.filter_service.setRefreshTitle({title:'filter_result', value:null})
+  //       }
        
-      })
-    }
-    else {
-      this.filter_service.filterTopSeller(this.scroll_form).subscribe((res:any)=>{
-        if(res?.data?.providers) {
-          this.filter_result.push(...res?.data?.providers['data']) 
+  //     })
+  //   }
+  //   else {
+  //     this.filter_service.filterTopSeller(this.scroll_form).subscribe((res:any)=>{
+  //       if(res?.data?.providers) {
+  //         this.filter_result.push(...res?.data?.providers['data']) 
   
-          if(!this.refreshSideBarTitle) {
-            this.filter_service.setRefreshTitle({title:'category', value:res?.data?.category_name}) // to show title after refresh  , this is not good way to get title backend should make separate api get name by id 
-          }else {
-            this.filter_service.setRefreshTitle({title:'filter_result', value:null})
-          }
+  //         if(!this.refreshSideBarTitle) {
+  //           this.filter_service.setRefreshTitle({title:'category', value:res?.data?.category_name}) // to show title after refresh  , this is not good way to get title backend should make separate api get name by id 
+  //         }else {
+  //           this.filter_service.setRefreshTitle({title:'filter_result', value:null})
+  //         }
         
-        }
-        else {
-          this.filter_result.push(...res?.data['data'])
-        }
-     }) 
-    }
-  }
+  //       }
+  //       else {
+  //         this.filter_result.push(...res?.data['data'])
+  //       }
+  //    }) 
+  //   }
+  // }
 
-  // onPaginateChange(event:any){
-  //   this.pageIndex=event.pageIndex+1
-  //   console.log("onPaginateChange",event,this.pageIndex)
-  //   console.log(this.pageIndex)
-  //   // this.getBestProducts()
-  // }  
+  onPaginateChange(event:any){
+     
+    this.pageIndex=event.pageIndex+1
+    this.scroll_form.page=this.pageIndex ;
+    
+    if(this.filterType=='product' &&  this.managePagination==false ) {
+      this.filterProductService(this.scroll_form)
+    }
+    else if(this.filterType=='seller' &&  this.managePagination==false ) {
+      this.filterSellers(this.scroll_form)
+    }
+  }  
 }  

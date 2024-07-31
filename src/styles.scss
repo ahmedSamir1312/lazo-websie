@@ -4,14 +4,34 @@
 @import 'ngx-owl-carousel-o/lib/styles/scss/owl.carousel';
 @import 'ngx-owl-carousel-o/lib/styles/scss/owl.theme.default';
 @import "@ng-select/ng-select/themes/default.theme.css";
+@import 'ngx-toastr/toastr';
+
+@font-face {
+  font-family: myFirstFont;
+  // src: url('assets/fonts/Open_Sans/OpenSans-Light.ttf'); 
+  src: url('assets/fonts/Open_Sans/static/OpenSans-Medium.ttf');
+}
  
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+html, body {
+   height: 100%;  
+   font-family: myFirstFont !important;
+ }
+body { margin: 0; }
  
 .ph-item {
   border-radius: 8px ;
 }
 
+
+.mat-h1, .mat-headline-5, .mat-typography .mat-h1, .mat-typography .mat-headline-5, .mat-typography h1 {
+  font-family: myFirstFont !important;
+ 
+}
+.mat-typography h1  {
+  font-weight: 900 !important;
+  font-size: 24px !important;
+}
+ 
 //////////////////////Public Style///////////////////////////
   .form-group {
   
@@ -444,4 +464,24 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
     padding-bottom: 0 !important;
   }
 
+ ////////////////////////////mat paginator/////////////////////////////
  
+ .mat-mdc-paginator-page-size {
+  display: none !important;
+ }
+
+ .mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
+  background-color: #c31919 !important;
+}
+
+.mat-mdc-paginator-icon {
+  fill: lavenderblush !important;
+}
+
+.mat-mdc-icon-button svg {
+  filter: brightness(0) saturate(100%) invert(25%) sepia(35%) saturate(4642%) hue-rotate(334deg) brightness(91%) contrast(111%) !important;
+}
+
+.mat-mdc-paginator {
+  color:#8088a4; 
+}

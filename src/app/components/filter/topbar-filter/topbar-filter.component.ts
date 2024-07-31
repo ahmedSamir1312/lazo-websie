@@ -40,61 +40,69 @@ export class TopbarFilterComponent implements OnInit {
 
   constructor(private public_service:PublicService , private filter_service:FilterService , private top_service:TopService  , private route:ActivatedRoute , private router:Router ,private location: LocationStrategy) {
    
-    this.route.queryParams.subscribe((params:any) => {  
-      this.selectedValue =Object.values(params)[0]
-      switch(Object.keys(params)[0]) {
-        // case 'category' : {
-        //   this.types=['products' ,'services' , 'stores' ,'categories'];
-        //   this.searchSelect='categories';
-        //   break ;
-        // } ;
-        // case 'occasion' : {
-        //   this.types=['products' ,'services' , 'stores' ,'occasions'];
-        //   this.searchSelect='occasions';
-        //   break ;
-        // }
-        case 'type' : {
-          this.types=['products' ,'services' , 'stores' ];
-          let type=Object.values(params)[0]
-          switch(type) {
-            case 'top_seller':
-            case 'stores': {
-              this.searchSelect='stores';
-              break ;
-            }
-            case 'best_products':
-            case 'products': {
-                this.searchSelect='products';
+    this.route.queryParams.subscribe((params:any) => { 
+      if( Object.keys(params).length==0 ) {  // if change filter page close history 
+        this.showHistoryList=false ;
+        this.showResults=false ;
+      }
+      else {
+        // if(Object.keys(params).length==0) 
+        this.selectedValue =Object.values(params)[0]
+        switch(Object.keys(params)[0]) {
+          // case 'category' : {
+          //   this.types=['products' ,'services' , 'stores' ,'categories'];
+          //   this.searchSelect='categories';
+          //   break ;
+          // } ;
+          // case 'occasion' : {
+          //   this.types=['products' ,'services' , 'stores' ,'occasions'];
+          //   this.searchSelect='occasions';
+          //   break ;
+          // }
+          case 'type' : {
+            this.types=['products' ,'services' , 'stores' ];
+            let type=Object.values(params)[0]
+            switch(type) {
+              case 'top_seller':
+              case 'stores': {
+                this.searchSelect='stores';
                 break ;
+              }
+              case 'best_products':
+              case 'products': {
+                  this.searchSelect='products';
+                  break ;
+              }
+              case 'best_services':
+              case 'services': {
+              this.searchSelect='services';
+              break ;
+              }
             }
-            case 'best_services':
-            case 'services': {
-            this.searchSelect='services';
             break ;
-            }
           }
-          break ;
-        }
 
-        case 'web' : {
-          let storedWeb:any = sessionStorage.getItem('web');
-          if(storedWeb) {
-            let storedForm=JSON.parse(storedWeb)  
-            if(storedForm?.type) {
-             // this.types=['products' ,'services' , 'stores' ];
-              this.searchSelect=storedForm?.type;
+          case 'web' : {
+            let storedWeb:any = sessionStorage.getItem('web');
+            if(storedWeb) {
+              let storedForm=JSON.parse(storedWeb)  
+              if(storedForm?.type) {
+              // this.types=['products' ,'services' , 'stores' ];
+                this.searchSelect=storedForm?.type;
+              }
+              if(storedForm?.is_promoted) {
+              //  this.types=['products' ,'services' , 'stores' ];
+                this.searchSelect='stores';
+              }
             }
-            if(storedForm?.is_promoted) {
-            //  this.types=['products' ,'services' , 'stores' ];
-              this.searchSelect='stores';
-            }
+          
+            break ;
           }
-         
-          break ;
-        }
-        default : {
-        //  this.types=['products' ,'services' , 'stores'];
-         this.searchSelect = 'products' ;
+
+          default : {
+          //  this.types=['products' ,'services' , 'stores'];
+          this.searchSelect = 'products' ;
+          }
         }
       }
     })

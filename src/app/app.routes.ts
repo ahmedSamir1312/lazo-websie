@@ -15,8 +15,7 @@ export const routes: Routes = [
           { path:'', component: HomePageComponent },
           { path:'filter', component: FilterPageComponent } // FilterComponent }
        
-    
-        // { 
+       // { 
         //     path:'',
         //     // loadChildren:()=>import('').then(m=>m.)
         // }
