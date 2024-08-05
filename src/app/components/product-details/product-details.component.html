@@ -1,25 +1,264 @@
-<div class="gallery-container">
-
-    <div class="product-gallery__featured">
-      <owl-carousel-o [options]="{items: 1, dots:false, margin:8, autoWidth: true}" #owlCar>
-        <ng-container *ngFor="let image of productImages">
-          <ng-template carouselSlide [id]="image.url" [width]="imageSize">
-            <img [src]="image.url">
-          </ng-template>
-        </ng-container>
-      </owl-carousel-o>
-    </div>
-  
-    <div class="product-gallery__carousel">
-      <owl-carousel-o [options]="{items:3, dots:false, margin:5, autoWidth: true}">
-        <ng-container *ngFor="let image of productImages; let i = index">
-          <ng-template carouselSlide [id]="image.url+i"  [width]="80">
-            <a (click)="owlCar.to(image.url); changeimage(image.url+i)">
-              <img [src]="image.url"
-                   [ngClass]="{'product-gallery__carousel-item--active':selectedImage === image.url+i || (i == 0 && !selectedImage)}">
+<section class="product_details"> 
+  <div class="row"> 
+      <div class="col-12 align-self-center mt-3 mb-4"> 
+        <h1 class="fw-bold mb-0">   
+      
+            <a [routerLink]="['/']">   
+              <img src="assets/icons/Arrow_Left.svg">  
+              {{type|titlecase}} Details
             </a>
-          </ng-template>
-        </ng-container>
-      </owl-carousel-o>
+        
+        </h1>
+      </div>
+  </div>
+
+   
+  <div class="row info">
+    <div class="col-lg-4 col-md-4 col-12">  
+      <app-vertical-gallery></app-vertical-gallery> 
+    </div>
+    <div class="col-lg-8 col-md-8 col-12">  
+      <div>
+        <div class="row">
+
+          <div class="m-auto" [ngClass]="{'col-lg-8 col-12':type=='product'  ,'col-12':type!='product'}">
+            <h1 class="text-start mb-0 mt-2">Name of product Saudi Arabian </h1>
+          </div>
+
+          @if(type=='product') {  
+            <div class="col-lg-4 col-12 m-auto">
+              <p class="stock text-success mb-0 mt-2">12 In Stock</p>
+            </div>
+          }
+
+          <div class="col-lg-8 col-md-8 col-7 mt-3 mx-auto">
+            <h1 class="price text-start mb-0 mt-2"> 
+
+              <span class="text-danger fw-bold"> SAR 350 </span>
+
+               <span class="text-secondary"> 
+                 <del> SAR 450 </del> 
+              </span> 
+               
+              <small class="w-100 text-secondary d-block"> All prices include VAT</small>
+            </h1>
+          </div>
+
+          <div class="col-lg-4 col-md-4 col-5 mt-3 mx-auto">
+            <p class="text-end mb-0 mt-2"> 
+              <img class="mx-1" src="../../../assets/icons/Star.svg">
+              <span class="mx-1">5.0</span> 
+              <span class="text-secondary"> (500) </span> 
+            </p>
+          </div>
+
+          <div class="col-lg-12 col-12 mt-3  m-auto">
+            <h1 class="text-start mb-0 mt-2">Description</h1>
+            <p class="text-secondary mt-2"> Lorem ipsum dolor sit amet consectetur. Commodo sed est lacus duis praesent odio amet arcu nec. Non est sit nullam malesuada faucibus suscipit mattis tempus ut. Erat est aliquam egestas enim id risus. Nulla quis tortor elementum id purus. Tortor et dictum ut nunc nibh dolor nulla sapien. Varius integer etiam ipsum sed arcu. Eu nunc pellentesque Read More</p>
+          </div>
+
+          <div class="col-lg-12 col-12 mt-3  m-auto">
+           
+            <h1 class="text-start mb-0">About {{type|titlecase}}</h1>
+
+            @if(type=='product') {
+
+              <ul class="list-unstyled">
+                <li> 
+                   <span> Product Color : </span> 
+                   <span class="text-secondary">  <span class="d-inline-block color" [style.backgroundColor]="'#E21B33'"></span> {{'Blue'}} </span>
+                </li>
+
+                <li> 
+                  <span> Product Size : </span>
+
+                  @if(sizes.length!=0) {
+
+                    @for(size of sizes ; track size) {  
+                      <span class="text-secondary multi"> {{size}} </span>
+                    }
+
+                  }
+
+                  @else { 
+                    <span class="text-secondary"> No sizes available </span>
+                  }
+                
+                </li>
+
+                <li> 
+
+                  <span> Categories : </span> 
+
+                  @if(categories.length!=0) {
+
+                    @for(category of categories ; track category) {  
+                     <span class="text-secondary multi"> {{category}} </span>
+                    }
+
+                  }
+                  @else { 
+                    <span class="text-secondary"> No categories available </span>
+
+                  }
+
+                </li>
+
+                <li> 
+
+                  <span> Occasions : </span>
+
+                  @if(occasions.length!=0) {
+
+                    @for(occasion of occasions ; track occasion) { 
+
+                      <span class="text-secondary multi"> {{occasion}}</span>
+
+                    }
+                  }
+                  @else { 
+                    <span class="text-secondary"> No occasions available </span>
+                  }
+                </li>
+
+                <li> 
+                  <span> Expected Time for processing : </span>
+                  <span class="text-secondary"> {{'3 days, 2hrs, 10 mins'}}</span>
+                </li>
+              </ul>
+            }
+            @else { <!-- Service Details--> 
+              <ul class="list-unstyled">
+                <li> 
+                  <span> Expected Time for processing : </span>
+                  <span class="text-secondary"> {{'3 days, 2hrs, 10 mins'}}</span>
+                </li>
+
+                <li> 
+                  <span> Card Type : </span>
+                  <span class="text-secondary"> {{'Hard'}}</span>
+                </li>
+
+                <li> 
+                  <span> Price for hard card :</span>
+                  <span class="text-secondary"> {{'SAR 35'}}</span>
+                </li>
+
+                
+                <li> 
+                  <span> Card Expiration :</span>
+                  <span class="text-secondary"> {{'20 Days'}}</span>
+                </li>
+
+                <li> 
+                  <span> provide this service out of the store :</span>
+                  <span class="text-secondary"> {{'Yes'}}</span>
+                </li>
+
+                <li> 
+
+                  <span> Categories : </span> 
+
+                  @if(categories.length!=0) {
+
+                    @for(category of categories ; track category) {  
+                     <span class="text-secondary multi"> {{category}} </span>
+                    }
+
+                  }
+                  @else { 
+                    <span class="text-secondary"> No categories available </span>
+
+                  }
+
+                </li>
+
+              </ul>
+            }
+           
+          </div>
+   
+        </div>
+      </div>
     </div>
   </div>
+
+
+  <h1 class="text-start my-4">Sold By</h1>
+
+  <div class="row sold_by"> 
+
+    <div class="col-10"> 
+
+      <div class="d-flex m-auto"> 
+        <div class="store_img me-2 align-self-center"> 
+          <img src="assets/no-user.svg" alt="centerImg"> 
+        </div>
+        <div  class="ms-2 align-self-center"> 
+          <h2 class="mb-1 store_name"> Beauty Center</h2>
+          <span class="text-end"> 
+            <img class="me-1" src="assets/icons/Star.svg">
+            <span class="mx-1">5.0</span> 
+            <span class="text-secondary"> (500) </span> 
+          </span>
+        </div>
+      </div> 
+      
+    </div>
+
+    <div class="col-2 text-end m-auto" >  
+
+      <span class="go"> 
+        <img src="assets/icons/Arrow-Up.svg" alt="go">
+      </span>
+
+    </div> 
+
+  </div>
+
+  <h1 class="text-start my-4">Product Ratings & Reviews</h1>
+
+  <div class="row sold_by">
+
+    <div class="col-4"> 
+      <h2 class="mb-1">  
+        <img class="me-1" src="assets/icons/Star.svg" height="25px">
+        <span class="mt-1"> 4.5</span>
+      </h2>
+    </div>
+
+    <div class="col-8 text-end m-auto" >  
+      <span class="text-secondary"> 
+        Based on 500 ratings
+      </span>
+    </div> 
+ 
+  </div>
+  
+  <app-rating-review> </app-rating-review>
+
+
+  <div class="products">  
+    <div class="row my-5"> 
+         <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Related {{type|titlecase}}s </h1> </div>
+         <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'best_products' }"> See All </a> </div>
+     </div>
+     <div class="product_carousel"> 
+         <owl-carousel-o [options]="ProductOptions">
+             @for(product of product_arr ; track product ) {
+                 <ng-template carouselSlide [id]="product?.id">
+                     <div class="card">
+                         <app-product [data]="{type:type,values:product}"> </app-product>
+                     </div>
+                 </ng-template> 
+             }
+         </owl-carousel-o>
+     </div>  
+ </div>
+
+</section>
+
+
+ 
+
+ 

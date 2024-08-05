@@ -5,6 +5,7 @@ import { Routes } from '@angular/router';
 import { AppLayoutComponent } from './layout/app-layout/app-layout.component';
 import { FilterPageComponent } from './components/filter/filter-page/filter-page.component';
 import { HomePageComponent } from './components/home/home-page/home-page.component';
+import { ProductDetailsComponent } from './components/product-details/product-details.component';
  
  
 export const routes: Routes = [
@@ -13,8 +14,9 @@ export const routes: Routes = [
         component:AppLayoutComponent ,
         children:[
           { path:'', component: HomePageComponent },
-          { path:'filter', component: FilterPageComponent } // FilterComponent }
-       
+          { path:'filter', component: FilterPageComponent },
+          { path:'details', component: ProductDetailsComponent },
+           
        // { 
         //     path:'',
         //     // loadChildren:()=>import('').then(m=>m.)

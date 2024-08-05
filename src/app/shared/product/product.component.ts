@@ -3,11 +3,12 @@ import { Component, Input,  OnInit } from '@angular/core';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { CommonModule } from '@angular/common';
 import { MissingImageDirective } from '../../directives/missing-image.directive';
+import { RouterModule } from '@angular/router';
  
 @Component({
   selector: 'app-product',
   standalone: true,
-  imports: [CommonModule ,MissingImageDirective], //FeatherModule
+  imports: [CommonModule ,MissingImageDirective , RouterModule], //FeatherModule
   templateUrl: './product.component.html',
   styleUrl: './product.component.scss'
 })

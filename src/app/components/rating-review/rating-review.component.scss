@@ -1,0 +1,38 @@
+.sold_by {
+
+    background-color: #fff;
+    padding: 15px ;
+    border-radius: 5px ;
+    border: 1px solid #E9EAEF;
+    
+    .store_img {
+      height: 50px;
+      width: 50px;
+      border-radius: 50%;
+    }
+
+    .store_name {
+      font-weight: 500;
+    }
+
+    .col-md-6 {
+        &:nth-of-type(2) {
+            margin: auto;
+            text-align: end; 
+
+            @media (max-width:425px) {
+             
+               text-align: start;
+                span {
+                    margin-top: 10px;
+                    margin-left: 65px;
+                    display: block;
+
+                }  
+              
+            } 
+        }
+    }
+ 
+  }
+ 
