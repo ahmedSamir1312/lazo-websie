@@ -1,10 +1,14 @@
 .product_details {
+
   padding: 10px ;
 
   .info {
+
    background-color: #fff;
-   padding: 15px ;
+   padding:20px ;
    border-radius: 5px ;
+   @media (max-width:768px) {  padding:15px ; } 
+
     .stock {
       text-align: end;
       @media (max-width:768px) { text-align: start; } 
@@ -28,7 +32,7 @@
 
         line-height: 40px;
 
-        @media (max-width:768px) {ine-height:35px; } 
+        @media (max-width:768px) { line-height:35px; } 
 
         &:first-of-type {
           margin-top: 10px;
@@ -56,7 +60,7 @@
  
   }
 
-  .sold_by {
+  .sold_by , .total_rates {
 
     background-color: #fff;
     padding: 15px ;

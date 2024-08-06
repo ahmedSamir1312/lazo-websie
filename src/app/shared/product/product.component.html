@@ -1,7 +1,7 @@
 @if(items && type!='seller') { <!-- product or service -->
     <section class="product"> 
         <img class="coverImg" [src]="items?.imagePath"  alt="no imagePath"  appMissingImage>  
-        <div [ngClass]="{'px-2 pb-2':isMobile  ,'pb-3 px-3':!isMobile}" [routerLink]="['/details']">    
+        <div [ngClass]="{'px-2 pb-2':isMobile  ,'pb-3 px-3':!isMobile}" [routerLink]="['/',type,1]">    
             <div class="details mt-2">
                 <h2 class="mb-2 name"> {{items?.name}}</h2>
                 <h3 class="text-danger mb-2 price">
@@ -29,7 +29,7 @@
 @else if(items && type=='seller') {   <!-- best seller -->
     <section class="seller"> 
         <img class="coverImg" [src]="items?.coverImagePath" alt="coverImage"  appMissingImage> 
-        <div   [ngClass]="{'px-2 pb-2':isMobile  ,'pb-3 px-3':!isMobile}">   <!--class="pt-2"-->
+        <div  class="pt-2" [ngClass]="{'px-2 pb-2':isMobile  ,'pb-3 px-3':!isMobile}"> 
             <div class="d-flex">   
                 <div class="seller_img align-self-center"> 
                     <img [src]="items?.imagePath" onerror="this.src='assets/no-user.svg'"> <!-- title="product"--> 
@@ -45,7 +45,7 @@
                 </div>
             </div>
             
-            <div > <!--class="mt-2"-->
+            <div class="mt-2"> 
                 <button class="btn btn-danger w-100"> View Store </button> 
             </div>
         </div>

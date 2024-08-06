@@ -15,7 +15,7 @@ export const routes: Routes = [
         children:[
           { path:'', component: HomePageComponent },
           { path:'filter', component: FilterPageComponent },
-          { path:'details', component: ProductDetailsComponent },
+          { path:':type/:id', component: ProductDetailsComponent },
            
        // { 
         //     path:'',

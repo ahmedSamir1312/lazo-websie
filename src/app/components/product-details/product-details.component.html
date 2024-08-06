@@ -14,14 +14,16 @@
 
    
   <div class="row info">
+
     <div class="col-lg-4 col-md-4 col-12">  
       <app-vertical-gallery></app-vertical-gallery> 
     </div>
+
     <div class="col-lg-8 col-md-8 col-12">  
-      <div>
+      <div class="ps-2">
         <div class="row">
 
-          <div class="m-auto" [ngClass]="{'col-lg-8 col-12':type=='product'  ,'col-12':type!='product'}">
+          <div class="m-auto" [ngClass]="{'col-lg-8 col-12':type=='product' ,'col-12':type!='product'}">
             <h1 class="text-start mb-0 mt-2">Name of product Saudi Arabian </h1>
           </div>
 
@@ -181,9 +183,9 @@
         </div>
       </div>
     </div>
+
   </div>
-
-
+ 
   <h1 class="text-start my-4">Sold By</h1>
 
   <div class="row sold_by"> 
@@ -218,7 +220,7 @@
 
   <h1 class="text-start my-4">Product Ratings & Reviews</h1>
 
-  <div class="row sold_by">
+  <div class="row total_rates">
 
     <div class="col-4"> 
       <h2 class="mb-1">  
@@ -236,8 +238,7 @@
   </div>
   
   <app-rating-review> </app-rating-review>
-
-
+ 
   <div class="products">  
     <div class="row my-5"> 
          <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Related {{type|titlecase}}s </h1> </div>
