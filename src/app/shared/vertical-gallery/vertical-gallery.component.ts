@@ -10,7 +10,7 @@ import { CarouselModule } from 'ngx-owl-carousel-o';
   styleUrl: './vertical-gallery.component.scss'
 })
 export class VerticalGalleryComponent  implements OnInit{
-  addedWishlist:boolean=true;
+  
   sliderOptions: any = {
     loop: true,
     margin:12,
@@ -30,7 +30,7 @@ export class VerticalGalleryComponent  implements OnInit{
         },
     }
   };
-
+  addedWishlist:boolean=true;
   startPosition: number = 0;
   productImages :any= [ 
     {url: 'assets/test/rectangle.svg'},

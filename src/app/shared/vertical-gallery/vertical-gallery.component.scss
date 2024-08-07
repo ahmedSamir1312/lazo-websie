@@ -20,4 +20,13 @@
     }
   }
   
-  
+ 
+.sticky {
+    position: sticky;
+    top: 0;
+    background-color:transparent;
+    padding: 10px;
+    z-index: 1;
+}
+
+ 

@@ -29,7 +29,7 @@ export class ProductDetailsComponent implements OnInit {
  public sizes:any= ['Small' , 'Medium' ,'Large'];
  public categories:any= ['Category 1' , 'Category 2' , 'Category 3'];
  public occasions:any= ['Occasion 1', 'Occasion  2'  , 'Occasion 3'];
-
+ 
  public product_arr:any = [ 
   {  name:'lazo test 1' , imagePath:'assets/no-image.svg' ,price:'100' ,ratings_count:2 , overall_rating:200 } ,
   {  name:'lazo test 2' , imagePath:'assets/no-image.svg' ,price:'100' ,ratings_count:2 , overall_rating:200 } ,

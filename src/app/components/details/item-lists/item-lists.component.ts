@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, SimpleChanges } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
  
 import {MatRadioModule} from '@angular/material/radio';
@@ -70,8 +70,8 @@ export class ItemListsComponent implements OnInit {
   addRadios(index:any)  {  
      this.radios(index).push(new FormControl(false))
   }
- 
- 
+  
+  selected_radios:any=[]
   radioValue(parent_index:any , child_index:any ) {
     this.form.value.lists[parent_index].radios[child_index]=true;
     this.form.value.lists[parent_index].radios.forEach((element:any ,index:any) => {
@@ -79,34 +79,86 @@ export class ItemListsComponent implements OnInit {
         this.form.value.lists[parent_index].radios[index]=false;
       }
     });
-    
-  }
-  
-  get f():any {return this.form.controls}
+   /////////////////////final selected radios////////////////////////
 
-  Submit() {
-    let itemArr:any = [];
-    let radiosArr:any = [];
+   this.checkValue()
+  //   this.selected_radios = [];
+  //   if(this.form.value?.lists.length!=0) {
+  //   this.form.value?.lists.forEach((list:any ,i:any ) => { 
+  //     list.radios.forEach((rad:any , e:any)=>{
+  //       if(rad==true) {
+  //         this.selected_radios.push({list:this.detail_lists[i]?.id,items:this.detail_lists[i]?.items[e]?.id})
+  //       }
+  //     })
+  //   })
+  //  }
+  //   console.log("selected_radios",this.selected_radios)
+  }
+
+  storedLists:any=[]
+  selected_checks:any=[]
+  checkValue() {
+    /////////////////////final selected checks////////////////////////
+    this.selected_checks=[]
+    this.selected_radios = [];
     if(this.form.value?.lists.length!=0) {
       this.form.value?.lists.forEach((list:any ,i:any ) => { 
-          list.items.forEach((item:any , e:any)=>{
-            if(item==true) {
-              itemArr.push({list:this.detail_lists[i]?.id,items:this.detail_lists[i]?.items[e]?.id})
-            }
-           })
+        list.items.forEach((item:any , e:any)=>{
+          if(item==true) {
+            this.selected_checks.push({list:this.detail_lists[i]?.id,items:this.detail_lists[i]?.items[e]?.id})
+          }
+        })
 
-          list.radios.forEach((rad:any , e:any)=>{
-            if(rad==true) {
-             radiosArr.push({list:this.detail_lists[i]?.id,items:this.detail_lists[i]?.items[e]?.id})
-            }
-          })
-        
-      })
-       console.log("itemArr",itemArr)
-       console.log("radiosArr",radiosArr)
+        list.radios.forEach((rad:any , e:any)=>{
+          if(rad==true) {
+            this.selected_radios.push({list:this.detail_lists[i]?.id,items:this.detail_lists[i]?.items[e]?.id})
+          }
+        })
+     })
+      
+      let choices:any = [...this.selected_checks , ...this.selected_radios] // collect radio and check value in one array 
+      let product_selected_list_items_ids:any=this.convertArrayOfObjToStr(choices) // send to api 
+     // console.log("product_selected_list_ids" ,product_selected_list_items_ids)
+      let lists = this.storedLists.map((x:any) =>  x.list ); //get list ids
+      let simpleArray:any = lists.filter((element:any, i:any) => i === lists.indexOf(element)); // remove redundant from list ids
+      let product_selected_list_ids:any = simpleArray.join(','); // send to api 
+      //console.log("product_selected_list_ids" ,product_selected_list_ids)
     }
-    
+  }
+
+  get f():any {return this.form.controls}
+ 
+  convertArrayOfObjToStr(arrOfobjs:any){
+    var subv=[]
+    var newArray = arrOfobjs.reduce(function(acc:any, curr:any) {
+      var findIfNameExist = acc.findIndex(function(item:any) {
+         return item.list === curr.list;
+       })
+       if (findIfNameExist === -1) {
+         let obj = {
+           'list': curr.list,
+           "value": [curr.items] 
+         }
+         acc.push(obj)
+       } 
+       else {
+       acc[findIfNameExist].value.push(curr.items)
+       }
    
-   // console.log(" value",this.form.value)
+       return acc;
+      }, []); 
+   
+   
+     this.storedLists = newArray.sort((s1:any, s2:any) => {
+       return s1.list - s2.list;
+     });
+    
+      for(var i=0 ; i<newArray.length ; i++){
+        subv.push(newArray[i].value)
+     }
+     
+     let finalStr = subv.map((a:any) => a.join(",")).join('|');
+
+    return finalStr ;
   }
 }

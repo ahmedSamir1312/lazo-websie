@@ -14,11 +14,11 @@
 
    
   <div class="row info">
-
-    <div class="col-lg-4 col-md-4 col-12">  
-      <app-vertical-gallery></app-vertical-gallery> 
-    </div>
-
+ 
+    <div class="col-lg-4 col-md-4 col-12 pb-0">  
+       <app-vertical-gallery></app-vertical-gallery> 
+     </div>
+     
     <div class="col-lg-8 col-md-8 col-12">  
       <div class="ps-2">
         <div class="row">
@@ -182,7 +182,7 @@
           
           @if(details?.lists.length!=0) {  
             <div class="col-12"> 
-              <app-item-lists [data]="details?.lists"></app-item-lists> 
+              <app-item-lists [data]="details?.lists"></app-item-lists>  <!-- [data]="details?.lists"-->
             </div>
           }
         </div>
