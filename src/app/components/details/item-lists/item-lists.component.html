@@ -1,0 +1,71 @@
+<form [formGroup]="form">
+    <ng-container formArrayName="lists"> 
+        @for(list of lists().controls ; track  list ;let parent_index= $index) { 
+            <ng-container  [formGroupName]="parent_index">
+                <div class="list row">
+                    <div class="col-12 my-3">
+                        <h2 class="fw-bold text-start mb-2">{{list?.name_en}}</h2>
+                        <span class="text-secondary"> {{list?.is_multi_selectable=='1'? ' Choose more than one item' : 'Choose one item only' }}  </span>
+                    </div>
+                    
+                    <div class="items">  
+                    
+                       @if(detail_lists[parent_index]?.is_multi_selectable=='1') {  
+                        <ng-container formArrayName="items"> 
+                            @for( item of items(parent_index).controls ; track item ;let child_index= $index) { 
+    
+                                <div class="row item mx-2"> 
+                               
+                                    <div class="col-10 px-0"> 
+                                        <div class="checkbox mb-2"> 
+                                            <input [id]="'rate'+parent_index+child_index" type="checkbox" [formControlName]="child_index"> 
+                                            <label [for]="'rate'+parent_index+child_index" class="col-12 checkbox" >
+                                                <span></span>
+                                                <p class="item_name mb-0"> {{detail_lists[parent_index].items[child_index]?.name_en}}</p>
+                                            </label>
+                                        </div> 
+                                    </div>
+                                
+                                    <div class="col-2 text-end px-0 my-auto">  
+                                        <span class="text-secondary"> SAR {{detail_lists[parent_index].items[child_index]?.price}} </span>
+                                    </div> 
+ 
+                                </div>
+                            }
+                        </ng-container>
+                        }
+
+                        @else  {   
+                            <ng-container formArrayName="radios"> 
+                            @for( item of radios(parent_index).controls ; track item ;let radio_child_index= $index) { 
+                         
+                                <div class="row item mx-2">
+                               
+                                    <div class="col-10 px-0"> 
+                                        
+                                        <div class="radio">
+                                            <label for="test-{{parent_index}}">
+                                                <input type="radio" class="input-radio" name="test-{{parent_index }}" id="test-{{parent_index}} " [value]="detail_lists[parent_index].items[radio_child_index]?.id" (change)="radioValue(parent_index , radio_child_index)">
+                                                <span class="span_radio item_name"> {{detail_lists[parent_index].items[radio_child_index]?.name_en}} </span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                
+                                    <div class="col-2 text-end px-0 m-auto">  
+                                        <span class="text-secondary"> SAR {{detail_lists[parent_index].items[radio_child_index]?.price}} </span>
+                                    </div> 
+                     
+                                </div>
+                            }
+                          </ng-container>
+                        }
+                      
+                    </div>
+                </div>
+            </ng-container>
+        }
+    </ng-container>
+  
+<button class="btn btn-danger mt-2" (click)="Submit()"> submit</button> 
+
+</form>

@@ -11,6 +11,7 @@ import { PublicService } from './services/public.service';
 import { FilterService } from './services/filter.service';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideToastr } from 'ngx-toastr';
+import { DetailsService } from './services/details.service';
  
 const icons = {
   ChevronRight,
@@ -18,7 +19,7 @@ const icons = {
 };
 export const appConfig: ApplicationConfig = {
    providers: [ importProvidersFrom(HttpClientModule),provideRouter(routes), provideClientHydration(), provideAnimationsAsync()   // required animations module
-    , importProvidersFrom(FeatherModule.pick(icons)), PublicService ,FilterService , provideAnimations(),provideToastr()
+    , importProvidersFrom(FeatherModule.pick(icons)), PublicService , FilterService , DetailsService, provideAnimations(),provideToastr()
      ] // provideAnimations(), provideToastr()
 };
    

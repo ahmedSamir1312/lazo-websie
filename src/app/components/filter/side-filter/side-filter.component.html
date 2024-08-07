@@ -88,7 +88,7 @@
                 <span accordion-heading >
                     <img src="../../assets/icons/down-arrow.svg"> 
                 </span>
-                <div div class="checkbox"> 
+                <div class="checkbox"> 
                     @for(rate of Rates.controls; track rate ){ 
                         <ng-container formArrayName="ratings"> 
                             <input [id]="'rate'+$index" type="checkbox" [formControlName]="$index">
