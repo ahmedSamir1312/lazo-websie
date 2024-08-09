@@ -58,7 +58,7 @@
 
             <!-- <input type="text" class="form-control" aria-label="Search" name="searchText" placeholder="Search" [(ngModel)]="searchText" (keyup.enter)="onChangeSearch(searchText)" [ngStyle]="{'border-bottom-left-radius': showResults== true ? '0px' : '5px' , 'border-bottom-right-radius': showResults== true ? '0px' : '5px' , 'border-bottom ': showResults== true ? '1px solid transparent' : '1px solid #E6E9EC'}" (focus)="showResults=true"  (blur)="(searchText==' ' || showHistoryList==false) ? showResults=false : showResults=true">  -->
             <mat-form-field class="example-form-field">
-              <input matInput type="text" aria-label="Search" autocomplete="off"  name="searchText" placeholder="Search" 
+              <input matInput type="text" aria-label="Search" autocomplete="off"  name="searchText" placeholder="Search by {{searchSelect}}" 
               [(ngModel)]="searchText"
               (keyup.enter)="onChangeSearch(searchText)" 
               (keyup)="getHistory(searchText)"

@@ -2,24 +2,40 @@
   <div class="row"> 
       <div class="col-md-8 col-12 align-self-center mt-3 mb-4"> 
         <h1 class="fw-bold mb-0">   
-          @if(address){
+          @if(address){ <!-- address !='search results' || address!='filter result'-->
             <a [routerLink]="['/']">   
               <img src="assets/icons/Arrow_Left.svg">  
               {{address|titlecase}} 
               @if(sub_address) {
-                <span> - {{sub_address|titlecase}}</span>
+                <span class="text-danger">{{sub_address|titlecase}}</span>  
               }
             </a>
           }
+          <!-- @else {
+            <a [routerLink]="['/']">   
+              <img src="assets/icons/Arrow_Left.svg">  
+              {{address|titlecase}}  {{searchInputValue |titlecase}} 
+              @if(searchInputValue) {
+                For <span class="text-danger"> {{searchInputValue |titlecase}} </span>
+              }
+             </a>
+          } -->
         </h1>
       </div>
 
-      <div class="col-md-4 col-12 align-self-center mt-3 mb-4"> </div> 
+      <div class="col-md-4 col-12 align-self-center mt-3 mb-4"> 
+        @if(showLocalSearch) {  
+        <div class="form-group">
+          <input class="form-control" style="text-indent: 20px;" autocomplete="off" name="local_search" placeholder="search in filter result" [(ngModel)]="searchInputValue" (keyup.enter)="localSearchValue(searchInputValue)">
+          <img class="icon" src="assets/icons/Search.svg" alt="search" style="position: relative; bottom:34px; left:5px"> 
+        </div>  
+       }
+      </div> 
      
-      @if(address=='occasion') { 
+      <!-- @if(address=='occasion') { 
         <app-tabs></app-tabs>
       }
-    
+     -->
       <div class="col-lg-3 col-md-4 col-12">  
          <app-side-filter></app-side-filter>  
       </div>

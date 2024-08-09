@@ -14,10 +14,10 @@ export class AppComponent implements OnInit {
   data:any=[];
   title = 'lazo-website';
   constructor(private public_service:PublicService ) {  
- 
-  }
-  ngOnInit(): void {
     this.HomeData();
+  }
+
+  ngOnInit(): void {
   }
 
   HomeData(){

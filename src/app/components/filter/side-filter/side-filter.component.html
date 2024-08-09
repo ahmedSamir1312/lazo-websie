@@ -94,7 +94,7 @@
                             <input [id]="'rate'+$index" type="checkbox" [formControlName]="$index">
                             <label [for]="'rate'+$index" class="col-12 checkbox">
                                 <span></span>
-                                <img class="me-2" src="assets/icons/Star.svg" height="16px" width="16px">  {{rates[$index]}}
+                                <img class="me-2" src="assets/icons/Star.svg" height="16px" width="16px">  {{rates[$index].value}}
                             </label>
                         </ng-container> 
                     }

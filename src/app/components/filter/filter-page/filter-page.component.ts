@@ -11,11 +11,12 @@ import { PublicService } from '../../../services/public.service';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
  import { ToastrModule, ToastrService } from 'ngx-toastr';
 import { timer } from 'rxjs';
+import { FormsModule } from '@angular/forms';
  // import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 @Component({
   selector: 'app-filter-page',
-  standalone: true,
-  imports: [CommonModule , RouterModule ,SideFilterComponent ,ProductComponent , MatPaginatorModule  ,TabsComponent,MatTabsModule , ToastrModule ],   //InfiniteScrollModule
+  standalone: true, 
+  imports: [CommonModule , RouterModule ,FormsModule ,SideFilterComponent ,ProductComponent , MatPaginatorModule  ,TabsComponent,MatTabsModule , ToastrModule ],   //InfiniteScrollModule
   templateUrl: './filter-page.component.html',
   styleUrl: './filter-page.component.scss',
   encapsulation: ViewEncapsulation.None
@@ -31,7 +32,7 @@ export class FilterPageComponent  implements OnInit {
  
   public showItems:boolean=false ;
   public filter_result:any=[];
-  public tabValue:any;
+  public tabValue:any='products';
   public values:any=[];
   public searchInputValue:any;
  
@@ -43,6 +44,7 @@ export class FilterPageComponent  implements OnInit {
   // scrollUpDistance = 2; 
   // scrollIndex:number=0;
   // arrIndx:number=0;
+  public showLocalSearch:boolean=false ;
   managePagination:boolean=true;
   refreshSideBarTitle:boolean=false
   occasionTobBarTitle:boolean=false
@@ -50,40 +52,50 @@ export class FilterPageComponent  implements OnInit {
 
     this.filter_service.getRefreshTitle().subscribe((data:any)=>{
       this.address_result=data?.title ;
-      if(this.address_result=='top_seller' || this.address_result=='best_products'|| this.address_result=='best_services' || this.address_result=='search_results' || this.address_result=='filter_result' || this.address_result=='stores' || this.address_result=='products' ||  this.address_result=='services') {
+      if(this.address_result=='top_seller' || this.address_result=='best_products'|| this.address_result=='best_services' || this.address_result=='stores' || this.address_result=='products' ||  this.address_result=='services') { //|| this.address_result=='search_results' || this.address_result=='filter_result'
         let new_title=this.address_result.split('_')
         this.address =new_title[0]+' '+(new_title[1] ? new_title[1] : '')
         this.sub_address='';
       }
-      else {
+      else if ( this.address_result=='search_results' || this.address_result=='filter_result') {
+        let new_title=this.address_result.split('_')
+        this.address =new_title[0]+' '+(new_title[1] ? new_title[1] : '')
+        if(data?.value) {
+          this.sub_address=data?.value ;
+        }else {
+          this.sub_address='';
+        }
+      
+      }
+       else {
         this.address=this.address_result;
         this.sub_address=data?.value ;
       }
      
     })
  
-    this.filter_service.getTabRefresh().subscribe((res:any)=>{  // from main filter change tab in occasion case
-      if(res) {
-        this.tabValue=res
-      }
-     else {
-      if(sessionStorage.getItem("tab") !=null) {
-        switch (sessionStorage.getItem("tab")) {
-          case '0' : {
-            this.tabValue='products';
-            break ;
-          } ;
-          case '1' : {
-            this.tabValue='services';
-            break ;
-          } ;
-        }
-      }
-      else {
-        this.tabValue='products'
-      }
-     }  
-    });
+    // this.filter_service.getTabRefresh().subscribe((res:any)=>{  // from main filter change tab in occasion case
+    //   if(res) {
+    //     this.tabValue=res
+    //   }
+    //  else {
+    //   if(sessionStorage.getItem("tab") !=null) {
+    //     switch (sessionStorage.getItem("tab")) {
+    //       case '0' : {
+    //         this.tabValue='products';
+    //         break ;
+    //       } ;
+    //       case '1' : {
+    //         this.tabValue='services';
+    //         break ;
+    //       } ;
+    //     }
+    //   }
+    //   else {
+    //     this.tabValue='products'
+    //   }
+    //  }  
+    // });
   
     this.top_service.getPublicSearchRefresh().subscribe((res)=>{
       if(res) {
@@ -94,19 +106,28 @@ export class FilterPageComponent  implements OnInit {
       }
     })  
    
+    this.top_service.getLocalSearchRefresh().subscribe((res:any)=>{
+      if(res) {
+        this.searchInputValue=res;
+      }
+      else {
+        this.searchInputValue=null
+      }
+    })
+
     this.route.queryParams.subscribe((params:any) => {  
       this.managePagination =true ;
       timer(400).subscribe(()=>{
         if(this.paginator) {
           this.paginator.firstPage();
         }
-        
       })
      
       if(Object.keys(params).length==0) { //in case of no query params 
-        this.filter_service.setRefreshTitle({title:'products',value:null})
-        this.scroll_form={type:'products',from_web:1 }
-        this.filterProductService(this.scroll_form)
+        // this.filter_service.setRefreshTitle({title:'products',value:null})
+        // this.scroll_form={type:'products',from_web:1 }
+        // this.filterProductService(this.scroll_form)
+        this.router.navigate((['/']))
       }
 
       else {
@@ -117,8 +138,16 @@ export class FilterPageComponent  implements OnInit {
           this.searchInputValue=Object.values(params)[1]
           this.top_service.setPublicSearchRefresh(this.searchInputValue)
 
-          this.filter_service.setRefreshTitle({title:'search_results' ,value:null})
+          this.filter_service.setRefreshTitle({title:'search_results' ,value:this.searchInputValue})
+
         }
+
+        if( Object.keys(params)[1] == 'key' && Object.values(params)[1]) {  // to get search input from params in case of reload
+          this.searchInputValue=Object.values(params)[1]
+          this.top_service.setLocalSearchRefresh(this.searchInputValue)
+          this.filter_service.setRefreshTitle({title:'filter_result' ,value:this.searchInputValue})
+        }
+
       
         if(Object.keys(params)[0]!='type'){ 
 
@@ -127,6 +156,7 @@ export class FilterPageComponent  implements OnInit {
             case 'category': {
               this.occasionTobBarTitle=false;
               this.refreshSideBarTitle=false;
+              this.showLocalSearch=false;
               this.scroll_form = {categories_ids:this.values ,from_web:1 ,search_by_name:(this.searchInputValue?this.searchInputValue:null)}
               this.filterSellers(this.scroll_form)
               break ;
@@ -135,15 +165,17 @@ export class FilterPageComponent  implements OnInit {
             case 'occasion': {
               this.occasionTobBarTitle=true;
               this.refreshSideBarTitle=false;
+              this.showLocalSearch=false;
               this.scroll_form={occasions_ids:this.values , type:this.tabValue,from_web:1  , search_by_name:(this.searchInputValue?this.searchInputValue:null)}
               this.filterProductService(this.scroll_form)
               break ;
             };
           
             case 'web': { 
+              this.showLocalSearch=true;
               this.refreshSideBarTitle=true;
               this.occasionTobBarTitle=false;
-              this.filter_service.setRefreshTitle({title:'filter_result', value:null})
+              this.filter_service.setRefreshTitle({title:'filter_result', value:this.searchInputValue})
               let storedWeb:any = sessionStorage.getItem('web');
 
               if(storedWeb) {
@@ -166,9 +198,9 @@ export class FilterPageComponent  implements OnInit {
         }
 
         else { 
- 
+          this.showLocalSearch=false;
           if(!this.searchInputValue) {
-          //   this.filter_service.setRefreshTitle({title:'search_results' ,value:null})
+          //   this.filter_service.setRefreshTitle({title:'search_results' ,value:this.searchInputValue})
           // }
 
           // else {
@@ -232,7 +264,7 @@ export class FilterPageComponent  implements OnInit {
         if(!this.refreshSideBarTitle) {
           this.filter_service.setRefreshTitle({title:'category', value:res?.data?.category_name}) // to show title after refresh  , this is not good way to get title backend should make separate api get name by id 
         }else {
-          this.filter_service.setRefreshTitle({title:'filter_result', value:null})
+          this.filter_service.setRefreshTitle({title:'filter_result', value:this.searchInputValue})
         }
       
       }
@@ -280,7 +312,7 @@ export class FilterPageComponent  implements OnInit {
         }
 
         else if (this.refreshSideBarTitle && !this.occasionTobBarTitle) {
-          this.filter_service.setRefreshTitle({title:'filter_result', value:null})
+          this.filter_service.setRefreshTitle({title:'filter_result', value:this.searchInputValue})
         }
       } 
 
@@ -322,7 +354,7 @@ export class FilterPageComponent  implements OnInit {
   //         this.filter_service.setRefreshTitle({title:'occasion',value:res?.data?.occasion_name}) // to show title after refresh  , this is not good way to get title backend should make separate api get name by id 
   //       }
   //       else if (this.refreshSideBarTitle && !this.occasionTobBarTitle) {
-  //         this.filter_service.setRefreshTitle({title:'filter_result', value:null})
+  //         this.filter_service.setRefreshTitle({title:'filter_result', value:this.searchInputValue})
   //       }
        
   //     })
@@ -335,7 +367,7 @@ export class FilterPageComponent  implements OnInit {
   //         if(!this.refreshSideBarTitle) {
   //           this.filter_service.setRefreshTitle({title:'category', value:res?.data?.category_name}) // to show title after refresh  , this is not good way to get title backend should make separate api get name by id 
   //         }else {
-  //           this.filter_service.setRefreshTitle({title:'filter_result', value:null})
+  //           this.filter_service.setRefreshTitle({title:'filter_result', value:this.searchInputValue})
   //         }
         
   //       }
@@ -358,4 +390,15 @@ export class FilterPageComponent  implements OnInit {
       this.filterSellers(this.scroll_form)
     }
   }  
+
+  localSearchValue(value:any) {
+    if(value) {
+      this.top_service.setLocalSearchRefresh(value)
+      this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() , 'key':value} }) 
+    }else {
+      this.top_service.setLocalSearchRefresh(null)
+      this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() } }) 
+    }
+    
+  }
 }  

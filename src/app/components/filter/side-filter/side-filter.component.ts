@@ -23,8 +23,8 @@ export class SideFilterComponent implements OnInit {
 
   public categories:any=[];
   public occasions:any=[];
-  public rates:any=['1/5','2/5','3/5','4/5','5/5']
- 
+  // public rates:any=[1/5,2/5,3/5,4/5,5/5]
+  public rates:any=[{id:1,value:'1/5'},{id:2,value:'2/5'},{id:3,value:'3/5'},{id:4,value:'4/5'},{id:5,value:'5/5'}]
   public rolecategories:any = [];
   public roleoccasions:any= [];
   public rolerates:any=[]
@@ -35,7 +35,7 @@ export class SideFilterComponent implements OnInit {
   
   public searchInputValue:any;
   public searchSelection:any;
-  public tabValue:any;
+  public tabValue:any ='products';
  
   constructor(private public_service:PublicService ,private filter_service:FilterService ,private top_service:TopService ,private formBuilder:FormBuilder , private route:ActivatedRoute ,private router:Router) {
    
@@ -56,28 +56,28 @@ export class SideFilterComponent implements OnInit {
         ratings:this.formBuilder.array(rate),
     })
 
-    this.filter_service.getTabRefresh().subscribe((res:any)=>{  // from main filter change tab in occasion case
-      if(res) {
-        this.tabValue=res
-      }
-     else {
-      if(sessionStorage.getItem("tab") !=null) {
-        switch (sessionStorage.getItem("tab")) {
-          case '0' : {
-            this.tabValue='products';
-            break ;
-          } ;
-          case '1' : {
-            this.tabValue='services';
-            break ;
-          } ;
-        }
-      }
-      else {
-        this.tabValue='products'
-      }
-     }  
-    });
+    // this.filter_service.getTabRefresh().subscribe((res:any)=>{  // from main filter change tab in occasion case
+    //   if(res) {
+    //     this.tabValue=res
+    //   }
+    //  else {
+    //   if(sessionStorage.getItem("tab") !=null) {
+    //     switch (sessionStorage.getItem("tab")) {
+    //       case '0' : {
+    //         this.tabValue='products';
+    //         break ;
+    //       } ;
+    //       case '1' : {
+    //         this.tabValue='services';
+    //         break ;
+    //       } ;
+    //     }
+    //   }
+    //   else {
+    //     this.tabValue='products'
+    //   }
+    //  }  
+    // });
 
     this.top_service.getPublicSearchRefresh().subscribe((res)=>{
       if(res) {
@@ -85,6 +85,30 @@ export class SideFilterComponent implements OnInit {
       }
       else {
         this.searchInputValue=null
+      }
+    }) 
+
+    this.top_service.getLocalSearchRefresh().subscribe((res)=>{
+      let storedWeb:any = sessionStorage.getItem('web');
+      if(res) {
+        this.searchInputValue=res;
+        if(storedWeb) {
+          let storedForm=JSON.parse(storedWeb)  
+          storedForm.search_by_name=this.searchInputValue ;
+          let updatedForm = JSON.stringify(storedForm)
+          sessionStorage.setItem('web',updatedForm)
+         
+        }
+        
+      }
+      else { 
+        this.searchInputValue=null;
+        if(storedWeb) {
+          let storedForm=JSON.parse(storedWeb)  
+          storedForm.search_by_name=null ;
+          let updatedForm = JSON.stringify(storedForm)
+          sessionStorage.setItem('web',updatedForm)
+        }
       }
     }) 
 
@@ -158,8 +182,7 @@ export class SideFilterComponent implements OnInit {
               let storedForm=JSON.parse(storedWeb)  
               this.type_field ='filter_result';
               this.searchSelection = null; 
-              this.filter_service.setRefreshTitle({title:'filter_result', value:null})
-            
+              this.filter_service.setRefreshTitle({title:'filter_result', value:this.searchInputValue})
               this.form.patchValue({
                 price_from : storedForm?.price_from|| null,
                 price_to : storedForm?.price_to|| null,
@@ -292,7 +315,7 @@ export class SideFilterComponent implements OnInit {
     })
 
     this.rates.map((perm:any, i:any) => {
-      if (this.rolerates.indexOf(perm) !== -1) {
+      if (this.rolerates.indexOf(perm.id) !== -1) {
         this.Rates.at(i).patchValue(true)
       }
     })
@@ -301,11 +324,12 @@ export class SideFilterComponent implements OnInit {
 
   sendForm :any= {}
   applyForm() {
-    this.filter_service.setRefreshTitle({title:'filter_result', value:null})
+    
+    this.filter_service.setRefreshTitle({title:'filter_result', value:this.searchInputValue})
 
     const selectedCategories= this.form.value.categories_ids.map((checked:any, i:any) => checked ? this.categories[i].id : null).filter((value:any) => value !== null);
     const selectedOccasions= this.form.value.occasions_ids.map((checked:any, i:any) => checked ? this.occasions[i].id : null).filter((value:any) => value !== null);
-    const selectedRatings= this.form.value.ratings.map((checked:any, i:any) => checked ? this.rates[i]: null).filter((value:any) => value !== null);
+    const selectedRatings= this.form.value.ratings.map((checked:any, i:any) => checked ? this.rates[i].id: null).filter((value:any) => value !== null);
     this.sendForm = {
       categories_ids:selectedCategories, // don't change sendForm arrange we will send categories_ids first if it exists
       occasions_ids:selectedOccasions,
@@ -318,7 +342,7 @@ export class SideFilterComponent implements OnInit {
       from_web:1,
       search_by_name:this.searchInputValue?this.searchInputValue:null
     }
- 
+    
     for (const [key, value] of Object.entries(this.sendForm)) {
       if(value==null && !Array.isArray(value)) {
        delete this.sendForm[key]
@@ -385,20 +409,29 @@ export class SideFilterComponent implements OnInit {
          if(!this.sendForm.is_promoted) { // type
       
           this.type_field=='filter_result' 
-          if(this.sendForm?.search_by_name) { // search type
+        //  if(this.sendForm?.search_by_name) { // search type
             this.sendForm.type=this.searchSelection  
-          }
-          else { // occasion type
-             this.sendForm.type=this.tabValue  
-          }
+        //  }
+       //   else { // occasion type
+         //    this.sendForm.type=this.tabValue  
+        //  }
         
         }
         break ;
       };
     }
    
-    this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() } }) 
+    if(this.searchInputValue) {
+      this.top_service.setLocalSearchRefresh(this.searchInputValue)
+      this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() , 'key':this.searchInputValue } }) 
+       
+    }else {
+       this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() } }) 
+    }
+    // this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() } }) 
     sessionStorage.setItem('web',JSON.stringify(this.sendForm))
+    this.top_service.setPublicSearchRefresh(null)
+   
   }
  
   resetForm(){

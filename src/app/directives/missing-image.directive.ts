@@ -13,7 +13,7 @@ export class MissingImageDirective {
    onError() {
     this.el.nativeElement.src="../../../assets/no-image.svg";  //placeholder error img 
     this.el.nativeElement.style.backgroundColor='#fde9eb';
-    this.el.nativeElement.style.minHeight='135px';
+    this.el.nativeElement.style.maxHeight='180px';
     this.el.nativeElement.style.width='100%';
   }
 }

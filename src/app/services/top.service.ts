@@ -12,5 +12,9 @@ export class TopService {
   private topFilterRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
   public getTopFilterRefresh(): Observable<any> { return this.topFilterRefresh.asObservable()}  //recieve
   public setTopFilterRefresh(value: any):void { this.topFilterRefresh.next(value)} //send
+
+  private loacalsearchRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
+  public getLocalSearchRefresh(): Observable<any> { return this.loacalsearchRefresh.asObservable()}  //recieve
+  public setLocalSearchRefresh(value: any):void { this.loacalsearchRefresh.next(value)} //send
   constructor() { }
 }
