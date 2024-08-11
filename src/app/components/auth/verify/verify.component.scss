@@ -1,0 +1,22 @@
+button {
+    padding: 12px;
+  }
+
+ .back{
+    a {
+      text-decoration: none;
+      span{
+        font-weight: 500;
+      }
+    }
+ }
+
+ .space_right {
+    @media  (max-width:1500px) and (min-width:992px) {
+      padding: 65px 12px !important;
+
+    }
+    @media  (max-width:320px)  {
+      padding: 65px 4px !important;
+    }
+}

@@ -30,6 +30,7 @@
     "feather-icons": "^4.29.2",
     "ngx-bootstrap": "^18.0.0",
     "ngx-infinite-scroll": "^18.0.0",
+    "ngx-otp-input": "^1.1.0",
     "ngx-owl-carousel-o": "^18.0.0",
     "ngx-toastr": "^19.0.0",
     "placeholder-loading": "^0.6.0",

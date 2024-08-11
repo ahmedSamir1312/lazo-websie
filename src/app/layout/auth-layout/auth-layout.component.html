@@ -1,1 +1,67 @@
-<p>auth-layout works!</p>
+
+
+<section class="auth">
+
+    <div class="overlay"> </div>
+
+    <div class="container-fluid">
+        <div class="row auth-form justify-content-center align-items-center">
+            <div class="col-xl-8 col-md-10 col-12 ">
+                <div class="card">
+                    <div class="card-body login p-0">
+                        <div class="container-fluid">
+                            <div class="row">
+                                <div class="col-lg-6 col-12"   style="background-color: #FAFAFA; height: 100%; border-radius: 5px;">
+                                    <div class="row justify-content-center space" data-aos="fade-up" data-aos-duration="2000">
+
+                                        <div class="col-6 align-self-center">
+                                            <div class="dropdown flag">
+                                                <a class="btn  dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                <img [src]="flags[0].flag" alt="" class="mx-1" height="25px">  {{flags[0].name}} <!--  <img [src]="lang[0].flag" alt="" class="mx-1">   {{lang[0].name}}-->
+                                                </a>
+
+                                                <ul class="dropdown-menu">
+                                                    @for(flag of flags ; track flag ) {
+                                                        <li (click)="changeLang(flag)"><a class="dropdown-item d-flex justify-content-between" ><img [src]="flag.flag" alt="" srcset="" height="25px"> {{flag.name}}</a></li>
+                                                    }
+                                                </ul>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-6 align-self-center text-end logo_lazo" [routerLink]="['/']">  <img class="logo" src="assets/logo.svg" height="50px" width="50px">  </div>
+
+                                        <div class="col-lg-10 col-md-12 col-12 my-4 d-none d-lg-block" >
+                                            <owl-carousel-o [options]="SellerOptions">
+                                                @for(slide  of slides ; track slide ) {
+                                                    <ng-template carouselSlide [id]="slide?.id">
+                                                        <div>
+                                                            <div>  
+                                                                <img [src]="slide?.image" height="200px">
+                                                            </div>
+                                                            <h3 class="fw-bold text-center"> Distinctive gifts and services </h3>
+                                                            <p class="mt-2 text-center text-secondary"> Lorem ipsum dolor sit amet consectetur. Sed mi dui ornare eget. Ut curabitur ac tellus ornare sapien aliquam. Adipiscing.</p>
+                                                        </div>
+                                                    </ng-template> 
+                                                }     
+                                            </owl-carousel-o>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6 col-12 ">
+                                    <div class="row justify-content-center h-100"> 
+                                        <div class="col-lg-10 col-md-12 col-12 align-self-center m-auto">
+                                            <router-outlet></router-outlet>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</section>

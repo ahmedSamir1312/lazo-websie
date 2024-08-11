@@ -6,21 +6,30 @@ import { AppLayoutComponent } from './layout/app-layout/app-layout.component';
 import { FilterPageComponent } from './components/filter/filter-page/filter-page.component';
 import { HomePageComponent } from './components/home/home-page/home-page.component';
 import { ProductDetailsComponent } from './components/details/product-details/product-details.component';
+import { AuthLayoutComponent } from './layout/auth-layout/auth-layout.component';
+import { LoginComponent } from './components/auth/login/login.component';
+import { SignupComponent } from './components/auth/signup/signup.component';
+import { VerifyComponent } from './components/auth/verify/verify.component';
  
  
 export const routes: Routes = [
-    {
-        path:'',
-        component:AppLayoutComponent ,
-        children:[
-          { path:'', component: HomePageComponent },
-          { path:'filter', component: FilterPageComponent },
-          { path:':type/:id', component: ProductDetailsComponent },
-           
-       // { 
-        //     path:'',
-        //     // loadChildren:()=>import('').then(m=>m.)
-        // }
-        ]
-}
+  // {
+  //   path:'',
+  //   component:AuthLayoutComponent ,
+  //   children:[
+  //     { path:'', component: LoginComponent },
+  //     { path:'signup', component: SignupComponent },
+  //     { path:'verify', component: VerifyComponent },
+  //   ]
+  // },
+  {
+      path:'', 
+      component:AppLayoutComponent ,
+      children:[
+        { path:'', component: HomePageComponent },
+        { path:'filter', component: FilterPageComponent },
+        { path:':type/:id', component: ProductDetailsComponent },
+      ]
+  } 
+    
 ];

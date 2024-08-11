@@ -6,11 +6,12 @@ import { Router, RouterModule } from '@angular/router';
 import { PublicService } from '../../../services/public.service';
 import { FilterService } from '../../../services/filter.service';
 import { TopService } from '../../../services/top.service';
+import { CommonModule } from '@angular/common';
  
 @Component({
   selector: 'app-category',
   standalone: true,
-  imports: [HttpClientModule ,RouterModule ],
+  imports: [HttpClientModule ,RouterModule ,CommonModule],
   templateUrl: './category.component.html',
   styleUrl: './category.component.scss',
  

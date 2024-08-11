@@ -24,10 +24,7 @@
     </owl-carousel-o>
    }
 </section>
-
- 
- 
-
+  
 <section class="categories"> 
     <div class="row my-5"> 
         <div class="col-md-6 col-9 align-self-center"> <h1 class="fw-bold mb-0"> Explore Categories </h1> </div>
@@ -39,24 +36,25 @@
   </div>
 </section>
 
-<section class="sellers"> 
-    <div class="row my-5">
-        <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Top sellers </h1> </div>
-        <div class="col-md-6 col-4 text-end align-self-center"> <a class=" text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'top_seller' }"> See All </a> </div>
-    </div>
-    <div class="seller_carousel">  
-        <owl-carousel-o [options]="SellerOptions">
-            @for(seller of seller_arr ; track seller ) {
-                <ng-template carouselSlide [id]="seller?.id">
-                    <div class="card">
-                        <app-product [data]="{type:'seller',values:seller}"> </app-product>
-                    </div>
-                </ng-template> 
-            }     
-        </owl-carousel-o>
-    </div>
-</section>
-
+@if(seller_arr.length!=0) {  
+    <section class="sellers"> 
+        <div class="row my-5">
+            <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Top sellers </h1> </div>
+            <div class="col-md-6 col-4 text-end align-self-center"> <a class=" text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'top_seller' }"> See All </a> </div>
+        </div>
+        <div class="seller_carousel">  
+            <owl-carousel-o [options]="SellerOptions">
+                @for(seller of seller_arr ; track seller ) {
+                    <ng-template carouselSlide [id]="seller?.id">
+                        <div class="card">
+                            <app-product [data]="{type:'seller',values:seller}"> </app-product>
+                        </div>
+                    </ng-template> 
+                }     
+            </owl-carousel-o>
+        </div>
+    </section>
+}
 <section class="occasions">
     <div class="row my-5"> 
         <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Gift by Occasion </h1> </div>
@@ -69,24 +67,27 @@
     <!-- <h1 class="text-center text-danger"> {{'Occasions Coming Soon'}} </h1> -->
 </section> 
 
-<section class="products">  
-   <div class="row my-5"> 
-        <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Best products </h1> </div>
-        <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'best_products' }"> See All </a> </div>
-    </div>
-    <div class="product_carousel"> 
-        <owl-carousel-o [options]="ProductOptions">
-            @for(product of product_arr ; track product ) {
-                <ng-template carouselSlide [id]="product?.id">
-                    <div class="card">
-                        <app-product [data]="{type:'product',values:product}"> </app-product>
-                    </div>
-                </ng-template> 
-            }
-        </owl-carousel-o>
-    </div>  
-</section>
+@if(product_arr.length!=0) { 
+    <section class="products">  
+    <div class="row my-5"> 
+            <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Best products </h1> </div>
+            <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'best_products' }"> See All </a> </div>
+        </div>
+        <div class="product_carousel"> 
+            <owl-carousel-o [options]="ProductOptions">
+                @for(product of product_arr ; track product ) {
+                    <ng-template carouselSlide [id]="product?.id">
+                        <div class="card">
+                            <app-product [data]="{type:'product',values:product}"> </app-product>
+                        </div>
+                    </ng-template> 
+                }
+            </owl-carousel-o>
+        </div>  
+    </section>
+}
 
+@if(service_arr.length!=0) { 
 <section class="services">  
     <div class="row my-5"> 
          <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Best Services </h1> </div>
@@ -104,6 +105,7 @@
         </owl-carousel-o>
      </div> 
 </section>
+}
  
 
  

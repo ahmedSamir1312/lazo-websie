@@ -74,7 +74,9 @@ body { margin: 0; }
     padding: 10px !important;
   }
    
-
+  .btn.show , .btn:first-child:active { 
+    border-color: transparent !important;
+  }
   a {
     text-decoration: none;
     color:#000 ;
@@ -510,4 +512,17 @@ body { margin: 0; }
 }
 
 
- 
+ ////////////////////////// ngx-otp-input////////////////////////////
+ .ngx-otp-input-box {
+  width: 55px !important;
+  height: 55px !important;
+  margin: 10px 20px !important;
+  padding: .5rem ;
+  font-size: 1.5rem;
+  text-align: center;
+  border: 1px solid #F4F5F7 !important;
+  border-radius: 5px;
+  outline: none;
+  background: #FCFCFD !important;
+  caret-color: red ;
+}

@@ -1,0 +1,27 @@
+ 
+ 
+    .eye {
+        position: relative;
+        float: right;
+        top: -37px;
+        right: 11px;
+        img {
+            filter: brightness(0) saturate(100%) invert(30%) sepia(97%) saturate(5457%) hue-rotate(342deg) brightness(88%) contrast(100%);
+        }
+    }
+
+     button {
+         padding: 12px;
+    }
+
+    a {
+        text-decoration: none ;
+    }
+
+    h1 {
+       line-height: 0px !important;
+       margin: 0 0 35px !important;
+    }
+  
+ 
+ 

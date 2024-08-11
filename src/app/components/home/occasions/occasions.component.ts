@@ -6,11 +6,12 @@ import { Router, RouterModule } from '@angular/router';
 import { PublicService } from '../../../services/public.service';
 import { FilterService } from '../../../services/filter.service';
 import { TopService } from '../../../services/top.service';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-occasions',
   standalone: true,
-  imports: [HttpClientModule ,RouterModule],
+  imports: [HttpClientModule  ,RouterModule ,CommonModule],
   templateUrl: './occasions.component.html',
   styleUrl: './occasions.component.scss'
 })
