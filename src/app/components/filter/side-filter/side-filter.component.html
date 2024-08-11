@@ -67,23 +67,24 @@
             </accordion-group>
             }
     
-            <accordion-group heading="Occasions"  class="accordion-child" [isOpen]="true" accordionRotateImage>
-                <span accordion-heading >
-                    <img src="../../assets/icons/down-arrow.svg"> 
-                </span>
-                <div class="checkbox"> 
-                    @for(occasion of Occasions.controls; track occasion ){ 
-                        <ng-container formArrayName="occasions_ids"> 
-                            <input [id]="'occasion'+$index" type="checkbox" [formControlName]="$index">
-                            <label [for]="'occasion'+$index" class="col-12 checkbox">
-                                <span></span>
-                                {{occasions[$index].name}}
-                            </label>
-                        </ng-container>
-                    }
-                </div>
-            </accordion-group>
-            
+            @if (searchSelection!='services') { 
+                <accordion-group heading="Occasions"  class="accordion-child" [isOpen]="true" accordionRotateImage>
+                    <span accordion-heading >
+                        <img src="../../assets/icons/down-arrow.svg"> 
+                    </span>
+                    <div class="checkbox"> 
+                        @for(occasion of Occasions.controls; track occasion ){ 
+                            <ng-container formArrayName="occasions_ids"> 
+                                <input [id]="'occasion'+$index" type="checkbox" [formControlName]="$index">
+                                <label [for]="'occasion'+$index" class="col-12 checkbox">
+                                    <span></span>
+                                    {{occasions[$index].name}}
+                                </label>
+                            </ng-container>
+                        }
+                    </div>
+                </accordion-group>
+            }
             <accordion-group heading="Rating" class="accordion-child" [isOpen]="true" accordionRotateImage>
                 <span accordion-heading >
                     <img src="../../assets/icons/down-arrow.svg"> 

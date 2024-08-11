@@ -34,7 +34,7 @@ export class CategoryComponent implements OnInit {
   categoryList(){
     this.public_service.homeCategories.pipe(map((response:any)=>response)).subscribe((categories:any)=>{
       this.categories=categories;
-      console.log("homeCategories",this.categories)
+      //console.log("homeCategories",this.categories)
     })
   }
  

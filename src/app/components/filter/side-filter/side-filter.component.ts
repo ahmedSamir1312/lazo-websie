@@ -50,7 +50,7 @@ export class SideFilterComponent implements OnInit {
     this.form = this.formBuilder.group({ 
         price_from:[null,Validators.required],
         price_to:[null,Validators.required],
-        is_promoted:[0,Validators.required],
+        is_promoted:[null,Validators.required],
         categories_ids: this.formBuilder.array(cats), 
         occasions_ids: this.formBuilder.array(occa), 
         ratings:this.formBuilder.array(rate),
@@ -119,9 +119,9 @@ export class SideFilterComponent implements OnInit {
           this.rolecategories=res?.value;
           this.roleoccasions=[]
           this.form.controls['occasions_ids'].reset();
-          this.form.patchValue({
-            is_promoted:0
-          })
+          // this.form.patchValue({
+          //   is_promoted:null
+          // })
           break; 
         };
 
@@ -153,12 +153,17 @@ export class SideFilterComponent implements OnInit {
         switch(Object.keys(params)[0]){ 
 
           case 'category': {
+            this.form.controls['categories_ids'].reset();
+            this.rolecategories=[];
+            
             this.searchSelection =null;
             this.type_field='category';
+         
             this.rolecategories=this.values;
             this.form.patchValue({
               price_from:null,
-              price_to:null 
+              price_to:null ,
+              // is_promoted:null 
             }) 
             break ;
           };
@@ -184,9 +189,9 @@ export class SideFilterComponent implements OnInit {
               this.searchSelection = null; 
               this.filter_service.setRefreshTitle({title:'filter_result', value:this.searchInputValue})
               this.form.patchValue({
-                price_from : storedForm?.price_from|| null,
-                price_to : storedForm?.price_to|| null,
-                is_promoted: storedForm?.is_promoted,
+                price_from : storedForm?.price_from ,
+                price_to : storedForm?.price_to  ,
+                is_promoted: storedForm?.is_promoted ,
               })
               this.rolecategories=[];
               this.form.controls['categories_ids'].reset();
@@ -208,6 +213,8 @@ export class SideFilterComponent implements OnInit {
                   }
                   case 'type' : { 
                     this.searchSelection = value;
+                    
+                    
                     break ;
                   }
                 }
@@ -231,7 +238,6 @@ export class SideFilterComponent implements OnInit {
             this.type_field = this.searchInputValue ? 'search_results': Object.values(params)[0] ;
              
             this.form.patchValue({
-              is_promoted:0 ,
               price_from:null,
               price_to:null
             }) 
@@ -256,6 +262,9 @@ export class SideFilterComponent implements OnInit {
           case 'services' :  {
             this.type_field = this.searchInputValue  ? 'search_results': Object.values(params)[0] ;
             this.searchSelection ='services'
+
+            this.roleoccasions=[];
+            this.form.controls['occasions_ids'].reset();
 
             this.form.patchValue({
               is_promoted:null
@@ -334,11 +343,10 @@ export class SideFilterComponent implements OnInit {
       categories_ids:selectedCategories, // don't change sendForm arrange we will send categories_ids first if it exists
       occasions_ids:selectedOccasions,
       ratings:selectedRatings,
-      is_promoted:this.form.value.is_promoted,
+      is_promoted:this.form.value.is_promoted ,
       price_from : this.form.value.price_from ,
       price_to : this.form.value.price_to ,
       type:null,
-      // page:1,
       from_web:1,
       search_by_name:this.searchInputValue?this.searchInputValue:null
     }
@@ -357,9 +365,9 @@ export class SideFilterComponent implements OnInit {
     switch(this.type_field) {
       case 'occasion' :  {
         this.sendForm.type=this.tabValue;  //get type from tabs
-        this.form.patchValue({
-          is_promoted:null
-        })
+        // this.form.patchValue({
+        //   is_promoted:null
+        // })
         break ;
       };
      
@@ -368,9 +376,9 @@ export class SideFilterComponent implements OnInit {
       case 'best_products' :
       case 'best_services' : {
         this.sendForm.type=this.searchSelection ;  //get type from select box
-        this.form.patchValue({
-          is_promoted:null
-        })
+        // this.form.patchValue({
+        //   is_promoted:null
+        // })
         break ;
       };
        
@@ -378,19 +386,19 @@ export class SideFilterComponent implements OnInit {
       case 'stores' :
       case 'top_seller': {
         this.sendForm.type=null
-        this.form.patchValue({
-          price_from : null,
-          price_to :  null,
-        })
+        // this.form.patchValue({
+        //   price_from : null,
+        //   price_to :  null,
+        // })
         break ;
       };
 
       case 'search_results' :{
         if(this.searchSelection=='products' || this.searchSelection=='services') {
           this.sendForm.type=this.searchSelection   //get type from select box
-          this.form.patchValue({
-            is_promoted:null
-          })
+          // this.form.patchValue({
+          //   is_promoted:null
+          // })
         }
         else if(this.searchSelection=='stores'){
           this.sendForm.type=null
@@ -441,7 +449,7 @@ export class SideFilterComponent implements OnInit {
     this.rolerates =[]
     this.top_service.setPublicSearchRefresh(null)
     this.form.patchValue({
-      is_promoted:0
+      is_promoted:null
     })
 
     let storedWeb:any = sessionStorage.getItem('web');
@@ -449,16 +457,15 @@ export class SideFilterComponent implements OnInit {
       
       let storedForm=JSON.parse(storedWeb)  
 
-      if(storedForm?.is_promoted) {
-       this.router.navigate(['/filter'], {queryParams: { type:'stores' } }) 
-       sessionStorage.removeItem('web');
+      
+      if(storedForm?.type)  {
+        this.router.navigate(['/filter'], {queryParams: { type : storedForm?.type} }) 
+        sessionStorage.removeItem('web');
       }
-      else {
-        if(storedForm?.type) {
-          this.router.navigate(['/filter'], {queryParams: { type : storedForm?.type} }) 
-           sessionStorage.removeItem('web');
-        }
-      }
+      else { 
+        this.router.navigate(['/filter'], {queryParams: { type:'stores' } }) 
+        sessionStorage.removeItem('web');
+       }
     }
 
     

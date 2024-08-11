@@ -171,8 +171,10 @@ body { margin: 0; }
       .owl-prev { 
         left: -30px; 
         img {
-          bottom: 3px;
-          right: 0px;
+          // bottom: 3px;
+          // right: 0px;
+          bottom: 4px;
+          right: 1px;
         }
       }
 
@@ -180,7 +182,8 @@ body { margin: 0; }
         right: -30px; 
         img{
           left: 1px;
-          top: -3px;
+          // top: -3px;
+          top: -5px;
         }
       }
     }
@@ -505,3 +508,6 @@ body { margin: 0; }
   background: #fbfbfb;
   border: 1px solid #f5f1f1;
 }
+
+
+ 

@@ -6,11 +6,12 @@ import { ProductComponent } from '../../../shared/product/product.component';
 import { OccasionsComponent } from '../occasions/occasions.component';
 import { map } from 'rxjs';
 import { PublicService } from '../../../services/public.service';
+import { HttpClientModule } from '@angular/common/http';
 
 @Component({
   selector: 'app-home-page',
   standalone: true,
-  imports:[RouterModule , CarouselModule ,ProductComponent ,CategoryComponent , OccasionsComponent],   
+  imports:[HttpClientModule , RouterModule , CarouselModule ,ProductComponent ,CategoryComponent , OccasionsComponent],   
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.scss',
   encapsulation: ViewEncapsulation.None
@@ -84,6 +85,7 @@ export class HomePageComponent implements OnInit{
   }
 
   SellerOptions: OwlOptions = {
+    // rtl:false,
     loop: true,
     center:false,
     mouseDrag: true,

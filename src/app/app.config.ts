@@ -6,12 +6,13 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 import { FeatherModule } from 'angular-feather';
 import { ChevronLeft, ChevronRight} from 'angular-feather/icons';
  
-import { HttpClientModule } from '@angular/common/http';
+import {  HttpClientModule, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { PublicService } from './services/public.service';
 import { FilterService } from './services/filter.service';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideToastr } from 'ngx-toastr';
 import { DetailsService } from './services/details.service';
+import { jwtInterceptor } from './components/helpers/jwt.interceptor';
  
 const icons = {
   ChevronRight,
@@ -19,7 +20,8 @@ const icons = {
 };
 export const appConfig: ApplicationConfig = {
    providers: [ importProvidersFrom(HttpClientModule),provideRouter(routes), provideClientHydration(), provideAnimationsAsync()   // required animations module
-    , importProvidersFrom(FeatherModule.pick(icons)), PublicService , FilterService , DetailsService, provideAnimations(),provideToastr()
+    , importProvidersFrom(FeatherModule.pick(icons)), PublicService , FilterService , DetailsService, provideAnimations(),provideToastr() ,
+    provideHttpClient(withInterceptors([jwtInterceptor]))
      ] // provideAnimations(), provideToastr()
 };
    

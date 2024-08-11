@@ -3,7 +3,7 @@
         <img class="coverImg" [src]="items?.imagePath"  alt="no imagePath"  appMissingImage style="border-top-right-radius:10px ; border-top-left-radius:10px ; max-height: 180px !important">  
         <div [ngClass]="{'px-2 pb-2':isMobile  ,'pb-3 px-3':!isMobile}" [routerLink]="['/',type,items?.id]">    
             <div class="details mt-2">
-                <h2 class="mb-2 name"> {{items?.name}}</h2>
+                <h2 class="mb-2 name"> {{items?.name |titlecase}}</h2>
                 <h3 class="text-danger mb-2 price">
                     @if((items?.price && !items?.price_after_discount)|| items?.price == items?.price_after_discount){ 
                       <span class="fw-bold"> {{'SAR '+items?.price}} </span>
