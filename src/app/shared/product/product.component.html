@@ -1,7 +1,7 @@
 @if(items && type!='seller') { <!-- product or service -->
     <section class="product"> 
         <img class="coverImg" [src]="items?.imagePath"  alt="no imagePath"  appMissingImage style="border-top-right-radius:10px ; border-top-left-radius:10px ; max-height: 180px !important">  
-        <div [ngClass]="{'px-2 pb-2':isMobile  ,'pb-3 px-3':!isMobile}" [routerLink]="['/',type,items?.id]">    
+        <div [ngClass]="{'px-2 pb-2':isMobile  ,'pb-3 px-3':!isMobile}" [routerLink]="['/',(type == 'services' ? 'service' : 'product'),items?.id]">  
             <div class="details mt-2">
                 <h2 class="mb-2 name"> {{items?.name |titlecase}}</h2>
                 <h3 class="text-danger mb-2 price">
@@ -26,7 +26,7 @@
         </div>
     </section>
 }
-@else if(items && type=='seller') {   <!-- best seller -->
+@else if(items && type == 'seller') {   <!-- best seller -->
     <section class="seller"> 
         <img class="coverImg" [src]="items?.coverImagePath" alt="coverImage"  appMissingImage  style="border-top-right-radius:10px ; border-top-left-radius:10px ;max-height: 180px !important"> 
         <div  class="pt-2" [ngClass]="{'px-2 pb-2':isMobile  ,'pb-3 px-3':!isMobile}"> 

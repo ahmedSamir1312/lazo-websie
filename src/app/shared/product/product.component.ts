@@ -3,12 +3,14 @@ import { Component, Input,  OnInit } from '@angular/core';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { CommonModule } from '@angular/common';
 import { MissingImageDirective } from '../../directives/missing-image.directive';
-import { RouterModule } from '@angular/router';
+import {  Router, RouterModule } from '@angular/router';
+ 
+import { HttpClientModule } from '@angular/common/http';
  
 @Component({
   selector: 'app-product',
   standalone: true,
-  imports: [CommonModule ,MissingImageDirective , RouterModule], //FeatherModule
+  imports: [CommonModule ,HttpClientModule , RouterModule,MissingImageDirective  ] ,  
   templateUrl: './product.component.html',
   styleUrl: './product.component.scss'
 })
@@ -18,7 +20,7 @@ export class ProductComponent implements OnInit{
   @Input('data') data:any;
   items:any=[];
   type:any='';
-  constructor(private observer:BreakpointObserver) {
+  constructor(private observer:BreakpointObserver , public router:Router) {
     this.observer.observe(['(max-width:500px)']).subscribe((screenSizes: any) => {  
       if (screenSizes.matches) {
         this.isMobile = true;
@@ -27,10 +29,12 @@ export class ProductComponent implements OnInit{
       }
     })
   } 
+
   ngOnInit(): void {
     this.type=this.data.type;
     this.items=this.data.values;
-  //  console.log("ProductComponent", this.items , this.type)
+   console.log("ProductComponent", this.type)
   }
-  
+
+
 }

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CarouselModule } from 'ngx-owl-carousel-o';
 @Component({
@@ -10,7 +10,7 @@ import { CarouselModule } from 'ngx-owl-carousel-o';
   styleUrl: './vertical-gallery.component.scss'
 })
 export class VerticalGalleryComponent  implements OnInit{
-  
+  @Input('data') data:any ;
   sliderOptions: any = {
     loop: true,
     margin:12,
@@ -18,7 +18,7 @@ export class VerticalGalleryComponent  implements OnInit{
     touchDrag: true,
     pullDrag: false,
     dots: false,
-    lazyLoad: true,
+    lazyLoad: false,
     autoplay: true,
     slideTransition: "linear",
     smartSpeed: 500,
@@ -30,20 +30,24 @@ export class VerticalGalleryComponent  implements OnInit{
         },
     }
   };
+ 
   addedWishlist:boolean=true;
   startPosition: number = 0;
-  productImages :any= [ 
-    {url: 'assets/test/rectangle.svg'},
-    {url: 'assets/test/rectangle2.svg'},
-    {url: 'assets/test/rectangle.svg'},
-    {url: 'assets/test/rectangle2.svg'},
-    {url: 'assets/test/rectangle.svg'},
-    {url: 'assets/test/rectangle2.svg'},
-] 
+  productImages :any=[]
+  // [ 
+    // {url: 'assets/test/rectangle.svg'},
+    // {url: 'assets/test/rectangle2.svg'},
+    // {url: 'assets/test/rectangle.svg'},
+    // {url: 'assets/test/rectangle2.svg'},
+    // {url: 'assets/test/rectangle.svg'},
+    // {url: 'assets/test/rectangle2.svg'},
+// ] 
 
+constructor() {
+}
 
 ngOnInit(): void {
-    
+  this.productImages=this.data
 }
  
 changeimage(image: any){

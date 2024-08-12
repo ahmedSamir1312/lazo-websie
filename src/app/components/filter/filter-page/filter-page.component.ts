@@ -39,16 +39,12 @@ export class FilterPageComponent  implements OnInit {
   public scroll_form:any={}
   public showList!:boolean ;
   public filterType:any='';
-  // throttle = 300;
-  // scrollDistance = 2;
-  // scrollUpDistance = 2; 
-  // scrollIndex:number=0;
-  // arrIndx:number=0;
+  
   public showLocalSearch:boolean=false ;
   managePagination:boolean=true;
   refreshSideBarTitle:boolean=false
   occasionTobBarTitle:boolean=false
-  constructor(private filter_service:FilterService ,private public_service:PublicService ,private top_service:TopService , private router:Router ,private route:ActivatedRoute , private toastr: ToastrService){ //, private toastr: ToastrService
+  constructor(private filter_service:FilterService  ,private top_service:TopService , private router:Router ,private route:ActivatedRoute , private toastr: ToastrService){ //, private toastr: ToastrService
 
     this.filter_service.getRefreshTitle().subscribe((data:any)=>{
       this.address_result=data?.title ;
@@ -286,7 +282,7 @@ export class FilterPageComponent  implements OnInit {
 
   filterProductService(form:any) {
     this.managePagination =false ;
-    this.filterType='product'
+    this.filterType=this.address_result
     this.showList=true;
     this.filter_service.filterTopProductService(form).subscribe((res:any)=>{
     this.showList=false;

@@ -15,14 +15,14 @@
 html, body {
    height: 100%;  
    background-color:#fafafa;
-   font-family: myFirstFont !important;
+  font-family: myFirstFont !important;
 }
 
 body { margin: 0; }
  
-.mat-h1, .mat-headline-5, .mat-typography .mat-h1, .mat-typography .mat-headline-5, .mat-typography h1 {
-  font-family: myFirstFont !important;
-}
+// .mat-h1, .mat-headline-5, .mat-typography .mat-h1, .mat-typography .mat-headline-5, .mat-typography h1 {
+//   //font-family: myFirstFont !important;
+// }
 
 .mat-typography h1  {
   font-weight: 900 !important;

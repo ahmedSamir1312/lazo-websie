@@ -10,6 +10,7 @@ import { AuthLayoutComponent } from './layout/auth-layout/auth-layout.component'
 import { LoginComponent } from './components/auth/login/login.component';
 import { SignupComponent } from './components/auth/signup/signup.component';
 import { VerifyComponent } from './components/auth/verify/verify.component';
+import { productDetailsResolver } from './components/resolvers/product-details.resolver';
  
  
 export const routes: Routes = [
@@ -28,7 +29,7 @@ export const routes: Routes = [
       children:[
         { path:'', component: HomePageComponent },
         { path:'filter', component: FilterPageComponent },
-        { path:':type/:id', component: ProductDetailsComponent },
+        { path:':type/:id', component: ProductDetailsComponent , resolve: { data: productDetailsResolver } },
       ]
   } 
     

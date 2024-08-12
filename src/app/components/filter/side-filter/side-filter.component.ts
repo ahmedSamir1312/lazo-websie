@@ -83,9 +83,9 @@ export class SideFilterComponent implements OnInit {
       if(res) {
         this.searchInputValue=res;
       }
-      else {
-        this.searchInputValue=null
-      }
+      // else {
+      //   this.searchInputValue=null
+      // }
     }) 
 
     this.top_service.getLocalSearchRefresh().subscribe((res)=>{
@@ -186,7 +186,7 @@ export class SideFilterComponent implements OnInit {
             if(storedWeb) {
               let storedForm=JSON.parse(storedWeb)  
               this.type_field ='filter_result';
-              this.searchSelection = null; 
+             this.searchSelection = null; 
               this.filter_service.setRefreshTitle({title:'filter_result', value:this.searchInputValue})
               this.form.patchValue({
                 price_from : storedForm?.price_from ,
@@ -213,8 +213,6 @@ export class SideFilterComponent implements OnInit {
                   }
                   case 'type' : { 
                     this.searchSelection = value;
-                    
-                    
                     break ;
                   }
                 }
@@ -428,17 +426,18 @@ export class SideFilterComponent implements OnInit {
         break ;
       };
     }
-   
+    console.log("searchInputValue searchInputValue",this.searchInputValue)
     if(this.searchInputValue) {
-      this.top_service.setLocalSearchRefresh(this.searchInputValue)
       this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() , 'key':this.searchInputValue } }) 
-       
+      this.top_service.setLocalSearchRefresh(this.searchInputValue)
+      this.top_service.setPublicSearchRefresh(null)
     }else {
        this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() } }) 
+      // this.top_service.setPublicSearchRefresh(null)
     }
     // this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() } }) 
     sessionStorage.setItem('web',JSON.stringify(this.sendForm))
-    this.top_service.setPublicSearchRefresh(null)
+ 
    
   }
  

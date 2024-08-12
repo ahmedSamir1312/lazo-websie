@@ -68,9 +68,12 @@
     border: 1px solid #E9EAEF;
     
     .store_img {
-      height: 50px;
-      width: 50px;
-      border-radius: 50%;
+      height: 60px;
+      max-width:60px;
+      img {
+        border-radius: 50%;
+      }
+     
     }
 
     .store_name {

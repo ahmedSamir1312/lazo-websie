@@ -1,8 +1,9 @@
-  <div class="sticky row pb-0 justify-content-center">
+@if(productImages&&productImages.length!=0) {  
+<div class="sticky row pb-0 justify-content-center">
 
-  <div class="col-lg-2 col-md-2 col-2 px-1 m-auto align-self-center text-start">
+  <div class="col-lg-2 col-md-2 col-2 px-1 text-start">  <!-- m-auto align-self-center-->
     <div class="image-preview" *ngFor="let small_image of productImages ; let index = index"  (click)="slider.to(small_image.url); changeimage(index)" [ngClass]="{'active': startPosition == index}">
-      <img [src]="small_image.url"> 
+      <img [src]="small_image.imagePath"> 
     </div>
   </div> 
 
@@ -10,7 +11,7 @@
       <owl-carousel-o [options]="sliderOptions" #slider (dragging)="isDragging($event)"> 
           <ng-container *ngFor="let big_image of productImages ; let index= index"> 
               <ng-template carouselSlide [id]="big_image.url">  
-                  <img [src]="big_image.url" class="m-auto" alt="details">  
+                  <img [src]="big_image.imagePath" class="m-auto" alt="details">  
                 </ng-template>  
           </ng-container> 
       </owl-carousel-o>  
@@ -29,5 +30,5 @@
     </div>
   </div>
 </div>
- 
+} 
  

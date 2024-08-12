@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
  
 import {MatRadioModule} from '@angular/material/radio';
@@ -22,24 +22,26 @@ export class ItemListsComponent implements OnInit {
 
   ngOnInit(): void {
     this.detail_lists=this.data ;
-    console.log("data",this.detail_lists)
+  //  console.log("data",this.detail_lists)
+    
+    if( this.detail_lists && this.detail_lists.length != 0 ) {    
+      for(let i=0 ; i<this.detail_lists.length ; i++) {
+        this.addList();
 
-    for(let i=0 ; i<this.detail_lists.length ; i++) {
-      this.addList();
-
-      if(this.detail_lists[i]?.is_multi_selectable=='1') { 
-        for(let j=0; j<this.detail_lists[i]?.items.length ; j++){  
-          this.addItem(i);
+        if(this.detail_lists[i]?.is_multi_selectable=='1') { 
+          for(let j=0; j<this.detail_lists[i]?.items.length ; j++){  
+            this.addItem(i);
+          }
         }
-      }
-      else {
-        for(let j=0; j<this.detail_lists[i]?.items.length ; j++){  
-          this.addRadios(i)  
+        else {
+          for(let j=0; j<this.detail_lists[i]?.items.length ; j++){  
+            this.addRadios(i)  
+          }
         }
       }
     }
   }
-
+ 
   lists():any {
     return this.form.get('lists') as FormArray;
   }

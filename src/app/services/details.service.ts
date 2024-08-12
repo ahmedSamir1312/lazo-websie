@@ -13,7 +13,7 @@ export class DetailsService {
   }
 
   productReviews(product_id:any){
-    return this.http.get(`${environment.endpoint}/product/reviews?product_id=${product_id}`)
+   return this.http.get(`${environment.endpoint}/product/reviews?product_id=${product_id}`)
   }
 
 
