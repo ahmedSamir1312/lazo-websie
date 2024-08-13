@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, ElementRef, OnInit, Renderer2, ViewEncapsulation } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { CategoryComponent } from '../category/category.component';
@@ -125,11 +125,8 @@ export class HomePageComponent implements OnInit{
   product_arr:any=[];
   service_arr:any=[];
 
-  constructor(private public_service:PublicService , private router:Router) { 
-   // this.router.events.subscribe((res:any)=>{
-      
-   // })
-    }
+  constructor(private public_service:PublicService , private router:Router , private renderer:Renderer2 , public element:ElementRef) { 
+  }
 
   ngOnInit(): void {
 
@@ -139,6 +136,16 @@ export class HomePageComponent implements OnInit{
    this.topServices();
   
   }
+  
+  ngAfterViewInit(){
+  //   const script = this.renderer.createElement('script');
+  //   script.src = 'assets/scripts/overflow_animation.js';
+  //   // script.onload = () => {
+  //   //   console.log('script loaded');
+  //   // };
+  //  this.renderer.appendChild(this.element.nativeElement, script);
+ 
+  } 
 
   homeBanners(){
     this.public_service.homeBanners.pipe(map((response:any)=>response)).subscribe((banners:any)=>{

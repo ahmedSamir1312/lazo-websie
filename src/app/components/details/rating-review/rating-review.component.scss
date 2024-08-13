@@ -5,15 +5,16 @@
     border-radius: 5px ;
     border: 1px solid #E9EAEF;
     
-    .store_img {
+    .rating_img {
       height: 50px;
       max-width: 50px;
+      min-width: 50px;
       img {
         border-radius: 50%;
       }
      
     }
-   .store_name {
+   .rating_user_name {
       font-weight: 500;
     }
 

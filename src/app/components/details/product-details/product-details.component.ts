@@ -1,14 +1,15 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, ElementRef, OnInit, Renderer2, ViewChild, ViewEncapsulation } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { VerticalGalleryComponent } from '../../../shared/vertical-gallery/vertical-gallery.component';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { RatingReviewComponent } from '../rating-review/rating-review.component';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { ProductComponent } from '../../../shared/product/product.component';
 import { ItemListsComponent } from '../item-lists/item-lists.component';
 import { DetailsService } from '../../../services/details.service';
 import { FilterService } from '../../../services/filter.service';
+ 
  
  
 @Component({
@@ -78,8 +79,13 @@ export class ProductDetailsComponent implements OnInit {
     },
   } 
 }
-  
-  constructor(private route:ActivatedRoute , private service:DetailsService , private filter_service:FilterService){ 
+
+toogleShowText:boolean=false;
+showMore:boolean=false;
+ 
+@ViewChild('description') description!:ElementRef;
+@ViewChild('descParent') descParent!:ElementRef;
+  constructor(private route:ActivatedRoute , private router:Router , private service:DetailsService , private filter_service:FilterService , private renderer:Renderer2){ 
    this.route.data.subscribe((res:any)=>{ 
     this.details= res?.data?.a?.data;
     this.feedBack=res?.data?.b?.data;
@@ -88,14 +94,27 @@ export class ProductDetailsComponent implements OnInit {
         return category?.id
     })   
     this.relatedProducts({categories_ids:category_ids , form_web:1 , type:this.type=='product'?'products':'services'})
-    console.log("details",this.details)
+   // console.log("details",this.details)
    })
+
   }
 
   ngOnInit(): void {
    
   }
-   
+  
+  ngAfterViewInit(){
+    this.renderer.setStyle(this.descParent.nativeElement,'max-height', '50px' );
+    this.renderer.setStyle(this.descParent.nativeElement,'overflow', 'hidden' );
+ 
+   if(this.description.nativeElement.clientHeight > this.descParent.nativeElement.clientHeight ) {
+     // this.renderer.addClass(this.descParent.nativeElement,'vertical_overflow')
+      this.showMore=true ;
+      this.toogleShowText=true;
+    } 
+    
+  }
+
   relatedProducts(form:any){
     this.filter_service.filterTopProductService(form).subscribe((res:any)=>{
      switch(this.type) {
@@ -108,7 +127,31 @@ export class ProductDetailsComponent implements OnInit {
         break ; 
       }
      }
-     console.log("related_data",this.related_data)
+     //console.log("related_data",this.related_data)
     })
+  }
+
+  readMore() {
+    this.toogleShowText=!this.toogleShowText ;
+ 
+     if(this.description.nativeElement.clientHeight > this.descParent.nativeElement.clientHeight && !this.toogleShowText) {
+      this.renderer.setStyle(this.descParent.nativeElement,'max-height', 'initial' );
+      this.renderer.setStyle(this.descParent.nativeElement,'overflow', 'visible' );
+    //  this.renderer.removeClass(this.descParent.nativeElement,'vertical_overflow')
+    }
+    else {
+      this.renderer.setStyle(this.descParent.nativeElement,'max-height', '50px' );
+      this.renderer.setStyle(this.descParent.nativeElement,'overflow', 'hidden' ); 
+    //  this.renderer.addClass(this.descParent.nativeElement,'vertical_overflow')
+    }
+  }
+
+  goRelatedProduct(related_id:any ) {
+   // console.log("related",related_id)
+    this.router.navigate(['/'+`${this.type}` ,related_id])
+     this.router.routeReuseStrategy.shouldReuseRoute = function () {
+       return false;
+     };
+ 
   }
 }

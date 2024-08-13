@@ -28,13 +28,23 @@ export class ProductComponent implements OnInit{
         this.isMobile = false;
       }
     })
+ 
   } 
 
   ngOnInit(): void {
     this.type=this.data.type;
     this.items=this.data.values;
-   console.log("ProductComponent", this.type)
+  // console.log("ProductComponent", this.type)
   }
 
-
+  ngAfterViewInit(){
+    
+    // let parentElem = <HTMLElement> document.querySelector("#two");
+    // let childElem = <HTMLElement> document.querySelector("#two span");
+  
+    // if (parentElem.clientWidth < childElem.clientWidth) {
+    //   childElem.classList.add("animate");
+    //   console.log("animateanimateanimateanimate")
+    // }
+    } 
 }

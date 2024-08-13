@@ -1,7 +1,8 @@
 .seller_img {
   position: relative;
   height: 50px;
-  width: 50px;
+  max-width: 50px;
+  min-width: 50px;
  // border: 1px solid #e6e9ec;
   border-radius: 50%;
     img {
@@ -14,8 +15,9 @@
   overflow-wrap: break-word; 
   word-wrap: break-word;
   hyphens: auto;
-  max-width:130px;
-  @media (max-width:500px) {  max-width:120px; }
+  width:calc(100% - 50px);
+  // max-width:130px;
+  // @media (max-width:500px) {  max-width:120px; }
 }
 
 .overlay {
@@ -41,3 +43,7 @@ h2 {
     white-space: normal;
   }
 }
+
+ 
+
+ 

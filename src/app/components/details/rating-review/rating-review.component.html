@@ -16,17 +16,19 @@
   </div>
 
 @if(feeds.length!=0) {  
-    @for(feed of feeds ; track feed) {  
+
+    @for(feed of (!toggleShow ? feeds.slice(0, 3) :feeds ) ; track feed) {  
+
         <div class="row sold_by my-3"> 
         
             <div class="col-md-6"> 
-
+ 
                 <div class="d-flex m-auto"> 
-                    <div class="store_img me-2 align-self-center"> 
+                    <div class="rating_img me-2 align-self-center"> 
                         <img [src]="feed?.imagePath" alt="centerImg" onerror="this.src='assets/no-user.svg'" height="100%" width="100%"> 
                     </div>
                     <div  class="ms-2 align-self-center"> 
-                        <h3 class="mb-1 text-secondary store_name">{{feed?.user_name |titlecase}}</h3>
+                        <h3 class="mb-1 text-secondary rating_user_name">{{feed?.user_name |titlecase}}</h3>
                         <span class="text-end"> 
                             <img class="me-1" src="assets/icons/Star.svg">
                             <span class="mx-1">{{feed?.rating}}</span> 
@@ -53,7 +55,7 @@
 
     <div class="row justify-content-end mt-3"> 
         <div class="col-md-4 col-12 text-end px-0">
-            <button class="btn btn-outline-danger"> View more reviews</button>
+            <button class="btn btn-outline-danger" (click)="toggleShow=!toggleShow"> View {{toggleShow ? 'less' :'more'}} reviews </button>
         </div> 
     </div>
 }

@@ -120,11 +120,11 @@ export class ItemListsComponent implements OnInit {
       
       let choices:any = [...this.selected_checks , ...this.selected_radios] // collect radio and check value in one array 
       let product_selected_list_items_ids:any=this.convertArrayOfObjToStr(choices) // send to api 
-     // console.log("product_selected_list_ids" ,product_selected_list_items_ids)
+      console.log("product_selected_list_ids" ,product_selected_list_items_ids)
       let lists = this.storedLists.map((x:any) =>  x.list ); //get list ids
       let simpleArray:any = lists.filter((element:any, i:any) => i === lists.indexOf(element)); // remove redundant from list ids
       let product_selected_list_ids:any = simpleArray.join(','); // send to api 
-      //console.log("product_selected_list_ids" ,product_selected_list_ids)
+      console.log("product_selected_list_ids" ,product_selected_list_ids)
     }
   }
 

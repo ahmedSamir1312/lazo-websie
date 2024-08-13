@@ -4,6 +4,9 @@
         <div [ngClass]="{'px-2 pb-2':isMobile  ,'pb-3 px-3':!isMobile}" [routerLink]="['/',(type == 'services' ? 'service' : 'product'),items?.id]">  
             <div class="details mt-2">
                 <h2 class="mb-2 name"> {{items?.name |titlecase}}</h2>
+                <!-- <h2 class="one-line mb-0">
+                    <span>{{(items?.name|titlecase)}}</span> 
+                </h2> -->
                 <h3 class="text-danger mb-2 price">
                     @if((items?.price && !items?.price_after_discount)|| items?.price == items?.price_after_discount){ 
                       <span class="fw-bold"> {{'SAR '+items?.price}} </span>
@@ -12,7 +15,6 @@
                       <span class="fw-bold"> {{'SAR '+items?.price_after_discount}} </span>
                       <span> <del class="text-secondary" style="font-size :14px">{{'SAR '+items?.price}} </del></span> 
                     }
-                    
                 </h3> 
             </div>
             <div class="d-flex justify-content-between mb-0 rate" > 
@@ -21,7 +23,7 @@
             </div>
          
         </div>
-        <div [ngClass]="{'px-2 pb-2':isMobile  ,'pb-3 px-3':!isMobile}"> 
+        <div [ngClass]="{'px-2 pb-2':isMobile ,'pb-3 px-3':!isMobile}"> 
             <button class="btn btn-danger w-100"> Add to cart </button> 
         </div>
     </section>
@@ -40,7 +42,10 @@
                 </div> 
                 }
                 <div class="align-self-center ms-2 card_name">
-                    <h2 class="mb-0 name"> {{(items?.name|titlecase)}}</h2>
+                    <h2 class="mb-0 name"> {{(items?.name|titlecase)}}</h2> 
+                    <!-- <h2  class="one-line mb-0" >
+                       <span>{{(items?.name|titlecase)}}</span>
+                    </h2>   -->
                     <img class="mb-1 me-1" src="assets/icons/Star.svg" height="15px" width="15px" title="product">  <span class="text-secondary">{{items?.overall_rating ?( items?.overall_rating+'.0') : 0 }} </span> 
                 </div>
             </div>
