@@ -1,4 +1,5 @@
 <section class="product_details"> 
+
   <div class="row"> 
       <div class="col-12 align-self-center mt-3 mb-4"> 
         <h1 class="fw-bold mb-0">   
@@ -12,16 +13,15 @@
       </div>
   </div>
 
-   
   <div class="row info">
  
-    <div class="col-lg-4 col-md-4 col-12 pb-0">  
+    <div class="col-lg-4 col-md-4 col-12 pb-0 mt-3">  
       <!-- @if(details?.images.length!=0) {    -->
        <app-vertical-gallery [data]="details?.images"></app-vertical-gallery> 
       <!-- } -->
-     </div> 
+    </div> 
      
-    <div class="col-lg-8 col-md-8 col-12">  
+    <div class="col-lg-8 col-md-8 col-12 mt-3">  
       <div class="ps-2">
         <div class="row">
 
@@ -35,7 +35,6 @@
             }
           </div>
           
-
           <div class="col-lg-8 col-md-8 col-7 mt-3 mx-auto">
             <h1 class="price text-start mb-0 mt-2"> 
               @if( ( !details?.price_after_discount ) || (details?.price == details?.price_after_discount) ) {
@@ -47,8 +46,7 @@
                   <del> SAR {{details?.price}} </del> 
                </span> 
               }
-               
-               
+                
               <small class="w-100 text-secondary d-block"> All prices include VAT</small>
             </h1>
           </div>
@@ -65,11 +63,10 @@
 
           <div class="col-lg-12 col-12 mt-3  m-auto">
             <h2 class="text-start mb-0 mt-2 fw-bold">Description</h2>
-            <div style="width: 95%;" class=" " #descParent>  
-              <p class="desc text-secondary mt-2" #description style="z-index: 8;
-              position: relative">   
-             {{'Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.'}} 
-              </p>  
+            <div style="width: 95%;" #descParent>  
+                <p class="desc text-secondary mt-2" #description style="z-index: 8; position: relative">   
+                {{details?.description}} 
+                </p>  
             </div> 
             <a style="position: relative; z-index: 9;background-color:#fff ; padding: 0 0 0 2px;" class="float-end" *ngIf="showMore" [ngClass]="{'text-success less':!toogleShowText , 'text-danger more':toogleShowText}"  (click)="readMore()"> {{ toogleShowText? 'More' : 'Less'}}</a>
           </div>
@@ -81,6 +78,7 @@
             @if(type=='product') {  <!-- Product Details-->
 
               <ul class="list-unstyled">
+
                 <li> 
                    <span> Product Color : </span> 
 
@@ -91,9 +89,8 @@
                     } 
 
                   }
-
-               
-                  </li>
+  
+                </li>
 
                 <li> 
                   <span> Product Size : </span>
@@ -151,10 +148,13 @@
                   <span> Expected Time for processing : </span>
                   <span class="text-secondary"> {{details?.expected_processing_time}}</span>
                 </li>
+
               </ul>
             }
+
             @else { <!-- Service Details--> 
               <ul class="list-unstyled">
+
                 <li> 
                   <span> Expected Time for processing : </span>
                   <span class="text-secondary"> {{details?.duration}}</span>
@@ -174,8 +174,7 @@
                   <span> Price for hard card :</span>
                   <span class="text-secondary">  SAR {{ details?.card_price || 0}}</span>
                 </li>
-
-                
+    
                 <li> 
                   <span> Card Expiration :</span>
                   <span class="text-secondary"> {{details?.card_expiration}}</span>
@@ -239,27 +238,31 @@
         </div>
       </div>  -->
 
-      <div class="row"> 
-        <div class="col-lg-1 col-2 align-self-center"> 
+      <div class="row">
+
+        <div class="col-lg-1 col-md-2 col-3 align-self-center"> 
           <img [src]="details?.provider?.imagePath" onerror="this.src='assets/no-user.svg'" alt="centerImg" width="50px" height="50px" style="border-radius: 50%;">  
         </div>
        
-        <div class="col-lg-11 col-10 align-self-center"> 
+        <div class="col-lg-11 col-md-10 col-9 align-self-center"> 
           <div class="row">
-           <div class="col-12">
-              <h2 class="mb-1"> {{details?.provider?.name |titlecase}}</h2>
-           </div>
-           <div class="col-12">
-            <span class="text-end"> 
-              <img class="me-1" src="assets/icons/Star.svg">
-              <span class="mx-1">{{details?.provider?.ratings_count}}</span> 
-              <span class="text-secondary"> ({{details?.provider?.overall_rating}}) </span> 
-            </span>
-           </div>
+
+            <div class="col-12 prevent-column-overflow">
+                <h2 class="mb-1"> {{details?.provider?.name |titlecase}}</h2>
+            </div>
+
+            <div class="col-12">
+              <span class="text-end"> 
+                <img class="me-1" src="assets/icons/Star.svg">
+                <span class="mx-1">{{details?.provider?.ratings_count}}</span> 
+                <span class="text-secondary"> ({{details?.provider?.overall_rating}}) </span> 
+              </span>
+            </div>
+
           </div>
-       
         
         </div>
+
       </div> 
       
     </div>
@@ -296,7 +299,8 @@
          </owl-carousel-o>
      </div>  
  </div>
-}
+  }
+
 </section>
 
 
