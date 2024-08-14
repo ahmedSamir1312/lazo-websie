@@ -7,7 +7,6 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatTabsModule } from '@angular/material/tabs';
 import { TabsComponent } from '../tabs-filter/tabs-filter.component';
 import { TopService } from '../../../services/top.service';
-import { PublicService } from '../../../services/public.service';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
  import { ToastrModule, ToastrService } from 'ngx-toastr';
 import { timer } from 'rxjs';
