@@ -137,15 +137,15 @@ export class HomePageComponent implements OnInit{
   
   }
   
-  ngAfterViewInit(){
-  //   const script = this.renderer.createElement('script');
-  //   script.src = 'assets/scripts/overflow_animation.js';
-  //   // script.onload = () => {
-  //   //   console.log('script loaded');
-  //   // };
-  //  this.renderer.appendChild(this.element.nativeElement, script);
+  // ngAfterViewInit(){
+  // //   const script = this.renderer.createElement('script');
+  // //   script.src = 'assets/scripts/overflow_animation.js';
+  // //   // script.onload = () => {
+  // //   //   console.log('script loaded');
+  // //   // };
+  // //  this.renderer.appendChild(this.element.nativeElement, script);
  
-  } 
+  // } 
 
   homeBanners(){
     this.public_service.homeBanners.pipe(map((response:any)=>response)).subscribe((banners:any)=>{

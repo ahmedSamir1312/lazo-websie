@@ -195,12 +195,9 @@ export class FilterPageComponent  implements OnInit {
 
         else { 
           this.showLocalSearch=false;
-          if(!this.searchInputValue) {
-          //   this.filter_service.setRefreshTitle({title:'search_results' ,value:this.searchInputValue})
-          // }
 
-          // else {
-             this.filter_service.setRefreshTitle({title:Object.values(params)[0],value:null})
+          if(!this.searchInputValue) {
+            this.filter_service.setRefreshTitle({title:Object.values(params)[0],value:null})
           }
           
           switch(Object.values(params)[0]) { 
@@ -378,11 +375,11 @@ export class FilterPageComponent  implements OnInit {
      
     this.pageIndex=event.pageIndex+1
     this.scroll_form.page=this.pageIndex ;
-    
-    if(this.filterType=='product' &&  this.managePagination==false ) {
+   // console.log( "filterType" ,this.filterType , this.scroll_form)
+    if(this.scroll_form?.type &&  this.managePagination==false ) { //    if(this.filterType=='product' &&  this.managePagination==false ) {
       this.filterProductService(this.scroll_form)
     }
-    else if(this.filterType=='seller' &&  this.managePagination==false ) {
+    else if(!this.scroll_form?.type &&  this.managePagination==false ) {
       this.filterSellers(this.scroll_form)
     }
   }  
