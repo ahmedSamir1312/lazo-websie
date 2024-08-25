@@ -3,6 +3,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
  
 import {MatRadioModule} from '@angular/material/radio';
+import { timer } from 'rxjs';
 @Component({
   selector: 'app-item-lists',
   standalone: true,
@@ -163,4 +164,15 @@ export class ItemListsComponent implements OnInit {
 
     return finalStr ;
   }
+
+  resetList(parent_index:any) {
+    console.log("form",this.form.value)
+    timer(1000).subscribe((res:any)=>{
+      this.f.lists.controls[parent_index].reset();
+      console.log("form",this.form.value)
+     this.checkValue() 
+    })
+  }
 }
+
+ 
