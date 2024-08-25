@@ -1,8 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
  
 import {MatRadioModule} from '@angular/material/radio';
+ 
 import { timer } from 'rxjs';
 @Component({
   selector: 'app-item-lists',
@@ -12,7 +13,9 @@ import { timer } from 'rxjs';
   styleUrl: './item-lists.component.scss'
 })
 export class ItemListsComponent implements OnInit {
+  @ViewChild('elem',{static:false}) elem!: ElementRef;
   public detail_lists :any=[]
+  public bool_arr:any=[]
   @Input('data') data:any;
   public form:FormGroup;
   constructor(private formBuilder:FormBuilder , ) {
@@ -118,7 +121,7 @@ export class ItemListsComponent implements OnInit {
           }
         })
      })
-      
+      console.log("selected_radiosselected_radiosselected_radiosselected_radiosselected_radios",this.selected_radios)
       let choices:any = [...this.selected_checks , ...this.selected_radios] // collect radio and check value in one array 
       let product_selected_list_items_ids:any=this.convertArrayOfObjToStr(choices) // send to api 
       console.log("product_selected_list_ids" ,product_selected_list_items_ids)
@@ -165,14 +168,15 @@ export class ItemListsComponent implements OnInit {
     return finalStr ;
   }
 
-  resetList(parent_index:any) {
-    console.log("form",this.form.value)
-    timer(1000).subscribe((res:any)=>{
-      this.f.lists.controls[parent_index].reset();
-      console.log("form",this.form.value)
-     this.checkValue() 
-    })
-  }
+  resetList(parent_index:any  ) {
+    console.log("parent_indexparent_indexparent_index",parent_index) ;
+   console.log("this.f['controls']['list']['controls']", this.f['lists']['controls'][parent_index]['controls']['radios']['controls'] )  ;
+  (this.f['lists']['controls'][parent_index]['controls']['radios']['controls']).forEach((rad:any , indx:any) => {
+   (<HTMLInputElement>document.getElementsByClassName('input-radio')[(parent_index+1)+indx]).checked=false
+    this.f['lists']['controls'][parent_index]['controls']['radios'].reset()
+    });
+    this.checkValue();
+  } 
 }
 
  

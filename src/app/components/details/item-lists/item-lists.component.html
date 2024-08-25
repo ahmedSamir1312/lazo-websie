@@ -5,15 +5,24 @@
             @for(list of lists().controls ; track  list ;let parent_index= $index) { 
                 <ng-container  [formGroupName]="parent_index">
                     <div class="list row">
-                        <div class="col-12 my-3">
-                            <h2 class="fw-bold text-start mb-2">{{detail_lists[parent_index]?.name_en |titlecase}} {{detail_lists[parent_index]?.id}}</h2> <!--{{detail_lists[parent_index]?.id}}-->
-                            <span class="text-secondary"> {{detail_lists[parent_index]?.is_multi_selectable=='1'? ' Choose more than one item' : 'Choose one item only' }}  </span>
-                        </div>
+                           <div class="col-8 my-3">
+                                <h2 class="fw-bold text-start mb-2">{{detail_lists[parent_index]?.name_en |titlecase}} {{detail_lists[parent_index]?.id}}</h2> <!--{{detail_lists[parent_index]?.id}}-->
+                                <span class="text-secondary"> {{detail_lists[parent_index]?.is_multi_selectable=='1'? ' Choose more than one item' : 'Choose one item only' }}  </span>
+                           </div>
+                           <!-- {{f['lists']['controls'][parent_index]['controls']['radios'].value |json}}
+                           {{f['lists']['controls'][parent_index]['controls']['radios'].value.includes(true) |json}}
+                         @if(detail_lists[parent_index]?.is_multi_selectable=='0' && f['lists']['controls'][parent_index]['controls']['radios'].value.includes(true)) { -->
+                           
+                            <div class="col-4 text-end align-self-center"> 
+                                <input type="button" class="text-danger text-end" (click)="resetList(parent_index)" [name]="parent_index" value="reset"> reset {{parent_index}}  
+                            </div>
+                          <!-- } -->   
                         
                         <div class="items">  
-                        
+                          
                             @if(detail_lists[parent_index]?.is_multi_selectable=='1') {  
                             <ng-container formArrayName="items"> 
+                               
                                 @for( item of items(parent_index).controls ; track item ;let child_index= $index) { 
 
                                     <div class="row item mx-2"> 
@@ -37,21 +46,22 @@
                             </ng-container>
                             }
                           
-                            @else  {    
-                                <button class="text-danger" (click)="resetList(parent_index)"> reset </button>
-                                <ng-container formArrayName="radios"> 
-                                @for( item of radios(parent_index).controls ; track item ;let radio_child_index= $index) { 
+                            @else  {      
                                 
+                                <ng-container formArrayName="radios"> 
+
+                                @for( item of radios(parent_index).controls ; track item ;let radio_child_index= $index) { 
+                                    
                                     <div class="row item mx-2">
                                     
                                         <div class="col-lg-10 col-md-9 col-12 px-0"> 
                                             
                                             <div class="radio">
-                                                <label for="test-{{parent_index}}">
-                                                    <input type="radio" class="input-radio" name="test-{{parent_index }}" id="test-{{parent_index}} " [value]="detail_lists[parent_index].items[radio_child_index]?.id" (change)="radioValue(parent_index , radio_child_index)">
+                                                <label for="test-{{(parent_index+1)+radio_child_index}}">
+                                                    <input type="radio"  class="input-radio" name="test-{{parent_index}}" id="test-{{(parent_index+1)+radio_child_index}}" [value]="detail_lists[parent_index].items[radio_child_index]?.id" (change)="radioValue(parent_index , radio_child_index)">
                                                     <span class="span_radio item_name"> {{detail_lists[parent_index].items[radio_child_index]?.name_en}} {{detail_lists[parent_index].items[radio_child_index]?.id}}</span> <!-- {{detail_lists[parent_index].items[radio_child_index]?.id}}-->
                                                 </label>
-                                            </div>
+                                            </div> 
                                         </div>
                                     
                                         <div class="col-lg-2 col-md-3 col-12 item_price px-0 my-auto">  
