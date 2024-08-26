@@ -435,7 +435,7 @@ export class SideFilterComponent implements OnInit {
        this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() } }) 
       // this.top_service.setPublicSearchRefresh(null)
     }
-    // this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() } }) 
+    // this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() } })   
     sessionStorage.setItem('web',JSON.stringify(this.sendForm))
  
    
@@ -446,7 +446,7 @@ export class SideFilterComponent implements OnInit {
     this.rolecategories  = [];
     this.roleoccasions = [];
     this.rolerates =[]
-    this.top_service.setPublicSearchRefresh(null)
+    // this.top_service.setPublicSearchRefresh(null)
     this.form.patchValue({
       is_promoted:null
     })
@@ -456,13 +456,25 @@ export class SideFilterComponent implements OnInit {
       
       let storedForm=JSON.parse(storedWeb)  
 
-      
-      if(storedForm?.type)  {
-        this.router.navigate(['/filter'], {queryParams: { type : storedForm?.type} }) 
+      // , 'search':this.searchInputValue   
+      if(storedForm?.type) { 
+        if(this.searchInputValue) {
+          this.router.navigate(['/filter'], {queryParams: { type : storedForm?.type , 'search':this.searchInputValue} }) 
+        }
+        else {
+          this.router.navigate(['/filter'], {queryParams: { type : storedForm?.type}}) 
+        }
+       
         sessionStorage.removeItem('web');
       }
       else { 
-        this.router.navigate(['/filter'], {queryParams: { type:'stores' } }) 
+        if(this.searchInputValue) { 
+          this.router.navigate(['/filter'], {queryParams: { type:'stores' , 'search':this.searchInputValue} }) 
+        }
+        else {
+          this.router.navigate(['/filter'], {queryParams: { type:'stores' } }) 
+        }
+        
         sessionStorage.removeItem('web');
        }
     }

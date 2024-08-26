@@ -8,10 +8,16 @@
     <form class="mt-3" [formGroup]='form' (ngSubmit)="submit()" >
         <div class="form-group col-md-12 my-3">
         <input (keyup)="addValidEmail(f.email_or_phone.value)" type="text" class="form-control p-3" placeholder="Phone Number / Email Address" formControlName='email_or_phone' [ngStyle]="{'border': submitted && f.email_or_phone.errors? '1px solid red' : (submitted && f.email_or_phone.errors ? '1px solid #ebebeb' : null) }" >
-            <div class="errors" *ngIf="submitted && f.email_or_phone.errors">
-              <p class="text-danger mt-2" *ngIf="f.email_or_phone.errors?.email"> * This field must be email</p>
-              <p class="text-danger mt-2" *ngIf="f.email_or_phone.errors?.required"> * This field is required</p>
+            @if(submitted && f.email_or_phone.errors) { 
+            <div class="errors">
+                @if(f.email_or_phone.errors?.email) { 
+                  <p class="text-danger mt-2"> * This field must be email</p>
+                }
+                @if(f.email_or_phone.errors?.required) { 
+                  <p class="text-danger mt-2"> * This field is required</p>
+                }
             </div>
+           }
         </div>
 
         <div class="form-group row mt-3">
@@ -21,10 +27,14 @@
                 <span class="eye">
                     <img (click)="pass_type =! pass_type" src="assets/auth/{{pass_type == false ? 'eye' : 'hide'}}.svg" height="20px" width="20px">
                 </span>
-
-                <div class="errors" *ngIf="submitted && f.password.errors">
-                    <p class="text-danger mt-2" *ngIf="f.password.errors.required">* This field is required </p>
-                </div>
+                @if(submitted && f.password.errors) {
+                    <div class="errors">
+                        @if(f.password.errors.required) {  
+                          <p class="text-danger mt-2">* This field is required </p>
+                        }
+                    </div>
+                }
+                 
             </div>
         </div>
 

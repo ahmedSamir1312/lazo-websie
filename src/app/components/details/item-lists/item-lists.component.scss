@@ -173,13 +173,16 @@
     }
    
   }
-  
-
-
+ 
   .item_price {
     text-align: end;
     @media (max-width: 500px) { 
       text-align: start;
       margin-left: 32px;
     } 
+  }
+
+  input[type="button"] {
+    background-color:transparent ; 
+    border: none;
   }

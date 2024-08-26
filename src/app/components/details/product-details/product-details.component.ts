@@ -2,13 +2,14 @@ import { CommonModule } from '@angular/common';
 import { Component, ElementRef, OnInit, Renderer2, ViewChild, ViewEncapsulation } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { VerticalGalleryComponent } from '../../../shared/vertical-gallery/vertical-gallery.component';
-import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router, RouterModule } from '@angular/router';
 import { RatingReviewComponent } from '../rating-review/rating-review.component';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { ProductComponent } from '../../../shared/product/product.component';
 import { ItemListsComponent } from '../item-lists/item-lists.component';
 import { DetailsService } from '../../../services/details.service';
 import { FilterService } from '../../../services/filter.service';
+import { filter, timer } from 'rxjs';
  
  
  
@@ -82,6 +83,7 @@ export class ProductDetailsComponent implements OnInit {
 
 toogleShowText:boolean=false;
 showMore:boolean=false;
+category_ids:any=[];
  
 @ViewChild('description') description!:ElementRef;
 @ViewChild('descParent') descParent!:ElementRef;
@@ -90,45 +92,33 @@ showMore:boolean=false;
     this.details= res?.data?.a?.data;
     this.feedBack=res?.data?.b?.data;
 
-    let category_ids =this.details?.categories.map((category:any)=>{
+    this.category_ids =this.details?.categories.map((category:any)=>{
         return category?.id
     })   
-    this.relatedProducts({categories_ids:category_ids , form_web:1 , type:this.type=='product'?'products':'services'})
-   // console.log("details",this.details)
-   })
-
+ 
+    this.relatedProducts({categories_ids:this.category_ids , form_web:1 , type:this.type=='product'?'products':'services'})
+    // console.log("details",this.details)
+    })
+ 
   }
 
   ngOnInit(): void {
    
   }
   
-  ngAfterViewInit(){
-    this.renderer.setStyle(this.descParent.nativeElement,'max-height', '50px' );
-    this.renderer.setStyle(this.descParent.nativeElement,'overflow', 'hidden' );
- 
-   if(this.description.nativeElement.clientHeight > this.descParent.nativeElement.clientHeight ) {
-     // this.renderer.addClass(this.descParent.nativeElement,'vertical_overflow')
-      this.showMore=true ;
-      this.toogleShowText=true;
-    } 
-    
-  }
-
-  relatedProducts(form:any){
-    this.filter_service.filterTopProductService(form).subscribe((res:any)=>{
-     switch(this.type) {
-      case 'product' : {
-        this.related_data=res?.data?.products?.data;
-        break ; 
-      }
-      case 'service' : {
-        this.related_data=res?.data?.services?.data;
-        break ; 
-      }
-     }
-     //console.log("related_data",this.related_data)
+  ngAfterContentInit(){
+   timer(100).subscribe(()=>{
+      this.renderer.setStyle(this.descParent.nativeElement,'max-height', '50px' );
+      this.renderer.setStyle(this.descParent.nativeElement,'overflow', 'hidden' );
+   
+     if(this.description.nativeElement.clientHeight > this.descParent.nativeElement.clientHeight ) {
+       // this.renderer.addClass(this.descParent.nativeElement,'vertical_overflow')
+        this.showMore=true ;
+        this.toogleShowText=true;
+      } 
     })
+    
+    
   }
 
   readMore() {
@@ -145,13 +135,35 @@ showMore:boolean=false;
     //  this.renderer.addClass(this.descParent.nativeElement,'vertical_overflow')
     }
   }
-
+  
+  relatedProducts(form:any){
+    this.filter_service.filterTopProductService(form).subscribe((res:any)=>{
+     switch(this.type) {
+      case 'product' : {
+        this.related_data=res?.data?.products?.data;
+        break ; 
+      }
+      case 'service' : {
+        this.related_data=res?.data?.services?.data;
+        break ; 
+      }
+     }
+     //console.log("related_data",this.related_data)
+    })
+  }
+ 
   goRelatedProduct(related_id:any ) {
    // console.log("related",related_id)
-    this.router.navigate(['/'+`${this.type}` ,related_id])
+    this.router.navigate(['/'+`${this.type}`,related_id])
      this.router.routeReuseStrategy.shouldReuseRoute = function () {
        return false;
      };
  
+  }
+
+  getAllRelatedProducts() {
+    //console.log("category_ids",this.category_ids)
+    this.router.navigate(['/filter'], {queryParams: { 'category': this.category_ids[0]}});  
+    this.filter_service.setRefreshTitle({title:'category',value:this.details?.categories[0]?.name })
   }
 }

@@ -1,10 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
- 
+import { FormArray, FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {MatRadioModule} from '@angular/material/radio';
- 
-import { timer } from 'rxjs';
 @Component({
   selector: 'app-item-lists',
   standalone: true,
@@ -26,8 +23,7 @@ export class ItemListsComponent implements OnInit {
 
   ngOnInit(): void {
     this.detail_lists=this.data ;
-  //  console.log("data",this.detail_lists)
-    
+ 
     if( this.detail_lists && this.detail_lists.length != 0 ) {    
       for(let i=0 ; i<this.detail_lists.length ; i++) {
         this.addList();
@@ -85,26 +81,13 @@ export class ItemListsComponent implements OnInit {
         this.form.value.lists[parent_index].radios[index]=false;
       }
     });
-   /////////////////////final selected radios////////////////////////
-
+   
    this.checkValue()
-  //   this.selected_radios = [];
-  //   if(this.form.value?.lists.length!=0) {
-  //   this.form.value?.lists.forEach((list:any ,i:any ) => { 
-  //     list.radios.forEach((rad:any , e:any)=>{
-  //       if(rad==true) {
-  //         this.selected_radios.push({list:this.detail_lists[i]?.id,items:this.detail_lists[i]?.items[e]?.id})
-  //       }
-  //     })
-  //   })
-  //  }
-  //   console.log("selected_radios",this.selected_radios)
   }
 
   storedLists:any=[]
   selected_checks:any=[]
   checkValue() {
-    /////////////////////final selected checks////////////////////////
     this.selected_checks=[]
     this.selected_radios = [];
     if(this.form.value?.lists.length!=0) {
@@ -121,7 +104,6 @@ export class ItemListsComponent implements OnInit {
           }
         })
      })
-      console.log("selected_radiosselected_radiosselected_radiosselected_radiosselected_radios",this.selected_radios)
       let choices:any = [...this.selected_checks , ...this.selected_radios] // collect radio and check value in one array 
       let product_selected_list_items_ids:any=this.convertArrayOfObjToStr(choices) // send to api 
       console.log("product_selected_list_ids" ,product_selected_list_items_ids)
@@ -168,14 +150,11 @@ export class ItemListsComponent implements OnInit {
     return finalStr ;
   }
 
-  resetList(parent_index:any  ) {
-    console.log("parent_indexparent_indexparent_index",parent_index) ;
-   console.log("this.f['controls']['list']['controls']", this.f['lists']['controls'][parent_index]['controls']['radios']['controls'] )  ;
-  (this.f['lists']['controls'][parent_index]['controls']['radios']['controls']).forEach((rad:any , indx:any) => {
-   (<HTMLInputElement>document.getElementsByClassName('input-radio')[(parent_index+1)+indx]).checked=false
-    this.f['lists']['controls'][parent_index]['controls']['radios'].reset()
+  resetList(parent_index:any) {
+   (this.f['lists']['controls'][parent_index]['controls']['radios']['controls']).forEach((rad:any , indx:any) => {
+     this.f['lists']['controls'][parent_index]['controls']['radios']['controls'][indx].patchValue(false)
     });
-    this.checkValue();
+   this.checkValue();
   } 
 }
 

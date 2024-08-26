@@ -1,34 +1,41 @@
-@if(productImages&&productImages.length!=0) {  
-<div class="sticky row pb-0 justify-content-center">
+@if(productImages&&productImages.length!=0) { 
 
-  <div class="col-lg-2 col-md-2 col-2 px-1 text-start">  <!-- m-auto align-self-center-->
-    <div class="image-preview" *ngFor="let small_image of productImages ; let index = index"  (click)="slider.to(small_image.url); changeimage(index)" [ngClass]="{'active': startPosition == index}">
-      <img [src]="small_image.imagePath"> 
-    </div>
-  </div> 
+  <div class="sticky row pb-0 justify-content-center">
 
-  <div class="col-lg-10 col-md-10 col-10 m-auto align-self-center px-1" style="border-radius:5px;"> 
-      <owl-carousel-o [options]="sliderOptions" #slider (dragging)="isDragging($event)"> 
-          <ng-container *ngFor="let big_image of productImages ; let index= index"> 
-              <ng-template carouselSlide [id]="big_image.url">  
-                  <img [src]="big_image.imagePath" class="m-auto" alt="details">  
-                </ng-template>  
-          </ng-container> 
-      </owl-carousel-o>  
-  </div>
-  
-  <div class="col-12 mt-3"> 
-    <div class="row"> 
-      <div class="col-10 ps-1 pe-2">
-        <button class="btn btn-danger w-100"> Add to cart </button>
+    <div class="col-lg-2 col-md-2 col-2 px-1 text-start">  <!-- m-auto align-self-center-->
+      @for( small_image of productImages  ; track small_image; let index=$index) { 
+      <div class="image-preview" (click)="slider.to(small_image.imagePath); changeimage(index)" [ngClass]="{'active': startPosition == index}">
+        <img [src]="small_image.imagePath"> 
       </div>
-      <div class="col-2 px-0">
-          <button class="btn btn-soft-danger w-100" style="background-color:#FDE9EB">
-            <img  src="assets/icons/{{addedWishlist?'full_heart':'empty_heart'}}.svg" height="25px"> 
-          </button>
+      }
+    </div> 
+
+    <div class="col-lg-10 col-md-10 col-10 m-auto align-self-center px-1" style="border-radius:5px;"> 
+        <owl-carousel-o [options]="sliderOptions" #slider (dragging)="isDragging($event)"> 
+          @for( big_image of productImages  ; track big_image; let index=$index) { 
+            <ng-container> 
+                <ng-template carouselSlide [id]="big_image.imagePath">  
+                    <img [src]="big_image.imagePath" class="m-auto" alt="details">  
+                  </ng-template>  
+            </ng-container> 
+          }
+        </owl-carousel-o>  
+    </div>
+    
+    <div class="col-12 mt-3"> 
+      <div class="row"> 
+        <div class="col-10 ps-1 pe-2">
+          <button class="btn btn-danger w-100"> Add to cart </button>
+        </div>
+        <div class="col-2 px-0">
+            <button class="btn btn-soft-danger w-100" style="background-color:#FDE9EB">
+              <img  src="assets/icons/{{addedWishlist?'full_heart':'empty_heart'}}.svg" height="25px"> 
+            </button>
+        </div>
       </div>
     </div>
+
   </div>
-</div>
+
 } 
  

@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { filter } from 'rxjs';
 import { PublicService } from './services/public.service';
  
 @Component({
@@ -13,7 +14,15 @@ import { PublicService } from './services/public.service';
 export class AppComponent implements OnInit {
   data:any=[];
   title = 'lazo-website';
-  constructor(private public_service:PublicService ) {  
+  constructor(private public_service:PublicService ,private router:Router) {  
+ 
+    this.router.events.pipe(filter((event:any) => event instanceof NavigationEnd)).subscribe((event:NavigationEnd) => {
+      window.scroll({ 
+        top: 0, 
+        left: 0, 
+        behavior: 'smooth' 
+      });
+    }) 
 
     this.public_service.Home().subscribe((res:any)=>{ 
       this.data=res['data']

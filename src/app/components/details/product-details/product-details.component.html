@@ -4,7 +4,7 @@
       <div class="col-12 align-self-center mt-3 mb-4"> 
         <h1 class="fw-bold mb-0">   
       
-            <a [routerLink]="['/']">   
+            <a [routerLink]="['/filter']" [queryParams]="{ type:type+'s' }">    
               <img src="assets/icons/Arrow_Left.svg">  
               {{type|titlecase}} Details
             </a>
@@ -31,7 +31,7 @@
 
           <div class="col-lg-4 col-12 m-auto">
             @if(type=='product' && details?.has_stock=='1') { 
-              <p class="stock text-success mb-0 mt-2"> {{details?.amount}} In Stock</p>
+              <p class="stock text-success mb-0 mt-2"> {{details?.amount !=0 ? details?.amount +'  In Stock' : ' Out Of Stock'}}</p>
             }
           </div>
           
@@ -68,7 +68,9 @@
                 {{details?.description}} 
                 </p>  
             </div> 
-            <a style="position: relative; z-index: 9;background-color:#fff ; padding: 0 0 0 2px;" class="float-end" *ngIf="showMore" [ngClass]="{'text-success less':!toogleShowText , 'text-danger more':toogleShowText}"  (click)="readMore()"> {{ toogleShowText? 'More' : 'Less'}}</a>
+            @if(showMore){  
+               <a style="position: relative; z-index: 9;background-color:#fff ; padding: 0 0 0 2px;" class="float-end" [ngClass]="{'text-success less':!toogleShowText , 'text-danger more':toogleShowText}"  (click)="readMore()"> {{ toogleShowText? 'More' : 'Less'}}</a>
+            }
           </div>
 
           <div class="col-lg-12 col-12 mt-3  m-auto">
@@ -161,13 +163,14 @@
                 </li>
 
                 <li> 
+
                   <span> Card Type : </span>
-                  <!-- <span class="text-secondary"> {{details?.card_type}}</span>  -->
                   <ng-container [ngSwitch]="details?.card_type">
                     <span class="text-secondary" *ngSwitchCase="'soft_card'">{{'soft card' | titlecase}}</span>
                     <span class="text-secondary" *ngSwitchCase="'hard_card'">{{'hard card' | titlecase}}</span>
                     <span class="text-secondary" *ngSwitchCase="'both'">{{'both' | titlecase}}</span>
                   </ng-container>
+
                 </li>
 
                 <li> 
@@ -206,12 +209,11 @@
             }
            
           </div>
-          
-          <!-- @if(details?.lists.length!=0) {   -->
-            <div class="col-12"> 
-              <app-item-lists [data]="details?.lists"></app-item-lists>  <!-- [data]="details?.lists"-->
-            </div>
-          <!-- } -->
+           
+          <div class="col-12"> 
+            <app-item-lists [data]="details?.lists"></app-item-lists>  <!-- [data]="details?.lists"-->
+          </div>
+         
         </div>
       </div>
     </div>
@@ -285,7 +287,7 @@
   <div class="products">  
     <div class="row my-4"> 
          <div class="col-md-6 col-8 align-self-center"> <h2 class="fw-bold mb-0"> Related {{type|titlecase}}s </h2> </div>
-         <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" [routerLink]= "['/filter']" [queryParams]=" { 'type' : type == 'service' ? 'services' : 'products' } "> See All </a> </div>
+         <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" (click)="getAllRelatedProducts()"> See All </a> </div> <!--[routerLink]= "['/filter']" [queryParams]=" { 'type' : type == 'service' ? 'services' : 'products' } "-->
      </div>
      <div class="product_carousel"> 
          <owl-carousel-o [options]="ProductOptions">

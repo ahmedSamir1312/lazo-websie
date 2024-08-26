@@ -9,14 +9,13 @@
                                 <h2 class="fw-bold text-start mb-2">{{detail_lists[parent_index]?.name_en |titlecase}} {{detail_lists[parent_index]?.id}}</h2> <!--{{detail_lists[parent_index]?.id}}-->
                                 <span class="text-secondary"> {{detail_lists[parent_index]?.is_multi_selectable=='1'? ' Choose more than one item' : 'Choose one item only' }}  </span>
                            </div>
-                           <!-- {{f['lists']['controls'][parent_index]['controls']['radios'].value |json}}
-                           {{f['lists']['controls'][parent_index]['controls']['radios'].value.includes(true) |json}}
-                         @if(detail_lists[parent_index]?.is_multi_selectable=='0' && f['lists']['controls'][parent_index]['controls']['radios'].value.includes(true)) { -->
+                         
+                          @if(detail_lists[parent_index]?.is_multi_selectable=='0' && f['lists']['controls'][parent_index]['controls']['radios'].value.includes(true)) {
                            
                             <div class="col-4 text-end align-self-center"> 
-                                <input type="button" class="text-danger text-end" (click)="resetList(parent_index)" [name]="parent_index" value="reset"> reset {{parent_index}}  
+                                <input type="button" class="text-danger text-end" (click)="resetList(parent_index)" [name]="parent_index" value="Reset">   
                             </div>
-                          <!-- } -->   
+                          }   
                         
                         <div class="items">  
                           
@@ -57,9 +56,9 @@
                                         <div class="col-lg-10 col-md-9 col-12 px-0"> 
                                             
                                             <div class="radio">
-                                                <label for="test-{{(parent_index+1)+radio_child_index}}">
-                                                    <input type="radio"  class="input-radio" name="test-{{parent_index}}" id="test-{{(parent_index+1)+radio_child_index}}" [value]="detail_lists[parent_index].items[radio_child_index]?.id" (change)="radioValue(parent_index , radio_child_index)">
-                                                    <span class="span_radio item_name"> {{detail_lists[parent_index].items[radio_child_index]?.name_en}} {{detail_lists[parent_index].items[radio_child_index]?.id}}</span> <!-- {{detail_lists[parent_index].items[radio_child_index]?.id}}-->
+                                                <label>
+                                                    <input type="radio" class="input-radio" [name]="$any(parent_index)" [formControlName]="$any(parent_index)" [value]="detail_lists[parent_index].items[radio_child_index]?.id" (change)="radioValue(parent_index , radio_child_index)">
+                                                    <span class="span_radio item_name"> {{detail_lists[parent_index].items[radio_child_index]?.name_en}}</span> 
                                                 </label>
                                             </div> 
                                         </div>

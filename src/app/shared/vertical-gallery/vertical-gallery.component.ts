@@ -12,7 +12,7 @@ import { CarouselModule } from 'ngx-owl-carousel-o';
 export class VerticalGalleryComponent  implements OnInit{
   @Input('data') data:any ;
   sliderOptions: any = {
-    loop: true,
+    loop: false,
     margin:12,
     mouseDrag: true,
     touchDrag: true,
@@ -34,29 +34,27 @@ export class VerticalGalleryComponent  implements OnInit{
   addedWishlist:boolean=true;
   startPosition: number = 0;
   productImages :any=[]
-  // [ 
-    // {url: 'assets/test/rectangle.svg'},
-    // {url: 'assets/test/rectangle2.svg'},
-    // {url: 'assets/test/rectangle.svg'},
-    // {url: 'assets/test/rectangle2.svg'},
-    // {url: 'assets/test/rectangle.svg'},
-    // {url: 'assets/test/rectangle2.svg'},
-// ] 
+//  = [ 
+//     {imagePath: 'assets/test/rectangle.svg'},
+//     {imagePath: 'assets/test/rectangle2.svg'},
+//     {imagePath: 'assets/test/rectangle.svg'},
+//     {imagePath: 'assets/test/rectangle2.svg'},
+//     {imagePath: 'assets/test/rectangle.svg'},
+//     {imagePath: 'assets/test/rectangle2.svg'},
+// ]  
 
-constructor() {
-}
+  constructor() {
+  }
 
-ngOnInit(): void {
-  this.productImages=this.data
-}
- 
-changeimage(image: any){
-  this.startPosition = image;
-}
+  ngOnInit(): void {
+    this.productImages=this.data
+  }
+  
+  changeimage(image: any){
+    this.startPosition = image;
+  }
 
-isDragging(e:any){
-  this.startPosition = e.data.startPosition
-}
-
-
+  isDragging(e:any){
+    this.startPosition = e.data.startPosition
+  }
 }
