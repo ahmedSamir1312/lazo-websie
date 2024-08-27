@@ -48,6 +48,7 @@ export class LoginComponent implements OnInit {
       this.f["email_or_phone"].addValidators(Validators.required);
       this.f["email_or_phone"].updateValueAndValidity();
     }
+    
   }
 
  

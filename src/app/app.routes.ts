@@ -5,12 +5,14 @@ import { Routes } from '@angular/router';
 import { AppLayoutComponent } from './layout/app-layout/app-layout.component';
 import { FilterPageComponent } from './components/filter/filter-page/filter-page.component';
 import { HomePageComponent } from './components/home/home-page/home-page.component';
-import { ProductDetailsComponent } from './components/details/product-details/product-details.component';
+import { ProductDetailsComponent } from './components/product-details/product-details/product-details.component';
 import { AuthLayoutComponent } from './layout/auth-layout/auth-layout.component';
 import { LoginComponent } from './components/auth/login/login.component';
 import { SignupComponent } from './components/auth/signup/signup.component';
 import { VerifyComponent } from './components/auth/verify/verify.component';
-import { productDetailsResolver } from './components/resolvers/product-details.resolver';
+import { productDetailsResolver } from './resolvers/product-details.resolver';
+import { SellerDetailsComponent } from './components/store-details/seller-details/seller-details.component';
+import { sellerDetailsResolver } from './resolvers/seller-details.resolver';
  
  
 export const routes: Routes = [
@@ -30,6 +32,8 @@ export const routes: Routes = [
         { path:'', component: HomePageComponent },
         { path:'filter', component: FilterPageComponent },
         { path:':type/:id', component: ProductDetailsComponent , resolve: { data: productDetailsResolver } },
+        { path:'store/:type/:id', component: SellerDetailsComponent ,resolve :{data:sellerDetailsResolver}},
+         
       ]
   } 
     

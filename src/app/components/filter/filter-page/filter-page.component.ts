@@ -20,25 +20,22 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './filter-page.component.scss',
   encapsulation: ViewEncapsulation.None
 })
+
 export class FilterPageComponent  implements OnInit {
   @ViewChild('paginator') paginator!:MatPaginator;
   @Input() pageIndex:number =1;
   public total:any=16;
-
   public address:any='';
   public sub_address:any='';
   public address_result:any ;
- 
   public showItems:boolean=false ;
   public filter_result:any=[];
   public tabValue:any='products';
   public values:any=[];
   public searchInputValue:any;
- 
   public scroll_form:any={}
   public showList!:boolean ;
   public filterType:any='';
-  
   public showLocalSearch:boolean=false ;
   managePagination:boolean=true;
   refreshSideBarTitle:boolean=false

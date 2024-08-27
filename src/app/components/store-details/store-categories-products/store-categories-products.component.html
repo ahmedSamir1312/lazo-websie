@@ -1,0 +1,34 @@
+<div class="row my-4"> 
+    @for(category of data?.categories ; track category ; let index=$index) {  
+        <!-- @if( (category?.data?.length>=5) || (category?.products?.length>=5) ) {  -->
+            <div class="row my-4">
+                <h2 class="mx-1 fw-bold"> {{category?.name | titlecase}}</h2> 
+                <div class="seller_carousel">  
+                    <owl-carousel-o [options]="SellerOptions">
+                        @if(data?.type=='products') {  
+                            @for( item of (data?.reciever ? category?.data : category?.products) ; track item ) {
+                                <ng-template carouselSlide [id]="item?.id">
+                                    <div class="card">
+                                        <app-product [data]="{type:data?.type, values:item}"></app-product> 
+                                    </div>
+                                </ng-template> 
+                            }    
+                        }
+                        @else if (data?.type=='services') { 
+                            @for( item of (data?.reciever ? category?.data : category?.services) ; track item ) {
+                                <ng-template carouselSlide [id]="item?.id">
+                                    <div class="card">
+                                        <app-product [data]="{type:data?.type, values:item}"></app-product> 
+                                    </div>
+                                </ng-template> 
+                            }    
+                        }
+                        @else {  
+                        <p> reviews </p>
+                        }
+                    </owl-carousel-o>
+                </div>
+            </div>
+        <!-- } -->
+    }
+</div>

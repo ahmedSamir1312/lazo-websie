@@ -1,12 +1,16 @@
 @if(items && type!='seller') { <!-- product or service -->
     <section class="product"> 
-        <img class="coverImg" [src]="items?.imagePath"  alt="no imagePath"  appMissingImage style="border-top-right-radius:10px ; border-top-left-radius:10px ; max-height: 180px !important">  
+        <div class="coverPhoto" [style.background-image]="'url('+items?.imagePath+')'" appMissingImage> </div>
+        <!-- <img class="coverImg" [src]="items?.imagePath"  alt="no imagePath"  appMissingImage style="border-top-right-radius:10px ; border-top-left-radius:10px ; max-height: 180px !important">   -->
         <div [ngClass]="{'px-2 pb-2':isMobile,'pb-3 px-3':!isMobile}" [routerLink]="['/',(type == 'services' ? 'service' : 'product'),items?.id]">  
+           
             <div class="details mt-2">
+
                 <h2 class="mb-2 name"> {{items?.name |titlecase}}</h2>
                 <!-- <h2 class="one-line mb-0">
                     <span>{{(items?.name|titlecase)}}</span> 
                 </h2> -->
+               
                 <h3 class="text-danger mb-2 price">
                     @if((items?.price && !items?.price_after_discount)|| items?.price == items?.price_after_discount){ 
                       <span class="fw-bold"> {{'SAR '+items?.price}} </span>
@@ -16,13 +20,16 @@
                       <span> <del class="text-secondary" style="font-size :14px">{{'SAR '+items?.price}} </del></span> 
                     }
                 </h3> 
+
             </div>
+
             <div class="d-flex justify-content-between mb-0 rate" > 
                 <div class="text-left align-self-center"> <img  class="mb-1 me-1" src="assets/icons/Star.svg" height="15px" width="15px" title="product">  <span>{{items?.overall_rating ?(items?.overall_rating):0 }} </span> </div>
                 <div class="text-secondary text-right align-self-center"> <span>({{items?.ratings_count ?(items?.ratings_count):0}})</span></div>
             </div>
          
         </div>
+
         <div [ngClass]="{'px-2 pb-2':isMobile ,'pb-3 px-3':!isMobile}"> 
             <button class="btn btn-danger w-100"> Add to cart </button> 
         </div>
@@ -30,22 +37,25 @@
 }
 @else if(items && type == 'seller') {   <!-- best seller -->
     <section class="seller"> 
-        <img class="coverImg" [src]="items?.coverImagePath" alt="coverImage"  appMissingImage  style="border-top-right-radius:10px ; border-top-left-radius:10px ;max-height: 180px !important"> 
-        <div  class="pt-2" [ngClass]="{'px-2 pb-2':isMobile  ,'pb-3 px-3':!isMobile}"> 
+        <!-- <img class="coverImg"  [src]="items?.coverImagePath" alt="coverImage"  appMissingImage  style="border-top-right-radius:10px ; border-top-left-radius:10px ;max-height: 180px !important">  -->
+       <div class="coverPhoto" [style.background-image]="'url('+items?.coverImagePath+')'"> </div>
+        <div class="pt-2" [ngClass]="{'px-2 pb-2':isMobile ,'pb-3 px-3':!isMobile}"> 
             <div class="d-flex">   
-                <div class="seller_img align-self-center"> 
-                    <img [src]="items?.imagePath" onerror="this.src='assets/no-user.svg'"> <!-- title="product"--> 
+                <div class="seller_img align-self-center" [style.background-image]="'url('+items?.imagePath+')'"> 
+                    <!-- <img [src]="items?.imagePath" onerror="this.src='assets/no-user.svg'">   -->
                 </div>
                 @if(items?.is_promoted=='1'){ 
                 <div class="overlay"> 
-                    <img src="assets/icons/promoted.svg" height="30px" width="30px" title="product"> 
+                    <img src="assets/icons/promoted.svg" height="30px" width="30px" title="product">  
                 </div> 
                 }
-                <div class="align-self-center ms-2 card_name">
+                <div class="align-self-center ms-2 card_name" [routerLink]="['/store',0,items?.id]">
                     <h2 class="mb-0 name"> {{(items?.name|titlecase)}}</h2> 
+
                     <!-- <h2  class="one-line mb-0" >
                        <span>{{(items?.name|titlecase)}}</span>
                     </h2>   -->
+                    
                     <img class="mb-1 me-1" src="assets/icons/Star.svg" height="15px" width="15px" title="product">  <span class="text-secondary">{{items?.overall_rating ?( items?.overall_rating+'.0') : 0 }} </span> 
                 </div>
             </div>
@@ -53,6 +63,7 @@
             <div class="mt-2"> 
                 <button class="btn btn-danger w-100"> View Store </button> 
             </div>
+
         </div>
     </section>
 }

@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import { ResolveFn } from '@angular/router';
 import { forkJoin } from 'rxjs';
-import { DetailsService } from '../../services/details.service';
+import { DetailsService } from '../services/details.service';
  
 
 export const productDetailsResolver: ResolveFn<any> = (route, state) => {

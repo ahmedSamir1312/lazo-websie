@@ -33,7 +33,7 @@ export class VerticalGalleryComponent  implements OnInit{
  
   addedWishlist:boolean=true;
   startPosition: number = 0;
-  productImages :any=[]
+  productImages:any=[]
 //  = [ 
 //     {imagePath: 'assets/test/rectangle.svg'},
 //     {imagePath: 'assets/test/rectangle2.svg'},

@@ -16,7 +16,6 @@ export class DetailsService {
    return this.http.get(`${environment.endpoint}/product/reviews?product_id=${product_id}`)
   }
 
-
   serviceDetails(service_id:any){
     return this.http.get(`${environment.endpoint}/service/show?service_id=${service_id}`)
   }
@@ -24,4 +23,9 @@ export class DetailsService {
   serviceReviews(service_id:any){
     return this.http.get(`${environment.endpoint}/service/reviews?service_id=${service_id}`)
   }
+
+  sellerDetails(type:any,seller_id:any){
+    return this.http.get(`${environment.endpoint}/provider/details?provider_id=${seller_id}&type=${type}`)
+  }
+
 }

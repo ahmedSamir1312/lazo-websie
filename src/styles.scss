@@ -534,3 +534,21 @@ body { margin: 0; }
   background: #FCFCFD !important;
   caret-color: red ;
 }
+
+ ////////////////////////// mat menu////////////////////////////
+.mat-mdc-button:not(:disabled) {
+  color: #E21B33 !important;
+  background: #FDE9EB !important;
+} 
+
+.mat-ripple {
+  visibility: hidden !important;
+} 
+ 
+.mat-elevation-z8, .mat-mdc-elevation-specific.mat-elevation-z8 {
+  box-shadow: none !important;
+}
+
+.mat-mdc-menu-item:not([disabled]):hover {
+  background-color:transparent !important;
+}

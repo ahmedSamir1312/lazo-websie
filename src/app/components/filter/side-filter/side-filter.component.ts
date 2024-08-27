@@ -48,12 +48,12 @@ export class SideFilterComponent implements OnInit {
  
 
     this.form = this.formBuilder.group({ 
-        price_from:[null,Validators.required],
-        price_to:[null,Validators.required],
-        is_promoted:[null,Validators.required],
-        categories_ids: this.formBuilder.array(cats), 
-        occasions_ids: this.formBuilder.array(occa), 
-        ratings:this.formBuilder.array(rate),
+      price_from:[null,Validators.required],
+      price_to:[null,Validators.required],
+      is_promoted:[null,Validators.required],
+      categories_ids: this.formBuilder.array(cats), 
+      occasions_ids: this.formBuilder.array(occa), 
+      ratings:this.formBuilder.array(rate),
     })
 
     // this.filter_service.getTabRefresh().subscribe((res:any)=>{  // from main filter change tab in occasion case
@@ -431,14 +431,13 @@ export class SideFilterComponent implements OnInit {
       this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() , 'key':this.searchInputValue } }) 
       this.top_service.setLocalSearchRefresh(this.searchInputValue)
       this.top_service.setPublicSearchRefresh(null)
-    }else {
+    }
+    else {
        this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() } }) 
       // this.top_service.setPublicSearchRefresh(null)
     }
     // this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() } })   
     sessionStorage.setItem('web',JSON.stringify(this.sendForm))
- 
-   
   }
  
   resetForm(){

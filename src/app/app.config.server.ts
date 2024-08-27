@@ -4,7 +4,7 @@ import { appConfig } from './app.config';
 import { provideToastr } from 'ngx-toastr';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
-import { jwtInterceptor } from './components/helpers/jwt.interceptor';
+import { jwtInterceptor } from './helpers/jwt.interceptor';
  
 // import { PublicService } from './public.service';
 const serverConfig: ApplicationConfig = {

@@ -12,7 +12,7 @@ import { FilterService } from './services/filter.service';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideToastr } from 'ngx-toastr';
 import { DetailsService } from './services/details.service';
-import { jwtInterceptor } from './components/helpers/jwt.interceptor';
+import { jwtInterceptor } from './helpers/jwt.interceptor';
  
 const icons = {
   ChevronRight,
