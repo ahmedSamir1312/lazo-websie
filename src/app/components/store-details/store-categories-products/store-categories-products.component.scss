@@ -1,0 +1,26 @@
+.fitler_title {
+    &:not(:last-child){
+        &::after {
+            content:',';
+        }
+    }
+}
+
+owl-carousel-o {
+    ::ng-deep{
+     .owl-stage{
+        display: inline-flex !important ;
+      //  transform: none !important;
+      
+       .owl-item{
+         width:204px !important;
+         @media (max-width: 768px) { width:180px !important } 
+       }
+     }
+    }
+}
+
+// ::ng-deep .seller_carousel .owl-nav { 
+//    display: block !important;
+// }
+ 

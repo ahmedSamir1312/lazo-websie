@@ -9,10 +9,11 @@ import {MatMenuModule} from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
 import { SearchByNamePipe } from '../../../pipes/search-by-name.pipe';
 import { FilterService } from '../../../services/filter.service';
+import { RatingReviewComponent } from '../../product-details/rating-review/rating-review.component';
 @Component({
   selector: 'app-seller-details',
   standalone: true,
-  imports: [CommonModule,RouterModule ,FormsModule, MatButtonModule, MatMenuModule , ReactiveFormsModule ,NgSelectModule,MatTabsModule,SearchByNamePipe,StoreCategoriesProductsComponent],
+  imports: [CommonModule,RouterModule ,FormsModule, MatButtonModule, MatMenuModule , ReactiveFormsModule ,NgSelectModule,MatTabsModule,SearchByNamePipe,StoreCategoriesProductsComponent ,RatingReviewComponent],
   templateUrl: './seller-details.component.html',
   styleUrl: './seller-details.component.scss'
 })
@@ -28,7 +29,7 @@ export class SellerDetailsComponent implements OnInit {
   
   public form!: FormGroup;
   
-
+  public feedBack:any ;
   searchText:any ;
   searchArr:any=[]
 
@@ -50,25 +51,23 @@ export class SellerDetailsComponent implements OnInit {
     }
   }
  
-  // products
   ngOnInit(): void {
-   this.route.data.subscribe((res:any)=>{ 
+    this.route.data.subscribe((res:any)=>{ 
       this.reciever=false 
       this.details= res?.data?.data ;
       this.categories=this.details?.categories ;
-      console.log("data",this.details)
-   })
-
-   //////////////////
-   const cats = this.categories.map((control:any) => this.formbuilder.control(false));
-
-   this.form = this.formbuilder.group({
-     categories_ids: this.formbuilder.array(cats), 
-   });
-   
-   /////////////////
+      console.log("data ddd",this.details)
+      if (this.type=='reviews'){
+        this.feedBack=this.details
+      }
+    })
  
-   
+    const cats = this.categories.map((control:any) => this.formbuilder.control(false));
+
+    this.form = this.formbuilder.group({
+      categories_ids: this.formbuilder.array(cats), 
+    });
+  
   }
   
   resetShowItem(event:any) {
@@ -78,20 +77,19 @@ export class SellerDetailsComponent implements OnInit {
       return false;
     };
   }
-
  
+  get Categories():any {
+    return this.form.get('categories_ids') as FormArray;
+  }
 
- ////////////////
- 
- get Categories():any {
-  return this.form.get('categories_ids') as FormArray;
-}
-
-checked_categories:any=[]
+checked_categories:any=[];
+selectedCategoriesName:any=[]
 getCheckedValues(event:any) {
  
   const selectedCategories= this.form.value.categories_ids.map((checked:any, i:any) => checked ? this.categories[i].id : null).filter((value:any) => value !== null);
-   let form = {
+  this.selectedCategoriesName= this.form.value.categories_ids.map((checked:any, i:any) => checked ? this.categories[i].name : null).filter((value:any) => value !== null);
+  console.log("selectedCategoriesName",this.selectedCategoriesName)
+  let form = {
     categories_ids:selectedCategories ,
     provider_id:this.id,
     type:this.type,
@@ -107,7 +105,7 @@ getCheckedValues(event:any) {
         break;
        }
        case 'services' : { 
-         this.checked_categories.push(res?.data?.products?.data)
+         this.checked_categories.push(res?.data?.services?.data)
         break;
        }
     }

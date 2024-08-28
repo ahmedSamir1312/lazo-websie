@@ -16,13 +16,13 @@ export class AppComponent implements OnInit {
   title = 'lazo-website';
   constructor(private public_service:PublicService ,private router:Router) {  
  
-    this.router.events.pipe(filter((event:any) => event instanceof NavigationEnd)).subscribe((event:NavigationEnd) => {
-      window.scroll({ 
-        top: 0, 
-        left: 0, 
-        behavior: 'smooth' 
-      });
-    }) 
+    // this.router.events.pipe(filter((event:any) => event instanceof NavigationEnd)).subscribe((event:NavigationEnd) => {
+    //   window.scroll({ 
+    //     top: 0, 
+    //     left: 0, 
+    //     behavior: 'smooth' 
+    //   });
+    // }) 
 
     this.public_service.Home().subscribe((res:any)=>{ 
       this.data=res['data']
@@ -33,11 +33,12 @@ export class AppComponent implements OnInit {
       this.public_service.homeTopRatedProducts.next(res?.data?.top_rated_products);
       this.public_service.homeTopRatedProviders.next(res?.data?.top_rated_providers);
       this.public_service.homeTopRatedServices.next(res?.data?.top_rated_services);
-     }) 
-    // this.HomeData();
+    }) 
+    
   }
 
   ngOnInit(): void {
+     // this.HomeData();
   }
 
   // HomeData(){

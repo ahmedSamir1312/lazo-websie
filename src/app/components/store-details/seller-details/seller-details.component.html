@@ -51,7 +51,8 @@
                             <img class="search" src="assets/icons/Search.svg" />
                             <input type="text" class="form-control w-100" (change)="onChangeSearch($event)"> 
                         </div> 
-                      <form [formGroup]="form"> 
+
+                        <form [formGroup]="form"> 
                             <div class="checkbox"> 
                                 @for(category of Categories.controls ;track category){  
                                     <ng-container formArrayName="categories_ids"> 
@@ -72,13 +73,16 @@
                 }
             </div>
         </div>
-        @if(categories.length!=0) {
-          
-            <store-categories-products [data]="{reciever:reciever ,categories:(reciever? checked_categories :categories), type:type}"> </store-categories-products>
+        @if(!reciever && categories.length!=0 && type!='reviews') {  
+            <store-categories-products [data]="{reciever:reciever ,categories: categories , type:type , titles:[]}"> </store-categories-products>
          }
-         @else {
-           <p class="text-danger"> No data</p> 
+         @else if(reciever && checked_categories.length!=0 && type!='reviews') {
+            <store-categories-products [data]="{reciever:reciever ,categories: checked_categories , type:type , titles:selectedCategoriesName}"> </store-categories-products>
          }
+         @else if(type=='reviews') { 
+            <!-- <rating-review [data]="feedBack"> </rating-review>  -->
+         }
+         @else {  <p class="text-danger"> No data</p> }
     </div>
    
     

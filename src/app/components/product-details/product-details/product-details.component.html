@@ -211,7 +211,7 @@
           </div>
            
           <div class="col-12"> 
-            <app-item-lists [data]="details?.lists"></app-item-lists>  <!-- [data]="details?.lists"-->
+            <item-lists [data]="details?.lists"></item-lists>  <!-- [data]="details?.lists"-->
           </div>
          
         </div>
@@ -281,7 +281,7 @@
 
   <h2 class="fw-bold text-start my-4">Product Ratings & Reviews</h2>
   
-  <app-rating-review [data]="feedBack"> </app-rating-review> 
+  <rating-review [data]="feedBack"> </rating-review> 
  
   @if(related_data.length!=0) {  
   <div class="products">  

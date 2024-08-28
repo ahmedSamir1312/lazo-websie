@@ -84,6 +84,7 @@ body { margin: 0; }
   .btn.show , .btn:first-child:active { 
     border-color: transparent !important;
   }
+
   a {
     text-decoration: none;
     color:#000 ;
@@ -490,36 +491,33 @@ body { margin: 0; }
 
  .mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
   background-color: #c31919 !important;
-}
+ }
 
-.mat-mdc-paginator-icon {
-  fill: lavenderblush !important;
-}
+ .mat-mdc-paginator-icon {
+    fill: lavenderblush !important;
+ }
 
-.mat-mdc-icon-button svg {
-  filter: brightness(0) saturate(100%) invert(25%) sepia(35%) saturate(4642%) hue-rotate(334deg) brightness(91%) contrast(111%) !important;
-}
+  .mat-mdc-icon-button svg {
+    filter: brightness(0) saturate(100%) invert(25%) sepia(35%) saturate(4642%) hue-rotate(334deg) brightness(91%) contrast(111%) !important;
+  }
 
-.mat-mdc-paginator {
-  color:#8088a4; 
-}
+  .mat-mdc-paginator {
+    color:#8088a4; 
+  }
 
  ////////////////////////////PH ITEMS/////////////////////////////
 
-.ph-item {
+ .ph-item {
   border-radius: 8px ;
-}
-
-
-
-.owl-carousel.owl-drag .owl-item > img[alt="details"]{
+ }
+ 
+ .owl-carousel.owl-drag .owl-item > img[alt="details"]{
  // border-radius: 5px;
  // height: 300px;
   background: #fbfbfb;
   border: 1px solid #f5f1f1;
-}
-
-
+ }
+  
  ////////////////////////// ngx-otp-input////////////////////////////
  .ngx-otp-input-box {
   width: 55px !important;
@@ -533,22 +531,22 @@ body { margin: 0; }
   outline: none;
   background: #FCFCFD !important;
   caret-color: red ;
-}
+ }
 
  ////////////////////////// mat menu////////////////////////////
-.mat-mdc-button:not(:disabled) {
-  color: #E21B33 !important;
-  background: #FDE9EB !important;
-} 
+ .mat-mdc-button:not(:disabled) {
+    color: #E21B33 !important;
+    background: #FDE9EB !important;
+ } 
 
-.mat-ripple {
+ .mat-ripple {
   visibility: hidden !important;
-} 
+ } 
  
-.mat-elevation-z8, .mat-mdc-elevation-specific.mat-elevation-z8 {
+ .mat-elevation-z8, .mat-mdc-elevation-specific.mat-elevation-z8 {
   box-shadow: none !important;
-}
+ }
 
-.mat-mdc-menu-item:not([disabled]):hover {
+ .mat-mdc-menu-item:not([disabled]):hover {
   background-color:transparent !important;
-}
+ }

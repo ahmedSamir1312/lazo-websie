@@ -3,7 +3,7 @@ import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {MatRadioModule} from '@angular/material/radio';
 @Component({
-  selector: 'app-item-lists',
+  selector: 'item-lists',
   standalone: true,
   imports: [ CommonModule,FormsModule, ReactiveFormsModule , MatRadioModule],
   templateUrl: './item-lists.component.html',

@@ -2,26 +2,49 @@
     @for(category of data?.categories ; track category ; let index=$index) {  
         <!-- @if( (category?.data?.length>=5) || (category?.products?.length>=5) ) {  -->
             <div class="row my-4">
-                <h2 class="mx-1 fw-bold"> {{category?.name | titlecase}}</h2> 
-                <div class="seller_carousel">  
-                    <owl-carousel-o [options]="SellerOptions">
+                @if(!data?.reciever) {  
+                   <h2 class="col-auto mx-1 fw-bold"> {{category?.name | titlecase}}</h2> 
+                }
+                @else {
+                    <h2 class="col-auto mx-1 fw-bold"> 
+                        @for(title of data?.titles ; track title) {
+                            <span class="fitler_title"> {{title| titlecase}} </span> 
+                        }
+                    </h2>    
+                    
+                }
+                <div class="seller_carousel">   
+                    <!--,loop: true ? ((data?.reciever==true && category?.length>=6) ||(data?.reciever==false && category?.products?.length>=6)) : false-->
+                    <owl-carousel-o [options]="
+                    {    
+                        mouseDrag: true,
+                        touchDrag: true, 
+                        pullDrag: true,
+                        margin: 10,
+                        navSpeed: 700 ,
+                        dots: false,
+                        autoHeight: true,
+                        autoWidth: true,
+                        nav: false,
+                        items: (data?.reciever == true ? category?.length : category?.products?.length ) ,  
+                        loop: true ? ((data?.reciever==true && category?.length>=6) ||(data?.reciever==false && category?.products?.length>=6)) : false} ">
                         @if(data?.type=='products') {  
-                            @for( item of (data?.reciever ? category?.data : category?.products) ; track item ) {
+                            @for( item of (data?.reciever ? category : category?.products) ; track item ) {
                                 <ng-template carouselSlide [id]="item?.id">
                                     <div class="card">
-                                        <app-product [data]="{type:data?.type, values:item}"></app-product> 
+                                       <app-product [data]="{type:data?.type, values:item}"></app-product> 
                                     </div>
                                 </ng-template> 
                             }    
                         }
                         @else if (data?.type=='services') { 
-                            @for( item of (data?.reciever ? category?.data : category?.services) ; track item ) {
+                            @for( item of (data?.reciever ? category : category?.services) ; track item ) {
                                 <ng-template carouselSlide [id]="item?.id">
                                     <div class="card">
                                         <app-product [data]="{type:data?.type, values:item}"></app-product> 
                                     </div>
                                 </ng-template> 
-                            }    
+                            }     
                         }
                         @else {  
                         <p> reviews </p>

@@ -45,7 +45,7 @@
         </div>
         <div class="seller_carousel">  
             <owl-carousel-o [options]="SellerOptions">
-                @for(seller of seller_arr ; track seller ) {
+                @for(seller of seller_arr ; track seller) {
                     <ng-template carouselSlide [id]="seller?.id">
                         <div class="card">
                             <app-product [data]="{type:'seller',values:seller}"> </app-product>

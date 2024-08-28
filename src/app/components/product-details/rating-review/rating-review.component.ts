@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-rating-review',
+  selector: 'rating-review',
   standalone: true,
   imports: [CommonModule],
   templateUrl: './rating-review.component.html',
