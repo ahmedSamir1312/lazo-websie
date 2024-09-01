@@ -126,6 +126,7 @@ export class HomePageComponent implements OnInit{
   service_arr:any=[];
 
   constructor(private public_service:PublicService , private router:Router , private renderer:Renderer2 , public element:ElementRef) { 
+    
   }
 
   ngOnInit(): void {

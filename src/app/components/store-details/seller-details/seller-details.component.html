@@ -49,10 +49,10 @@
                     <mat-menu #menu="matMenu">
                       
                       <button class="btn btn-danger p-3" mat-menu-item (click)="$event.stopPropagation()">  
-                        <div class="form-group">
+                        <!-- <div class="form-group">
                             <img class="search" src="assets/icons/Search.svg" />
                             <input type="text" class="form-control w-100" (change)="onChangeSearch($event)"> 
-                        </div> 
+                        </div>  -->
 
                         <form [formGroup]="form"> 
                             <div class="checkbox"> 
@@ -79,14 +79,15 @@
             <store-categories-products [data]="{reciever:reciever ,categories: categories , type:type , titles:[]}"> </store-categories-products>
          }
          @else if(reciever && checked_categories.length!=0 && type!='reviews') {
-            <store-categories-products [data]="{reciever:reciever ,categories: checked_categories , type:type , titles:selectedCategoriesName}"> </store-categories-products>
+            <store-categories-products [data]="{reciever:reciever ,categories: checked_categories , type:type}"> </store-categories-products>
          }
          @else if(type=='reviews') { 
-            <div class="my-5">  
-               <rating-review [data]="feedBack"> </rating-review> 
+            <div>  
+                <h2 class="fw-bold text-start my-5">Store Ratings & Reviews</h2>
+                <rating-review [data]="feedBack"> </rating-review> 
             </div>
          }
-         @else { <p class="text-danger"> No data</p> }
+         @else { <p class="text-danger py-5"> Sorry , No {{type}} For This Store</p> }
     </div>
    
     

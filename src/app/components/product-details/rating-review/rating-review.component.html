@@ -1,19 +1,24 @@
-<div class="row total_rates">
+@if(feed_details?.overall_rating) {   
+    <div class="row total_rates">
 
-    <div class="col-4"> 
-      <h2 class="mb-1">  
-        <img class="me-1" src="assets/icons/Star.svg" height="25px" >
-        <span class="mt-1 mt-3">{{feed_details?.ratings_count || 0 }}</span>
-      </h2>
+        <div class="col-4"> 
+        <h2 class="mb-1">  
+            <img class="me-1" src="assets/icons/Star.svg" height="25px" >
+            <span class="mt-1 mt-3">{{feed_details?.ratings_count || 0 }}</span>
+        </h2>
+        </div>
+
+        <div class="col-8 text-end m-auto" >  
+        <span class="text-secondary"> 
+            Based on  {{feed_details?.overall_rating || 0 }} ratings
+        </span>
+        </div> 
+    
     </div>
-
-    <div class="col-8 text-end m-auto" >  
-      <span class="text-secondary"> 
-        Based on  {{feed_details?.overall_rating || 0 }} ratings
-      </span>
-    </div> 
- 
-</div>
+}
+@else {
+    <p class="text-danger">Sorry , There Is No Review Yet</p>
+}
 
 @if(feeds.length!=0) {  
 
@@ -56,7 +61,7 @@
     }
 
     @if(feeds.length>3) {  
-        <div class="row justify-content-end mt-3" > 
+        <div class="row justify-content-end my-3" > 
             <div class="col-md-4 col-12 text-end px-0">
                 <button class="btn btn-outline-danger" (click)="toggleShow=!toggleShow"> View {{toggleShow ? 'less' :'more'}} reviews </button>
             </div> 

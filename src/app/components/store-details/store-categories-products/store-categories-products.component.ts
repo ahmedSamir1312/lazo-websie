@@ -20,7 +20,7 @@ export class StoreCategoriesProductsComponent implements OnInit {
   }
 
   ngOnInit(): void { 
-    console.log("data",this.data)
+    console.log("StoreCategoriesProductsComponent",this.data)
   }
 
 }

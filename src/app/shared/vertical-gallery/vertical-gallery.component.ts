@@ -34,15 +34,7 @@ export class VerticalGalleryComponent  implements OnInit{
   addedWishlist:boolean=true;
   startPosition: number = 0;
   productImages:any=[]
-//  = [ 
-//     {imagePath: 'assets/test/rectangle.svg'},
-//     {imagePath: 'assets/test/rectangle2.svg'},
-//     {imagePath: 'assets/test/rectangle.svg'},
-//     {imagePath: 'assets/test/rectangle2.svg'},
-//     {imagePath: 'assets/test/rectangle.svg'},
-//     {imagePath: 'assets/test/rectangle2.svg'},
-// ]  
-
+ 
   constructor() {
   }
 

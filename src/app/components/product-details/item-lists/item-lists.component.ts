@@ -10,11 +10,13 @@ import {MatRadioModule} from '@angular/material/radio';
   styleUrl: './item-lists.component.scss'
 })
 export class ItemListsComponent implements OnInit {
-  @ViewChild('elem',{static:false}) elem!: ElementRef;
   public detail_lists :any=[]
   public bool_arr:any=[]
-  @Input('data') data:any;
   public form:FormGroup;
+  
+  @Input('data') data:any;
+  @ViewChild('elem',{static:false}) elem!: ElementRef;
+ 
   constructor(private formBuilder:FormBuilder , ) {
     this.form = this.formBuilder.group({ 
       lists: new FormArray([]) 
