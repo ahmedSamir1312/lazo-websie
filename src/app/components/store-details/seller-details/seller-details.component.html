@@ -22,11 +22,14 @@
         <div class="col-12 my-4 text-end align-self-center">
             <div class="coverPhoto" [style.background-image]="'url('+details?.coverImagePath+')'"> </div>  
         </div>
-        <div class="col-12 my-4"> 
+        <div class="col-12 mt-4"> 
             <h2 class="fw-bold"> About Store</h2>
-            <p> 
+            <!-- <p> 
                 {{details?.bio}}
-            </p>
+            </p> -->
+            @if(details?.bio) {  
+            <read-more-description [data]="details?.bio"></read-more-description>
+            }
         </div>
     </div>
    
@@ -41,7 +44,6 @@
         </div>
         <div class="col-lg-4 col-md-6 col-12"> 
             <div class="text-end">
-       
                 @if(categories.length!=0) {  
                     <button mat-button [matMenuTriggerFor]="menu"> <img class="filter" src="assets/icons/Filter.svg"> Filter by Category</button>
                     <mat-menu #menu="matMenu">
@@ -80,9 +82,11 @@
             <store-categories-products [data]="{reciever:reciever ,categories: checked_categories , type:type , titles:selectedCategoriesName}"> </store-categories-products>
          }
          @else if(type=='reviews') { 
-            <!-- <rating-review [data]="feedBack"> </rating-review>  -->
+            <div class="my-5">  
+               <rating-review [data]="feedBack"> </rating-review> 
+            </div>
          }
-         @else {  <p class="text-danger"> No data</p> }
+         @else { <p class="text-danger"> No data</p> }
     </div>
    
     

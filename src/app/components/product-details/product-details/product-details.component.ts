@@ -9,14 +9,15 @@ import { ProductComponent } from '../../../shared/product/product.component';
 import { ItemListsComponent } from '../item-lists/item-lists.component';
 import { DetailsService } from '../../../services/details.service';
 import { FilterService } from '../../../services/filter.service';
-import { filter, timer } from 'rxjs';
+ 
+import { ReadMoreDescriptionComponent } from '../../../shared/read-more-description/read-more-description.component';
  
  
  
 @Component({
   selector: 'app-product-details',
   standalone: true,
-  imports: [ CommonModule,RouterModule ,CarouselModule,FormsModule ,VerticalGalleryComponent ,RatingReviewComponent ,ProductComponent ,ItemListsComponent], 
+  imports: [ CommonModule,RouterModule ,CarouselModule,FormsModule ,VerticalGalleryComponent ,RatingReviewComponent ,ReadMoreDescriptionComponent ,ProductComponent ,ItemListsComponent], 
   templateUrl: './product-details.component.html',
   styleUrl: './product-details.component.scss',
   encapsulation: ViewEncapsulation.None
@@ -81,12 +82,10 @@ export class ProductDetailsComponent implements OnInit {
   } 
 }
 
-toogleShowText:boolean=false;
-showMore:boolean=false;
+ 
 category_ids:any=[];
  
-@ViewChild('description') description!:ElementRef;
-@ViewChild('descParent') descParent!:ElementRef;
+ 
   constructor(private route:ActivatedRoute , private router:Router , private service:DetailsService , private filter_service:FilterService , private renderer:Renderer2){ 
    this.route.data.subscribe((res:any)=>{ 
     this.details= res?.data?.a?.data;
@@ -105,36 +104,9 @@ category_ids:any=[];
   ngOnInit(): void {
    
   }
-  
-  ngAfterContentInit(){
-   timer(100).subscribe(()=>{
-      this.renderer.setStyle(this.descParent.nativeElement,'max-height', '50px' );
-      this.renderer.setStyle(this.descParent.nativeElement,'overflow', 'hidden' );
-   
-     if(this.description.nativeElement.clientHeight > this.descParent.nativeElement.clientHeight ) {
-       // this.renderer.addClass(this.descParent.nativeElement,'vertical_overflow')
-        this.showMore=true ;
-        this.toogleShowText=true;
-      } 
-    })
-    
-    
-  }
-
-  readMore() {
-    this.toogleShowText=!this.toogleShowText ;
  
-     if(this.description.nativeElement.clientHeight > this.descParent.nativeElement.clientHeight && !this.toogleShowText) {
-      this.renderer.setStyle(this.descParent.nativeElement,'max-height', 'initial' );
-      this.renderer.setStyle(this.descParent.nativeElement,'overflow', 'visible' );
-    //  this.renderer.removeClass(this.descParent.nativeElement,'vertical_overflow')
-    }
-    else {
-      this.renderer.setStyle(this.descParent.nativeElement,'max-height', '50px' );
-      this.renderer.setStyle(this.descParent.nativeElement,'overflow', 'hidden' ); 
-    //  this.renderer.addClass(this.descParent.nativeElement,'vertical_overflow')
-    }
-  }
+
+ 
   
   relatedProducts(form:any){
     this.filter_service.filterTopProductService(form).subscribe((res:any)=>{
