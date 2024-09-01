@@ -4,7 +4,7 @@
         @for(banner of banners_arr ; track banner ) {
             <ng-template carouselSlide [id]="banner?.id">
                 <div class="banner">  
-                    <div class="bannerPhoto" [style.background-image]="'url('+banner?.imagePath+')'" appMissingImage> </div>
+                    <!-- <div class="bannerPhoto" [style.background-image]="'url('+banner?.imagePath+')'" appMissingImage> </div> -->
                 <!-- <img [src]="banner?.imagePath" [alt]="banner?.id" onerror="this.src='assets/main_banner.svg'" style="max-height: 400px !important"> -->
                 </div>
             </ng-template> 

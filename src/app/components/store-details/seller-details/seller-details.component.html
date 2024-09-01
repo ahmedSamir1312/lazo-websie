@@ -45,7 +45,7 @@
         <div class="col-lg-4 col-md-6 col-12"> 
             <div class="text-end">
                 @if(categories.length!=0) {  
-                    <button mat-button [matMenuTriggerFor]="menu"> <img class="filter" src="assets/icons/Filter.svg"> Filter by Category</button>
+                    <button mat-button [matMenuTriggerFor]="menu" class="filter"> <img src="assets/icons/Filter.svg"> Filter by Category</button>
                     <mat-menu #menu="matMenu">
                       
                       <button class="btn btn-danger p-3" mat-menu-item (click)="$event.stopPropagation()">  

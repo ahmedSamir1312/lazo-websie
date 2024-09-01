@@ -1,30 +1,30 @@
 
 <section class="space_right " >
-    <ngx-otp-input [options]="otpOptions"></ngx-otp-input>       
-    <!-- <div class="back mt-5">
+    <!-- <ngx-otp-input [options]="otpOptions"></ngx-otp-input>       
+    <div class="back mt-5">
         <a [routerLink]="['/']">
             <img src="assets/images/back.svg" alt="" >
             <span class="mx-2">Back To Log in   </span>
         </a>
     </div> -->
- 
-     
-    <!-- <div class="space_right">
-        <div class="text-center mt-2 mb-3" >
+  
+    <div class="space_right">
+        <div class="text-center my-3" >
           <h1 class="text-default fw-bold mb-3"> Verification Code</h1>
           <p class="text-muted mb-2">Please enter the verification code you received from</p>
-          <p class="fw-bold my-2">{{email_or_phone}}</p>
+          <p class="fw-bold my-3">{{email_or_phone}}</p>
         </div>
     
-  
-    
-          <ngx-otp-input [options]="otpOptions"></ngx-otp-input>       
-          <div class="form-group text-center mt-4 pt-1">
-              <div class="col-md-12 col-sm-12">
-                  <button class="btn btn-danger text-white w-100" (click)="confirmCode()"> Send  </button>
-              </div>
-          </div>  
+        <ngx-otp-input [options]="otpOptions"></ngx-otp-input>   
+
+        <div class="form-group text-center mt-3 pt-1">
+            <div class="col-md-12 col-sm-12">
+                <button class="btn btn-danger text-white w-100 mt-2 mb-3" (click)="confirmCode()"> Send  </button>
+                <p class="my-4"> Verification code will be sent within <span class="text-danger"> {{counter}}  </span> </p>
+                <a class="text-danger" (click)="sendCode()">Resend verification code</a>
+            </div>
+        </div>  
      
-    </div> -->
+    </div>
   </section>
-  
+     

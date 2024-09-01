@@ -7,6 +7,7 @@ import { OccasionsComponent } from '../occasions/occasions.component';
 import { map } from 'rxjs';
 import { PublicService } from '../../../services/public.service';
 import { HttpClientModule } from '@angular/common/http';
+import { ViewportScroller } from '@angular/common';
 
 @Component({
   selector: 'app-home-page',
@@ -125,8 +126,10 @@ export class HomePageComponent implements OnInit{
   product_arr:any=[];
   service_arr:any=[];
 
-  constructor(private public_service:PublicService , private router:Router , private renderer:Renderer2 , public element:ElementRef) { 
-    
+  constructor(private public_service:PublicService  , public element:ElementRef , private router:Router,private viewPortScroller:ViewportScroller) { 
+    // this.router.events.subscribe((e:any) => {  
+    //   this.viewPortScroller.scrollToPosition([0, 0]);
+    // }); 
   }
 
   ngOnInit(): void {

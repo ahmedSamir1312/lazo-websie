@@ -16,15 +16,15 @@ import { sellerDetailsResolver } from './resolvers/seller-details.resolver';
  
  
 export const routes: Routes = [
-  // {
-  //   path:'',
-  //   component:AuthLayoutComponent ,
-  //   children:[
-  //     { path:'', component: LoginComponent },
-  //     { path:'signup', component: SignupComponent },
-  //     { path:'verify', component: VerifyComponent },
-  //   ]
-  // },
+   {
+    path:'auth',
+    component:AuthLayoutComponent ,
+    children:[
+      { path:'login', component: LoginComponent },
+      { path:'signup', component: SignupComponent },
+      { path:'verify/:contact', component: VerifyComponent },
+    ]
+  } ,
   {
       path:'', 
       component:AppLayoutComponent ,
@@ -35,6 +35,6 @@ export const routes: Routes = [
         { path:'store/:type/:id', component: SellerDetailsComponent ,resolve :{data:sellerDetailsResolver}},
          
       ]
-  } 
+  }  
     
 ];

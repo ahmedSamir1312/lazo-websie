@@ -12,7 +12,7 @@ import { HttpClientModule } from '@angular/common/http';
   templateUrl: './product.component.html',
   styleUrl: './product.component.scss'
 })
-
+ 
 export class ProductComponent implements OnInit{
   isMobile:boolean=false ;
   @Input('data') data:any;

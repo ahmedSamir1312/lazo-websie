@@ -1,58 +1,99 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import { interval, map, take } from 'rxjs';
 import { NgxOtpInputComponent, NgxOtpInputComponentOptions } from 'ngx-otp-input';
 import { CommonModule } from '@angular/common';
+import { timer } from 'rxjs';
+//import { interval, map, Subscription, take, timer } from 'rxjs';
+ 
 
 @Component({
   selector: 'app-verify',
   standalone: true,
-  imports: [ RouterModule, CommonModule, NgxOtpInputComponent],
+  imports: [ RouterModule, CommonModule, NgxOtpInputComponent  ],
   templateUrl: './verify.component.html',
   styleUrl: './verify.component.scss'
 })
-export class VerifyComponent implements OnInit {
+export class VerifyComponent implements OnInit  {
   public otpOptions: NgxOtpInputComponentOptions ={otpLength	:4 ,autoFocus :true ,showBlinkingCursor:false  }
-  public email_or_phone:any= this.route.snapshot.paramMap.get('contact');
-  public from:any= this.route.snapshot.paramMap.get('from');
+  public email_or_phone:any =  this.route.snapshot.params['contact']
+  // public from:any= this.route.snapshot.paramMap.get('from');
   public otp: any='';
-  public counter : any = {
-    highest: 23,
-    current: 23
-  };
- 
- 
- 
-  constructor(private router: Router,private route:ActivatedRoute  ,private toastr: ToastrService  ) { // ,private service :AppService  ,private authService:AuthenticationService 
+  // public counter : any = {
+  //   highest: 23,
+  //   current: 23
+  // };
   
-    // this.route.queryParams.subscribe(params => {
-    //   this.email_or_phone = params['email_or_phone'];
-    //   this.from = params['from']
-    // });
+  constructor(private router: Router,private route:ActivatedRoute  ,private toastr: ToastrService  ) {  
   
-    this.countDown(this.counter.highest)
-  }
+  } 
 
   ngOnInit(): void {
-  //  Aos.init()
-  }
- 
-  countDown(duration = this.counter.highest) {
-    return interval(1000).pipe(take(duration), map((count:any) => duration - count)).subscribe((timer:any) => {
-      this.counter.current = --timer
-    })
+  //  Aos.init()  
+    
   }
 
+ public counter:any
+  ngAfterViewInit() {
+    // timer(500).subscribe(()=>{
+    //   this.counter = this.time() 
+    // })
+  
+  }
+
+  // countDown(duration:any) {
+  //   return interval(1000).pipe(take(duration), map((count:any) => duration - count)).subscribe((timer:any) => {
+  //     this.counter.current = --timer
+  //   })
+  // }
+ 
   onOtpChange(event:any){
     this.otp=event
   }
 
   sendCode(){
-   
+    
   }
 
   confirmCode(){
    
   }
+  
+ 
+  // time(){
+  //  var timerElement ;
+  //   var timeLimitInMinutes = 1.5;
+  //   var timeLimitInSeconds = timeLimitInMinutes * 60;
+   
+
+  //   function startTimer() {
+  //     timeLimitInSeconds--;
+  //     var minutes:any = Math.floor(timeLimitInSeconds / 60);
+  //     var seconds:any = timeLimitInSeconds % 60;
+
+  //     if (timeLimitInSeconds < 0) {     
+  //       clearInterval(timerInterval);
+  //       return;
+  //     }
+
+  //     if (minutes < 10) {
+  //       minutes = '0' + minutes;
+  //     }
+  //     if (seconds < 10) {
+  //       seconds = '0' + seconds;
+  //     }
+
+  //     // timerElement.textContent = minutes + ':' + seconds;
+  //   //  console.log("timerElement" ,minutes + ':' + seconds);
+  //     timerElement=(minutes + ':' + seconds);
+  //   }
+
+  //   var timerInterval = setInterval(startTimer, 1000);
+    
+  //   return  timerElement;
+  // } 
+  
 }
+ 
+
+ 

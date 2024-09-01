@@ -3,7 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-
+import { interval, map, take, timer } from 'rxjs';
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -51,7 +51,8 @@ export class LoginComponent implements OnInit {
     
   }
 
- 
+  
+  
   submit(){
     this.submitted=true
 

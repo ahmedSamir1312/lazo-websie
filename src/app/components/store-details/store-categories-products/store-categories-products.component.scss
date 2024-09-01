@@ -10,6 +10,7 @@ owl-carousel-o {
     ::ng-deep{
      .owl-stage{
         display: inline-flex !important ;
+        width: auto !important;
       //  transform: none !important;
       
        .owl-item{
