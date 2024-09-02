@@ -4,6 +4,7 @@ import { ToastrService } from 'ngx-toastr';
 import { NgxOtpInputComponent, NgxOtpInputComponentOptions } from 'ngx-otp-input';
 import { CommonModule } from '@angular/common';
 import { timer } from 'rxjs';
+import { AuthService } from '../../../services/auth.service';
 //import { interval, map, Subscription, take, timer } from 'rxjs';
  
 
@@ -16,7 +17,7 @@ import { timer } from 'rxjs';
 })
 export class VerifyComponent implements OnInit  {
   public otpOptions: NgxOtpInputComponentOptions ={otpLength	:4 ,autoFocus :true ,showBlinkingCursor:false  }
-  public email_or_phone:any =  this.route.snapshot.params['contact']
+  public phone:any =  this.route.snapshot.params['phone']
   // public from:any= this.route.snapshot.paramMap.get('from');
   public otp: any='';
   // public counter : any = {
@@ -24,7 +25,7 @@ export class VerifyComponent implements OnInit  {
   //   current: 23
   // };
   
-  constructor(private router: Router,private route:ActivatedRoute  ,private toastr: ToastrService  ) {  
+  constructor(private service: AuthService, private router:Router,private route:ActivatedRoute  ,private toastr: ToastrService  ) {  
   
   } 
 
@@ -48,15 +49,53 @@ export class VerifyComponent implements OnInit  {
   // }
  
   onOtpChange(event:any){
-    this.otp=event
+    this.otp= event.join("").toString()
+    console.log("onOtpChange",this.otp)
   }
 
   sendCode(){
-    
-  }
+    let send_form:any ={
+      phone: this.phone,
+      account_type:'client'
+    }
 
+    this.service.sendOtp(send_form).subscribe((res:any)=>{
+      console.log("success" ,res)
+      if(res.status==true){
+        this.toastr.success(res.message ,'success');
+      }
+      else {
+        this.toastr.error(res?.errors[0],'error');
+      }
+    },
+    (err:any)=>{
+      this.toastr.error(err.error.errors[0],'error')
+    })
+  
+  } 
+  
   confirmCode(){
-   
+    console.log("otp",this.otp)
+    let send_form:any ={
+      phone: this.phone,
+      confirm_code:this.otp ,
+      account_type:'client'
+    }
+  
+    this.service.confirmOtp(send_form).subscribe((res:any)=>{
+      console.log("success" ,res)
+      if(res.status==true){
+        this.toastr.success(res.message ,'success');
+        localStorage.removeItem("session_id")
+        this.router.navigate(['/'])
+      }
+      else {
+        this.toastr.error(res?.errors[0],'error');
+      }
+    },
+    (err:any)=>{
+      this.toastr.error(err.error.errors[0],'error')
+    })
   }
   
  

@@ -48,6 +48,21 @@
 
 }
 
+  ::ng-deep {
+    .owl-theme .owl-dots .owl-dot span {
+        background-color: #F5CDD2;
+        width: 30px;
+        height: 5px;
+        border-radius: 5px;
 
-
+        &:hover {
+            background-color: #F5CDD2; 
+        }
+    }
+    
+    .owl-theme .owl-dots .owl-dot.active span {
+       background-color:#e21b33;
+    }
+  }
+ 
 

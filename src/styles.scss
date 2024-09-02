@@ -13,8 +13,8 @@
 }
  
 html, body {
-   height: 100%;  
-   background-color:#fafafa;
+  height: 100%;  
+  background-color:#fafafa;
   font-family: myFirstFont !important;
 }
 
@@ -41,8 +41,7 @@ body { margin: 0; }
   
     input.form-control {
       border :1px solid #E6E9EC;
-      padding: 10px ;
-    
+      padding: 12px ;
     
       &::placeholder {
         color :#B0BAC3;

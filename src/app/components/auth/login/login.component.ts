@@ -1,9 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { afterNextRender, Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import { interval, map, take, timer } from 'rxjs';
+import { AuthService } from '../../../services/auth.service';
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -15,90 +15,97 @@ export class LoginComponent implements OnInit {
   public submitted = false;
   form!:FormGroup;
 
-  pass_type: boolean=false;
- 
+  // pass_type:boolean=false;
+  // hide:boolean= true;
 
-  second!: boolean;
-  hide = true;
-  number_rgx:any='^[0-9]*$'
-  email_or_phone: any='';
-  constructor( private route:ActivatedRoute ,private router: Router ,private formbuilder:FormBuilder  ,private toastr: ToastrService) { //,private service:AuthenticationService 
+  // number_rgx:any='^[0-9]*$';
+  phone:any='';
+  session_id:any ;
+  constructor( private service:AuthService, private route:ActivatedRoute ,private router: Router ,private formbuilder:FormBuilder  ,private toastr: ToastrService) { //,private service:AuthenticationService 
     this.route.queryParams.subscribe(params => {
-      this.email_or_phone = params['email_or_phone']
+      this.phone = params['phone']
     });
+
+    afterNextRender(() => {
+    this.session_id =  localStorage.getItem("session_id") || null 
+    })
   }
 
   ngOnInit() {
     //Aos.init()
     this.form = this.formbuilder.group({
-      email_or_phone:[this.email_or_phone,Validators.required],
-      password:['',Validators.required]
+      phone:[(this.phone ? this.phone :null),[ Validators.required , Validators.pattern("^(5)([0-9]{7,8})$") ] ], // 9 numbers start with 5    // || '525252525'
+      session_id:[this.session_id ? this.session_id : null ] 
     })
   }
+  getPhoneNumber(event:any){
+    this.phone=event.target.value
+  }
+
+  goSignUp() {
+    if(this.phone) {
+      this.router.navigate(['/auth/signup'], {queryParams: {phone:this.phone}});  
+    }
+    else {
+      this.router.navigate(['/auth/signup'])
+    }
+  }
+  
 
   get f():any {return this.form.controls}
-
-  addValidEmail(value:any){
-    if(!value.match(this.number_rgx)){
-      this.f["email_or_phone"].addValidators([Validators.email, Validators.required]);
-      this.f["email_or_phone"].updateValueAndValidity();
-
-    }else{
-      this.f["email_or_phone"].clearValidators();
-      this.f["email_or_phone"].addValidators(Validators.required);
-      this.f["email_or_phone"].updateValueAndValidity();
-    }
-    
-  }
-
-  
+ 
   
   submit(){
-    this.submitted=true
+    this.submitted=true;
 
-    if(this.form.invalid){return}
+    console.log("login",this.form.value)
 
-      //scenario 1: is_exist = true && is_verified == true => login
-     //scenario 2: is_exist = true && is_verified == false => verification - login
-     //scenario 3: is_exist = false && is_verified == false => signup -verification -login
-
-    // this.service.login(this.form.value).subscribe((res:any)=>{
-    //   if(res.status == true) {
-    //     this.toastr.success(res.message ,'success');
-    //       if( res.is_verified == true ) { 
-    //         this.router.navigate(['/home']) 
-    //       }
-    //   }
-    //   else {
-    //     this.toastr.error(res?.errors[0],'error');
-    //   }
-    // },
-    // (err:any)=>{
-    //   console.log(err);
-
-    //   this.toastr.error(err.error.errors[0],'error')
-    //   if( err.error.is_verified == false )  {
-    //     this.router.navigate(['/verify','login',this.form.value.email_or_phone])
-    //     let send_form:any ={
-    //       email_or_phone: this.form.value.email_or_phone,
-    //       account_type:'provider'
-    //     }
-    //     this.service.sendOtpMessage(send_form).subscribe((res:any)=>{
-    //       // console.log("success" ,res)
-    //       if(res.status==true){
-    //         this.toastr.success(res.message ,'success');
-    //       }
-    //       else {
-    //         this.toastr.error(res?.errors[0],'error');
-    //       }
-    //     },
-    //     (err:any)=>{
-    //       this.toastr.error(err.error.errors[0],'error')
-    //     })
-    //     // this.router.navigate(['/verify' ], { queryParams: { email_or_phone: this.form.value.email_or_phone}})
-    //   }
-    // })
+    if(this.form.invalid){
+      return ;
+    }
+     
+    this.service.login(this.form.value).subscribe((res:any)=>{
+      if(res.status == true) {
+        this.toastr.success(res.message ,'success');
+        this.router.navigate(['/auth/verify',this.form.value.phone])
+        this.SendOtp();
+      }
+      else {
+        this.toastr.error(res?.errors[0],'error');
+      }
+    },
+    (err:any)=>{
+      if(err?.error?.is_verified ==false) {
+        this.router.navigate(['/auth/verify',this.form.value.phone]) 
+        this.SendOtp();
+      } else {
+        this.toastr.error(err.error.errors[0],'error')
+      }
+    })
+ 
   }
+
+  SendOtp() {
+    let send_form:any ={
+      phone: this.form.value.phone,
+      account_type:'client'
+    }
+
+    this.service.sendOtp(send_form).subscribe((res:any)=>{
+      console.log("success" ,res)
+      if(res.status==true){
+        this.toastr.success(res.message ,'success');
+      }
+      else {
+        this.toastr.error(res?.errors[0],'error');
+      }
+    },
+    (err:any)=>{
+      this.toastr.error(err.error.errors[0],'error')
+    })
+
+  }
+
 }
 
 

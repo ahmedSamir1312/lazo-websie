@@ -13,6 +13,7 @@ import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideToastr } from 'ngx-toastr';
 import { DetailsService } from './services/details.service';
 import { jwtInterceptor } from './helpers/jwt.interceptor';
+import { AuthService } from './services/auth.service';
  
 const icons = {
   ChevronRight,
@@ -20,7 +21,7 @@ const icons = {
 };
 export const appConfig: ApplicationConfig = {
    providers: [ importProvidersFrom(HttpClientModule),provideRouter(routes), provideClientHydration(), provideAnimationsAsync()   // required animations module
-    , importProvidersFrom(FeatherModule.pick(icons)), PublicService , FilterService , DetailsService, provideAnimations(),provideToastr() ,
+    , importProvidersFrom(FeatherModule.pick(icons)), PublicService , FilterService , DetailsService ,AuthService, provideAnimations(),provideToastr() ,
     provideHttpClient(withInterceptors([jwtInterceptor]))
      ] // provideAnimations(), provideToastr()
 };

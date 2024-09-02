@@ -1,6 +1,6 @@
 @if(items && type!='seller') { <!-- product or service -->
     <section class="product"> 
-        <div [routerLink]="['/',(type == 'services' ? 'service' : 'product'),items?.id]" >  
+        <div [routerLink]="['/',((type == 'products' || type == 'best_products') ? 'product' : 'service'),items?.id]" >  
             <div class="coverPhoto" [style.background-image]="'url('+items?.imagePath+')'" appMissingImage> </div>
             <!-- <img class="coverImg" [src]="items?.imagePath"  alt="no imagePath"  appMissingImage style="border-top-right-radius:10px ; border-top-left-radius:10px ; max-height: 180px !important">   -->
             <div [ngClass]="{'px-2 pb-2':isMobile,'pb-3 px-3':!isMobile}">  

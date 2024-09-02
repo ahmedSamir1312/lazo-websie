@@ -24,4 +24,18 @@ export class PublicService {
     return this.http.get(`${environment.endpoint}/categories`)
   }
 
+  allCities() {
+    return this.http.get(`${environment.endpoint}/cities`)
+  }
+
+  uploadFiles(files:any){
+    const formData:any = new FormData()
+     if(files.length!=0) {
+       for(let i=0 ; i<files.length ; i++){
+         formData.append('files'+'['+i+']' ,files[i])
+       }
+     }
+     return this.http.post(`${environment.endpoint}/upload/files`,formData)
+   }
+
 }

@@ -1,1 +1,81 @@
-<p>signup works!</p>
+
+<section class="space_right my-5" data-aos="fade-down" data-aos-duration="1500">
+     
+    <div class="text-center mt-2 mb-4">
+       <h1 class="text-default fw-bold"> Welcome Friend!</h1>
+    </div>
+     
+    <div class="col-12"> 
+        <div id="photo_parent">
+            @if(images.length!=0){
+                <img [src]="images[images.length-1]" height="100%" width="100%"/> 
+            }
+           <label id="photo_child" for="profile_photo">
+                <img src="assets/shared/Frame.svg" [ngStyle]="{'display': images.length==0 ? 'inline' : 'none' }"/> 
+                <input id="profile_photo" type="file" class="custom-file-upload" multiple="false" (change)="onProfileChange($event)"> 
+            </label>
+        </div>
+    </div>
+     
+     
+    <form class="mt-3" [formGroup]="form"  (ngSubmit)="submit()">
+        <div class="form-group col-md-12 mt-4 mb-3">
+            <input type="text" class="form-control" placeholder="Full Name" formControlName='name' [ngStyle]="{'border': submitted && f.name.errors? '1px solid red' : (submitted && f.name.errors ? '1px solid #ebebeb' : null) }" >
+            @if(submitted && f.name.errors) { 
+                <div class="errors">
+                    @if(f.name.errors.required) { 
+                      <p class="text-danger mt-2"> *This field is required</p>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="form-group col-md-12 mt-4 mb-3">
+            <input type="text" class="form-control" placeholder="Phone Number" formControlName='phone'  (change)="getPhoneNumber($event)" [ngStyle]="{'border': submitted && f.phone.errors? '1px solid red' : (submitted && f.phone.errors ? '1px solid #ebebeb' : null) }" >
+            @if(submitted && f.phone.errors) { 
+                <div class="errors">
+                    @if(f.phone.errors.required) { 
+                      <p class="text-danger mt-2"> *This field is required</p>
+                    }
+                    @else if(f.phone.errors.pattern) { 
+                        <p class="text-danger mt-2"> *This field must be 9 number and start with 5 </p>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="form-group col-md-12 mt-4 mb-3">
+            <input type="text" class="form-control" placeholder="Email Address (optional)" formControlName='email' [ngStyle]="{'border': submitted && f.email.errors? '1px solid red' : (submitted && f.email.errors ? '1px solid #ebebeb' : null) }" >
+            @if(submitted && f.email.errors) { 
+                <div class="errors">
+                    @if(f.email.errors.required) { 
+                      <p class="text-danger mt-2"> *This field is required</p>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="form-group col-md-12 mt-4 mb-3">
+            <ng-select formControlName='city_id' [ngStyle]="{'border': submitted && f.city_id.errors? '1px solid red' : (submitted && f.city_id.errors ? '1px solid #ebebeb' : null) ,'border-radius': submitted && f.city_id.errors? '5px' :null}">    
+               @for(city of cities ; track city) {
+                    <ng-option [value]="city?.id"> {{city?.name_en}} </ng-option> 
+                } 
+            </ng-select>
+            @if(submitted && f.city_id.errors) { 
+                <div class="errors">
+                    @if(f.city_id.errors.required) { 
+                      <p class="text-danger mt-2"> *This field is required</p>
+                    }
+                </div>
+            }
+        </div>
+ 
+        <div class="form-group text-center mt-4 pt-1">
+            <div class="col-md-12 col-sm-12">
+                <button class="btn btn-danger text-white w-100"> Sign Up </button>
+                <p class="mt-3">Have an account? <a class="text-danger" (click)="goSignIn()"> Login </a></p>
+            </div>
+        </div>
+    </form>
+</section>
+

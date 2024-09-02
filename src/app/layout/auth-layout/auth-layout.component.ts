@@ -1,7 +1,9 @@
-import { Component, OnInit } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Component,  OnInit, ViewChild } from '@angular/core';
+import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
-
+import { timer } from 'rxjs';
+ 
+ 
 @Component({
   selector: 'app-auth-layout',
   standalone: true,
@@ -10,13 +12,17 @@ import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
   styleUrl: './auth-layout.component.scss'
 })
 export class AuthLayoutComponent implements OnInit {
-  slides :any= [
-    {image: 'assets/auth/carousel_1.svg'},
-    {image: 'assets/auth/carousel_2.svg'},
-    {image: 'assets/auth/carousel_3.svg'},
-  ];
+  lang: any='';
+  public start_position:any  ;
+  @ViewChild('activeSlides',{static:false}) activeSlides!:any;
 
-  SellerOptions: OwlOptions = {
+  slides :any= [
+    {id:1,image: 'assets/auth/carousel_1.svg', title:'Welcome to ' , description:'Unique platform to make gift giving a special and easy experience. Discover carefully selected products and services for every occasion.'},
+    {id:2,image: 'assets/auth/carousel_2.svg', title:'Create your perfect gift' , description:'Choose products from different stores and design your own gift. We will wrap it in an elegant style befitting your loved one.'},
+    {id:3,image: 'assets/auth/carousel_3.svg', title:'Distinctive gifts and services' , description:'Choose from ready-made gifts or service cards, a seamless purchasing experience and fast delivery.'},
+  ];
+ 
+  authOptions: OwlOptions = {
     // rtl:false,
     loop: true,
     center:false,
@@ -24,12 +30,13 @@ export class AuthLayoutComponent implements OnInit {
     touchDrag: true,
     pullDrag: true,
     margin:12,
-    navSpeed: 700,
-    navText: [' ',' '],
-    dots: false,
+    navSpeed: 900,
+    navText: ['',''],
+    dots: true,
     autoHeight: true,
     autoWidth: true,
     nav: false ,
+    // startPosition: this.start_position,
     responsive: {
   
       0: {
@@ -54,8 +61,19 @@ export class AuthLayoutComponent implements OnInit {
   },
   
   ]
-  lang: any='';
-  constructor() { } //public translate: TranslateService
+ 
+  //public translate: TranslateService
+  constructor(private router:Router) { 
+    this.router.events.subscribe((event:any) => {  
+      //console.log("event",event.url)
+      if((event instanceof NavigationEnd)) { // && (event.url!='/auth/login')
+        timer(100).subscribe((res)=>{
+          this.activeSlides.next();
+          //this.activeSlides.to(1)
+        })
+      } 
+    });
+  }  
 
   ngOnInit(): void {
    // Aos.init()
@@ -63,10 +81,14 @@ export class AuthLayoutComponent implements OnInit {
     //   return flag.code==localStorage.getItem('lang');
     // });
   //  console.log(this.lang);
-
+  
   } 
-changeLang(item:any ){
-  this.lang[0]=item
-  //this.translate.use(item.code);
-}
+ 
+  ngAfterViewInit(){
+  }
+
+  changeLang(item:any ){
+    this.lang[0]=item
+    //this.translate.use(item.code);
+  }
 }

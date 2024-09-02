@@ -1,12 +1,173 @@
-import { Component } from '@angular/core';
-
+import { CommonModule } from '@angular/common';
+import { afterNextRender, Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+import { AuthService } from '../../../services/auth.service';
+import { NgSelectModule } from '@ng-select/ng-select';
+import { PublicService } from '../../../services/public.service';
+import { environment } from '../../../../environments/environment';
 @Component({
   selector: 'app-signup',
   standalone: true,
-  imports: [],
+  imports: [FormsModule,ReactiveFormsModule, NgSelectModule ,RouterModule ,CommonModule],
   templateUrl: './signup.component.html',
   styleUrl: './signup.component.scss'
 })
-export class SignupComponent {
+export class SignupComponent implements OnInit {
+  public submitted = false;
+  form!:FormGroup;
+  environment=environment.files ;
+  uploded_img:any=[]
+  image_exist:boolean =false ;
+  images : any[] = [];
+
+  cities:any=[];
+  phone: any='';
+  session_id:any ;
+  constructor( private service:AuthService, private public_service:PublicService,private route:ActivatedRoute ,private router: Router  ,private formbuilder:FormBuilder  ,private toastr: ToastrService) { //,private service:AuthenticationService 
+    this.route.queryParams.subscribe(params => {
+      this.phone = params['phone']
+    });
+
+    afterNextRender(() => {
+    this.session_id =  localStorage.getItem("session_id") || null 
+    })
+   }
+
+  ngOnInit() {
+    //Aos.init()
+    this.form = this.formbuilder.group({
+      image:[null] ,
+      name:[null,Validators.required] ,
+      phone:[(this.phone ? this.phone :null) ,[ Validators.required , Validators.pattern("^(5)([0-9]{7,8})$") ] ], // 9 numbers start with 5
+      city_id:[null,Validators.required] ,
+      email:[null] ,
+      session_id:[this.session_id ? this.session_id : null] 
+    })
+
+    this.allCities();
+  }
+ 
+
+  onProfileChange(event:any) {
+    this.uploded_img=[]
+    if(event.target.files[0]?.size<=600000) {
+      this.uploded_img.push(event.target.files[0])
+      if (event.target.files && event.target.files[0]) {
+        var filesAmount = event.target.files.length;
+        for (let i = 0; i < filesAmount; i++) {
+          var reader = new FileReader();
+          // this.imagePath.push(...event.target.files)     imagePath :File[]= [];
+          reader.onload = (event:any) => {
+            this.images.push(event.target.result);
+          }
+          reader.readAsDataURL(event.target.files[i]);
+        }
+      }
+      
+    //  this.spinner.show();
+      this.public_service.uploadFiles(this.uploded_img).subscribe((res:any)=>{
+       this.image_exist =true ;
+       this.images.push(this.environment+res['data'][0])
+        //this.spinner.hide();
+        if(res.status==true) {
+          this.toastr.success(res.message ,'success');
+          this.form.patchValue({
+            image:res['data'][0]
+          })
+        }
+        else {
+        //  this.spinner.hide();
+          this.toastr.error(res?.errors[0],'error');
+        }
+      },
+      (err:any)=>{
+      //  this.spinner.hide();
+        this.toastr.error(err.error.errors[0],'error')
+      })
+    } 
+    else {
+      this.toastr.error("Image size must be less than 600KB" ,'error');
+    }
+  }
+
+   
+  allCities() {
+    this.public_service.allCities().subscribe((res:any)=>{
+    this.cities=res['data']
+    console.log("cities",this.cities)
+     if(this.cities.length!=0) {
+      this.form.patchValue({
+        city_id:this.cities[0]?.id
+      })
+     }
+      
+    })
+  }
+  
+  getPhoneNumber(event:any){
+    this.phone=event.target.value
+  }
+
+  goSignIn() {
+    if(this.phone) {
+      this.router.navigate(['/auth/login'], {queryParams: {phone:this.phone}});  
+    }
+    else {
+      this.router.navigate(['/auth/login'])
+    }
+  }
+  
+
+  get f():any {return this.form.controls}
+
+  submit(){
+    this.submitted=true;
+
+    console.log("login",this.form.value , this.form.invalid)
+
+    if(this.form.invalid){
+      return ;
+    }
+     
+    this.service.signup(this.form.value).subscribe((res:any)=>{
+      if(res.status == true) {
+        this.toastr.success(res.message ,'success');
+        this.router.navigate(['/auth/verify',this.form.value.phone])
+        this.SendOtp();
+      }
+      else {
+        this.toastr.error(res?.errors[0],'error');
+      }
+    },
+    (err:any)=>{
+       this.toastr.error(err.error.errors[0],'error')
+    })
+ 
+  }
+
+  SendOtp() {
+    let send_form:any ={
+      phone: this.form.value.phone,
+      account_type:'client'
+    }
+
+    this.service.sendOtp(send_form).subscribe((res:any)=>{
+      console.log("success" ,res)
+      if(res.status==true){
+        this.toastr.success(res.message ,'success');
+      }
+      else {
+        this.toastr.error(res?.errors[0],'error');
+      }
+    },
+    (err:any)=>{
+      this.toastr.error(err.error.errors[0],'error')
+    })
+
+  }
 
 }
+
+

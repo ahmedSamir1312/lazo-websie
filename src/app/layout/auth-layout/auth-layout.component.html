@@ -11,7 +11,7 @@
                     <div class="card-body login p-0">
                         <div class="container-fluid">
                             <div class="row">
-                                <div class="col-lg-6 col-12"   style="background-color: #FAFAFA; height: 100%; border-radius: 5px;">
+                                <div class="col-lg-6 col-12" style="background-color: #FAFAFA; border-radius: 5px;">
                                     <div class="row justify-content-center space" data-aos="fade-up" data-aos-duration="2000">
 
                                         <div class="col-6 align-self-center">
@@ -30,16 +30,20 @@
 
                                         <div class="col-6 align-self-center text-end logo_lazo" [routerLink]="['/']">  <img class="logo" src="assets/logo.svg" height="50px" width="50px">  </div>
 
-                                        <div class="col-lg-10 col-md-12 col-12 my-4 d-none d-lg-block" >
-                                            <owl-carousel-o [options]="SellerOptions">
+                                        <div class="col-lg-10 col-md-12 col-12 my-5 d-none d-lg-block">
+                                            <owl-carousel-o [options]="authOptions" #activeSlides  >
                                                 @for(slide  of slides ; track slide ) {
-                                                    <ng-template carouselSlide [id]="slide?.id">
+                                                    <ng-template carouselSlide [id]="slide?.id" >
                                                         <div>
                                                             <div>  
                                                                 <img [src]="slide?.image" height="200px">
                                                             </div>
-                                                            <h3 class="fw-bold text-center"> Distinctive gifts and services </h3>
-                                                            <p class="mt-2 text-center text-secondary"> Lorem ipsum dolor sit amet consectetur. Sed mi dui ornare eget. Ut curabitur ac tellus ornare sapien aliquam. Adipiscing.</p>
+                                                            <h3 class="fw-bold text-center"> {{slide?.title}} 
+                                                             @if(slide?.id==1) {
+                                                                <span class="text-danger"> Lazo! </span>
+                                                             }
+                                                            </h3> 
+                                                            <p class="mt-2 text-center text-secondary" style=" height: 50px;"> {{slide?.description}}</p>
                                                         </div>
                                                     </ng-template> 
                                                 }     
@@ -55,7 +59,6 @@
                                         </div>
                                     </div>
                                 </div>
-
                             </div>
                         </div>
                     </div>
