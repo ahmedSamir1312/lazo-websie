@@ -1,9 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { afterNextRender, Component, OnInit } from '@angular/core';
+import { afterNextRender, Component,  OnInit } from '@angular/core'; // inject, Input, NgZone,
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
+// import {  map , takeWhile, timer } from 'rxjs';
 import { AuthService } from '../../../services/auth.service';
+// import { AsyncPipe } from '@angular/common';
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -11,37 +13,40 @@ import { AuthService } from '../../../services/auth.service';
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
 })
+ 
 export class LoginComponent implements OnInit {
   public submitted = false;
   form!:FormGroup;
 
-  // pass_type:boolean=false;
-  // hide:boolean= true;
-
-  // number_rgx:any='^[0-9]*$';
   phone:any='';
   session_id:any ;
+ 
+  
   constructor( private service:AuthService, private route:ActivatedRoute ,private router: Router ,private formbuilder:FormBuilder  ,private toastr: ToastrService) { //,private service:AuthenticationService 
     this.route.queryParams.subscribe(params => {
       this.phone = params['phone']
     });
-
+    
     afterNextRender(() => {
-    this.session_id =  localStorage.getItem("session_id") || null 
+      this.session_id =  localStorage.getItem("session_id") || null 
     })
-  }
 
+ 
+  }
+  
   ngOnInit() {
     //Aos.init()
     this.form = this.formbuilder.group({
       phone:[(this.phone ? this.phone :null),[ Validators.required , Validators.pattern("^(5)([0-9]{7,8})$") ] ], // 9 numbers start with 5    // || '525252525'
       session_id:[this.session_id ? this.session_id : null ] 
     })
+ 
   }
+  
   getPhoneNumber(event:any){
     this.phone=event.target.value
   }
-
+ 
   goSignUp() {
     if(this.phone) {
       this.router.navigate(['/auth/signup'], {queryParams: {phone:this.phone}});  
@@ -50,11 +55,9 @@ export class LoginComponent implements OnInit {
       this.router.navigate(['/auth/signup'])
     }
   }
-  
-
+ 
   get f():any {return this.form.controls}
  
-  
   submit(){
     this.submitted=true;
 

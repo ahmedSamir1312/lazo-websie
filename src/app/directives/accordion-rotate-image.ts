@@ -15,7 +15,7 @@ export class AccordionRotateImageDirective implements OnInit {
 
   ngOnInit():void {}
  
-  @HostListener('click') changeStatus(){
+  @HostListener('click') changeStatus(){      
     //  this.count++ ;
     //  if(this.count%2==0) {
     //     this.img.style.transform='rotate(180deg)' ;
