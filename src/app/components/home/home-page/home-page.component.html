@@ -70,43 +70,43 @@
 </section> 
 
 @if(product_arr.length!=0) { 
-    <section class="products">  
-        <div class="row my-5"> 
-            <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Best products </h1> </div>
-            <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'best_products' }"> See All </a> </div>
-        </div>
-        <div class="product_carousel"> 
-            <owl-carousel-o [options]="ProductOptions">
-                @for(product of product_arr ; track product ) {
-                    <ng-template carouselSlide [id]="product?.id">
-                        <div class="card">
-                            <app-product [data]="{type:'products',values:product}"> </app-product>
-                        </div>
-                    </ng-template> 
-                }
-            </owl-carousel-o>
-        </div>  
-    </section>
+<section class="products">  
+    <div class="row my-5"> 
+        <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Best products </h1> </div>
+        <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'best_products' }"> See All </a> </div>
+    </div>
+    <div class="product_carousel"> 
+        <owl-carousel-o [options]="ProductOptions">
+            @for(product of product_arr ; track product ) {
+                <ng-template carouselSlide [id]="product?.id">
+                    <div class="card">
+                        <app-product [data]="{type:'products',values:product}"> </app-product>
+                    </div>
+                </ng-template> 
+            }
+        </owl-carousel-o>
+    </div>  
+</section>
 }
 
 @if(service_arr.length!=0) { 
-    <section class="services">  
-        <div class="row my-5"> 
-            <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Best Services </h1> </div>
-            <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'best_services' }"> See All </a> </div>
-        </div>
-        <div class="product_carousel">
-            <owl-carousel-o [options]="ProductOptions">
-                @for(service of service_arr ; track service ) {
-                    <ng-template carouselSlide [id]="service?.id">
-                        <div class="card">
-                            <app-product [data]="{type:'services',values:service}"> </app-product>
-                        </div>
-                    </ng-template> 
-                }
-            </owl-carousel-o>
-        </div> 
-    </section>
+<section class="services">  
+    <div class="row my-5"> 
+        <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Best Services </h1> </div>
+        <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'best_services' }"> See All </a> </div>
+    </div>
+    <div class="product_carousel">
+        <owl-carousel-o [options]="ProductOptions">
+            @for(service of service_arr ; track service ) {
+                <ng-template carouselSlide [id]="service?.id">
+                    <div class="card">
+                        <app-product [data]="{type:'services',values:service}"> </app-product>
+                    </div>
+                </ng-template> 
+            }
+        </owl-carousel-o>
+    </div> 
+</section>
 }
  
 

@@ -6,21 +6,20 @@ export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
   const isApiUrl = req.url.startsWith(environment.endpoint);
   if (typeof localStorage !== 'undefined') {   
      isLoggedInToken = localStorage.getItem('token')  
-     isLoggedInSession = localStorage.getItem('session_id') 
-     console.log('===============JwtInterceptor=============',isLoggedInToken ,isLoggedInSession )
+     isLoggedInSession = localStorage.getItem('session_id')  
   }
-   console.log('===============JwtInterceptor=============',isLoggedInToken ,isLoggedInSession )
    
-    if ((isLoggedInToken && isApiUrl) || (isLoggedInSession && isApiUrl)) {
-      req = req.clone({
-           setHeaders: {
-               Accept: "application/json",
-               "Access-Control-Allow-Origin": "*",
-               lang:'en',
-             Authorization: `Bearer ${isLoggedInToken ? isLoggedInToken : isLoggedInSession}`
-           }
-       });
-    } 
+  //if ((isLoggedInToken && isApiUrl) || (isLoggedInSession && isApiUrl)) {
+  // console.log('===============JwtInterceptor22=============',isLoggedInToken ,isLoggedInSession )
+    req = req.clone({
+      setHeaders: {
+          Accept: "application/json",
+          "Access-Control-Allow-Origin": "*",
+          lang:'en',
+          Authorization: `Bearer ${isLoggedInToken ? isLoggedInToken : isLoggedInSession}`,
+      }
+    });
+ // } 
  
   return next(req);
 };
