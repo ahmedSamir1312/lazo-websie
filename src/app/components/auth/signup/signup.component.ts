@@ -41,7 +41,7 @@ export class SignupComponent implements OnInit {
     this.form = this.formbuilder.group({
       image:[null] ,
       name:[null,Validators.required] ,
-      phone:[(this.phone ? this.phone :null) ,[ Validators.required , Validators.pattern("^(5)([0-9]{7,8})$") ] ], // 9 numbers start with 5
+      phone:[(this.phone ? this.phone :null) , [ Validators.required , Validators.pattern("^(5)([0-9]){8}$") ]], // 9 numbers start with 5
       city_id:[null,Validators.required] ,
       email:[null] ,
       session_id:[this.session_id ? this.session_id : null] 

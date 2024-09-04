@@ -37,7 +37,7 @@ export class LoginComponent implements OnInit {
   ngOnInit() {
     //Aos.init()
     this.form = this.formbuilder.group({
-      phone:[(this.phone ? this.phone :null),[ Validators.required , Validators.pattern("^(5)([0-9]{7,8})$") ] ], // 9 numbers start with 5    // || '525252525'
+      phone:[(this.phone ? this.phone :null),[ Validators.required , Validators.pattern("^(5)([0-9]){8}$") ] ], // 9 numbers start with 5    // || '525252525'
       session_id:[this.session_id ? this.session_id : null ] 
     })
  

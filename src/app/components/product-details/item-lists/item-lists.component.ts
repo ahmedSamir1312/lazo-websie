@@ -79,27 +79,21 @@ export class ItemListsComponent implements OnInit {
   
   selected_radios:any=[]
   radioValue(parent_index:any , child_index:any ) {
-    // this.form.value.lists[parent_index].radios[child_index]=true;
-    //  this.form.value.lists[parent_index].radios.forEach((element:any ,index:any) => {
-    //   if (child_index!=index) {
-    //     this.form.value.lists[parent_index].radios[index]=false;
-    //  }
-    // });  
+    this.form.value.lists[parent_index].radios.forEach((element:any ,index:any) => {
+      if (child_index!=index) {
+        this.form.value.lists[parent_index].radios[index]=false;
+        this.f['lists']['controls'][parent_index]['controls']['radios']['controls'][index].value=false 
+       
+     }else {
+       this.form.value.lists[parent_index].radios[index]=true;
+      this.f['lists']['controls'][parent_index]['controls']['radios']['controls'][index].value=true 
+     }
+    });  
 
-    (this.f['lists']['controls'][parent_index]['controls']['radios']['controls']).map((rad:any , indx:any) => {
-      if(indx==child_index) {
-        this.form.value.lists[parent_index].radios[indx]=true;
-        this.f['lists']['controls'][parent_index]['controls']['radios']['controls'][indx].patchValue(true)
-      }
-      else {
-        this.f['lists']['controls'][parent_index]['controls']['radios']['controls'][indx].patchValue(false)
-      }
-      console.log(indx,child_index)
-     });
-    
-   this.checkValue()
+    // console.log("elem",this.f['lists']['controls'][parent_index]['controls']['radios']['controls'])
+    this.checkValue()
   }
-
+ public choices:any = [] 
   storedLists:any=[]
   selected_checks:any=[]
   checkValue() {
@@ -119,15 +113,15 @@ export class ItemListsComponent implements OnInit {
           }
         })
      })
-      let choices:any = [...this.selected_checks , ...this.selected_radios] // collect radio and check value in one array 
-      let selected_list_items_ids:any=this.convertArrayOfObjToStr(choices) // send to api 
+      this.choices = [...this.selected_checks , ...this.selected_radios] // collect radio and check value in one array 
+      let selected_list_items_ids:any=this.convertArrayOfObjToStr(this.choices) // send to api 
      // console.log("selected_list_items_ids" ,selected_list_items_ids)
       let lists = this.storedLists.map((x:any) =>  x.list ); //get list ids
       let simpleArray:any = lists.filter((element:any, i:any) => i === lists.indexOf(element)); // remove redundant from list ids
       let selected_list_ids:any = simpleArray.join(','); // send to api 
       // console.log("selected_list_ids" ,selected_list_ids)
 
-      if(choices.length!=0) { 
+      if(this.choices.length!=0) { 
         switch(this.type) {
           case 'product': {
             let form = {
@@ -149,8 +143,6 @@ export class ItemListsComponent implements OnInit {
           }
         }
       }
-     
-     
     }
   }
 
@@ -191,10 +183,13 @@ export class ItemListsComponent implements OnInit {
   }
 
   resetList(parent_index:any) {
+    
    (this.f['lists']['controls'][parent_index]['controls']['radios']['controls']).forEach((rad:any , indx:any) => {
+    this.form.value.lists[parent_index].radios[indx]=false;
      this.f['lists']['controls'][parent_index]['controls']['radios']['controls'][indx].patchValue(false)
     });
    this.checkValue();
+   this.cart.setRefreshList(null)
   } 
 }
 
