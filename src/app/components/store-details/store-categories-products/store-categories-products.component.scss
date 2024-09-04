@@ -11,8 +11,7 @@ owl-carousel-o {
      .owl-stage{
         display: inline-flex !important ;
         width: auto !important;
-      //  transform: none !important;
-      
+       
        .owl-item{
          width:204px !important;
          @media (max-width: 768px) { width:180px !important } 
@@ -20,8 +19,4 @@ owl-carousel-o {
      }
     }
 }
-
-// ::ng-deep .seller_carousel .owl-nav { 
-//    display: block !important;
-// }
  

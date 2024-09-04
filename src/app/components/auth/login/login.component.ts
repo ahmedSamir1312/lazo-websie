@@ -20,18 +20,18 @@ export class LoginComponent implements OnInit {
 
   phone:any='';
   session_id:any ;
- 
+  allow:boolean=false
   
   constructor( private service:AuthService, private route:ActivatedRoute ,private router: Router ,private formbuilder:FormBuilder  ,private toastr: ToastrService) { //,private service:AuthenticationService 
     this.route.queryParams.subscribe(params => {
       this.phone = params['phone']
+      this.allow = params['allow']
     });
     
     afterNextRender(() => {
       this.session_id =  localStorage.getItem("session_id") || null 
     })
-
- 
+  
   }
   
   ngOnInit() {
@@ -61,7 +61,7 @@ export class LoginComponent implements OnInit {
   submit(){
     this.submitted=true;
 
-    console.log("login",this.form.value)
+   // console.log("login",this.form.value)
 
     if(this.form.invalid){
       return ;
@@ -70,8 +70,18 @@ export class LoginComponent implements OnInit {
     this.service.login(this.form.value).subscribe((res:any)=>{
       if(res.status == true) {
         this.toastr.success(res.message ,'success');
-        this.router.navigate(['/auth/verify',this.form.value.phone])
-        this.SendOtp();
+         
+        if(this.allow) {
+          localStorage.setItem("token",res?.data?.access_token) 
+          localStorage.setItem("current_admin",JSON.stringify(res?.data)) 
+          localStorage.removeItem("session_id") 
+          this.router.navigate(['/'])
+        }
+        else {
+          this.SendOtp();
+          this.router.navigate(['/auth/verify',this.form.value.phone])
+        }
+       
       }
       else {
         this.toastr.error(res?.errors[0],'error');
@@ -95,7 +105,7 @@ export class LoginComponent implements OnInit {
     }
 
     this.service.sendOtp(send_form).subscribe((res:any)=>{
-      console.log("success" ,res)
+      //console.log("success" ,res)
       if(res.status==true){
         this.toastr.success(res.message ,'success');
       }

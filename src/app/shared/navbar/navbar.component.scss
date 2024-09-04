@@ -1,12 +1,86 @@
-.navbar {
-   border-bottom: 1px solid #E9EAEF;
-   padding: 10px; 
-}
+   .navbar {
+      border-bottom: 1px solid #E9EAEF;
+      padding: 10px; 
+   }
 
-.navbar-nav {
-   @media (max-width:425px) { 
-      justify-content: space-between !important;
-      width: 100% !important;
-      margin-bottom: 10px;
-   } 
-}
+   .navbar-nav {
+      @media (max-width:425px) { 
+         justify-content: space-between !important;
+         width: 100% !important;
+         margin-bottom: 10px;
+      } 
+   }
+
+   .nav-link {
+      border-radius: 50%;
+   }
+
+   .nav-link.default {
+      background-color:#FDE9EB;
+   
+   }
+
+   .nav-link.active {
+      background-color: #dc3545;
+      img {
+         filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(5107%) hue-rotate(130deg) brightness(133%) contrast(120%);
+      }
+   }
+
+   ul.account_list {
+      li {
+         line-height: 45px;
+         border-radius: 5px;
+         a {
+            font-weight: 500;
+         }
+         
+         span.lang {
+            font-weight: 500;
+         }
+         
+         &:not(:last-of-type) { 
+            border-bottom: 1px solid #E8E9EE;
+         }   
+   
+         &:first-of-type {
+            background: #E21B33;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom:15px;
+            div {
+               line-height: 20px;
+               color:#fff;
+               span {
+                  font-weight: 400;
+                  font-size: 14px;
+               }
+               h2 {
+                  font-weight: 700;
+               }
+            }
+            
+         }
+
+         &:not(:first-of-type){
+            &:hover {
+               color:#E21B33;
+               background-color:#FDE9EB ;
+               img {
+                  filter: brightness(0) saturate(100%) invert(13%) sepia(92%) saturate(3817%) hue-rotate(344deg) brightness(108%) contrast(92%);
+               }
+            }
+         
+         }
+      }
+      
+   }
+
+   img.account_img {
+      transform: rotate(180deg);
+      .rotate{
+         transform: rotate(180deg);
+         transition: transform 3 ease-in-out ;
+      }
+     
+   }

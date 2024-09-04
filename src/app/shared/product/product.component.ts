@@ -4,6 +4,8 @@ import { CommonModule } from '@angular/common';
 import { MissingImageDirective } from '../../directives/missing-image.directive';
 import {  Router, RouterModule } from '@angular/router';
 import { HttpClientModule } from '@angular/common/http';
+import { CartService } from '../../services/cart.service';
+import { ToastrService } from 'ngx-toastr';
  
 @Component({
   selector: 'app-product',
@@ -18,7 +20,7 @@ export class ProductComponent implements OnInit{
   @Input('data') data:any;
   items:any=[];
   type:any='';
-  constructor(private observer:BreakpointObserver , public router:Router) {
+  constructor(private observer:BreakpointObserver , public router:Router , private cart:CartService , private toastr:ToastrService) {
     this.observer.observe(['(max-width:500px)']).subscribe((screenSizes: any) => {  
       if (screenSizes.matches) {
         this.isMobile = true;
@@ -33,4 +35,55 @@ export class ProductComponent implements OnInit{
     this.items=this.data.values;
   }
  
+  prepareCartItem(id:any , type:any){
+    
+  let form:any ;
+   let session:any =localStorage.getItem('session_id');
+   switch(type) {
+    case 'products':
+    case 'best_products':
+    {
+      form = {
+        product_id :id, 
+        product_quantity:1,
+        session_id:session?session:null
+      }
+      break ;
+    }
+    case 'services':
+    case 'best_services' : {
+      form = {
+        service_id :id, 
+        service_quantity:1,
+       session_id:session?session:null
+      }
+      break ;
+    }
+ 
+   }
+    
+   this.addItem(form)
+   
+  }
+
+  addItem(form:any) {
+    this.cart.addItemToCart(form).subscribe((res:any)=>{
+      if(res?.status) {
+        if(res?.data?.session_id){
+          localStorage.setItem("session_id",res?.data?.session_id) 
+        }
+       
+        this.toastr.success(res.message ,'success');
+      }
+      else {
+        this.toastr.error(res?.errors[0],'error');
+      }
+      console.log("res",res)
+    },(err:any)=>{
+      this.toastr.error(err.error.errors[0],'error');
+    })
+ }
+  
+
+
 }

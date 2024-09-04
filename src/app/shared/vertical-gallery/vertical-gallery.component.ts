@@ -1,7 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { CarouselModule } from 'ngx-owl-carousel-o';
+import { ToastrService } from 'ngx-toastr';
+import { CartService } from '../../services/cart.service';
+import { DetailsService } from '../../services/details.service';
 @Component({
   selector: 'app-vertical-gallery',
   standalone: true,
@@ -11,6 +15,10 @@ import { CarouselModule } from 'ngx-owl-carousel-o';
 })
 export class VerticalGalleryComponent  implements OnInit{
   @Input('data') data:any ;
+
+  public type:any= this.route.snapshot.params['type']
+  public id:any= this.route.snapshot.params['id']
+  list_form:any;
   sliderOptions: any = {
     loop: false,
     margin:12,
@@ -31,15 +39,24 @@ export class VerticalGalleryComponent  implements OnInit{
     }
   };
  
+  
   addedWishlist:boolean=true;
   startPosition: number = 0;
   productImages:any=[]
  
-  constructor() {
+  constructor(private route:ActivatedRoute , private cart:CartService , private toastr:ToastrService ,private service:DetailsService ) {
+   console.log("route",this.type,this.id)
+   this.cart.getRefreshList().subscribe((res:any)=>{
+    this.list_form=res
+   
+   })
   }
 
   ngOnInit(): void {
-    this.productImages=this.data
+    this.productImages=this.data?.images
+    this.addedWishlist=this.data?.wishlist
+
+    console.log("listttttt",this.addedWishlist)
   }
   
   changeimage(image: any){
@@ -48,5 +65,77 @@ export class VerticalGalleryComponent  implements OnInit{
 
   isDragging(e:any){
     this.startPosition = e.data.startPosition
+  }
+
+  prepareCartItem(){
+   let form:any ;
+   let session:any =localStorage.getItem('session_id');
+    switch(this.type) {
+      case 'product': {
+        form = {
+          ...this.list_form,
+          product_id :this.id, 
+          product_quantity:1,
+          session_id:session?session:null
+        }
+        console.log("form",form)
+        this.addItem(form)
+        break ;
+      }
+      case 'service':{
+        form = {
+          ...this.list_form,
+          service_id :this.id, 
+          service_quantity:1,
+          session_id:session?session:null
+        }
+        console.log("form",form)
+        this.addItem(form)
+        break ;
+      }
+    }
+  }
+  
+  addItem(form:any) {
+    this.cart.addItemToCart(form).subscribe((res:any)=>{
+      if(res?.status) {
+        if(res?.data?.session_id){
+          localStorage.setItem("session_id",res?.data?.session_id) 
+        }
+        this.toastr.success(res.message ,'success');
+      }
+      else {
+        this.toastr.error(res?.errors[0],'error');
+      }
+     },(err:any)=>{
+      this.toastr.error(err.error.errors[0],'error');
+    })
+  }
+
+  addToWishList() {
+    this.cart.addToWishList(this.type,this.id).subscribe((res:any)=>{
+      if(res?.status) {
+        this.toastr.success(res.message ,'success');
+         switch (this.type) {
+          case 'product' : {
+            this.service.productDetails(this.id).subscribe((res:any)=>{
+               this.addedWishlist=res?.data?.in_wishlist
+            }) 
+            break; 
+          }
+          case 'service' : {
+             this.service.serviceDetails(this.id).subscribe((res:any)=>{
+              this.addedWishlist=res?.data?.in_wishlist
+            }) 
+            break; 
+          }
+        }
+      }
+      else {
+        this.toastr.error(res?.errors[0],'error');
+      }
+    },(err:any)=>{
+      this.toastr.error(err.error.errors[0],'error');
+    })
   }
 }

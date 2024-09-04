@@ -82,8 +82,7 @@
           @for(item of filter_result ; track item) {
             <div class="col-xl-3 col-lg-4 col-md-6 col-6"> 
                 <div class="card mb-4">
-                  {{filterType|json}}
-                    <app-product [data]="{type:filterType,values:item}"> </app-product>
+                  <app-product [data]="{type:filterType,values:item}"> </app-product>
                 </div>
             </div>
           }

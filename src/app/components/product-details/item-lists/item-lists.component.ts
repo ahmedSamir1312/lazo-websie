@@ -2,6 +2,8 @@ import { CommonModule } from '@angular/common';
 import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {MatRadioModule} from '@angular/material/radio';
+import { ActivatedRoute } from '@angular/router';
+import { CartService } from '../../../services/cart.service';
 @Component({
   selector: 'item-lists',
   standalone: true,
@@ -13,11 +15,11 @@ export class ItemListsComponent implements OnInit {
   public detail_lists :any=[]
   public bool_arr:any=[]
   public form:FormGroup;
-  
+  public type:any= this.route.snapshot.params['type']
   @Input('data') data:any;
   @ViewChild('elem',{static:false}) elem!: ElementRef;
  
-  constructor(private formBuilder:FormBuilder , ) {
+  constructor(private formBuilder:FormBuilder ,private cart:CartService  ,private route:ActivatedRoute) {
     this.form = this.formBuilder.group({ 
       lists: new FormArray([]) 
     })
@@ -77,13 +79,24 @@ export class ItemListsComponent implements OnInit {
   
   selected_radios:any=[]
   radioValue(parent_index:any , child_index:any ) {
-    this.form.value.lists[parent_index].radios[child_index]=true;
-    this.form.value.lists[parent_index].radios.forEach((element:any ,index:any) => {
-      if (child_index!=index) {
-        this.form.value.lists[parent_index].radios[index]=false;
+    // this.form.value.lists[parent_index].radios[child_index]=true;
+    //  this.form.value.lists[parent_index].radios.forEach((element:any ,index:any) => {
+    //   if (child_index!=index) {
+    //     this.form.value.lists[parent_index].radios[index]=false;
+    //  }
+    // });  
+
+    (this.f['lists']['controls'][parent_index]['controls']['radios']['controls']).map((rad:any , indx:any) => {
+      if(indx==child_index) {
+        this.form.value.lists[parent_index].radios[indx]=true;
+        this.f['lists']['controls'][parent_index]['controls']['radios']['controls'][indx].patchValue(true)
       }
-    });
-   
+      else {
+        this.f['lists']['controls'][parent_index]['controls']['radios']['controls'][indx].patchValue(false)
+      }
+      console.log(indx,child_index)
+     });
+    
    this.checkValue()
   }
 
@@ -107,12 +120,37 @@ export class ItemListsComponent implements OnInit {
         })
      })
       let choices:any = [...this.selected_checks , ...this.selected_radios] // collect radio and check value in one array 
-      let product_selected_list_items_ids:any=this.convertArrayOfObjToStr(choices) // send to api 
-      console.log("product_selected_list_ids" ,product_selected_list_items_ids)
+      let selected_list_items_ids:any=this.convertArrayOfObjToStr(choices) // send to api 
+     // console.log("selected_list_items_ids" ,selected_list_items_ids)
       let lists = this.storedLists.map((x:any) =>  x.list ); //get list ids
       let simpleArray:any = lists.filter((element:any, i:any) => i === lists.indexOf(element)); // remove redundant from list ids
-      let product_selected_list_ids:any = simpleArray.join(','); // send to api 
-      console.log("product_selected_list_ids" ,product_selected_list_ids)
+      let selected_list_ids:any = simpleArray.join(','); // send to api 
+      // console.log("selected_list_ids" ,selected_list_ids)
+
+      if(choices.length!=0) { 
+        switch(this.type) {
+          case 'product': {
+            let form = {
+              product_selected_list_ids :selected_list_ids ,
+              product_selected_list_items_ids :selected_list_items_ids ,
+            }
+            console.log("form",form)
+            this.cart.setRefreshList(form)
+            break ;
+          }
+          case 'service':{
+            let form = {
+              service_selected_list_ids :selected_list_ids ,
+              service_selected_list_items_ids :selected_list_items_ids ,
+            }
+            console.log("form",form)
+            this.cart.setRefreshList(form)
+            break ;
+          }
+        }
+      }
+     
+     
     }
   }
 

@@ -56,9 +56,9 @@
                                         <div class="col-lg-10 col-md-9 col-12 px-0"> 
                                             
                                             <div class="radio">
-                                                <label>
-                                                    <input type="radio" class="input-radio" [name]="$any(parent_index)" [formControlName]="$any(parent_index)" [value]="detail_lists[parent_index].items[radio_child_index]?.id" (change)="radioValue(parent_index , radio_child_index)">
-                                                    <span class="span_radio item_name"> {{detail_lists[parent_index].items[radio_child_index]?.name_en}}</span> 
+                                                <label > <!--[for]="'radio-'+parent_index+'-'+radio_child_index"   [id]="'radio-'+parent_index+'-'+radio_child_index"-->
+                                                    <input type="radio" class="input-radio" [checked]="false" [name]="$any(radio_child_index)" [formControlName]="$any(radio_child_index)" [value]="detail_lists[parent_index].items[radio_child_index]?.id" (change)="radioValue(parent_index , radio_child_index)">
+                                                    <span class="span_radio item_name"> {{detail_lists[parent_index].items[radio_child_index]?.name_en}} {{detail_lists[parent_index].items[radio_child_index]?.id}}</span> 
                                                 </label>
                                             </div> 
                                         </div>

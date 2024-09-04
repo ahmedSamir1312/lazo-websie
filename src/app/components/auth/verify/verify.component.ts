@@ -37,7 +37,7 @@ export class VerifyComponent implements OnInit  {
 
   onOtpChange(event:any){
     this.otp= event.join("").toString()
-    console.log("onOtpChange",this.otp)
+    //console.log("onOtpChange",this.otp)
   }
 
   sendCode(){
@@ -47,7 +47,7 @@ export class VerifyComponent implements OnInit  {
     }
  
     this.service.sendOtp(send_form).subscribe((res:any)=>{
-      console.log("success" ,res)
+     // console.log("success" ,res)
       if(res.status==true){
         this.toastr.success(res.message ,'success');
         this.zone.run(() => { this.timeRemaining  =timer(0, 500).pipe(map((n:any) =>  (75- n) * 1000 ) ,takeUntil( this.onDestroy ),takeWhile((n: number) => n >= 0 ) )  })  
@@ -64,7 +64,7 @@ export class VerifyComponent implements OnInit  {
   } 
   
   confirmCode(){
-    console.log("otp",this.otp)
+   // console.log("otp",this.otp)
     let send_form:any ={
       phone: this.phone,
       confirm_code:this.otp ,
@@ -72,11 +72,11 @@ export class VerifyComponent implements OnInit  {
     }
   
     this.service.confirmOtp(send_form).subscribe((res:any)=>{
-      console.log("success" ,res)
+     // console.log("success" ,res)
       if(res.status==true){
         this.toastr.success(res.message ,'success');
         localStorage.removeItem("session_id")
-        this.router.navigate(['/'])
+        this.router.navigate(['/auth/login'], {queryParams: {phone:this.phone , allow:true}});  
       }
       else {
         this.toastr.error(res?.errors[0],'error');

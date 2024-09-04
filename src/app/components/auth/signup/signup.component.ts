@@ -25,6 +25,7 @@ export class SignupComponent implements OnInit {
   cities:any=[];
   phone: any='';
   session_id:any ;
+  
   constructor( private service:AuthService, private public_service:PublicService,private route:ActivatedRoute ,private router: Router  ,private formbuilder:FormBuilder  ,private toastr: ToastrService) { //,private service:AuthenticationService 
     this.route.queryParams.subscribe(params => {
       this.phone = params['phone']
@@ -48,8 +49,7 @@ export class SignupComponent implements OnInit {
 
     this.allCities();
   }
- 
-
+  
   onProfileChange(event:any) {
     this.uploded_img=[]
     if(event.target.files[0]?.size<=600000) {
@@ -91,12 +91,11 @@ export class SignupComponent implements OnInit {
       this.toastr.error("Image size must be less than 600KB" ,'error');
     }
   }
-
-   
+ 
   allCities() {
     this.public_service.allCities().subscribe((res:any)=>{
     this.cities=res['data']
-    console.log("cities",this.cities)
+   // console.log("cities",this.cities)
      if(this.cities.length!=0) {
       this.form.patchValue({
         city_id:this.cities[0]?.id
@@ -118,14 +117,13 @@ export class SignupComponent implements OnInit {
       this.router.navigate(['/auth/login'])
     }
   }
-  
-
+ 
   get f():any {return this.form.controls}
 
   submit(){
     this.submitted=true;
 
-    console.log("login",this.form.value , this.form.invalid)
+   // console.log("login",this.form.value , this.form.invalid)
 
     if(this.form.invalid){
       return ;
@@ -154,7 +152,7 @@ export class SignupComponent implements OnInit {
     }
 
     this.service.sendOtp(send_form).subscribe((res:any)=>{
-      console.log("success" ,res)
+     // console.log("success" ,res)
       if(res.status==true){
         this.toastr.success(res.message ,'success');
       }

@@ -1,4 +1,4 @@
-@if(items && type!='seller') { <!-- product or service -->
+@if(items && type!='seller') {  
     <section class="product"> 
         <div [routerLink]="['/',((type == 'products' || type == 'best_products') ? 'product' : 'service'),items?.id]" >  
             <div class="coverPhoto" [style.background-image]="'url('+items?.imagePath+')'" appMissingImage> </div>
@@ -32,7 +32,7 @@
             </div>
         </div>
         <div [ngClass]="{'px-2 pb-2':isMobile ,'pb-3 px-3':!isMobile}"> 
-            <button class="btn btn-danger w-100"> Add to cart </button> 
+            <button class="btn btn-danger w-100" (click)="prepareCartItem(items?.id,type)"> Add to cart </button> 
         </div>
     </section> 
 }

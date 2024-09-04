@@ -1,0 +1,40 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { BehaviorSubject, Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
+@Injectable({
+  providedIn: 'root'
+})
+export class CartService {
+  
+  constructor(private http:HttpClient) {}
+  private itemListRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
+  public getRefreshList(): Observable<any> { return this.itemListRefresh.asObservable()}  //recieve
+  public setRefreshList(value: any):void { this.itemListRefresh.next(value)} //send
+
+  addItemToCart(form:any){
+    const formData:any = new FormData()
+    for (const [key, value] of Object.entries(form)) {
+      if(value!=null) {
+        formData.append(key,`${value}`)
+      }
+    }
+    return this.http.post(`${environment.endpoint}/cart/create`,formData)
+  }
+
+  addToWishList(type:any,id:any){
+    const formData:any = new FormData()
+    switch (type) {
+      case 'product' : {
+        formData.append('product_id',id)
+        break; 
+      }
+      case 'service' : {
+        formData.append('service_id',id)
+        break; 
+      }
+    }
+    return this.http.post(`${environment.endpoint}/client/wishlist/toggle`,formData)
+  }
+
+}

@@ -16,9 +16,7 @@
   <div class="row info">
  
     <div class="col-xl-4 col-lg-5 col-md-6 col-12 pb-0 mt-3">  
-      <!-- @if(details?.images.length!=0) {    -->
-       <app-vertical-gallery [data]="details?.images"></app-vertical-gallery> 
-      <!-- } -->
+      <app-vertical-gallery [data]="{images:details?.images , wishlist:details?.in_wishlist}"></app-vertical-gallery> 
     </div> 
      
     <div class="col-xl-8 col-lg-7 col-md-6 col-12 mt-3">  
@@ -206,7 +204,7 @@
           </div>
            
           <div class="col-12"> 
-            <item-lists [data]="details?.lists"></item-lists>  <!-- [data]="details?.lists"-->
+            <item-lists [data]="details?.lists"></item-lists>  
           </div>
          
         </div>

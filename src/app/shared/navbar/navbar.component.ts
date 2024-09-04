@@ -3,31 +3,38 @@ import { CommonModule } from "@angular/common";
 import { HttpClientModule } from "@angular/common/http";
 import { Component, OnInit  ,  HostListener, ViewEncapsulation } from "@angular/core";
 import { FormsModule } from "@angular/forms";
- 
- 
-import { Router, RouterModule } from "@angular/router";
+import { MatButtonModule } from "@angular/material/button";
+import { MatMenuModule } from "@angular/material/menu";
+import { RouterModule } from "@angular/router";
+import { AuthService } from "../../services/auth.service";
  
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [  FormsModule, HttpClientModule ,RouterModule ,CommonModule ], 
+  imports: [  FormsModule, HttpClientModule ,RouterModule ,CommonModule , MatButtonModule, MatMenuModule], 
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
   encapsulation: ViewEncapsulation.None
-})
+})   
 export class NavbarComponent implements OnInit {
- 
-
+ cartToggle:boolean=true ;
+ pofileToggle:boolean=true ;
+ bellToggle:boolean=true ;
+ accountTogggle:boolean=false; 
   navbarOpen = false;
   public clicked = false;
   _el: any;
   user: any;
+
   toggleNavbar() {
-  this.navbarOpen = !this.navbarOpen;
+   this.navbarOpen = !this.navbarOpen;
   }
-  constructor(
-  private router: Router,
-  ) {}
+  constructor( private auth:AuthService) { 
+    this.auth.currentUser.subscribe((currentUserSubject:any) => {
+      this.user = currentUserSubject ; 
+      console.log("currentUserSubject",this.user)
+    })
+  }
  
   ngOnInit() {}
   onClick(event:any): void {
@@ -37,9 +44,9 @@ export class NavbarComponent implements OnInit {
   }
   @HostListener('document:click', ['event'])
   private clickedOutside(event:any): void {
-  if (this.clicked) {
-  this._el.nativeElement.querySelector('.dropdown-menu').classList.toggle('show');
-  }
+    if (this.clicked) {
+      this._el.nativeElement.querySelector('.dropdown-menu').classList.toggle('show');
+    }
   }
 
  

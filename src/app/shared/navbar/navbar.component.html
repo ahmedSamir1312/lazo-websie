@@ -21,15 +21,84 @@
 
         <div class="justify-content-end navbar-collapse collapse nav-content order-3 order-md-3" [ngClass]="{'show':navbarOpen}">
             <ul class="ml-auto nav navbar-nav align-self-center">
-                    
-                <li class="nav-item  ">
-                    <a class="nav-link" href="#">  
-                        <img src="assets/icons/cart.svg" alt="logo" height="40px"> <span class="text-danger"> </span>
+                @if(user) {  
+                    <li class="nav-item  m-2"> 
+                        <a class="nav-link" href="#"  (click)="bellToggle=!bellToggle ; cartToggle=true ; pofileToggle=true " [ngClass]="{'default':bellToggle  , 'active':!bellToggle}">  
+                            <img src="assets/icons/bell.svg" alt="bell" height="22px"  width="22px">  
+                        </a>
+                    </li>
+                }
+
+                <li class="nav-item  m-2">
+                    <a class="nav-link" href="#"  (click)="cartToggle=!cartToggle ; bellToggle=true ; pofileToggle=true" [ngClass]="{'default':cartToggle  , 'active':!cartToggle}">  
+                        <img src="assets/icons/cart.svg" alt="cart" height="22px"  width="22px">  
                     </a>
                 </li>
-                <li class="nav-item my-auto">
-                    <a class="btn btn-danger" role="button" [routerLink]="['auth/login']"> Login </a>
+
+                @if(user) {
+                    <li class="nav-item m-2">
+                        <a class="nav-link" href="#"  (click)="pofileToggle=!pofileToggle ; bellToggle=true ; cartToggle=true" [ngClass]="{'default':pofileToggle  , 'active':!pofileToggle}">  
+                            <img src="assets/icons/profile.svg" alt="profile" height="22px"  width="22px">  
+                        </a>
+                    </li>
+                }
+               
+                @if(user) {
+                <li class="nav-item my-auto"> <!--accountTogggle-->
+                    <button mat-button [matMenuTriggerFor]="accountMenu" class="account" (click)="accountTogggle=!accountTogggle" >  Account <img src="../../../assets/menu/down_arrow.svg"> </button> <!--[ngClass]="{'account_img rotate':accountTogggle ,'account_img' :!accountTogggle}"-->
+                    <mat-menu #accountMenu="matMenu"  >
+                       <button class="btn btn-danger p-3" mat-menu-item (click)="$event.stopPropagation()">  
+                            <ul class="list-unstyled account_list"> 
+                                <li>  
+                                    <a class="d-flex"> 
+                                        <img class="mx-2" src="../../../assets/menu/balance.svg"> 
+                                         <div> 
+                                           <span>Wallet Balance </span>  
+                                           <h2 class="mb-0">SAR {{user?.client?.balance}}</h2>
+                                         </div>
+                                    </a> 
+                                </li>
+                                <li>  
+                                   <a> <img class="ms-2 me-1" src="../../../assets/menu/profile.svg">  Profile </a> 
+                                </li>
+                                <li> 
+                                   <a> <img class="ms-2 me-1" src="../../../assets/menu/orders.svg">  Orders </a>
+                                </li> 
+                                <li>  
+                                    <a> <img class="ms-2 me-1" src="../../../assets/menu/heart.svg">  Wishlist </a>
+                                </li>    
+                                <li> 
+                                    <a> <img class="ms-2 me-1" src="../../../assets/menu/lang.svg">  Language </a> 
+                                    <span class="lang text-danger float-end mx-1"> English</span>
+                                </li>   
+                                <li> 
+                                    <a> <img class="ms-2 me-1" src="../../../assets/menu/contact.svg">  Contact Us </a>
+                                </li>   
+                                <li>  
+                                    <a> <img class="ms-2 me-1" src="../../../assets/menu/faq.svg">  FAQ </a>
+                                </li>     
+                                <li> 
+                                    <a> <img class="ms-2 me-1" src="../../../assets/menu/terms.svg">  Terms & Conditions </a>
+                                </li>     
+                                <li>  
+                                    <a> <img class="ms-2 me-1" src="../../../assets/menu/privacy.svg">  Privacy & Policy </a>
+                                </li>     
+                                <li>  
+                                    <a class="text-danger"> <img class="ms-2 me-1" src="../../../assets/menu/signup.svg"> Sign out </a> 
+                                </li>     
+                            </ul> 
+                        </button>
+                    </mat-menu>
                 </li>
+                }
+                @else {
+                    <li class="nav-item my-auto">
+                        <a class="btn btn-danger" role="button" [routerLink]="['auth/login']"> Login </a>
+                    </li>
+                }
+                
+
+                
             </ul>
         </div>
     </div>
