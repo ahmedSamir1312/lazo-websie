@@ -1,11 +1,14 @@
 @if(items && type!='seller') {  
     <section class="product"> 
-        <div [routerLink]="['/',((type == 'products' || type == 'best_products') ? 'product' : 'service'),items?.id]" >  
+        <div >  
             <div class="coverPhoto" [style.background-image]="'url('+items?.imagePath+')'" appMissingImage> </div>
+            <div class="overlay" (click)="addToWishList()"> 
+              <div > <img src="assets/shared/{{items?.in_wishlist?'in_wishlist':'not_in_wishlist'}}.svg" > </div>   
+            </div>
             <!-- <img class="coverImg" [src]="items?.imagePath"  alt="no imagePath"  appMissingImage style="border-top-right-radius:10px ; border-top-left-radius:10px ; max-height: 180px !important">   -->
             <div [ngClass]="{'px-2 pb-2':isMobile,'pb-3 px-3':!isMobile}">  
             
-                <div class="details mt-2">
+                <div class="details mt-2"  [routerLink]="['/',((type == 'products' || type == 'best_products') ? 'product' : 'service'),items?.id]" >
 
                     <h2 class="mb-2 name"> {{items?.name |titlecase}}</h2>
                     <!-- <h2 class="one-line mb-0">

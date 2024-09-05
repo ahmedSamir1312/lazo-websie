@@ -1,0 +1,115 @@
+import { CommonModule } from '@angular/common';
+import { Component, OnInit, TemplateRef } from '@angular/core';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AuthService } from '../../../services/auth.service';
+import { ToastrService } from 'ngx-toastr';
+import { environment } from '../../../../environments/environment';
+import { PublicService } from '../../../services/public.service';
+import { NgSelectModule } from '@ng-select/ng-select';
+import { Router, RouterModule } from '@angular/router';
+import { ProfileService } from '../../../services/profile.service';
+
+@Component({
+  selector: 'app-profile-edit',
+  standalone: true,
+  imports: [CommonModule , FormsModule , ReactiveFormsModule , NgSelectModule , RouterModule ],
+  templateUrl: './profile-edit.component.html',
+  styleUrl: './profile-edit.component.scss'
+})
+export class ProfileEditComponent implements OnInit{
+ 
+  public uploded_img:any=[]
+  public images:any[] = [];
+ 
+  public cities:any=[];
+  public details:any ;
+  public form!:FormGroup ;
+  
+ 
+  constructor( private formBuilder:FormBuilder  ,  private service:ProfileService , private public_service:PublicService, private toastr:ToastrService , private router:Router ) {
+    this.form = this.formBuilder.group({ 
+      image:[null,Validators.required],
+      name:[null,Validators.required],
+      email:[null,Validators.required],
+      city_id:[null,Validators.required],
+    }) 
+  }
+
+  ngOnInit(): void {
+    this.allCities();
+    this.profileDetails();
+  }
+
+  allCities() {
+    this.public_service.allCities().subscribe((res:any)=>{
+      this.cities=res['data']
+    })
+  }
+
+  saveProfile() {
+    this.service.editProfile(this.form.value).subscribe((res:any)=>{
+      if(res?.status) {
+        this.toastr.success(res?.message ,'success');
+        this.router.navigate(['/profile'])
+      }
+      else {
+        this.toastr.error(res?.errors[0],'error');
+      }
+    },(err:any)=>{
+      this.toastr.error(err?.error?.errors[0],'error'); 
+    })
+  }
+
+  profileDetails() {
+    this.service.profile().subscribe((res:any)=>{
+      this.details=res?.data;
+      console.log(this.details)
+      this.images.push(this.details?.imagePath)
+      this.form.patchValue({
+        image: this.details?.imagePath,
+        name: this.details?.name ,
+        email: this.details?.email ,
+        city_id:  this.details?.city?.id , 
+      })
+    })
+  }
+ 
+  onProfileChange(event:any) {
+   
+    if(event.target.files[0]?.size<=600000) {
+      this.uploded_img=[]
+      this.uploded_img.push(event.target.files[0])
+      if (event.target.files && event.target.files[0]) {
+        var filesAmount = event.target.files.length;
+        for (let i = 0; i < filesAmount; i++) {
+          var reader = new FileReader();
+         reader.onload = (event:any) => {
+            this.images.push(event.target.result);
+          }
+          reader.readAsDataURL(event.target.files[i]);
+        }
+        console.log("images",this.images)
+      }
+      
+      this.public_service.uploadFiles(this.uploded_img).subscribe((res:any)=>{
+     
+        if(res.status==true) {
+          this.toastr.success(res.message ,'success');
+          this.form.patchValue({
+            image:res['data'][0]
+          })
+        }
+        else {
+          this.toastr.error(res?.errors[0],'error');
+        }
+      },
+      (err:any)=>{
+      
+        this.toastr.error(err.error.errors[0],'error')
+      })
+    } else {
+      this.toastr.error("Image size must be less than 600KB" ,'error');
+    }
+  }
+ 
+}

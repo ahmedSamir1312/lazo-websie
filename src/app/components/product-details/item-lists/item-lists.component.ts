@@ -93,9 +93,10 @@ export class ItemListsComponent implements OnInit {
     // console.log("elem",this.f['lists']['controls'][parent_index]['controls']['radios']['controls'])
     this.checkValue()
   }
- public choices:any = [] 
-  storedLists:any=[]
-  selected_checks:any=[]
+
+  public choices:any = [] 
+  public storedLists:any=[]
+  public selected_checks:any=[]
   checkValue() {
     this.selected_checks=[]
     this.selected_radios = [];
@@ -112,37 +113,41 @@ export class ItemListsComponent implements OnInit {
             this.selected_radios.push({list:this.detail_lists[i]?.id,items:this.detail_lists[i]?.items[e]?.id})
           }
         })
-     })
+      })
       this.choices = [...this.selected_checks , ...this.selected_radios] // collect radio and check value in one array 
-      let selected_list_items_ids:any=this.convertArrayOfObjToStr(this.choices) // send to api 
-     // console.log("selected_list_items_ids" ,selected_list_items_ids)
-      let lists = this.storedLists.map((x:any) =>  x.list ); //get list ids
-      let simpleArray:any = lists.filter((element:any, i:any) => i === lists.indexOf(element)); // remove redundant from list ids
-      let selected_list_ids:any = simpleArray.join(','); // send to api 
-      // console.log("selected_list_ids" ,selected_list_ids)
+      let form:any ;
+      if(this.choices.length!=0) {
+        let selected_list_items_ids:any=this.convertArrayOfObjToStr(this.choices) // send to api 
+        let lists = this.storedLists.map((x:any) =>  x.list ); //get list ids
+        let simpleArray:any = lists.filter((element:any, i:any) => i === lists.indexOf(element)); // remove redundant from list ids
+        let selected_list_ids:any = simpleArray.join(','); // send to api 
 
-      if(this.choices.length!=0) { 
         switch(this.type) {
           case 'product': {
-            let form = {
-              product_selected_list_ids :selected_list_ids ,
-              product_selected_list_items_ids :selected_list_items_ids ,
-            }
-            console.log("form",form)
-            this.cart.setRefreshList(form)
-            break ;
+            form = {
+               product_selected_list_ids :selected_list_ids ,
+               product_selected_list_items_ids :selected_list_items_ids ,
+             }
+            
+             this.cart.setRefreshList(form)
+             break ;
           }
           case 'service':{
-            let form = {
-              service_selected_list_ids :selected_list_ids ,
-              service_selected_list_items_ids :selected_list_items_ids ,
-            }
-            console.log("form",form)
-            this.cart.setRefreshList(form)
-            break ;
+             form = {
+               service_selected_list_ids :selected_list_ids ,
+               service_selected_list_items_ids :selected_list_items_ids ,
+             }
+             
+             this.cart.setRefreshList(form)
+             break ;
           }
         }
       }
+      else {
+        form = {}
+        this.cart.setRefreshList(null)
+      }
+     
     }
   }
 
@@ -189,7 +194,6 @@ export class ItemListsComponent implements OnInit {
      this.f['lists']['controls'][parent_index]['controls']['radios']['controls'][indx].patchValue(false)
     });
    this.checkValue();
-   this.cart.setRefreshList(null)
   } 
 }
 

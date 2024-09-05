@@ -45,7 +45,7 @@ export class VerticalGalleryComponent  implements OnInit{
   productImages:any=[]
  
   constructor(private route:ActivatedRoute , private cart:CartService , private toastr:ToastrService ,private service:DetailsService ) {
-   console.log("route",this.type,this.id)
+  // console.log("route",this.type,this.id)
    this.cart.getRefreshList().subscribe((res:any)=>{
     this.list_form=res
    
@@ -55,8 +55,6 @@ export class VerticalGalleryComponent  implements OnInit{
   ngOnInit(): void {
     this.productImages=this.data?.images
     this.addedWishlist=this.data?.wishlist
-
-    console.log("listttttt",this.addedWishlist)
   }
   
   changeimage(image: any){
@@ -102,20 +100,20 @@ export class VerticalGalleryComponent  implements OnInit{
         if(res?.data?.session_id){
           localStorage.setItem("session_id",res?.data?.session_id) 
         }
-        this.toastr.success(res.message ,'success');
+        this.toastr.success(res?.message ,'success');
       }
       else {
         this.toastr.error(res?.errors[0],'error');
       }
      },(err:any)=>{
-      this.toastr.error(err.error.errors[0],'error');
+      this.toastr.error(err?.error?.errors[0],'error');
     })
   }
 
   addToWishList() {
     this.cart.addToWishList(this.type,this.id).subscribe((res:any)=>{
       if(res?.status) {
-        this.toastr.success(res.message ,'success');
+        this.toastr.success(res?.message ,'success');
          switch (this.type) {
           case 'product' : {
             this.service.productDetails(this.id).subscribe((res:any)=>{
@@ -135,7 +133,11 @@ export class VerticalGalleryComponent  implements OnInit{
         this.toastr.error(res?.errors[0],'error');
       }
     },(err:any)=>{
-      this.toastr.error(err.error.errors[0],'error');
+      if(err?.error?.errors) {
+        this.toastr.error(err?.error?.errors[0],'error'); 
+      }else {
+        this.toastr.error(err?.error?.message,'error');  
+      }
     })
   }
 }

@@ -15,17 +15,30 @@
       border-radius: 50%;
    }
 
-   .nav-link.default {
-      background-color:#FDE9EB;
-   
-   }
-
-   .nav-link.active {
-      background-color: #dc3545;
-      img {
-         filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(5107%) hue-rotate(130deg) brightness(133%) contrast(120%);
+   .nav-link  {
+      .icons {
+         border-radius: 50%;
+         height: 40px;
+         width: 40px;
+         text-align: center;
+         img {
+            position: relative;
+            top: 20%;
+         }
+      }
+      
+      .icons.default {
+         background-color:#FDE9EB;
+      }
+     
+      .icons.active {
+         background-color: #dc3545;
+         img {
+            filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(5107%) hue-rotate(130deg) brightness(133%) contrast(120%);
+         }
       }
    }
+ 
 
    ul.account_list {
       li {
@@ -84,3 +97,16 @@
       }
      
    }
+
+
+   .icons_menu.nav.navbar-nav {
+      @media (max-width:425px) { 
+         justify-content: start !important;
+         width: auto  !important;
+         gap: 20px !important;
+         display: inline-flex  !important;
+         flex-direction: revert  !important;
+      }
+   }
+   
+ 

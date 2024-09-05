@@ -70,8 +70,7 @@ export class ProductDetailsComponent implements OnInit {
     },
   } 
  }
- 
- 
+  
   constructor(private route:ActivatedRoute , private router:Router , private filter_service:FilterService ){ 
    this.route.data.subscribe((res:any)=>{ 
       this.details= res?.data?.a?.data;

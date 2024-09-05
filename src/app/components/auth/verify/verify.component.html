@@ -1,14 +1,15 @@
 
-<section class="space_right " >
+<section class=" "  [ngClass]="{'space_right':!verify_profile , 'space_right_profile': verify_profile}" >
     <!-- <ngx-otp-input [options]="otpOptions"></ngx-otp-input>        -->
+     @if(!verify_profile) { 
      <div class="back my-5">
         <a [routerLink]="['/auth/login']"> 
             <img src="../../../../assets/icons/back.png" height="20px" width="auto" alt="back icon">
             <span class="mx-2">Back To Log in   </span>
         </a>
     </div>
-  
-    <div class="space_right">
+    }
+    <div class=" " [ngClass]="{'space_right':!verify_profile , 'space_right_profile': verify_profile}">
         <div class="text-center my-3" >
           <h1 class="text-default fw-bold mb-3"> Verification Code</h1>
           <p class="text-muted mb-2">Please enter the verification code you received from</p>

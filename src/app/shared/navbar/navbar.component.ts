@@ -15,39 +15,50 @@ import { AuthService } from "../../services/auth.service";
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
   encapsulation: ViewEncapsulation.None
-})   
+}) 
+  
 export class NavbarComponent implements OnInit {
- cartToggle:boolean=true ;
- pofileToggle:boolean=true ;
- bellToggle:boolean=true ;
- accountTogggle:boolean=false; 
+
+  cartToggle:boolean=true ;
+  pofileToggle:boolean=true ;
+  bellToggle:boolean=true ;
+  accountTogggle:boolean=true; 
   navbarOpen = false;
   public clicked = false;
   _el: any;
-  user: any;
+  user:any ={};
 
   toggleNavbar() {
    this.navbarOpen = !this.navbarOpen;
   }
+
   constructor( private auth:AuthService) { 
     this.auth.currentUser.subscribe((currentUserSubject:any) => {
       this.user = currentUserSubject ; 
-      console.log("currentUserSubject",this.user)
     })
   }
  
   ngOnInit() {}
+
   onClick(event:any): void {
-  event.preventDefault();
-  event.stopPropagation();
-  this.clicked = true;
+    event.preventDefault();
+    event.stopPropagation();
+    this.clicked = true;
+  }
+
+  Logout() {
+   // console.log("logout");
+    this.user={}
+    localStorage.removeItem("current_admin") ;
+    localStorage.removeItem("token") ;
   }
   @HostListener('document:click', ['event'])
+  
   private clickedOutside(event:any): void {
     if (this.clicked) {
       this._el.nativeElement.querySelector('.dropdown-menu').classList.toggle('show');
     }
   }
 
- 
+  
 }

@@ -1,10 +1,11 @@
-import { Component, OnInit , inject, NgZone  } from '@angular/core';
+import { Component, OnInit , inject, NgZone, input, Input, Output, EventEmitter  } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { NgxOtpInputComponent, NgxOtpInputComponentOptions } from 'ngx-otp-input';
 import { CommonModule } from '@angular/common';
-import { map, Observable, Subject, takeUntil, takeWhile, timer } from 'rxjs';
+import { map, Subject, takeUntil, takeWhile, timer } from 'rxjs';
 import { AuthService } from '../../../services/auth.service';
+ 
 //import { interval, map, Subscription, take, timer } from 'rxjs';
  
 
@@ -22,13 +23,21 @@ export class VerifyComponent implements OnInit  {
 
   public onDestroy = new Subject<any>();
   timeRemaining :any;
-  
+  @Input('data') data:any; 
+  @Output() verify = new EventEmitter<any>();
+ 
+  verify_profile:boolean=false;
   constructor(private zone:NgZone ,private service: AuthService, private router:Router,private route:ActivatedRoute  ,private toastr: ToastrService  ) {  
     this.zone.run(() => { this.timeRemaining  =timer(0, 500).pipe(map((n )=> (150 - n) * 500 ) ,takeUntil(this.onDestroy), takeWhile((n: number) =>n>= 0)) })  
   } 
 
   ngOnInit(): void {
   //  Aos.init()  
+    if(this.data) {
+      console.log( 'verify')
+      this.verify_profile=true;
+      this.phone=this.data?.phone
+    }
   }    
  
   ngOnDestroy() {
@@ -75,8 +84,12 @@ export class VerifyComponent implements OnInit  {
      // console.log("success" ,res)
       if(res.status==true){
         this.toastr.success(res.message ,'success');
-        localStorage.removeItem("session_id")
-        this.router.navigate(['/auth/login'], {queryParams: {phone:this.phone , allow:true}});  
+        if(!this.verify_profile) {
+            localStorage.removeItem("session_id")
+            this.router.navigate(['/auth/login'], {queryParams: {phone:this.phone , allow:true}});  
+         }else {
+          this.verify.emit(res?.status);
+         }
       }
       else {
         this.toastr.error(res?.errors[0],'error');

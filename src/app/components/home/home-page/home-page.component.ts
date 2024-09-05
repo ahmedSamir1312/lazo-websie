@@ -127,29 +127,22 @@ export class HomePageComponent implements OnInit{
   service_arr:any=[];
 
   constructor(private public_service:PublicService  , public element:ElementRef , private router:Router,private viewPortScroller:ViewportScroller) { 
-    // this.router.events.subscribe((e:any) => {  
-    //   this.viewPortScroller.scrollToPosition([0, 0]);
-    // }); 
+   this.public_service.getPublicHomeRefresh().subscribe((res)=>{
+      if(res==true) {
+        this.topHomeData() ;
+      }
+    })
   }
 
   ngOnInit(): void {
-
+    this.topHomeData() ;
    this.homeBanners();
-   this.topSeller();
-   this.topProducts();
-   this.topServices();
-  
-  }
-  
-  // ngAfterViewInit(){
-  // //   const script = this.renderer.createElement('script');
-  // //   script.src = 'assets/scripts/overflow_animation.js';
-  // //   // script.onload = () => {
-  // //   //   console.log('script loaded');
-  // //   // };
-  // //  this.renderer.appendChild(this.element.nativeElement, script);
+  //  this.topSeller();
+  //  this.topProducts();
+  //  this.topServices();
  
-  // } 
+  }
+ 
 
   homeBanners(){
     this.public_service.homeBanners.pipe(map((response:any)=>response)).subscribe((banners:any)=>{
@@ -157,26 +150,35 @@ export class HomePageComponent implements OnInit{
     //  console.log("homeBanners",this.banners_arr)
     })
   }
+
+  topHomeData() {
+    this.public_service.Home().subscribe((res:any)=>{
+      console.log("Home Top", res['data'])
+      this.product_arr= res['data']?.top_rated_products
+      this.service_arr=res['data']?.top_rated_services
+      this.seller_arr=res['data']?.top_rated_providers
+    })
+  }
   
-  topProducts(){
-    this.public_service.homeTopRatedProducts.pipe(map((response:any)=>response)).subscribe((products:any)=>{
-      this.product_arr=products;
-    //  console.log("homeTopRatedProducts",this.product_arr)
-    })
-  }
+  // topProducts(){
+  //   this.public_service.homeTopRatedProducts.pipe(map((response:any)=>response)).subscribe((products:any)=>{
+  //     this.product_arr=products;
+  //   //  console.log("homeTopRatedProducts",this.product_arr)
+  //   })
+  // }
 
-  topServices(){
-    this.public_service.homeTopRatedServices.pipe(map((response:any)=>response)).subscribe((services:any)=>{
-      this.service_arr=services;
-     // console.log("homeTopRatedServices",this.service_arr)
-    })
-  }
+  // topServices(){
+  //   this.public_service.homeTopRatedServices.pipe(map((response:any)=>response)).subscribe((services:any)=>{
+  //     this.service_arr=services;
+  //    // console.log("homeTopRatedServices",this.service_arr)
+  //   })
+  // }
 
-  topSeller(){
-    this.public_service.homeTopRatedProviders.pipe(map((response:any)=>response)).subscribe((sellers:any)=>{
-      this.seller_arr=sellers;
-     // console.log("homeTopRatedProviders",this.seller_arr)
-    })
-  }
+  // topSeller(){
+  //   this.public_service.homeTopRatedProviders.pipe(map((response:any)=>response)).subscribe((sellers:any)=>{
+  //     this.seller_arr=sellers;
+  //    // console.log("homeTopRatedProviders",this.seller_arr)
+  //   })
+  // }
 }
 

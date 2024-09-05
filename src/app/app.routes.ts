@@ -13,6 +13,8 @@ import { VerifyComponent } from './components/auth/verify/verify.component';
 import { productDetailsResolver } from './resolvers/product-details.resolver';
 import { SellerDetailsComponent } from './components/store-details/seller-details/seller-details.component';
 import { sellerDetailsResolver } from './resolvers/seller-details.resolver';
+import { ProfileComponent } from './components/profile/profile/profile.component';
+import { ProfileEditComponent } from './components/profile/profile-edit/profile-edit.component';
  
  
 export const routes: Routes = [
@@ -27,12 +29,14 @@ export const routes: Routes = [
   } ,
   {
       path:'', 
-      component:AppLayoutComponent ,
+      component:AppLayoutComponent,
       children:[
         { path:'', component: HomePageComponent },
         { path:'filter', component: FilterPageComponent },
         { path:':type/:id', component: ProductDetailsComponent , resolve: { data: productDetailsResolver } },
         { path:'store/:type/:id', component: SellerDetailsComponent ,resolve :{data:sellerDetailsResolver}},
+        { path:'profile', component: ProfileComponent },
+        { path:'profile-edit', component: ProfileEditComponent },
          
       ]
   }  

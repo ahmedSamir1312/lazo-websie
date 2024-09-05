@@ -1,0 +1,55 @@
+ 
+<div class="row justify-content-between"> 
+    <div class="col-auto align-self-center mt-3 mb-4"> 
+        <h1 class="fw-bold mb-0"> 
+            <a [routerLink]="['/profile']"> 
+              <img src="assets/icons/Arrow_Left.svg">  
+               Edit Profile 
+            </a>
+        </h1>
+    </div>
+
+    <div class="col-auto align-self-center mt-3 mb-4"> 
+        <button class="btn btn-danger" style="padding: 10px 40px !important" (click)="saveProfile()"> Save </button> 
+    </div>
+</div>
+ 
+<form [formGroup]="form" class="profile">    
+    <div class="row">
+        <div class="col-12  my-4">  
+            <div class="m-auto" id="photo_parent">
+                @if(images.length!=0) {
+                    <img [src]="images[images.length-1]" height="100%" width="100%"/> 
+                }
+                @else {
+                    <img src="assets/shared/profile_placeholder.svg" height="100%" width="100%"/> 
+                }
+                
+                <label id="photo_child"  for="profile_photo">  
+                    <img src="assets/shared/layout.svg"/> 
+                    <input id="profile_photo" type="file" class="custom-file-upload" multiple="" (change)="onProfileChange($event)"> 
+                </label>
+            </div> 
+        </div>
+        
+        <div class="form-group col-md-6 col-12 mb-3">
+            <label for="name" class="m-1 text-dark"> Full Name </label>
+            <input autocomplete="off" type="text" id="name" class="form-control" placeholder="Full Name" formControlName="name"/>
+        </div>
+        
+        <div class="form-group col-md-6 col-12 mb-3">
+            <label for="email" class="m-1 text-dark">Email Address</label>
+            <input autocomplete="off" type="text" id="email" class="form-control" placeholder="Email Address" formControlName="email"/>
+        </div>
+
+        <div class="col-md-6 col-12 form-group ">
+            <label for="city_id" class="m-1 text-dark"> City </label>
+            <ng-select  class="mt-1" placeholder="Choose City"  formControlName="city_id"  [multiple]="false">
+                @for(city of cities ; track city){  
+                    <ng-option [value]="city?.id"> {{city?.name}} </ng-option>
+                }
+            </ng-select>
+        </div>
+    </div>
+</form>
+ 

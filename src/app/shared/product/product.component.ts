@@ -6,6 +6,7 @@ import {  Router, RouterModule } from '@angular/router';
 import { HttpClientModule } from '@angular/common/http';
 import { CartService } from '../../services/cart.service';
 import { ToastrService } from 'ngx-toastr';
+import { PublicService } from '../../services/public.service';
  
 @Component({
   selector: 'app-product',
@@ -20,7 +21,7 @@ export class ProductComponent implements OnInit{
   @Input('data') data:any;
   items:any=[];
   type:any='';
-  constructor(private observer:BreakpointObserver , public router:Router , private cart:CartService , private toastr:ToastrService) {
+  constructor(private observer:BreakpointObserver , public router:Router , private cart:CartService  , public service:PublicService, private toastr:ToastrService) {
     this.observer.observe(['(max-width:500px)']).subscribe((screenSizes: any) => {  
       if (screenSizes.matches) {
         this.isMobile = true;
@@ -73,17 +74,50 @@ export class ProductComponent implements OnInit{
           localStorage.setItem("session_id",res?.data?.session_id) 
         }
        
-        this.toastr.success(res.message ,'success');
+        this.toastr.success(res?.message ,'success');
       }
       else {
         this.toastr.error(res?.errors[0],'error');
       }
       console.log("res",res)
     },(err:any)=>{
-      this.toastr.error(err.error.errors[0],'error');
+      this.toastr.error(err?.error?.errors[0],'error');
     })
- }
+  }
   
+  addToWishList() {
+   let sent_type:any ;
+    console.log(this.type)
+     switch (this.type) {
+      case 'products' :
+      case 'best_products' : {
+        sent_type = 'product';
+        break; 
+      }
+      case 'services' : 
+      case 'best_services' :{
+        sent_type = 'service'
+        break; 
+      }
+    }
+ 
+    this.cart.addToWishList(sent_type,this.items?.id).subscribe((res:any)=>{
+      if(res?.status) {
+        this.toastr.success(res?.message ,'success');
+         this.service.setPublicHomeRefresh(true)
+      }
+      else {
+        this.toastr.error(res?.errors[0],'error');
+      }
+    },(err:any)=>{
+      if(err?.error?.errors) {
+        this.toastr.error(err?.error?.errors[0],'error'); 
+      }else {
+        this.toastr.error(err?.error?.message,'error');  
+      }
+      
+    })
+  }
 
 
 }
