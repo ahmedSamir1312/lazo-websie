@@ -1,6 +1,6 @@
 import { Component, ElementRef,  OnInit, ViewChild } from '@angular/core';
 import { CommonModule, LocationStrategy } from '@angular/common';
-import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router, RouterModule } from '@angular/router';
 import { HttpClientModule } from '@angular/common/http';
 import { CollapseModule } from 'ngx-bootstrap/collapse';
 import { MatMenuModule } from '@angular/material/menu';
@@ -114,6 +114,18 @@ export class TopbarFilterComponent implements OnInit {
         this.searchText='';
       }
     })
+
+    this.router.events.subscribe((event:any) => {  
+      if((event instanceof NavigationEnd)) { // && (event.url!='/auth/login')
+      //  console.log("event",event.url)  
+        if(event.url=='/') {
+          this.searchSelect='products';
+        }
+        else {
+          return ;
+        }
+      } 
+    });
   }
 
   ngOnInit(): void {
@@ -180,6 +192,7 @@ export class TopbarFilterComponent implements OnInit {
       val.toLowerCase().includes(value)
     })
    
+    console.log("valuevaluevaluevaluevaluevalue",value.length)
     if(value==" ") {
       // this.showResults=false;
       this.searchText=''

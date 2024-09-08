@@ -19,8 +19,9 @@ import { AuthService } from '../../../services/auth.service';
 export class VerifyComponent implements OnInit  {
   public otpOptions: NgxOtpInputComponentOptions ={otpLength	:4 ,autoFocus :true ,showBlinkingCursor:false  }
   public phone:any =  this.route.snapshot.params['phone']
+  public from:any =  this.route.snapshot.params['from']
   public otp: any='';
-
+  session_id:any;
   public onDestroy = new Subject<any>();
   timeRemaining :any;
   @Input('data') data:any; 
@@ -28,6 +29,7 @@ export class VerifyComponent implements OnInit  {
  
   verify_profile:boolean=false;
   constructor(private zone:NgZone ,private service: AuthService, private router:Router,private route:ActivatedRoute  ,private toastr: ToastrService  ) {  
+    this.session_id =  localStorage.getItem("session_id")  || null
     this.zone.run(() => { this.timeRemaining  =timer(0, 500).pipe(map((n )=> (150 - n) * 500 ) ,takeUntil(this.onDestroy), takeWhile((n: number) =>n>= 0)) })  
   } 
 
@@ -83,11 +85,17 @@ export class VerifyComponent implements OnInit  {
     this.service.confirmOtp(send_form).subscribe((res:any)=>{
      // console.log("success" ,res)
       if(res.status==true){
-        this.toastr.success(res.message ,'success');
+      //  this.toastr.success(res.message ,'success');
         if(!this.verify_profile) {
             localStorage.removeItem("session_id")
-            this.router.navigate(['/auth/login'], {queryParams: {phone:this.phone , allow:true}});  
-         }else {
+            if(this.from == 'login') {
+              this.login();
+            } 
+            else {
+              this.signup();
+            }
+         }
+         else {
           this.verify.emit(res?.status);
          }
       }
@@ -96,9 +104,64 @@ export class VerifyComponent implements OnInit  {
       }
     },
     (err:any)=>{
-      this.toastr.error(err.error.errors[0],'error')
+      this.toastr.error(err?.error?.errors[0],'error')
     })
   }
+
+
+  login() {
+
+    let form = {
+      phone:this.phone,
+      session_id:this.session_id ? this.session_id : null
+    }
+
+    this.service.login(form).subscribe((res:any)=>{
+      if(res?.status) {
+        this.toastr.success(res?.message ,'success');
+        localStorage.setItem("token",res?.data?.access_token) 
+        localStorage.setItem("current_admin",JSON.stringify(res?.data)) 
+        // localStorage.removeItem("session_id") 
+        this.router.navigate(['/'])
+      }
+      else {
+        this.toastr.error(res?.errors[0],'error');
+      }
+    },
+    (err:any)=>{
+      this.toastr.error(err?.error?.errors[0],'error')
+    })
+ 
+  }
+
+
+  signup() { 
+    let signupForm:any =JSON.parse(sessionStorage.getItem('signup_form')|| '{}')
+    let form = {
+      ...signupForm,
+      session_id:this.session_id ? this.session_id : null
+    }
+
+    this.service.signup(form).subscribe((res:any)=>{
+
+      if(res?.status) {
+        this.toastr.success(res?.message ,'success');
+        localStorage.setItem("token",res?.data?.access_token) 
+        localStorage.setItem("current_admin",JSON.stringify(res?.data)) 
+        sessionStorage.removeItem("signup_form") 
+        this.router.navigate(['/'])
+      }
+      else {
+        this.toastr.error(res?.errors[0],'error');
+      }
+
+    },
+    (err:any)=>{
+       this.toastr.error(err?.error?.errors[0],'error')
+    })
+
+  }
+
   
 }
  

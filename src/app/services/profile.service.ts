@@ -20,7 +20,8 @@ export class ProfileService {
         formData.append(key,`${value}`)
       }
    }
-  
     return this.http.post(`${environment.endpoint}/client/profile/update`,formData)  
   }
+
+  
 }

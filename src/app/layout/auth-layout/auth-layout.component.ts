@@ -64,15 +64,15 @@ export class AuthLayoutComponent implements OnInit {
  
   //public translate: TranslateService
   constructor(private router:Router) { 
-    this.router.events.subscribe((event:any) => {  
-      //console.log("event",event.url)
-      if((event instanceof NavigationEnd)) { // && (event.url!='/auth/login')
-        timer(100).subscribe((res)=>{
-          this.activeSlides.next();
-          //this.activeSlides.to(1)
-        })
-      } 
-    });
+    // this.router.events.subscribe((event:any) => {  
+    //   //console.log("event",event.url)
+    //   if((event instanceof NavigationEnd)) { // && (event.url!='/auth/login')
+    //     timer(100).subscribe((res)=>{
+    //       this.activeSlides.next();
+    //       //this.activeSlides.to(1)
+    //     })
+    //   } 
+    // });
   }  
 
   ngOnInit(): void {

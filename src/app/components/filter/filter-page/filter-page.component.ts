@@ -211,6 +211,7 @@ export class FilterPageComponent  implements OnInit {
             case 'products' : {
               this.occasionTobBarTitle=false;
               this.refreshSideBarTitle=false;
+              this.tabValue='products';
               this.scroll_form ={type:'products',from_web:1  ,search_by_name: this.searchInputValue? this.searchInputValue:null}
               this.filterProductService(this.scroll_form)
               break ;
@@ -220,6 +221,7 @@ export class FilterPageComponent  implements OnInit {
             case 'services' :  {
               this.occasionTobBarTitle=false;
               this.refreshSideBarTitle=false;
+              this.tabValue='services';
               this.scroll_form = {type:'services',from_web:1  ,search_by_name: this.searchInputValue? this.searchInputValue:null}
               this.filterProductService(this.scroll_form)
               break ;

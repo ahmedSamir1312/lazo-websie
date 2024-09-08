@@ -82,6 +82,23 @@ export class ProfileComponent implements OnInit{
     this.modalRef2 = this.modalService.show(verify);
   }
 
+
+  updateProfilePhone() {
+    let form = {phone:this.form.value.edit_phone}
+    this.service.editProfile(form).subscribe((res:any)=>{
+      if(res?.status) {
+        this.toastr.success(res?.message ,'success');
+        // this.router.navigate(['/profile'])
+      }
+      else {
+        this.toastr.error(res?.errors[0],'error');
+      }
+    },(err:any)=>{
+      this.toastr.error(err?.error?.errors[0],'error'); 
+    })
+  }
+
+
   get f():any {return this.form.controls}  
 
  
@@ -108,6 +125,7 @@ export class ProfileComponent implements OnInit{
     this.authService.sendOtp(send_form).subscribe((res:any)=>{
       //console.log("success" ,res)
       if(res.status==true){
+        this.updateProfilePhone();
         this.toastr.success(res.message ,'success');
       }
       else {

@@ -4,7 +4,7 @@
       <div class="col-12 align-self-center mt-3 mb-4"> 
         <h1 class="fw-bold mb-0">   
       
-            <a [routerLink]="['/filter']" [queryParams]="{ type:type+'s' }">    
+            <a [routerLink]="['/']"> <!--[routerLink]="['/filter']" [queryParams]="{ type:type+'s' }"-->    
               <img src="assets/icons/Arrow_Left.svg">  
               {{type|titlecase}} Details
             </a>
@@ -111,13 +111,12 @@
                   @if(details?.categories.length!=0) {
 
                     @for(category of details?.categories ; track category) {  
-                     <span class="text-secondary multi"> {{category?.name |titlecase}} </span>
+                       <span class="text-secondary multi"> {{category?.name |titlecase}} </span>
                     }
 
                   }
                   @else { 
                     <span class="text-secondary"> No categories available </span>
-
                   }
 
                 </li>
@@ -264,7 +263,7 @@
 
     <div class="col-2 text-end align-self-center">  
       
-      <span class="go" [routerLink]="['/store',details?.provider?.id]"> 
+      <span class="go" [routerLink]="['/store',(type=='product'?0:1),details?.provider?.id]"> 
         <img src="assets/icons/Arrow-Up.svg" alt="go">
       </span>
 
@@ -272,15 +271,18 @@
 
   </div>
 
-  <h2 class="fw-bold text-start my-4">Product Ratings & Reviews</h2>
+  <!-- @if(details?.overall_rating) {    -->
   
-  <rating-review [data]="feedBack"> </rating-review> 
+    <rating-review [data]="feedBack"> </rating-review> 
+  <!-- } -->
+
+  
  
   @if(related_data.length!=0) {  
     <div class="products">  
       <div class="row my-4"> 
-          <div class="col-md-6 col-8 align-self-center"> <h2 class="fw-bold mb-0"> Related {{type|titlecase}}s </h2> </div>
-          <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" (click)="getAllRelatedProducts()"> See All </a> </div> <!--[routerLink]= "['/filter']" [queryParams]=" { 'type' : type == 'service' ? 'services' : 'products' } "-->
+          <div class="col-12 align-self-center"> <h2 class="fw-bold mb-0"> Related {{type|titlecase}}s </h2> </div> <!--col-md-6 col-8-->
+          <!-- <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" (click)="getAllRelatedProducts()"> See All </a> </div> [routerLink]= "['/filter']" [queryParams]=" { 'type' : type == 'service' ? 'services' : 'products' } " -->
       </div>
       <div class="product_carousel"> 
           <owl-carousel-o [options]="ProductOptions">

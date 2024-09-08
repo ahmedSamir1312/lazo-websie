@@ -23,16 +23,12 @@ export class SideFilterComponent implements OnInit {
 
   public categories:any=[];
   public occasions:any=[];
-  // public rates:any=[1/5,2/5,3/5,4/5,5/5]
   public rates:any=[{id:1,value:'1/5'},{id:2,value:'2/5'},{id:3,value:'3/5'},{id:4,value:'4/5'},{id:5,value:'5/5'}]
   public rolecategories:any = [];
   public roleoccasions:any= [];
   public rolerates:any=[]
-
   public values:any=[];
-
   public type_field:any='' ;
-  
   public searchInputValue:any;
   public searchSelection:any;
   public tabValue:any ='products';
@@ -154,11 +150,12 @@ export class SideFilterComponent implements OnInit {
 
           case 'category': {
             this.form.controls['categories_ids'].reset();
+            this.form.controls['ratings'].reset();
             this.rolecategories=[];
             
             this.searchSelection =null;
             this.type_field='category';
-         
+            // this.rolerates=[];
             this.rolecategories=this.values;
             this.form.patchValue({
               price_from:null,
@@ -171,8 +168,9 @@ export class SideFilterComponent implements OnInit {
           case 'occasion': {
             this.searchSelection =null;
             this.form.controls['occasions_ids'].reset();
+            this.form.controls['ratings'].reset();
             this.roleoccasions=[];
-
+            this.rolerates=[];
             this.form.patchValue({
               is_promoted:null 
             })
@@ -308,7 +306,7 @@ export class SideFilterComponent implements OnInit {
   }
   
   patchValue() {
-
+ 
     this.categories.map((perm:any, i:any) => {
       if (this.rolecategories.indexOf(perm.id) !== -1) {
         this.Categories.at(i).patchValue(true)
@@ -323,6 +321,7 @@ export class SideFilterComponent implements OnInit {
 
     this.rates.map((perm:any, i:any) => {
       if (this.rolerates.indexOf(perm.id) !== -1) {
+        console.log("enter enter enter ")
         this.Rates.at(i).patchValue(true)
       }
     })

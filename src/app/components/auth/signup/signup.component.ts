@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { afterNextRender, Component, OnInit } from '@angular/core';
+import { afterNextRender, Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
@@ -7,6 +7,7 @@ import { AuthService } from '../../../services/auth.service';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { PublicService } from '../../../services/public.service';
 import { environment } from '../../../../environments/environment';
+
 @Component({
   selector: 'app-signup',
   standalone: true,
@@ -21,31 +22,41 @@ export class SignupComponent implements OnInit {
   uploded_img:any=[]
   image_exist:boolean =false ;
   images : any[] = [];
-
   cities:any=[];
   phone: any='';
-  session_id:any ;
-  
+  // session_id:any ;
   constructor( private service:AuthService, private public_service:PublicService,private route:ActivatedRoute ,private router: Router  ,private formbuilder:FormBuilder  ,private toastr: ToastrService) { //,private service:AuthenticationService 
     this.route.queryParams.subscribe(params => {
       this.phone = params['phone']
     });
 
-    afterNextRender(() => {
-    this.session_id =  localStorage.getItem("session_id") || null 
-    })
-   }
-
-  ngOnInit() {
-    //Aos.init()
+    // afterNextRender(() => {
+    //  this.session_id =  localStorage.getItem("session_id") || null 
+    // })
+    
     this.form = this.formbuilder.group({
       image:[null] ,
       name:[null,Validators.required] ,
       phone:[(this.phone ? this.phone :null) , [ Validators.required , Validators.pattern("^(5)([0-9]){8}$") ]], // 9 numbers start with 5
       city_id:[null,Validators.required] ,
       email:[null] ,
-      session_id:[this.session_id ? this.session_id : null] 
+      // session_id:[this.session_id ? this.session_id : null] 
     })
+    
+   }
+
+  ngOnInit() {
+    //Aos.init()
+   let signupForm =JSON.parse(sessionStorage.getItem('signup_form')|| '{}')
+    if(Object.keys(signupForm).length!=0) {
+      this.form.patchValue({
+        image: signupForm?.image || null, 
+        name: signupForm.name,
+        phone: signupForm.phone, 
+        city_id: signupForm.city_id,
+        email: signupForm?.email || null,
+      })
+    }
 
     this.allCities();
   }
@@ -109,6 +120,16 @@ export class SignupComponent implements OnInit {
     this.phone=event.target.value
   }
 
+  updatePhoneNumber(){
+    if(this.phone) {
+      this.router.navigate([], { 
+        relativeTo: this.route, 
+        queryParams: { phone:this.form.value.phone},
+        queryParamsHandling: 'merge'
+      });
+    }
+  }
+
   goSignIn() {
     if(this.phone) {
       this.router.navigate(['/auth/login'], {queryParams: {phone:this.phone}});  
@@ -120,30 +141,30 @@ export class SignupComponent implements OnInit {
  
   get f():any {return this.form.controls}
 
-  submit(){
-    this.submitted=true;
+  // submit(){
+  //   this.submitted=true;
 
-   // console.log("login",this.form.value , this.form.invalid)
+  //  // console.log("login",this.form.value , this.form.invalid)
 
-    if(this.form.invalid){
-      return ;
-    }
+  //   if(this.form.invalid){
+  //     return ;
+  //   }
      
-    this.service.signup(this.form.value).subscribe((res:any)=>{
-      if(res.status == true) {
-        this.toastr.success(res.message ,'success');
-        this.router.navigate(['/auth/verify',this.form.value.phone])
-        this.SendOtp();
-      }
-      else {
-        this.toastr.error(res?.errors[0],'error');
-      }
-    },
-    (err:any)=>{
-       this.toastr.error(err.error.errors[0],'error')
-    })
+  //   this.service.signup(this.form.value).subscribe((res:any)=>{
+  //     if(res.status == true) {
+  //       this.toastr.success(res.message ,'success');
+  //       this.router.navigate(['/auth/verify',this.form.value.phone])
+  //       this.SendOtp();
+  //     }
+  //     else {
+  //       this.toastr.error(res?.errors[0],'error');
+  //     }
+  //   },
+  //   (err:any)=>{
+  //      this.toastr.error(err.error.errors[0],'error')
+  //   })
  
-  }
+  // }
 
   SendOtp() {
     let send_form:any ={
@@ -155,6 +176,8 @@ export class SignupComponent implements OnInit {
      // console.log("success" ,res)
       if(res.status==true){
         this.toastr.success(res.message ,'success');
+        this.router.navigate(['/auth','signup',this.form.value.phone]) 
+        sessionStorage.setItem('signup_form',JSON.stringify(this.form.value))
       }
       else {
         this.toastr.error(res?.errors[0],'error');

@@ -19,17 +19,17 @@ export class LoginComponent implements OnInit {
   form!:FormGroup;
 
   phone:any='';
-  session_id:any ;
+  // session_id:any ;
   allow:boolean=false
   
   constructor( private service:AuthService, private route:ActivatedRoute ,private router: Router ,private formbuilder:FormBuilder  ,private toastr: ToastrService) { //,private service:AuthenticationService 
     this.route.queryParams.subscribe(params => {
       this.phone = params['phone']
-      this.allow = params['allow']
+      // this.allow = params['allow']
     });
     
   // afterNextRender(() => {
-      this.session_id =  localStorage.getItem("session_id")  
+      // this.session_id =  localStorage.getItem("session_id")  
    // })
   
   }
@@ -38,7 +38,7 @@ export class LoginComponent implements OnInit {
     //Aos.init()
     this.form = this.formbuilder.group({
       phone:[(this.phone ? this.phone : "525259999" ),[ Validators.required , Validators.pattern("^(5)([0-9]){8}$") ] ], // 9 numbers start with 5    // || '525252525'
-      session_id:[this.session_id ? this.session_id : null ] 
+      // session_id:[this.session_id ? this.session_id : null ] 
     })
  
   }
@@ -47,6 +47,16 @@ export class LoginComponent implements OnInit {
     this.phone=event.target.value
   }
  
+  updatePhoneNumber(){
+    if(this.phone) {
+      this.router.navigate([], { 
+        relativeTo: this.route, 
+        queryParams: { phone:this.form.value.phone},
+        queryParamsHandling: 'merge'
+      });
+    }
+  }
+
   goSignUp() {
     if(this.phone) {
       this.router.navigate(['/auth/signup'], {queryParams: {phone:this.phone}});  
@@ -58,47 +68,54 @@ export class LoginComponent implements OnInit {
  
   get f():any {return this.form.controls}
  
-  submit(){
-    this.submitted=true;
+  // submit(){
+  //   this.submitted=true;
 
-   // console.log("login",this.form.value)
+  //  // console.log("login",this.form.value)
 
-    if(this.form.invalid){
-      return ;
-    }
+  //   if(this.form.invalid){
+  //     return ;
+  //   }
      
-    this.service.login(this.form.value).subscribe((res:any)=>{
-      if(res.status == true) {
-        this.toastr.success(res.message ,'success');
+  //   this.service.login(this.form.value).subscribe((res:any)=>{
+  //     if(res.status == true) {
+  //       this.toastr.success(res.message ,'success');
          
-        if(this.allow) {
-          localStorage.setItem("token",res?.data?.access_token) 
-          localStorage.setItem("current_admin",JSON.stringify(res?.data)) 
-          localStorage.removeItem("session_id") 
-          this.router.navigate(['/'])
-        }
-        else {
-          this.SendOtp();
-          this.router.navigate(['/auth/verify',this.form.value.phone])
-        }
+  //       if(this.allow) {
+  //         localStorage.setItem("token",res?.data?.access_token) 
+  //         localStorage.setItem("current_admin",JSON.stringify(res?.data)) 
+  //         localStorage.removeItem("session_id") 
+  //         this.router.navigate(['/'])
+  //       }
+  //       else {
+  //         this.SendOtp();
+  //         this.router.navigate(['/auth/verify',this.form.value.phone])
+  //       }
        
-      }
-      else {
-        this.toastr.error(res?.errors[0],'error');
-      }
-    },
-    (err:any)=>{
-      if(err?.error?.is_verified ==false) {
-        this.router.navigate(['/auth/verify',this.form.value.phone]) 
-        this.SendOtp();
-      } else {
-        this.toastr.error(err.error.errors[0],'error')
-      }
-    })
+  //     }
+  //     else {
+  //       this.toastr.error(res?.errors[0],'error');
+  //     }
+  //   },
+  //   (err:any)=>{
+  //     if(err?.error?.is_verified ==false) {
+  //       this.router.navigate(['/auth','login',this.form.value.phone]) 
+  //       this.SendOtp();
+  //     } else {
+  //       this.toastr.error(err.error.errors[0],'error')
+  //     }
+  //   })
  
-  }
+  // }
 
   SendOtp() {
+
+    this.submitted=true;
+
+    if(this.form.invalid){
+       return ;
+    }
+
     let send_form:any ={
       phone: this.form.value.phone,
       account_type:'client'
@@ -106,8 +123,9 @@ export class LoginComponent implements OnInit {
 
     this.service.sendOtp(send_form).subscribe((res:any)=>{
       //console.log("success" ,res)
-      if(res.status==true){
+      if(res.status && res?.is_exist){
         this.toastr.success(res.message ,'success');
+        this.router.navigate(['/auth','login',this.form.value.phone]) 
       }
       else {
         this.toastr.error(res?.errors[0],'error');

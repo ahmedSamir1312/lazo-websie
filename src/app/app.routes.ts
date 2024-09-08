@@ -24,7 +24,7 @@ export const routes: Routes = [
     children:[
       { path:'login', component: LoginComponent },
       { path:'signup', component: SignupComponent },
-      { path:'verify/:phone', component: VerifyComponent },
+      { path:':from/:phone', component: VerifyComponent },
     ]
   } ,
   {

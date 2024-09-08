@@ -5,7 +5,7 @@ import { Component, OnInit  ,  HostListener, ViewEncapsulation } from "@angular/
 import { FormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatMenuModule } from "@angular/material/menu";
-import { RouterModule } from "@angular/router";
+import { Router, RouterModule } from "@angular/router";
 import { AuthService } from "../../services/auth.service";
  
 @Component({
@@ -32,7 +32,7 @@ export class NavbarComponent implements OnInit {
    this.navbarOpen = !this.navbarOpen;
   }
 
-  constructor( private auth:AuthService) { 
+  constructor(private auth:AuthService , private router:Router) { 
     this.auth.currentUser.subscribe((currentUserSubject:any) => {
       this.user = currentUserSubject ; 
     })
@@ -51,6 +51,7 @@ export class NavbarComponent implements OnInit {
     this.user={}
     localStorage.removeItem("current_admin") ;
     localStorage.removeItem("token") ;
+    this.router.navigate(['/'])
   }
   @HostListener('document:click', ['event'])
   
