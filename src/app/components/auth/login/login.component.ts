@@ -28,9 +28,9 @@ export class LoginComponent implements OnInit {
       this.allow = params['allow']
     });
     
-    afterNextRender(() => {
-      this.session_id =  localStorage.getItem("session_id") || null 
-    })
+  // afterNextRender(() => {
+      this.session_id =  localStorage.getItem("session_id")  
+   // })
   
   }
   
