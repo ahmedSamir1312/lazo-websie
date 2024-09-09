@@ -6,7 +6,7 @@ import { ToastrService } from 'ngx-toastr';
 import { environment } from '../../../../environments/environment';
 import { PublicService } from '../../../services/public.service';
 import { NgSelectModule } from '@ng-select/ng-select';
-import { Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ProfileService } from '../../../services/profile.service';
 
 @Component({
@@ -26,7 +26,7 @@ export class ProfileEditComponent implements OnInit{
   public form!:FormGroup ;
   
  
-  constructor( private formBuilder:FormBuilder  ,  private service:ProfileService , private public_service:PublicService, private toastr:ToastrService , private router:Router ) {
+  constructor( private formBuilder:FormBuilder  ,  private service:ProfileService , private public_service:PublicService, private toastr:ToastrService , private router:Router , private route:ActivatedRoute) {
     this.form = this.formBuilder.group({ 
       image:[null,Validators.required],
       name:[null,Validators.required],
@@ -61,9 +61,9 @@ export class ProfileEditComponent implements OnInit{
   }
 
   profileDetails() {
-    this.service.profile().subscribe((res:any)=>{
-      this.details=res?.data;
-      console.log(this.details)
+    this.route.data.subscribe((res:any)=>{ 
+      this.details=res?.data?.data
+      console.log("profileDetails",this.details)
       this.images.push(this.details?.imagePath)
       this.form.patchValue({
         image: this.details?.imagePath,
@@ -72,6 +72,17 @@ export class ProfileEditComponent implements OnInit{
         city_id:  this.details?.city?.id , 
       })
     })
+    // this.service.profile().subscribe((res:any)=>{
+    //   this.details=res?.data;
+    //   console.log(this.details)
+    //   this.images.push(this.details?.imagePath)
+    //   this.form.patchValue({
+    //     image: this.details?.imagePath,
+    //     name: this.details?.name ,
+    //     email: this.details?.email ,
+    //     city_id:  this.details?.city?.id , 
+    //   })
+    // })
   }
  
   onProfileChange(event:any) {

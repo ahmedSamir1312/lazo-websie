@@ -4,7 +4,7 @@
             <ul class="nav navbar-nav">
                 <li class="nav-item active">
                     <a class="nav-link">
-                        <img src="assets/icons/location.svg" alt="logo"> <span class="text-danger mx-1">Riyadh v1.11</span>
+                        <img src="assets/icons/location.svg" alt="logo"> <span class="text-danger mx-1">Riyadh v1.12</span>
                     </a>
                 </li>
             </ul>
@@ -21,7 +21,7 @@
 
         <div class="justify-content-end navbar-collapse collapse nav-content order-3 order-md-3" [ngClass]="{'show':navbarOpen}">
             <ul class="icons_menu ml-auto nav navbar-nav align-self-center">
-                @if((user | json) != '{}') {  
+                @if((user|json) != '{}') {  
                     <li class="nav-item"> 
                         <a class="nav-link"  (click)="bellToggle=!bellToggle ; cartToggle=true ; pofileToggle=true ">  
                             <div class="icons"  [ngClass]="{'default':bellToggle , 'active':!bellToggle}">  
@@ -39,7 +39,7 @@
                     </a>
                 </li>
                 
-                @if((user | json) != '{}') {
+                @if((user|json) != '{}') {
                     <li class="nav-item"  [routerLink]="['/profile']">
                        <a class="nav-link"  (click)="pofileToggle=!pofileToggle ; bellToggle=true ; cartToggle=true ">  
                             <div class="icons" [ngClass]="{'default':pofileToggle  , 'active':!pofileToggle}"> 
@@ -50,7 +50,7 @@
                     </li>
                 }
                
-                @if((user | json) != '{}') {
+                @if((user|json) != '{}') {
                 <li class="nav-item my-auto"> <!--accountTogggle-->
                     <button mat-button [matMenuTriggerFor]="accountMenu" class="account" (click)="accountTogggle=!accountTogggle ;pofileToggle=true ; bellToggle=true ; cartToggle=true " >  Account <img src="../../../assets/menu/down_arrow.svg"> </button> <!--[ngClass]="{'account_img rotate':accountTogggle ,'account_img' :!accountTogggle}"-->
                     <mat-menu #accountMenu="matMenu"  >

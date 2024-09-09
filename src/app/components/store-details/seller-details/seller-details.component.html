@@ -39,7 +39,7 @@
             <mat-tab label="Products"></mat-tab>
             <mat-tab label="Services"></mat-tab>
             <mat-tab label="Reviews"></mat-tab>
-           </mat-tab-group>
+           </mat-tab-group> 
         </div>
         <div class="col-lg-4 col-md-6 col-12"> 
             <div class="text-end">
@@ -80,7 +80,9 @@
          }
          @else if(type=='reviews') { 
             <div>  
-                <h2 class="fw-bold text-start my-5">Store Ratings & Reviews</h2>
+                @if(details?.overall_rating) {
+                   <h2 class="fw-bold text-start my-4">Store Ratings & Reviews</h2>
+                }
                 <rating-review [data]="feedBack"> </rating-review> 
             </div>
          }

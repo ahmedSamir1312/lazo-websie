@@ -1,8 +1,6 @@
 import { Component,  OnInit, ViewChild } from '@angular/core';
-import { NavigationEnd, Router, RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
-import { timer } from 'rxjs';
- 
  
 @Component({
   selector: 'app-auth-layout',

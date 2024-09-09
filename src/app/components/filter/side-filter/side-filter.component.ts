@@ -5,7 +5,7 @@ import {  map } from 'rxjs';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { AccordionRotateImageDirective } from '../../../directives/accordion-rotate-image';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { CommonModule, ViewportScroller } from '@angular/common';
 import { PublicService } from '../../../services/public.service';
 import { FilterService } from '../../../services/filter.service';
 import { TopService } from '../../../services/top.service';
@@ -33,8 +33,7 @@ export class SideFilterComponent implements OnInit {
   public searchSelection:any;
   public tabValue:any ='products';
  
-  constructor(private public_service:PublicService ,private filter_service:FilterService ,private top_service:TopService ,private formBuilder:FormBuilder , private route:ActivatedRoute ,private router:Router) {
-   
+  constructor(private public_service:PublicService ,private filter_service:FilterService ,private top_service:TopService ,private formBuilder:FormBuilder , private route:ActivatedRoute ,private router:Router  ,private viewPortScroller:ViewportScroller) {
     this.categoryList();
     this.occasionsList();
 
@@ -437,6 +436,13 @@ export class SideFilterComponent implements OnInit {
     }
     // this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() } })   
     sessionStorage.setItem('web',JSON.stringify(this.sendForm))
+    // this.viewPortScroller.scrollToPosition([0, 0]);
+
+    window.scrollTo({
+      top:  0,
+      behavior: 'smooth',
+    }) ;
+    
   }
  
   resetForm(){
@@ -478,6 +484,10 @@ export class SideFilterComponent implements OnInit {
     }
 
     
-    
+    // this.viewPortScroller.scrollToPosition([0, 0]);
+    window.scrollTo({
+      top:  0,
+      behavior: 'smooth',
+    }) ;
   }
 } 

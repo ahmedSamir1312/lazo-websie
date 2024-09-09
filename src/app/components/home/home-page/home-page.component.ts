@@ -127,7 +127,12 @@ export class HomePageComponent implements OnInit{
   service_arr:any=[];
 
   constructor(private public_service:PublicService  , public element:ElementRef , private router:Router,private viewPortScroller:ViewportScroller) { 
-   this.public_service.getPublicHomeRefresh().subscribe((res)=>{
+    // this.viewPortScroller.scrollToPosition([0, 0]);
+    window.scrollTo({
+      top:  0,
+      behavior: 'smooth',
+    }) ;
+    this.public_service.getPublicHomeRefresh().subscribe((res)=>{
       if(res==true) {
         this.topHomeData() ;
       }
@@ -140,11 +145,9 @@ export class HomePageComponent implements OnInit{
   //  this.topSeller();
   //  this.topProducts();
   //  this.topServices();
- 
   }
  
-
-  homeBanners(){
+   homeBanners(){
     this.public_service.homeBanners.pipe(map((response:any)=>response)).subscribe((banners:any)=>{
       this.banners_arr=banners ;
     //  console.log("homeBanners",this.banners_arr)

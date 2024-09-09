@@ -6,15 +6,16 @@ import { ToastrService } from 'ngx-toastr';
 import { environment } from '../../../../environments/environment';
 import { PublicService } from '../../../services/public.service';
 import { NgSelectModule } from '@ng-select/ng-select';
-import { RouterModule } from '@angular/router';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { ProfileService } from '../../../services/profile.service';
 import { BsModalRef,  BsModalService,  ModalModule } from 'ngx-bootstrap/modal';
 import { VerifyComponent } from '../../auth/verify/verify.component';
- 
+import {MatStepperModule} from '@angular/material/stepper';
+import { forkJoin } from 'rxjs';
 @Component({
   selector: 'app-profile',
   standalone: true,
-  imports: [CommonModule , FormsModule , ReactiveFormsModule , NgSelectModule , RouterModule ,ModalModule ,VerifyComponent],
+  imports: [CommonModule , FormsModule , ReactiveFormsModule , NgSelectModule , RouterModule ,ModalModule ,VerifyComponent ,MatStepperModule],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.scss'
 })
@@ -23,18 +24,14 @@ export class ProfileComponent implements OnInit{
   image_exist:boolean =false ;
   uploded_img:any=[]
   images : any[] = [];
- 
-  
+  verify_back:boolean=false;
   details:any;
- 
+  public basic_data:any ;
+  form!:FormGroup ;
+  // cities:any=[];
+  public modalRef?: BsModalRef;
   
-   public basic_data:any ;
-   form!:FormGroup ;
- 
-   cities:any=[]
-   public modalRef?: BsModalRef;
-   public modalRef2?: BsModalRef;
-  constructor( private formBuilder:FormBuilder ,public modalService: BsModalService, private authService:AuthService  ,  private service:ProfileService, private public_service:PublicService, private toastr:ToastrService  ) {
+   constructor( private formBuilder:FormBuilder ,public modalService: BsModalService, private authService:AuthService  ,  private service:ProfileService,  private toastr:ToastrService ,private route:ActivatedRoute ) {
     this.form = this.formBuilder.group({ 
       image:[null,Validators.required],
       name:[null,Validators.required],
@@ -46,20 +43,20 @@ export class ProfileComponent implements OnInit{
   }
 
   ngOnInit(): void {
-   this.allCities();
+  //  this.allCities();
    this.profileDetails();
   }
 
-  allCities() {
-    this.public_service.allCities().subscribe((res:any)=>{
-      this.cities=res['data']
-    })
-  }
+  // allCities() {
+  //   this.public_service.allCities().subscribe((res:any)=>{
+  //     this.cities=res['data']
+  //   })
+  // }
  
   profileDetails() {
-    this.service.profile().subscribe((res:any)=>{
-      this.details=res?.data;
-      console.log(this.details)
+    this.route.data.subscribe((res:any)=>{ 
+      this.details=res?.data?.data
+      console.log("profileDetails",this.details)
       this.images.push(this.details?.imagePath)
       this.form.patchValue({
         image: this.details?.imagePath,
@@ -67,20 +64,34 @@ export class ProfileComponent implements OnInit{
         email: this.details?.email ,
         phone:this.details?.phone ,
         edit_phone:this.details?.phone ,
-        city_id:  this.details?.city?.id , 
+        city_id:  this.details?.city?.name , 
       })
     })
+
+    // this.service.profile().subscribe((res:any)=>{
+    //   this.details=res?.data;
+    //   console.log(this.details)
+    //   this.images.push(this.details?.imagePath)
+    //   this.form.patchValue({
+    //     image: this.details?.imagePath,
+    //     name: this.details?.name ,
+    //     email: this.details?.email ,
+    //     phone:this.details?.phone ,
+    //     edit_phone:this.details?.phone ,
+    //     city_id:  this.details?.city?.name , 
+    //   })
+    // })
   }
   
   openEditModel(edit: TemplateRef<void>) {
-    this.modalRef = this.modalService.show(edit);
+    this.modalRef = this.modalService.show(edit, {class:'modal-dialog-centered'});
   }
 
-  openVerifyModel(verify: TemplateRef<void>) {
-    this.modalRef?.hide();
-    this.SendOtp();
-    this.modalRef2 = this.modalService.show(verify);
-  }
+  // openVerifyModel(verify: TemplateRef<void>) {
+  //   this.modalRef?.hide();
+  //   this.SendOtp();
+  //   this.modalRef2 = this.modalService.show(verify);
+  // }
 
 
   updateProfilePhone() {
@@ -88,6 +99,10 @@ export class ProfileComponent implements OnInit{
     this.service.editProfile(form).subscribe((res:any)=>{
       if(res?.status) {
         this.toastr.success(res?.message ,'success');
+        this.form.patchValue({
+          phone:res?.data?.client?.phone ,
+          edit_phone:res?.data?.client?.phone ,
+        })  
         // this.router.navigate(['/profile'])
       }
       else {
@@ -97,22 +112,21 @@ export class ProfileComponent implements OnInit{
       this.toastr.error(err?.error?.errors[0],'error'); 
     })
   }
-
-
-  get f():any {return this.form.controls}  
-
  
+  get f():any {return this.form.controls}  
+ 
+  
   getPhoneValue(event:any){
     this.form.patchValue({
       phone:event.target.value  ,
       edit_phone:event.target.value  
     })
   }
-
+   
   closeVerify(event:any) {
     if(event==true) {
-      this.profileDetails();
-      this.modalRef2?.hide() ;
+      this.updateProfilePhone(), 
+      this.modalService.hide() ;
     }
   }
 
@@ -125,7 +139,7 @@ export class ProfileComponent implements OnInit{
     this.authService.sendOtp(send_form).subscribe((res:any)=>{
       //console.log("success" ,res)
       if(res.status==true){
-        this.updateProfilePhone();
+        // this.updateProfilePhone();
         this.toastr.success(res.message ,'success');
       }
       else {

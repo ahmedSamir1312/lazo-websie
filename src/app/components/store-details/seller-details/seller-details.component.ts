@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, ViewportScroller } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatTabsModule } from '@angular/material/tabs';
@@ -11,6 +11,7 @@ import { SearchByNamePipe } from '../../../pipes/search-by-name.pipe';
 import { FilterService } from '../../../services/filter.service';
 import { RatingReviewComponent } from '../../product-details/rating-review/rating-review.component';
 import { ReadMoreDescriptionComponent } from '../../../shared/read-more-description/read-more-description.component';
+import { timer } from 'rxjs';
 
 @Component({
   selector: 'app-seller-details',
@@ -34,7 +35,9 @@ export class SellerDetailsComponent implements OnInit {
   searchArr:any=[]
 
  
-  constructor(private route:ActivatedRoute , private router:Router , private formbuilder:FormBuilder) {
+  constructor(private route:ActivatedRoute , private router:Router , private formbuilder:FormBuilder ,private viewPortScroller:ViewportScroller) {
+    // this.viewPortScroller.scrollToPosition([0, 0]);
+  
     switch(this.route.snapshot.params['type']) { 
       case '0' : {
         this.type='products' ;
@@ -77,6 +80,7 @@ export class SellerDetailsComponent implements OnInit {
     this.router.routeReuseStrategy.shouldReuseRoute = function () {
       return false;
     };
+ 
   }
  
   get Categories():any {
@@ -113,5 +117,5 @@ export class SellerDetailsComponent implements OnInit {
       val.name.toLowerCase().includes(value)
     );
   }
- 
+  
 }

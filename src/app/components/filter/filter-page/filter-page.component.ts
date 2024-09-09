@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
 import { SideFilterComponent } from '../side-filter/side-filter.component';
 import { FilterService } from '../../../services/filter.service';
-import { CommonModule } from '@angular/common';
+import { CommonModule, ViewportScroller } from '@angular/common';
 import { ProductComponent } from '../../../shared/product/product.component';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatTabsModule } from '@angular/material/tabs';
@@ -40,8 +40,8 @@ export class FilterPageComponent  implements OnInit {
   managePagination:boolean=true;
   refreshSideBarTitle:boolean=false
   occasionTobBarTitle:boolean=false
-  constructor(private filter_service:FilterService  ,private top_service:TopService , private router:Router ,private route:ActivatedRoute , private toastr: ToastrService){ //, private toastr: ToastrService
-
+  constructor(private filter_service:FilterService  ,private top_service:TopService , private router:Router ,private route:ActivatedRoute , private toastr: ToastrService ,private viewPortScroller:ViewportScroller){ //, private toastr: ToastrService
+    this.viewPortScroller.scrollToPosition([0, 0]);
     this.filter_service.getRefreshTitle().subscribe((data:any)=>{
       this.address_result=data?.title ;
       if(this.address_result=='top_seller' || this.address_result=='best_products'|| this.address_result=='best_services' || this.address_result=='stores' || this.address_result=='products' ||  this.address_result=='services') { //|| this.address_result=='search_results' || this.address_result=='filter_result'

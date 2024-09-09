@@ -1,4 +1,4 @@
-import { Component, Input,  OnInit } from '@angular/core';
+import { Component, Input,  OnInit, TemplateRef } from '@angular/core';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { CommonModule } from '@angular/common';
 import { MissingImageDirective } from '../../directives/missing-image.directive';
@@ -7,11 +7,13 @@ import { HttpClientModule } from '@angular/common/http';
 import { CartService } from '../../services/cart.service';
 import { ToastrService } from 'ngx-toastr';
 import { PublicService } from '../../services/public.service';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { LoginComponent } from '../../components/auth/login/login.component';
  
 @Component({
   selector: 'app-product',
   standalone: true,
-  imports: [CommonModule ,HttpClientModule , RouterModule,MissingImageDirective] ,  
+  imports: [CommonModule ,HttpClientModule , RouterModule,MissingImageDirective , LoginComponent] ,  
   templateUrl: './product.component.html',
   styleUrl: './product.component.scss'
 })
@@ -21,7 +23,9 @@ export class ProductComponent implements OnInit{
   @Input('data') data:any;
   items:any=[];
   type:any='';
-  constructor(private observer:BreakpointObserver , public router:Router , private cart:CartService  , public service:PublicService, private toastr:ToastrService) {
+  public modalRef?: BsModalRef; 
+
+  constructor(private observer:BreakpointObserver , public router:Router , private cart:CartService  ,public modalService: BsModalService, public service:PublicService, private toastr:ToastrService) {
     this.observer.observe(['(max-width:500px)']).subscribe((screenSizes: any) => {  
       if (screenSizes.matches) {
         this.isMobile = true;
@@ -115,10 +119,25 @@ export class ProductComponent implements OnInit{
         this.toastr.error(err?.error?.errors[0],'error'); 
       }else {
         this.toastr.error(err?.error?.message,'error');  
+        // let login!:TemplateRef<void>
+        // this.modalRef = this.modalService.show(LoginComponent, {class:'login modal-dialog-centered'});
       }
       
     })
   }
 
+  viewStore(type:any,id:any) {
+    this.router.navigate(['/store',type,id]).then(()=>{
+      window.scrollTo({
+        top:  0,
+        behavior: 'smooth',
+      }) ;
+    })
+  }
+
+  // openEditModel( ) {
+  //  let login!:TemplateRef<void>
+  //   this.modalRef = this.modalService.show(login, {class:'modal-dialog-centered'});
+  // }
 
 }

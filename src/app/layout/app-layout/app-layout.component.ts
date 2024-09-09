@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { NavbarComponent } from '../../shared/navbar/navbar.component';
 import { TopbarFilterComponent } from '../../components/filter/topbar-filter/topbar-filter.component';
+import { ViewportScroller } from '@angular/common';
  
 @Component({
   selector: 'app-app-layout',

@@ -103,14 +103,15 @@
   
     ::ng-deep { 
       .ng-select {
-          top: -5px ;
+        bottom: 4px ;
       }
       
       .ng-select.ng-select-single .ng-select-container {
           background: #fff  ;
-          border-color:#e6e9ec ;
+          border-color:#f4f5f7 ;
           color:#000  ;
-          height: 50px;
+          height: 58px;
+          border-radius:5px;
       }
   
       .ng-select.ng-select-opened.ng-select-bottom > .ng-select-container {
@@ -120,8 +121,7 @@
       .ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
           background-color: white  ;
           &:not(:last-of-type ){
-              border-bottom: 1px solid #e6e9ec ;
-  
+              border-bottom:1px solid #f4f5f7 ;
           }
           
           &:hover {

@@ -5,13 +5,13 @@
      <div class="back my-5">
         @if(from=='login') {
             <a [routerLink]="['/auth/login']" [queryParams]="{phone:phone}"> 
-                <img src="../../../../assets/icons/back.png" height="20px" width="auto" alt="back icon">
+                <img src="assets/icons/back.png" height="20px" width="auto" alt="back icon">
                 <span class="mx-2">Back To Log in   </span>
             </a>
         }
         @else {
             <a [routerLink]="['/auth/signup']" [queryParams]="{phone:phone}"> 
-                <img src="../../../../assets/icons/back.png" height="20px" width="auto" alt="back icon">
+                <img src="assets/icons/back.png" height="20px" width="auto" alt="back icon">
                 <span class="mx-2">Back To Sign up   </span>
             </a>
         }

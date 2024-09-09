@@ -15,6 +15,7 @@
 html, body {
   height: 100%;  
   background-color:#fafafa;
+  scroll-behavior: smooth;
   font-family: myFirstFont !important;
 }
 
@@ -578,5 +579,37 @@ body { margin: 0; }
   color:#000 !important ;
   
  }
+////////////////////stepper////////////////////////
 
- 
+ .mat-horizontal-stepper-header-container {
+  display: none !important;
+}
+
+.mat-stepper-vertical, .mat-stepper-horizontal { 
+  border-radius: 5px !important;
+}
+  
+.modal-header {
+  border-bottom: none !important;
+}
+
+
+
+////////////////////floating-label////////////////////
+.form-floating > label {
+   left: 10px;
+   color:#A5ABBF !important;
+}
+
+.form-floating > .form-control:focus ~ label {
+  color:#A5ABBF!important;
+}
+
+.form-control {
+  border:1px solid #F4F5F7 !important;
+  &:focus {
+    outline: none;
+    box-shadow:none;
+  }
+   
+}

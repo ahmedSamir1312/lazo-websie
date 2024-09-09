@@ -15,6 +15,7 @@ import { SellerDetailsComponent } from './components/store-details/seller-detail
 import { sellerDetailsResolver } from './resolvers/seller-details.resolver';
 import { ProfileComponent } from './components/profile/profile/profile.component';
 import { ProfileEditComponent } from './components/profile/profile-edit/profile-edit.component';
+import { profileResolver } from './resolvers/profile.resolver';
  
  
 export const routes: Routes = [
@@ -35,8 +36,8 @@ export const routes: Routes = [
         { path:'filter', component: FilterPageComponent },
         { path:':type/:id', component: ProductDetailsComponent , resolve: { data: productDetailsResolver } },
         { path:'store/:type/:id', component: SellerDetailsComponent ,resolve :{data:sellerDetailsResolver}},
-        { path:'profile', component: ProfileComponent },
-        { path:'profile-edit', component: ProfileEditComponent },
+        { path:'profile', component: ProfileComponent ,resolve :{data:profileResolver}},
+        { path:'profile-edit', component: ProfileEditComponent ,resolve :{data:profileResolver}},
          
       ]
   }  
