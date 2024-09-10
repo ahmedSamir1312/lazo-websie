@@ -9,52 +9,52 @@
             </span>
     
             @if( type_field=='occasion' || type_field=='best_products' || type_field=='best_services'  || type_field=='products' || type_field=='services' || (type_field=='search_results' && searchSelection) || (type_field=='filter_result' && searchSelection)   ) {
-                <accordion-group heading="Price" class="accordion-child" [isOpen]="true"  accordionRotateImage>
-                    <span accordion-heading>
-                        <img src="../../assets/icons/down-arrow.svg"> 
-                    </span>
-                    <div class="row">
-                        <div class="col-lg-6 col-12 my-1">
-                            <div class="form-group">
-                                <input type="number" class="form-control" formControlName="price_from" placeholder="From">  
-                            </div>
-                        </div> 
-                        <div class="col-lg-6 col-12 my-1">
-                            <div class="form-group">
-                                <input type="number" class="form-control " formControlName="price_to" placeholder="To">  
-                            </div>
-                        </div> 
-                    </div>
-                </accordion-group>
+            <accordion-group heading="Price" class="accordion-child" [isOpen]="true"  accordionRotateImage>
+                <span accordion-heading>
+                    <img src="../../assets/icons/down-arrow.svg"> 
+                </span>
+                <div class="row">
+                    <div class="col-lg-6 col-12 my-1">
+                        <div class="form-group">
+                            <input type="number" class="form-control" formControlName="price_from" placeholder="From">  
+                        </div>
+                    </div> 
+                    <div class="col-lg-6 col-12 my-1">
+                        <div class="form-group">
+                            <input type="number" class="form-control " formControlName="price_to" placeholder="To">  
+                        </div>
+                    </div> 
+                </div>
+            </accordion-group>
             }
      
             @if( type_field=='category' || type_field=='top_seller' || type_field=='stores' || (type_field=='search_results' && !searchSelection)   || (type_field=='filter_result' && !searchSelection) ) {
-                <accordion-group heading="Promotion" class="accordion-child" [isOpen]="true" accordionRotateImage>
-                    <span accordion-heading >
-                        <img src="../../assets/icons/down-arrow.svg"> 
-                    </span>
-                   <div class="radio">
-                        <label>
-                            <input type="radio" class="input-radio off " name="is_promoted" formControlName="is_promoted" [value]="1" checked>  
-                            <span class="span_radio"> Promoted </span>
-                        </label>
-                    </div>
-                    <div class="radio">
-                        <label>
-                            <input type="radio" name="is_promoted" class="input-radio" formControlName="is_promoted" [value]="0">  
-                            <span class="span_radio"> Not Promoted </span>
-                        </label>
-                    </div>
-                </accordion-group>
+            <accordion-group heading="Promotion" class="accordion-child" [isOpen]="true" accordionRotateImage>
+                <span accordion-heading >
+                    <img src="../../assets/icons/down-arrow.svg"> 
+                </span>
+                <div class="radio">
+                    <label>
+                        <input type="radio" class="input-radio off " name="is_promoted" formControlName="is_promoted" [value]="1" checked>  
+                        <span class="span_radio"> Promoted </span>
+                    </label>
+                </div>
+                <div class="radio">
+                    <label>
+                        <input type="radio" name="is_promoted" class="input-radio" formControlName="is_promoted" [value]="0">  
+                        <span class="span_radio"> Not Promoted </span>
+                    </label>
+                </div>
+            </accordion-group>
             }
           
-            @if(type_field!='category') { <!-- side category filter disappear in case of filter by category -->
+            <!-- @if(type_field!='category') {   -->
             <accordion-group heading="Categories" class="accordion-child" [isOpen]="true" accordionRotateImage>
                 <span accordion-heading >
                     <img src="../../assets/icons/down-arrow.svg"> 
                 </span>
                 <div class="checkbox"> 
-                    @for(category of Categories.controls; track category ){ 
+                    @for(category of Categories.controls; track category){ 
                         <ng-container formArrayName="categories_ids"> 
                             <input [id]="'category'+$index" type="checkbox" [formControlName]="$index">
                             <label [for]="'category'+$index" class="checkbox col-12">
@@ -65,25 +65,25 @@
                     }
                 </div>
             </accordion-group>
-            }
+            <!-- } -->
     
             @if (searchSelection!='services') { 
-                <accordion-group heading="Occasions"  class="accordion-child" [isOpen]="true" accordionRotateImage>
-                    <span accordion-heading >
-                        <img src="../../assets/icons/down-arrow.svg"> 
-                    </span>
-                    <div class="checkbox"> 
-                        @for(occasion of Occasions.controls; track occasion ){ 
-                            <ng-container formArrayName="occasions_ids"> 
-                                <input [id]="'occasion'+$index" type="checkbox" [formControlName]="$index">
-                                <label [for]="'occasion'+$index" class="col-12 checkbox">
-                                    <span></span>
-                                    {{occasions[$index].name}}
-                                </label>
-                            </ng-container>
-                        }
-                    </div>
-                </accordion-group>
+            <accordion-group heading="Occasions"  class="accordion-child" [isOpen]="true" accordionRotateImage>
+                <span accordion-heading >
+                    <img src="../../assets/icons/down-arrow.svg"> 
+                </span>
+                <div class="checkbox"> 
+                    @for(occasion of Occasions.controls; track occasion ){ 
+                        <ng-container formArrayName="occasions_ids"> 
+                            <input [id]="'occasion'+$index" type="checkbox" [formControlName]="$index">
+                            <label [for]="'occasion'+$index" class="col-12 checkbox">
+                                <span></span>
+                                {{occasions[$index].name}}
+                            </label>
+                        </ng-container>
+                    }
+                </div>
+            </accordion-group>
             }
             <accordion-group heading="Rating" class="accordion-child" [isOpen]="true" accordionRotateImage>
                 <span accordion-heading >

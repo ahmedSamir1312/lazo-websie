@@ -1,5 +1,5 @@
 <section class="layout">
-    <app-navbar></app-navbar> 
+    <app-navbar (cartEvent)="cartMenuToggle($event)" (notificationEvent)="bellMenuToggle($event)" ></app-navbar> 
     <app-topbar-filter></app-topbar-filter>  
     <div class="container">
         <div class="content my-5">
@@ -7,5 +7,9 @@
         </div>
     </div>
 </section>
-
+<!--[@slideInOut]="menuState" -->
  
+<!-- <cart class="notification-nav"  (cartEvent)="cartMenuToggle($event)" [ngClass]="{'show':cartHide ,'hide':!cartHide }"></cart> 
+
+<notification class="notification-nav"  (notificationEvent)="bellMenuToggle($event)" [ngClass]="{'show':bellHide ,'hide':!bellHide }"></notification>  
+  -->

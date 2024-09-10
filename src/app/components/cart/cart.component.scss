@@ -1,0 +1,108 @@
+.dashboard {
+    height: 100%;
+    width: 30%;
+    position: absolute;
+    background: #fff;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+ 
+    @media (max-width:1024px) {  
+        width:50%;
+    }
+
+    @media (max-width:768px) {  
+        width:60%;
+    }
+
+    @media (max-width:425px) { 
+        width:70%;
+    }
+
+    @media (max-width:375px) { 
+        width:80%;
+    }
+ 
+}
+
+.dashboard.show {
+    animation-name: fadeInRight;
+    animation-duration: 2s ;
+    animation-iteration-count: 1;
+}
+
+.dashboard.hide {
+     .qty-container {
+        animation-name: fadeOut;
+        animation-duration: 0.5s ;
+        animation-iteration-count: 1;
+        animation-delay: 0s
+    }
+    
+}
+
+  
+   // .qty-container{
+        // display: flex;
+        // align-items: center;
+        // justify-content: center;
+   // }
+    .qty-container .input-qty{
+        text-align: center;
+        padding: 6px 10px;
+        border: none;
+        max-width: 80px;
+        margin: 0 5px; 
+        &:focus{ 
+            border:none;
+            outline:none;
+            caret-color: #E21B33;
+        }
+    }
+    .qty-container .qty-btn-minus,
+    .qty-container .qty-btn-plus{
+        border: 1px solid #E21B33;
+        padding: 10px 13px;
+        font-size: 10px;
+        height: 38px;
+        width: 38px;
+        transition: 0.3s;
+    }
+    .qty-container .qty-btn-plus{
+        margin-left: -1px;
+    }
+    .qty-container .qty-btn-minus{
+        margin-right: -1px;
+    }
+    .btn-rounded{
+    border-radius:5px;
+    }
+ 
+@keyframes fadeInRight {
+    from {
+      opacity: 0;
+      transform: translateX(300px);
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+@keyframes fadeOut {
+    100% {opacity:0.2}
+    50% {opacity: 0}
+  }
+
+
+  .wine-row {
+    display: flex;
+    flex-direction: row;
+    height: 70px;
+    padding: 10px 0;
+  }
+  
+  .wine-text-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }

@@ -23,8 +23,8 @@
             <ul class="icons_menu ml-auto nav navbar-nav align-self-center">
                 @if((user|json) != '{}') {  
                     <li class="nav-item"> 
-                        <a class="nav-link"  (click)="bellToggle=!bellToggle ; cartToggle=true ; pofileToggle=true ">  
-                            <div class="icons"  [ngClass]="{'default':bellToggle , 'active':!bellToggle}">  
+                        <a class="nav-link"  (click)="notificationMenuToggle(bellsToggle) ; bellsToggle=!bellsToggle ; cartToggle=true ; pofileToggle=true ">  
+                            <div class="icons"  [ngClass]="{'default':bellsToggle , 'active':!bellsToggle}">  
                                <img src="assets/icons/bell.svg" alt="bell" height="22px"  width="22px">  
                             </div>
                         </a>
@@ -32,7 +32,7 @@
                 }
 
                 <li class="nav-item">
-                    <a class="nav-link" (click)="cartToggle=!cartToggle ; bellToggle=true ; pofileToggle=true">  
+                    <a class="nav-link" (click)="cartMenuToggle(cartToggle) ;cartToggle=!cartToggle ; bellsToggle=true ; pofileToggle=true ">  
                         <div class="icons"  [ngClass]="{'default':cartToggle  , 'active':!cartToggle}">  
                            <img src="assets/icons/cart.svg" alt="cart" height="22px"  width="22px">  
                         </div>
@@ -41,7 +41,7 @@
                 
                 @if((user|json) != '{}') {
                     <li class="nav-item"  [routerLink]="['/profile']">
-                       <a class="nav-link"  (click)="pofileToggle=!pofileToggle ; bellToggle=true ; cartToggle=true ">  
+                       <a class="nav-link"  (click)="pofileToggle=!pofileToggle ; bellsToggle=true ; cartToggle=true ">  
                             <div class="icons" [ngClass]="{'default':pofileToggle  , 'active':!pofileToggle}"> 
                                 <img src="assets/icons/profile.svg" alt="profile" height="22px"  width="22px">  
                             </div>
@@ -52,7 +52,7 @@
                
                 @if((user|json) != '{}') {
                 <li class="nav-item my-auto"> <!--accountTogggle-->
-                    <button mat-button [matMenuTriggerFor]="accountMenu" class="account" (click)="accountTogggle=!accountTogggle ;pofileToggle=true ; bellToggle=true ; cartToggle=true " >  Account <img src="../../../assets/menu/down_arrow.svg"> </button> <!--[ngClass]="{'account_img rotate':accountTogggle ,'account_img' :!accountTogggle}"-->
+                    <button mat-button [matMenuTriggerFor]="accountMenu" class="account" (click)="accountTogggle=!accountTogggle ;pofileToggle=true ; bellsToggle=true ; cartToggle=true " >  Account <img src="../../../assets/menu/down_arrow.svg"> </button> <!--[ngClass]="{'account_img rotate':accountTogggle ,'account_img' :!accountTogggle}"-->
                     <mat-menu #accountMenu="matMenu"  >
                        <button class="btn btn-danger p-3" mat-menu-item>   <!--(click)="$event.stopPropagation()"-->
                             <ul class="list-unstyled account_list"> 

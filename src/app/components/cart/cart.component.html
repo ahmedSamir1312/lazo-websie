@@ -1,0 +1,31 @@
+<section class="dashboard" [ngClass]="{'show':hide ,'hide':!hide }"> 
+    <a class="my-4" (click)="cartMenuToggle(false) ; hide==true">  <img src="assets/icons/Arrow_Left.svg">  Cart </a>
+    <div class="container-fluid">  
+        <div class="row"> 
+          <div class="col-12">  Cart Page Is Opened</div>
+
+        <div class="col-12">
+            <div class="wine-row">
+                <img src="../../../assets/no-image.jpg">
+                <div class="wine-text-container">
+                    <div>CHATEAU DE SAINT COSME</div>
+                    <div>2009 * Critics 71%</div>
+                </div>
+            </div>
+
+        </div>
+            <div class="col-md-4 mb-3">
+                <div class="qty-container">
+                    <button class="qty-btn-minus  btn btn-danger btn-rounded mr-1" type="button">  <img src="assets/icons/minus.svg"> </button>
+                    <input type="text" name="qty" value="0" class="input-qty"/>
+                    <button class="qty-btn-plus btn btn-danger btn-rounded ml-1" type="button"> <img src="assets/icons/plus.svg"> </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="btn btn-danger">   <img src="assets/icons/edit_profile.svg"> Edit </button>
+</section>
+
+
+ 

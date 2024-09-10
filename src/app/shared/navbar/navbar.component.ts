@@ -1,7 +1,7 @@
  
 import { CommonModule } from "@angular/common";
 import { HttpClientModule } from "@angular/common/http";
-import { Component, OnInit  ,  HostListener, ViewEncapsulation } from "@angular/core";
+import { Component, OnInit  ,  HostListener, ViewEncapsulation, EventEmitter, Output } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatMenuModule } from "@angular/material/menu";
@@ -18,16 +18,17 @@ import { AuthService } from "../../services/auth.service";
 }) 
   
 export class NavbarComponent implements OnInit {
-
+  @Output() cartEvent = new EventEmitter<boolean>();
+  @Output() notificationEvent = new EventEmitter<boolean>();
   cartToggle:boolean=true ;
   pofileToggle:boolean=true ;
-  bellToggle:boolean=true ;
+  bellsToggle:boolean=true ;
   accountTogggle:boolean=true; 
   navbarOpen = false;
   public clicked = false;
   _el: any;
   user:any ={};
-
+ 
   toggleNavbar() {
    this.navbarOpen = !this.navbarOpen;
   }
@@ -53,6 +54,8 @@ export class NavbarComponent implements OnInit {
     localStorage.removeItem("token") ;
     this.router.navigate(['/'])
   }
+
+
   @HostListener('document:click', ['event'])
   
   private clickedOutside(event:any): void {
@@ -61,5 +64,14 @@ export class NavbarComponent implements OnInit {
     }
   }
 
+
+  cartMenuToggle(status:any){
+    this.cartToggle=!this.cartToggle
+    this.cartEvent.emit(status)
+  }
   
+  notificationMenuToggle(status:any) {
+    this.bellsToggle=!this.bellsToggle
+    this.notificationEvent.emit(status)
+  }
 }

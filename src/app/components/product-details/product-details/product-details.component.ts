@@ -2,13 +2,15 @@ import { CommonModule, ViewportScroller } from '@angular/common';
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { VerticalGalleryComponent } from '../../../shared/vertical-gallery/vertical-gallery.component';
-import { ActivatedRoute, NavigationEnd, Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, NavigationExtras, NavigationStart, Router, RouterModule } from '@angular/router';
 import { RatingReviewComponent } from '../rating-review/rating-review.component';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { ProductComponent } from '../../../shared/product/product.component';
 import { ItemListsComponent } from '../item-lists/item-lists.component';
 import { FilterService } from '../../../services/filter.service';
 import { ReadMoreDescriptionComponent } from '../../../shared/read-more-description/read-more-description.component';
+import { filter, timer } from 'rxjs';
+import { UrlService } from '../../../services/url.service';
  
  
  
@@ -26,7 +28,8 @@ export class ProductDetailsComponent implements OnInit {
  public type:any= this.route.snapshot.params['type']
  public related_data:any=[]
  category_ids:any=[];
- 
+ public previousUrl:any;
+ currentUrl:any
  public product_arr:any = [ 
   {  name:'lazo test 1' , imagePath:'assets/no-image.svg' ,price:'100' ,ratings_count:2 , overall_rating:200 } ,
   {  name:'lazo test 2' , imagePath:'assets/no-image.svg' ,price:'100' ,ratings_count:2 , overall_rating:200 } ,
@@ -71,7 +74,14 @@ export class ProductDetailsComponent implements OnInit {
   } 
  }
   
-  constructor(private route:ActivatedRoute , private router:Router , private filter_service:FilterService,  private viewPortScroller:ViewportScroller  ){ 
+  constructor(private route:ActivatedRoute , private router:Router , private filter_service:FilterService,  private urlService:UrlService,private viewPortScroller:ViewportScroller  ){ 
+    this.router.events.pipe(filter((event:any) => event instanceof NavigationEnd)).subscribe((event:NavigationEnd) => {
+      this.previousUrl = this.currentUrl;
+      this.currentUrl = event.url;
+      this.urlService.setPreviousUrl(this.previousUrl);
+      
+    });
+   
     // this.viewPortScroller.scrollToPosition([0, 0]);
     window.scrollTo({
       top:  0,
@@ -91,8 +101,22 @@ export class ProductDetailsComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    
   }
   
+  back(){
+    // if(this.previousUrl?.includes('?')) {
+    //   console.log("ifffff" )
+    //   // this.router.navigateByUrl('some/route', {queryParams: myParamObject});
+    // }else {
+    //   console.log("elseeee" )
+    //   this.router.navigateByUrl(this.previousUrl);
+    // }
+    console.log("previousUrl",this.previousUrl )
+    this.router.navigateByUrl(this.previousUrl);
+  }
+
+
   relatedProducts(form:any){
     this.filter_service.filterTopProductService(form).subscribe((res:any)=>{
      switch(this.type) {

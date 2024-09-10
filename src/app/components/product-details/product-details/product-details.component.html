@@ -4,7 +4,7 @@
       <div class="col-12 align-self-center mt-3 mb-4"> 
         <h1 class="fw-bold mb-0">   
       
-            <a [routerLink]="['/']"> <!--[routerLink]="['/filter']" [queryParams]="{ type:type+'s' }"-->    
+            <a (click)=" back()"  > <!--[routerLink]="['/']"   [routerLink]="['/filter']" [queryParams]="{ type:type+'s' }"-->    
               <img src="assets/icons/Arrow_Left.svg">  
               {{type|titlecase}} Details
             </a>

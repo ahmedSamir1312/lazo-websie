@@ -50,7 +50,7 @@
                 </div>
                 @if(items?.is_promoted=='1'){ 
                 <div class="overlay"> 
-                    <img src="assets/icons/promoted.svg" height="30px" width="30px" title="product">  
+                    <img src="assets/icons/promoted.svg"  title="product">  
                 </div> 
                 }
                 <div class="align-self-center ms-2 card_name">
@@ -87,9 +87,7 @@
     </div>
 
     <div class="modal-body p-0">  
-        
-            <app-login></app-login>  <!--[data]="{'phone': elem?.value}" (verify)="closeVerify($event)"-->
-        
-   </div>
+        <app-login></app-login>  <!--[data]="{'phone': elem?.value}" (verify)="closeVerify($event)"-->
+    </div>
    
 </ng-template>
