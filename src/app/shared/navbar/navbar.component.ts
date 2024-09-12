@@ -48,12 +48,24 @@ export class NavbarComponent implements OnInit {
     this.clicked = true;
   }
 
+  goHome() {
+  //   this.router.navigate(['/'])
+  //   this.service.setPublicHomeRefresh(true)
+  //   this.auth.currentUser.subscribe((currentUserSubject:any) => {
+  //     if(currentUserSubject) {
+  //       this.user = currentUserSubject ; 
+  //     }else {
+  //       this.user ={}
+  //     }
+      
+  //   })
+  }
+
   Logout() {
    // console.log("logout");
     this.user={}
     localStorage.removeItem("current_admin") ;
     localStorage.removeItem("token") ;
-    this.router.navigate(['/'])
     this.service.setPublicHomeRefresh(true)
     this.router.routeReuseStrategy.shouldReuseRoute = function () {
       return false;

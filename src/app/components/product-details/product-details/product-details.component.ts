@@ -2,7 +2,7 @@ import { CommonModule, ViewportScroller } from '@angular/common';
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { VerticalGalleryComponent } from '../../../shared/vertical-gallery/vertical-gallery.component';
-import { ActivatedRoute, NavigationEnd, NavigationExtras, NavigationStart, Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router, RouterModule } from '@angular/router';
 import { RatingReviewComponent } from '../rating-review/rating-review.component';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { ProductComponent } from '../../../shared/product/product.component';
@@ -11,9 +11,7 @@ import { FilterService } from '../../../services/filter.service';
 import { ReadMoreDescriptionComponent } from '../../../shared/read-more-description/read-more-description.component';
 import { filter, timer } from 'rxjs';
 import { UrlService } from '../../../services/url.service';
- 
- 
- 
+
 @Component({
   selector: 'app-product-details',
   standalone: true,
@@ -81,12 +79,7 @@ export class ProductDetailsComponent implements OnInit {
       this.urlService.setPreviousUrl(this.previousUrl);
       
     });
-   
-    // this.viewPortScroller.scrollToPosition([0, 0]);
-    window.scrollTo({
-      top:  0,
-      behavior: 'smooth',
-    }) ;
+ 
    this.route.data.subscribe((res:any)=>{ 
       this.details= res?.data?.a?.data;
       this.feedBack=res?.data?.b?.data;

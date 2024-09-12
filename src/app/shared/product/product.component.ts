@@ -34,6 +34,7 @@ export class ProductComponent implements OnInit{
         this.isMobile = false;
       }
     })
+ 
   } 
 
   ngOnInit(): void {
@@ -95,11 +96,13 @@ export class ProductComponent implements OnInit{
     console.log(this.type)
      switch (this.type) {
       case 'products' :
+      case 'product' :
       case 'best_products' : {
         sent_type = 'product';
         break; 
       }
       case 'services' : 
+      case 'service' :
       case 'best_services' :{
         sent_type = 'service'
         break; 
@@ -110,8 +113,9 @@ export class ProductComponent implements OnInit{
       if(res?.status) {
         console.log("wishlist repsonse",res?.data)
      //   this.toastr.success(res?.message ,'success');
-         this.service.setPublicHomeRefresh(true)
-         this.items.in_wishlist=res?.data?.in_wishlist
+      this.items.in_wishlist=res?.data?.in_wishlist
+       this.service.setPublicHomeRefresh(true)
+     
       }
       else {
         this.toastr.error(res?.errors[0],'error');
@@ -138,6 +142,13 @@ export class ProductComponent implements OnInit{
         behavior: 'smooth',
       }) ;
     })
+  }
+
+  scrollTop(){
+    window.scrollTo({
+      top:  0,
+      behavior: 'smooth',
+    }) ;
   }
 
   // openEditModel( ) {

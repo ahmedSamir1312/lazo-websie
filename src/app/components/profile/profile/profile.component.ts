@@ -93,15 +93,20 @@ export class ProfileComponent implements OnInit{
   // }
 
 
-  updateProfilePhone() {
+  updateProfilePhone(stepper:MatStepper) {
     let form = {phone:this.form.value.edit_phone}
     this.service.editProfile(form).subscribe((res:any)=>{
       if(res?.status) {
+        if(!this.is_confirmed) {
+          this.SendOtp();
+          this.form.patchValue({
+            phone:res?.data?.client?.phone ,
+            edit_phone:res?.data?.client?.phone ,
+          })  
+        }
+      
         this.toastr.success(res?.message ,'success');
-        this.form.patchValue({
-          phone:res?.data?.client?.phone ,
-          edit_phone:res?.data?.client?.phone ,
-        })  
+        stepper.next();
         // this.router.navigate(['/profile'])
       }
       else {
@@ -122,15 +127,17 @@ export class ProfileComponent implements OnInit{
     })
   }
    
+  is_confirmed:boolean=false
   closeVerify(event:any) {
     if(event==true) {
-      this.updateProfilePhone(), 
+      this.is_confirmed=true
+      this.updateProfilePhone(this.stepper), 
       this.modalService.hide() ;
     }
   }
 
  
-  SendOtp(stepper: MatStepper) {
+  SendOtp() {
     let send_form:any ={
       phone: this.form.value.edit_phone,
       account_type:'client'
@@ -140,11 +147,10 @@ export class ProfileComponent implements OnInit{
       //console.log("success" ,res)
       if(res.status&&res?.is_exist){
         // this.updateProfilePhone();
-        stepper.next()  
-        this.toastr.success(res.message ,'success');
+       this.toastr.success(res.message ,'success');
       }
       else {
-       if(res?.errors) {
+       if(res?.errors) { 
           this.toastr.error(res?.errors[0],'error');
         }else {
           this.toastr.error(res?.message,'error');
