@@ -6,6 +6,8 @@ import { CarouselModule } from 'ngx-owl-carousel-o';
 import { ToastrService } from 'ngx-toastr';
 import { CartService } from '../../services/cart.service';
 import { DetailsService } from '../../services/details.service';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { UnauthWishlistComponent } from '../unauth-wishlist/unauth-wishlist.component';
 @Component({
   selector: 'app-vertical-gallery',
   standalone: true,
@@ -15,7 +17,7 @@ import { DetailsService } from '../../services/details.service';
 })
 export class VerticalGalleryComponent  implements OnInit{
   @Input('data') data:any ;
-
+  public modalRef?: BsModalRef;
   public type:any= this.route.snapshot.params['type']
   public id:any= this.route.snapshot.params['id']
   list_form:any;
@@ -44,7 +46,7 @@ export class VerticalGalleryComponent  implements OnInit{
   startPosition: number = 0;
   productImages:any=[]
  
-  constructor(private route:ActivatedRoute , private cart:CartService , private toastr:ToastrService ,private service:DetailsService ) {
+  constructor(private route:ActivatedRoute , private cart:CartService , private toastr:ToastrService ,private service:DetailsService ,public modalService: BsModalService ) {
   // console.log("route",this.type,this.id)
    this.cart.getRefreshList().subscribe((res:any)=>{
     this.list_form=res
@@ -136,7 +138,10 @@ export class VerticalGalleryComponent  implements OnInit{
       if(err?.error?.errors) {
         this.toastr.error(err?.error?.errors[0],'error'); 
       }else {
-        this.toastr.error(err?.error?.message,'error');  
+        // this.toastr.error(err?.error?.message,'error'); 
+        if(err?.error?.message=="Unauthenticated.") {
+          this.modalRef = this.modalService.show(UnauthWishlistComponent, {class:'modal-md modal-dialog-centered'});
+        } 
       }
     })
   }
