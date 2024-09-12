@@ -37,7 +37,7 @@ export class LoginComponent implements OnInit {
   ngOnInit() {
     //Aos.init()
     this.form = this.formbuilder.group({
-      phone:[(this.phone ? this.phone : "525259999" ),[ Validators.required , Validators.pattern("^(5)([0-9]){8}$") ] ], // 9 numbers start with 5    // || '525252525'
+      phone:[(this.phone ),[ Validators.required , Validators.pattern("^(5)([0-9]){8}$") ] ], // 9 numbers start with 5    // || '589898989'
       // session_id:[this.session_id ? this.session_id : null ] 
     })
  
@@ -128,7 +128,12 @@ export class LoginComponent implements OnInit {
         this.router.navigate(['/auth','login',this.form.value.phone]) 
       }
       else {
-        this.toastr.error(res?.errors[0],'error');
+        if(res?.errors) {
+          this.toastr.error(res?.errors[0],'error');
+        }else {
+          this.toastr.error(res?.message,'error');
+        }
+       
       }
     },
     (err:any)=>{

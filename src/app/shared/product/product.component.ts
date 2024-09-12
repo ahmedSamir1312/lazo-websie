@@ -79,7 +79,6 @@ export class ProductComponent implements OnInit{
         if(res?.data?.session_id){
           localStorage.setItem("session_id",res?.data?.session_id) 
         }
-       
         this.toastr.success(res?.message ,'success');
       }
       else {
@@ -109,8 +108,10 @@ export class ProductComponent implements OnInit{
  
     this.cart.addToWishList(sent_type,this.items?.id).subscribe((res:any)=>{
       if(res?.status) {
-        this.toastr.success(res?.message ,'success');
+        console.log("wishlist repsonse",res?.data)
+     //   this.toastr.success(res?.message ,'success');
          this.service.setPublicHomeRefresh(true)
+         this.items.in_wishlist=res?.data?.in_wishlist
       }
       else {
         this.toastr.error(res?.errors[0],'error');

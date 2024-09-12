@@ -1,17 +1,16 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, TemplateRef } from '@angular/core';
+import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../../services/auth.service';
 import { ToastrService } from 'ngx-toastr';
-import { environment } from '../../../../environments/environment';
-import { PublicService } from '../../../services/public.service';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { ProfileService } from '../../../services/profile.service';
 import { BsModalRef,  BsModalService,  ModalModule } from 'ngx-bootstrap/modal';
 import { VerifyComponent } from '../../auth/verify/verify.component';
-import {MatStepperModule} from '@angular/material/stepper';
-import { forkJoin } from 'rxjs';
+import {MatStepper, MatStepperModule} from '@angular/material/stepper';
+ 
+ 
 @Component({
   selector: 'app-profile',
   standalone: true,
@@ -30,7 +29,7 @@ export class ProfileComponent implements OnInit{
   form!:FormGroup ;
   // cities:any=[];
   public modalRef?: BsModalRef;
-  
+  @ViewChild(MatStepper) stepper!: MatStepper;
    constructor( private formBuilder:FormBuilder ,public modalService: BsModalService, private authService:AuthService  ,  private service:ProfileService,  private toastr:ToastrService ,private route:ActivatedRoute ) {
     this.form = this.formBuilder.group({ 
       image:[null,Validators.required],
@@ -56,7 +55,7 @@ export class ProfileComponent implements OnInit{
   profileDetails() {
     this.route.data.subscribe((res:any)=>{ 
       this.details=res?.data?.data
-      console.log("profileDetails",this.details)
+     // console.log("profileDetails",this.details)
       this.images.push(this.details?.imagePath)
       this.form.patchValue({
         image: this.details?.imagePath,
@@ -130,7 +129,8 @@ export class ProfileComponent implements OnInit{
     }
   }
 
-  SendOtp() {
+ 
+  SendOtp(stepper: MatStepper) {
     let send_form:any ={
       phone: this.form.value.edit_phone,
       account_type:'client'
@@ -138,12 +138,18 @@ export class ProfileComponent implements OnInit{
 
     this.authService.sendOtp(send_form).subscribe((res:any)=>{
       //console.log("success" ,res)
-      if(res.status==true){
+      if(res.status&&res?.is_exist){
         // this.updateProfilePhone();
+        stepper.next()  
         this.toastr.success(res.message ,'success');
       }
       else {
-        this.toastr.error(res?.errors[0],'error');
+       if(res?.errors) {
+          this.toastr.error(res?.errors[0],'error');
+        }else {
+          this.toastr.error(res?.message,'error');
+        }
+       
       }
     },
     (err:any)=>{

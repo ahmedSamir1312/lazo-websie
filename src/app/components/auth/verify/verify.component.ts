@@ -87,7 +87,7 @@ export class VerifyComponent implements OnInit  {
       if(res.status==true){
       //  this.toastr.success(res.message ,'success');
         if(!this.verify_profile) {
-            localStorage.removeItem("session_id")
+            // localStorage.removeItem("session_id")
             if(this.from == 'login') {
               this.login();
             } 
@@ -121,7 +121,7 @@ export class VerifyComponent implements OnInit  {
         this.toastr.success(res?.message ,'success');
         localStorage.setItem("token",res?.data?.access_token) 
         // localStorage.setItem("current_admin",JSON.stringify(res?.data)) 
-        // localStorage.removeItem("session_id") 
+        localStorage.removeItem("session_id") 
         this.router.navigate(['/'])
       }
       else {
@@ -148,6 +148,7 @@ export class VerifyComponent implements OnInit  {
         this.toastr.success(res?.message ,'success');
         localStorage.setItem("token",res?.data?.access_token) 
         // localStorage.setItem("current_admin",JSON.stringify(res?.data)) 
+        localStorage.removeItem("session_id") 
         sessionStorage.removeItem("signup_form") 
         this.router.navigate(['/'])
       }

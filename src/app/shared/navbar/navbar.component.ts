@@ -7,6 +7,7 @@ import { MatButtonModule } from "@angular/material/button";
 import { MatMenuModule } from "@angular/material/menu";
 import { Router, RouterModule } from "@angular/router";
 import { AuthService } from "../../services/auth.service";
+import { PublicService } from "../../services/public.service";
  
 @Component({
   selector: 'app-navbar',
@@ -33,7 +34,7 @@ export class NavbarComponent implements OnInit {
    this.navbarOpen = !this.navbarOpen;
   }
 
-  constructor(private auth:AuthService , private router:Router) { 
+  constructor(private auth:AuthService ,  public service:PublicService,private router:Router) { 
     this.auth.currentUser.subscribe((currentUserSubject:any) => {
       this.user = currentUserSubject ; 
     })
@@ -53,6 +54,10 @@ export class NavbarComponent implements OnInit {
     localStorage.removeItem("current_admin") ;
     localStorage.removeItem("token") ;
     this.router.navigate(['/'])
+    this.service.setPublicHomeRefresh(true)
+    this.router.routeReuseStrategy.shouldReuseRoute = function () {
+      return false;
+    };
   }
 
 

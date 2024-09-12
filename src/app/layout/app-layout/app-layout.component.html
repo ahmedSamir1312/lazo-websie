@@ -9,7 +9,10 @@
 </section>
 <!--[@slideInOut]="menuState" -->
  
-<!-- <cart class="notification-nav"  (cartEvent)="cartMenuToggle($event)" [ngClass]="{'show':cartHide ,'hide':!cartHide }"></cart> 
+<!-- @if(cartHide) {  
+    <cart class="notification-nav"  (cartEvent)="cartMenuToggle($event)" [ngClass]="{'show':cartHide ,'hide':!cartHide }"></cart> 
+}
 
-<notification class="notification-nav"  (notificationEvent)="bellMenuToggle($event)" [ngClass]="{'show':bellHide ,'hide':!bellHide }"></notification>  
-  -->
+@if(bellHide) { 
+  <notification class="notification-nav"  (notificationEvent)="bellMenuToggle($event)" [ngClass]="{'show':bellHide ,'hide':!bellHide }"></notification>   
+} -->
