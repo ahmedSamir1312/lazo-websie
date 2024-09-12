@@ -1,0 +1,19 @@
+<div class="modal-header justify-content-end px-3">   
+    <a (click)="modalService.hide()"> 
+        <img src="assets/icons/close_square.svg">
+    </a> 
+</div>
+
+<div class="modal-body p-0">  
+  <div class="container-fluid">
+    <div class="row">
+        <div class="col-12 text-center">
+            <img src="assets/shared/wishlist_auth.svg"> 
+            <h2> You need to login / Sign Up first </h2>
+            <span class="text-secondary">You can see your notifications when you login. </span>
+            <button class="btn btn-danger w-100 mt-4 mb-3" (click)="goWishlistAuth('login')"> Login</button>
+            <button class="btn btn-outline-danger w-100 mb-3"  (click)="goWishlistAuth('signup')"> Signup</button>
+        </div>
+    </div>
+  </div>
+</div>

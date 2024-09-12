@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, map, Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 
 @Injectable({
@@ -21,7 +21,13 @@ export class AuthService {
         formData.append(key,`${value}`)
       }
     }
-    return this.http.post(`${environment.endpoint}/client/login`,formData)
+    return this.http.post(`${environment.endpoint}/client/login`,formData).pipe(map((user: any) => {
+      if ((user && user.data?.access_token )) {
+          localStorage.setItem(`${environment.currentUserKey}`, JSON.stringify(user.data));
+          this.currentUserSubject.next(user.data);
+        } 
+        return user;
+      }));
   }
 
   signup(form:any){
@@ -31,7 +37,13 @@ export class AuthService {
         formData.append(key,`${value}`)
       }
     }
-    return this.http.post(`${environment.endpoint}/client/register`,formData)
+    return this.http.post(`${environment.endpoint}/client/register`,formData).pipe(map((user: any) => {
+      if ((user && user.data?.access_token )) {
+          localStorage.setItem(`${environment.currentUserKey}`, JSON.stringify(user.data));
+          this.currentUserSubject.next(user.data);
+        } 
+        return user;
+      }));
   }
  
 

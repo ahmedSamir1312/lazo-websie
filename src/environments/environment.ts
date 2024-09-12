@@ -3,5 +3,5 @@ export const environment = {
     endpoint:'https://lazo.sa/backend/public/api' ,
     url:'https://lazo.sa/backend/public/api' ,
     files:'https://lazo.sa/backend/public/',
-    currentUserKey:'lazo'
+    currentUserKey:'current_admin'
   };

@@ -120,7 +120,7 @@ export class VerifyComponent implements OnInit  {
       if(res?.status) {
         this.toastr.success(res?.message ,'success');
         localStorage.setItem("token",res?.data?.access_token) 
-        localStorage.setItem("current_admin",JSON.stringify(res?.data)) 
+        // localStorage.setItem("current_admin",JSON.stringify(res?.data)) 
         // localStorage.removeItem("session_id") 
         this.router.navigate(['/'])
       }
@@ -147,7 +147,7 @@ export class VerifyComponent implements OnInit  {
       if(res?.status) {
         this.toastr.success(res?.message ,'success');
         localStorage.setItem("token",res?.data?.access_token) 
-        localStorage.setItem("current_admin",JSON.stringify(res?.data)) 
+        // localStorage.setItem("current_admin",JSON.stringify(res?.data)) 
         sessionStorage.removeItem("signup_form") 
         this.router.navigate(['/'])
       }

@@ -9,6 +9,7 @@ import { ToastrService } from 'ngx-toastr';
 import { PublicService } from '../../services/public.service';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { LoginComponent } from '../../components/auth/login/login.component';
+import { UnauthWishlistComponent } from '../unauth-wishlist/unauth-wishlist.component';
  
 @Component({
   selector: 'app-product',
@@ -118,9 +119,12 @@ export class ProductComponent implements OnInit{
       if(err?.error?.errors) {
         this.toastr.error(err?.error?.errors[0],'error'); 
       }else {
-        this.toastr.error(err?.error?.message,'error');  
-        // let login!:TemplateRef<void>
-        // this.modalRef = this.modalService.show(LoginComponent, {class:'login modal-dialog-centered'});
+        // this.toastr.error(err?.error?.message,'error');  
+
+        if(err?.error?.message=="Unauthenticated.") {
+          this.modalRef = this.modalService.show(UnauthWishlistComponent, {class:'modal-md modal-dialog-centered'});
+        }
+        
       }
       
     })
@@ -137,7 +141,7 @@ export class ProductComponent implements OnInit{
 
   // openEditModel( ) {
   //  let login!:TemplateRef<void>
-  //   this.modalRef = this.modalService.show(login, {class:'modal-dialog-centered'});
+  //   this.modalRef = this.modalService.show(UnauthWishlistComponent, {class:'modal-dialog-centered'});
   // }
 
 }
