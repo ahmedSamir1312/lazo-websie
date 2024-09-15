@@ -20,7 +20,7 @@ export class OccasionsComponent implements OnInit {
   searchText:any;
   constructor(private public_service:PublicService , private filter_service:FilterService ,private top_service:TopService , private router:Router) {
     this.top_service.getPublicSearchRefresh().subscribe((res:any)=>{
-     // console.log("Hommmmmmmmmmmmmmmmmme",res) 
+     // console.log("res",res) 
       if(res){
         this.searchText=res
       }

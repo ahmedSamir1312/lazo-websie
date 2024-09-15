@@ -1,31 +1,34 @@
-<section class="dashboard" [ngClass]="{'show':hide ,'hide':!hide }"> 
-    <a class="my-4" (click)="cartMenuToggle(false) ; hide==true">  <img src="assets/icons/Arrow_Left.svg">  Cart </a>
-    <div class="container-fluid">  
-        <div class="row"> 
-          <div class="col-12">  Cart Page Is Opened</div>
-
-        <div class="col-12">
-            <div class="wine-row">
-                <img src="../../../assets/no-image.jpg">
-                <div class="wine-text-container">
-                    <div>CHATEAU DE SAINT COSME</div>
-                    <div>2009 * Critics 71%</div>
+<section class="cart show"> <!--[ngClass]="{'show':hide ,'hide':!hide }"--> 
+    <h2 class="fw-bold p-3"> <a class="my-4" (click)="cartMenuToggle(false) ; hide==true">  <img src="assets/icons/Arrow_Left.svg">  Cart </a> </h2> 
+    @for(item of [].constructor(8); track item) {  
+        <div class="card m-3 p-3">  
+            <div class="container-fluid">  
+                <div class="row"> 
+                    <div class="items_image col-lg-4 col-md-4 col-12 align-self-center mb-2"></div>
+                    <div class="col-lg-8 col-md-8 col-12 align-self-center mb-2">
+                        <div class="items_description">
+                            <h2 class="mb-1">Name of product</h2>
+                            <p class="text-secondary mb-1">Extra Item 1 - Extra Item 2 - Extra Item 1 - Extra Item 2</p>
+                            <h2 class="text-danger"> SAR 350 <span class="text-secondary"> <del> SAR 450</del> </span>  </h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="row justify-content-between"> 
+                    <div class="col-md-7 col-7 align-self-center mb-1 px-0">
+                        <div class="qty-container">
+                            <button class="qty-btn-minus  btn btn-danger btn-rounded mr-1" type="button">  <img src="assets/icons/minus.svg"> </button>
+                            <input type="text" name="qty" value="0" class="input-qty"/>
+                            <button class="qty-btn-plus btn btn-danger btn-rounded ml-1" type="button"> <img src="assets/icons/plus.svg"> </button>
+                        </div>
+                    </div>
+                    <div class="col-md-5 col-5  align-self-center mb-1 text-end edit">
+                        <button class="btn btn-danger">   <img src="assets/icons/edit_profile.svg"> Edit </button>
+                    </div>
                 </div>
             </div>
-
-        </div>
-            <div class="col-md-4 mb-3">
-                <div class="qty-container">
-                    <button class="qty-btn-minus  btn btn-danger btn-rounded mr-1" type="button">  <img src="assets/icons/minus.svg"> </button>
-                    <input type="text" name="qty" value="0" class="input-qty"/>
-                    <button class="qty-btn-plus btn btn-danger btn-rounded ml-1" type="button"> <img src="assets/icons/plus.svg"> </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <button class="btn btn-danger">   <img src="assets/icons/edit_profile.svg"> Edit </button>
+        </div> 
+    }
 </section>
 
 
- 
+  

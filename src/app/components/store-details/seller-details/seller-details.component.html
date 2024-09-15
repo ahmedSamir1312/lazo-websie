@@ -60,7 +60,7 @@
                                         <input [id]="'category'+$index" type="checkbox" [formControlName]="$index" (change)="getCheckedValues($event)">
                                         <label [for]="'category'+$index" class="checkbox col-12">
                                             <span></span>
-                                            {{categories[$index].name}}
+                                            {{categories[$index]?.name}}
                                         </label>
                                     </ng-container>
                                 }

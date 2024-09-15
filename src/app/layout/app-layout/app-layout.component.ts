@@ -48,17 +48,21 @@ export class AppLayoutComponent implements OnInit{
  
   cartMenuToggle(event:any){
     if(event) {
-      this.cartHide=true
+      document.body.style.overflowY = 'hidden';
+      this.cartHide=true;
     }else {
-      this.cartHide=false
+      this.cartHide=false;
+      document.body.style.overflowY = 'auto';
     }
   }
 
   bellMenuToggle(event:any){
     if(event) {
-      this.bellHide=true
+      this.bellHide=true;
+      document.body.style.overflowY = 'hidden';
     }else {
-      this.bellHide=false
+      this.bellHide=false;
+      document.body.style.overflowY = 'auto';
     }
   }
 }

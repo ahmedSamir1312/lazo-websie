@@ -1,4 +1,4 @@
-import { CommonModule, ViewportScroller } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatTabsModule } from '@angular/material/tabs';
@@ -8,10 +8,9 @@ import { StoreCategoriesProductsComponent } from '../store-categories-products/s
 import {MatMenuModule} from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
 import { SearchByNamePipe } from '../../../pipes/search-by-name.pipe';
-import { FilterService } from '../../../services/filter.service';
 import { RatingReviewComponent } from '../../product-details/rating-review/rating-review.component';
 import { ReadMoreDescriptionComponent } from '../../../shared/read-more-description/read-more-description.component';
-import { timer } from 'rxjs';
+ 
 
 @Component({
   selector: 'app-seller-details',
@@ -33,11 +32,9 @@ export class SellerDetailsComponent implements OnInit {
   public feedBack:any ;
   searchText:any ;
   searchArr:any=[]
-
  
-  constructor(private route:ActivatedRoute , private router:Router , private formbuilder:FormBuilder ,private viewPortScroller:ViewportScroller) {
-    // this.viewPortScroller.scrollToPosition([0, 0]);
-  
+  constructor(private route:ActivatedRoute , private router:Router , private formbuilder:FormBuilder) {
+     
     switch(this.route.snapshot.params['type']) { 
       case '0' : {
         this.type='products' ;
@@ -76,11 +73,10 @@ export class SellerDetailsComponent implements OnInit {
   
   resetShowItem(event:any) {
     this.statusIndex =event.index
-    this.router.navigate(['/store',this.statusIndex,this.id])
+    this.router.navigate(['/store',this.statusIndex,this.id] )
     this.router.routeReuseStrategy.shouldReuseRoute = function () {
       return false;
     };
- 
   }
  
   get Categories():any {
@@ -88,7 +84,6 @@ export class SellerDetailsComponent implements OnInit {
   }
 
   checked_categories:any=[];
-
   selectedFilterCategories :any=[];
   getCheckedValues(event:any) {
     this.checked_categories=[]
@@ -111,11 +106,10 @@ export class SellerDetailsComponent implements OnInit {
   
   }
 
-  onChangeSearch(value:any){
-    console.log("SSSS",value)
-    this.searchArr = this.categories.filter((val:any) =>
-      val.name.toLowerCase().includes(value)
-    );
-  }
+  // onChangeSearch(value:any){
+  //   this.searchArr = this.categories.filter((val:any) =>
+  //     val.name.toLowerCase().includes(value)
+  //   );
+  // }
   
 }

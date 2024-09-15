@@ -9,7 +9,7 @@ import { ProductComponent } from '../../../shared/product/product.component';
 import { ItemListsComponent } from '../item-lists/item-lists.component';
 import { FilterService } from '../../../services/filter.service';
 import { ReadMoreDescriptionComponent } from '../../../shared/read-more-description/read-more-description.component';
-import { filter, timer } from 'rxjs';
+import { filter} from 'rxjs';
 import { UrlService } from '../../../services/url.service';
 
 @Component({
@@ -105,10 +105,9 @@ export class ProductDetailsComponent implements OnInit {
     //   console.log("elseeee" )
     //   this.router.navigateByUrl(this.previousUrl);
     // }
-    console.log("previousUrl",this.previousUrl )
+    //console.log("previousUrl",this.previousUrl )
     this.router.navigateByUrl(this.previousUrl);
   }
-
 
   relatedProducts(form:any){
     this.filter_service.filterTopProductService(form).subscribe((res:any)=>{
@@ -125,13 +124,6 @@ export class ProductDetailsComponent implements OnInit {
     })
   }
  
-  goRelatedProduct(related_id:any ) {
-    this.router.navigate(['/'+`${this.type}`,related_id])
-     this.router.routeReuseStrategy.shouldReuseRoute = function () {
-       return false;
-     };
-  }
-
   getAllRelatedProducts() {
     this.router.navigate(['/filter'], {queryParams: { 'category': this.category_ids[0]}});  
     this.filter_service.setRefreshTitle({title:'category',value:this.details?.categories[0]?.name })

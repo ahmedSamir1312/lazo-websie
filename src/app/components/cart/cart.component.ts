@@ -19,7 +19,7 @@ export class CartComponent implements OnInit {
   }
 
   cartMenuToggle(status:any) {
-    console.log(this.hide ,this.hide)
+   // console.log(this.hide ,this.hide)
     this.cartEvent.emit(status);
   }
 

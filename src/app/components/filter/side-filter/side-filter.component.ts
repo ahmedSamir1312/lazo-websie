@@ -320,7 +320,7 @@ export class SideFilterComponent implements OnInit {
 
     this.rates.map((perm:any, i:any) => {
       if (this.rolerates.indexOf(perm.id) !== -1) {
-        console.log("enter enter enter ")
+        // console.log("enter enter enter ")
         this.Rates.at(i).patchValue(true)
       }
     })
@@ -424,7 +424,7 @@ export class SideFilterComponent implements OnInit {
         break ;
       };
     }
-    console.log("searchInputValue searchInputValue",this.searchInputValue)
+    // console.log("searchInputValue searchInputValue",this.searchInputValue)
     if(this.searchInputValue) {
       this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() , 'key':this.searchInputValue } }) 
       this.top_service.setLocalSearchRefresh(this.searchInputValue)

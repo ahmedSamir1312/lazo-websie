@@ -192,7 +192,7 @@ export class TopbarFilterComponent implements OnInit {
       val.toLowerCase().includes(value)
     })
    
-    console.log("valuevaluevaluevaluevaluevalue",value.length)
+    // console.log("valuevaluevaluevaluevaluevalue",value.length)
     if(value==" ") {
       // this.showResults=false;
       this.searchText=''

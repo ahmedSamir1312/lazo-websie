@@ -63,7 +63,7 @@ export class ProfileEditComponent implements OnInit{
   profileDetails() {
     this.route.data.subscribe((res:any)=>{ 
       this.details=res?.data?.data
-      console.log("profileDetails",this.details)
+     // console.log("profileDetails",this.details)
       this.images.push(this.details?.imagePath)
       this.form.patchValue({
         image: this.details?.imagePath,
@@ -99,7 +99,7 @@ export class ProfileEditComponent implements OnInit{
           }
           reader.readAsDataURL(event.target.files[i]);
         }
-        console.log("images",this.images)
+       // console.log("images",this.images)
       }
       
       this.public_service.uploadFiles(this.uploded_img).subscribe((res:any)=>{

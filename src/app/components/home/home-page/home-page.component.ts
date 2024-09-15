@@ -1,5 +1,5 @@
 import { Component, ElementRef, OnInit, Renderer2, ViewEncapsulation } from '@angular/core';
-import { Router, RouterModule } from '@angular/router';
+import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { CategoryComponent } from '../category/category.component';
 import { ProductComponent } from '../../../shared/product/product.component';
@@ -7,8 +7,7 @@ import { OccasionsComponent } from '../occasions/occasions.component';
 import { map } from 'rxjs';
 import { PublicService } from '../../../services/public.service';
 import { HttpClientModule } from '@angular/common/http';
-import { ViewportScroller } from '@angular/common';
-
+ 
 @Component({
   selector: 'app-home-page',
   standalone: true,
@@ -123,24 +122,29 @@ export class HomePageComponent implements OnInit{
  
   banners_arr:any=[];
   seller_arr:any=[];
-  product_arr:any=[];
-  service_arr:any=[];
-
-  constructor(private public_service:PublicService  , public element:ElementRef , private router:Router,private viewPortScroller:ViewportScroller) { 
-    // this.viewPortScroller.scrollToPosition([0, 0]);
+  public product_arr:any=[];
+  public service_arr:any=[];
+  
+ 
+  constructor(private public_service:PublicService  , public element:ElementRef ) { 
+ 
     window.scrollTo({
       top:  0,
       behavior: 'smooth',
     }) ;
-    this.public_service.getPublicHomeRefresh().subscribe((res)=>{
-      if(res==true) {
-        this.topHomeData() ;
-      }
+    
+ 
+    this.public_service.getPublicHomeRefresh().subscribe((res:any)=>{
+     if(Object.keys(res).length!=0) {
+      this.product_arr= res['data']?.top_rated_products;
+      this.service_arr=res['data']?.top_rated_services;
+     }
     })
+    
   }
 
   ngOnInit(): void {
-    this.topHomeData() ;
+   this.topHomeData() ;
    this.homeBanners();
   //  this.topSeller();
   //  this.topProducts();
@@ -156,10 +160,10 @@ export class HomePageComponent implements OnInit{
 
   topHomeData() {
     this.public_service.Home().subscribe((res:any)=>{
-      console.log("Home Top", res['data'])
-      this.product_arr= res['data']?.top_rated_products
-      this.service_arr=res['data']?.top_rated_services
-      this.seller_arr=res['data']?.top_rated_providers
+    // console.log("Home Home Home Home" ,res?.data['top_rated_products'] ,res?.data['top_rated_services']  )
+      this.product_arr= res?.data['top_rated_products']
+      this.service_arr=res?.data['top_rated_services']
+      this.seller_arr=res?.data['top_rated_providers']
     })
   }
   

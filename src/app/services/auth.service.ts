@@ -10,8 +10,12 @@ export class AuthService {
   public currentUserSubject!: BehaviorSubject<any>;
   public currentUser!: Observable<any>;
   constructor(private http:HttpClient) { 
-    this.currentUserSubject = new BehaviorSubject<any>(JSON.parse(localStorage.getItem('current_admin') || '{}'));
-    this.currentUser = this.currentUserSubject.asObservable();
+    // if (typeof localStorage !== 'undefined') { 
+      // const localStorage:any = document.defaultView?.localStorage;
+      this.currentUserSubject = new BehaviorSubject<any>(JSON.parse(localStorage.getItem('current_admin') || '{}'));
+      this.currentUser = this.currentUserSubject.asObservable();
+    // }
+ 
   }
 
   login(form:any){
@@ -25,7 +29,7 @@ export class AuthService {
       if ((user && user.data?.access_token )) {
           localStorage.setItem(`${environment.currentUserKey}`, JSON.stringify(user.data));
           this.currentUserSubject.next(user.data);
-        } 
+        }  
         return user;
       }));
   }

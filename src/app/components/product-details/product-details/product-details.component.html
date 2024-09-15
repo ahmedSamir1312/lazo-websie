@@ -4,7 +4,7 @@
       <div class="col-12 align-self-center mt-3 mb-4"> 
         <h1 class="fw-bold mb-0">   
       
-            <a (click)=" back()"  > <!--[routerLink]="['/']"   [routerLink]="['/filter']" [queryParams]="{ type:type+'s' }"-->    
+            <a (click)="back()"> <!--[routerLink]="['/']"   [routerLink]="['/filter']" [queryParams]="{ type:type+'s' }"-->    
               <img src="assets/icons/Arrow_Left.svg">  
               {{type|titlecase}} Details
             </a>
@@ -274,25 +274,23 @@
   @if(details?.overall_rating) {   
     <h2 class="fw-bold text-start my-4">Product Ratings & Reviews</h2>
   } 
-    <rating-review [data] = "feedBack"> </rating-review> 
- 
 
-  
+  <rating-review [data] = "feedBack"> </rating-review> 
  
   @if(related_data.length!=0) {  
     <div class="products">  
       <div class="row my-4"> 
-          <div class="col-12 align-self-center"> <h2 class="fw-bold mb-0"> Related {{type|titlecase}}s </h2> </div> <!--col-md-6 col-8-->
+          <div class="col-12 align-self-center"> <h2 class="fw-bold mb-0"> Related {{type|titlecase}}s </h2> </div> 
           <!-- <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" (click)="getAllRelatedProducts()"> See All </a> </div> [routerLink]= "['/filter']" [queryParams]=" { 'type' : type == 'service' ? 'services' : 'products' } " -->
       </div>
       <div class="product_carousel"> 
           <owl-carousel-o [options]="ProductOptions">
               @for(product of related_data ; track product ) {
-                  <ng-template carouselSlide [id]="product?.id">
-                      <div class="card">
-                          <app-product [data]="{type:type,values:product}" (click)="goRelatedProduct(product?.id)"> </app-product>
-                      </div>
-                  </ng-template> 
+                <ng-template carouselSlide [id]="product?.id">
+                    <div class="card">
+                        <app-product [data]="{type:type,values:product}"> </app-product> 
+                    </div>
+                </ng-template> 
               }
           </owl-carousel-o>
       </div>  

@@ -19,14 +19,18 @@ import { UnauthWishlistComponent } from '../unauth-wishlist/unauth-wishlist.comp
   styleUrl: './product.component.scss'
 })
  
-export class ProductComponent implements OnInit{
-  isMobile:boolean=false ;
-  @Input('data') data:any;
-  items:any=[];
-  type:any='';
+export class ProductComponent implements OnInit {
+  
   public modalRef?: BsModalRef; 
 
+  @Input('data') data:any;
+  isMobile:boolean=false ;
+ 
+  items:any=[];
+  type:any=''; 
+  sent_type:any ;
   constructor(private observer:BreakpointObserver , public router:Router , private cart:CartService  ,public modalService: BsModalService, public service:PublicService, private toastr:ToastrService) {
+  
     this.observer.observe(['(max-width:500px)']).subscribe((screenSizes: any) => {  
       if (screenSizes.matches) {
         this.isMobile = true;
@@ -40,41 +44,54 @@ export class ProductComponent implements OnInit{
   ngOnInit(): void {
     this.type=this.data.type;
     this.items=this.data.values;
-    // console.log("type",this.type)
+
+    switch (this.type) {
+      case 'products' :
+      case 'product' :
+      case 'best_products' : {
+       this.sent_type = 'product';
+        break; 
+      }
+      case 'services' : 
+      case 'service' :
+      case 'best_services' : {
+        this.sent_type = 'service'
+        break; 
+      }
+    }
   }
  
-  prepareCartItem(id:any , type:any){
+  prepareCartItem(id:any){
     
-  let form:any ;
+   let form:any ;
    let session:any =localStorage.getItem('session_id');
-   switch(type) {
-    case 'products':
-    case 'best_products':
-    {
-      form = {
-        product_id :id, 
-        product_quantity:1,
-        session_id:session?session:null
-      }
-      break ;
-    }
-    case 'services':
-    case 'best_services' : {
-      form = {
-        service_id :id, 
-        service_quantity:1,
-       session_id:session?session:null
-      }
-      break ;
-    }
  
+   switch(this.sent_type) {
+    
+      case 'product' : {
+        form = {
+          product_id :id, 
+          product_quantity:1,
+          session_id:session?session:null
+        }
+        break ;
+      }
+      
+      case 'service':{
+        form = {
+          service_id :id, 
+          service_quantity:1,
+          session_id:session?session:null
+        }
+        break ;
+      }
    }
     
-   this.addItem(form)
+   this.addItemCart(form)
    
   }
 
-  addItem(form:any) {
+  addItemCart(form:any) {
     this.cart.addItemToCart(form).subscribe((res:any)=>{
       if(res?.status) {
         if(res?.data?.session_id){
@@ -85,36 +102,17 @@ export class ProductComponent implements OnInit{
       else {
         this.toastr.error(res?.errors[0],'error');
       }
-      console.log("res",res)
     },(err:any)=>{
       this.toastr.error(err?.error?.errors[0],'error');
     })
   }
   
   addToWishList() {
-   let sent_type:any ;
-    console.log(this.type)
-     switch (this.type) {
-      case 'products' :
-      case 'product' :
-      case 'best_products' : {
-        sent_type = 'product';
-        break; 
-      }
-      case 'services' : 
-      case 'service' :
-      case 'best_services' :{
-        sent_type = 'service'
-        break; 
-      }
-    }
- 
-    this.cart.addToWishList(sent_type,this.items?.id).subscribe((res:any)=>{
+    this.cart.addToWishList(this.sent_type,this.items?.id).subscribe((res:any)=>{
       if(res?.status) {
-        console.log("wishlist repsonse",res?.data)
-     //   this.toastr.success(res?.message ,'success');
-      this.items.in_wishlist=res?.data?.in_wishlist
-       this.service.setPublicHomeRefresh(true)
+        //  console.log("wishlist repsonse",res?.data)
+        this.items.in_wishlist=res?.data?.in_wishlist
+        // this.service.setPublicHomeRefresh(true)
      
       }
       else {
@@ -123,15 +121,12 @@ export class ProductComponent implements OnInit{
     },(err:any)=>{
       if(err?.error?.errors) {
         this.toastr.error(err?.error?.errors[0],'error'); 
-      }else {
-        // this.toastr.error(err?.error?.message,'error');  
-
+      }
+      else {
         if(err?.error?.message=="Unauthenticated.") {
           this.modalRef = this.modalService.show(UnauthWishlistComponent, {class:'modal-md modal-dialog-centered'});
         }
-        
       }
-      
     })
   }
 
@@ -144,16 +139,17 @@ export class ProductComponent implements OnInit{
     })
   }
 
-  scrollTop(){
+  viewItems(item_id:any) {
+    
     window.scrollTo({
       top:  0,
       behavior: 'smooth',
-    }) ;
+    }) ; 
+
+    this.router.navigate(['/'+`${this.sent_type}`,item_id])
+    this.router.routeReuseStrategy.shouldReuseRoute = function () {
+      return false;
+    };
   }
-
-  // openEditModel( ) {
-  //  let login!:TemplateRef<void>
-  //   this.modalRef = this.modalService.show(UnauthWishlistComponent, {class:'modal-dialog-centered'});
-  // }
-
+ 
 }

@@ -1,20 +1,17 @@
 @if(items && type!='seller') {  
     <section class="product"> 
-        <div >  
+        <div>  
             <div class="coverPhoto" [style.background-image]="'url('+items?.imagePath+')'" appMissingImage> </div>
-            <div class="overlay"  > 
+            <div class="overlay"> 
               <div (click)="addToWishList()"> <img src="assets/shared/{{items?.in_wishlist?'in_wishlist':'not_in_wishlist'}}.svg" > </div>   
             </div>
-            <!-- <img class="coverImg" [src]="items?.imagePath"  alt="no imagePath"  appMissingImage style="border-top-right-radius:10px ; border-top-left-radius:10px ; max-height: 180px !important">   -->
+            
             <div [ngClass]="{'px-2 pb-2':isMobile,'pb-3 px-3':!isMobile}">  
             
-                <div class="details mt-2"  [routerLink]="['/',(type == 'products'? 'product' : 'service') , items?.id]" (click)="scrollTop()">
+                <div class="details mt-2"  (click)="viewItems(items?.id)"> 
 
                     <h2 class="mb-2 name"> {{items?.name |titlecase}}</h2>
-                    <!-- <h2 class="one-line mb-0">
-                        <span>{{(items?.name|titlecase)}}</span> 
-                    </h2> -->
-                
+                    
                     <h3 class="text-danger mb-2 price">
                         @if((items?.price && !items?.price_after_discount)|| items?.price == items?.price_after_discount){ 
                         <span class="fw-bold"> {{'SAR '+items?.price}} </span>
@@ -35,42 +32,35 @@
             </div>
         </div>
         <div [ngClass]="{'px-2 pb-2':isMobile ,'pb-3 px-3':!isMobile}"> 
-            <button class="btn btn-danger w-100" (click)="prepareCartItem(items?.id,type)"> Add to cart </button> 
+            <button class="btn btn-danger w-100" (click)="prepareCartItem(items?.id)"> Add to cart </button> 
         </div>
     </section> 
 }
-@else if(items && type == 'seller') {   <!-- best seller -->
+
+@else if(items && type == 'seller') {   
     <section class="seller"> 
-        <!-- <img class="coverImg"  [src]="items?.coverImagePath" alt="coverImage"  appMissingImage  style="border-top-right-radius:10px ; border-top-left-radius:10px ;max-height: 180px !important">  -->
-       <div class="coverPhoto" [style.background-image]="'url('+items?.coverImagePath+')'"> </div>
+        <div class="coverPhoto" [style.background-image]="'url('+items?.coverImagePath+')'"> </div>
         <div class="pt-2" [ngClass]="{'px-2 pb-2':isMobile ,'pb-3 px-3':!isMobile}"> 
             <div class="d-flex">   
-                <div class="seller_img align-self-center" [style.background-image]="'url('+items?.imagePath+')'"> 
-                    <!-- <img [src]="items?.imagePath" onerror="this.src='assets/no-user.svg'">   -->
-                </div>
+                <div class="seller_img align-self-center" [style.background-image]="'url('+items?.imagePath+')'"></div>
                 @if(items?.is_promoted=='1'){ 
-                <div class="overlay"> 
-                    <img src="assets/icons/promoted.svg"  title="product">  
-                </div> 
+                    <div class="overlay"> 
+                        <img src="assets/icons/promoted.svg"  title="product">  
+                    </div> 
                 }
                 <div class="align-self-center ms-2 card_name">
                     <h2 class="mb-0 name"> {{(items?.name|titlecase)}}</h2> 
-
-                    <!-- <h2  class="one-line mb-0" >
-                       <span>{{(items?.name|titlecase)}}</span>
-                    </h2>   -->
-                    
                     <img class="mb-1 me-1" src="assets/icons/Star.svg" height="15px" width="15px" title="product">  <span class="text-secondary">{{items?.overall_rating ?( items?.overall_rating+'.0') : 0 }} </span> 
                 </div>
             </div>
             
             <div class="mt-2"> 
-                <button class="btn btn-danger w-100" (click)="viewStore(0,items?.id)"> View Store </button> <!--[routerLink]="['/store',0,items?.id]"-->
+                <button class="btn btn-danger w-100" (click)="viewStore(0,items?.id)"> View Store </button>  
             </div>
-
         </div>
     </section>
 }
+
 @else {
     <section class="row">
         <p class="col-12 text-danger"> Sorry No Data Found</p>

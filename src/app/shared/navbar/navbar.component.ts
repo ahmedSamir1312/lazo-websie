@@ -19,6 +19,7 @@ import { PublicService } from "../../services/public.service";
 }) 
   
 export class NavbarComponent implements OnInit {
+ 
   @Output() cartEvent = new EventEmitter<boolean>();
   @Output() notificationEvent = new EventEmitter<boolean>();
   cartToggle:boolean=true ;
@@ -29,18 +30,19 @@ export class NavbarComponent implements OnInit {
   public clicked = false;
   _el: any;
   user:any ={};
- 
-  toggleNavbar() {
-   this.navbarOpen = !this.navbarOpen;
-  }
-
+  
   constructor(private auth:AuthService ,  public service:PublicService,private router:Router) { 
     this.auth.currentUser.subscribe((currentUserSubject:any) => {
       this.user = currentUserSubject ; 
     })
+    
   }
  
   ngOnInit() {}
+
+  isEmptyObject(obj:any) {
+    return (obj && (Object.keys(obj).length!= 0));
+  }
 
   onClick(event:any): void {
     event.preventDefault();
@@ -49,38 +51,43 @@ export class NavbarComponent implements OnInit {
   }
 
   goHome() {
-  //   this.router.navigate(['/'])
-  //   this.service.setPublicHomeRefresh(true)
-  //   this.auth.currentUser.subscribe((currentUserSubject:any) => {
-  //     if(currentUserSubject) {
-  //       this.user = currentUserSubject ; 
-  //     }else {
-  //       this.user ={}
-  //     }
-      
-  //   })
+    
+    if(this.router.url!='/') {
+       this.router.navigate(['/'])
+    } 
+    else {
+      // this.service.Home().subscribe((res:any)=>{
+      //   this.service.setPublicHomeRefresh(res)
+      // })
+    }
+  
   }
 
   Logout() {
-   // console.log("logout");
     this.user={}
     localStorage.removeItem("current_admin") ;
     localStorage.removeItem("token") ;
-    this.service.setPublicHomeRefresh(true)
-    this.router.routeReuseStrategy.shouldReuseRoute = function () {
-      return false;
-    };
+    // this.auth.currentUserSubject.next(null);
+    if(this.router.url!='/') {
+      this.router.navigate(['/'])
+    } 
+    else {
+      this.service.Home().subscribe((res:any)=>{
+        this.service.setPublicHomeRefresh(res)
+     })
+    }
   }
-
-
+ 
+  toggleNavbar() {
+    this.navbarOpen = !this.navbarOpen;
+  }
+ 
   @HostListener('document:click', ['event'])
-  
-  private clickedOutside(event:any): void {
+  clickedOutside(event:any): void {
     if (this.clicked) {
       this._el.nativeElement.querySelector('.dropdown-menu').classList.toggle('show');
     }
   }
-
 
   cartMenuToggle(status:any){
     this.cartToggle=!this.cartToggle
@@ -91,4 +98,5 @@ export class NavbarComponent implements OnInit {
     this.bellsToggle=!this.bellsToggle
     this.notificationEvent.emit(status)
   }
+ 
 }

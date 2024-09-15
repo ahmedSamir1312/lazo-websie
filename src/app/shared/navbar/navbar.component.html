@@ -21,7 +21,7 @@
 
         <div class="justify-content-end navbar-collapse collapse nav-content order-3 order-md-3" [ngClass]="{'show':navbarOpen}">
             <ul class="icons_menu ml-auto nav navbar-nav align-self-center">
-                @if((user|json) != '{}') {  
+                @if(isEmptyObject(user)) {  
                     <li class="nav-item"> 
                         <a class="nav-link"  (click)="notificationMenuToggle(bellsToggle) ; bellsToggle=!bellsToggle ; cartToggle=true ; pofileToggle=true ">  
                             <div class="icons"  [ngClass]="{'default':bellsToggle , 'active':!bellsToggle}">  
@@ -38,8 +38,8 @@
                         </div>
                     </a>
                 </li>
-                
-                @if((user|json) != '{}') {
+                <!--(user|json) != '{}'--> 
+                @if(isEmptyObject(user)) {
                     <li class="nav-item"  [routerLink]="['/profile']">
                        <a class="nav-link"  (click)="pofileToggle=!pofileToggle ; bellsToggle=true ; cartToggle=true ">  
                             <div class="icons" [ngClass]="{'default':pofileToggle  , 'active':!pofileToggle}"> 
@@ -49,8 +49,8 @@
                          
                     </li>
                 }
-               
-                @if((user|json) != '{}') {
+                <!--(user|json) != '{}'-->
+                @if(isEmptyObject(user)) {
                 <li class="nav-item my-auto"> <!--accountTogggle-->
                     <button mat-button [matMenuTriggerFor]="accountMenu" class="account" (click)="accountTogggle=!accountTogggle ;pofileToggle=true ; bellsToggle=true ; cartToggle=true " >  Account <img src="../../../assets/menu/down_arrow.svg"> </button> <!--[ngClass]="{'account_img rotate':accountTogggle ,'account_img' :!accountTogggle}"-->
                     <mat-menu #accountMenu="matMenu"  >
