@@ -12,13 +12,9 @@
     }
 
     @media (max-width:768px) {  
-        width:80%;
+        width:85%;
     }
-
-    @media (max-width:500px) { 
-        width:80%;
-    }
-
+ 
     @media (max-width:400px) { 
         width:90%;
     }
@@ -29,14 +25,15 @@
         background-position: center;
         background-repeat: no-repeat;
         height: 110px;
-        @media (max-width:425px) { 
+        border-radius: 5px;
+        @media (max-width:500px) { 
            height: 140px;
         }
     
     }
 
     .items_description {
-        line-height: 20px;
+        line-height: 30px;
         h2 {
             font-weight: 600;
             &:nth-of-type(2) {
@@ -50,12 +47,27 @@
                 }
             }
         }
+
+        p {
+            span {
+                &:not(:last-of-type) {
+                    &::after {
+                        content:'ــ' ;
+                        margin-left: 4px;
+                        margin-right: 4px;
+                    }
+                }
+            }
+        }
     }
 
     .edit {
         button {
             @media (max-width:500px) { 
                 padding: 5px 10px !important;
+                span {
+                    display: none;
+                }
             }
 
             @media (max-width:375px) { 
@@ -63,18 +75,15 @@
             }
         }
     }
-
-//    .qty-container{
-//         display: flex;
-//         align-items: center;
-//         justify-content: center;
-//    }
+ 
    .qty-container .input-qty{
         text-align: center;
         padding: 6px 10px;
         border: none;
-        max-width:100px;
+        max-width:75px;
         margin: 0 5px; 
+        font-weight: 600;
+        background-color: transparent;
         &:focus{ 
             border:none;
             outline:none;
@@ -82,27 +91,25 @@
         }
 
         @media (max-width:1024px) {  
-            max-width:70px;
+            max-width:42px;
         }
 
         @media (max-width:768px) {  
-            max-width:100px;
+            max-width:85px;
         }
 
         @media (max-width:500px) { 
-            max-width:60px;
+            max-width:100px;
+            margin: 0px; 
         }
 
-        @media (max-width:400px) { 
-            width:50px;
-            font-size: 12px;
+        @media (max-width:375px) { 
+            max-width:75px;
+            margin: 0px; 
         }
-
-        // @media (max-width:375px) { 
-        
-        // }
-    
+     
     }
+
     .qty-container .qty-btn-minus,
     .qty-container .qty-btn-plus{
         border: 1px solid #E21B33;
@@ -119,54 +126,38 @@
         width: 32px;
         }
     }
-    .qty-container .qty-btn-plus{
-        // margin-left: -1px;
-    }
-    .qty-container .qty-btn-minus{
-        // margin-right: -1px;
-    }
+   
     .btn-rounded{
        border-radius:5px;
     }
-
-
+ 
     &::-webkit-scrollbar {
         width:5px !important ;
         height:5px !important;
-      }
-    
-      &::-webkit-scrollbar-track {
-          background: #eceaea;
-      }
-    
-      &::-webkit-scrollbar-thumb {
-          background:#E21B33;
-          border-radius: 30px;
-      }
-    
-      &::-webkit-scrollbar-thumb:hover {
-          background: #E21B33;
-      }
-}
-
-.dashboard.hide {
-    animation-name: fadeInRight;
-    animation-duration: 2s ;
-    animation-iteration-count: 1;
-}
-
-.dashboard.show {
-     .qty-container {
-        animation-name: fadeOut;
-        animation-duration: 0.5s ;
-        animation-iteration-count: 1;
-        animation-delay: 0s
     }
     
-}
+    &::-webkit-scrollbar-track {
+        background: #eceaea;
+    }
 
-  
- 
+    &::-webkit-scrollbar-thumb {
+        background:#E21B33;
+        border-radius: 30px;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background: #E21B33;
+    }
+
+    .payment {
+        li {
+            h3 {
+                display: inline-block;
+                font-weight: 500;
+            }
+        }
+    }
+}
  
 @keyframes fadeInRight {
     from {
@@ -183,16 +174,4 @@
     50% {opacity: 0}
 }
 
-
-//   .wine-row {
-//     display: flex;
-//     flex-direction: row;
-//     height: 70px;
-//     padding: 10px 0;
-//   }
-  
-//   .wine-text-container {
-//     display: flex;
-//     flex-direction: column;
-//     justify-content: center;
-//   }
+ 

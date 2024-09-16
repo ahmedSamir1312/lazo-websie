@@ -1,6 +1,9 @@
    .navbar {
       border-bottom: 1px solid #E9EAEF;
       padding: 10px; 
+     /////////////////Here///////////////////
+      position: fixed;  width: 100%; top: 0; z-index: 999999;   // min-height: 90px;
+     /////////////////Here///////////////////
    }
 
    .navbar-nav {
@@ -38,8 +41,7 @@
          }
       }
    }
- 
-
+  
    ul.account_list {
       li {
          line-height: 45px;
@@ -97,8 +99,7 @@
       }
      
    }
-
-
+ 
    .icons_menu.nav.navbar-nav {
       @media (max-width:425px) { 
          justify-content: start !important;
@@ -110,3 +111,7 @@
    }
    
  
+   .navbar-inverse {
+      background-color: #fff;
+      // transition: background-color 1s ease-in-out;
+   }

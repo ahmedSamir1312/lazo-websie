@@ -37,4 +37,14 @@ export class CartService {
     return this.http.post(`${environment.endpoint}/client/wishlist/toggle`,formData)
   }
 
+  cartShow() {
+    return this.http.post(`${environment.endpoint}/cart/show`,null)
+  }
+   
+  cartUpdate(form:any) {
+    const formData:any = new FormData()
+    formData.append('cart_item_id',form?.cart_item_id)
+    formData.append('quantity',form?.quantity)
+    return this.http.post(`${environment.endpoint}/cart/update`,formData)
+  }
 }

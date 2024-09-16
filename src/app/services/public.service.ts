@@ -6,6 +6,7 @@ import { environment } from '../../environments/environment';
   providedIn: 'root'
 })
 export class PublicService {
+
   private homeRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
   public getPublicHomeRefresh(): Observable<any> { return this.homeRefresh.asObservable()}  //recieve
   public setPublicHomeRefresh(value: any):void { this.homeRefresh.next(value)} //send
@@ -31,6 +32,14 @@ export class PublicService {
 
   allCities() {
     return this.http.get(`${environment.endpoint}/cities`)
+  }
+
+  allGiftBoxs(){
+    return this.http.get(`${environment.endpoint}/gift-boxes`)
+  }
+
+  allGiftCards(){
+    return this.http.get(`${environment.endpoint}/gift-cards`)
   }
 
   uploadFiles(files:any){

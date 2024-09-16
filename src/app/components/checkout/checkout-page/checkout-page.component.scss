@@ -1,0 +1,14 @@
+.checkout {
+    .stick_row {
+        min-height:100px; 
+        width: 100%;
+        border-radius: 5px; 
+        position: sticky;
+        top:30%;
+
+        .gift_carousel {
+            background-color: #fff; 
+            border-radius: 10px;
+        }
+    }
+}

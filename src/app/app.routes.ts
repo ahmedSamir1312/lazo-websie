@@ -16,6 +16,7 @@ import { sellerDetailsResolver } from './resolvers/seller-details.resolver';
 import { ProfileComponent } from './components/profile/profile/profile.component';
 import { ProfileEditComponent } from './components/profile/profile-edit/profile-edit.component';
 import { profileResolver } from './resolvers/profile.resolver';
+import { CheckoutPageComponent } from './components/checkout/checkout-page/checkout-page.component';
  
  
 export const routes: Routes = [
@@ -38,6 +39,7 @@ export const routes: Routes = [
         { path:'store/:type/:id', component: SellerDetailsComponent ,resolve :{data:sellerDetailsResolver}},
         { path:'profile', component: ProfileComponent ,resolve :{data:profileResolver}},
         { path:'profile-edit', component: ProfileEditComponent ,resolve :{data:profileResolver}},
+        { path:'checkout', component: CheckoutPageComponent },
          
       ]
   }  

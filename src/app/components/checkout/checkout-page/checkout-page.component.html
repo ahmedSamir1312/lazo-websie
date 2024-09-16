@@ -1,0 +1,65 @@
+<section class=" checkout" > 
+    <div class="row"> 
+        <div class="col-xl-8 col-md-7 col-12"> 
+            
+            <div class="row stick_row">  
+                <div class="col-12 align-self-center mb-4"> 
+                    <h1 class="fw-bold mb-0">   
+                        <a> Cart </a>
+                    </h1>
+                </div>
+
+                <div class="col-12 align-self-center">  
+                <mat-stepper labelPosition="bottom" #stepper>  
+                <!--gift & card-->
+                    <mat-step label="gift" aria-selected="true">
+                        <div class="gift_carousel px-3 my-2 pb-3" >  
+                        
+                            <h2 class="fw-bold pt-3 px-1 mb-0"> Wrap your gift  </h2>
+                            @if(gifts.length!=0) {  
+                                <owl-carousel-o [options]="giftOptions">
+                                    @for(git of [].constructor(5) ;track git) {
+                                        <ng-template carouselSlide > <!-- [id]="banner?.id"-->
+                                            <checkout-steps [data]="'gifts'"></checkout-steps>
+                                        </ng-template>
+                                    }
+                                </owl-carousel-o>
+                            }
+                            <h2 class="fw-bold pt-3 px-1 mb-0 d-inline-block">Choose your gift card </h2> <span class="text-secondary"> (Optional)</span> 
+                            @if(cards.length!=0) {  
+                                <owl-carousel-o [options]="giftOptions">
+                                    @for(card of [].constructor(5) ;track card) {
+                                        <ng-template carouselSlide > 
+                                            <checkout-steps [data]="'cards'"></checkout-steps>
+                                        </ng-template>
+                                    }
+                                </owl-carousel-o>  
+                            }
+                        </div> 
+                   </mat-step>
+
+                   <mat-step label="tab" aria-selected="true">
+
+                   </mat-step>
+                
+                 
+                 
+                </mat-stepper>
+            </div> 
+            </div>
+        
+        </div>
+        <div class="col-xl-4 col-md-5 col-12">  
+            <div class="row">
+                <div class="col-12 mb-2 align-self-center"> <h1 style="visibility: hidden;"> SIDE </h1></div>
+                <div class="col-12 align-self-center">  
+                   <checkout-cart > </checkout-cart>
+                </div>
+            </div>
+           
+        </div>
+    </div>
+</section>
+  
+ 
+ 

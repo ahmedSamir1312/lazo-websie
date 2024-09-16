@@ -13,7 +13,7 @@
 }
  
 html, body {
-  height: 100%;  
+  height: 100vh;  
   background-color:#fafafa;
   scroll-behavior: smooth;
   font-family: myFirstFont !important;
@@ -130,7 +130,7 @@ body {
     color:#000 ;
   }
 //////////////////////Owl-Carousel///////////////////////////
-  .banners , .product_carousel , .seller_carousel {
+  .banners , .product_carousel , .seller_carousel ,.gift_carousel {
 
     .owl-carousel .owl-stage-outer { 
       z-index: 2;
@@ -169,7 +169,7 @@ body {
   }
   
 //multiple silde product , service ,seller
-  .product_carousel , .seller_carousel { 
+  .product_carousel , .seller_carousel ,.gift_carousel{ 
 
     .owl-carousel.owl-drag .owl-item {
        height: auto !important;
@@ -240,7 +240,7 @@ body {
 
   }
   
-  .seller_carousel { 
+  .seller_carousel ,.gift_carousel{ 
     .owl-nav {
       display:none !important;
     }

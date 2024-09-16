@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component , OnInit } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { NavbarComponent } from '../../shared/navbar/navbar.component';
 import { TopbarFilterComponent } from '../../components/filter/topbar-filter/topbar-filter.component';
@@ -43,9 +43,7 @@ export class AppLayoutComponent implements OnInit{
 
   ngOnInit(): void {
   }
- 
-
- 
+  
   cartMenuToggle(event:any){
     if(event) {
       document.body.style.overflowY = 'hidden';
@@ -64,6 +62,8 @@ export class AppLayoutComponent implements OnInit{
       this.bellHide=false;
       document.body.style.overflowY = 'auto';
     }
-  }
+  } 
+
+ 
 }
 
