@@ -1,7 +1,6 @@
 .checkout {
     .stick_row {
         min-height:100px; 
-        width: 100%;
         border-radius: 5px; 
         position: sticky;
         top:30%;
@@ -10,5 +9,62 @@
             background-color: #fff; 
             border-radius: 10px;
         }
+    }
+
+    ::ng-deep { 
+        .ng-select {
+          bottom: 4px ;
+        }
+        
+        .ng-select.ng-select-single .ng-select-container {
+            background: #FCFCFD  ;
+            border-color:#f4f5f7 ;
+            color:#000  ;
+            height: 58px;
+            border-radius:5px;
+        }
+    
+        .ng-select.ng-select-opened.ng-select-bottom > .ng-select-container {
+            border-radius: 5px ;
+        }
+        .ng-dropdown-panel {
+            right: 0px !important;
+        }
+        .ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
+            background-color: #FCFCFD  ;
+            &:not(:last-of-type ){
+                border-bottom:1px solid #f4f5f7 ;
+            }
+            
+            &:hover {
+                background-color: #e6e9ec  ;
+            }
+        }
+    
+        .ng-select .ng-select-container .ng-value-container .ng-placeholder {
+            color: #b0bac7 ;
+        }
+
+        .ng-dropdown-panel .scroll-host {
+          padding: 0px !important; 
+        }
+
+        .ng-dropdown-panel.ng-select-bottom {
+           margin-top: 0px !important; 
+        }
+    }
+}
+
+ 
+
+.form-group   {
+    padding: 16px 10px;
+    font-size: 15px;
+    input.form-control {
+        position: relative;
+    }
+     
+    img {
+        position: absolute;
     }
 }

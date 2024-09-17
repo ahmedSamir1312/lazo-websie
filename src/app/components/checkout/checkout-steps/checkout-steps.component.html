@@ -1,32 +1,21 @@
 <section class="checkout-stpes pt-3">
-    <!-- <mat-stepper labelPosition="bottom" #stepper linear>   
-        <mat-step label="phone" aria-selected="true"> -->
-            <div class="container">
-                <div class="row justify-content-center">
-                    <div class="gift p-0"> 
-                        <div class="coverPhoto"></div> <!-- [style.background-image]="'url('+items?.imagePath+')'" appMissingImage-->
-                        <div class="details p-3 pt-2"> 
-                            <h3 class="mb-0 name text-start text-secondary"> {{'name' |titlecase}} </h3> 
-                            <h2 class="mb-0 price text-start text-danger"> SAR 15</h2>
-                            <!-- <h3 class="text-danger mb-2 price">
-                                @if((items?.price && !items?.price_after_discount)|| items?.price == items?.price_after_discount){ 
-                                <span class="fw-bold"> {{'SAR '+items?.price}} </span>
-                                }
-                                @else if(items?.price != items?.price_after_discount){
-                                <span class="fw-bold"> {{'SAR '+items?.price_after_discount}} </span>
-                                <span> <del class="text-secondary" style="font-size :14px">{{'SAR '+items?.price}} </del></span> 
-                                }
-                            </h3> 
-            -->
-                            <div class=" mt-2">  
-                                <button class="btn btn-outline-danger w-100"> Add  </button>  <!--(click)="prepareCartItem(items?.id)"-->
-                            </div>
-                        </div>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="gift p-0"> 
+                <div class="coverPhoto" [style.background-image]="'url('+items?.imagePath+')'"></div>  
+                <div class="details p-3 pt-2"> 
+                    <h3 class="mb-0 name text-start text-secondary"> {{ items?.name|titlecase}} </h3> 
+                    <h2 class="mb-0 price text-start text-danger"> SAR {{items?.price || 0}}</h2>
+                    <div class=" mt-2">  
+                        <button class="btn w-100" (click)="addGift(items?.id)" [ngClass]="{'btn-outline-danger':!items.selected , 'btn-danger':items.selected }"> 
+                           @if(items.selected){
+                            <img alt="right" src="assets/shared/right.svg" height="20px" class="mx-1 d-inline"> 
+                           }
+                           Add  
+                        </button>  
                     </div>
                 </div>
-            </div> 
-        <!-- </mat-step>
-        <mat-step  label="verify" aria-selected="true">
-        </mat-step>
-    </mat-stepper> -->
+            </div>
+        </div>
+    </div> 
 </section>

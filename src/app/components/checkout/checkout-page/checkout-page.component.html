@@ -5,55 +5,101 @@
             <div class="row stick_row">  
                 <div class="col-12 align-self-center mb-4"> 
                     <h1 class="fw-bold mb-0">   
-                        <a> Cart </a>
+                       
+                        <a (click)="(stepper.selectedIndex !=0 ? stepper.previous() : '') " > 
+                            <img src="assets/icons/Arrow_Left.svg" [hidden]="stepper.selectedIndex==0">  
+                            {{stepper.selectedIndex !=0 ? 'Delivery Details' : 'Cart'}}
+                        </a>
                     </h1>
                 </div>
 
                 <div class="col-12 align-self-center">  
-                <mat-stepper labelPosition="bottom" #stepper>  
-                <!--gift & card-->
-                    <mat-step label="gift" aria-selected="true">
-                        <div class="gift_carousel px-3 my-2 pb-3" >  
-                        
-                            <h2 class="fw-bold pt-3 px-1 mb-0"> Wrap your gift  </h2>
-                            @if(gifts.length!=0) {  
-                                <owl-carousel-o [options]="giftOptions">
-                                    @for(git of [].constructor(5) ;track git) {
-                                        <ng-template carouselSlide > <!-- [id]="banner?.id"-->
-                                            <checkout-steps [data]="'gifts'"></checkout-steps>
-                                        </ng-template>
-                                    }
-                                </owl-carousel-o>
-                            }
-                            <h2 class="fw-bold pt-3 px-1 mb-0 d-inline-block">Choose your gift card </h2> <span class="text-secondary"> (Optional)</span> 
-                            @if(cards.length!=0) {  
-                                <owl-carousel-o [options]="giftOptions">
-                                    @for(card of [].constructor(5) ;track card) {
-                                        <ng-template carouselSlide > 
-                                            <checkout-steps [data]="'cards'"></checkout-steps>
-                                        </ng-template>
-                                    }
-                                </owl-carousel-o>  
-                            }
-                        </div> 
-                   </mat-step>
+                    <mat-stepper labelPosition="bottom" #stepper>  
+                    <!--gift & card-->
+                        <mat-step label="gift" aria-selected="true">
+                            <div class="gift_carousel px-3 my-2 pb-3" >  
+                            
+                                <h2 class="fw-bold pt-3 px-1 mb-0"> Wrap your gift  </h2>
+                                @if(gifts.length!=0) {  
+                                    <owl-carousel-o [options]="giftOptions">
+                                        @for(gift of gifts ;track gift) {
+                                            <ng-template carouselSlide > <!-- [id]="banner?.id"-->
+                                                <checkout-steps [data]="{gifts:gift}" (giftBox)="getGiftBox($event)"></checkout-steps>
+                                            </ng-template>
+                                        }
+                                    </owl-carousel-o>
+                                }
+                                <h2 class="fw-bold pt-3 px-1 mb-0 d-inline-block">Choose your gift card </h2> <span class="text-secondary">(Optional)</span> 
+                                @if(cards.length!=0) {  
+                                    <owl-carousel-o [options]="giftOptions">
+                                        @for(card of cards ;track card) {
+                                            <ng-template carouselSlide > 
+                                                <checkout-steps [data]="{cards:card}" (giftCard)="getGiftCard($event)"></checkout-steps>
+                                            </ng-template>
+                                        }
+                                    </owl-carousel-o>  
+                                }
+                            </div> 
+                    </mat-step>
 
-                   <mat-step label="tab" aria-selected="true">
+                    <mat-step label="tab2" aria-selected="true">
+                        <form [formGroup]="form" style="min-height:300px"> 
+                            <div class="order_details">  
+                                <div class="row p-3">  
+                                    <div class="col-12">
+                                        <ng-select class="mt-1" placeholder="Choose Order Type"  formControlName="order_type"  [multiple]="false">
+                                        @for(type of order_types ; track type){  
+                                            <ng-option [value]="type"> {{type=='self_order'?'Self Order' : 'Receiver Order'}} </ng-option>
+                                        }
+                                        </ng-select>
+                                    </div>
 
-                   </mat-step>
-                
-                 
-                 
-                </mat-stepper>
-            </div> 
+                                    
+                                       <h2 class="fw-bold">Location</h2>
+
+                                    <div class="form-floating  col-12 mb-3">
+                                        <input autocomplete="off" type="text" class="form-control" id="name" placeholder="Receiver Name" formControlName="receiver_name">
+                                        <label for="name"> Receiver Name</label>
+                                    </div>
+
+                                    <div class="form-floating  col-12 mb-3">
+                                        <input autocomplete="off" type="text" class="form-control" id="phone" placeholder="Recipient Phone" formControlName="receiver_phone">
+                                        <label for="phone"> Recipient Phone</label>
+                                    </div>
+
+                                    <div class="form-group text-end col-12 mb-3">
+                                        
+                                             
+                                                <input autocomplete="off" style=" pointer-events: none;"  type="text" class="form-control" id="location" placeholder="Select Location on map" formControlName="receiver_phone">
+                                                <img src="assets/icons/location.svg"
+                                                style="
+                                                   position: relative;
+                                                   top: 42px;
+                                                   right:8px;
+                                                  
+                                                   ">   
+                                             
+                                    </div>
+                                     
+                                    <div class="form-floating  col-12 mb-3">
+                                        <input autocomplete="off" type="text" class="form-control" id="address_details" placeholder="Address Details (optional)" formControlName="receiver_address_details">
+                                        <label for="address_details">Address Details (optional) </label>
+                                    </div>
+                                  
+                                </div>
+                            </div>
+                        </form>
+                    </mat-step>
+                    </mat-stepper>
+                </div>    
             </div>
         
         </div>
         <div class="col-xl-4 col-md-5 col-12">  
             <div class="row">
-                <div class="col-12 mb-2 align-self-center"> <h1 style="visibility: hidden;"> SIDE </h1></div>
+                <div class="col-12 mb-5 align-self-center"> <h1 style="visibility: hidden;"> SIDE </h1></div>
                 <div class="col-12 align-self-center">  
-                   <checkout-cart > </checkout-cart>
+                   <checkout-cart (slide)="slideStepper(stepper)"></checkout-cart>
                 </div>
             </div>
            

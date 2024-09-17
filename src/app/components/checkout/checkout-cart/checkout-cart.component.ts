@@ -13,7 +13,8 @@ import { CartService } from '../../../services/cart.service';
 export class CheckoutCartComponent implements OnInit {
   hide:boolean=false ;
   @Output()cartEvent = new EventEmitter<boolean>();
- 
+  @Output()slide = new EventEmitter<any>();
+
   cart_items:any=[];
   session_id:any=null;
 
@@ -96,6 +97,10 @@ export class CheckoutCartComponent implements OnInit {
      })
   }
 
+  goNextStep(){
+   this.slide.emit(true);
+  }
+   
 }
 
  
