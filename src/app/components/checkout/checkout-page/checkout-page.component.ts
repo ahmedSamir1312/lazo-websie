@@ -61,6 +61,7 @@ export class CheckoutPageComponent implements OnInit {
   gifts:any=[];
   cards:any=[];
   order_types:any=['self_order','receiver_order'];
+  show_time_range:boolean=false ;
   constructor(private public_service:PublicService, private formBuilder:FormBuilder) {
     this.form = this.formBuilder.group({
       gift_box_id:[null],   
@@ -74,6 +75,7 @@ export class CheckoutPageComponent implements OnInit {
       card_message :[null, Validators.required], 
       delivery_time:[null, Validators.required],
       delivery_date:[null, Validators.required],
+      is_identity_secret:[null, Validators.required],
     })
   }
   
@@ -139,4 +141,7 @@ export class CheckoutPageComponent implements OnInit {
       }
     });
   }
+
+  get f():any {return this.form.controls}
+ 
 }
