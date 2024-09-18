@@ -632,9 +632,7 @@ body {
 .modal-header {
   border-bottom: none !important;
 }
-
-
-
+ 
 ////////////////////floating-label////////////////////
 .form-floating > label {
    left: 10px;
@@ -647,9 +645,103 @@ body {
 
 .form-control {
   border:1px solid #F4F5F7 !important;
+  caret-color: #c31919;
   &:focus {
     outline: none;
     box-shadow:none;
   }
    
+}
+
+///////////////////////Time Picker//////////////////////
+.clock-face__number > span.active ,.clock-face__clock-hand , .timepicker__header ,.timepicker-button {
+  background-color: #E21B33 !important;
+  color:#fff !important ;
+}
+
+.clock-face__clock-hand_minute {
+  &::before {
+    border-color: #E21B33 !important;
+  } 
+}
+
+.ngx-material-timepicker-toggle {
+  &:focus {
+    background-color:transparent !important;
+  }
+ 
+}
+
+.timepicker-button {
+  margin: 0 5px  !important ;
+}
+
+//////////////////////mat-date picker/////////////////////
+.mat-mdc-text-field-wrapper { 
+  z-index: 99;
+}
+
+.mat-datepicker-toggle  {
+  color: #E21B33 !important;
+}
+
+.mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
+  background-color:transparent !important;
+}
+
+.mat-mdc-form-field-has-icon-suffix .mat-mdc-text-field-wrapper {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.mat-calendar-body-selected {
+  background-color: #E21B33 !important;
+}
+ 
+
+.mat-calendar-body-today:not(.mat-calendar-body-selected):not(.mat-calendar-body-comparison-identical) {
+  border-color: #FDE9EB  !important;
+  background-color: #FDE9EB  !important;
+  color:#E21B33  !important ;
+}
+
+.mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover>.mat-calendar-body-cell-content:not(.mat-calendar-body-selected):not(.mat-calendar-body-comparison-identical) {
+  background-color:#FDE9EB !important;
+  color:#E21B33  !important ;
+}
+
+
+////////////////////mat slide///////////////////
+// true case
+.mdc-switch.mdc-switch--selected:enabled .mdc-switch__handle  {
+  &::after {
+    background: #fff !important;
+    border: 2px solid #E21B33 !important;
+  }
+}
+
+// true case
+.mdc-switch:enabled .mdc-switch__track {
+  &::after  {
+    background: #e21b33 !important;
+  }  
+}
+
+// false case
+.mdc-switch.mdc-switch--unselected:enabled .mdc-switch__handle  {
+  &::after {
+    background: #fff !important;
+    border: 2px solid #8088A4 !important;
+  }
+}
+
+// false case
+.mdc-switch:enabled .mdc-switch__track {
+  &::before  {
+    background: #8088A4 !important;
+  } 
+}
+
+.mdc-switch .mdc-switch__handle::before {
+  background: transparent;
 }

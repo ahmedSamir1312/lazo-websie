@@ -46,16 +46,15 @@
                         <form [formGroup]="form" style="min-height:300px"> 
                             <div class="order_details">  
                                 <div class="row p-3">  
-                                    <div class="col-12">
+                                    <div class="col-12 mb-3">
                                         <ng-select class="mt-1" placeholder="Choose Order Type"  formControlName="order_type"  [multiple]="false">
                                         @for(type of order_types ; track type){  
                                             <ng-option [value]="type"> {{type=='self_order'?'Self Order' : 'Receiver Order'}} </ng-option>
                                         }
                                         </ng-select>
                                     </div>
-
-                                    
-                                       <h2 class="fw-bold">Location</h2>
+  
+                                   <h2 class="fw-bold mx-2">Location</h2>
 
                                     <div class="form-floating  col-12 mb-3">
                                         <input autocomplete="off" type="text" class="form-control" id="name" placeholder="Receiver Name" formControlName="receiver_name">
@@ -67,25 +66,51 @@
                                         <label for="phone"> Recipient Phone</label>
                                     </div>
 
-                                    <div class="form-group text-end col-12 mb-3">
-                                        
-                                             
-                                                <input autocomplete="off" style=" pointer-events: none;"  type="text" class="form-control" id="location" placeholder="Select Location on map" formControlName="receiver_phone">
-                                                <img src="assets/icons/location.svg"
-                                                style="
-                                                   position: relative;
-                                                   top: 42px;
-                                                   right:8px;
-                                                  
-                                                   ">   
-                                             
-                                    </div>
+                                    <div class="form-group text-end col-12">
+                                        <input autocomplete="off" style=" pointer-events: none;"  type="text" class="form-control" id="location" placeholder="Select Location on map" formControlName="receiver_address">
+                                        <img src="assets/icons/location.svg">   
+                                   </div>
                                      
                                     <div class="form-floating  col-12 mb-3">
                                         <input autocomplete="off" type="text" class="form-control" id="address_details" placeholder="Address Details (optional)" formControlName="receiver_address_details">
                                         <label for="address_details">Address Details (optional) </label>
                                     </div>
-                                  
+                                    
+                                    <h2 class="fw-bold mx-2">Add your message</h2>
+
+                                    <div class="form-floating  col-12 mb-3">
+                                        <input autocomplete="off" type="text" class="form-control" id="card_to" placeholder="To: (optional)" formControlName="card_to">
+                                        <label for="card_to"> To: (optional)</label>
+                                    </div>
+
+                                    <div class="form-floating  col-12 mb-3">
+                                         <textarea rows="6" class="form-control" id="card_message" placeholder="Type your message and express your feeling" formControlName="card_message" autocomplete="off"></textarea>
+                                        <label for="card_message"> Message </label>
+                                    </div>
+
+                                    <h2 class="fw-bold mx-2">Delivery info</h2>
+                                    
+                                    <div class="col-12">  
+                                       <!-- (timeChanged)="startTimeChanges($event ,index)" -->
+                                        <div class="toggle-example">
+                                            <input [ngxTimepicker]="toggleTimepicker" [disableClick]="true" readonly placeholder="From" formControlName="delivery_time">  
+                                            <ngx-material-timepicker-toggle [for]="toggleTimepicker"></ngx-material-timepicker-toggle>
+                                            <ngx-material-timepicker #toggleTimepicker></ngx-material-timepicker>
+                                        </div> 
+                                    </div>
+
+                                    <div class="col-12 mb-3">   
+                                        <mat-form-field>
+                                            <mat-label>Date</mat-label>
+                                            <input matInput [matDatepicker]="picker" formControlName="delivery_date">
+                                            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                                            <mat-datepicker #picker></mat-datepicker>
+                                        </mat-form-field>
+                                    </div>
+                                    
+                                      
+                                     <mat-slide-toggle class="example-margin" [checked]="true"> Slide me! </mat-slide-toggle>
+                                   
                                 </div>
                             </div>
                         </form>

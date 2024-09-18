@@ -83,13 +83,15 @@
       }
    
       .ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
-          background-color: white  ;
+          background-color: white;
+          margin-bottom: 0px !important ;
           &:not(:last-of-type ){
               border-bottom:1px solid #f4f5f7 ;
           }
           
           &:hover {
-              background-color: #e6e9ec  ;
+              background-color:#e6e9ec  ;
+              font-weight: 400 !important;
           }
       }
   

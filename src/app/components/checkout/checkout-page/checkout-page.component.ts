@@ -7,11 +7,17 @@ import { MatStepper, MatStepperModule } from '@angular/material/stepper';
 import { PublicService } from '../../../services/public.service';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
-
+import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
+import {MatDatepickerModule} from '@angular/material/datepicker';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatInputModule } from '@angular/material/input';
+import {MatSlideToggleModule} from '@angular/material/slide-toggle';
+ 
 @Component({
   selector: 'app-checkout-page',
   standalone: true,
-  imports: [CommonModule, FormsModule ,ReactiveFormsModule,CheckoutCartComponent ,CheckoutStepsComponent ,MatStepperModule ,CarouselModule ,NgSelectModule],
+  imports: [CommonModule, FormsModule ,ReactiveFormsModule,CheckoutCartComponent ,CheckoutStepsComponent ,MatStepperModule ,CarouselModule ,NgSelectModule ,NgxMaterialTimepickerModule ,MatDatepickerModule , MatFormFieldModule ,MatNativeDateModule ,MatInputModule ,MatSlideToggleModule],
   templateUrl: './checkout-page.component.html',
   styleUrl: './checkout-page.component.scss'
 })
@@ -62,8 +68,12 @@ export class CheckoutPageComponent implements OnInit {
       order_type:[null, Validators.required ],
       receiver_name:[null, Validators.required ],
       receiver_phone:[null, Validators.required ],
-      receiver_address:[null, Validators.required ], //map
+      receiver_address:[null, Validators.required ], //from map required incase of self_order 
       receiver_address_details:[null, Validators.required ],
+      card_to:[null], 
+      card_message :[null, Validators.required], 
+      delivery_time:[null, Validators.required],
+      delivery_date:[null, Validators.required],
     })
   }
   
