@@ -37,6 +37,7 @@ export class CheckoutPageComponent implements OnInit {
     autoHeight: true,
     autoWidth: true,
     nav: true ,
+    items:1,
     responsive: {
       0: {
         items: 2
@@ -137,7 +138,6 @@ export class CheckoutPageComponent implements OnInit {
         })
   
         this.gifts.map((gift:any) => {
-          console.log("relogiftsgiftsgiftsad" ,this.selected_gift?.id==gift?.id)
           if(this.selected_gift?.id==gift?.id) {
             gift.selected=true
           }else {
@@ -162,10 +162,8 @@ export class CheckoutPageComponent implements OnInit {
         })
         
         this.cards.map((card:any) => {
-          console.log("selected cards",this.selected_card?.id==card?.id)
-          if(this.selected_card.id==card?.id) {
+         if(this.selected_card.id==card?.id) {
             card.selected=true
-           
           }else {
             card.selected=false
           }
@@ -178,12 +176,10 @@ export class CheckoutPageComponent implements OnInit {
     console.log("send request" ,this.form.value ) 
     // if(stepper.selectedIndex!=2) {
      stepper.next();
-    //   console.log("stepper index", stepper.selectedIndex)
-    // }
-    // else {
-    //   console.log("send request" ,this.form.value )
-    // }
-     
+    
+     //after check out request
+    //  sessionStorage.removeItem('gift')
+    //  sessionStorage.removeItem('card')
   }
  
   getGiftBox(event:any) {

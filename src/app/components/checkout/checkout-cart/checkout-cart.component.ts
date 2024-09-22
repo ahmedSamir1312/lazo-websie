@@ -147,8 +147,7 @@ export class CheckoutCartComponent implements OnInit {
   isEmptyObject(obj:any) {
     return (obj && (Object.keys(obj).length!= 0));
   }
-
-   
+ 
 }
 
  
