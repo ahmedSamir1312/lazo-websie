@@ -13,6 +13,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatInputModule } from '@angular/material/input';
 import {MatSlideToggleModule} from '@angular/material/slide-toggle';
+import { CartService } from '../../../services/cart.service';
  
 @Component({
   selector: 'app-checkout-page',
@@ -62,7 +63,12 @@ export class CheckoutPageComponent implements OnInit {
   cards:any=[];
   order_types:any=['self_order','receiver_order'];
   show_time_range:boolean=false ;
-  constructor(private public_service:PublicService, private formBuilder:FormBuilder) {
+  selected_gift:any;    
+  selected_card:any;
+  constructor(private public_service:PublicService, private formBuilder:FormBuilder ,private cart:CartService) {
+    this.selected_gift=JSON.parse(sessionStorage.getItem('gift')|| '{}');
+    this.selected_card=JSON.parse(sessionStorage.getItem('card')|| '{}');
+
     this.form = this.formBuilder.group({
       gift_box_id:[null],   
       gift_card_id:[null], 
@@ -77,71 +83,145 @@ export class CheckoutPageComponent implements OnInit {
       delivery_date:[null, Validators.required],
       is_identity_secret:[null, Validators.required],
     })
+
+    this.giftBoxs();
+    this.giftCards();
+     
+
+    this.cart.getRefreshGift().subscribe((res:any)=>{
+      if(res.is_deleted==true) {
+        Object.entries(res).forEach((item:any)=>{
+          switch(item[0]){
+            case 'gift' : {
+              this.gifts.filter((gift:any) => {
+                gift.selected=false
+              });
+              this.selected_gift = {}
+              this.form.patchValue({
+                gift_box_id:null
+              })
+              break ;
+            };
+            case 'card' : {
+              this.cards.filter((card:any) => {
+                card.selected=false
+              });
+              this.selected_card = {}
+              this.form.patchValue({
+                gift_card_id:null
+              })
+              break ;
+             };
+           }
+        })
+      }
+    })
+ 
   }
   
   ngOnInit(): void {
-    this.giftBoxs();
-    this.giftCards();
   }
   
   giftBoxs() {
     this.public_service.allGiftBoxs().subscribe((res:any)=>{
       this.gifts=res['data']
-      this.gifts.forEach((gift:any) => {
-        gift.selected=false
-      });
+      if((Object.keys(this.selected_gift)).length==0) { 
+        this.gifts.forEach((gift:any) => {
+          gift.selected=false
+        });
+      }
+     else if((Object.keys(this.selected_gift)).length!=0) {
+         
+        this.form.patchValue({
+          gift_box_id:this.selected_gift?.id || null
+        })
+  
+        this.gifts.map((gift:any) => {
+          console.log("relogiftsgiftsgiftsad" ,this.selected_gift?.id==gift?.id)
+          if(this.selected_gift?.id==gift?.id) {
+            gift.selected=true
+          }else {
+            gift.selected=false
+          }
+        });
+      }
     })
   }
 
   giftCards() {
     this.public_service.allGiftCards().subscribe((res:any)=>{
       this.cards=res['data'];
-      this.cards.forEach((card:any) => {
-        card.selected=false
-      });
+      if((Object.keys(this.selected_card)).length==0) { 
+        this.cards.forEach((card:any) => {
+          card.selected=false
+        });
+      }
+     else if((Object.keys(this.selected_card)).length!=0) {
+        this.form.patchValue({
+          gift_card_id:this.selected_card?.id || null
+        })
+        
+        this.cards.map((card:any) => {
+          console.log("selected cards",this.selected_card?.id==card?.id)
+          if(this.selected_card.id==card?.id) {
+            card.selected=true
+           
+          }else {
+            card.selected=false
+          }
+        });
+      } 
     })
   }
 
   slideStepper(stepper:MatStepper) {
-    
-    if(stepper.selectedIndex!=2) {
-      stepper.next();
-      console.log("stepper index", stepper.selectedIndex)
-    }
-    else {
-      console.log("send request" ,this.form.value )
-    }
+    console.log("send request" ,this.form.value ) 
+    // if(stepper.selectedIndex!=2) {
+     stepper.next();
+    //   console.log("stepper index", stepper.selectedIndex)
+    // }
+    // else {
+    //   console.log("send request" ,this.form.value )
+    // }
      
   }
  
   getGiftBox(event:any) {
     this.form.patchValue({
-      gift_box_id: event.gifts
+      gift_box_id: event.gifts?.id
     })
 
     this.gifts.map((gift:any) => {
-      if(event.gifts==gift?.id) {
+      if(event.gifts?.id==gift?.id) {
         gift.selected=true
       }else {
         gift.selected=false
       }
     });
+
+    this.selected_gift = event.gifts
+    sessionStorage.setItem('gift',JSON.stringify(event.gifts))
+    this.cart.setRefreshGift({is_deleted:false,gift:this.selected_gift ,card:this.selected_card})
   }
 
   getGiftCard(event:any) {
     this.form.patchValue({
-      gift_card_id: event.cards
+      gift_card_id: event.cards?.id
     })
-
+ 
     this.cards.map((card:any) => {
-      if(event.cards==card?.id) {
+      if(event.cards?.id==card?.id) {
         card.selected=true
       }else {
         card.selected=false
       }
     });
+ 
+    this.selected_card=event.cards
+    sessionStorage.setItem('card',JSON.stringify(event.cards))
+    this.cart.setRefreshGift({is_deleted:false,gift:this.selected_gift ,card:this.selected_card})
   }
-
+ 
   get f():any {return this.form.controls}
  
 }

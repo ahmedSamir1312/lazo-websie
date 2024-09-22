@@ -6,7 +6,7 @@ import { environment } from '../../environments/environment';
   providedIn: 'root'
 })
 export class DetailsService {
-
+ 
   constructor(private http:HttpClient) { }
   productDetails(product_id:any){
     return this.http.get(`${environment.endpoint}/product/show?product_id=${product_id}`)

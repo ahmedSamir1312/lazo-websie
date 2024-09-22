@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { CartService } from '../../../services/cart.service';
  
  
 @Component({
@@ -16,12 +17,11 @@ export class CheckoutStepsComponent implements OnInit {
   type:any;
   @Output()giftBox = new EventEmitter<any>();
   @Output()giftCard = new EventEmitter<any>();
-  constructor() {}
+  constructor(private cart:CartService) {}
   
   ngOnInit(): void {
     this.items=this.data;
     // this.items.selected=false;
-
     switch(Object.keys(this.data)[0]) {
       case 'gifts' : {
          this.items=this.data['gifts'];
@@ -34,18 +34,17 @@ export class CheckoutStepsComponent implements OnInit {
         break;
       };
     }
-    // console.log("items",this.items)
   }
 
-  addGift(id:any){
+  addGift(item:any){
     switch(this.type) {
       case 'gifts' : {
-         this.giftBox.emit({gifts:id})
+         this.giftBox.emit({gifts:item})
         //  this.items.selected=true;
          break;
       };
       case 'cards' : {
-        this.giftCard.emit({cards:id})
+        this.giftCard.emit({cards:item})
         // this.items.selected=true;
         break;
       };

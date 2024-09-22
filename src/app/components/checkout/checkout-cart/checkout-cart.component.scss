@@ -23,7 +23,7 @@
 
     .items_description {
         line-height: 30px;
-        h2 {
+        h2 ,h3 {
             font-weight: 600;
             &:nth-of-type(2) {
                 del {
@@ -63,6 +63,11 @@
                 padding: 4px 6px !important;
             }
         }
+    }
+  
+    img.cart_edit {
+        filter: brightness(0) saturate(100%) invert(18%) sepia(95%) saturate(5230%) hue-rotate(351deg) brightness(93%) contrast(92%);
+        margin-bottom: 2px;
     }
 
     .qty-container .input-qty{
@@ -131,7 +136,7 @@
 
     .payment {
         li {
-            h3 {
+            h3  {
                 display: inline-block;
                 font-weight: 500;
             }

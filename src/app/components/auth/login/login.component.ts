@@ -37,7 +37,7 @@ export class LoginComponent implements OnInit {
   ngOnInit() {
     //Aos.init()
     this.form = this.formbuilder.group({
-      phone:[(this.phone ),[ Validators.required , Validators.pattern("^(5)([0-9]){8}$") ] ], // 9 numbers start with 5    // || '589898989'
+      phone:[(this.phone),[ Validators.required , Validators.pattern("^(5)([0-9]){8}$") ] ], // 9 numbers start with 5    // || '589898989'
       // session_id:[this.session_id ? this.session_id : null ] 
     })
  
@@ -121,7 +121,8 @@ export class LoginComponent implements OnInit {
       account_type:'client'
     }
 
-    this.service.sendOtp(send_form).subscribe((res:any)=>{
+    this.service.sendOtp(send_form).subscribe(
+    (res:any)=>{
       //console.log("success" ,res)
       if(res.status && res?.is_exist){
         this.toastr.success(res.message ,'success');

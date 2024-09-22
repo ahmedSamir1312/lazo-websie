@@ -4,12 +4,12 @@
         
         @for(item of cart_items; track item) {  
             <div class="card mb-3 p-3">  
-            
                 @if(item?.product) { <!--for products -->
                     <div class="row"> 
                         <div class="col-lg-5 col-md-12 col-12 align-self-center mb-2">
                             <div class="items_image" [style.background-image]="'url('+item?.product?.imagePath+')'"> </div>
                         </div>
+
                         <div class="col-lg-7 col-md-12 col-12 align-self-center mb-2">
                             <div class="items_description">
                                 <h2 class="mb-1">{{item?.product?.name}}</h2>
@@ -20,7 +20,7 @@
                                     }
                                 }
                                 </p>    
-                                <h2 class="text-danger"> 
+                                <h3 class="text-danger"> 
                                     @if(item?.product?.price_after_discount && (item?.product?.price_after_discount != item?.product?.price)){
                                         SAR {{item?.product?.price_after_discount}} <span class="text-secondary"> <del> SAR {{item?.product?.price}}</del> </span> 
                                     }
@@ -28,10 +28,11 @@
                                         SAR {{item?.product?.price}} 
                                     }
                                     
-                                </h2>
+                                </h3>
                             </div>
                         </div>
                     </div>
+
                     <div class="row justify-content-between"> 
                         <div class="col-md-8 col-9 align-self-center">
                             <div class="qty-container">
@@ -40,8 +41,9 @@
                                 <button class="qty-btn-plus btn btn-danger btn-rounded ml-1" type="button"  (click)="updateItem(item?.id,item?.quantity,true)"> <img src="assets/icons/plus.svg"> </button>
                             </div>
                         </div>
+
                         <div class="col-md-4 col-3 align-self-center text-end edit">
-                            <button class="btn btn-danger">   <img src="assets/icons/edit_profile.svg" (click)="editItem(item?.product?.id , 'product')"><span> Edit </span></button>
+                            <button class="btn btn-soft-danger btn-sm">   <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px" (click)="editItem(item?.product?.id , 'product')"><span> Edit </span></button>
                         </div>
                     </div>
                 } 
@@ -50,6 +52,7 @@
                         <div class="col-lg-5 col-md-12 col-12 align-self-center mb-2">
                             <div class="items_image" [style.background-image]="'url('+item?.service?.imagePath+')'"> </div>
                         </div>
+
                         <div class="col-lg-7 col-md-12 col-12 align-self-center mb-2">
                             <div class="items_description">
                                 <h2 class="mb-1">{{item?.service?.name}}</h2>
@@ -60,7 +63,7 @@
                                     }
                                 }
                                 </p>    
-                                <h2 class="text-danger"> 
+                                <h3 class="text-danger"> 
                                     @if(item?.service?.price_after_discount && (item?.service?.price_after_discount != item?.service?.price)){
                                         SAR {{item?.service?.price_after_discount}} <span class="text-secondary"> <del> SAR {{item?.service?.price}}</del> </span> 
                                     }
@@ -68,10 +71,11 @@
                                         SAR {{item?.service?.price}} 
                                     }
                                     
-                                </h2>
+                                </h3>
                             </div>
                         </div>
                     </div>
+
                     <div class="row justify-content-between"> 
                         <div class="col-md-8 col-9 align-self-center">
                             <div class="qty-container">
@@ -80,19 +84,84 @@
                                 <button class="qty-btn-plus btn btn-danger btn-rounded ml-1" type="button"  (click)="updateItem(item?.id,item?.quantity,true)"> <img src="assets/icons/plus.svg"> </button>
                             </div>
                         </div>
+
                         <div class="col-md-4 col-3 align-self-center text-end edit">
-                            <button class="btn btn-danger">   <img src="assets/icons/edit_profile.svg" (click)="editItem(item?.service?.id , 'service')"> <span> Edit </span> </button>
+                            <button class="btn btn-soft-danger  btn-sm"> <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px"  (click)="editItem(item?.service?.id , 'service')"> <span> Edit </span> </button>
                         </div>
                     </div>
                 }
-                
             </div> 
         }
 
+        @if(isEmptyObject(gift_item)) {
+             <div class="card mb-3 p-3">
+                <div class="row"> 
+                    <div class="col-lg-5 col-md-12 col-12 align-self-center mb-2">
+                        <div class="items_image" [style.background-image]="'url('+gift_item?.imagePath+')'"> </div>  
+                    </div>
+                    <div class="col-lg-7 col-md-12 col-12 align-self-center mb-2">
+                        <div class="items_description">
+                            <div class="row">
+                                <div class="col-12 align-self-center">
+                                    <h2 class="mb-1">{{gift_item?.name}}</h2>
+                                </div>
+                                <div class="col-12 align-self-center">
+                                    <div class="row"> 
+                                        <div class="col-6 align-self-center"> 
+                                            <h3 class="text-danger mb-0">  SAR {{gift_item?.price}} </h3>
+                                        </div>
+                                        <div class="col-6 align-self-start">  
+                                             <button class="btn btn-soft-danger btn-sm" (click)="deleteItem('gift')"> 
+                                                <img src="assets/icons/delete.svg" height="20px">
+                                                <span> Delete </span>
+                                            </button> 
+                                        </div>
+                                    </div>
+                                  
+                                   
+                                </div>
+                            </div>
+                           
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        @if(isEmptyObject(card_item)) {
+            <div class="card mb-3 p-3">
+                <div class="row"> 
+                    <div class="col-lg-5 col-md-12 col-12 align-self-center mb-2">
+                        <div class="items_image" [style.background-image]="'url('+card_item?.imagePath+')'"> </div>  
+                    </div>
+                    <div class="col-lg-7 col-md-12 col-12 align-self-center mb-2">
+                        <div class="items_description">
+                            <div class="row">
+                                <div class="col-12 align-self-center">
+                                    <h2 class="mb-1">{{card_item?.name}}</h2>
+                                </div>
+                                <div class="col-12 align-self-center">
+                                    <div class="row"> 
+                                        <div class="col-6 align-self-center">  
+                                            <h3 class="text-danger mb-0">  SAR {{card_item?.price}} </h3> 
+                                        </div>
+                                        <div class="col-6 align-self-start">   
+                                            <button class="btn btn-soft-danger btn-sm" (click)="deleteItem('card')"> 
+                                                <img src="assets/icons/delete.svg" height="20px">
+                                                <span> Delete </span>
+                                            </button> 
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
         <div class="row">
             <div class="col-12">
                 <h2 class="fw-bold p-3"> Payment Summary </h2>
-                <div class="card mx-3 mt-2 mb-5 p-3">
+                <div class="card mt-2 mb-5 p-3">
                 
                     <ul class="payment mb-0 list-unstyled"> 
                         <li class="row">
@@ -118,7 +187,7 @@
                 </div>
             </div>
             <div class="col-12"> 
-                <div class="px-3 mb-3">
+                <div class="mb-3">
                     <button class="btn btn-danger w-100" (click)="goNextStep()"> Check Out </button>
                 </div>
             </div>

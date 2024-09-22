@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { map } from 'rxjs';
 import { CartService } from '../../../services/cart.service';
 
@@ -14,7 +14,7 @@ export class CheckoutCartComponent implements OnInit {
   hide:boolean=false ;
   @Output()cartEvent = new EventEmitter<boolean>();
   @Output()slide = new EventEmitter<any>();
-
+ 
   cart_items:any=[];
   session_id:any=null;
 
@@ -22,23 +22,49 @@ export class CheckoutCartComponent implements OnInit {
   total_price:number=0;
   shipping:number=0 ;
 
+  gift_item:any={};
+  card_item:any={};
   constructor(private cart:CartService){
     if(localStorage.getItem('session_id')){
       this.session_id=localStorage.getItem('session_id')
     }
+    if(sessionStorage.getItem('gift')) {
+      this.gift_item=JSON.parse(sessionStorage.getItem('gift') || '{}');
+    }
+
+    if(sessionStorage.getItem('card')) {
+      this.card_item=JSON.parse(sessionStorage.getItem('card') || '{}');
+    }
+
+    this.cart.getRefreshGift().subscribe((res:any)=>{
+      if(res.is_deleted==false) {
+        Object.entries(res).forEach((item:any)=>{
+          switch(item[0]){
+            case 'gift' : {
+              this.gift_item=item[1];
+              break ;
+            };
+            case 'card' : {
+              this.card_item=item[1];
+              break ;
+             };
+           }
+        })
+      }
+    })
   }
 
   ngOnInit(): void {
    this.getCartItems();
   }
-
+  
   cartMenuToggle(status:any) {
    this.cartEvent.emit(status);
   }
 
   getCartItems(){
     this.cart.cartShow().pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
-      console.log("cartShow",items)
+    //  console.log("cartShow",items)
       if(items!=null){
           this.cart_items=items['cart_items']
           this.cart_items.forEach((cart:any) => {
@@ -77,7 +103,7 @@ export class CheckoutCartComponent implements OnInit {
 
      this.cart.cartUpdate(form).subscribe((res:any)=>{
       this.cart_items=res?.data['cart_items'];
-      console.log("cartUpdate",res?.data)
+      //console.log("cartUpdate",res?.data)
       if (res?.status) {
         
         // if(btn_type){
@@ -92,7 +118,7 @@ export class CheckoutCartComponent implements OnInit {
           this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity))  ; 
         });
 
-        console.log("subtotal_price update",this.subtotal_price)
+       // console.log("subtotal_price update",this.subtotal_price)
       }
      })
   }
@@ -100,6 +126,28 @@ export class CheckoutCartComponent implements OnInit {
   goNextStep(){
    this.slide.emit(true);
   }
+ 
+  deleteItem(type:any) {
+    switch(type){
+      case 'gift' : {
+        this.gift_item={};
+        this.cart.setRefreshGift({is_deleted:true,gift:this.gift_item})
+        sessionStorage.removeItem('gift')
+       break ;
+      };
+      case 'card' : {
+        this.card_item={};
+        this.cart.setRefreshGift({is_deleted:true,card:this.card_item})
+        sessionStorage.removeItem('card')
+        break ;
+       };
+     }
+  }
+
+  isEmptyObject(obj:any) {
+    return (obj && (Object.keys(obj).length!= 0));
+  }
+
    
 }
 

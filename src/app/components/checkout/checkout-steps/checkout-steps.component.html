@@ -7,10 +7,10 @@
                     <h3 class="mb-0 name text-start text-secondary"> {{ items?.name|titlecase}} </h3> 
                     <h2 class="mb-0 price text-start text-danger"> SAR {{items?.price || 0}}</h2>
                     <div class=" mt-2">  
-                        <button class="btn w-100" (click)="addGift(items?.id)" [ngClass]="{'btn-outline-danger':!items.selected , 'btn-danger':items.selected }"> 
-                           @if(items.selected){
-                            <img alt="right" src="assets/shared/right.svg" height="20px" class="mx-1 d-inline"> 
-                           }
+                        <button class="btn w-100" (click)="addGift(items)" [ngClass]="{'btn-outline-danger':!items.selected , 'btn-danger':items.selected }"> 
+                            @if(items.selected){
+                             <img alt="right" src="assets/shared/right.svg" height="20px" class="mx-1 d-inline"> 
+                            }
                            Add  
                         </button>  
                     </div>
