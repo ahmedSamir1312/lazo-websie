@@ -37,17 +37,23 @@
         left: 4px;
         top: 15px !important;
     }
- 
+    .mapboxgl-ctrl-geocoder {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+    }
+     
     .mapboxgl-ctrl-geocoder--input {
-        width: 100%; 
+        width: 100% !important; 
         height: 50px;
         border: 1px solid #ddd;
         border-radius: 6px;
         padding: 0px 20px;
-        text-indent: 8px ;
+        text-indent: 8px;
+        margin-bottom: 15px;
         &:focus {
             border: 1px solid #ddd;
-            outline: 1px solid #ddd;
+            outline: none;
         }
     }
 

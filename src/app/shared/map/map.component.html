@@ -1,13 +1,14 @@
 <section class="p-3">
-    <div class="card-header">
-      <div class="main">
-  
-          <button type="button" class="btn-close close float-end" aria-label="Close" (click)="bsModalRef.hide();close()">
+    <div class="card-header mb-2">
+        <h1 class="text-center text-default mb-0 mt-3"> {{data?.title}}</h1>
+          <!-- <button type="button" class="btn-close close float-end" aria-label="Close" (click)="bsModalRef.hide();close()">
               <span aria-hidden="true" class="visually-hidden">&times;</span>
           </button>
-  
-          <h1 class="text-center text-default mb-0 mt-3"> {{data?.title}}</h1>
-         
+    -->
+     </div>     
+     <div class="card-body">
+
+        
           <div class="row mb-3 justify-content-center">
               <div class="col-12 form-group mb-4">
                   <div id="geocoder" class="geocoder "></div>
@@ -31,6 +32,6 @@
               </div>
           </div>
   
-      </div>
+     
     </div>
   </section>

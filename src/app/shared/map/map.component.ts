@@ -140,7 +140,6 @@ export class MapComponent implements OnInit{
   })
    
   }
-
   
   close(){
     let form ={
