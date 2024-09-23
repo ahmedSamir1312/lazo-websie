@@ -84,7 +84,7 @@
 
                                         <div class="form-group text-end col-12">
                                             <input autocomplete="off" style=" pointer-events: none;"  type="text" class="form-control" id="location" placeholder="Select Location on map" formControlName="receiver_address">
-                                            <img src="assets/icons/location.svg">   
+                                            <img src="assets/icons/location.svg" (click)="openMapModel()">   
                                     </div>
                                         
                                         <div class="form-floating col-12 mb-3">
@@ -174,7 +174,6 @@
                    <checkout-cart (slide)="slideStepper(stepper)"></checkout-cart>
                 </div>
             </div>
-           
         </div>
     </div>
 </section>

@@ -14,11 +14,13 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { MatInputModule } from '@angular/material/input';
 import {MatSlideToggleModule} from '@angular/material/slide-toggle';
 import { CartService } from '../../../services/cart.service';
+import { MapComponent } from '../../../shared/map/map.component';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
  
 @Component({
   selector: 'app-checkout-page',
   standalone: true,
-  imports: [CommonModule, FormsModule ,ReactiveFormsModule,CheckoutCartComponent ,CheckoutStepsComponent ,MatStepperModule ,CarouselModule ,NgSelectModule ,NgxMaterialTimepickerModule ,MatDatepickerModule , MatFormFieldModule ,MatNativeDateModule ,MatInputModule ,MatSlideToggleModule],
+  imports: [CommonModule, FormsModule ,ReactiveFormsModule,CheckoutCartComponent ,CheckoutStepsComponent ,MapComponent ,MatStepperModule ,CarouselModule ,NgSelectModule ,NgxMaterialTimepickerModule ,MatDatepickerModule , MatFormFieldModule ,MatNativeDateModule ,MatInputModule ,MatSlideToggleModule],
   templateUrl: './checkout-page.component.html',
   styleUrl: './checkout-page.component.scss'
 })
@@ -66,7 +68,8 @@ export class CheckoutPageComponent implements OnInit {
   show_time_range:boolean=false ;
   selected_gift:any;    
   selected_card:any;
-  constructor(private public_service:PublicService, private formBuilder:FormBuilder ,private cart:CartService) {
+  public modalRef?: BsModalRef;
+  constructor(private public_service:PublicService, private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService) {
     this.selected_gift=JSON.parse(sessionStorage.getItem('gift')|| '{}');
     this.selected_card=JSON.parse(sessionStorage.getItem('card')|| '{}');
 
@@ -123,6 +126,10 @@ export class CheckoutPageComponent implements OnInit {
   ngOnInit(): void {
   }
   
+  openMapModel() {
+    this.modalRef = this.modalService.show(MapComponent, {class:'modal-lg modal-dialog-centered'});
+  }
+
   giftBoxs() {
     this.public_service.allGiftBoxs().subscribe((res:any)=>{
       this.gifts=res['data']

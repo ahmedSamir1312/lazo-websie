@@ -52,4 +52,7 @@ export class PublicService {
      return this.http.post(`${environment.endpoint}/upload/files`,formData)
    }
 
+   getLocationName(long: any,lat: any , accessToken:any){
+    return this.http.get(`https://api.mapbox.com/geocoding/v5/mapbox.places/${long},${lat}.json?types=poi&access_token=${accessToken}`)
+  }
 }
