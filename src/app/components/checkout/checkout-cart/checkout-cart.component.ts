@@ -1,30 +1,33 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ToastrService } from 'ngx-toastr';
 import { map } from 'rxjs';
 import { CartService } from '../../../services/cart.service';
+import { OrdersService } from '../../../services/orders.service';
 
 @Component({
   selector: 'checkout-cart',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule , FormsModule],
   templateUrl: './checkout-cart.component.html',
   styleUrl: './checkout-cart.component.scss'
 })
 export class CheckoutCartComponent implements OnInit {
   hide:boolean=false ;
-  @Output()cartEvent = new EventEmitter<boolean>();
+  submitted:boolean=false;
   @Output()slide = new EventEmitter<any>();
- 
+  public code:any;
   cart_items:any=[];
   session_id:any=null;
-
+  codeError:boolean=false;
   public subtotal_price:number=0;
   total_price:number=0;
   shipping:number=0 ;
 
   gift_item:any={};
   card_item:any={};
-  constructor(private cart:CartService){
+  constructor(private cart:CartService , private service:OrdersService  ,private toastr: ToastrService){
     if(localStorage.getItem('session_id')){
       this.session_id=localStorage.getItem('session_id')
     }
@@ -58,10 +61,6 @@ export class CheckoutCartComponent implements OnInit {
    this.getCartItems();
   }
   
-  cartMenuToggle(status:any) {
-   this.cartEvent.emit(status);
-  }
-
   getCartItems(){
     this.cart.cartShow().pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
     //  console.log("cartShow",items)
@@ -124,7 +123,12 @@ export class CheckoutCartComponent implements OnInit {
   }
 
   goNextStep(){
-   this.slide.emit(true);
+    if(this.code && this.submitted && !this.codeError) {
+      this.slide.emit(this.code);
+    }else {
+      this.slide.emit(true);
+    }
+    
   }
  
   deleteItem(type:any) {
@@ -147,7 +151,33 @@ export class CheckoutCartComponent implements OnInit {
   isEmptyObject(obj:any) {
     return (obj && (Object.keys(obj).length!= 0));
   }
+
+  getPromoCode(event:any){
+    this.code=event.target.value
+    if(!this.code){
+      this.codeError=false;
+    }
+  }
  
+  checkPromoCode(){
+    this.submitted=true;
+    if(this.code) {
+      this.service.promoCode(this.code).subscribe((res:any)=>{
+        this.codeError=false;
+        this.code=res?.data?.code;
+        // if(res?.data?.type=="percent") {
+
+        // }else {
+
+        // }
+        console.log("checkPromoCode",res?.data)
+      },(err:any)=>{
+        this.codeError=true;
+        this.toastr.error('error',err?.error?.errors[0])
+      })
+    }
+    
+  }
 }
 
  

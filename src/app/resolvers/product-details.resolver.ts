@@ -8,7 +8,7 @@ export const productDetailsResolver: ResolveFn<any> = (route, state) => {
   
  const Id:any = route.paramMap.get('id');
  const Type:any= route.paramMap.get('type');
- let form:any ;
+ 
  let obsArg = {}
  if(Type=='service'){ 
   obsArg = {

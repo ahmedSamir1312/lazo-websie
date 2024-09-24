@@ -15,31 +15,31 @@
 
                 <div class="col-12 align-self-center">  
                     <mat-stepper labelPosition="bottom" #stepper>  
-                    <!--gift & card-->
                         <mat-step label="gift" aria-selected="true">
+                        @if(gifts.length!=0 && cards.length!=0) {  
                             <div class="gift_carousel px-3 my-2 pb-3" >  
-                            
-                                <h2 class="fw-bold pt-3 px-1 mb-0"> Wrap your gift  </h2>
-                                @if(gifts.length!=0) {  
+                                <h2 class="fw-bold pt-3 px-1 mb-0"> Wrap your gift </h2>
+                                <!-- @if(gifts.length!=0) {   -->
                                     <owl-carousel-o [options]="giftOptions">
                                         @for(gift of gifts ;track gift) {
                                             <ng-template carouselSlide [id]="gift?.id">  
-                                                <checkout-steps [data]="{gifts:gift}" (giftBox)="getGiftBox($event)"></checkout-steps> <!--(giftRemoveEvent)="removeAllSelectedGifts($event)"-->
+                                                <checkout-steps [data]="{gifts:gift}" (giftBox)="getGiftBox($event)"></checkout-steps>  
                                             </ng-template>
                                         }
                                     </owl-carousel-o>
-                                }
+                                <!-- } -->
                                 <h2 class="fw-bold pt-3 px-1 mb-0 d-inline-block">Choose your gift card </h2> <span class="text-secondary">(Optional)</span> 
-                                @if(cards.length!=0) {  
+                                <!-- @if(cards.length!=0) {   -->
                                     <owl-carousel-o [options]="giftOptions">
                                         @for(card of cards ;track card) {
                                             <ng-template carouselSlide [id]="card?.id"> 
-                                                <checkout-steps [data]="{cards:card}" (giftCard)="getGiftCard($event)"></checkout-steps> <!--(cardRemoveEvent)="removeAllSelectedCard($event)"-->
+                                                <checkout-steps [data]="{cards:card}" (giftCard)="getGiftCard($event)"></checkout-steps>   
                                             </ng-template>
                                         }
                                     </owl-carousel-o>  
-                                }
+                                <!-- } -->
                             </div> 
+                        }
                         </mat-step>
 
                         <mat-step label="tab2" aria-selected="true">
@@ -47,46 +47,78 @@
                                 <div class="order_details p-3">  
                                     <div class="row">  
                                         <div class="col-12 mb-3">
-                                            <ng-select class="mt-1" placeholder="Choose Order Type"  formControlName="order_type"  [multiple]="false">
+                                            <ng-select class="mt-1" placeholder="Choose Order Type"  formControlName="order_type" [multiple]="false">
                                             @for(type of order_types ; track type){  
                                                 <ng-option [value]="type"> {{type=='self_order'?'Self Order' : 'Receiver Order'}} </ng-option>
                                             }
                                             </ng-select>
+
+                                            @if(submitted && f.order_type?.errors?.required) { 
+                                                <div class="errors">
+                                                   <p class="text-danger mt-2"> *This field is required</p>
+                                                </div>
+                                            }
                                         </div>
 
-                                    @if(form.value.order_type=='receiver_order'){
-                                        <h2 class="fw-bold mx-2"> Recipient Info</h2>
-                                        <div class="col-12">
-                                        <div class="recipient mb-3 p-3" style="background-color:#F4F5F7;border:1px solid #E9EAEF ;border-radius: 5px;"> 
-                                                <div class="row"> 
-                                                    <div class="col-11 align-self-center">
-                                                        <h3 class="mb-1">Ask the recipient for the address</h3>
-                                                        <p class="text-secondary">We will collect the address from the recipient. Delivery time may be impacted if recipient is unreachable </p>
-                                                    </div>
-                                                    <div class="col-1 text-end align-self-center">
-                                                        <mat-slide-toggle class="example-margin" [checked]="true"></mat-slide-toggle>
-                                                    </div>
+                                        @if(form.value.order_type=='receiver_order'){
+                                            <h2 class="fw-bold mx-2"> Recipient Info</h2>
+                                            <div class="col-12">
+                                                <div class="recipient mb-3 p-3" style="background-color:#F4F5F7;border:1px solid #E9EAEF ;border-radius: 5px;"> 
+                                                        <div class="row"> 
+                                                            <div class="col-11 align-self-center">
+                                                                <h3 class="mb-1">Ask the recipient for the address</h3>
+                                                                <p class="text-secondary">We will collect the address from the recipient. Delivery time may be impacted if recipient is unreachable </p>
+                                                            </div>
+                                                            <div class="col-1 text-end align-self-center">
+                                                                <mat-slide-toggle class="example-margin" [checked]="showMap" (change)="showMap=!showMap"></mat-slide-toggle>
+                                                            </div>
+                                                        </div>
                                                 </div>
-                                        </div>
-                                        </div>
+                                            </div>
                                         }
-                                    <h2 class="fw-bold mx-2">Location</h2>
+                                        
+                                        <h2 class="fw-bold mx-2">Location</h2>
 
                                         <div class="form-floating col-12 mb-3">
                                             <input autocomplete="off" type="text" class="form-control" id="name" placeholder="Receiver Name" formControlName="receiver_name">
                                             <label for="name"> Receiver Name</label>
+
+                                            @if(submitted && f.receiver_name?.errors?.required) { 
+                                                <div class="errors">
+                                                   <p class="text-danger mt-2"> *This field is required</p>
+                                                </div>
+                                            }
                                         </div>
 
                                         <div class="form-floating col-12 mb-3">
-                                            <input autocomplete="off" type="text" class="form-control" id="phone" placeholder="Recipient Phone" formControlName="receiver_phone">
+                                            <input autocomplete="off" type="number" [min]="0" class="form-control" id="phone" placeholder="Recipient Phone" formControlName="receiver_phone">
                                             <label for="phone"> Recipient Phone</label>
+
+                                            @if(submitted &&f.receiver_phone?.errors) { 
+                                                <div class="errors">
+                                                    @if(f.receiver_phone?.errors?.required) { 
+                                                      <p class="text-danger mt-2"> *This field is required</p>
+                                                    }
+                                                    @else if(f.receiver_phone?.errors?.pattern) { 
+                                                      <p class="text-danger mt-2"> *This field must be 9 number and start with 5 </p>
+                                                    }
+                                                </div>
+                                            }
                                         </div>
 
-                                        <div class="form-group text-end col-12">
-                                            <input autocomplete="off" style=" pointer-events: none;"  type="text" class="form-control" id="location" placeholder="Select Location on map" formControlName="receiver_address">
-                                            <img src="assets/icons/location.svg" (click)="openMapModel()">   
-                                    </div>
-                                        
+                                        @if(showMap){  
+                                            <div class="form-group text-end col-12">
+                                                <input autocomplete="off" style=" pointer-events: none;"  type="text" class="form-control" id="location" placeholder="Select Location on map" formControlName="receiver_address">
+                                                <img src="assets/icons/location.svg" (click)="openMapModel()">   
+                                            </div>
+
+                                            @if(submitted && f.receiver_address?.errors?.required && showMap) { 
+                                                <div class="errors">
+                                                   <p class="text-danger mt-2"> *This field is required</p>
+                                                </div>
+                                            }
+                                        }
+
                                         <div class="form-floating col-12 mb-3">
                                             <input autocomplete="off" type="text" class="form-control" id="address_details" placeholder="Address Details (optional)" formControlName="receiver_address_details">
                                             <label for="address_details">Address Details (optional) </label>
@@ -102,6 +134,11 @@
                                         <div class="form-floating col-12 mb-3">
                                             <textarea rows="6" class="form-control" id="card_message" placeholder="Type your message and express your feeling" formControlName="card_message" autocomplete="off"></textarea>
                                             <label for="card_message"> Message </label>
+                                            @if(submitted && f.card_message?.errors?.required) { 
+                                                <div class="errors">
+                                                   <p class="text-danger mt-2"> *This field is required</p>
+                                                </div>
+                                            }
                                         </div>
 
                                         <h2 class="fw-bold mx-2">Delivery info</h2>
@@ -113,11 +150,17 @@
                                                 <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
                                                 <mat-datepicker #picker></mat-datepicker>
                                             </mat-form-field>
+
+                                            @if(submitted && f.delivery_date?.errors?.required) { 
+                                                <div class="errors custom_error" >
+                                                   <p class="text-danger mt-2"> *This field is required</p>
+                                                </div>
+                                            }
                                         </div>
 
                                         <div class="col-12">  
                                             <div class="form-group text-end mb-0" (click)="show_time_range=!show_time_range">
-                                                <input type="text" class="form-control" id="delivery_time" placeholder="From" readonly [value]="this.form.value.delivery_time">
+                                                <input type="text" class="form-control" id="delivery_time" placeholder="From" readonly [value]="form.value.delivery_time">
                                                 <img src="assets/icons/time_circle.svg">   
                                             </div>
                                         
@@ -136,6 +179,11 @@
                                                 </div>
                                             </div>
                                             
+                                            @if(submitted && f.delivery_time?.errors?.required) { 
+                                                <div class="errors custom_error">
+                                                   <p class="text-danger mt-2"> *This field is required</p>
+                                                </div>
+                                            }
                                             <!-- (timeChanged)="startTimeChanges($event ,index)" -->
                                             <!-- <div class="toggle-example">
                                                 <input [ngxTimepicker]="toggleTimepicker" [disableClick]="true" readonly placeholder="From" formControlName="delivery_time">  
@@ -153,7 +201,7 @@
                                                         <p class="text-secondary">By checking this box, we will not share any of your personal details with the recipient even if they call to ask.</p>
                                                     </div>
                                                     <div class="col-1 text-end align-self-center">
-                                                        <mat-slide-toggle class="example-margin" [checked]="true" formControlName="is_identity_secret"></mat-slide-toggle>
+                                                        <mat-slide-toggle class="example-margin" formControlName="is_identity_secret" (change)="identitiChange($event)"></mat-slide-toggle>
                                                     </div>
                                                 </div>
                                             </div>
@@ -163,6 +211,36 @@
                             </form>
                         </mat-step>
                     </mat-stepper>
+ 
+                    @if(gifts.length==0 || cards.length==0) { 
+                        @for(item  of [].constructor(2) ;track item) { 
+                            <h2 class="fw-bold pt-3 px-1"> {{$index==0 ?'Wrap your gift':'Choose your gift card (optional)'}} </h2>
+                            <owl-carousel-o [options]="giftOptions" class="gift_placeholder">
+                                @for(card of [].constructor(5) ;track card) { 
+                                    <ng-template carouselSlide> 
+                                        <div class="ph-item">
+                                            <div class="ph-col-12">
+                                                <div class="ph-picture"></div>
+                                                <div class="ph-row">
+                                                    <div class="ph-col-6 big"></div>
+                                                    <div class="ph-col-6 empty"></div>
+                                                
+                                                </div>
+                                            </div>
+                                        
+                                            <div>
+                                                <div class="ph-row">
+                                                    <div class="ph-col-12"></div>
+                                                    <div class="ph-col-12"></div>
+                                                
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </ng-template>
+                                }
+                            </owl-carousel-o>  
+                        }
+                    }
                 </div>    
             </div>
         </div>
@@ -171,7 +249,7 @@
             <div class="row">
                 <div class="col-12 mb-5 align-self-center"> <h1 style="visibility: hidden;"> SIDE </h1></div>
                 <div class="col-12 align-self-center">  
-                   <checkout-cart (slide)="slideStepper(stepper)"></checkout-cart>
+                   <checkout-cart (slide)="slideStepper($event,stepper)"></checkout-cart>
                 </div>
             </div>
         </div>

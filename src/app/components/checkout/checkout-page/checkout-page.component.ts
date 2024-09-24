@@ -17,6 +17,7 @@ import { CartService } from '../../../services/cart.service';
 import { MapComponent } from '../../../shared/map/map.component';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
  
+ 
 @Component({
   selector: 'app-checkout-page',
   standalone: true,
@@ -25,7 +26,9 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
   styleUrl: './checkout-page.component.scss'
 })
 export class CheckoutPageComponent implements OnInit {
-
+  submitted:boolean=false;
+  cardShow:boolean=false ;
+  showMap:boolean=false;
   giftOptions: OwlOptions = {
     loop: true,
     center:false,
@@ -69,29 +72,32 @@ export class CheckoutPageComponent implements OnInit {
   selected_gift:any;    
   selected_card:any;
   public modalRef?: BsModalRef;
-  constructor(private public_service:PublicService, private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService) {
+  constructor(private public_service:PublicService,private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService ) {
     this.selected_gift=JSON.parse(sessionStorage.getItem('gift')|| '{}');
     this.selected_card=JSON.parse(sessionStorage.getItem('card')|| '{}');
 
     this.form = this.formBuilder.group({
+      payment_method:['Credit Card'],
       gift_box_id:[null],   
       gift_card_id:[null], 
       order_type:[null, Validators.required ],
       receiver_name:[null, Validators.required ],
-      receiver_phone:[null, Validators.required ],
-      receiver_address:[null, Validators.required ], //from map required incase of self_order 
+      receiver_phone:[null,[ Validators.required , Validators.pattern("^(5)([0-9]){8,10}$") ]],
+      receiver_address:[null], //from map required incase of self_order 
       receiver_address_details:[null, Validators.required ],
       card_to:[null], 
+      card_from:[null], //name
       card_message :[null, Validators.required], 
       delivery_time:[null, Validators.required],
       delivery_date:[null, Validators.required],
-      is_identity_secret:[null, Validators.required],
+      is_identity_secret:[0, Validators.required],
+
+      promocode:[null], 
     })
 
     this.giftBoxs();
     this.giftCards();
-     
-
+   
     this.cart.getRefreshGift().subscribe((res:any)=>{
       if(res.is_deleted==true) {
         Object.entries(res).forEach((item:any)=>{
@@ -124,10 +130,17 @@ export class CheckoutPageComponent implements OnInit {
   }
   
   ngOnInit(): void {
+   
   }
   
   openMapModel() {
-    this.modalRef = this.modalService.show(MapComponent, {class:'modal-lg modal-dialog-centered'});
+    this.modalRef = this.modalService.show(MapComponent, {class:'modal-lg modal-dialog-centered' ,backdrop:'static' ,keyboard:false});
+    this.modalRef.content.event.subscribe((address:any) => {
+      this.form.patchValue({
+        receiver_address:address
+      })
+    });
+ 
   }
 
   giftBoxs() {
@@ -156,7 +169,9 @@ export class CheckoutPageComponent implements OnInit {
   }
 
   giftCards() {
+    this.cardShow=true;
     this.public_service.allGiftCards().subscribe((res:any)=>{
+      this.cardShow=false;
       this.cards=res['data'];
       if((Object.keys(this.selected_card)).length==0) { 
         this.cards.forEach((card:any) => {
@@ -176,14 +191,24 @@ export class CheckoutPageComponent implements OnInit {
           }
         });
       } 
+    },(err:any)=>{
+      this.cardShow=false;
     })
   }
+ 
+  slideStepper(event:any,stepper:MatStepper) {
+    stepper.next();
+    this.submitted=true;
 
-  slideStepper(stepper:MatStepper) {
-    console.log("send request" ,this.form.value ) 
+    if(event!=true) {
+      this.form.patchValue({
+        promocode:event
+      })
+    }
+    console.log("send request",event,stepper.selectedIndex,this.form.value ) 
     // if(stepper.selectedIndex!=2) {
-     stepper.next();
-    
+   
+     
      //after check out request
     //  sessionStorage.removeItem('gift')
     //  sessionStorage.removeItem('card')
@@ -225,6 +250,21 @@ export class CheckoutPageComponent implements OnInit {
     this.cart.setRefreshGift({is_deleted:false,gift:this.selected_gift ,card:this.selected_card})
   }
  
+  identitiChange(event:any){
+    if(event.checked==true) {
+      this.form.patchValue({
+        is_identity_secret:1
+      })
+    }
+    else {
+      this.form.patchValue({
+        is_identity_secret:0
+      })
+    }
+    console.log("identitiChange",event.checked)
+  }
+
+  
   get f():any {return this.form.controls}
  
 }

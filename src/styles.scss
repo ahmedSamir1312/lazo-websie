@@ -100,6 +100,10 @@ body {
         caret-color: #E21B33;
       }
     }
+
+    input.form-control.is-invalid {
+      border :1px solid #E21B33 !important;
+    }
   }
 
   .card {

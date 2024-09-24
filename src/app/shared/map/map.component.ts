@@ -19,7 +19,6 @@ import MapboxGeocoder from '@mapbox/mapbox-gl-geocoder';
 })
 export class MapComponent implements OnInit{
   data:any ;
-  showSpinner:boolean=true;
   active_btn:boolean=true
   not_active_btn:boolean=false
   long:any =  46.738586;
@@ -89,7 +88,7 @@ export class MapComponent implements OnInit{
   }
  
  
-  set() {
+  setMap() {
     let search=(<HTMLInputElement>document.getElementById('geocoder')).getElementsByTagName('input')
     search[0].value='' ;
     if(navigator.geolocation) {
@@ -103,11 +102,11 @@ export class MapComponent implements OnInit{
       this.map.setZoom(10);
     
         this.location.getLocationName(this.long , this.lat , this.accessToken).subscribe((name:any) => {
-          this.showSpinner=true;
-          timer(200).subscribe((res:any)=>{
+          // timer(400).subscribe((res:any)=>{
             this.locationName=name.features[0]?.place_name;
-            this.showSpinner=false
-          })
+            this.event.emit(this.locationName) ;
+            // this.bsModalRef.hide();
+          //  })
         })
       });
     } 
@@ -117,11 +116,10 @@ export class MapComponent implements OnInit{
     if(navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(position => {
         this.location.getLocationName(long , lat , this.accessToken).subscribe((name:any) => {
-          this.showSpinner=true;
-          timer(300).subscribe((res:any)=>{
-            this.locationName=name.features[0]?.place_name || 'No result for selected longitude and latitude ';
+      
+          timer(100).subscribe((res:any)=>{
+            this.locationName=name.features[0]?.place_name || null;
             console.log("currentLocation",this.locationName ,name)
-            this.showSpinner=false;
           })
         })
       });
@@ -129,25 +127,25 @@ export class MapComponent implements OnInit{
   }
 
   selectLocation(location:any){
-    this.showSpinner=true;
     timer(300).subscribe((res:any)=>{
-    this.showSpinner=false;
-    this.locationName = location.result.place_name;
-    this.long = location.result.geometry.coordinates[0];
-    this.lat = location.result.geometry.coordinates[1];
-    this.marker.setLngLat([this.long, this.lat])
-    console.log("selectLocation",this.locationName)
+      this.locationName = location.result.place_name;
+      this.long = location.result.geometry.coordinates[0];
+      this.lat = location.result.geometry.coordinates[1];
+      this.marker.setLngLat([this.long, this.lat])
+      console.log("selectLocation",this.locationName)
   })
    
   }
   
-  close(){
-    let form ={
-      lat:this.lat ,
-      long:this.long,
-      location:this.locationName
-    }
-    this.event.emit(form) ;
+  closeMap(){
+    // let form:any ={
+    //   lat:this.lat ,
+    //   long:this.long,
+    //   location:this.locationName
+    // }
+    timer(100).subscribe((res:any)=>{
+      this.event.emit(this.locationName) ; 
+    });
   }
  
   }

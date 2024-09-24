@@ -11,6 +11,11 @@
         }
     }
 
+   .custom_error{
+       bottom: 25px;
+       position: relative;
+    }
+
     ::ng-deep { 
         .ng-select {
           bottom: 4px ;
@@ -114,10 +119,15 @@
         .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-text-field__input { 
             text-indent: 12px !important;
         }
-    }
 
-    
-     ///////////time picker/////////
+        .gift_placeholder {
+            .owl-nav {
+                display: none !important;
+            }
+        }
+    }
+   
+    ///////////time picker/////////
     .toggle-example {
         input {
          position: absolute;
@@ -134,6 +144,11 @@
          position: relative;
          top: 25%;
     }
+
+    // .ph-item {
+    //     margin:0px 25px 15px !important;
+    //     padding: 15px 0px !important;
+    // }
 }
  
 .form-group {
@@ -208,6 +223,7 @@
     border-radius: 5px;
     transition: display 1s ease-in-out;
 }
+
 .time_range.hide {
     display: none; 
     animation: 500ms fadeOut ease-in-out;

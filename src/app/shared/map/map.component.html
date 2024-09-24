@@ -16,17 +16,16 @@
               </div>
               <div class="col-12 mt-4 text-center">
                 <div class="form-group custom_input"> <!--[hidden]="showSpinner"-->
-                  <input class="form-control " readonly type="text" [value]="locationName" placeholder="location Name" #element>  
+                  <input class="form-control " readonly type="text" [value]="locationName ? locationName :'No result for selected longitude and latitude '" placeholder="location Name" #element>  
                   <img src="assets/icons/location.svg">  
                 </div>
                
                 <div class="row mt-4">
                   <div class="col-md-6 col-12 mt-3">
-                    
-                    <button class="btn w-100 " (click)="bsModalRef.hide() ; close(); active_btn=true ; not_active_btn=false" [ngClass]="{'btn-active':active_btn ,'btn-outline-active': !active_btn}"> Confirm Location </button>
+                     <button class="btn w-100 " (click)="bsModalRef.hide() ; closeMap(); active_btn=true ; not_active_btn=false" [ngClass]="{'btn-active':active_btn ,'btn-outline-active': !active_btn}"> Confirm Location </button>
                   </div>
                   <div class="col-md-6 col-12 mt-3">
-                    <button class="btn  w-100 " (click)="set() ; not_active_btn=true ; active_btn=false" [ngClass]="{'btn-active':not_active_btn ,'btn-outline-active': !not_active_btn}"> Current User Location </button>
+                     <button class="btn  w-100 " (click)="setMap() ; not_active_btn=true ; active_btn=false" [ngClass]="{'btn-active':not_active_btn ,'btn-outline-active': !not_active_btn}"> Current User Location </button>
                   </div>
                 </div>
               </div>
