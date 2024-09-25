@@ -12,23 +12,36 @@
 
                             <div class="col-lg-7 col-md-12 col-12 align-self-center mb-2">
                                 <div class="items_description">
-                                    <h2 class="mb-1">{{item?.product?.name}}</h2>
-                                    <p class="text-secondary mb-1">
-                                    @for(list of item?.product?.lists ; track list) { 
-                                        @for(selected_item of list?.client_selected_items_in_cart ; track selected_item) {
-                                            <span>{{selected_item?.name_en|titlecase}}</span> 
-                                        }
-                                    }
-                                    </p>    
-                                    <h3 class="text-danger"> 
-                                        @if(item?.product?.price_after_discount && (item?.product?.price_after_discount != item?.product?.price)){
-                                            SAR {{item?.product?.price_after_discount}} <span class="text-secondary"> <del> SAR {{item?.product?.price}}</del> </span> 
-                                        }
-                                        @else {
-                                            SAR {{item?.product?.price}} 
-                                        }
-                                        
-                                    </h3>
+                                    <div class="row justify-content-between">
+                                        <div class="col-xl-9 col-md-8"> 
+                                            <h2 class="mb-1">{{item?.product?.name}}</h2>
+                                            <p class="text-secondary mb-1">
+                                            @for(list of item?.product?.lists ; track list) { 
+                                                @for(selected_item of list?.client_selected_items_in_cart ; track selected_item) {
+                                                    <span>{{selected_item?.name_en|titlecase}}</span> 
+                                                }
+                                            }
+                                            </p>    
+                                            <h3 class="text-danger"> 
+                                                @if(item?.product?.price_after_discount && (item?.product?.price_after_discount != item?.product?.price)){
+                                                    SAR {{item?.product?.price_after_discount}} <span class="text-secondary"> <del> SAR {{item?.product?.price}}</del> </span> 
+                                                }
+                                                @else {
+                                                    SAR {{item?.product?.price}} 
+                                                }
+                                                
+                                            </h3>
+                                        </div>
+
+                                        <div class="col-xl-3 col-md-4"> 
+                                            <button class="btn btn-sm" (click)="deleteCartItem(item?.id)" style="    background: #fde9eb;
+                                            border-radius: 50%;
+                                            height: 40px;
+                                            width: 40px;
+                                         "> <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ; margin-bottom: 5px;">   </button>
+                                        </div>
+                                    </div>
+                                  
                                 </div>
                             </div>
                         </div>
@@ -43,7 +56,7 @@
                             </div>
 
                             <div class="col-md-4 col-3 align-self-center text-end edit">
-                                <button class="btn btn-soft-danger btn-sm">   <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px" (click)="editItem(item?.product?.id , 'product')"><span> Edit </span></button>
+                                <button class="btn btn-danger btn-sm">   <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px" (click)="editItem(item?.product?.id , 'product')"><span> Edit </span></button>
                             </div>
                         </div>
                     } 
@@ -55,23 +68,35 @@
 
                             <div class="col-lg-7 col-md-12 col-12 align-self-center mb-2">
                                 <div class="items_description">
-                                    <h2 class="mb-1">{{item?.service?.name}}</h2>
-                                    <p class="text-secondary mb-1">
-                                    @for(list of item?.service?.lists ; track list) { 
-                                        @for(selected_item of list?.client_selected_items_in_cart ; track selected_item) {
-                                            <span>{{selected_item?.name_en|titlecase}}</span> 
-                                        }
-                                    }
-                                    </p>    
-                                    <h3 class="text-danger"> 
-                                        @if(item?.service?.price_after_discount && (item?.service?.price_after_discount != item?.service?.price)){
-                                            SAR {{item?.service?.price_after_discount}} <span class="text-secondary"> <del> SAR {{item?.service?.price}}</del> </span> 
-                                        }
-                                        @else {
-                                            SAR {{item?.service?.price}} 
-                                        }
-                                        
-                                    </h3>
+                                    <div class="row justify-content-between">
+                                        <div class="col-xl-9 col-md-8"> 
+                                            <h2 class="mb-1">{{item?.service?.name}}</h2>
+                                            <p class="text-secondary mb-1">
+                                            @for(list of item?.service?.lists ; track list) { 
+                                                @for(selected_item of list?.client_selected_items_in_cart ; track selected_item) {
+                                                    <span>{{selected_item?.name_en|titlecase}}</span> 
+                                                }
+                                            }
+                                            </p>    
+                                            <h3 class="text-danger"> 
+                                                @if(item?.service?.price_after_discount && (item?.service?.price_after_discount != item?.service?.price)){
+                                                    SAR {{item?.service?.price_after_discount}} <span class="text-secondary"> <del> SAR {{item?.service?.price}}</del> </span> 
+                                                }
+                                                @else {
+                                                    SAR {{item?.service?.price}} 
+                                                }
+                                                
+                                            </h3>
+                                       </div>
+                                       <div class="col-xl-3 col-md-4"> 
+                                        <button class="btn btn-sm" (click)="deleteCartItem(item?.id)" style="    background: #fde9eb;
+                                        border-radius: 50%;
+                                        height: 40px;
+                                        width: 40px;
+                                     "> <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ; margin-bottom: 5px;">   </button>
+                                    </div>
+                                    </div>
+                                   
                                 </div>
                             </div>
                         </div>
@@ -86,7 +111,7 @@
                             </div>
 
                             <div class="col-md-4 col-3 align-self-center text-end edit">
-                                <button class="btn btn-soft-danger  btn-sm"> <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px"  (click)="editItem(item?.service?.id , 'service')"> <span> Edit </span> </button>
+                                <button class="btn btn-danger  btn-sm"> <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px"  (click)="editItem(item?.service?.id , 'service')"> <span> Edit </span> </button>
                             </div>
                         </div>
                     }
@@ -169,13 +194,8 @@
                 <div class="col-12">
                 <h2 class="fw-bold mb-0 pt-3"> Save on your order</h2>
                 <div class="form-group mb-0" >
-                   
-                 
                     <img src="assets/icons/promo_code.svg" height="25px" style="position: relative;top: 38px;left :8px;">  
-                  
-                   
-                    <input type="text" class="form-control" id="promocode" placeholder="Enter Voucher code" [ngClass]="{'is-invalid':codeError}" style="text-indent:25px;" (keyup)="getPromoCode($event)">
-                    
+                    <input type="text" class="form-control" id="promocode" placeholder="Enter Voucher code" [(ngModel)]="code" [ngClass]="{'is-invalid':codeError}" style="text-indent:25px;" (keyup)="getPromoCode($event)">
                     <a class="text-danger" style=" position: relative; bottom: 35px;  float: right;text-decoration: underline; " (click)="checkPromoCode()" [ngStyle]="{'right': codeError ? '30px' : '20px' }"> Submit </a>
                 </div>
             </div>
@@ -186,22 +206,22 @@
                         <ul class="payment mb-0 list-unstyled"> 
                             <li class="row">
                                 <h3 class="col-md-4 col-6"> Order Price </h3>
-                                <h3 class="col-md-8 col-6 text-end text-secondary"> {{subtotal_price}} </h3>
+                                <h3 class="col-md-8 col-6 text-end text-secondary"> SAR {{subtotal_price}} </h3>
                             </li>
 
                             <li class="row">
                                 <h3 class="col-md-5 col-8"> Shipping Fees </h3>
-                                <h3 class="col-md-7 col-4 text-end text-secondary"> SAR 50 </h3>
+                                <h3 class="col-md-7 col-4 text-end text-secondary"> SAR {{shipping_fee}} </h3>
                             </li>
 
                             <li class="row">
                                 <h3 class="col-md-4 col-6 text-danger"> Discount </h3>
-                                <h3 class="col-md-8 col-6 text-end text-danger"> {{subtotal_price}} </h3>
+                                <h3 class="col-md-8 col-6 text-end text-danger"> SAR {{discount}} </h3>
                             </li>
             
                             <li class="row">
                                 <h3 class="col-md-4 col-6 fw-bold"> Total Price </h3>
-                                <h3 class="col-md-8 col-6 text-end fw-bold"> SAR 1,200 </h3>
+                                <h3 class="col-md-8 col-6 text-end fw-bold"> SAR {{(total_price).toFixed(3)}} </h3>
                             </li>
                         </ul>
                     </div>

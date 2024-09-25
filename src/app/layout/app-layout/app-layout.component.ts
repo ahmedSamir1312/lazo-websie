@@ -1,15 +1,8 @@
 import { Component , OnInit } from '@angular/core';
-import { Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { NavbarComponent } from '../../shared/navbar/navbar.component';
 import { TopbarFilterComponent } from '../../components/filter/topbar-filter/topbar-filter.component';
-// import { ViewportScroller } from '@angular/common';
-// import { animate, state, style, transition, trigger } from '@angular/animations';
 import { CartComponent } from '../../components/cart/cart.component';
-
-// import {
-//   BrowserAnimationsModule,
-//   provideAnimations,
-// } from '@angular/platform-browser/animations';
 import { CommonModule } from '@angular/common';
 import { NotificationComponent } from '../../components/notification/notification.component';
 
@@ -19,18 +12,6 @@ import { NotificationComponent } from '../../components/notification/notificatio
   imports: [RouterModule,NavbarComponent ,TopbarFilterComponent ,CartComponent ,NotificationComponent ,CommonModule],
   templateUrl: './app-layout.component.html',
   styleUrl: './app-layout.component.scss',
-  // animations: [
-  //   trigger('slideInOut', [
-  //     state('in', style({
-  //       transform: 'translate3d(0,0,0)'
-  //     })),
-  //     state('out', style({
-  //       transform: 'translate3d(100%, 0, 0)'
-  //     })),
-  //     transition('in => out', animate('400ms ease-in-out')),
-  //     transition('out => in', animate('400ms ease-in-out'))
-  //   ]),
-  // ]
 })
 
  
@@ -38,7 +19,7 @@ export class AppLayoutComponent implements OnInit{
   menuState:any = 'out';
   cartHide:boolean=false ;
   bellHide:boolean=false ;
-  constructor( private router:Router) {
+  constructor( private router:Router , private route:ActivatedRoute) {
   }
 
   ngOnInit(): void {
@@ -51,6 +32,9 @@ export class AppLayoutComponent implements OnInit{
     }else {
       this.cartHide=false;
       document.body.style.overflowY = 'auto';
+      // console.log(this.router.url)
+      this.router.navigateByUrl(this.router.url, {replaceUrl: true}).then(() =>
+      this.router.navigate([this.router.url]));
     }
   }
 

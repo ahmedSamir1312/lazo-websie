@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Renderer2 } from '@angular/core';
 import { CheckoutCartComponent } from '../checkout-cart/checkout-cart.component';
 import { CheckoutStepsComponent } from '../checkout-steps/checkout-steps.component';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
@@ -72,7 +72,8 @@ export class CheckoutPageComponent implements OnInit {
   selected_gift:any;    
   selected_card:any;
   public modalRef?: BsModalRef;
-  constructor(private public_service:PublicService,private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService ) {
+ 
+  constructor(private public_service:PublicService,private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService ,private renderer:Renderer2) {
     this.selected_gift=JSON.parse(sessionStorage.getItem('gift')|| '{}');
     this.selected_card=JSON.parse(sessionStorage.getItem('card')|| '{}');
 
@@ -94,6 +95,7 @@ export class CheckoutPageComponent implements OnInit {
 
       promocode:[null], 
     })
+
 
     this.giftBoxs();
     this.giftCards();
@@ -130,7 +132,9 @@ export class CheckoutPageComponent implements OnInit {
   }
   
   ngOnInit(): void {
-   
+    // this.renderer.listen(document.body,'click',(event:any) => {
+    //    alert('eee') 
+    // });
   }
   
   openMapModel() {
@@ -212,6 +216,9 @@ export class CheckoutPageComponent implements OnInit {
      //after check out request
     //  sessionStorage.removeItem('gift')
     //  sessionStorage.removeItem('card')
+ 
+    // sessionStorage.removeItem('promo_code')
+     
   }
  
   getGiftBox(event:any) {
@@ -263,8 +270,7 @@ export class CheckoutPageComponent implements OnInit {
     }
     console.log("identitiChange",event.checked)
   }
-
-  
+ 
   get f():any {return this.form.controls}
  
 }

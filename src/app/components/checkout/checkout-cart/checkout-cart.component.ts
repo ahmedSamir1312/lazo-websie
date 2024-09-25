@@ -17,14 +17,14 @@ export class CheckoutCartComponent implements OnInit {
   hide:boolean=false ;
   submitted:boolean=false;
   @Output()slide = new EventEmitter<any>();
-  public code:any;
+  public code:any='';
   cart_items:any=[];
   session_id:any=null;
   codeError:boolean=false;
   public subtotal_price:number=0;
-  total_price:number=0;
-  shipping:number=0 ;
-
+  public total_price:number=0;
+  public shipping_fee:number=0 ;
+  public discount:any=0;
   gift_item:any={};
   card_item:any={};
   constructor(private cart:CartService , private service:OrdersService  ,private toastr: ToastrService){
@@ -38,7 +38,7 @@ export class CheckoutCartComponent implements OnInit {
     if(sessionStorage.getItem('card')) {
       this.card_item=JSON.parse(sessionStorage.getItem('card') || '{}');
     }
-
+ 
     this.cart.getRefreshGift().subscribe((res:any)=>{
       if(res.is_deleted==false) {
         Object.entries(res).forEach((item:any)=>{
@@ -55,11 +55,25 @@ export class CheckoutCartComponent implements OnInit {
         })
       }
     })
+
+    this.service.getRefreshDiscount().subscribe((res:any)=>{
+      console.log("getRefreshDiscount",res)
+      if(Object.keys(res).length!=0 && res?.page=='checkout') {
+        this.cart_items=res.cart_items ;
+        this.subtotal_price=res.subtotal_price;   
+        this.total_price=res.total_price;
+        this.shipping_fee=res.shipping_fee;
+        this.discount=res.discount;
+      }
+    })
+
+    this.getCartItems();
   }
 
   ngOnInit(): void {
-   this.getCartItems();
+  
   }
+ 
   
   getCartItems(){
     this.cart.cartShow().pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
@@ -68,13 +82,28 @@ export class CheckoutCartComponent implements OnInit {
           this.cart_items=items['cart_items']
           this.cart_items.forEach((cart:any) => {
           // this.counter++ ;
-          this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity))  ; 
+          this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity)); 
+          this.subtotal_price=Number((this.subtotal_price).toFixed(3))
+          if(this.subtotal_price>500){
+            this.shipping_fee=0 ;
+          }else {
+            this.shipping_fee=30 ;
+          }
+        
           });
       }
       else {
          this.cart_items=[]
       }
+      this.total_price=this.subtotal_price + this.shipping_fee + this.discount ;
+
+      if(sessionStorage.getItem('promo_code')){
+        this.code=sessionStorage.getItem('promo_code') 
+        this.checkPromoCode()
+       }
      })
+
+    
   }
 
   editItem(item_id:any ,type:any) {
@@ -102,29 +131,25 @@ export class CheckoutCartComponent implements OnInit {
 
      this.cart.cartUpdate(form).subscribe((res:any)=>{
       this.cart_items=res?.data['cart_items'];
-      //console.log("cartUpdate",res?.data)
       if (res?.status) {
-        
-        // if(btn_type){
-        //   this.subtotal_price = this.subtotal_price +Number(res?.data?.price)
-          
-        // }else{
-        //    this.subtotal_price = this.subtotal_price -Number(res?.data?.total)
-        // }
-
         this.cart_items.forEach((cart:any) => {
-          // this.counter++ ;
-          this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity))  ; 
+          this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity));
+          this.subtotal_price=Number((this.subtotal_price).toFixed(3)) 
+          if(this.subtotal_price>500){
+            this.shipping_fee=0 ;
+          }else {
+            this.shipping_fee=30 ;
+          }
+          this.total_price=this.subtotal_price + this.shipping_fee + this.discount ;
         });
-
-       // console.log("subtotal_price update",this.subtotal_price)
+     
       }
      })
   }
-
+ 
   goNextStep(){
-    if(this.code && this.submitted && !this.codeError) {
-      this.slide.emit(this.code);
+   if(this.code && this.submitted && !this.codeError) {
+     this.slide.emit(this.code);
     }else {
       this.slide.emit(true);
     }
@@ -148,6 +173,10 @@ export class CheckoutCartComponent implements OnInit {
      }
   }
 
+  deleteCartItem(id:any){
+
+  }
+  
   isEmptyObject(obj:any) {
     return (obj && (Object.keys(obj).length!= 0));
   }
@@ -156,27 +185,34 @@ export class CheckoutCartComponent implements OnInit {
     this.code=event.target.value
     if(!this.code){
       this.codeError=false;
+      this.discount=0 ;
+      this.total_price=this.subtotal_price + this.shipping_fee + this.discount ;
+      sessionStorage.removeItem('promo_code')
     }
   }
  
   checkPromoCode(){
     this.submitted=true;
+    this.discount=0;
     if(this.code) {
       this.service.promoCode(this.code).subscribe((res:any)=>{
         this.codeError=false;
         this.code=res?.data?.code;
-        // if(res?.data?.type=="percent") {
-
-        // }else {
-
-        // }
-        console.log("checkPromoCode",res?.data)
+        sessionStorage.setItem('promo_code',this.code)
+        if(res?.data?.type=="percent") {
+          this.discount=(this.subtotal_price*(res?.data?.value))/100 ;
+          this.discount=Number((this.discount).toFixed(3)) 
+        }
+        else {
+          this.discount=res?.data?.value;
+        }
+        this.total_price=this.subtotal_price + this.shipping_fee + this.discount ;
+      
       },(err:any)=>{
         this.codeError=true;
         this.toastr.error('error',err?.error?.errors[0])
       })
     }
-    
   }
 }
 

@@ -51,4 +51,10 @@ export class CartService {
     formData.append('quantity',form?.quantity)
     return this.http.post(`${environment.endpoint}/cart/update`,formData)
   }
+
+  cartDelete(cart_item_id:any){
+    const formData:any = new FormData()
+    formData.append('cart_item_id',cart_item_id)
+    return this.http.post(`${environment.endpoint}/cart-item/delete`,formData)
+  }
 }
