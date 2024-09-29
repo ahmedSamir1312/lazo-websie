@@ -6,8 +6,7 @@
                 <div class="col-12 align-self-center mb-4"> 
                     <h1 class="fw-bold mb-0">   
                        
-                        <a (click)="(stepper.selectedIndex !=0 ? stepper.previous() : '') " > 
-                            <img src="assets/icons/Arrow_Left.svg" [hidden]="stepper.selectedIndex==0">  
+                        <a (click)="(stepper.selectedIndex !=0 ? stepper.previous() : '');">  
                             {{stepper.selectedIndex !=0 ? 'Delivery Details' : 'Cart'}}
                         </a>
                     </h1>
@@ -16,29 +15,57 @@
                 <div class="col-12 align-self-center">  
                     <mat-stepper labelPosition="bottom" #stepper>  
                         <mat-step label="gift" aria-selected="true">
-                        @if(gifts.length!=0 && cards.length!=0) {  
+                        @defer { 
                             <div class="gift_carousel px-3 my-2 pb-3" >  
                                 <h2 class="fw-bold pt-3 px-1 mb-0"> Wrap your gift </h2>
-                                <!-- @if(gifts.length!=0) {   -->
-                                    <owl-carousel-o [options]="giftOptions">
-                                        @for(gift of gifts ;track gift) {
-                                            <ng-template carouselSlide [id]="gift?.id">  
-                                                <checkout-steps [data]="{gifts:gift}" (giftBox)="getGiftBox($event)"></checkout-steps>  
-                                            </ng-template>
-                                        }
-                                    </owl-carousel-o>
-                                <!-- } -->
+                             
+                                <owl-carousel-o [options]="giftOptions">
+                                    @for(gift of gifts ;track gift) {
+                                        <ng-template carouselSlide [id]="gift?.id">  
+                                            <checkout-steps [data]="{gifts:gift}" (giftBox)="getGiftBox($event)"></checkout-steps>  
+                                        </ng-template>
+                                    }
+                                </owl-carousel-o>
+                               
                                 <h2 class="fw-bold pt-3 px-1 mb-0 d-inline-block">Choose your gift card </h2> <span class="text-secondary">(Optional)</span> 
-                                <!-- @if(cards.length!=0) {   -->
-                                    <owl-carousel-o [options]="giftOptions">
-                                        @for(card of cards ;track card) {
-                                            <ng-template carouselSlide [id]="card?.id"> 
-                                                <checkout-steps [data]="{cards:card}" (giftCard)="getGiftCard($event)"></checkout-steps>   
-                                            </ng-template>
-                                        }
-                                    </owl-carousel-o>  
-                                <!-- } -->
+                                
+                                <owl-carousel-o [options]="giftOptions">
+                                    @for(card of cards ;track card) {
+                                        <ng-template carouselSlide [id]="card?.id"> 
+                                            <checkout-steps [data]="{cards:card}" (giftCard)="getGiftCard($event)"></checkout-steps>   
+                                        </ng-template>
+                                    }
+                                </owl-carousel-o>  
                             </div> 
+                        }
+                        @loading (minimum 700ms){
+                            @for(item  of [].constructor(2) ;track item) { 
+                                <h2 class="fw-bold pt-3 px-1"> {{$index==0 ?'Wrap your gift':'Choose your gift card (optional)'}} </h2>
+                                <owl-carousel-o [options]="giftOptions" class="gift_placeholder">
+                                    @for(card of [].constructor(5) ;track card) { 
+                                        <ng-template carouselSlide> 
+                                            <div class="ph-item">
+                                                <div class="ph-col-12">
+                                                    <div class="ph-picture"></div>
+                                                    <div class="ph-row">
+                                                        <div class="ph-col-6 big"></div>
+                                                        <div class="ph-col-6 empty"></div>
+                                                    
+                                                    </div>
+                                                </div>
+                                            
+                                                <div>
+                                                    <div class="ph-row">
+                                                        <div class="ph-col-12"></div>
+                                                        <div class="ph-col-12"></div>
+                                                    
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </ng-template>
+                                    }
+                                </owl-carousel-o>  
+                            }
                         }
                         </mat-step>
 
@@ -120,7 +147,7 @@
                                         }
 
                                         <div class="form-floating col-12 mb-3">
-                                            <input autocomplete="off" type="text" class="form-control" id="address_details" placeholder="Address Details (optional)" formControlName="receiver_address_details">
+                                            <input autocomplete="off" type="text" class="form-control" id="address_details" placeholder="Address Details" formControlName="receiver_address_details"> <!--Address Details (optional)-->
                                             <label for="address_details">Address Details (optional) </label>
                                         </div>
                                         
@@ -192,7 +219,7 @@
                                             </div>  -->
                                         </div>
 
-                                        <!-- <mat-slide-toggle class="example-margin" [checked]="true"> Slide me! </mat-slide-toggle> -->
+                                       
                                         <div class="col-12">
                                             <div class="recipient p-3  mb-3" style="background-color:#F4F5F7;border:1px solid #E9EAEF ;border-radius: 5px;"> 
                                                 <div class="row"> 
@@ -212,35 +239,7 @@
                         </mat-step>
                     </mat-stepper>
  
-                    @if(gifts.length==0 || cards.length==0) { 
-                        @for(item  of [].constructor(2) ;track item) { 
-                            <h2 class="fw-bold pt-3 px-1"> {{$index==0 ?'Wrap your gift':'Choose your gift card (optional)'}} </h2>
-                            <owl-carousel-o [options]="giftOptions" class="gift_placeholder">
-                                @for(card of [].constructor(5) ;track card) { 
-                                    <ng-template carouselSlide> 
-                                        <div class="ph-item">
-                                            <div class="ph-col-12">
-                                                <div class="ph-picture"></div>
-                                                <div class="ph-row">
-                                                    <div class="ph-col-6 big"></div>
-                                                    <div class="ph-col-6 empty"></div>
-                                                
-                                                </div>
-                                            </div>
-                                        
-                                            <div>
-                                                <div class="ph-row">
-                                                    <div class="ph-col-12"></div>
-                                                    <div class="ph-col-12"></div>
-                                                
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </ng-template>
-                                }
-                            </owl-carousel-o>  
-                        }
-                    }
+                    
                 </div>    
             </div>
         </div>

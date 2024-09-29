@@ -1,7 +1,8 @@
 <section class="cart"> 
     <div class="container-fluid">  
         <h2 class="fw-bold p-3"> <a class="my-4" (click)="cartMenuToggle(false) ; hide==true">  <img src="assets/icons/Arrow_Left.svg"> Cart </a> </h2> 
-        @if(cart_items.length!=0) {
+        
+        @defer {
             @for(item of cart_items; track item) {  
                 <div class="card m-3 p-3">  
                 
@@ -37,7 +38,7 @@
                                             border-radius: 50%;
                                             height: 40px;
                                             width: 40px;
-                                         "> <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ; margin-bottom: 5px;">   </button>
+                                        "> <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ; margin-bottom: 5px;">   </button>
                                         </div>
                                     </div>
                                     
@@ -89,7 +90,7 @@
                                             border-radius: 50%;
                                             height: 40px;
                                             width: 40px;
-                                         "> <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ; margin-bottom: 5px;">   </button>
+                                        "> <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ; margin-bottom: 5px;">   </button>
                                         </div>
                                     </div>
 
@@ -154,7 +155,8 @@
                 </div>
             </div>
         } 
-        @else {
+        
+        @placeholder(minimum 700ms){ 
             @for(item of [].constructor(4); track item) {  
                 <div class="ph-item">
                 

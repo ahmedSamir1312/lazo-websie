@@ -86,8 +86,7 @@ export class MapComponent implements OnInit{
      this.currentLocation(this.long,this.lat)
     })
   }
- 
- 
+  
   setMap() {
     let search=(<HTMLInputElement>document.getElementById('geocoder')).getElementsByTagName('input')
     search[0].value='' ;
@@ -116,8 +115,7 @@ export class MapComponent implements OnInit{
     if(navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(position => {
         this.location.getLocationName(long , lat , this.accessToken).subscribe((name:any) => {
-      
-          timer(100).subscribe((res:any)=>{
+          timer(300).subscribe((res:any)=>{
             this.locationName=name.features[0]?.place_name || null;
             console.log("currentLocation",this.locationName ,name)
           })
@@ -143,7 +141,7 @@ export class MapComponent implements OnInit{
     //   long:this.long,
     //   location:this.locationName
     // }
-    timer(100).subscribe((res:any)=>{
+    timer(300).subscribe((res:any)=>{
       this.event.emit(this.locationName) ; 
     });
   }

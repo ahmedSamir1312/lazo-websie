@@ -1,7 +1,7 @@
 <section class="checkout_cart"> 
     <h2 class="px-3 fw-bold">All Products</h2>
     <div class="container-fluid">  
-        @if(cart_items.length!=0) {    
+        @defer{   
             @for(item of cart_items; track item) {  
                 <div class="card mb-3 p-3">  
                     @if(item?.product) { 
@@ -89,11 +89,7 @@
                                             </h3>
                                        </div>
                                        <div class="col-xl-3 col-md-4"> 
-                                        <button class="btn btn-sm" (click)="deleteCartItem(item?.id)" style="    background: #fde9eb;
-                                        border-radius: 50%;
-                                        height: 40px;
-                                        width: 40px;
-                                     "> <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ; margin-bottom: 5px;">   </button>
+                                        <button class="btn btn-sm" (click)="deleteCartItem(item?.id)" style=" background: #fde9eb; border-radius: 50%;height:40px; width:40px;"> <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ; margin-bottom: 5px;">   </button>
                                     </div>
                                     </div>
                                    
@@ -182,23 +178,16 @@
                     </div>
                 </div>
             }
-        
-            <div class="col-12">  
-             
-               <!-- <div class="errors">
-                    <p class="text-danger mt-2"> *This field is required</p>
-                </div> -->
-                
-            </div>
+         
             <div class="row">
                 <div class="col-12">
-                <h2 class="fw-bold mb-0 pt-3"> Save on your order</h2>
-                <div class="form-group mb-0" >
-                    <img src="assets/icons/promo_code.svg" height="25px" style="position: relative;top: 38px;left :8px;">  
-                    <input type="text" class="form-control" id="promocode" placeholder="Enter Voucher code" [(ngModel)]="code" [ngClass]="{'is-invalid':codeError}" style="text-indent:25px;" (keyup)="getPromoCode($event)">
-                    <a class="text-danger" style=" position: relative; bottom: 35px;  float: right;text-decoration: underline; " (click)="checkPromoCode()" [ngStyle]="{'right': codeError ? '30px' : '20px' }"> Submit </a>
+                    <h2 class="fw-bold mb-0 pt-3"> Save on your order</h2>
+                    <div class="form-group mb-0" >
+                        <img src="assets/icons/promo_code.svg" height="25px" style="position: relative;top: 38px;left :8px;">  
+                        <input type="text" class="form-control" id="promocode" placeholder="Enter Voucher code" [(ngModel)]="code" [ngClass]="{'is-invalid':codeError}" style="text-indent:25px;" (keyup)="getPromoCode($event)">
+                        <a class="text-danger" style=" position: relative; bottom: 35px;  float: right;text-decoration: underline; " (click)="checkPromoCode()" [ngStyle]="{'right': codeError ? '30px' : '20px' }"> Submit </a>
+                    </div>
                 </div>
-            </div>
                 <div class="col-12">
                     <h2 class="fw-bold py-2"> Payment Summary </h2>
                     <div class="card mt-2 mb-5 p-3">
@@ -228,12 +217,12 @@
                 </div>
                 <div class="col-12"> 
                     <div class="mb-3">
-                        <button class="btn btn-danger w-100" (click)="goNextStep()"> Check Out </button>
+                        <button class="btn btn-danger w-100" (click)="goNextStep()">  Check Out </button>
                     </div>
                 </div>
             </div>
         }
-        @else {
+        @loading(minimum 700ms) { 
             @for(item of [].constructor(4); track item) {  
                 <div class="ph-item">
                 

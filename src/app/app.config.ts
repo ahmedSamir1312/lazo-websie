@@ -1,5 +1,5 @@
 import { ApplicationConfig, importProvidersFrom } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { routes } from './app.routes';
 import { provideClientHydration } from '@angular/platform-browser';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
@@ -27,7 +27,7 @@ const icons = {
 export const appConfig: ApplicationConfig = {
    providers: [ importProvidersFrom(HttpClientModule),provideRouter(routes), provideClientHydration(), provideAnimationsAsync()   // required animations module
     , importProvidersFrom(FeatherModule.pick(icons)) ,UrlService , PublicService , FilterService , DetailsService ,AuthService ,CartService ,OrdersService,ProfileService,  provideAnimations(),provideToastr() ,
-    provideHttpClient(withInterceptors([jwtInterceptor])) ,BsModalService
+    provideHttpClient(withInterceptors([jwtInterceptor])) , provideRouter(routes, withComponentInputBinding()),BsModalService
     ] 
 };
    

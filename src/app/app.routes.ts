@@ -36,7 +36,7 @@ export const routes: Routes = [
       children:[
         { path:'', component: HomePageComponent },
         { path:'filter', component: FilterPageComponent },
-        { path:':type/:id', component: ProductDetailsComponent , resolve: { data: productDetailsResolver } },
+        { path:':type/:id', component: ProductDetailsComponent , resolve: { data: productDetailsResolver }, runGuardsAndResolvers: "always"},
         { path:'store/:type/:id', component: SellerDetailsComponent ,resolve :{data:sellerDetailsResolver}},
         { path:'profile', component: ProfileComponent ,resolve :{data:profileResolver}},
         { path:'profile-edit', component: ProfileEditComponent ,resolve :{data:profileResolver}},

@@ -7,17 +7,16 @@ import { MatStepper, MatStepperModule } from '@angular/material/stepper';
 import { PublicService } from '../../../services/public.service';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
-import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
-import {MatDatepickerModule} from '@angular/material/datepicker';
+import { NgxMaterialTimepickerModule } from 'ngx-material-timepicker';
+import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatInputModule } from '@angular/material/input';
-import {MatSlideToggleModule} from '@angular/material/slide-toggle';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { CartService } from '../../../services/cart.service';
 import { MapComponent } from '../../../shared/map/map.component';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
- 
- 
+  
 @Component({
   selector: 'app-checkout-page',
   standalone: true,
@@ -72,7 +71,7 @@ export class CheckoutPageComponent implements OnInit {
   selected_gift:any;    
   selected_card:any;
   public modalRef?: BsModalRef;
- 
+  counter:number=0;
   constructor(private public_service:PublicService,private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService ,private renderer:Renderer2) {
     this.selected_gift=JSON.parse(sessionStorage.getItem('gift')|| '{}');
     this.selected_card=JSON.parse(sessionStorage.getItem('card')|| '{}');
@@ -92,7 +91,6 @@ export class CheckoutPageComponent implements OnInit {
       delivery_time:[null, Validators.required],
       delivery_date:[null, Validators.required],
       is_identity_secret:[0, Validators.required],
-
       promocode:[null], 
     })
 
@@ -135,11 +133,13 @@ export class CheckoutPageComponent implements OnInit {
     // this.renderer.listen(document.body,'click',(event:any) => {
     //    alert('eee') 
     // });
+    
   }
   
   openMapModel() {
     this.modalRef = this.modalService.show(MapComponent, {class:'modal-lg modal-dialog-centered' ,backdrop:'static' ,keyboard:false});
     this.modalRef.content.event.subscribe((address:any) => {
+      console.log("address",address)
       this.form.patchValue({
         receiver_address:address
       })
@@ -201,23 +201,24 @@ export class CheckoutPageComponent implements OnInit {
   }
  
   slideStepper(event:any,stepper:MatStepper) {
+ 
+ 
     stepper.next();
-    this.submitted=true;
-
     if(event!=true) {
       this.form.patchValue({
         promocode:event
       })
     }
-    console.log("send request",event,stepper.selectedIndex,this.form.value ) 
-    // if(stepper.selectedIndex!=2) {
-   
+
      
-     //after check out request
-    //  sessionStorage.removeItem('gift')
-    //  sessionStorage.removeItem('card')
+      this.submitted=true;
+      console.log("send request",stepper ) 
+      console.log(":SSSS", this.form.value , this.form.invalid)
+      //  sessionStorage.removeItem('gift')
+      //  sessionStorage.removeItem('card')
+      // sessionStorage.removeItem('promo_code')
+     
  
-    // sessionStorage.removeItem('promo_code')
      
   }
  
