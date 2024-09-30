@@ -34,8 +34,8 @@
                                             </h2>
                                         </div>
                                         <div class="col-xl-3 col-md-4 text-end"> 
-                                            <button class="btn btn-sm" (click)="deleteItem(item?.id)" style="    background: #fde9eb;
-                                            border-radius: 50%;
+                                            <button class="btn btn-sm" (click)="deleteItem(item?.id)" style="background: #fde9eb;
+                                            border-radius: 20%;
                                             height: 40px;
                                             width: 40px;
                                         "> <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ; margin-bottom: 5px;">   </button>
@@ -54,7 +54,7 @@
                                 </div>
                             </div>
                             <div class="col-md-5 col-3 align-self-center text-end edit">
-                                <button class="btn btn-danger btn-sm">   <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px" (click)="editItem(item?.product?.id , 'product')"><span> Edit </span></button>
+                                <button class="btn btn-soft-danger btn-sm">   <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px" (click)="editItem(item?.product?.id , 'product')"><span> Edit </span></button>
                             </div>
                         </div>
                     } 
@@ -87,7 +87,7 @@
                                         </div>
                                         <div class="col-xl-3 col-md-4 text-end"> 
                                             <button class="btn btn-sm" (click)="deleteItem(item?.id)" style="    background: #fde9eb;
-                                            border-radius: 50%;
+                                            border-radius: 20%;
                                             height: 40px;
                                             width: 40px;
                                         "> <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ; margin-bottom: 5px;">   </button>
@@ -107,7 +107,7 @@
                                 </div>
                             </div>
                             <div class="col-md-5 col-3 align-self-center text-end edit">
-                                <button class="btn btn-danger btn-sm"> <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px" (click)="editItem(item?.service?.id , 'service')"> <span> Edit </span> </button>
+                                <button class="btn btn-soft-danger btn-sm"> <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px" (click)="editItem(item?.service?.id , 'service')"> <span> Edit </span> </button>
                             </div>
                         </div>
                     }
@@ -156,7 +156,7 @@
             </div>
         } 
         
-        @placeholder(minimum 700ms){ 
+        @placeholder(minimum 1000ms){ 
             @for(item of [].constructor(4); track item) {  
                 <div class="ph-item">
                 

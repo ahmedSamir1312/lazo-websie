@@ -99,6 +99,7 @@ export class CheckoutPageComponent implements OnInit {
     this.giftCards();
    
     this.cart.getRefreshGift().subscribe((res:any)=>{
+      // console.log("REEEEEEFFFFRRRRREEEEEESSSSSSHHHHH",res)
       if(res.is_deleted==true) {
         Object.entries(res).forEach((item:any)=>{
           switch(item[0]){
@@ -139,7 +140,7 @@ export class CheckoutPageComponent implements OnInit {
   openMapModel() {
     this.modalRef = this.modalService.show(MapComponent, {class:'modal-lg modal-dialog-centered' ,backdrop:'static' ,keyboard:false});
     this.modalRef.content.event.subscribe((address:any) => {
-      console.log("address",address)
+      // console.log("address",address)
       this.form.patchValue({
         receiver_address:address
       })
@@ -201,25 +202,18 @@ export class CheckoutPageComponent implements OnInit {
   }
  
   slideStepper(event:any,stepper:MatStepper) {
- 
- 
     stepper.next();
     if(event!=true) {
       this.form.patchValue({
         promocode:event
       })
     }
-
-     
-      this.submitted=true;
-      console.log("send request",stepper ) 
-      console.log(":SSSS", this.form.value , this.form.invalid)
-      //  sessionStorage.removeItem('gift')
-      //  sessionStorage.removeItem('card')
-      // sessionStorage.removeItem('promo_code')
-     
- 
-     
+    this.submitted=true;
+    // console.log("send request",stepper ) 
+    // console.log(":SSSS", this.form.value , this.form.invalid)
+    //  sessionStorage.removeItem('gift')
+    //  sessionStorage.removeItem('card')
+    //  sessionStorage.removeItem('promo_code')
   }
  
   getGiftBox(event:any) {
@@ -269,7 +263,7 @@ export class CheckoutPageComponent implements OnInit {
         is_identity_secret:0
       })
     }
-    console.log("identitiChange",event.checked)
+    // console.log("identitiChange",event.checked)
   }
  
   get f():any {return this.form.controls}

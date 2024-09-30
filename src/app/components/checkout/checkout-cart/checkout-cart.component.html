@@ -13,8 +13,18 @@
                             <div class="col-lg-7 col-md-12 col-12 align-self-center mb-2">
                                 <div class="items_description">
                                     <div class="row justify-content-between">
-                                        <div class="col-xl-9 col-md-8"> 
-                                            <h2 class="mb-1">{{item?.product?.name}}</h2>
+                                        
+                                        <div class="col-8"> 
+                                            <h2 class="mb-0">{{item?.product?.name}}</h2>
+                                        </div>
+                                        
+                                        <div class="col-3 align-self-baseline text-end">  
+                                            <button class="btn btn-sm" (click)="deleteCartItem(item?.id)" style="background: #fde9eb;border-radius: 20%;height: 35px; width: 35px;"> 
+                                                <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ;position: relative;bottom: 42%;right: 18%;">   </button>
+                                        </div>
+                                         
+                                        <div class="col-12"> 
+                                           
                                             <p class="text-secondary mb-1">
                                             @for(list of item?.product?.lists ; track list) { 
                                                 @for(selected_item of list?.client_selected_items_in_cart ; track selected_item) {
@@ -32,14 +42,6 @@
                                                 
                                             </h3>
                                         </div>
-
-                                        <div class="col-xl-3 col-md-4"> 
-                                            <button class="btn btn-sm" (click)="deleteCartItem(item?.id)" style="    background: #fde9eb;
-                                            border-radius: 50%;
-                                            height: 40px;
-                                            width: 40px;
-                                         "> <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ; margin-bottom: 5px;">   </button>
-                                        </div>
                                     </div>
                                   
                                 </div>
@@ -56,7 +58,7 @@
                             </div>
 
                             <div class="col-md-4 col-3 align-self-center text-end edit">
-                                <button class="btn btn-danger btn-sm">   <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px" (click)="editItem(item?.product?.id , 'product')"><span> Edit </span></button>
+                                <button class="btn btn-soft-danger btn-sm">   <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px" (click)="editItem(item?.product?.id , 'product')"><span> Edit </span></button>
                             </div>
                         </div>
                     } 
@@ -66,11 +68,17 @@
                                 <div class="items_image" [style.background-image]="'url('+item?.service?.imagePath+')'"> </div>
                             </div>
 
-                            <div class="col-lg-7 col-md-12 col-12 align-self-center mb-2">
+                            <div class="col-lg-7 col-md-12 col-12 align-self-baseline mb-2">
                                 <div class="items_description">
                                     <div class="row justify-content-between">
-                                        <div class="col-xl-9 col-md-8"> 
-                                            <h2 class="mb-1">{{item?.service?.name}}</h2>
+                                        <div class="col-9"> 
+                                            <h2 class="mb-0">{{item?.service?.name}}</h2>
+                                        </div>
+                                        <div class="col-3 align-self-baseline text-end">  
+                                            <button class="btn btn-sm" (click)="deleteCartItem(item?.id)" style="background: #fde9eb;border-radius: 20%;height: 35px; width: 35px;"> 
+                                                <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ;position: relative;bottom: 42%;right: 18%;">   </button>
+                                        </div>
+                                        <div class="col-12"> 
                                             <p class="text-secondary mb-1">
                                             @for(list of item?.service?.lists ; track list) { 
                                                 @for(selected_item of list?.client_selected_items_in_cart ; track selected_item) {
@@ -88,9 +96,9 @@
                                                 
                                             </h3>
                                        </div>
-                                       <div class="col-xl-3 col-md-4"> 
+                                       <!-- <div class="col-xl-3 col-md-4"> 
                                         <button class="btn btn-sm" (click)="deleteCartItem(item?.id)" style=" background: #fde9eb; border-radius: 50%;height:40px; width:40px;"> <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ; margin-bottom: 5px;">   </button>
-                                    </div>
+                                    </div> -->
                                     </div>
                                    
                                 </div>
@@ -107,7 +115,7 @@
                             </div>
 
                             <div class="col-md-4 col-3 align-self-center text-end edit">
-                                <button class="btn btn-danger  btn-sm"> <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px"  (click)="editItem(item?.service?.id , 'service')"> <span> Edit </span> </button>
+                                <button class="btn btn-soft-danger  btn-sm"> <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px"  (click)="editItem(item?.service?.id , 'service')"> <span> Edit </span> </button>
                             </div>
                         </div>
                     }
@@ -119,7 +127,7 @@
                         <div class="col-lg-5 col-md-12 col-12 align-self-center mb-2">
                             <div class="items_image" [style.background-image]="'url('+gift_item?.imagePath+')'"> </div>  
                         </div>
-                        <div class="col-lg-7 col-md-12 col-12 align-self-center mb-2">
+                        <div class="col-lg-7 col-md-12 col-12 align-self-baseline mb-2">
                             <div class="items_description">
                                 <div class="row">
                                     <div class="col-12 align-self-center">
@@ -195,7 +203,7 @@
                         <ul class="payment mb-0 list-unstyled"> 
                             <li class="row">
                                 <h3 class="col-md-4 col-6"> Order Price </h3>
-                                <h3 class="col-md-8 col-6 text-end text-secondary"> SAR {{subtotal_price}} </h3>
+                                <h3 class="col-md-8 col-6 text-end text-secondary"> SAR {{(subtotal_price+ this.gift_price + this.card_price ).toFixed(3)}} </h3>
                             </li>
 
                             <li class="row">
@@ -210,14 +218,14 @@
             
                             <li class="row">
                                 <h3 class="col-md-4 col-6 fw-bold"> Total Price </h3>
-                                <h3 class="col-md-8 col-6 text-end fw-bold"> SAR {{(total_price).toFixed(3)}} </h3>
+                                <h3 class="col-md-8 col-6 text-end fw-bold"> SAR {{(subtotal_price+ this.gift_price + this.card_price +shipping_fee + discount).toFixed(3)}} </h3>
                             </li>
                         </ul>
                     </div>
                 </div>
                 <div class="col-12"> 
                     <div class="mb-3">
-                        <button class="btn btn-danger w-100" (click)="goNextStep()">  Check Out </button>
+                        <button class="btn btn-danger w-100" (click)="goNextStep()"> Check Out </button>
                     </div>
                 </div>
             </div>

@@ -27,37 +27,67 @@ export class CheckoutCartComponent implements OnInit {
   public discount:any=0;
   gift_item:any={};
   card_item:any={};
+  public gift_price:number=0;
+  public card_price:number=0;
   constructor(private cart:CartService , private service:OrdersService  ,private toastr: ToastrService){
     if(localStorage.getItem('session_id')){
       this.session_id=localStorage.getItem('session_id')
     }
+
     if(sessionStorage.getItem('gift')) {
       this.gift_item=JSON.parse(sessionStorage.getItem('gift') || '{}');
+      this.gift_price=this.gift_item?.price || 0;
     }
 
     if(sessionStorage.getItem('card')) {
       this.card_item=JSON.parse(sessionStorage.getItem('card') || '{}');
+      this.card_price=this.card_item?.price || 0;
     }
  
     this.cart.getRefreshGift().subscribe((res:any)=>{
+   
       if(res.is_deleted==false) {
         Object.entries(res).forEach((item:any)=>{
           switch(item[0]){
             case 'gift' : {
               this.gift_item=item[1];
+              this.gift_price=Number(this.gift_item?.price) || 0;
+               
               break ;
             };
             case 'card' : {
               this.card_item=item[1];
+              this.card_price=Number(this.card_item?.price) ||0 ;
               break ;
              };
            }
         })
       }
-    })
+      else {
+        Object.entries(res).forEach((item:any)=>{
+          switch(item[0]){
+            case 'gift' : {
+              if(!this.isEmptyObject(item[1])) {
+                this.gift_price=  0;
+              }
+              break ;
+            };
+            case 'card' : {
+              if(!this.isEmptyObject(item[1])) {
+                 this.card_price=  0;
+              }
+              break ;
+             };
+           }
+        })
+      }
 
+    
+    })
+    
     this.service.getRefreshDiscount().subscribe((res:any)=>{
-      console.log("getRefreshDiscount",res)
+      // console.log("getRefreshDiscount",res)
+      this.total_price=0
       if(Object.keys(res).length!=0 && res?.page=='checkout') {
         this.cart_items=res.cart_items ;
         this.subtotal_price=res.subtotal_price;   
@@ -76,9 +106,11 @@ export class CheckoutCartComponent implements OnInit {
  
   
   getCartItems(){
+    this.total_price=0;
     this.cart.cartShow().pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
     //  console.log("cartShow",items)
       if(items!=null){
+         
           this.cart_items=items['cart_items']
           this.cart_items.forEach((cart:any) => {
           // this.counter++ ;
@@ -95,7 +127,7 @@ export class CheckoutCartComponent implements OnInit {
       else {
          this.cart_items=[]
       }
-      this.total_price=this.subtotal_price + this.shipping_fee + this.discount ;
+      this.total_price=this.subtotal_price + this.shipping_fee + this.discount;
 
       if(sessionStorage.getItem('promo_code')){
         this.code=sessionStorage.getItem('promo_code') 
@@ -164,21 +196,30 @@ export class CheckoutCartComponent implements OnInit {
     switch(type){
       case 'gift' : {
         this.gift_item={};
-        this.cart.setRefreshGift({is_deleted:true,gift:this.gift_item})
+        this.gift_price=0;
+        this.cart.setRefreshGift({is_deleted:true,gift:this.gift_item,card:this.card_item})
         sessionStorage.removeItem('gift')
        break ;
       };
       case 'card' : {
         this.card_item={};
-        this.cart.setRefreshGift({is_deleted:true,card:this.card_item})
+        this.card_price=0;
+        this.cart.setRefreshGift({is_deleted:true,gift:this.gift_item,card:this.card_item})
         sessionStorage.removeItem('card')
         break ;
        };
      }
+    
   }
-
+ 
   deleteCartItem(id:any){
+    this.cart.cartDelete(id).subscribe((res:any)=>{
+      console.log("deleteItem",res)
+      this.subtotal_price=0
+      this.getCartItems();
+    },(err:any)=>{
 
+    })
   }
   
   isEmptyObject(obj:any) {
