@@ -1,4 +1,4 @@
-import { Component, OnInit, Renderer2 } from '@angular/core';
+import { Component, EventEmitter, OnInit, Renderer2 } from '@angular/core';
 import { CheckoutCartComponent } from '../checkout-cart/checkout-cart.component';
 import { CheckoutStepsComponent } from '../checkout-steps/checkout-steps.component';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
@@ -16,7 +16,9 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { CartService } from '../../../services/cart.service';
 import { MapComponent } from '../../../shared/map/map.component';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
-  
+import { OrdersService } from '../../../services/orders.service';
+import { ToastrService } from 'ngx-toastr';
+
 @Component({
   selector: 'app-checkout-page',
   standalone: true,
@@ -25,6 +27,7 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
   styleUrl: './checkout-page.component.scss'
 })
 export class CheckoutPageComponent implements OnInit {
+  
   submitted:boolean=false;
   cardShow:boolean=false ;
   showMap:boolean=false;
@@ -72,7 +75,7 @@ export class CheckoutPageComponent implements OnInit {
   selected_card:any;
   public modalRef?: BsModalRef;
   counter:number=0;
-  constructor(private public_service:PublicService,private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService ,private renderer:Renderer2) {
+  constructor(private public_service:PublicService,private order_service:OrdersService,private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService ,private toastr:ToastrService) {
     this.selected_gift=JSON.parse(sessionStorage.getItem('gift')|| '{}');
     this.selected_card=JSON.parse(sessionStorage.getItem('card')|| '{}');
 
@@ -82,7 +85,7 @@ export class CheckoutPageComponent implements OnInit {
       gift_card_id:[null], 
       order_type:[null, Validators.required ],
       receiver_name:[null, Validators.required ],
-      receiver_phone:[null,[ Validators.required , Validators.pattern("^(5)([0-9]){8,10}$") ]],
+      receiver_phone:[null,[Validators.required , Validators.pattern("^(5)([0-9]){8,10}$") ]],
       receiver_address:[null], //from map required incase of self_order 
       receiver_address_details:[null, Validators.required ],
       card_to:[null], 
@@ -99,8 +102,7 @@ export class CheckoutPageComponent implements OnInit {
     this.giftCards();
    
     this.cart.getRefreshGift().subscribe((res:any)=>{
-      // console.log("REEEEEEFFFFRRRRREEEEEESSSSSSHHHHH",res)
-      if(res.is_deleted==true) {
+     if(res.is_deleted==true) {
         Object.entries(res).forEach((item:any)=>{
           switch(item[0]){
             case 'gift' : {
@@ -140,7 +142,6 @@ export class CheckoutPageComponent implements OnInit {
   openMapModel() {
     this.modalRef = this.modalService.show(MapComponent, {class:'modal-lg modal-dialog-centered' ,backdrop:'static' ,keyboard:false});
     this.modalRef.content.event.subscribe((address:any) => {
-      // console.log("address",address)
       this.form.patchValue({
         receiver_address:address
       })
@@ -200,20 +201,21 @@ export class CheckoutPageComponent implements OnInit {
       this.cardShow=false;
     })
   }
- 
-  slideStepper(event:any,stepper:MatStepper) {
-    stepper.next();
-    if(event!=true) {
-      this.form.patchValue({
-        promocode:event
-      })
+  
+  changeOrderType(event:any){
+    if (event=='self_order') {
+      this.showMap=false ;
     }
-    this.submitted=true;
-    // console.log("send request",stepper ) 
-    // console.log(":SSSS", this.form.value , this.form.invalid)
-    //  sessionStorage.removeItem('gift')
-    //  sessionStorage.removeItem('card')
-    //  sessionStorage.removeItem('promo_code')
+  }
+
+  changeRecipientStatus(event:any){
+    if( ( (this.form.value.order_type == 'receiver_order') && (this.showMap == false)) || (this.form.value.order_type=='self_order') ) {
+      this.form.controls['receiver_address'].setValidators([Validators.required]);
+      this.form.controls['receiver_address'].updateValueAndValidity();
+    } else {
+      this.form.controls['receiver_address'].clearValidators();
+      this.form.controls['receiver_address'].updateValueAndValidity();
+    }
   }
  
   getGiftBox(event:any) {
@@ -266,6 +268,39 @@ export class CheckoutPageComponent implements OnInit {
     // console.log("identitiChange",event.checked)
   }
  
+  changeDeliveryDate(event:any){
+   
+  
+  }
   get f():any {return this.form.controls}
  
+  slideStepper(event:any,stepper:MatStepper) {
+    stepper.next();
+    // if(event!=true) {
+      this.form.patchValue({
+        promocode:event!=true ? event :null,
+        // delivery_date:moment(event.value).format('DD MMM YYYY')
+      })
+    // }
+    console.log("valuevaluevalue", this.form.value)
+    if(stepper.selectedIndex==1){
+     this.counter++
+      if(this.counter>=2) {
+        this.submitted=true;
+        console.log("invalid", this.form.invalid)
+        if(this.form.invalid){return;}
+        this.order_service.makeOrder(this.form.value).subscribe((res:any)=>{
+          sessionStorage.removeItem('gift')
+          sessionStorage.removeItem('card')
+          sessionStorage.removeItem('promo_code')
+          // console.log("Order Made Successfuly")
+          this.toastr.success('success',res?.message)
+        },(err:any)=>{
+          this.toastr.error('error',err.error.errors[0])
+        })
+       
+      }
+    } 
+   
+  }
 }

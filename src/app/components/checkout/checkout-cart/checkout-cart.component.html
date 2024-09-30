@@ -10,17 +10,18 @@
                                 <div class="items_image" [style.background-image]="'url('+item?.product?.imagePath+')'"> </div>
                             </div>
 
-                            <div class="col-lg-7 col-md-12 col-12 align-self-center mb-2">
+                            <div class="col-lg-7 col-md-12 col-12 align-self-baseline mb-2">
                                 <div class="items_description">
                                     <div class="row justify-content-between">
                                         
-                                        <div class="col-8"> 
+                                        <div class="col-9"> 
                                             <h2 class="mb-0">{{item?.product?.name}}</h2>
                                         </div>
                                         
                                         <div class="col-3 align-self-baseline text-end">  
                                             <button class="btn btn-sm" (click)="deleteCartItem(item?.id)" style="background: #fde9eb;border-radius: 20%;height: 35px; width: 35px;"> 
-                                                <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ;position: relative;bottom: 42%;right: 18%;">   </button>
+                                                <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ;position: relative;bottom: 42%;right: 18%;">  
+                                            </button>
                                         </div>
                                          
                                         <div class="col-12"> 
@@ -74,10 +75,13 @@
                                         <div class="col-9"> 
                                             <h2 class="mb-0">{{item?.service?.name}}</h2>
                                         </div>
+
                                         <div class="col-3 align-self-baseline text-end">  
                                             <button class="btn btn-sm" (click)="deleteCartItem(item?.id)" style="background: #fde9eb;border-radius: 20%;height: 35px; width: 35px;"> 
-                                                <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ;position: relative;bottom: 42%;right: 18%;">   </button>
+                                                <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ;position: relative;bottom: 42%;right: 18%;">   
+                                            </button>
                                         </div>
+
                                         <div class="col-12"> 
                                             <p class="text-secondary mb-1">
                                             @for(list of item?.service?.lists ; track list) { 

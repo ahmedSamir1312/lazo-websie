@@ -20,6 +20,7 @@ export class CheckoutStepsComponent implements OnInit {
   constructor(private cart:CartService) {}
   
   ngOnInit(): void {
+    
     this.items=this.data;
     // this.items.selected=false;
     switch(Object.keys(this.data)[0]) {

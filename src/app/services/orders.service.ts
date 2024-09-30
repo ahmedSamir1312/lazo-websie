@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import moment from 'moment';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 
@@ -17,5 +18,18 @@ export class OrdersService {
 
   promoCode(code:any) {
     return this.http.get(`${environment.endpoint}/promocode/show?code=${code}`)
+  }
+
+  makeOrder(form:any){
+    const formData:any = new FormData()
+    for (const [key, value] of Object.entries(form)) {
+      if(value!=null&& key!='delivery_date') {
+        formData.append(key,`${value}`)
+      }
+      if(value!=null&& key=='delivery_date') { 
+        formData.append(key, moment(value).format('DD MMM YYYY') )
+      }
+    }
+    return this.http.post(`${environment.endpoint}/client/order/create`,formData)
   }
 }

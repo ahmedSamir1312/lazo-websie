@@ -147,7 +147,7 @@ export class CartComponent implements OnInit {
 
   deleteItem(id:any){
     this.cart.cartDelete(id).subscribe((res:any)=>{
-      console.log("deleteItem",res)
+      // console.log("deleteItem",res)
       this.subtotal_price=0
       this.getCartItems();
     },(err:any)=>{

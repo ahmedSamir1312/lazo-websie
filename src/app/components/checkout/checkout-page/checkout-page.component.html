@@ -5,8 +5,8 @@
             <div class="row stick_row">  
                 <div class="col-12 align-self-center mb-4"> 
                     <h1 class="fw-bold mb-0">   
-                       
-                        <a (click)="(stepper.selectedIndex !=0 ? stepper.previous() : '');">  
+                        <a (click)="(stepper.selectedIndex !=0 ? (stepper.previous()) : ''); counter=0">  
+                            <img src="assets/icons/Arrow_Left.svg" [hidden]="stepper.selectedIndex ==0">  
                             {{stepper.selectedIndex !=0 ? 'Delivery Details' : 'Cart'}}
                         </a>
                     </h1>
@@ -20,8 +20,8 @@
                                 <h2 class="fw-bold pt-3 px-1 mb-0"> Wrap your gift </h2>
                              
                                 <owl-carousel-o [options]="giftOptions">
-                                    @for(gift of gifts ;track gift) {
-                                        <ng-template carouselSlide [id]="gift?.id">  
+                                    @for(gift of gifts ;track gift.id) {
+                                        <ng-template carouselSlide>  
                                             <checkout-steps [data]="{gifts:gift}" (giftBox)="getGiftBox($event)"></checkout-steps>  
                                         </ng-template>
                                     }
@@ -31,7 +31,7 @@
                                 
                                 <owl-carousel-o [options]="giftOptions">
                                     @for(card of cards ;track card) {
-                                        <ng-template carouselSlide [id]="card?.id"> 
+                                        <ng-template carouselSlide > 
                                             <checkout-steps [data]="{cards:card}" (giftCard)="getGiftCard($event)"></checkout-steps>   
                                         </ng-template>
                                     }
@@ -74,7 +74,7 @@
                                 <div class="order_details p-3">  
                                     <div class="row">  
                                         <div class="col-12 mb-3">
-                                            <ng-select class="mt-1" placeholder="Choose Order Type"  formControlName="order_type" [multiple]="false">
+                                            <ng-select class="mt-1" placeholder="Choose Order Type"  formControlName="order_type" [multiple]="false" (change)="changeOrderType($event)">
                                             @for(type of order_types ; track type){  
                                                 <ng-option [value]="type"> {{type=='self_order'?'Self Order' : 'Receiver Order'}} </ng-option>
                                             }
@@ -97,7 +97,7 @@
                                                                 <p class="text-secondary">We will collect the address from the recipient. Delivery time may be impacted if recipient is unreachable </p>
                                                             </div>
                                                             <div class="col-1 text-end align-self-center">
-                                                                <mat-slide-toggle class="example-margin" [checked]="showMap" (change)="showMap=!showMap"></mat-slide-toggle>
+                                                                <mat-slide-toggle class="example-margin" [checked]="showMap" (change)="showMap=!showMap ;changeRecipientStatus($event)"></mat-slide-toggle>
                                                             </div>
                                                         </div>
                                                 </div>
@@ -133,18 +133,18 @@
                                             }
                                         </div>
 
-                                        @if(showMap){  
+                                        <!-- @if(showMap){   -->
                                             <div class="form-group text-end col-12">
                                                 <input autocomplete="off" style=" pointer-events: none;"  type="text" class="form-control" id="location" placeholder="Select Location on map" formControlName="receiver_address">
                                                 <img src="assets/icons/location.svg" (click)="openMapModel()">   
                                             </div>
 
-                                            @if(submitted && f.receiver_address?.errors?.required && showMap) { 
-                                                <div class="errors">
+                                            @if(submitted && f.receiver_address?.errors?.required ) {  <!-- && showMap -->
+                                                <div class="errors" style="position: relative; top: -25px;">
                                                    <p class="text-danger mt-2"> *This field is required</p>
                                                 </div>
                                             }
-                                        }
+                                        <!-- } -->
 
                                         <div class="form-floating col-12 mb-3">
                                             <input autocomplete="off" type="text" class="form-control" id="address_details" placeholder="Address Details" formControlName="receiver_address_details"> <!--Address Details (optional)-->
@@ -152,6 +152,11 @@
                                         </div>
                                         
                                         <h2 class="fw-bold mx-2">Add your message</h2>
+
+                                        <div class="form-floating col-12 mb-3">
+                                            <input autocomplete="off" type="text" class="form-control" id="card_from" placeholder="From: (optional)" formControlName="card_from">
+                                            <label for="card_from"> From: (optional)</label>
+                                        </div>
 
                                         <div class="form-floating col-12 mb-3">
                                             <input autocomplete="off" type="text" class="form-control" id="card_to" placeholder="To: (optional)" formControlName="card_to">
@@ -173,7 +178,7 @@
                                         <div class="col-12">   
                                             <mat-form-field>
                                                 <mat-label>Date</mat-label>
-                                                <input matInput [matDatepicker]="picker" formControlName="delivery_date">
+                                                <input matInput [matDatepicker]="picker" formControlName="delivery_date" (dateChange)="changeDeliveryDate($event)">
                                                 <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
                                                 <mat-datepicker #picker></mat-datepicker>
                                             </mat-form-field>
@@ -233,6 +238,7 @@
                                                 </div>
                                             </div>
                                         </div>
+
                                     </div>
                                 </div>
                             </form>

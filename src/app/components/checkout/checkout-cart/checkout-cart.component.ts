@@ -182,7 +182,8 @@ export class CheckoutCartComponent implements OnInit {
   goNextStep(){
    if(!this.isEmptyObject(this.gift_item)){
     this.toastr.error('error','You have to choose gift box')
-   }else {
+   }
+   else {
      if(this.code && this.submitted && !this.codeError) {
      this.slide.emit(this.code);
     }else {
