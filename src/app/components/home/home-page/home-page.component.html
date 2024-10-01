@@ -2,7 +2,7 @@
     @if(banners_arr.length!=0) {
     <owl-carousel-o [options]="customOptions">
         @for(banner of banners_arr ; track banner ) {
-            <ng-template carouselSlide [id]="banner?.id">
+            <ng-template carouselSlide>
                 <div class="banner">  
                     <div class="bannerPhoto" [style.background-image]="'url('+banner?.imagePath+')'" appMissingImage> </div>
                 <!-- <img [src]="banner?.imagePath" [alt]="banner?.id" onerror="this.src='assets/main_banner.svg'" style="max-height: 400px !important"> -->
@@ -46,7 +46,7 @@
         <div class="seller_carousel">  
             <owl-carousel-o [options]="SellerOptions">
                 @for(seller of seller_arr ; track seller) {
-                    <ng-template carouselSlide [id]="seller?.id">
+                    <ng-template carouselSlide>
                         <div class="card">
                             <app-product [data]="{type:'seller',values:seller}"> </app-product>
                         </div>
@@ -77,8 +77,8 @@
     </div>
     <div class="product_carousel"> 
         <owl-carousel-o [options]="ProductOptions">
-            @for(product of product_arr ; track product ) {
-                <ng-template carouselSlide [id]="product?.id">
+            @for(product of product_arr ; track product) {
+                <ng-template carouselSlide>
                     <div class="card">
                         <app-product [data]="{type:'products',values:product}"> </app-product>
                     </div>
@@ -98,7 +98,7 @@
     <div class="product_carousel">
         <owl-carousel-o [options]="ProductOptions">
             @for(service of service_arr ; track service ) {
-                <ng-template carouselSlide [id]="service?.id">
+                <ng-template carouselSlide>
                     <div class="card">
                         <app-product [data]="{type:'services',values:service}"> </app-product>
                     </div>

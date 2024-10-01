@@ -28,7 +28,7 @@
                                     
                                         <div class="col-lg-10 col-md-9 col-12 px-0"> 
                                             <div class="checkbox mb-2"> 
-                                                <input [id]="'rate'+parent_index+child_index" type="checkbox" [formControlName]="child_index" (change)="checkValue()"> 
+                                                <input [id]="'rate'+parent_index+child_index" type="checkbox" [formControlName]="child_index" (change)="checkValue()"  [checked]="f['lists']['controls'][parent_index]['controls']['items']['controls'][child_index].value==true" > 
                                                 <label [for]="'rate'+parent_index+child_index" class="col-12 checkbox" >
                                                     <span></span>
                                                     <p class="item_name mb-1"> {{detail_lists[parent_index].items[child_index]?.name_en}} {{detail_lists[parent_index].items[child_index]?.id}}</p> <!--{{detail_lists[parent_index].items[child_index]?.id}}-->

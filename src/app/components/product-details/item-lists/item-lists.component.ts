@@ -3,6 +3,7 @@ import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {MatRadioModule} from '@angular/material/radio';
 import { ActivatedRoute } from '@angular/router';
+import { timer } from 'rxjs';
 import { CartService } from '../../../services/cart.service';
 @Component({
   selector: 'item-lists',
@@ -45,6 +46,251 @@ export class ItemListsComponent implements OnInit {
       }
     }
   }
+  // public checkOutlist:any=[
+  //   {
+  //       "id": 309,
+  //       "product_id": "159",
+  //       "name_en": "Lorem Ipsum is simply dummy text of the printing",
+  //       "name_ar": "Lorem Ipsum is simply dummy text of the printing",
+  //       "is_multi_selectable": "1",
+  //       "max_selectable_items_number": "2",
+  //       "created_at": "2024-08-14T09:19:52.000000Z",
+  //       "updated_at": "2024-08-14T09:19:52.000000Z",
+  //       "name": "Lorem Ipsum is simply dummy text of the printing",
+  //       "total_price": 191,
+  //       "client_selected_items_in_cart": [
+  //           {
+  //               "id": "548",
+  //               "product_list_id": "309",
+  //               "name_en": "Lorem Ipsum is simple",
+  //               "name_ar": "Lorem Ipsum is simple",
+  //               "price": "30.00",
+  //               "created_at": "2024-08-14 09:19:52",
+  //               "updated_at": "2024-08-14 09:19:52"
+  //           },
+  //           {
+  //               "id": "550",
+  //               "product_list_id": "309",
+  //               "name_en": "Lorem Ipsum is simple",
+  //               "name_ar": "Lorem Ipsum is simple",
+  //               "price": "20.00",
+  //               "created_at": "2024-08-14 09:19:52",
+  //               "updated_at": "2024-08-14 09:19:52"
+  //           }
+  //       ],
+  //       "client_selected_items_in_order": null,
+  //       "items": [
+  //           {
+  //               "id": 548,
+  //               "product_list_id": "309",
+  //               "name_en": "Lorem Ipsum is simple",
+  //               "name_ar": "Lorem Ipsum is simple",
+  //               "price": 30,
+  //               "created_at": "2024-08-14T09:19:52.000000Z",
+  //               "updated_at": "2024-08-14T09:19:52.000000Z",
+  //               "name": "Lorem Ipsum is simple"
+  //           },
+  //           {
+  //               "id": 549,
+  //               "product_list_id": "309",
+  //               "name_en": "Lorem Ipsum is simple",
+  //               "name_ar": "Lorem Ipsum is simple",
+  //               "price": 41,
+  //               "created_at": "2024-08-14T09:19:52.000000Z",
+  //               "updated_at": "2024-08-14T09:19:52.000000Z",
+  //               "name": "Lorem Ipsum is simple"
+  //           },
+  //           {
+  //               "id": 550,
+  //               "product_list_id": "309",
+  //               "name_en": "Lorem Ipsum is simple",
+  //               "name_ar": "Lorem Ipsum is simple",
+  //               "price": 20,
+  //               "created_at": "2024-08-14T09:19:52.000000Z",
+  //               "updated_at": "2024-08-14T09:19:52.000000Z",
+  //               "name": "Lorem Ipsum is simple"
+  //           },
+  //           {
+  //               "id": 551,
+  //               "product_list_id": "309",
+  //               "name_en": "Lorem Ipsum is simple",
+  //               "name_ar": "Lorem Ipsum is simple",
+  //               "price": 20,
+  //               "created_at": "2024-08-14T09:19:52.000000Z",
+  //               "updated_at": "2024-08-14T09:19:52.000000Z",
+  //               "name": "Lorem Ipsum is simple"
+  //           },
+  //           {
+  //               "id": 552,
+  //               "product_list_id": "309",
+  //               "name_en": "Lorem Ipsum is simple",
+  //               "name_ar": "Lorem Ipsum is simple",
+  //               "price": 20,
+  //               "created_at": "2024-08-14T09:19:52.000000Z",
+  //               "updated_at": "2024-08-14T09:19:52.000000Z",
+  //               "name": "Lorem Ipsum is simple"
+  //           },
+  //           {
+  //               "id": 553,
+  //               "product_list_id": "309",
+  //               "name_en": "Lorem Ipsum is simple",
+  //               "name_ar": "Lorem Ipsum is simple",
+  //               "price": 20,
+  //               "created_at": "2024-08-14T09:19:52.000000Z",
+  //               "updated_at": "2024-08-14T09:19:52.000000Z",
+  //               "name": "Lorem Ipsum is simple"
+  //           },
+  //           {
+  //               "id": 554,
+  //               "product_list_id": "309",
+  //               "name_en": "Lorem Ipsum is simple",
+  //               "name_ar": "Lorem Ipsum is simple",
+  //               "price": 10,
+  //               "created_at": "2024-08-14T09:19:52.000000Z",
+  //               "updated_at": "2024-08-14T09:19:52.000000Z",
+  //               "name": "Lorem Ipsum is simple"
+  //           },
+  //           {
+  //               "id": 555,
+  //               "product_list_id": "309",
+  //               "name_en": "Lorem Ipsum is simple",
+  //               "name_ar": "Lorem Ipsum is simple",
+  //               "price": 10,
+  //               "created_at": "2024-08-14T09:19:52.000000Z",
+  //               "updated_at": "2024-08-14T09:19:52.000000Z",
+  //               "name": "Lorem Ipsum is simple"
+  //           },
+  //           {
+  //               "id": 556,
+  //               "product_list_id": "309",
+  //               "name_en": "Lorem Ipsum is simple",
+  //               "name_ar": "Lorem Ipsum is simple",
+  //               "price": 10,
+  //               "created_at": "2024-08-14T09:19:52.000000Z",
+  //               "updated_at": "2024-08-14T09:19:52.000000Z",
+  //               "name": "Lorem Ipsum is simple"
+  //           },
+  //           {
+  //               "id": 557,
+  //               "product_list_id": "309",
+  //               "name_en": "Lorem Ipsum is simple",
+  //               "name_ar": "Lorem Ipsum is simple",
+  //               "price": 10,
+  //               "created_at": "2024-08-14T09:19:52.000000Z",
+  //               "updated_at": "2024-08-14T09:19:52.000000Z",
+  //               "name": "Lorem Ipsum is simple"
+  //           }
+  //       ]
+  //   },
+  //   {
+  //       "id": 310,
+  //       "product_id": "159",
+  //       "name_en": "Lorem Ipsum is simple",
+  //       "name_ar": "Lorem Ipsum is simple",
+  //       "is_multi_selectable": "0",
+  //       "max_selectable_items_number": "1",
+  //       "created_at": "2024-08-14T09:19:52.000000Z",
+  //       "updated_at": "2024-08-14T09:19:52.000000Z",
+  //       "name": "Lorem Ipsum is simple",
+  //       "total_price": 20,
+  //       "client_selected_items_in_cart": [
+  //           {
+  //               "id": "558",
+  //               "product_list_id": "310",
+  //               "name_en": "Lorem Ipsum is simple",
+  //               "name_ar": "Lorem Ipsum is simple",
+  //               "price": "10.00",
+  //               "created_at": "2024-08-14 09:19:52",
+  //               "updated_at": "2024-08-14 09:19:52"
+  //           }
+  //       ],
+  //       "client_selected_items_in_order": null,
+  //       "items": [
+  //           {
+  //               "id": 558,
+  //               "product_list_id": "310",
+  //               "name_en": "Lorem Ipsum is simple",
+  //               "name_ar": "Lorem Ipsum is simple",
+  //               "price": 10,
+  //               "created_at": "2024-08-14T09:19:52.000000Z",
+  //               "updated_at": "2024-08-14T09:19:52.000000Z",
+  //               "name": "Lorem Ipsum is simple"
+  //           },
+  //           {
+  //               "id": 559,
+  //               "product_list_id": "310",
+  //               "name_en": "Lorem Ipsum is simple",
+  //               "name_ar": "Lorem Ipsum is simple",
+  //               "price": 10,
+  //               "created_at": "2024-08-14T09:19:52.000000Z",
+  //               "updated_at": "2024-08-14T09:19:52.000000Z",
+  //               "name": "Lorem Ipsum is simple"
+  //           }
+  //       ]
+  //   },
+  //   {
+  //       "id": 311,
+  //       "product_id": "159",
+  //       "name_en": "Lorem Ipsum is simple",
+  //       "name_ar": "Lorem Ipsum is simple",
+  //       "is_multi_selectable": "0",
+  //       "max_selectable_items_number": "1",
+  //       "created_at": "2024-08-14T09:19:52.000000Z",
+  //       "updated_at": "2024-08-14T09:19:52.000000Z",
+  //       "name": "Lorem Ipsum is simple",
+  //       "total_price": 30,
+  //       "client_selected_items_in_cart": null,
+  //       "client_selected_items_in_order": null,
+  //       "items": [
+  //           {
+  //               "id": 560,
+  //               "product_list_id": "311",
+  //               "name_en": "Lorem Ipsum is simple",
+  //               "name_ar": "Lorem Ipsum is simple",
+  //               "price": 30,
+  //               "created_at": "2024-08-14T09:19:52.000000Z",
+  //               "updated_at": "2024-08-14T09:19:52.000000Z",
+  //               "name": "Lorem Ipsum is simple"
+  //           }
+  //       ]
+  //   }
+  // ]
+
+  ngAfterViewInit(){
+    // timer(500).subscribe((res:any)=>{
+    //   this.detail_lists=this.checkOutlist
+    //   if( this.detail_lists && this.detail_lists.length != 0 ) {    
+    //     for(let i=0 ; i<this.detail_lists.length ; i++) {
+    //       if(this.detail_lists[i]?.is_multi_selectable=='1') { 
+    //         if(this.detail_lists[i]?.client_selected_items_in_cart?.length!=0 && this.detail_lists[i]?.items?.length!=0) {
+    //         for (let t = 0; t < this.detail_lists[i]?.items?.length; t++) {
+    //           for (let j = 0; j < this.detail_lists[i]?.client_selected_items_in_cart?.length; j++) {
+    //              if ( this.detail_lists[i]?.items[t]?.id == this.detail_lists[i]?.client_selected_items_in_cart[j]?.id) {
+    //                this.f['lists']['controls'][i]['controls']['items']['controls'][t].value=true 
+    //                this.form.value.lists[i].items[t]=true;
+    //               } 
+    //             }
+    //           }
+    //         }
+    //       }
+    //       else { 
+    //         if(this.detail_lists[i]?.client_selected_items_in_cart?.length!=0 && this.detail_lists[i]?.items?.length!=0) {
+    //           for (let t = 0; t < this.detail_lists[i]?.items?.length; t++) {
+    //             for (let j = 0; j < this.detail_lists[i]?.client_selected_items_in_cart?.length; j++) {
+    //               if ( this.detail_lists[i]?.items[t]?.id == this.detail_lists[i]?.client_selected_items_in_cart[j]?.id) {
+    //                 this.f['lists']['controls'][i]['controls']['radios']['controls'][t].value=true;
+    //                 this.form.value.lists[i].radios[t]=true;
+    //               }
+    //             }
+    //           }
+    //         }
+    //       }
+            
+    //     }
+    //   }
+    //   this.checkValue()  
+    // })
+  }
  
   lists():any {
     return this.form.get('lists') as FormArray;
@@ -60,6 +306,7 @@ export class ItemListsComponent implements OnInit {
   addList() {
     this.lists().push(this.newList()); 
   } 
+ 
  
   items(index:any):any {
      return this.f.lists['controls'][index].get('items') as FormArray;
@@ -121,7 +368,8 @@ export class ItemListsComponent implements OnInit {
         let lists = this.storedLists.map((x:any) =>  x.list ); //get list ids
         let simpleArray:any = lists.filter((element:any, i:any) => i === lists.indexOf(element)); // remove redundant from list ids
         let selected_list_ids:any = simpleArray.join(','); // send to api 
-
+        console.log("selected_list_ids",selected_list_ids)
+        console.log("selected_list_items_ids",selected_list_items_ids)
         switch(this.type) {
           case 'product': {
             form = {
@@ -195,6 +443,8 @@ export class ItemListsComponent implements OnInit {
     });
    this.checkValue();
   } 
+
+  
 }
 
  

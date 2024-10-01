@@ -55,6 +55,7 @@ export class CartComponent implements OnInit {
     this.cart.cartShow().pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
       if(items!=null){
           this.cart_items=items['cart_items']
+          console.log("cart_items",this.cart_items)
           this.cart_items.forEach((cart:any) => {
            
           this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity))  ; 

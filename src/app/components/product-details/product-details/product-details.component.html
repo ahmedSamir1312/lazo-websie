@@ -286,7 +286,7 @@
       <div class="product_carousel"> 
           <owl-carousel-o [options]="ProductOptions">
               @for(product of related_data ; track product ) {
-                <ng-template carouselSlide [id]="product?.id">
+                <ng-template carouselSlide>
                     <div class="card">
                         <app-product [data]="{type:type,values:product}"> </app-product> 
                     </div>

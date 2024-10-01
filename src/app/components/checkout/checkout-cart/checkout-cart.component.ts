@@ -108,7 +108,7 @@ export class CheckoutCartComponent implements OnInit {
   getCartItems(){
     this.total_price=0;
     this.cart.cartShow().pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
-    //  console.log("cartShow",items)
+     console.log("checkout cartShow",items)
       if(items!=null){
          
           this.cart_items=items['cart_items']
