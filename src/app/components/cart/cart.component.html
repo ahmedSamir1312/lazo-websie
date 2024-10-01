@@ -54,7 +54,7 @@
                                 </div>
                             </div>
                             <div class="col-md-5 col-3 align-self-center text-end edit">
-                                <button class="btn btn-soft-danger btn-sm">   <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px" (click)="editItem(item?.product?.id , 'product')"><span> Edit </span></button>
+                                <button class="btn btn-soft-danger btn-sm" (click)="editItem(item?.product?.id ,item?.id ,item?.quantity , 'product')"> <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px"><span> Edit </span></button>
                             </div>
                         </div>
                     } 
@@ -86,7 +86,7 @@
                                             </h2>
                                         </div>
                                         <div class="col-xl-3 col-md-4 text-end"> 
-                                            <button class="btn btn-sm" (click)="deleteItem(item?.id)" style="    background: #fde9eb;
+                                            <button class="btn btn-sm" (click)="deleteItem(item?.id)" style="background: #fde9eb;
                                             border-radius: 20%;
                                             height: 40px;
                                             width: 40px;
@@ -107,7 +107,7 @@
                                 </div>
                             </div>
                             <div class="col-md-5 col-3 align-self-center text-end edit">
-                                <button class="btn btn-soft-danger btn-sm"> <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px" (click)="editItem(item?.service?.id , 'service')"> <span> Edit </span> </button>
+                                <button class="btn btn-soft-danger btn-sm" (click)="editItem(item?.service?.id ,item?.id, item?.quantity ,'service')"> <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px"> <span> Edit </span> </button>
                             </div>
                         </div>
                     }

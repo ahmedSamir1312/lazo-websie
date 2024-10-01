@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { map } from 'rxjs';
 import { CartService } from '../../../services/cart.service';
@@ -29,7 +30,7 @@ export class CheckoutCartComponent implements OnInit {
   card_item:any={};
   public gift_price:number=0;
   public card_price:number=0;
-  constructor(private cart:CartService , private service:OrdersService  ,private toastr: ToastrService){
+  constructor(private cart:CartService , private service:OrdersService  ,private toastr: ToastrService ,private router:Router){
     if(localStorage.getItem('session_id')){
       this.session_id=localStorage.getItem('session_id')
     }
@@ -138,8 +139,12 @@ export class CheckoutCartComponent implements OnInit {
     
   }
 
-  editItem(item_id:any ,type:any) {
-
+  editItem(item_id:any,cart_item_id:any ,quantity:any ,type:any) {
+    this.router.navigate([`/${type}`,item_id]) //, {queryParams: {id: cart_item_id ,quantity:quantity}}
+    sessionStorage.setItem('edit_cart',JSON.stringify({id: cart_item_id ,quantity:quantity}))
+    this.router.routeReuseStrategy.shouldReuseRoute = function () {
+      return false;
+    };
   }
 
   updateItem(item_id:any ,item_quantity:any,btn_type:any) {

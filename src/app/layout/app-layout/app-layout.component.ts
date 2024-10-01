@@ -5,6 +5,7 @@ import { TopbarFilterComponent } from '../../components/filter/topbar-filter/top
 import { CartComponent } from '../../components/cart/cart.component';
 import { CommonModule } from '@angular/common';
 import { NotificationComponent } from '../../components/notification/notification.component';
+import { CartService } from '../../services/cart.service';
 
 @Component({
   selector: 'app-app-layout',
@@ -13,13 +14,29 @@ import { NotificationComponent } from '../../components/notification/notificatio
   templateUrl: './app-layout.component.html',
   styleUrl: './app-layout.component.scss',
 })
-
  
 export class AppLayoutComponent implements OnInit{
   menuState:any = 'out';
   cartHide:boolean=false ;
   bellHide:boolean=false ;
-  constructor( private router:Router , private route:ActivatedRoute) {
+  constructor( private router:Router , private route:ActivatedRoute ,private cart:CartService) {
+    window.scrollTo({
+      top:  0,
+      behavior: 'smooth',
+    }) ;
+    
+    this.cart.getRefreshList().subscribe((res:any)=>{
+      if(res && res==true){
+        document.body.style.overflowY = 'hidden';
+        this.cartHide=true;
+      }
+      if(res && res==false){
+        document.body.style.overflowY = 'auto';
+        this.cartHide=false;
+      }
+     })
+
+
   }
 
   ngOnInit(): void {
@@ -32,7 +49,6 @@ export class AppLayoutComponent implements OnInit{
     }else {
       this.cartHide=false;
       document.body.style.overflowY = 'auto';
-      // console.log(this.router.url)
       this.router.navigateByUrl(this.router.url, {replaceUrl: true}).then(() =>
       this.router.navigate([this.router.url]));
     }
@@ -48,6 +64,7 @@ export class AppLayoutComponent implements OnInit{
     }
   } 
 
+  
  
 }
 

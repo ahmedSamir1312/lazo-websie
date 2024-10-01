@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import {MatRadioModule} from '@angular/material/radio';
+import { MatRadioModule } from '@angular/material/radio';
 import { ActivatedRoute } from '@angular/router';
 import { timer } from 'rxjs';
 import { CartService } from '../../../services/cart.service';
@@ -13,6 +13,7 @@ import { CartService } from '../../../services/cart.service';
   styleUrl: './item-lists.component.scss'
 })
 export class ItemListsComponent implements OnInit {
+  public item_in_cart:boolean=false;
   public detail_lists :any=[]
   public bool_arr:any=[]
   public form:FormGroup;
@@ -27,8 +28,9 @@ export class ItemListsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.detail_lists=this.data ;
- 
+    this.detail_lists=this.data?.data ;
+    this.item_in_cart=this.data?.in_cart ;
+     
     if( this.detail_lists && this.detail_lists.length != 0 ) {    
       for(let i=0 ; i<this.detail_lists.length ; i++) {
         this.addList();
@@ -257,39 +259,40 @@ export class ItemListsComponent implements OnInit {
   // ]
 
   ngAfterViewInit(){
-    // timer(500).subscribe((res:any)=>{
-    //   this.detail_lists=this.checkOutlist
-    //   if( this.detail_lists && this.detail_lists.length != 0 ) {    
-    //     for(let i=0 ; i<this.detail_lists.length ; i++) {
-    //       if(this.detail_lists[i]?.is_multi_selectable=='1') { 
-    //         if(this.detail_lists[i]?.client_selected_items_in_cart?.length!=0 && this.detail_lists[i]?.items?.length!=0) {
-    //         for (let t = 0; t < this.detail_lists[i]?.items?.length; t++) {
-    //           for (let j = 0; j < this.detail_lists[i]?.client_selected_items_in_cart?.length; j++) {
-    //              if ( this.detail_lists[i]?.items[t]?.id == this.detail_lists[i]?.client_selected_items_in_cart[j]?.id) {
-    //                this.f['lists']['controls'][i]['controls']['items']['controls'][t].value=true 
-    //                this.form.value.lists[i].items[t]=true;
-    //               } 
-    //             }
-    //           }
-    //         }
-    //       }
-    //       else { 
-    //         if(this.detail_lists[i]?.client_selected_items_in_cart?.length!=0 && this.detail_lists[i]?.items?.length!=0) {
-    //           for (let t = 0; t < this.detail_lists[i]?.items?.length; t++) {
-    //             for (let j = 0; j < this.detail_lists[i]?.client_selected_items_in_cart?.length; j++) {
-    //               if ( this.detail_lists[i]?.items[t]?.id == this.detail_lists[i]?.client_selected_items_in_cart[j]?.id) {
-    //                 this.f['lists']['controls'][i]['controls']['radios']['controls'][t].value=true;
-    //                 this.form.value.lists[i].radios[t]=true;
-    //               }
-    //             }
-    //           }
-    //         }
-    //       }
-            
-    //     }
-    //   }
-    //   this.checkValue()  
-    // })
+    timer(500).subscribe((res:any)=>{
+      if(this.item_in_cart==true){
+        if( this.detail_lists && this.detail_lists.length != 0 ) {    
+          for(let i=0 ; i<this.detail_lists.length ; i++) {
+            if(this.detail_lists[i]?.is_multi_selectable=='1') { 
+              if(this.detail_lists[i]?.client_selected_items_in_cart?.length!=0 && this.detail_lists[i]?.items?.length!=0) {
+              for (let t = 0; t < this.detail_lists[i]?.items?.length; t++) {
+                for (let j = 0; j < this.detail_lists[i]?.client_selected_items_in_cart?.length; j++) {
+                  if ( this.detail_lists[i]?.items[t]?.id == this.detail_lists[i]?.client_selected_items_in_cart[j]?.id) {
+                    this.f['lists']['controls'][i]['controls']['items']['controls'][t].value=true 
+                    this.form.value.lists[i].items[t]=true;
+                    } 
+                  }
+                }
+              }
+            }
+            else { 
+              if(this.detail_lists[i]?.client_selected_items_in_cart?.length!=0 && this.detail_lists[i]?.items?.length!=0) {
+                for (let t = 0; t < this.detail_lists[i]?.items?.length; t++) {
+                  for (let j = 0; j < this.detail_lists[i]?.client_selected_items_in_cart?.length; j++) {
+                    if ( this.detail_lists[i]?.items[t]?.id == this.detail_lists[i]?.client_selected_items_in_cart[j]?.id) {
+                      this.f['lists']['controls'][i]['controls']['radios']['controls'][t].value=true;
+                      this.form.value.lists[i].radios[t]=true;
+                    }
+                  }
+                }
+              }
+            }
+              
+          }
+        }
+        this.checkValue()  
+      }
+    })
   }
  
   lists():any {

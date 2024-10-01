@@ -1,8 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { CartService } from '../../services/cart.service';
-import { map } from 'rxjs';
-import { Router, RouterModule  } from '@angular/router';
+import { map, timer } from 'rxjs';
+import { ActivatedRoute, Router, RouterModule  } from '@angular/router';
 import { OrdersService } from '../../services/orders.service';
  
 @Component({
@@ -23,7 +23,8 @@ export class CartComponent implements OnInit {
   public shipping:number=0 ;
   public code:any ;
   public discount:number=0 ;
-  constructor(private cart:CartService , private router:Router , private service:OrdersService){
+ 
+  constructor(private cart:CartService , private router:Router ,private route :ActivatedRoute, private service:OrdersService){
     if(localStorage.getItem('session_id')){
       this.session_id=localStorage.getItem('session_id')
     }
@@ -101,8 +102,16 @@ export class CartComponent implements OnInit {
     
   }
 
-  editItem(item_id:any ,type:any) {
-
+  editItem(item_id:any,cart_item_id:any ,quantity:any ,type:any) {
+    this.router.navigate([`/${type}`,item_id]) //, {queryParams: {id: cart_item_id ,quantity:quantity}}
+    this.router.routeReuseStrategy.shouldReuseRoute = function () {
+      return false;
+    };
+    sessionStorage.setItem('edit_cart',JSON.stringify({id: cart_item_id ,quantity:quantity}))
+    if(this.router.url.split('?')[0]==`/${type}/${item_id}`) {
+     this.cartEvent.emit(false);
+    }
+  
   }
 
   updateItem(item_id:any ,item_quantity:any,btn_type:any) {

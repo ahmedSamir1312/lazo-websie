@@ -25,19 +25,20 @@ export class ProductDetailsComponent implements OnInit {
  public feedBack:any ;
  public type:any= this.route.snapshot.params['type']
  public related_data:any=[]
- category_ids:any=[];
+ public category_ids:any=[];
  public previousUrl:any;
- currentUrl:any
- public product_arr:any = [ 
-  {  name:'lazo test 1' , imagePath:'assets/no-image.svg' ,price:'100' ,ratings_count:2 , overall_rating:200 } ,
-  {  name:'lazo test 2' , imagePath:'assets/no-image.svg' ,price:'100' ,ratings_count:2 , overall_rating:200 } ,
-  {  name:'lazo test 3' , imagePath:'assets/no-image.svg' ,price:'100' ,ratings_count:2 , overall_rating:200 } ,
-  {  name:'lazo test 4' , imagePath:'assets/no-image.svg' ,price:'100' ,ratings_count:2 , overall_rating:200 } ,
-  {  name:'lazo test 5' , imagePath:'assets/no-image.svg' ,price:'100' ,ratings_count:2 , overall_rating:200 } ,
-  {  name:'lazo test 6' , imagePath:'assets/no-image.svg' ,price:'100' ,ratings_count:2 , overall_rating:200 } ,
- ]
+ public currentUrl:any
+ 
+//  public product_arr:any = [ 
+//   {  name:'lazo test 1' , imagePath:'assets/no-image.svg' ,price:'100' ,ratings_count:2 , overall_rating:200 } ,
+//   {  name:'lazo test 2' , imagePath:'assets/no-image.svg' ,price:'100' ,ratings_count:2 , overall_rating:200 } ,
+//   {  name:'lazo test 3' , imagePath:'assets/no-image.svg' ,price:'100' ,ratings_count:2 , overall_rating:200 } ,
+//   {  name:'lazo test 4' , imagePath:'assets/no-image.svg' ,price:'100' ,ratings_count:2 , overall_rating:200 } ,
+//   {  name:'lazo test 5' , imagePath:'assets/no-image.svg' ,price:'100' ,ratings_count:2 , overall_rating:200 } ,
+//   {  name:'lazo test 6' , imagePath:'assets/no-image.svg' ,price:'100' ,ratings_count:2 , overall_rating:200 } ,
+//  ]
   
- ProductOptions: OwlOptions = {
+  ProductOptions: OwlOptions = {
   loop: true,
   center:false,
   mouseDrag: true,
@@ -70,7 +71,7 @@ export class ProductDetailsComponent implements OnInit {
       items: 6 
     },
   } 
- }
+  }
   
   constructor(private route:ActivatedRoute , private router:Router , private filter_service:FilterService,  private urlService:UrlService,private viewPortScroller:ViewportScroller  ){ 
     this.router.events.pipe(filter((event:any) => event instanceof NavigationEnd)).subscribe((event:NavigationEnd) => {
@@ -91,6 +92,7 @@ export class ProductDetailsComponent implements OnInit {
         this.relatedProducts({categories_ids:this.category_ids , form_web:1 , type:this.type=='product'?'products':'services'})
       }
     })
+ 
   }
 
   ngOnInit(): void {
