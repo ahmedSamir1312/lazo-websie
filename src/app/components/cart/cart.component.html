@@ -1,204 +1,218 @@
 <section class="cart"> 
     <div class="container-fluid">  
         <h2 class="fw-bold p-3"> <a class="my-4" (click)="cartMenuToggle(false) ; hide==true">  <img src="assets/icons/Arrow_Left.svg"> Cart </a> </h2> 
-        
-        @defer {
-            @for(item of cart_items; track item) {  
-                <div class="card m-3 p-3">  
-                
-                    @if(item?.product) { <!--for products -->
-                        <div class="row"> 
-                            <div class="col-lg-4 col-md-4 col-12 align-self-center mb-2">
-                                <div class="items_image" [style.background-image]="'url('+item?.product?.imagePath+')'"> </div>
-                            </div>
-                            <div class="col-lg-8 col-md-8 col-12 align-self-center mb-2">
-                                <div class="items_description">
-                                    <div class="row justify-content-between">
-                                        <div class="col-xl-9 col-md-8"> 
-                                            <h2 class="mb-1">{{item?.product?.name}}</h2>
-                                            <p class="text-secondary mb-1">
-                                            @for(list of item?.product?.lists ; track list) { 
-                                                @for(selected_item of list?.client_selected_items_in_cart ; track selected_item) {
-                                                    <span>{{selected_item?.name_en|titlecase}}</span> 
-                                                }
-                                            }
-                                            </p>    
-                                            <h2 class="text-danger"> 
-                                                @if(item?.product?.price_after_discount && (item?.product?.price_after_discount != item?.product?.price)){
-                                                    SAR {{item?.product?.price_after_discount}} <span class="text-secondary"> <del> SAR {{item?.product?.price}}</del> </span> 
-                                                }
-                                                @else {
-                                                    SAR {{item?.product?.price}} 
-                                                }
-                                                
-                                            </h2>
-                                        </div>
-                                        <div class="col-xl-3 col-md-4 text-end"> 
-                                            <button class="btn btn-sm" (click)="deleteItem(item?.id)" style="background: #fde9eb;
-                                            border-radius: 20%;
-                                            height: 40px;
-                                            width: 40px;
-                                        "> <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ; margin-bottom: 5px;">   </button>
+           @defer  { 
+                <!-- @if(cart_items.length!=0) { -->
+                    @for(item of cart_items; track item) {  
+                        <div class="card m-3 p-3">  
+                        
+                            @if(item?.product) {  
+                                <div class="row"> 
+                                    <div class="col-lg-4 col-md-4 col-12 align-self-center mb-2">
+                                        <div class="items_image" [style.background-image]="'url('+item?.product?.imagePath+')'"> </div>
+                                    </div>
+                                    <div class="col-lg-8 col-md-8 col-12 align-self-center mb-2">
+                                        <div class="items_description">
+                                            <div class="row justify-content-between">
+                                                <div class="col-xl-9 col-md-8"> 
+                                                    <h2 class="mb-1">{{item?.product?.name}}</h2>
+                                                    <p class="text-secondary mb-1">
+                                                    @for(list of item?.product?.lists ; track list) { 
+                                                        @for(selected_item of list?.client_selected_items_in_cart ; track selected_item) {
+                                                            <span>{{selected_item?.name_en|titlecase}}</span> 
+                                                        }
+                                                    }
+                                                    </p>    
+                                                    <h2 class="text-danger"> 
+                                                        @if(item?.product?.price_after_discount && (item?.product?.price_after_discount != item?.product?.price)){
+                                                            SAR {{item?.product?.price_after_discount}} <span class="text-secondary"> <del> SAR {{item?.product?.price}}</del> </span> 
+                                                        }
+                                                        @else {
+                                                            SAR {{item?.product?.price}} 
+                                                        }
+                                                        
+                                                    </h2>
+                                                </div>
+                                                <div class="col-xl-3 col-md-4 text-end"> 
+                                                    <button class="btn btn-sm" (click)="deleteItem(item?.id)" style="background: #fde9eb;
+                                                    border-radius: 20%;
+                                                    height: 40px;
+                                                    width: 40px;
+                                                "> <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ; margin-bottom: 5px;">   </button>
+                                                </div>
+                                            </div>
+                                            
                                         </div>
                                     </div>
-                                    
                                 </div>
-                            </div>
-                        </div>
-                        <div class="row justify-content-between"> 
-                            <div class="col-md-7 col-9 align-self-center">
-                                <div class="qty-container">
-                                    <button class="qty-btn-minus  btn btn-danger btn-rounded mr-1" type="button" (click)="updateItem(item?.id,item?.quantity,false)" [disabled]="item?.quantity==1"> <img src="assets/icons/minus.svg"> </button>
-                                    <input type="text" name="qty" [value]="item?.quantity" class="input-qty" disabled/>
-                                    <button class="qty-btn-plus btn btn-danger btn-rounded ml-1" type="button"  (click)="updateItem(item?.id,item?.quantity,true)"> <img src="assets/icons/plus.svg"> </button>
-                                </div>
-                            </div>
-                            <div class="col-md-5 col-3 align-self-center text-end edit">
-                                <button class="btn btn-soft-danger btn-sm" (click)="editItem(item?.product?.id ,item?.id ,item?.quantity , 'product')"> <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px"><span> Edit </span></button>
-                            </div>
-                        </div>
-                    } 
-                    @else { <!--for services-->
-                        <div class="row"> 
-                            <div class="col-lg-4 col-md-4 col-12 align-self-center mb-2">
-                                <div class="items_image" [style.background-image]="'url('+item?.service?.imagePath+')'"> </div>
-                            </div>
-                            <div class="col-lg-8 col-md-8 col-12 align-self-center mb-2">
-                                <div class="items_description">
-                                    <div class="row justify-content-between">
-                                        <div class="col-xl-9 col-md-8"> 
-                                            <h2 class="mb-1">{{item?.service?.name}}</h2>
-                                            <p class="text-secondary mb-1">
-                                            @for(list of item?.service?.lists ; track list) { 
-                                                @for(selected_item of list?.client_selected_items_in_cart ; track selected_item) {
-                                                    <span>{{selected_item?.name_en|titlecase}}</span> 
-                                                }
-                                            }
-                                            </p>    
-                                            <h2 class="text-danger"> 
-                                                @if(item?.service?.price_after_discount && (item?.service?.price_after_discount != item?.service?.price)){
-                                                    SAR {{item?.service?.price_after_discount}} <span class="text-secondary"> <del> SAR {{item?.service?.price}}</del> </span> 
-                                                }
-                                                @else {
-                                                    SAR {{item?.service?.price}} 
-                                                }
-                                                
-                                            </h2>
-                                        </div>
-                                        <div class="col-xl-3 col-md-4 text-end"> 
-                                            <button class="btn btn-sm" (click)="deleteItem(item?.id)" style="background: #fde9eb;
-                                            border-radius: 20%;
-                                            height: 40px;
-                                            width: 40px;
-                                        "> <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ; margin-bottom: 5px;">   </button>
+
+                                <div class="row justify-content-between"> 
+                                    <div class="col-md-7 col-9 align-self-center">
+                                        <div class="qty-container">
+                                            <button class="qty-btn-minus  btn btn-danger btn-rounded mr-1" type="button" (click)="updateItem(item?.id,item?.quantity,false)" [disabled]="item?.quantity==1"> <img src="assets/icons/minus.svg"> </button>
+                                            <input type="text" name="qty" [value]="item?.quantity" class="input-qty" disabled/>
+                                            <button class="qty-btn-plus btn btn-danger btn-rounded ml-1" type="button"  (click)="updateItem(item?.id,item?.quantity,true)"> <img src="assets/icons/plus.svg"> </button>
                                         </div>
                                     </div>
-
-                                
+                                    <div class="col-md-5 col-3 align-self-center text-end edit">
+                                        <!--[disabled]="item?.product?.lists.length==0"-->
+                                        <button class="btn btn-soft-danger btn-sm" (click)="editItem(item?.product?.id ,item?.id ,item?.quantity , 'product')"  > <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px"><span> Edit </span></button>
+                                    </div>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="row justify-content-between"> 
-                            <div class="col-md-7 col-9 align-self-center">
-                                <div class="qty-container">
-                                    <button class="qty-btn-minus  btn btn-danger btn-rounded mr-1" type="button" (click)="updateItem(item?.id,item?.quantity,false)" [disabled]="item?.quantity==1"> <img src="assets/icons/minus.svg"> </button>
-                                    <input type="text" name="qty" [value]="item?.quantity" class="input-qty" disabled/>
-                                    <button class="qty-btn-plus btn btn-danger btn-rounded ml-1" type="button"  (click)="updateItem(item?.id,item?.quantity,true)"> <img src="assets/icons/plus.svg"> </button>
+                            } 
+                            @else { 
+                                <div class="row"> 
+                                    <div class="col-lg-4 col-md-4 col-12 align-self-center mb-2">
+                                        <div class="items_image" [style.background-image]="'url('+item?.service?.imagePath+')'"> </div>
+                                    </div>
+                                    <div class="col-lg-8 col-md-8 col-12 align-self-center mb-2">
+                                        <div class="items_description">
+                                            <div class="row justify-content-between">
+                                                <div class="col-xl-9 col-md-8"> 
+                                                    <h2 class="mb-1">{{item?.service?.name}}</h2>
+                                                    <p class="text-secondary mb-1">
+                                                    @for(list of item?.service?.lists ; track list) { 
+                                                        @for(selected_item of list?.client_selected_items_in_cart ; track selected_item) {
+                                                            <span>{{selected_item?.name_en|titlecase}}</span> 
+                                                        }
+                                                    }
+                                                    </p>    
+                                                    <h2 class="text-danger"> 
+                                                        @if(item?.service?.price_after_discount && (item?.service?.price_after_discount != item?.service?.price)){
+                                                            SAR {{item?.service?.price_after_discount}} <span class="text-secondary"> <del> SAR {{item?.service?.price}}</del> </span> 
+                                                        }
+                                                        @else {
+                                                            SAR {{item?.service?.price}} 
+                                                        }
+                                                        
+                                                    </h2>
+                                                </div>
+                                                <div class="col-xl-3 col-md-4 text-end"> 
+                                                    <button class="btn btn-sm" (click)="deleteItem(item?.id)" style="background: #fde9eb;border-radius: 20%; height: 40px; width: 40px; ">
+                                                        <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ; margin-bottom: 5px;">  
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                        
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="col-md-5 col-3 align-self-center text-end edit">
-                                <button class="btn btn-soft-danger btn-sm" (click)="editItem(item?.service?.id ,item?.id, item?.quantity ,'service')"> <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px"> <span> Edit </span> </button>
-                            </div>
-                        </div>
-                    }
-                    
-                </div> 
-            }
-    
-            <div class="row">
-                <div class="col-12">
-                    <h2 class="fw-bold p-3"> Payment Summary </h2>
-                    <div class="card mx-3 mt-2 mb-5 p-3">
-                    
-                        <ul class="payment mb-0 list-unstyled"> 
-                            <li class="row">
-                                <h3 class="col-md-4 col-6"> Order Price </h3>
-                                <h3 class="col-md-8 col-6 text-end text-secondary"> SAR {{subtotal_price}} </h3>
-                            </li>
-
-                            <li class="row">
-                                <h3 class="col-md-4 col-8"> Shipping Fees </h3>
-                                <h3 class="col-md-8 col-4 text-end text-secondary"> SAR {{shipping_fee}} </h3>
-                            </li>
-
-                            @if(discount && discount!=0){
-                                <li class="row">
-                                    <h3 class="col-md-4 col-6 text-danger"> Discount </h3>
-                                    <h3 class="col-md-8 col-6 text-end text-danger"> SAR {{discount}} </h3>
-                                </li>
+                                <div class="row justify-content-between"> 
+                                    <div class="col-md-7 col-9 align-self-center">
+                                        <div class="qty-container">
+                                            <button class="qty-btn-minus  btn btn-danger btn-rounded mr-1" type="button" (click)="updateItem(item?.id,item?.quantity,false)" [disabled]="item?.quantity==1"> <img src="assets/icons/minus.svg"> </button>
+                                            <input type="text" name="qty" [value]="item?.quantity" class="input-qty" disabled/>
+                                            <button class="qty-btn-plus btn btn-danger btn-rounded ml-1" type="button"  (click)="updateItem(item?.id,item?.quantity,true)"> <img src="assets/icons/plus.svg"> </button>
+                                        </div>
+                                    </div>
+                                    <!--[disabled]="item?.service?.lists.length==0"-->
+                                    <div class="col-md-5 col-3 align-self-center text-end edit">
+                                        <button class="btn btn-soft-danger btn-sm" (click)="editItem(item?.service?.id ,item?.id, item?.quantity ,'service')">
+                                            <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px"> <span> Edit </span> 
+                                        </button>
+                                    </div>
+                                </div>
                             }
-                             
-                            <li class="row">
-                                <h3 class="col-md-4 col-6 fw-bold"> Total Price </h3>
-                                <h3 class="col-md-8 col-6 text-end fw-bold"> SAR {{(total_price).toFixed(3)}} </h3>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="col-12"> 
-                    <div class="px-3 mb-3">
-                        <button class="btn btn-danger w-100" (click)="goCheckout()"> Check Out </button>
-                    </div>
-                    <div class="px-3 mb-5">
-                        <button class="btn btn-outline-danger w-100" (click)="cartMenuToggle(false) ; hide==true"> Continue Shopping </button>
-                    </div>
-                </div>
-            </div>
-        } 
-        
-        @placeholder(minimum 1000ms){ 
-            @for(item of [].constructor(4); track item) {  
-                <div class="ph-item">
-                
-                    <div class="ph-col-4"> 
-                        <div class="ph-picture"></div>
-                    </div>
-                    <div class="ph-col-8"> 
-                        <div class="ph-row">
-                            <div class="ph-col-6 big"></div>
-                            <div class="ph-col-2 empty"></div>
-                            <div class="ph-col-4 big"></div>
-                            <div class="ph-col-6"></div>
-                            <div class="ph-col-2 empty"></div>
-                            <div class="ph-col-4"></div>
-                        </div>
-                    </div>
+                            
+                        </div> 
+                    }
             
-                    <div class="ph-col-4"> 
-                        <div class="ph-row">
-                            <div class="ph-col-4 big"></div>
-                            <div class="ph-col-4 empty"></div>
-                            <div class="ph-col-4 big"></div>
-                            <div class="ph-col-4"></div>
-                            <div class="ph-col-4 empty"></div>
-                            <div class="ph-col-4"></div>
+                    <div class="row">
+                        <div class="col-12">
+                            <h2 class="fw-bold p-3"> Payment Summary </h2>
+                            <div class="card mx-3 mt-2 mb-5 p-3">
+                            
+                                <ul class="payment mb-0 list-unstyled"> 
+                                    <li class="row">
+                                        <h3 class="col-md-4 col-6"> Order Price </h3>
+                                        <h3 class="col-md-8 col-6 text-end text-secondary"> SAR {{subtotal_price}} </h3>
+                                    </li>
+
+                                    <li class="row">
+                                        <h3 class="col-md-4 col-8"> Shipping Fees </h3>
+                                        <h3 class="col-md-8 col-4 text-end text-secondary"> SAR {{shipping_fee}} </h3>
+                                    </li>
+
+                                    @if(discount && discount!=0){
+                                        <li class="row">
+                                            <h3 class="col-md-4 col-6 text-danger"> Discount </h3>
+                                            <h3 class="col-md-8 col-6 text-end text-danger"> SAR {{discount}} </h3>
+                                        </li>
+                                    }
+                                    
+                                    <li class="row">
+                                        <h3 class="col-md-4 col-6 fw-bold"> Total Price </h3>
+                                        <h3 class="col-md-8 col-6 text-end fw-bold"> SAR {{(total_price).toFixed(3)}} </h3>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-12"> 
+                            <div class="px-3 mb-3">
+                                <button class="btn btn-danger w-100" (click)="goCheckout()"> Check Out </button>
+                            </div>
+                            <div class="px-3 mb-5">
+                                <button class="btn btn-outline-danger w-100" (click)="cartMenuToggle(false) ; hide==true"> Continue Shopping </button>
+                            </div>
                         </div>
                     </div>
-            
-                    <div class="ph-col-8"> 
-                        <div class="ph-row">
-                            <div class="ph-col-4 big"></div>
-                            <div class="ph-col-4 empty"></div>
-                            <div class="ph-col-4 big"></div>
-                            <div class="ph-col-4"></div>
-                            <div class="ph-col-4 empty"></div>
-                            <div class="ph-col-4"></div>
+                <!-- } -->
+                <!-- @else{
+                    <div class="row justify-content-center empty">
+                        <div class="col-12 align-self-center">
+                        <div class="text-center  ">  
+                            <img src="assets/shared/empty_cart.svg">
+                            <h1 class="fw-bold"> No Orders Added </h1>
+                            <h3 class="text-secondary"> When you make any order, it will appear here</h3>
+                        </div>
                         </div>
                     </div>
+                } -->
+            } 
+            @placeholder(minimum 1000ms){ 
+                @for(item of [].constructor(4); track item) {  
+                    <div class="ph-item">
                     
-                </div>
+                        <div class="ph-col-4"> 
+                            <div class="ph-picture"></div>
+                        </div>
+                        <div class="ph-col-8"> 
+                            <div class="ph-row">
+                                <div class="ph-col-6 big"></div>
+                                <div class="ph-col-2 empty"></div>
+                                <div class="ph-col-4 big"></div>
+                                <div class="ph-col-6"></div>
+                                <div class="ph-col-2 empty"></div>
+                                <div class="ph-col-4"></div>
+                            </div>
+                        </div>
+                
+                        <div class="ph-col-4"> 
+                            <div class="ph-row">
+                                <div class="ph-col-4 big"></div>
+                                <div class="ph-col-4 empty"></div>
+                                <div class="ph-col-4 big"></div>
+                                <div class="ph-col-4"></div>
+                                <div class="ph-col-4 empty"></div>
+                                <div class="ph-col-4"></div>
+                            </div>
+                        </div>
+                
+                        <div class="ph-col-8"> 
+                            <div class="ph-row">
+                                <div class="ph-col-4 big"></div>
+                                <div class="ph-col-4 empty"></div>
+                                <div class="ph-col-4 big"></div>
+                                <div class="ph-col-4"></div>
+                                <div class="ph-col-4 empty"></div>
+                                <div class="ph-col-4"></div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                }
             }
-        }
     </div>
 </section>
 

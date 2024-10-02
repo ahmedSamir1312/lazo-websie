@@ -1,5 +1,5 @@
-import { Component, ElementRef, OnInit, Renderer2, ViewEncapsulation } from '@angular/core';
-import { NavigationEnd, Router, RouterModule } from '@angular/router';
+import { Component, ElementRef, OnInit,  ViewEncapsulation } from '@angular/core';
+import {  RouterModule } from '@angular/router';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { CategoryComponent } from '../category/category.component';
 import { ProductComponent } from '../../../shared/product/product.component';
@@ -8,16 +8,19 @@ import { map } from 'rxjs';
 import { PublicService } from '../../../services/public.service';
 import { HttpClientModule } from '@angular/common/http';
  
+import { CommonModule } from '@angular/common';
+import { GridCategoryComponent } from '../grid-category/grid-category.component';
+ 
 @Component({
   selector: 'app-home-page',
   standalone: true,
-  imports:[HttpClientModule , RouterModule , CarouselModule ,ProductComponent ,CategoryComponent , OccasionsComponent],   
+  imports:[HttpClientModule , RouterModule ,CommonModule , CarouselModule,ProductComponent ,CategoryComponent , OccasionsComponent ],   
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.scss',
   encapsulation: ViewEncapsulation.None
 })
 export class HomePageComponent implements OnInit{
-
+ 
   slidesStore:any = [
     {path:'assets/main_banner.svg' ,id:'1' ,alt:'1' ,title:'test'} ,
     {path:'assets/main_banner.svg' ,id:'2' ,alt:'2',title:'test'} ,

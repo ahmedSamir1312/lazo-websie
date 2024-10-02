@@ -40,7 +40,7 @@ export class ProductComponent implements OnInit {
     })
  
   } 
-
+  isHovered = true;
   ngOnInit(): void {
     this.type=this.data.type;
     this.items=this.data.values;
@@ -59,6 +59,17 @@ export class ProductComponent implements OnInit {
         break; 
       }
     }
+
+    // const sliderText = document.getElementById('sliderText') as HTMLElement;
+    // sliderText.addEventListener('mouseenter', () => {
+    //   this.isHovered = true;
+    //   sliderText.style.animationPlayState = 'paused';  // Pause the animation on hover
+    // });
+    
+    // sliderText.addEventListener('mouseleave', () => {
+    //   sliderText.style.animationPlayState = 'running';  // Resume the animation when hover ends
+    // });
+  
   }
  
   prepareCartItem(id:any){

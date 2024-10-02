@@ -29,9 +29,9 @@ export class CategoryComponent implements OnInit {
       this.searchText=res
     }
    })
-
+  
   }
-
+ 
   categoryList(){
     this.public_service.homeCategories.pipe(map((response:any)=>response)).subscribe((categories:any)=>{
       this.categories=categories;

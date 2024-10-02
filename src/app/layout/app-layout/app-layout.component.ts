@@ -25,18 +25,16 @@ export class AppLayoutComponent implements OnInit{
       behavior: 'smooth',
     }) ;
     
-    this.cart.getRefreshList().subscribe((res:any)=>{
-      if(res && res==true){
+    this.cart.getRefreshEditList().subscribe((res:any)=>{ // toggle cart after click edit button
+      if(res){
         document.body.style.overflowY = 'hidden';
         this.cartHide=true;
       }
-      if(res && res==false){
+      else{
         document.body.style.overflowY = 'auto';
         this.cartHide=false;
       }
-     })
-
-
+    })
   }
 
   ngOnInit(): void {
@@ -63,8 +61,6 @@ export class AppLayoutComponent implements OnInit{
       document.body.style.overflowY = 'auto';
     }
   } 
-
-  
  
 }
 

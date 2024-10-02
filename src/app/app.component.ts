@@ -22,7 +22,7 @@ export class AppComponent implements OnInit {
   HomeData() {
     this.public_service.Home().subscribe((res:any)=>{ 
       this.data=res['data']
-      // console.log("Home",this.data)
+      console.log("Home",this.data)
       this.public_service.homeBanners.next(res?.data?.banners)
       this.public_service.homeCategories.next(res?.data?.categories);
       this.public_service.homeOccasions.next(res?.data?.occasions)

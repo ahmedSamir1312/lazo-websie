@@ -310,7 +310,6 @@ export class ItemListsComponent implements OnInit {
     this.lists().push(this.newList()); 
   } 
  
- 
   items(index:any):any {
      return this.f.lists['controls'][index].get('items') as FormArray;
   }
@@ -379,18 +378,16 @@ export class ItemListsComponent implements OnInit {
                product_selected_list_ids :selected_list_ids ,
                product_selected_list_items_ids :selected_list_items_ids ,
              }
-            
-             this.cart.setRefreshList(form)
-             break ;
+            this.cart.setRefreshList(form)
+            break ;
           }
           case 'service':{
              form = {
                service_selected_list_ids :selected_list_ids ,
                service_selected_list_items_ids :selected_list_items_ids ,
              }
-             
-             this.cart.setRefreshList(form)
-             break ;
+            this.cart.setRefreshList(form)
+            break ;
           }
         }
       }

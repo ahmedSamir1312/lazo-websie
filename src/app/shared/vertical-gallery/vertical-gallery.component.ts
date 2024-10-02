@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { CarouselModule } from 'ngx-owl-carousel-o';
 import { ToastrService } from 'ngx-toastr';
 import { CartService } from '../../services/cart.service';
@@ -50,19 +50,28 @@ export class VerticalGalleryComponent  implements OnInit{
   public quantity:any;
   cart_data:any;
 
-  constructor(private route:ActivatedRoute , private cart:CartService , private toastr:ToastrService ,private service:DetailsService ,public modalService: BsModalService ) {
-  // console.log("route",this.type,this.id)
+  constructor(private router:Router,private route:ActivatedRoute , private cart:CartService , private toastr:ToastrService ,private service:DetailsService ,public modalService: BsModalService ) {
+  
     this.cart.getRefreshList().subscribe((res:any)=>{
-      if(res && res!=true ){ // typeof(res)!='boolean'
-        this.list_form=res
-      }
+      // if(res && res!=true ){ // typeof(res)!='boolean'
+        this.list_form=res;
+      // }
     })
 
-    this.cart_data=JSON.parse(sessionStorage.getItem('edit_cart') || '{}')   
-    if(Object.keys(this.cart_data).length!=0) {
-      this.cart_item_id=this.cart_data?.id
-      this.quantity=this.cart_data?.quantity
+    this.route.queryParams.subscribe((params:any) => {  
+      console.log("params",params)
+     if(Object.keys(params).length!=0) {
+      this.cart_item_id=params?.id
+      this.quantity=params?.quantity
+    }else {
+      this.router.navigate([`/${this.type}`,this.id])
     }
+    })
+    // this.cart_data=JSON.parse(sessionStorage.getItem('edit_cart') || '{}')   
+    // if(Object.keys(this.cart_data).length!=0) {
+    //   this.cart_item_id=this.cart_data?.id
+    //   this.quantity=this.cart_data?.quantity
+    // }
   }
 
   ngOnInit(): void {
@@ -80,39 +89,60 @@ export class VerticalGalleryComponent  implements OnInit{
   }
 
   prepareCartItem(){
-  if(this.addedToCart) {
-    this.cart.setRefreshList(true)
-    //update cart 
-  }
-  else {
     let form:any ;
     let session:any =localStorage.getItem('session_id');
-     switch(this.type) {
-       case 'product': {
-         form = {
-           ...this.list_form,
-           product_id :this.id, 
-           product_quantity:1,
-           session_id:session?session:null
-         }
-         console.log("form",form)
-         this.addItem(form)
-         break ;
-       }
-       case 'service':{
-         form = {
-           ...this.list_form,
-           service_id :this.id, 
-           service_quantity:1,
-           session_id:session?session:null
-         }
-         console.log("form",form)
-         this.addItem(form)
-         break ;
-       }
-     }
+  if(this.addedToCart) {
+    this.cart.setRefreshEditList(true)  // toggle cart after click edit button
+    //update cart 
+    switch(this.type) {
+      case 'product': {
+        form= {
+          ...this.list_form,
+          cart_item_id: this.cart_item_id,
+          quantity:this.quantity,
+        }
+        this.updateItem(form)
+        break ;
+      }
+      
+      case 'service':{
+        form= {
+          ...this.list_form,
+          cart_item_id: this.cart_item_id,
+          quantity:this.quantity,
+        }
+        this.updateItem(form)
+        break ;
+      }
+    }
+    
+  }
+  else {
+    switch(this.type) {
+      case 'product': {
+        form = {
+          ...this.list_form,
+          product_id :this.id, 
+          product_quantity:1,
+          session_id:session?session:null
+        }
+        this.addItem(form)
+        break ;
+      }
+      case 'service':{
+        form = {
+          ...this.list_form,
+          service_id :this.id, 
+          service_quantity:1,
+          session_id:session?session:null
+        }
+        this.addItem(form)
+        break ;
+      }
+    }
   }
   
+  console.log("form",form)
    
   }
   
@@ -120,11 +150,33 @@ export class VerticalGalleryComponent  implements OnInit{
     this.cart.addItemToCart(form).subscribe((res:any)=>{
       console.log(res)
       if(res?.status) {
+        // this.cart.setRefreshList(null) // Entered edit mode
+        this.addedToCart=true; // Entered edit mode
         if(res?.data?.session_id){
           localStorage.setItem("session_id",res?.data?.session_id) 
         }
         this.toastr.success(res?.message ,'success');
-        this.addedToCart=true;
+       
+      }
+      else {
+        this.toastr.error(res?.errors[0],'error');
+      }
+     },(err:any)=>{
+      this.toastr.error(err?.error?.errors[0],'error');
+    })
+  }
+
+  updateItem(form:any) {
+    this.cart.cartUpdate(form).subscribe((res:any)=>{
+      console.log(res)
+     if(res?.status) {
+        this.cart.setRefreshList(null) //   edit mode
+        this.addedToCart=true; //   edit mode
+      if(res?.data?.session_id){
+          localStorage.setItem("session_id",res?.data?.session_id) 
+        }
+        this.toastr.success(res?.message ,'success');
+       
       }
       else {
         this.toastr.error(res?.errors[0],'error');
