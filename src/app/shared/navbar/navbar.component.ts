@@ -7,6 +7,7 @@ import { MatButtonModule } from "@angular/material/button";
 import { MatMenuModule } from "@angular/material/menu";
 import { Router, RouterModule } from "@angular/router";
 import { AuthService } from "../../services/auth.service";
+import { CartService } from "../../services/cart.service";
 import { PublicService } from "../../services/public.service";
  
 @Component({
@@ -31,7 +32,7 @@ export class NavbarComponent implements OnInit {
   _el: any;
   user:any ={};
   
-  constructor(private auth:AuthService ,  public service:PublicService,private router:Router) { 
+  constructor(private auth:AuthService ,private cart:CartService , public service:PublicService,private router:Router) { 
     this.auth.currentUser.subscribe((currentUserSubject:any) => {
       this.user = currentUserSubject ; 
     })
@@ -67,6 +68,7 @@ export class NavbarComponent implements OnInit {
     this.user={}
     localStorage.removeItem("current_admin") ;
     localStorage.removeItem("token") ;
+    this.cart.setRefreshList(null)
     // this.auth.currentUserSubject.next(null);
     if(this.router.url!='/') {
       this.router.navigate(['/'])
