@@ -9,11 +9,7 @@
             <div [ngClass]="{'px-2 pb-2':isMobile,'pb-3 px-3':!isMobile}">  
             
                 <div class="details mt-2"  (click)="viewItems(items?.id)"> 
-                    <!-- <div class="text-slider-container"  >
-                        <div class="text-slider" [ngClass]="{'animate': isHovered}" id="sliderText">
-                          This is an example of a very long text that will slide when hovered over. It can contain lots of information, and only part of it will be visible at first.
-                        </div>
-                      </div> -->
+                
                     <h2 class="mb-2 name"> {{items?.name |titlecase}}</h2>
                     
                     <h3 class="text-danger mb-2 price">

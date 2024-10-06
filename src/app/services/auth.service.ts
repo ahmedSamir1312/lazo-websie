@@ -67,5 +67,11 @@ export class AuthService {
     return this.http.post(`${environment.endpoint}/code/confirm`,formData)
   }
 
+  logout() {
+    localStorage.removeItem(`${environment.currentUserKey}`);
+    this.currentUserSubject.next(null);
+    // this.router.navigate(['/'])
+}
+
 }
  

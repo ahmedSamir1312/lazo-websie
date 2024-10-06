@@ -39,6 +39,7 @@ export class ProductComponent implements OnInit {
       }
     })
  
+ 
   } 
   isHovered = true;
   ngOnInit(): void {
@@ -59,17 +60,13 @@ export class ProductComponent implements OnInit {
         break; 
       }
     }
-
-    // const sliderText = document.getElementById('sliderText') as HTMLElement;
-    // sliderText.addEventListener('mouseenter', () => {
-    //   this.isHovered = true;
-    //   sliderText.style.animationPlayState = 'paused';  // Pause the animation on hover
-    // });
-    
-    // sliderText.addEventListener('mouseleave', () => {
-    //   sliderText.style.animationPlayState = 'running';  // Resume the animation when hover ends
-    // });
-  
+   
+    this.cart.getCartDeleteItem().subscribe((res:any)=>{
+      if(res[0]==true && this.items?.id==res[1]) {
+        this.items.in_cart=false;
+        console.log("getCartDeleteItem",res ,"asdsadsadsd",this.data?.values)
+      }
+    })
   }
  
   prepareCartItem(id:any){

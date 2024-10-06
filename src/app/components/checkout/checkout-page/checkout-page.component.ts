@@ -282,7 +282,7 @@ export class CheckoutPageComponent implements OnInit {
         // delivery_date:moment(event.value).format('DD MMM YYYY')
       })
     // }
-    console.log("valuevaluevalue", this.form.value)
+   // console.log("valuevaluevalue", this.form.value)
     if(stepper.selectedIndex==1){
      this.counter++
       if(this.counter>=2) {

@@ -109,7 +109,7 @@ export class CheckoutCartComponent implements OnInit {
   
   getCartItems(){
     this.total_price=0;
-    this.cart.cartShow().pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
+    this.cart.cartShow(this.session_id).pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
      console.log("checkout cartShow",items)
       if(items!=null){
          
@@ -135,7 +135,11 @@ export class CheckoutCartComponent implements OnInit {
         this.code=sessionStorage.getItem('promo_code') 
         this.checkPromoCode()
        }
-     })
+     },(err:any)=>{ 
+      this.cart_items=[]
+      localStorage.removeItem('session_id')
+      this.toastr.error('error',err.error.errors[0])
+     }) 
 
     
   }
@@ -163,7 +167,7 @@ export class CheckoutCartComponent implements OnInit {
      let form:any = {
       cart_item_id:item_id,
       quantity:item_quantity,
-      // session_id:this.session_id||null
+      //session_id:this.session_id||null
      }
 
      this.cart.cartUpdate(form).subscribe((res:any)=>{

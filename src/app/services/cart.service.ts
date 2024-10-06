@@ -15,6 +15,10 @@ export class CartService {
     private giftsRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
     public getRefreshGift(): Observable<any> { return this.giftsRefresh.asObservable()}  //recieve
     public setRefreshGift(value: any):void { this.giftsRefresh.next(value)} //send
+
+    private deleteCartItemRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
+    public getCartDeleteItem(): Observable<any> { return this.deleteCartItemRefresh.asObservable()}  //recieve
+    public setCartDeleteItem(value: any):void { this.deleteCartItemRefresh.next(value)} //send
  
   addItemToCart(form:any){
     const formData:any = new FormData()
@@ -41,8 +45,16 @@ export class CartService {
     return this.http.post(`${environment.endpoint}/client/wishlist/toggle`,formData)
   }
 
-  cartShow() {
-    return this.http.post(`${environment.endpoint}/cart/show`,null)
+  cartShow(session_id:any) {
+    if(session_id){
+      const formData:any = new FormData()
+      formData.append('session_id',session_id)
+      return this.http.post(`${environment.endpoint}/cart/show`,formData )
+    }else {
+      return this.http.post(`${environment.endpoint}/cart/show`,null )
+    }
+     
+    
   }
    
   cartUpdate(form:any) {

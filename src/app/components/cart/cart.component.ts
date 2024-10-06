@@ -4,6 +4,7 @@ import { CartService } from '../../services/cart.service';
 import { map } from 'rxjs';
 import { ActivatedRoute, Router, RouterModule  } from '@angular/router';
 import { OrdersService } from '../../services/orders.service';
+import { ToastrService } from 'ngx-toastr';
  
 @Component({
   selector: 'cart',
@@ -26,7 +27,7 @@ export class CartComponent implements OnInit {
   public discount:number=0 ;
   public quantity:number=0
   public route_id:any;
-  constructor(private cart:CartService , private router:Router ,private route :ActivatedRoute, private service:OrdersService){
+  constructor(private cart:CartService , private router:Router ,private route :ActivatedRoute, private service:OrdersService , private toastr:ToastrService){
     const urlTree = this.router.parseUrl(this.router.url);
     const segmentGroup = urlTree.root.children['primary'];  
     if (segmentGroup) {
@@ -63,7 +64,7 @@ export class CartComponent implements OnInit {
   }
 
   getCartItems(){
-    this.cart.cartShow().pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
+    this.cart.cartShow(this.session_id).pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
       if(items!=null){
           this.cart_items=items['cart_items']
           // console.log("cart_items",this.cart_items)
@@ -91,6 +92,10 @@ export class CartComponent implements OnInit {
         this.getDiscountValue(this.code)
       }
       
+     },(err:any)=>{
+      this.cart_items=[]
+      localStorage.removeItem('session_id')
+      this.toastr.error('error',err.error.errors[0])
      })
   }
 
@@ -140,7 +145,7 @@ export class CartComponent implements OnInit {
      let form:any = {
       cart_item_id:item_id,
       quantity:item_quantity,
-      // session_id:this.session_id||null
+      //session_id:this.session_id||null
      }
     this.quantity=item_quantity;
 
@@ -189,11 +194,20 @@ export class CartComponent implements OnInit {
     }) 
   }
 
-  deleteItem(id:any){
-    this.cart.cartDelete(id).subscribe((res:any)=>{
+  deleteItem(cart_item_id:any ,item:any){
+    this.cart.cartDelete(cart_item_id).subscribe((res:any)=>{
       // console.log("deleteItem",res)
       this.subtotal_price=0
-      this.getCartItems();
+      this.getCartItems(); 
+      this.cart.setCartDeleteItem([true,item]) 
+      // this.router.navigate([], { 
+      //   relativeTo: this.route, 
+      //   // queryParams: { quantity: this.quantity},
+      //   queryParamsHandling: 'merge'
+      // }); 
+      // this.router.routeReuseStrategy.shouldReuseRoute = function () {
+      //   return false;
+      // };
     },(err:any)=>{
 
     })

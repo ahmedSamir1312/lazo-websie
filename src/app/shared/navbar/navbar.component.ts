@@ -35,6 +35,7 @@ export class NavbarComponent implements OnInit {
   constructor(private auth:AuthService ,private cart:CartService , public service:PublicService,private router:Router) { 
     this.auth.currentUser.subscribe((currentUserSubject:any) => {
       this.user = currentUserSubject ; 
+     // console.log("userrrr",this.user)
     })
     
   }
@@ -52,7 +53,6 @@ export class NavbarComponent implements OnInit {
   }
 
   goHome() {
-    
     if(this.router.url!='/') {
        this.router.navigate(['/'])
     } 
@@ -69,6 +69,7 @@ export class NavbarComponent implements OnInit {
     localStorage.removeItem("current_admin") ;
     localStorage.removeItem("token") ;
     this.cart.setRefreshList(null)
+    this.auth.logout();
     // this.auth.currentUserSubject.next(null);
     if(this.router.url!='/') {
       this.router.navigate(['/'])
