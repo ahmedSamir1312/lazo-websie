@@ -11,6 +11,7 @@ import { FilterService } from '../../../services/filter.service';
 import { ReadMoreDescriptionComponent } from '../../../shared/read-more-description/read-more-description.component';
 import { filter} from 'rxjs';
 import { UrlService } from '../../../services/url.service';
+import { DetailsService } from '../../../services/details.service';
 
 @Component({
   selector: 'app-product-details',
@@ -23,6 +24,7 @@ import { UrlService } from '../../../services/url.service';
 export class ProductDetailsComponent implements OnInit {
  public details:any;
  public feedBack:any ;
+ public id:any= this.route.snapshot.params['id']
  public type:any= this.route.snapshot.params['type']
  public related_data:any=[]
  public category_ids:any=[];
@@ -73,16 +75,40 @@ export class ProductDetailsComponent implements OnInit {
   } 
   }
   
-  constructor(private route:ActivatedRoute , private router:Router , private filter_service:FilterService,  private urlService:UrlService,private viewPortScroller:ViewportScroller  ){ 
+  constructor(private route:ActivatedRoute , private details_service:DetailsService, private router:Router , private filter_service:FilterService,  private urlService:UrlService,private viewPortScroller:ViewportScroller  ){ 
     this.router.events.pipe(filter((event:any) => event instanceof NavigationEnd)).subscribe((event:NavigationEnd) => {
       this.previousUrl = this.currentUrl;
       this.currentUrl = event.url;
       this.urlService.setPreviousUrl(this.previousUrl);
-      
     });
  
+    // switch(this.type) {
+    //   case 'product': {
+    //     this.details_service.productDetails(this.id).subscribe((res:any)=>{
+    //       console.log("details",res?.data)
+    //       this.details=res?.data 
+    //     })
+    //    break ;
+    //   }
+    //   case 'service': {
+    //     this.details_service.serviceDetails(this.id).subscribe((res:any)=>{
+    //       this.details=res?.data 
+    //     })
+    //    break ;
+    //   }
+    // }
+
+   
+    // if(this.details?.categories) {  
+    //   this.category_ids =this.details?.categories.map((category:any)=>{
+    //       return category?.id
+    //   })   
+    //   this.relatedProducts({categories_ids:this.category_ids , form_web:1 , type:this.type=='product'?'products':'services'})
+    //}
+      
+
    this.route.data.subscribe((res:any)=>{ 
-      this.details= res?.data?.a?.data;
+       this.details= res?.data?.a?.data;
       this.feedBack=res?.data?.b?.data;
       console.log("details",this.details)
       if(this.details?.categories) {  
@@ -93,6 +119,11 @@ export class ProductDetailsComponent implements OnInit {
       }
    })
  
+  }
+
+
+  isEmptyObject(obj:any) {
+    return (obj && (Object.keys(obj).length!= 0));
   }
 
   ngOnInit(): void {

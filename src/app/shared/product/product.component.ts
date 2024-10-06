@@ -73,7 +73,6 @@ export class ProductComponent implements OnInit {
   }
  
   prepareCartItem(id:any){
-    
    let form:any ;
    let session:any =localStorage.getItem('session_id');
  
@@ -108,6 +107,7 @@ export class ProductComponent implements OnInit {
         if(res?.data?.session_id){
           localStorage.setItem("session_id",res?.data?.session_id) 
         }
+        this.items.in_cart= true//res?.data?.in_cart
         this.toastr.success(res?.message ,'success');
       }
       else {

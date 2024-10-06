@@ -45,39 +45,30 @@ export class VerticalGalleryComponent  implements OnInit{
   startPosition: number = 0;
   productImages:any=[]
   addedToCart:boolean=false;
-
-  public cart_item_id:any;
-  public quantity:any;
   cart_data:any;
 
-  constructor(private router:Router,private route:ActivatedRoute , private cart:CartService , private toastr:ToastrService ,private service:DetailsService ,public modalService: BsModalService ) {
-  
+  cart_item_id:any;
+  cart_item_quantity:any;
+ constructor(private router:Router,private route:ActivatedRoute , private cart:CartService , private toastr:ToastrService ,private service:DetailsService ,public modalService: BsModalService ) {
     this.cart.getRefreshList().subscribe((res:any)=>{
-      // if(res && res!=true ){ // typeof(res)!='boolean'
-        this.list_form=res;
-      // }
+      this.list_form=res;
     })
-
-    this.route.queryParams.subscribe((params:any) => {  
-      console.log("params",params)
-     if(Object.keys(params).length!=0) {
-      this.cart_item_id=params?.id
-      this.quantity=params?.quantity
-    }else {
-      this.router.navigate([`/${this.type}`,this.id])
-    }
-    })
-    // this.cart_data=JSON.parse(sessionStorage.getItem('edit_cart') || '{}')   
-    // if(Object.keys(this.cart_data).length!=0) {
-    //   this.cart_item_id=this.cart_data?.id
-    //   this.quantity=this.cart_data?.quantity
-    // }
   }
 
   ngOnInit(): void {
     this.productImages=this.data?.images;
     this.addedWishlist=this.data?.wishlist;
     this.addedToCart=this.data?.in_cart; 
+    this.cart_item_id=this.data?.cart_item_id ;
+    
+    this.route.queryParams.subscribe((params:any) => { 
+      if( Object.keys(params).length!=0){
+       this.cart_item_quantity =params.quantity  
+      }
+      else {
+        this.cart_item_quantity=this.data?.cart_item_quantity
+      }
+    })
   }
   
   changeimage(image: any){
@@ -87,29 +78,26 @@ export class VerticalGalleryComponent  implements OnInit{
   isDragging(e:any){
     this.startPosition = e.data.startPosition
   }
-
+  
   prepareCartItem(){
-    let form:any ;
-    let session:any =localStorage.getItem('session_id');
+  let form:any ;
+  let session:any =localStorage.getItem('session_id');
   if(this.addedToCart) {
-    this.cart.setRefreshEditList(true)  // toggle cart after click edit button
-    //update cart 
     switch(this.type) {
       case 'product': {
         form= {
           ...this.list_form,
-          cart_item_id: this.cart_item_id,
-          quantity:this.quantity,
+          cart_item_id: this.cart_item_id ,
+          quantity: this.cart_item_quantity  
         }
         this.updateItem(form)
         break ;
       }
-      
       case 'service':{
         form= {
           ...this.list_form,
-          cart_item_id: this.cart_item_id,
-          quantity:this.quantity,
+          cart_item_id: this.cart_item_id ,
+          quantity: this.cart_item_quantity  
         }
         this.updateItem(form)
         break ;
@@ -141,14 +129,12 @@ export class VerticalGalleryComponent  implements OnInit{
       }
     }
   }
-  
   console.log("form",form)
-   
   }
   
   addItem(form:any) {
     this.cart.addItemToCart(form).subscribe((res:any)=>{
-      console.log(res)
+      console.log("addItem",res)
       if(res?.status) {
         // this.cart.setRefreshList(null) // Entered edit mode
         this.addedToCart=true; // Entered edit mode
@@ -156,7 +142,26 @@ export class VerticalGalleryComponent  implements OnInit{
           localStorage.setItem("session_id",res?.data?.session_id) 
         }
         this.toastr.success(res?.message ,'success');
-       
+
+        res?.data?.cart_items.forEach((item:any) => { 
+          switch(this.type) {
+           case 'product': {
+            if(item.product_id==this.id) {
+              this.cart_item_id=item?.product?.cart_item_id ;
+              this.cart_item_quantity=item?.product?.cart_item_quantity
+            }
+            break ;
+           }
+           case 'service': {
+            if(item.service_id==this.id) {
+              this.cart_item_id=item?.service?.cart_item_id ;
+              this.cart_item_quantity=item?.service?.cart_item_quantity
+            }
+            break ;
+           }
+          }
+          
+        });
       }
       else {
         this.toastr.error(res?.errors[0],'error');
@@ -168,8 +173,8 @@ export class VerticalGalleryComponent  implements OnInit{
 
   updateItem(form:any) {
     this.cart.cartUpdate(form).subscribe((res:any)=>{
-      console.log(res)
-     if(res?.status) {
+      console.log("cartUpdate",res)
+      if(res?.status) {
         this.cart.setRefreshList(null) //   edit mode
         this.addedToCart=true; //   edit mode
       if(res?.data?.session_id){

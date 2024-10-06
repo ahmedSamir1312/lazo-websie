@@ -24,31 +24,22 @@ export class AppLayoutComponent implements OnInit{
       top:  0,
       behavior: 'smooth',
     }) ;
-    
-    this.cart.getRefreshEditList().subscribe((res:any)=>{ // toggle cart after click edit button
-      if(res){
-        document.body.style.overflowY = 'hidden';
-        this.cartHide=true;
-      }
-      else{
-        document.body.style.overflowY = 'auto';
-        this.cartHide=false;
-      }
-    })
   }
 
   ngOnInit(): void {
+  
   }
   
   cartMenuToggle(event:any){
+   
     if(event) {
       document.body.style.overflowY = 'hidden';
       this.cartHide=true;
     }else {
-      this.cartHide=false;
       document.body.style.overflowY = 'auto';
-      this.router.navigateByUrl(this.router.url, {replaceUrl: true}).then(() =>
-      this.router.navigate([this.router.url]));
+      this.cartHide=false;
+      // this.router.navigateByUrl(this.router.url, {replaceUrl: true}).then(() =>
+      // this.router.navigate([this.router.url]));
     }
   }
 

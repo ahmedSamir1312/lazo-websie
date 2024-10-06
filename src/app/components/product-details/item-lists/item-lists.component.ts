@@ -30,7 +30,7 @@ export class ItemListsComponent implements OnInit {
   ngOnInit(): void {
     this.detail_lists=this.data?.data ;
     this.item_in_cart=this.data?.in_cart ;
-     
+ 
     if( this.detail_lists && this.detail_lists.length != 0 ) {    
       for(let i=0 ; i<this.detail_lists.length ; i++) {
         this.addList();

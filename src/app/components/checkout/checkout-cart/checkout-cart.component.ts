@@ -141,8 +141,7 @@ export class CheckoutCartComponent implements OnInit {
   }
 
   editItem(item_id:any,cart_item_id:any ,quantity:any ,type:any) {
-    this.router.navigate([`/${type}`,item_id],{queryParams: {id: cart_item_id ,quantity:quantity}}) //, {queryParams: {id: cart_item_id ,quantity:quantity}}
-    sessionStorage.setItem('edit_cart',JSON.stringify({id: cart_item_id ,quantity:quantity}))
+    this.router.navigate([`/${type}`,item_id],{queryParams: {quantity:quantity}})  
     this.router.routeReuseStrategy.shouldReuseRoute = function () {
       return false;
     };

@@ -16,6 +16,7 @@ export class CartComponent implements OnInit {
   hide:boolean=false ;
   @Output()cartEvent = new EventEmitter<boolean>();
   cart_items:any=[];
+ 
   session_id:any=null;
   public shipping_fee:number=0 ;
   public subtotal_price:number=0;
@@ -23,9 +24,16 @@ export class CartComponent implements OnInit {
   public shipping:number=0 ;
   public code:any ;
   public discount:number=0 ;
- 
+  public quantity:number=0
+  public route_id:any;
   constructor(private cart:CartService , private router:Router ,private route :ActivatedRoute, private service:OrdersService){
-   
+    const urlTree = this.router.parseUrl(this.router.url);
+    const segmentGroup = urlTree.root.children['primary'];  
+    if (segmentGroup) {
+      const segments = segmentGroup.segments;
+      this.route_id = segments[1]?.path;   
+    }
+  
     if(localStorage.getItem('session_id')){
       this.session_id=localStorage.getItem('session_id')
     }
@@ -38,9 +46,10 @@ export class CartComponent implements OnInit {
   ngOnInit(): void {
    this.getCartItems();
   }
-
+ 
   cartMenuToggle(status:any) {
-   this.cartEvent.emit(status);
+    this.hide=status
+    this.cartEvent.emit(status);
   }
 
   goCheckout(){
@@ -57,9 +66,9 @@ export class CartComponent implements OnInit {
     this.cart.cartShow().pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
       if(items!=null){
           this.cart_items=items['cart_items']
-          console.log("cart_items",this.cart_items)
+          // console.log("cart_items",this.cart_items)
           this.cart_items.forEach((cart:any) => {
-           
+          this.quantity=cart?.quantity
           this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity))  ; 
           this.subtotal_price=Number((this.subtotal_price).toFixed(3))
 
@@ -78,7 +87,7 @@ export class CartComponent implements OnInit {
       }
 
       if(this.code){
-        console.log("getCartItems",this.subtotal_price,this.shipping_fee)
+        // console.log("getCartItems",this.subtotal_price,this.shipping_fee)
         this.getDiscountValue(this.code)
       }
       
@@ -102,19 +111,20 @@ export class CartComponent implements OnInit {
     
   }
 
-  editItem(item_id:any,cart_item_id:any ,quantity:any ,type:any) {
-    this.router.navigate([`/${type}`,item_id],{queryParams: {id: cart_item_id ,quantity:quantity}}) //, {queryParams: {id: cart_item_id ,quantity:quantity}}
+  editItem(item_id:any ,quantity:any,type:any) {
+    this.quantity=quantity
+    this.router.navigate([`/${type}`,item_id], {queryParams: { 'quantity': this.quantity} }).then(()=>{
+     this.cartMenuToggle(false)
+    }).then(()=>{
+      document.body.style.overflowY = 'auto';
+    }) 
     this.router.routeReuseStrategy.shouldReuseRoute = function () {
       return false;
     };
-    // sessionStorage.setItem('edit_cart',JSON.stringify({id: cart_item_id ,quantity:quantity}))
-    if(this.router.url.split('?')[0]==`/${type}/${item_id}`) {
-      this.cart.setRefreshEditList(false)
-    }
   
   }
 
-  updateItem(item_id:any ,item_quantity:any,btn_type:any) {
+  updateItem(item_id:any ,id:any,type:any,item_quantity:any,btn_type:any) {
     this.subtotal_price=0;
     item_quantity = +item_quantity
        
@@ -132,12 +142,13 @@ export class CartComponent implements OnInit {
       quantity:item_quantity,
       // session_id:this.session_id||null
      }
+    this.quantity=item_quantity;
 
     this.cart.cartUpdate(form).subscribe((res:any)=>{
       this.cart_items=res?.data['cart_items'];
       if (res?.status) {
         this.cart_items.forEach((cart:any) => {
-      
+       
           this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity))  ; 
           this.subtotal_price=Number((this.subtotal_price).toFixed(3))
 
@@ -147,12 +158,35 @@ export class CartComponent implements OnInit {
           else {
             this.shipping_fee=30 ;
           }
-          this.total_price=this.subtotal_price + this.shipping_fee + this.discount ;
+
+        this.total_price=this.subtotal_price + this.shipping_fee + this.discount ;
+        this.cartMenuToggle(true) // to prevent closing cart in case of update quantity in url 
+        switch(type){ // to update quantity for specific 
+          case 'product':{
+            if(id==this.route_id){
+              this.router.navigate([], { 
+                relativeTo: this.route, 
+                queryParams: { quantity: this.quantity},
+                queryParamsHandling: 'merge'
+              }); 
+            }
+            break;
+          }
+          case 'service':{
+            if(id==this.route_id){
+              this.router.navigate([], { 
+                relativeTo: this.route, 
+                queryParams: { quantity: this.quantity},
+                queryParamsHandling: 'merge'
+              }); 
+            }
+            break;
+          }
+        }
+           
         });
       }
-    })
-
-    
+    }) 
   }
 
   deleteItem(id:any){
