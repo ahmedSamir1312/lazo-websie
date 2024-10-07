@@ -271,7 +271,7 @@ export class FilterPageComponent  implements OnInit {
 
    },(err:any)=>{
     this.showList=false;
-    this.toastr.error(err.error.errors[0] , 'error', { timeOut: 2000,positionClass: 'toast-bottom-right'});
+    this.toastr.error(err.error.errors[0] , 'Error', { timeOut: 2000,positionClass: 'toast-bottom-right'});
    }) 
   }
 
@@ -283,7 +283,7 @@ export class FilterPageComponent  implements OnInit {
     this.showList=false;
       if(res?.status) { 
 
-       // this.toastr.success( res?.message , 'sucess', { timeOut: 2000,positionClass: 'toast-bottom-right'});
+       // this.toastr.success( res?.message , 'Sucess', { timeOut: 2000,positionClass: 'toast-bottom-right'});
 
         switch(form?.type) {
           case 'products': {
@@ -314,7 +314,7 @@ export class FilterPageComponent  implements OnInit {
     },
     (err:any)=>{
       this.showList=false;
-      this.toastr.error(err.error.errors[0] , 'error', { timeOut: 2000,positionClass: 'toast-bottom-right'});
+      this.toastr.error(err.error.errors[0] , 'Error', { timeOut: 2000,positionClass: 'toast-bottom-right'});
     })
   }
  

@@ -105,15 +105,15 @@ export class ProfileComponent implements OnInit{
           })  
         }
       
-        this.toastr.success(res?.message ,'success');
+        this.toastr.success(res?.message ,'Success');
         stepper.next();
         // this.router.navigate(['/profile'])
       }
       else {
-        this.toastr.error(res?.errors[0],'error');
+        this.toastr.error(res?.errors[0],'Error');
       }
     },(err:any)=>{
-      this.toastr.error(err?.error?.errors[0],'error'); 
+      this.toastr.error(err?.error?.errors[0],'Error'); 
     })
   }
  
@@ -147,19 +147,19 @@ export class ProfileComponent implements OnInit{
       //console.log("success" ,res)
       if(res.status&&res?.is_exist){
         // this.updateProfilePhone();
-       this.toastr.success(res.message ,'success');
+       this.toastr.success(res.message ,'Success');
       }
       else {
        if(res?.errors) { 
-          this.toastr.error(res?.errors[0],'error');
+          this.toastr.error(res?.errors[0],'Error');
         }else {
-          this.toastr.error(res?.message,'error');
+          this.toastr.error(res?.message,'Error');
         }
        
       }
     },
     (err:any)=>{
-      this.toastr.error(err.error.errors[0],'error')
+      this.toastr.error(err.error.errors[0],'Error')
     })
 
   }

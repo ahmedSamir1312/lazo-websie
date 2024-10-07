@@ -83,23 +83,23 @@ export class SignupComponent implements OnInit {
        this.images.push(this.environment+res['data'][0])
         //this.spinner.hide();
         if(res.status==true) {
-          this.toastr.success(res.message ,'success');
+          this.toastr.success(res.message ,'Success');
           this.form.patchValue({
             image:res['data'][0]
           })
         }
         else {
         //  this.spinner.hide();
-          this.toastr.error(res?.errors[0],'error');
+          this.toastr.error(res?.errors[0],'Error');
         }
       },
       (err:any)=>{
       //  this.spinner.hide();
-        this.toastr.error(err.error.errors[0],'error')
+        this.toastr.error(err.error.errors[0],'Error')
       })
     } 
     else {
-      this.toastr.error("Image size must be less than 600KB" ,'error');
+      this.toastr.error("Image size must be less than 600KB" ,'Error');
     }
   }
  
@@ -175,16 +175,16 @@ export class SignupComponent implements OnInit {
     this.service.sendOtp(send_form).subscribe((res:any)=>{
      // console.log("success" ,res)
       if(res.status==true){
-        this.toastr.success(res.message ,'success');
+        this.toastr.success(res.message ,'Success');
         this.router.navigate(['/auth','signup',this.form.value.phone]) 
         sessionStorage.setItem('signup_form',JSON.stringify(this.form.value))
       }
       else {
-        this.toastr.error(res?.errors[0],'error');
+        this.toastr.error(res?.errors[0],'Error');
       }
     },
     (err:any)=>{
-      this.toastr.error(err.error.errors[0],'error')
+      this.toastr.error(err.error.errors[0],'Error')
     })
 
   }

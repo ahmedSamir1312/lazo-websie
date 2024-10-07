@@ -138,7 +138,7 @@ export class CheckoutCartComponent implements OnInit {
      },(err:any)=>{ 
       this.cart_items=[]
       localStorage.removeItem('session_id')
-      this.toastr.error('error',err.error.errors[0])
+      this.toastr.error(err.error.errors[0],'Error')
      }) 
 
     
@@ -190,7 +190,7 @@ export class CheckoutCartComponent implements OnInit {
  
   goNextStep(){
    if(!this.isEmptyObject(this.gift_item)){
-    this.toastr.error('error','You have to choose gift box')
+    this.toastr.error('You have to choose gift box','Error')
    }
    else {
      if(this.code && this.submitted && !this.codeError) {
@@ -265,7 +265,7 @@ export class CheckoutCartComponent implements OnInit {
       
       },(err:any)=>{
         this.codeError=true;
-        this.toastr.error('error',err?.error?.errors[0])
+        this.toastr.error(err?.error?.errors[0],'Error')
       })
     }
   }

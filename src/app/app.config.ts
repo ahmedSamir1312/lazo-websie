@@ -19,6 +19,7 @@ import { ProfileService } from './services/profile.service';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { UrlService } from './services/url.service';
 import { OrdersService } from './services/orders.service';
+import { errorInterceptor } from './helpers/error.interceptor';
  
 const icons = {
   ChevronRight,
@@ -27,7 +28,7 @@ const icons = {
 export const appConfig: ApplicationConfig = {
    providers: [ importProvidersFrom(HttpClientModule),provideRouter(routes), provideClientHydration(), provideAnimationsAsync()   // required animations module
     , importProvidersFrom(FeatherModule.pick(icons)) ,UrlService , PublicService , FilterService , DetailsService ,AuthService ,CartService ,OrdersService,ProfileService,  provideAnimations(),provideToastr() ,
-    provideHttpClient(withInterceptors([jwtInterceptor])) , provideRouter(routes, withComponentInputBinding()),BsModalService
+    provideHttpClient(withInterceptors([jwtInterceptor ,errorInterceptor])) , provideRouter(routes, withComponentInputBinding()),BsModalService
     ] 
 };
    

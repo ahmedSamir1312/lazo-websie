@@ -20,17 +20,13 @@ import { UnauthWishlistComponent } from '../unauth-wishlist/unauth-wishlist.comp
 })
  
 export class ProductComponent implements OnInit {
-  
   public modalRef?: BsModalRef; 
-
   @Input('data') data:any;
   isMobile:boolean=false ;
- 
   items:any=[];
   type:any=''; 
   sent_type:any ;
   constructor(private observer:BreakpointObserver , public router:Router , private cart:CartService  ,public modalService: BsModalService, public service:PublicService, private toastr:ToastrService) {
-  
     this.observer.observe(['(max-width:500px)']).subscribe((screenSizes: any) => {  
       if (screenSizes.matches) {
         this.isMobile = true;
@@ -38,9 +34,8 @@ export class ProductComponent implements OnInit {
         this.isMobile = false;
       }
     })
- 
- 
   } 
+
   isHovered = true;
   ngOnInit(): void {
     this.type=this.data.type;
@@ -64,7 +59,7 @@ export class ProductComponent implements OnInit {
     this.cart.getCartDeleteItem().subscribe((res:any)=>{
       if(res[0]==true && this.items?.id==res[1]) {
         this.items.in_cart=false;
-        console.log("getCartDeleteItem",res ,"asdsadsadsd",this.data?.values)
+        // console.log("getCartDeleteItem",res ,"asdsadsadsd",this.data?.values)
       }
     })
   }
@@ -105,13 +100,13 @@ export class ProductComponent implements OnInit {
           localStorage.setItem("session_id",res?.data?.session_id) 
         }
         this.items.in_cart= true//res?.data?.in_cart
-        this.toastr.success(res?.message ,'success');
+        this.toastr.success(res?.message ,'Success');
       }
       else {
-        this.toastr.error(res?.errors[0],'error');
+        this.toastr.error(res?.errors[0],'Error');
       }
     },(err:any)=>{
-      this.toastr.error(err?.error?.errors[0],'error');
+      this.toastr.error(err?.error?.errors[0],'Error');
     })
   }
   
@@ -124,11 +119,11 @@ export class ProductComponent implements OnInit {
      
       }
       else {
-        this.toastr.error(res?.errors[0],'error');
+        this.toastr.error(res?.errors[0],'Error');
       }
     },(err:any)=>{
       if(err?.error?.errors) {
-        this.toastr.error(err?.error?.errors[0],'error'); 
+        this.toastr.error(err?.error?.errors[0],'Error'); 
       }
       else {
         if(err?.error?.message=="Unauthenticated.") {

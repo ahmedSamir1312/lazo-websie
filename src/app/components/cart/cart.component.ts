@@ -95,7 +95,7 @@ export class CartComponent implements OnInit {
      },(err:any)=>{
       this.cart_items=[]
       localStorage.removeItem('session_id')
-      this.toastr.error('error',err.error.errors[0])
+      this.toastr.error(err.error.errors[0],'Error')
      })
   }
 
@@ -111,7 +111,7 @@ export class CartComponent implements OnInit {
       this.total_price=this.subtotal_price + this.shipping_fee + this.discount ;
     },(err:any)=>{
       this.discount=0;
-      // this.toastr.error('error',err?.error?.errors[0])
+      // this.toastr.error('Error',err?.error?.errors[0])
     })
     
   }

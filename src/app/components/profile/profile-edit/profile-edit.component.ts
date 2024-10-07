@@ -49,14 +49,14 @@ export class ProfileEditComponent implements OnInit{
   saveProfile() {
     this.service.editProfile(this.form.value).subscribe((res:any)=>{
       if(res?.status) {
-        this.toastr.success(res?.message ,'success');
+        this.toastr.success(res?.message ,'Success');
         this.router.navigate(['/profile'])
       }
       else {
-        this.toastr.error(res?.errors[0],'error');
+        this.toastr.error(res?.errors[0],'Error');
       }
     },(err:any)=>{
-      this.toastr.error(err?.error?.errors[0],'error'); 
+      this.toastr.error(err?.error?.errors[0],'Error'); 
     })
   }
 
@@ -105,21 +105,21 @@ export class ProfileEditComponent implements OnInit{
       this.public_service.uploadFiles(this.uploded_img).subscribe((res:any)=>{
      
         if(res.status==true) {
-          this.toastr.success(res.message ,'success');
+          this.toastr.success(res.message ,'Success');
           this.form.patchValue({
             image:res['data'][0]
           })
         }
         else {
-          this.toastr.error(res?.errors[0],'error');
+          this.toastr.error(res?.errors[0],'Error');
         }
       },
       (err:any)=>{
       
-        this.toastr.error(err.error.errors[0],'error')
+        this.toastr.error(err.error.errors[0],'Error')
       })
     } else {
-      this.toastr.error("Image size must be less than 600KB" ,'error');
+      this.toastr.error("Image size must be less than 600KB" ,'Error');
     }
   }
  

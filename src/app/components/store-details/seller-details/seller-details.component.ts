@@ -11,7 +11,6 @@ import { SearchByNamePipe } from '../../../pipes/search-by-name.pipe';
 import { RatingReviewComponent } from '../../product-details/rating-review/rating-review.component';
 import { ReadMoreDescriptionComponent } from '../../../shared/read-more-description/read-more-description.component';
  
-
 @Component({
   selector: 'app-seller-details',
   standalone: true,
@@ -32,6 +31,7 @@ export class SellerDetailsComponent implements OnInit {
   public feedBack:any ;
   searchText:any ;
   searchArr:any=[]
+  
  
   constructor(private route:ActivatedRoute , private router:Router , private formbuilder:FormBuilder) {
      

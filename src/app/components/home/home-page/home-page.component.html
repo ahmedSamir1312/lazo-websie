@@ -76,7 +76,10 @@
         <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'best_products' }"> See All </a> </div>
     </div>
     <div class="product_carousel"> 
-        <owl-carousel-o [options]="ProductOptions">
+        <button class="owl-prev" [class.disabled]="disablePrev" (click)="triggerPrev()">
+           <img src="https://d1ycj7j4cqq4r8.cloudfront.net/20bd4ea61b53e89f4d8c6531d59f19ab.svg"/>    
+        </button>
+        <owl-carousel-o [options]="ProductOptions" #owlElement (translated)="checkCarousel($event)">
             @for(product of product_arr ; track product) {
                 <ng-template carouselSlide>
                     <div class="card">
@@ -85,6 +88,12 @@
                 </ng-template> 
             }
         </owl-carousel-o>
+         
+        <button class="owl-next" [class.disabled]="disableNext" (click)="triggerNext()"> 
+            <img src="https://d1ycj7j4cqq4r8.cloudfront.net/bbb447994b253bea1bb81b002e3413b2.svg"/> 
+        </button>
+       
+
     </div>  
 </section>
 }

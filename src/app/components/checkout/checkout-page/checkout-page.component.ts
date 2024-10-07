@@ -294,9 +294,9 @@ export class CheckoutPageComponent implements OnInit {
           sessionStorage.removeItem('card')
           sessionStorage.removeItem('promo_code')
           // console.log("Order Made Successfuly")
-          this.toastr.success('success',res?.message)
+          this.toastr.success(res?.message,'Success')
         },(err:any)=>{
-          this.toastr.error('error',err.error.errors[0])
+          this.toastr.error(err.error.errors[0],'Error')
         })
        
       }

@@ -17,7 +17,6 @@ import { AuthService } from '../../../services/auth.service';
 export class LoginComponent implements OnInit {
   public submitted = false;
   form!:FormGroup;
-
   phone:any='';
   // session_id:any ;
   allow:boolean=false
@@ -125,20 +124,20 @@ export class LoginComponent implements OnInit {
     (res:any)=>{
       //console.log("success" ,res)
       if(res.status && res?.is_exist){
-        this.toastr.success(res.message ,'success');
+        this.toastr.success(res.message ,'Success');
         this.router.navigate(['/auth','login',this.form.value.phone]) 
       }
       else {
         if(res?.errors) {
-          this.toastr.error(res?.errors[0],'error');
+          this.toastr.error(res?.errors[0],'Error');
         }else {
-          this.toastr.error(res?.message,'error');
+          this.toastr.error(res?.message,'Error');
         }
        
       }
     },
     (err:any)=>{
-      this.toastr.error(err.error.errors[0],'error')
+      this.toastr.error(err.error.errors[0],'Error')
     })
 
   }

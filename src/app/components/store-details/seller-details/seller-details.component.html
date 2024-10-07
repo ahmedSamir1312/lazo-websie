@@ -23,11 +23,8 @@
         </div>
         <div class="col-12 mt-4"> 
             <h2 class="fw-bold"> About Store</h2>
-            <!-- <p> 
-                {{details?.bio}}
-            </p> -->
             @if(details?.bio) {  
-            <read-more-description [data]="details?.bio"></read-more-description>
+              <read-more-description [data]="details?.bio"></read-more-description>
             }
         </div>
     </div>

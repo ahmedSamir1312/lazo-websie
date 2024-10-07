@@ -141,7 +141,7 @@ export class VerticalGalleryComponent  implements OnInit{
         if(res?.data?.session_id){
           localStorage.setItem("session_id",res?.data?.session_id) 
         }
-        this.toastr.success(res?.message ,'success');
+        this.toastr.success(res?.message ,'Success');
 
         res?.data?.cart_items.forEach((item:any) => { 
           switch(this.type) {
@@ -164,10 +164,10 @@ export class VerticalGalleryComponent  implements OnInit{
         });
       }
       else {
-        this.toastr.error(res?.errors[0],'error');
+        this.toastr.error(res?.errors[0],'Error');
       }
      },(err:any)=>{
-      this.toastr.error(err?.error?.errors[0],'error');
+      this.toastr.error(err?.error?.errors[0],'Error');
     })
   }
 
@@ -180,21 +180,21 @@ export class VerticalGalleryComponent  implements OnInit{
       if(res?.data?.session_id){
           localStorage.setItem("session_id",res?.data?.session_id) 
         }
-        this.toastr.success(res?.message ,'success');
+        this.toastr.success(res?.message ,'Success');
        
       }
       else {
-        this.toastr.error(res?.errors[0],'error');
+        this.toastr.error(res?.errors[0],'Error');
       }
      },(err:any)=>{
-      this.toastr.error(err?.error?.errors[0],'error');
+      this.toastr.error(err?.error?.errors[0],'Error');
     })
   }
 
   addToWishList() {
     this.cart.addToWishList(this.type,this.id).subscribe((res:any)=>{
       if(res?.status) {
-        this.toastr.success(res?.message ,'success');
+        this.toastr.success(res?.message ,'Success');
          switch (this.type) {
           case 'product' : {
             this.service.productDetails(this.id).subscribe((res:any)=>{
@@ -211,13 +211,13 @@ export class VerticalGalleryComponent  implements OnInit{
         }
       }
       else {
-        this.toastr.error(res?.errors[0],'error');
+        this.toastr.error(res?.errors[0],'Error');
       }
     },(err:any)=>{
       if(err?.error?.errors) {
-        this.toastr.error(err?.error?.errors[0],'error'); 
+        this.toastr.error(err?.error?.errors[0],'Error'); 
       }else {
-        // this.toastr.error(err?.error?.message,'error'); 
+        // this.toastr.error(err?.error?.message,'Error'); 
         if(err?.error?.message=="Unauthenticated.") {
           this.modalRef = this.modalService.show(UnauthWishlistComponent, {class:'modal-md modal-dialog-centered'});
         } 

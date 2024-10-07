@@ -48,7 +48,7 @@ export class VerifyComponent implements OnInit  {
 
   onOtpChange(event:any){
     this.otp= event.join("").toString()
-    //console.log("onOtpChange",this.otp)
+    // console.log("onOtpChange", event)
   }
 
   sendCode(){
@@ -60,16 +60,16 @@ export class VerifyComponent implements OnInit  {
     this.service.sendOtp(send_form).subscribe((res:any)=>{
      // console.log("success" ,res)
       if(res.status==true){
-        this.toastr.success(res.message ,'success');
+        this.toastr.success(res.message ,'Success');
         this.zone.run(() => { this.timeRemaining  =timer(0, 500).pipe(map((n:any) =>  (75- n) * 1000 ) ,takeUntil( this.onDestroy ),takeWhile((n: number) => n >= 0 ) )  })  
       
       }
       else {
-        this.toastr.error(res?.errors[0],'error');
+        this.toastr.error(res?.errors[0],'Error');
       }
     },
     (err:any)=>{
-      this.toastr.error(err.error.errors[0],'error')
+      this.toastr.error(err.error.errors[0],'Error')
     })
   
   } 
@@ -100,11 +100,11 @@ export class VerifyComponent implements OnInit  {
          }
       }
       else {
-        this.toastr.error(res?.errors[0],'error');
+        this.toastr.error(res?.errors[0],'Error');
       }
     },
     (err:any)=>{
-      this.toastr.error(err?.error?.errors[0],'error')
+      this.toastr.error(err?.error?.errors[0],'Error')
     })
   }
 
@@ -118,18 +118,18 @@ export class VerifyComponent implements OnInit  {
 
     this.service.login(form).subscribe((res:any)=>{
       if(res?.status) {
-        this.toastr.success(res?.message ,'success');
+        this.toastr.success(res?.message ,'Success');
         localStorage.setItem("token",res?.data?.access_token) 
         // localStorage.setItem("current_admin",JSON.stringify(res?.data)) 
         localStorage.removeItem("session_id") 
         this.router.navigate(['/'])
       }
       else {
-        this.toastr.error(res?.errors[0],'error');
+        this.toastr.error(res?.errors[0],'Error');
       }
     },
     (err:any)=>{
-      this.toastr.error(err?.error?.errors[0],'error')
+      this.toastr.error(err?.error?.errors[0],'Error')
     })
  
   }

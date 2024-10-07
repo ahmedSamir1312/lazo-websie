@@ -97,5 +97,61 @@ a {
     border-top-left-radius: 5px;
     height:400px;
     @media (max-width:768px) {  height:300px;} 
-  }
+}
+ 
+// button.owl-prev , button.owl-next { 
+//     background: #FDE9EB;
+//     border : 1px solid #FDE9EB;
+//     border-radius: 50%;
+//     position: relative;
+//     z-index: 99;
+//     top: 166px;
+//     height: 22px;
+//     width: 22px;
+
+//     img {
+//         margin-bottom: 5px;
+//         filter: brightness(0) saturate(100%) invert(27%) sepia(29%) saturate(3572%) hue-rotate(334deg) brightness(106%) contrast(120%);
+//     }
+
+//     @media (max-width:600px) { 
+//        display: none;
+//     }
+
+// }
+
+// button.owl-prev {
+//   left: -25px;
+//   img {
+//     margin-left: -1px;
+//   } 
+// }
+
+// button.owl-next {
+//    top: -208px;
+//    right: -6px;
+//    float: right;
+//    @media (max-width:1024px) { 
+//         top: -210px;
+//         right: -25px; 
+//    } 
+//    @media (max-width:768px) { 
+//         top: -200px;
+//         right: -24px;
+//     }
+//   img {
+//     margin-left: 1px; 
+//   }
+// }
+
+// .owl-prev.disabled, .owl-next.disabled {
+//     opacity: 0.5;  
+//     pointer-events: none;  
+//     background-color: #ddd;
+//     img {
+//         filter: brightness(0) saturate(100%) invert(42%) sepia(4%) saturate(924%) hue-rotate(27deg) brightness(94%) contrast(90%);
+//     }
+// }
+
+
  

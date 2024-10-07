@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit,  ViewEncapsulation } from '@angular/core';
+import { Component, ElementRef, OnInit,  ViewChild,  ViewEncapsulation } from '@angular/core';
 import {  RouterModule } from '@angular/router';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { CategoryComponent } from '../category/category.component';
@@ -9,7 +9,6 @@ import { PublicService } from '../../../services/public.service';
 import { HttpClientModule } from '@angular/common/http';
  
 import { CommonModule } from '@angular/common';
-import { GridCategoryComponent } from '../grid-category/grid-category.component';
  
 @Component({
   selector: 'app-home-page',
@@ -29,7 +28,8 @@ export class HomePageComponent implements OnInit{
   ]
 
   customOptions: OwlOptions = {
-    loop: true,
+    loop: false,
+    rewind: true,
     mouseDrag: true,
     touchDrag: true,
     pullDrag: true,
@@ -53,7 +53,8 @@ export class HomePageComponent implements OnInit{
   }
  
   ProductOptions: OwlOptions = {
-    loop: true,
+    loop: false,
+    rewind: true,
     center:false,
     mouseDrag: true,
     touchDrag: true,
@@ -64,7 +65,7 @@ export class HomePageComponent implements OnInit{
     dots: false,
     autoHeight: true,
     autoWidth: true,
-    nav: true ,
+    nav: false ,
     responsive: {
       0: {
         items: 2
@@ -89,8 +90,10 @@ export class HomePageComponent implements OnInit{
 
   SellerOptions: OwlOptions = {
     // rtl:false,
-    loop: true,
+    loop: false,
+    rewind: true,
     center:false,
+    autoWidth: true,
     mouseDrag: true,
     touchDrag: true,
     pullDrag: true,
@@ -99,7 +102,6 @@ export class HomePageComponent implements OnInit{
     navText: [' ',' '],
     dots: false,
     autoHeight: true,
-    autoWidth: true,
     nav: false ,
     responsive: {
       0: {
@@ -128,7 +130,8 @@ export class HomePageComponent implements OnInit{
   public product_arr:any=[];
   public service_arr:any=[];
   
- 
+  disablePrev = true; // Initially disable the "Previous" button
+  disableNext = false;
   constructor(private public_service:PublicService  , public element:ElementRef ) { 
  
     window.scrollTo({
@@ -190,5 +193,34 @@ export class HomePageComponent implements OnInit{
   //    // console.log("homeTopRatedProviders",this.seller_arr)
   //   })
   // }
+
+  @ViewChild('owlElement', { static: false }) owlElement:any;
+  checkCarousel(event: any) {
+    const currentIndex = event.startPosition;
+    const totalItems = event.slides.length;
+
+    this.disablePrev = currentIndex === 0;
+ 
+    this.disableNext = currentIndex > totalItems - event.slides.length;
+   
+
+    // this.disablePrev = currentIndex === 0;
+    // this.disableNext = currentIndex >= totalItems - event.slides.length;
+   
+  }
+  // Method to trigger Previous slide
+   // This method will trigger the "next" navigation
+   triggerNext() {
+    if (this.owlElement) {
+      this.owlElement.next(); // Programmatically go to next slide
+    }
+  }
+
+  // This method will trigger the "previous" navigation
+  triggerPrev() {
+    if (this.owlElement) {
+      this.owlElement.prev(); // Programmatically go to previous slide
+    }
+  }
 }
 

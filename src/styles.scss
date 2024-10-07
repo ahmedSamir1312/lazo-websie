@@ -183,70 +183,119 @@ body {
 
     .owl-carousel.owl-drag .owl-item {
        height: auto !important;
+       max-width: 246px !important;
+       display: inline !important ;
     }
 
-    .owl-carousel .owl-item {
-
-    //  img {
-    //  height:135px;
-    // }
-
+    .owl-carousel .owl-item { // for star rating image 
       img[title="product"]  {
         width:auto !important ;
         display: inline !important ;
-        //  height: 135px;
       }
- 
-    }
+     }
   
-    .owl-nav {
-      display:block !important;
-      @media (max-width: 768px) {  display:none !important;  } 
+    // .owl-nav {
+    //   // display:block !important;
+    //   // @media (max-width: 768px) {  display:none !important;  } 
 
-      .owl-prev , .owl-next { 
-        @media (min-width: 992px) {   bottom: 120px !important;  } 
-        @media (min-width: 1024px) {   bottom: 125px !important;  } 
-        @media (min-width: 1440px) {   bottom: 135px !important;  } 
-        position: absolute;
-        bottom: 0px;
-        height: 22px;
-        width: 22px;
-        border-radius: 50%;
+    //   // .owl-prev , .owl-next { 
+    //   //   @media (min-width: 992px) {   bottom: 120px !important;  } 
+    //   //   @media (min-width: 1024px) {   bottom: 125px !important;  } 
+    //   //   @media (min-width: 1440px) {   bottom: 135px !important;  } 
+    //   //   position: absolute;
+    //   //   bottom: 0px;
+    //   //   height: 22px;
+    //   //   width: 22px;
+    //   //   border-radius: 50%;
       
-        img{
-          position: relative;
-          bottom:4px; 
-        }
+    //   //   img{
+    //   //     position: relative;
+    //   //     bottom:4px; 
+    //   //   }
 
-        &:active , &:hover {
-          background-color: #FDE9EB;
-          transition:background-color 0.2s ease-in-out;
-          img {
-            transition:filter 0.2s ease-in-out;
-            filter: brightness(0) saturate(100%) invert(13%) sepia(96%) saturate(3678%) hue-rotate(345deg) brightness(110%) contrast(89%);
-          }
-        }
-      }
+    //   //   &:active , &:hover {
+    //   //     background-color: #FDE9EB;
+    //   //     transition:background-color 0.2s ease-in-out;
+    //   //     img {
+    //   //       transition:filter 0.2s ease-in-out;
+    //   //       filter: brightness(0) saturate(100%) invert(13%) sepia(96%) saturate(3678%) hue-rotate(345deg) brightness(110%) contrast(89%);
+    //   //     }
+    //   //   }
+    //   // }
 
-      .owl-prev { 
-        left: -30px; 
-        img {
-          // bottom: 3px;
-          // right: 0px;
-          bottom: 4px;
-          right: 1px;
-        }
-      }
+    //   // .owl-prev { 
+    //   //   left: -30px; 
+    //   //   img {
+    //   //     // bottom: 3px;
+    //   //     // right: 0px;
+    //   //     bottom: 4px;
+    //   //     right: 1px;
+    //   //   }
+    //   // }
 
-      .owl-next {  
-        right: -30px; 
-        img{
-          left: 1px;
-          // top: -3px;
-          top: -5px;
-        }
+    //   // .owl-next {  
+    //   //   right: -30px; 
+    //   //   img{
+    //   //     left: 1px;
+    //   //     // top: -3px;
+    //   //     top: -5px;
+    //   //   }
+    //   // }
+
+    // }
+
+  button.owl-prev , button.owl-next { 
+      background: #FDE9EB;
+      border : 1px solid #FDE9EB;
+      border-radius: 50%;
+      position: relative;
+      z-index: 99;
+      top: 166px;
+      height: 22px;
+      width: 22px;
+  
+      img {
+          margin-bottom: 5px;
+          filter: brightness(0) saturate(100%) invert(27%) sepia(29%) saturate(3572%) hue-rotate(334deg) brightness(106%) contrast(120%);
       }
+  
+      @media (max-width:600px) { 
+         display: none;
+      }
+  
+  }
+  
+  button.owl-prev {
+    left: -25px;
+    img {
+      margin-left: -1px;
+    } 
+  }
+  
+  button.owl-next {
+    top: -182px;
+    right: -7px;
+     float: right;
+     @media (max-width:1024px) { 
+        top: -182px;
+        right: -25px; 
+     } 
+     @media (max-width:768px) { 
+        right: -26px;
+      }
+    img {
+      margin-left: 1px; 
     }
+  }
+  
+  .owl-prev.disabled, .owl-next.disabled {
+      opacity: 0.5;  
+      pointer-events: none;  
+      background-color: #ddd;
+      img {
+          filter: brightness(0) saturate(100%) invert(42%) sepia(4%) saturate(924%) hue-rotate(27deg) brightness(94%) contrast(90%);
+      }
+  }
 
   }
   

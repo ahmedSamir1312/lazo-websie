@@ -5,18 +5,5 @@
         }
     }
 }
-
-owl-carousel-o {
-    ::ng-deep{
-     .owl-stage{
-        display: inline-flex !important ;
-        width: auto !important;
-       
-       .owl-item{
-         width:204px !important;
-         @media (max-width: 768px) { width:180px !important } 
-       }
-     }
-    }
-}
+ 
  
