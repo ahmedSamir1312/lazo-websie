@@ -19,6 +19,10 @@ export class CartService {
     private deleteCartItemRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
     public getCartDeleteItem(): Observable<any> { return this.deleteCartItemRefresh.asObservable()}  //recieve
     public setCartDeleteItem(value: any):void { this.deleteCartItemRefresh.next(value)} //send
+
+    private deleteWishlistItemRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
+    public getWishlistDeleteItem(): Observable<any> { return this.deleteWishlistItemRefresh.asObservable()}  //recieve
+    public setWishlistDeleteItem(value: any):void { this.deleteWishlistItemRefresh.next(value)} //send
  
   addItemToCart(form:any){
     const formData:any = new FormData()
@@ -28,21 +32,6 @@ export class CartService {
       }
     }
     return this.http.post(`${environment.endpoint}/cart/create`,formData)
-  }
-
-  addToWishList(type:any,id:any){
-    const formData:any = new FormData()
-    switch (type) {
-      case 'product' : {
-        formData.append('product_id',id)
-        break; 
-      }
-      case 'service' : {
-        formData.append('service_id',id)
-        break; 
-      }
-    }
-    return this.http.post(`${environment.endpoint}/client/wishlist/toggle`,formData)
   }
 
   cartShow(session_id:any) {
@@ -76,4 +65,25 @@ export class CartService {
     formData.append('cart_item_id',cart_item_id)
     return this.http.post(`${environment.endpoint}/cart-item/delete`,formData)
   }
+  
+  wishlistShow(){
+    return this.http.get(`${environment.endpoint}/client/wishlist/show`)
+  }
+
+  addToWishList(type:any,id:any){
+    const formData:any = new FormData()
+    switch (type) {
+      case 'product' : {
+        formData.append('product_id',id)
+        break; 
+      }
+      case 'service' : {
+        formData.append('service_id',id)
+        break; 
+      }
+    }
+    return this.http.post(`${environment.endpoint}/client/wishlist/toggle`,formData)
+  }
+
+   
 }

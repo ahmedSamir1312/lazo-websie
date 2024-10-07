@@ -18,6 +18,7 @@ import { ProfileEditComponent } from './components/profile/profile-edit/profile-
 import { profileResolver } from './resolvers/profile.resolver';
 import { CheckoutPageComponent } from './components/checkout/checkout-page/checkout-page.component';
 import { checkoutResolver } from './resolvers/checkout.resolver';
+import { WishlistComponent } from './components/wishlist/wishlist.component';
  
  
 export const routes: Routes = [
@@ -41,6 +42,7 @@ export const routes: Routes = [
         { path:'profile', component: ProfileComponent ,resolve :{data:profileResolver}},
         { path:'profile-edit', component: ProfileEditComponent ,resolve :{data:profileResolver}},
         { path:'checkout', component: CheckoutPageComponent}, //, resolve:{data:checkoutResolver}
+        { path:'wishlist', component: WishlistComponent}, 
          
       ]
   }  

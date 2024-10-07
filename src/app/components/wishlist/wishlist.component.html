@@ -1,0 +1,73 @@
+<div class="container-fluid">  
+    <div class="row justify-content-end">
+        <div class="col-md-4 col-12">
+            <div class="form-group">
+                <input class="form-control" style="text-indent: 20px;" autocomplete="off" name="local_search" placeholder="Search {{statusLabel|titlecase}}" [(ngModel)]="searchInputValue" (keyup.enter)="localSearchValue(searchInputValue)">
+                <img class="icon" src="assets/icons/Search.svg" alt="search" style="position: relative; bottom: 36px;left: 8px;" (click)="localSearchValue(searchInputValue)"> 
+            </div>  
+        </div>
+    </div>
+    <div class="row justify-content-end">
+        <div class="tabs col-12">
+            <mat-tab-group (selectedTabChange)="resetShowItem($event)" [(selectedIndex)]="matTabGroup">  
+            <mat-tab label="Products">
+                <div class="container mb-5"> 
+                    <div class="row"> 
+                        @if(products.length!=0) {     
+                            @for(product of products ; track product){
+                                <div class="col-xl-2 col-lg-3 col-md-4 col-6 mt-5 mb-2">
+                                    <div class="card">
+                                        <app-product [data]="{type:'products',values:product}"></app-product>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        @else {
+                            <div class="row justify-content-center mt-5">
+                                <div class="col-12 align-self-center">
+                                    <div class="text-center">  
+                                        <img src="../../../assets/shared/no-wishlist.svg">
+                                        <h1 class="fw-bold"> No Product Found </h1>
+                                        <h3 class="text-secondary"> When you add any product to your Wishlist, it will appear here </h3>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </mat-tab>
+            <mat-tab label="Services">
+                <div class="container mb-5"> 
+                    <div class="row"> 
+                        @if(services.length!=0) {   
+                            @for(service of services ; track service){
+                                <div class="col-xl-2 col-lg-3 col-md-4 col-6 mt-5 mb-2">
+                                    <div class="card">
+                                        <app-product [data]="{type:'services',values:service}"> </app-product>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        @else {
+                            <div class="row justify-content-center mt-5">
+                                <div class="col-12 align-self-center">
+                                    <div class="text-center">  
+                                        <img src="../../../assets/shared/no-wishlist.svg">
+                                        <h1 class="fw-bold"> No Service Found </h1>
+                                        <h3 class="text-secondary">When you add any service to your Wishlist, it will appear here </h3>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </mat-tab>
+            </mat-tab-group>
+        </div>
+    </div>
+</div>
+ 
+ 
+  
+  
+  
