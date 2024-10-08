@@ -10,11 +10,12 @@ import { PublicService } from '../../services/public.service';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { LoginComponent } from '../../components/auth/login/login.component';
 import { UnauthWishlistComponent } from '../unauth-wishlist/unauth-wishlist.component';
- 
+import { NgOptimizedImage } from '@angular/common'
+import { LazyBackgroundDirective } from '../../directives/lazy-background.directive';
 @Component({
   selector: 'app-product',
   standalone: true,
-  imports: [CommonModule ,HttpClientModule , RouterModule,MissingImageDirective , LoginComponent] ,  
+  imports: [CommonModule ,HttpClientModule , RouterModule ,NgOptimizedImage,MissingImageDirective ,LazyBackgroundDirective , LoginComponent] ,  
   templateUrl: './product.component.html',
   styleUrl: './product.component.scss'
 })

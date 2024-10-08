@@ -190,6 +190,13 @@
                                         </div>
 
                                         <div class="col-12">  
+                                              <!-- (timeChanged)="startTimeChanges($event ,index)" -->
+                                              <!-- <div class="toggle-example">
+                                                <input [ngxTimepicker]="toggleTimepicker" [disableClick]="true" readonly placeholder="From" formControlName="delivery_time">  
+                                                <ngx-material-timepicker-toggle [for]="toggleTimepicker"></ngx-material-timepicker-toggle>
+                                                <ngx-material-timepicker #toggleTimepicker></ngx-material-timepicker>
+                                            </div>  -->
+
                                             <div class="form-group text-end mb-0" (click)="show_time_range=!show_time_range">
                                                 <input type="text" class="form-control" id="delivery_time" placeholder="From" readonly [value]="form.value.delivery_time">
                                                 <img src="assets/icons/time_circle.svg">   
@@ -215,12 +222,7 @@
                                                    <p class="text-danger mt-2"> *This field is required</p>
                                                 </div>
                                             }
-                                            <!-- (timeChanged)="startTimeChanges($event ,index)" -->
-                                            <!-- <div class="toggle-example">
-                                                <input [ngxTimepicker]="toggleTimepicker" [disableClick]="true" readonly placeholder="From" formControlName="delivery_time">  
-                                                <ngx-material-timepicker-toggle [for]="toggleTimepicker"></ngx-material-timepicker-toggle>
-                                                <ngx-material-timepicker #toggleTimepicker></ngx-material-timepicker>
-                                            </div>  -->
+                                           
                                         </div>
 
                                        

@@ -1,7 +1,7 @@
 @if(items && type!='seller') {  
     <section class="product"> 
         <div>  
-            <div class="coverPhoto" [style.background-image]="'url('+items?.imagePath+')'" appMissingImage> </div>
+            <div class="coverPhoto" [lazyBackground]="items?.imagePath"> </div> <!--[style.background-image]="'url('+items?.imagePath+')'"-->
             <div class="overlay"> 
               <div (click)="addToWishList()"> <img src="assets/shared/{{items?.in_wishlist?'in_wishlist':'not_in_wishlist'}}.svg" > </div>   
             </div>
@@ -39,10 +39,10 @@
 
 @else if(items && type == 'seller') {   
     <section class="seller"> 
-        <div class="coverPhoto seller_photo" [style.background-image]="'url('+items?.coverImagePath+')'"> </div>
+        <div class="coverPhoto seller_photo" [lazyBackground]="items?.coverImagePath"> </div> 
         <div [ngClass]="{'py-2 px-2':isMobile ,'py-3 px-3':!isMobile}"> 
             <div class="d-flex">   
-                <div class="seller_img align-self-center" [style.background-image]="'url('+items?.imagePath+')'"></div>
+                <div class="seller_img align-self-center" [lazyBackground]="items?.imagePath"></div> <!--[style.background-image]="'url('+items?.imagePath+')'"-->
                 @if(items?.is_promoted=='1'){ 
                     <div class="overlay"> 
                         <img src="assets/icons/promoted.svg"  title="product">  

@@ -3,6 +3,11 @@ import { AppLayoutComponent } from './layout/app-layout/app-layout.component';
 import { AuthLayoutComponent } from './layout/auth-layout/auth-layout.component';
  
 export const routes: Routes = [
+  // {
+  //   path: '',
+  //   redirectTo: '',
+  //   pathMatch: 'full'
+  // },
   {
     path: 'auth',
     component: AuthLayoutComponent, 

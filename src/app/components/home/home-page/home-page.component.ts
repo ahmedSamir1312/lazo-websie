@@ -10,11 +10,12 @@ import { HttpClientModule } from '@angular/common/http';
  
 import { CommonModule } from '@angular/common';
 import { EmptyProductComponent } from '../../../shared/empty-product/empty-product.component';
+import { LazyBackgroundDirective } from '../../../directives/lazy-background.directive';
  
 @Component({
   selector: 'app-home-page',
   standalone: true,
-  imports:[HttpClientModule , RouterModule ,CommonModule , CarouselModule,ProductComponent ,EmptyProductComponent,CategoryComponent , OccasionsComponent ],   
+  imports:[HttpClientModule , RouterModule ,CommonModule, CarouselModule ,ProductComponent ,LazyBackgroundDirective,EmptyProductComponent,CategoryComponent , OccasionsComponent ],   
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.scss',
   encapsulation: ViewEncapsulation.None
