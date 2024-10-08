@@ -11,11 +11,12 @@ import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
  import { ToastrModule, ToastrService } from 'ngx-toastr';
 import { timer } from 'rxjs';
 import { FormsModule } from '@angular/forms';
+import { EmptyProductComponent } from '../../../shared/empty-product/empty-product.component';
  // import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 @Component({
   selector: 'app-filter-page',
   standalone: true, 
-  imports: [CommonModule , RouterModule ,FormsModule ,SideFilterComponent ,ProductComponent , MatPaginatorModule  ,TabsComponent,MatTabsModule , ToastrModule ],   //InfiniteScrollModule
+  imports: [CommonModule , RouterModule ,FormsModule ,SideFilterComponent ,ProductComponent , MatPaginatorModule  ,EmptyProductComponent,TabsComponent,MatTabsModule , ToastrModule ],   //InfiniteScrollModule
   templateUrl: './filter-page.component.html',
   styleUrl: './filter-page.component.scss',
   encapsulation: ViewEncapsulation.None

@@ -1,11 +1,12 @@
 import { Component , OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { NavbarComponent } from '../../shared/navbar/navbar.component';
-import { TopbarFilterComponent } from '../../components/filter/topbar-filter/topbar-filter.component';
+ 
 import { CartComponent } from '../../components/cart/cart.component';
 import { CommonModule } from '@angular/common';
 import { NotificationComponent } from '../../components/notification/notification.component';
 import { CartService } from '../../services/cart.service';
+import { TopbarFilterComponent } from '../../components/filter/topbar-filter/topbar-filter.component';
 
 @Component({
   selector: 'app-app-layout',

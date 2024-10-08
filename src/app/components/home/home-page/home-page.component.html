@@ -37,26 +37,38 @@
   </div>
 </section>
 
-@if(seller_arr.length!=0) {  
-    <section class="sellers"> 
-        <div class="row my-5">
-            <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Top sellers </h1> </div>
+<section class="sellers"> 
+    <div class="row my-5">
+        <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Top sellers </h1> </div>
+        @if(seller_arr.length!=0  && list_show == false ) {  
             <div class="col-md-6 col-4 text-end align-self-center"> <a class=" text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'top_seller' }"> See All </a> </div>
-        </div>
-        <div class="seller_carousel">  
-            <owl-carousel-o [options]="SellerOptions">
-                @for(seller of seller_arr ; track seller) {
+        }
+    </div>
+    <div class="seller_carousel">  
+        @if(seller_arr.length!=0  && list_show == false ) {  
+            <owl-carousel-o [options]="SellerOptions"> 
+            @for(seller of seller_arr ; track seller) { 
                     <ng-template carouselSlide>
                         <div class="card">
                             <app-product [data]="{type:'seller',values:seller}"> </app-product>
                         </div>
                     </ng-template> 
-                }     
-            </owl-carousel-o>
-        </div>
-    </section>
-}
-
+                }
+            </owl-carousel-o> 
+        } 
+        @else if (seller_arr.length == 0 && list_show == true) {
+            <owl-carousel-o [options]="SellerOptions"> 
+                @for (item of [].constructor(5); track $index) {
+                    <ng-template carouselSlide>
+                        <empty-product></empty-product>
+                    </ng-template>
+                }
+            </owl-carousel-o> 
+        }
+        @else if (seller_arr.length == 0 && list_show == false) {  No Stores Yet }
+    </div>
+</section>
+ 
 <section class="occasions">
     <div class="row my-5"> 
         <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Gift by Occasion </h1> </div>
@@ -69,43 +81,56 @@
     <!-- <h1 class="text-center text-danger"> {{'Occasions Coming Soon'}} </h1> -->
 </section> 
 
-@if(product_arr.length!=0) { 
 <section class="products">  
     <div class="row my-5"> 
         <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Best products </h1> </div>
-        <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'best_products' }"> See All </a> </div>
+        @if(product_arr.length!=0  && list_show == false ) {  
+           <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'best_products' }"> See All </a> </div>
+        }
     </div>
     <div class="product_carousel"> 
-        <button class="owl-prev" [class.disabled]="disablePrev" (click)="triggerPrev()">
-           <img src="https://d1ycj7j4cqq4r8.cloudfront.net/20bd4ea61b53e89f4d8c6531d59f19ab.svg"/>    
-        </button>
-        <owl-carousel-o [options]="ProductOptions" #owlElement (translated)="checkCarousel($event)">
-            @for(product of product_arr ; track product) {
+        @if(product_arr.length!=0 && list_show == false) { 
+            <button class="owl-prev" [class.disabled]="disablePrev" (click)="triggerPrev()">
+                <img src="https://d1ycj7j4cqq4r8.cloudfront.net/20bd4ea61b53e89f4d8c6531d59f19ab.svg"/>    
+                </button>
+            <owl-carousel-o [options]="ProductOptions" #owlElement (translated)="checkCarousel($event)">
+                @for(product of product_arr ; track product) {
+                    <ng-template carouselSlide>
+                        <div class="card">
+                            <app-product [data]="{type:'products',values:product}"> </app-product>
+                        </div>
+                    </ng-template> 
+                }
+            </owl-carousel-o>
+            <button class="owl-next" [class.disabled]="disableNext" (click)="triggerNext()"> 
+                <img src="https://d1ycj7j4cqq4r8.cloudfront.net/bbb447994b253bea1bb81b002e3413b2.svg"/> 
+            </button>
+        }
+        @else if (product_arr.length==0 && list_show == true) {
+            <owl-carousel-o [options]="ProductOptions">  
+            @for (item of [].constructor(5); track $index) {
                 <ng-template carouselSlide>
-                    <div class="card">
-                        <app-product [data]="{type:'products',values:product}"> </app-product>
-                    </div>
-                </ng-template> 
+                    <empty-product></empty-product>
+                </ng-template>
             }
-        </owl-carousel-o>
-         
-        <button class="owl-next" [class.disabled]="disableNext" (click)="triggerNext()"> 
-            <img src="https://d1ycj7j4cqq4r8.cloudfront.net/bbb447994b253bea1bb81b002e3413b2.svg"/> 
-        </button>
-       
-
+            </owl-carousel-o>
+        }
+        @else if(product_arr.length==0 && list_show == false) { No Products Yet }
     </div>  
 </section>
-}
  
-@if(service_arr.length!=0) { 
 <section class="services">  
+
     <div class="row my-5"> 
         <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Best Services </h1> </div>
-        <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'best_services' }"> See All </a> </div>
+        @if(service_arr.length!=0 && list_show == false) { 
+           <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'best_services' }"> See All </a> </div>
+        }
     </div>
+
     <div class="product_carousel">
-        <owl-carousel-o [options]="ProductOptions">
+        @if(service_arr.length!=0 && list_show == false) { 
+            <owl-carousel-o [options]="ProductOptions">
             @for(service of service_arr ; track service ) {
                 <ng-template carouselSlide>
                     <div class="card">
@@ -113,10 +138,22 @@
                     </div>
                 </ng-template> 
             }
-        </owl-carousel-o>
+            </owl-carousel-o>
+        }
+        @else if (service_arr.length==0 && list_show == true) {
+            <owl-carousel-o [options]="ProductOptions">
+                @for (item of [].constructor(5); track $index) {
+                    <ng-template carouselSlide>
+                        <empty-product></empty-product>
+                    </ng-template>
+                }
+            </owl-carousel-o>
+        }
+        @else if(service_arr.length==0 && list_show == false) { No Services Yet }
     </div> 
+
 </section>
-}
+ 
  
  
  

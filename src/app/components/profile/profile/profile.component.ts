@@ -1,13 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { AuthService } from '../../../services/auth.service';
+import { AuthService } from '../../../../services/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { ActivatedRoute, RouterModule } from '@angular/router';
-import { ProfileService } from '../../../services/profile.service';
+import { ProfileService } from '../../../../services/profile.service';
 import { BsModalRef,  BsModalService,  ModalModule } from 'ngx-bootstrap/modal';
-import { VerifyComponent } from '../../auth/verify/verify.component';
+import { VerifyComponent } from '../../../auth/verify/verify.component';
 import {MatStepper, MatStepperModule} from '@angular/material/stepper';
  
  

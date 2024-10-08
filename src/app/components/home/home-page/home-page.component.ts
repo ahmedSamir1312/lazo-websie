@@ -9,11 +9,12 @@ import { PublicService } from '../../../services/public.service';
 import { HttpClientModule } from '@angular/common/http';
  
 import { CommonModule } from '@angular/common';
+import { EmptyProductComponent } from '../../../shared/empty-product/empty-product.component';
  
 @Component({
   selector: 'app-home-page',
   standalone: true,
-  imports:[HttpClientModule , RouterModule ,CommonModule , CarouselModule,ProductComponent ,CategoryComponent , OccasionsComponent ],   
+  imports:[HttpClientModule , RouterModule ,CommonModule , CarouselModule,ProductComponent ,EmptyProductComponent,CategoryComponent , OccasionsComponent ],   
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.scss',
   encapsulation: ViewEncapsulation.None
@@ -24,7 +25,6 @@ export class HomePageComponent implements OnInit{
     {path:'assets/main_banner.svg' ,id:'1' ,alt:'1' ,title:'test'} ,
     {path:'assets/main_banner.svg' ,id:'2' ,alt:'2',title:'test'} ,
     {path:'assets/main_banner.svg' ,id:'3' ,alt:'3',title:'test'} ,
-    
   ]
 
   customOptions: OwlOptions = {
@@ -126,10 +126,10 @@ export class HomePageComponent implements OnInit{
   }
  
   banners_arr:any=[];
-  seller_arr:any=[];
+  public seller_arr:any=[];
   public product_arr:any=[];
   public service_arr:any=[];
-  
+  public list_show:boolean=false ;
   disablePrev = true; // Initially disable the "Previous" button
   disableNext = false;
   constructor(private public_service:PublicService  , public element:ElementRef ) { 
@@ -157,7 +157,7 @@ export class HomePageComponent implements OnInit{
   //  this.topServices();
   }
  
-   homeBanners(){
+  homeBanners(){
     this.public_service.homeBanners.pipe(map((response:any)=>response)).subscribe((banners:any)=>{
       this.banners_arr=banners ;
     //  console.log("homeBanners",this.banners_arr)
@@ -165,9 +165,11 @@ export class HomePageComponent implements OnInit{
   }
 
   topHomeData() {
+   this.list_show=true;
     this.public_service.Home().subscribe((res:any)=>{
+      this.list_show=false;
     // console.log("Home Home Home Home" ,res?.data['top_rated_products'] ,res?.data['top_rated_services']  )
-      this.product_arr= res?.data['top_rated_products']
+      this.product_arr=res?.data['top_rated_products']
       this.service_arr=res?.data['top_rated_services']
       this.seller_arr=res?.data['top_rated_providers']
     })
@@ -222,5 +224,6 @@ export class HomePageComponent implements OnInit{
       this.owlElement.prev(); // Programmatically go to previous slide
     }
   }
+ 
 }
 

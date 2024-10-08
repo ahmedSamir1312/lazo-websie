@@ -127,7 +127,6 @@
         }
     }
    
-    ///////////time picker/////////
     .toggle-example {
         input {
          position: absolute;
@@ -144,11 +143,7 @@
          position: relative;
          top: 25%;
     }
-
-    // .ph-item {
-    //     margin:0px 25px 15px !important;
-    //     padding: 15px 0px !important;
-    // }
+ 
 }
  
 .form-group {
@@ -243,15 +238,15 @@
       opacity: 1;
       transform: translateY(0);
     }
-  }
+}
 
-  @keyframes fadeOut {
-    0% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    100% {
-      opacity: 0;
-      transform: translateY(1.5rem);
-    }
-  }
+@keyframes fadeOut {
+0% {
+    opacity: 1;
+    transform: translateY(0);
+}
+100% {
+    opacity: 0;
+    transform: translateY(1.5rem);
+}
+}

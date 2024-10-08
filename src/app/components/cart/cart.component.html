@@ -1,7 +1,7 @@
 <section class="cart"> 
     <div class="container-fluid">  
         <h2 class="fw-bold p-3"> <a class="my-4" (click)="cartMenuToggle(false)">  <img src="assets/icons/Arrow_Left.svg"> Cart </a> </h2> 
-           @defer  { 
+            @defer  { 
                 @if(cart_items.length!=0) {
                     @for(item of cart_items; track item) {  
                         <div class="card m-3 p-3">  
@@ -105,7 +105,7 @@
                                             <button class="qty-btn-plus btn btn-danger btn-rounded ml-1" type="button"  (click)="updateItem(item?.id ,item?.service_id,'service',item?.quantity,true)"> <img src="assets/icons/plus.svg"> </button>
                                         </div>
                                     </div>
-                                    <!--[disabled]="item?.service?.lists.length==0"-->
+                                    
                                     <div class="col-md-5 col-3 align-self-center text-end edit">
                                         <button class="btn btn-soft-danger btn-sm" (click)="editItem(item?.service?.id ,item?.quantity ,'service')">
                                             <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px"> <span> Edit  </span> 

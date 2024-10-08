@@ -2,7 +2,7 @@
   <div class="row"> 
       <div class="col-md-8 col-12 align-self-center mt-3 mb-4"> 
         <h1 class="fw-bold mb-0">   
-          @if(address){ <!-- address !='search results' || address!='filter result'-->
+          @if(address){ 
             <a [routerLink]="['/']">   
               <img src="assets/icons/Arrow_Left.svg">  
               {{address|titlecase}} 
@@ -11,15 +11,6 @@
               }
             </a>
           }
-          <!-- @else {
-            <a [routerLink]="['/']">   
-              <img src="assets/icons/Arrow_Left.svg">  
-              {{address|titlecase}}  {{searchInputValue |titlecase}} 
-              @if(searchInputValue) {
-                For <span class="text-danger"> {{searchInputValue |titlecase}} </span>
-              }
-             </a>
-          } -->
         </h1>
       </div>
 
@@ -31,11 +22,7 @@
         </div>  
        }
       </div> 
-     
-      <!-- @if(address=='occasion') { 
-        <app-tabs></app-tabs>
-      }
-     -->
+      
       <div class="col-lg-3 col-md-4 col-12">  
          <app-side-filter></app-side-filter>  
       </div>
@@ -45,28 +32,7 @@
         <div class="row" [hidden]="!(filter_result.length==0 && showList)"> 
           @for (item of [].constructor(8); track $index) {
             <div class="col-xl-3 col-lg-4 col-md-6 col-12">  
-              <div class="ph-item">
-                <div class="ph-col-12">
-                    <div class="ph-picture"></div>
-                    <div class="ph-row">
-                        <div class="ph-col-4"></div>
-                        <div class="ph-col-8 empty"></div>
-                        <div class="ph-col-12"></div>
-                    </div>
-                </div>
-                <div class="ph-col-2">
-                    <div class="ph-avatar"></div>
-                </div>
-                <div>
-                    <div class="ph-row">
-                        <div class="ph-col-12"></div>
-                        <div class="ph-col-2"></div>
-                        <div class="ph-col-10 empty"></div>
-                        <div class="ph-col-8 big"></div>
-                        <div class="ph-col-4 big empty"></div>
-                    </div>
-                </div>
-              </div>
+              <empty-product></empty-product>
             </div>
           }
         </div>   
@@ -82,7 +48,7 @@
           @for(item of filter_result ; track item) {
             <div class="col-xl-3 col-lg-4 col-md-6 col-6"> 
                 <div class="card mb-4">
-                  <app-product [data]="{type:(filterType=='seller'?'seller':tabValue),values:item}"> </app-product>  <!--type: tabValue filterType-->
+                  <app-product [data]="{type: (filterType == 'seller' ? 'seller' : tabValue), values:item } "> </app-product>  <!--type: tabValue filterType-->
                 </div>
             </div>
           }

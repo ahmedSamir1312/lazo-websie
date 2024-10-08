@@ -8,7 +8,7 @@
             <div class="seller_carousel">   
                 <owl-carousel-o [options]="relativeProducts"> 
                     @if(data?.type=='products') {  
-                        @for( item of  category?.products  ; track item ) {
+                        @for(item of category?.products  ; track item ) {
                             <ng-template carouselSlide> <!-- [id]="item?.id"-->
                                 <div class="card">
                                     <app-product [data]="{type:data?.type, values:item}"></app-product> 
@@ -17,7 +17,7 @@
                         }    
                     }
                     @else if (data?.type=='services') { 
-                        @for( item of category?.services; track item ) {
+                        @for(item of category?.services; track item ) {
                             <ng-template carouselSlide > <!-- [id]="item?.id"-->
                                 <div class="card">
                                     <app-product [data]="{type:data?.type, values:item}"></app-product> 
@@ -25,10 +25,7 @@
                             </ng-template> 
                         }     
                     }
-                    @else {  
-                    <p> reviews </p>
-                    }
-                </owl-carousel-o>
+                 </owl-carousel-o>
             </div>
         </div>
         

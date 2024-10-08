@@ -1,13 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, TemplateRef } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { AuthService } from '../../../services/auth.service';
+import { AuthService } from '../../../../services/auth.service';
 import { ToastrService } from 'ngx-toastr';
-import { environment } from '../../../../environments/environment';
-import { PublicService } from '../../../services/public.service';
+import { environment } from '../../../../../environments/environment';
+import { PublicService } from '../../../../services/public.service';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { ProfileService } from '../../../services/profile.service';
+import { ProfileService } from '../../../../services/profile.service';
 
 @Component({
   selector: 'app-profile-edit',
