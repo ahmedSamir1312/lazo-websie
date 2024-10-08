@@ -1,13 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { CartService } from '../../../services/cart.service';
+import { CartService } from '../../../../services/cart.service';
+ 
  
  
 @Component({
   selector: 'checkout-steps',
   standalone: true,
-  imports: [CommonModule ,FormsModule , ReactiveFormsModule, ],
+  imports: [CommonModule ,FormsModule , ReactiveFormsModule ],
   templateUrl: './checkout-steps.component.html',
   styleUrl: './checkout-steps.component.scss'
 })

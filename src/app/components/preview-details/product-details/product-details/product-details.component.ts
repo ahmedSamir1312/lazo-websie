@@ -1,17 +1,21 @@
 import { CommonModule, ViewportScroller } from '@angular/common';
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { VerticalGalleryComponent } from '../../../shared/vertical-gallery/vertical-gallery.component';
+ 
 import { ActivatedRoute, NavigationEnd, Router, RouterModule } from '@angular/router';
 import { RatingReviewComponent } from '../rating-review/rating-review.component';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
-import { ProductComponent } from '../../../shared/product/product.component';
+ 
 import { ItemListsComponent } from '../item-lists/item-lists.component';
-import { FilterService } from '../../../services/filter.service';
-import { ReadMoreDescriptionComponent } from '../../../shared/read-more-description/read-more-description.component';
+ 
 import { filter} from 'rxjs';
-import { UrlService } from '../../../services/url.service';
-import { DetailsService } from '../../../services/details.service';
+import { VerticalGalleryComponent } from '../../../../shared/vertical-gallery/vertical-gallery.component';
+import { ReadMoreDescriptionComponent } from '../../../../shared/read-more-description/read-more-description.component';
+import { ProductComponent } from '../../../../shared/product/product.component';
+import { UrlService } from '../../../../services/url.service';
+import { FilterService } from '../../../../services/filter.service';
+import { DetailsService } from '../../../../services/details.service';
+ 
 
 @Component({
   selector: 'app-product-details',

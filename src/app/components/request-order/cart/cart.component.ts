@@ -1,10 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { CartService } from '../../services/cart.service';
 import { map } from 'rxjs';
 import { ActivatedRoute, Router, RouterModule  } from '@angular/router';
-import { OrdersService } from '../../services/orders.service';
+ 
 import { ToastrService } from 'ngx-toastr';
+import { CartService } from '../../../services/cart.service';
+import { OrdersService } from '../../../services/orders.service';
  
 @Component({
   selector: 'cart',

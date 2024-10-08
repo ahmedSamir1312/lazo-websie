@@ -1,10 +1,9 @@
 import { Component, EventEmitter, OnInit, Renderer2 } from '@angular/core';
-import { CheckoutCartComponent } from '../checkout-cart/checkout-cart.component';
-import { CheckoutStepsComponent } from '../checkout-steps/checkout-steps.component';
+ 
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { CommonModule } from '@angular/common';
 import { MatStepper, MatStepperModule } from '@angular/material/stepper';
-import { PublicService } from '../../../services/public.service';
+ 
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { NgxMaterialTimepickerModule } from 'ngx-material-timepicker';
@@ -13,11 +12,17 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatInputModule } from '@angular/material/input';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-import { CartService } from '../../../services/cart.service';
-import { MapComponent } from '../../../shared/map/map.component';
+ 
+ 
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
-import { OrdersService } from '../../../services/orders.service';
+ 
 import { ToastrService } from 'ngx-toastr';
+import { MapComponent } from '../../../../shared/map/map.component';
+import { PublicService } from '../../../../services/public.service';
+import { OrdersService } from '../../../../services/orders.service';
+import { CartService } from '../../../../services/cart.service';
+import { CheckoutCartComponent } from '../checkout-cart/checkout-cart.component';
+import { CheckoutStepsComponent } from '../checkout-steps/checkout-steps.component';
 
 @Component({
   selector: 'app-checkout-page',

@@ -2,10 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { MatTabsModule } from '@angular/material/tabs';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { CartService } from '../../services/cart.service';
-import { ProductComponent } from '../../shared/product/product.component';
 import { FormsModule } from '@angular/forms';
-import { EmptyProductComponent } from '../../shared/empty-product/empty-product.component';
+import { ProductComponent } from '../../../shared/product/product.component';
+import { EmptyProductComponent } from '../../../shared/empty-product/empty-product.component';
+import { CartService } from '../../../services/cart.service';
+ 
 
 @Component({
   selector: 'app-wishlist',

@@ -1,14 +1,24 @@
- 
-.checkout_cart {
+.cart {
+    height: 100%;
+    width: 40%;
+    position: absolute;
     background: #fff;
-    padding-top: 15px;
-    border-radius: 10px;
-    margin-bottom: 10px;
-   .card {
-        background-color: #FCFCFD;
-        border-color: #E6E9EC;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    overflow-y: scroll;
+    @media (max-width:1024px) {  
+        width:50%;
     }
 
+    @media (max-width:768px) {  
+        width:85%;
+    }
+ 
+    @media (max-width:400px) { 
+        width:90%;
+    }
+ 
     .items_image {
         background-image: url('../../../../assets/shared/cart_test.svg'); 
         background-size: cover;
@@ -17,13 +27,14 @@
         height: 110px;
         border-radius: 5px;
         @media (max-width:500px) { 
-            height: 165px;
+           height: 140px;
         }
+    
     }
 
     .items_description {
         line-height: 30px;
-        h2 ,h3 {
+        h2 {
             font-weight: 600;
             &:nth-of-type(2) {
                 del {
@@ -50,10 +61,15 @@
         }
     }
 
+    img.cart_edit {
+        filter: brightness(0) saturate(100%) invert(18%) sepia(95%) saturate(5230%) hue-rotate(351deg) brightness(93%) contrast(92%);
+        margin-bottom: 2px;
+    }
+
     .edit {
         button {
-            @media (max-width:800px) { 
-                padding: 7px 10px !important;
+            @media (max-width:500px) { 
+                padding: 5px 10px !important;
                 span {
                     display: none;
                 }
@@ -64,23 +80,23 @@
             }
         }
     }
-  
-    img.cart_edit {
-       filter: brightness(0) saturate(100%) invert(18%) sepia(95%) saturate(5230%) hue-rotate(351deg) brightness(93%) contrast(92%);
-        margin-bottom: 2px;
-    }
-
-    .qty-container .input-qty{
+ 
+   .qty-container .input-qty{
         text-align: center;
+        padding: 6px 10px;
         border: none;
-        max-width:55px;
+        max-width: 120px;
         margin: 0 5px; 
-        background-color: transparent;
         font-weight: 600;
+        background-color: transparent;
         &:focus{ 
             border:none;
             outline:none;
             caret-color: #E21B33;
+        }
+
+        @media (max-width:1440px) {  
+            max-width:60px;
         }
 
         @media (max-width:1024px) {  
@@ -88,11 +104,19 @@
         }
 
         @media (max-width:768px) {  
-            max-width:60px;
+            max-width:85px;
+        }
+
+        @media (max-width:500px) { 
+            max-width:100px;
             margin: 0px; 
         }
 
-        
+        @media (max-width:375px) { 
+            max-width:72px;
+            margin: 0px; 
+        }
+     
     }
 
     .qty-container .qty-btn-minus,
@@ -111,11 +135,11 @@
         width: 32px;
         }
     }
-    
+   
     .btn-rounded{
-        border-radius:5px;
+       border-radius:5px;
     }
-
+ 
     &::-webkit-scrollbar {
         width:5px !important ;
         height:5px !important;
@@ -136,16 +160,20 @@
 
     .payment {
         li {
-            h3  {
+            h3 {
                 display: inline-block;
                 font-weight: 500;
             }
         }
     }
-
+    
     .ph-item {
-        margin:0px 0px 15px !important;
+        margin:0px 25px 15px !important;
         padding: 15px 0px !important;
+    }
+
+    .row.empty {
+        height: 80vh;
     }
 }
  

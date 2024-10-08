@@ -4,8 +4,9 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { map } from 'rxjs';
-import { CartService } from '../../../services/cart.service';
-import { OrdersService } from '../../../services/orders.service';
+import { CartService } from '../../../../services/cart.service';
+import { OrdersService } from '../../../../services/orders.service';
+ 
 
 @Component({
   selector: 'checkout-cart',

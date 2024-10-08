@@ -1,9 +1,6 @@
 import { Routes } from '@angular/router';
- 
- 
 import { AppLayoutComponent } from './layout/app-layout/app-layout.component';
 import { AuthLayoutComponent } from './layout/auth-layout/auth-layout.component';
- 
  
 export const routes: Routes = [
   {
@@ -23,26 +20,22 @@ export const routes: Routes = [
         path:'',
         loadChildren: () => import('./components/filter/filter-routing-module').then(m => m.FilterRoutingModule)
       },
-      
-   ] 
-},
-  // {
-  //     path:'', 
-  //     component:AppLayoutComponent,
-  //     children:[
-  //       { path:'', component: HomePageComponent },
-  //       { path:'filter', component: FilterPageComponent },
-  //       { path:':type/:id', component: ProductDetailsComponent , resolve: { data: productDetailsResolver }, runGuardsAndResolvers: "always"},
-  //       { path:'store/:type/:id', component: SellerDetailsComponent ,resolve :{data:sellerDetailsResolver}},
-  //       { path:'profile', component: ProfileComponent ,resolve :{data:profileResolver}},
-  //       { path:'profile-edit', component: ProfileEditComponent ,resolve :{data:profileResolver}},
-  //       { path:'checkout', component: CheckoutPageComponent}, //, resolve:{data:checkoutResolver}
-  //       { path:'wishlist', component: WishlistComponent}, 
-         
-  //     ]
-  // }  
-    
+      {
+        path:'',
+        loadChildren: () => import('./components/preview-details/preview-details-routing-module').then(m => m.DetailsRoutingModule)
+      },
+      {
+        path:'',
+        loadChildren: () => import('./components/account/account-routing-module').then(m => m.AccountRoutingModule)
+      },
+      {
+        path:'',
+        loadChildren: () => import('./components/request-order/request-order-routing-module').then(m => m.OrderRoutingModule)
+      },
+    ] 
+  },
+  
 ];
  
- 
+  
  

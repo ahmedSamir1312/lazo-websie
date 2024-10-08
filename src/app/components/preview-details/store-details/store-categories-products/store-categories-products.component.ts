@@ -2,8 +2,8 @@ import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
-import { ProductComponent } from '../../../shared/product/product.component';
-
+import { ProductComponent } from '../../../../shared/product/product.component';
+ 
 @Component({
   selector: 'store-categories-products',
   standalone: true,
