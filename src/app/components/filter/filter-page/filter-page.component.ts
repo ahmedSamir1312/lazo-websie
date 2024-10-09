@@ -5,7 +5,6 @@ import { CommonModule, ViewportScroller } from '@angular/common';
 import { ProductComponent } from '../../../shared/product/product.component';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatTabsModule } from '@angular/material/tabs';
-
 import { TopService } from '../../../services/top.service';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { ToastrModule, ToastrService } from 'ngx-toastr';

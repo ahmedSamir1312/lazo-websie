@@ -1,0 +1,15 @@
+<div class="container mb-5"> 
+    <div class="row">  
+        <div class="tabs col-12">
+        <mat-tab-group (selectedTabChange)="resetShowItem($event)" [(selectedIndex)]="matTabGroup">  
+          <mat-tab label="New"></mat-tab>
+          <mat-tab label="Current"></mat-tab>
+          <mat-tab label="Finished"></mat-tab>
+          <mat-tab label="Cancelled"></mat-tab>
+        </mat-tab-group>
+        @if(statusLabel){
+           <order-list [status]="statusLabel"></order-list>
+        }
+        </div>
+    </div>
+</div>

@@ -29,11 +29,7 @@ export class WishlistComponent implements OnInit {
   constructor(private service:CartService){
     this.use_search=false;
     this.searchInputValue='';
-    
-    if(sessionStorage.getItem('tab')){
-      this.matTabGroup=sessionStorage.getItem('tab')?.toString()
-    }
-
+  
     this.service.getWishlistDeleteItem().subscribe((res:any)=>{
       switch(res.type){
         case 'product': {
