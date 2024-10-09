@@ -33,6 +33,7 @@
               "@angular/material/prebuilt-themes/indigo-pink.css",
               "node_modules/bootstrap/scss/bootstrap.scss",
               "node_modules/ngx-toastr/toastr.css" ,
+              "src/assets/theme.scss",
               "src/styles.scss"
             ],
             "scripts": [
@@ -112,6 +113,7 @@
               "@angular/material/prebuilt-themes/indigo-pink.css",
               "node_modules/bootstrap/scss/bootstrap.scss",
               "node_modules/ngx-toastr/toastr.css" ,
+              "src/assets/theme.scss",
               "src/styles.scss"
             ],
             "scripts": [

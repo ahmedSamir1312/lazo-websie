@@ -1,3 +1,4 @@
+@import '../../../../assets/theme.scss';
 .banners {
     .banner {
         img {
@@ -6,10 +7,10 @@
     }
 }
 
-.categories , .occasions{
+.categories , .occasions {
    
     .category , .occasion {
-        background-color: #E9EAEF;
+        background-color:#F4F5F7;
         border :1px solid #E9EAEF;
         border-radius: 5px;
         display: flex;
@@ -17,19 +18,10 @@
         padding: 10px;
         cursor: pointer;
        .details {
-            // position: relative;
-            // top:30% ;
-            // @media (max-width: 768px) { top:10%; } 
-            align-self: center;
+          align-self: center;
        }
     }
-
-//    .occasion { 
-//         .details { 
-//             // @media (max-width: 768px) { top:25%; } 
-//         }
-//     }
-
+ 
 }
  
 .product_carousel , .seller_carousel {
@@ -42,53 +34,7 @@ a {
     text-decoration:none; 
 }
 
-
-/////////////////////////////
-// .one-line {
-//     width: 100%;
-//     display: inline-block; /* important */
-//     white-space: nowrap;
-//     overflow: hidden;
-//     /* when not hovering show ellipsis */
-//    // &:not(:hover) {
-//       text-overflow: ellipsis;
-//     //}
-  
-//     /* animate on either hover or focus */
-//     &:hover,
-//     &:focus {
-//       span {
-       
-//         display: inline-block;
-//         animation-name: scroll-text;
-//         animation-duration: 7s;
-//         animation-timing-function: linear;
-//         animation-delay: 0s;
-//         animation-iteration-count: infinite;
-//         animation-direction: normal;
-//         /* FYI this would be the shorthand:
-//           animation: scroll-text 5s ease 0s 2 normal;
-//         */
-//       }
-//     }
-  
-//     /* define the animation */
-//     @keyframes scroll-text {
-//       0% {
-//         transform: translateX(0%);
-//       }
-//       90% {
-//         transform: translateX(-100%);
-//       }
-//       95% {
-//         transform: translateX(0%);
-//       }
-//       100% {
-//         transform: translateX(0%);
-//       }
-//     }
-// }
-////////////////////////////
+ 
 .bannerPhoto {
     background-position: center;
     background-repeat: no-repeat;
@@ -99,59 +45,6 @@ a {
     @media (max-width:768px) {  height:300px;} 
 }
  
-// button.owl-prev , button.owl-next { 
-//     background: #FDE9EB;
-//     border : 1px solid #FDE9EB;
-//     border-radius: 50%;
-//     position: relative;
-//     z-index: 99;
-//     top: 166px;
-//     height: 22px;
-//     width: 22px;
-
-//     img {
-//         margin-bottom: 5px;
-//         filter: brightness(0) saturate(100%) invert(27%) sepia(29%) saturate(3572%) hue-rotate(334deg) brightness(106%) contrast(120%);
-//     }
-
-//     @media (max-width:600px) { 
-//        display: none;
-//     }
-
-// }
-
-// button.owl-prev {
-//   left: -25px;
-//   img {
-//     margin-left: -1px;
-//   } 
-// }
-
-// button.owl-next {
-//    top: -208px;
-//    right: -6px;
-//    float: right;
-//    @media (max-width:1024px) { 
-//         top: -210px;
-//         right: -25px; 
-//    } 
-//    @media (max-width:768px) { 
-//         top: -200px;
-//         right: -24px;
-//     }
-//   img {
-//     margin-left: 1px; 
-//   }
-// }
-
-// .owl-prev.disabled, .owl-next.disabled {
-//     opacity: 0.5;  
-//     pointer-events: none;  
-//     background-color: #ddd;
-//     img {
-//         filter: brightness(0) saturate(100%) invert(42%) sepia(4%) saturate(924%) hue-rotate(27deg) brightness(94%) contrast(90%);
-//     }
-// }
-
+ 
 
  

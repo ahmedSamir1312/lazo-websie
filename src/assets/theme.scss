@@ -1,0 +1,40 @@
+$primary:#001F3F;
+$success:#02B730;
+$info: #28acf4;
+$warning: #FFB58B;
+$danger: #E21B33;
+$light: #E9EAEF;
+$grey:#FAFAFA;
+$secondary:#A5ABBF;
+$white: #ffffff;
+$dark: #000000;
+
+
+$soft-primary: #B0BAC3;
+$soft-success:#ECF5F1 ;
+$soft-info:#eaf8fe;
+$soft-warning:#FEF3EA ;
+$soft-danger:#FDE9EB;
+$soft-dark: #212121;
+
+$theme-colors: (
+  "primary": $primary,
+  "success": $success,
+  "info": $info,
+  "warning": $warning,
+  "danger": $danger,
+  "light": $light,
+  "secondary": $secondary,
+  "grey":$grey,
+  "white" : $white,
+  "dark": $dark,
+  
+  "soft-primary":$soft-primary,
+  "soft-success":$soft-success ,
+  "soft-info":$soft-info,
+  "soft-warning":$soft-warning,
+  "soft-danger":$soft-danger,
+  "soft-dark":$soft-dark,
+   
+  
+);

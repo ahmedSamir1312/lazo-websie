@@ -1,837 +1,11 @@
-// /* You can add global styles to this file, and also import other style files */
-// //@import "~bootstrap/dist/css/bootstrap.css";  
-// //     "node_modules/bootstrap-icons/font/bootstrap-icons.css",
-// @import 'ngx-owl-carousel-o/lib/styles/scss/owl.carousel';
-// @import 'ngx-owl-carousel-o/lib/styles/scss/owl.theme.default';
-// @import "@ng-select/ng-select/themes/default.theme.css";
-// @import 'ngx-toastr/toastr';
-// @import 'mapbox-gl/dist/mapbox-gl.css';
-// @import '@mapbox/mapbox-gl-geocoder/lib/mapbox-gl-geocoder.css';
-// @font-face {
-//   font-family: myFirstFont;
-//   // src: url('assets/fonts/Open_Sans/OpenSans-Light.ttf'); 
-//   src: url('assets/fonts/Open_Sans/static/OpenSans-Medium.ttf');
-// }
- 
-// html, body {
-//   height: 100vh;  
-//   background-color:#fafafa;
-//   scroll-behavior: smooth;
-//   font-family: myFirstFont !important;
-// }
 
-// body { 
-//    margin: 0;
-
-//   &::-webkit-scrollbar {
-//     width:5px !important ;
-//     height:5px !important;
-//   }
-
-//   &::-webkit-scrollbar-track {
-//       background: #eceaea;
-//   }
-
-//   &::-webkit-scrollbar-thumb {
-//       background:#E21B33;
-//       border-radius: 30px;
-//   }
-
-//   &::-webkit-scrollbar-thumb:hover {
-//       background: #E21B33;
-//   }
-// }
-
-// .btn-soft-danger {
-//   color: #E21B33 !important;
-//   border:1px solid #FDE9EB !important;
-//   background-color: #FDE9EB !important;
-// }
-// .mat-mdc-menu-panel {
-//   &::-webkit-scrollbar {
-//     width:5px !important ;
-//     height:5px !important;
-//   }
-
-//   &::-webkit-scrollbar-track {
-//       background: #eceaea;
-//   }
-
-//   &::-webkit-scrollbar-thumb {
-//       background:#e9e8e8;
-//       border-radius: 30px;
-//   }
-
-//   &::-webkit-scrollbar-thumb:hover {
-//       background:#E21B33;
-//   }
-// }
- 
-// // .mat-h1, .mat-headline-5, .mat-typography .mat-h1, .mat-typography .mat-headline-5, .mat-typography h1 {
-// //   //font-family: myFirstFont !important;
-// // }
-
-// .mat-typography h1  {
-//   font-weight: 900 !important;
-//   font-size: 24px !important;
-// }
- 
-// .prevent-column-overflow {
-//   -moz-hyphens:auto;
-//   -ms-hyphens:auto;
-//   -webkit-hyphens:auto;
-//   hyphens:auto;
-//   word-wrap:break-word;
-// }
-// //////////////////////Public Style///////////////////////////
-//   .form-group {
-  
-//     input.form-control {
-//       border :1px solid #E6E9EC !important;
-//       padding: 12px ;
-    
-//       &::placeholder {
-//         color :#B0BAC3;
-//       }
-
-//       &:focus {
-//         outline: none ;
-//         box-shadow: none;
-//         caret-color: #E21B33;
-//       }
-//     }
-
-//     input.form-control.is-invalid {
-//       border :1px solid #E21B33 !important;
-//     }
-//   }
-
-//   .card {
-//     border-color: #E6E9EC;
-//     border-radius:10px;
-//   }
-
-//   .h-100 {
-//     height: 100%; 
-//   } 
-
-//   .sm-my-4 {
-//     @media (max-width: 768px) { margin: 25px 0px; } 
-//   }
-
-//   .sm-mt-4 {  
-//     @media (max-width: 768px) { margin-top: 25px; }
-//   }
-
-//   a , button , .pointer {
-//     cursor: pointer;
-//   }
-
-//   button.btn {
-//     padding: 10px !important;
-//   }
-   
-//   .btn.show , .btn:first-child:active { 
-//     border-color: transparent !important;
-//   }
-
-//   a {
-//     text-decoration: none;
-//     color:#000 ;
-//   }
-// //////////////////////Owl-Carousel///////////////////////////
-//   .banners , .product_carousel , .seller_carousel ,.gift_carousel {
-
-//     .owl-carousel .owl-stage-outer { 
-//       z-index: 2;
-//       border-radius:5px;
-//     }
-    
-//     .owl-theme .owl-dots  {
-//       margin-top: 0 !important; 
-//       z-index: 3;
-//       position: relative;
-//       bottom:45px;
-//       @media (max-width: 768px) {  display:none !important;  } 
-//       .owl-dot {
-//         span {
-//           width: 35px;
-//           height: 4px;
-//           margin: 5px 7px;
-//           background: #fff;
-//           display: block;
-//           transition: opacity 200ms ease;
-//           border-radius: 2px;
-                
-//           &:hover {
-//             background: #E6E9EC;
-//           }
-//         }
-
-//         &.active {
-//           span {
-//             background: #E21B33 !important;
-//           }
-//         }
-//       }
-//     }
-
-//   }
-  
-// //multiple silde product , service ,seller
-//   .product_carousel , .seller_carousel ,.gift_carousel{ 
-
-//     .owl-carousel.owl-drag .owl-item {
-//        height: auto !important;
-//        max-width: 246px !important;
-//        display: inline !important ;
-//     }
-
-//     .owl-carousel .owl-item { // for star rating image 
-//       img[title="product"]  {
-//         width:auto !important ;
-//         display: inline !important ;
-//       }
-//      }
-  
-//     // .owl-nav {
-//     //   // display:block !important;
-//     //   // @media (max-width: 768px) {  display:none !important;  } 
-
-//     //   // .owl-prev , .owl-next { 
-//     //   //   @media (min-width: 992px) {   bottom: 120px !important;  } 
-//     //   //   @media (min-width: 1024px) {   bottom: 125px !important;  } 
-//     //   //   @media (min-width: 1440px) {   bottom: 135px !important;  } 
-//     //   //   position: absolute;
-//     //   //   bottom: 0px;
-//     //   //   height: 22px;
-//     //   //   width: 22px;
-//     //   //   border-radius: 50%;
-      
-//     //   //   img{
-//     //   //     position: relative;
-//     //   //     bottom:4px; 
-//     //   //   }
-
-//     //   //   &:active , &:hover {
-//     //   //     background-color: #FDE9EB;
-//     //   //     transition:background-color 0.2s ease-in-out;
-//     //   //     img {
-//     //   //       transition:filter 0.2s ease-in-out;
-//     //   //       filter: brightness(0) saturate(100%) invert(13%) sepia(96%) saturate(3678%) hue-rotate(345deg) brightness(110%) contrast(89%);
-//     //   //     }
-//     //   //   }
-//     //   // }
-
-//     //   // .owl-prev { 
-//     //   //   left: -30px; 
-//     //   //   img {
-//     //   //     // bottom: 3px;
-//     //   //     // right: 0px;
-//     //   //     bottom: 4px;
-//     //   //     right: 1px;
-//     //   //   }
-//     //   // }
-
-//     //   // .owl-next {  
-//     //   //   right: -30px; 
-//     //   //   img{
-//     //   //     left: 1px;
-//     //   //     // top: -3px;
-//     //   //     top: -5px;
-//     //   //   }
-//     //   // }
-
-//     // }
-
-//   button.owl-prev , button.owl-next { 
-//       background: #FDE9EB;
-//       border : 1px solid #FDE9EB;
-//       border-radius: 50%;
-//       position: relative;
-//       z-index: 99;
-//       top: 166px;
-//       height: 22px;
-//       width: 22px;
-  
-//       img {
-//           margin-bottom: 5px;
-//           filter: brightness(0) saturate(100%) invert(27%) sepia(29%) saturate(3572%) hue-rotate(334deg) brightness(106%) contrast(120%);
-//       }
-  
-//       @media (max-width:600px) { 
-//          display: none;
-//       }
-  
-//   }
-  
-//   button.owl-prev {
-//     left: -25px;
-//     img {
-//       margin-left: -1px;
-//     } 
-//   }
-  
-//   button.owl-next {
-//     top: -182px;
-//     right: -7px;
-//      float: right;
-//      @media (max-width:1024px) { 
-//         top: -182px;
-//         right: -25px; 
-//      } 
-//      @media (max-width:768px) { 
-//         right: -26px;
-//       }
-//     img {
-//       margin-left: 1px; 
-//     }
-//   }
-  
-//   .owl-prev.disabled, .owl-next.disabled {
-//       opacity: 0.5;  
-//       pointer-events: none;  
-//       background-color: #ddd;
-//       img {
-//           filter: brightness(0) saturate(100%) invert(42%) sepia(4%) saturate(924%) hue-rotate(27deg) brightness(94%) contrast(90%);
-//       }
-//   }
-
-//   }
-  
-//   .seller_carousel ,.gift_carousel{ 
-//     .owl-nav {
-//       display:none !important;
-//     }
-//   }
- 
-//  ///////////// Accordion - Side Filter Page /////////////
- 
-//   .main_filter {
-//     .panel-group {
-//       border:1px solid #E9EAEF ;
-//       border-radius: 5px;
-//       .panel {  
-//         .card {
-//           border-color:transparent ;
-//           .card-header {
-//             color: #000;
-//             border-bottom: none;
-//             background-color: transparent;
-//             padding-bottom: 0px;
-//             padding: 12px;
-//             .accordion-toggle {
-//               .btn-link {
-//                 color:#000;
-//                 text-decoration: none;
-//                 font-weight:500;
-//                 font-size: 18px;
-//               }
-//             }
-//           }
-//           .card-body {
-//             // padding : 2px 8px;
-//             padding: 0px;
-//           }
-//         }
-//       } 
-//     }
-    
-
-//     accordion-group[heading="Filter"] {
-//     .panel-heading:first-of-type {
-//         pointer-events: none;
-//         background-color: #F4F5F7 !important;
-//         @media (max-width:425px) {  pointer-events: auto; } 
-//         .accordion-toggle {
-//           display: flex;
-//           button {
-//             order:2; 
-//           }
-
-//           span {
-//             order:1; 
-//             align-self:center;
-//             img {
-//               height: 22px;
-//               width: 22px;
-//             }
-
-//           }
-//         }
-//       }
-//     }
-
-//     accordion-group:not(accordion-group[heading="Filter"]) {
-//       .card {
-//         margin-top: 10px; 
-
-//         .card-body {
-//           padding : 0px 20px !important;
-//         }
-//       }
-//       .panel-heading:first-of-type {
-//         pointer-events: auto;
-//         padding:5px !important;
-//         background-color: transparent !important;
-//         // background-color: yellow !important;
-//         margin-top:5px;
-//       }
-
-//       .accordion-toggle {
-//         display: flex;
-//         justify-content: space-between;
-//         button {
-//           order:1 !important; 
-//         }
-
-//         span {
-//           margin-right: 12px;
-//           order:1 !important; 
-//           align-self:center;
-//           img {
-//             filter: brightness(0) saturate(100%) invert(14%) sepia(88%) saturate(5453%) hue-rotate(347deg) brightness(94%) contrast(87%);
-//           }
-//         }
-//       }
-  
-      
-//     }
-  
-//   }
-
-//  /////////////////////////mat Tabs//////////////////////////
-
-//   .mat-mdc-tab.mdc-tab {
-//     max-width: 120px;
-//     @media (max-width:768px) { max-width:50% } 
-//     .mdc-tab__text-label { 
-//       color:#8088A4 !important;
-//     }
-
-//     .mdc-tab__ripple::before {  
-//       background-color:#56575a!important; 
-//     }
-
-//   }
-  
-//   .mat-mdc-tab.mdc-tab--active   { 
-//     .mdc-tab__text-label {
-//       color:red !important;
-//     }
-
-//     .mdc-tab__ripple::before {  
-//       background-color:#d32435f5 !important; 
-//     }
-//   }
-
-//   .mat-mdc-tab .mdc-tab-indicator__content--underline {
-//     border-color: red !important;
-//     top: 2px;
-//     position: relative;
-//   }
-  
-//   .mat-mdc-tab-labels {
-//     border-bottom:2px solid #E9E9E9;
-//   }
- 
-//   .mat-mdc-tab-ripple {
-//     visibility: hidden ; 
-//   }
-  
-//  ////////////////////////ng-select//////////////////////////
- 
-//   .ng-select  {
-   
-//     .ng-select-container  { 
-//       .ng-value-container   {
-//           align-items: center;
-//           padding-left: 15px;
-//           padding-right: 15px;
-//           @media (max-width: 768px) {
-//             padding-left: 10px;
-//             padding-right: 10px;
-//           } 
-//         .ng-input>input  {
-//           display: none;
-//         }
-//       }
-//     }
-   
-//     .ng-arrow-wrapper  { 
-//       .ng-arrow {
-//         filter: brightness(0) saturate(100%) invert(23%) sepia(45%) saturate(5931%) hue-rotate(341deg) brightness(88%) contrast(102%) !important;
-//       }
-
-//       &:hover {
-//         .ng-arrow {
-//           filter: brightness(0) saturate(100%) invert(23%) sepia(45%) saturate(5931%) hue-rotate(341deg) brightness(88%) contrast(102%) !important;
-//         }
-//       }
-  
-//     }
-     
-//   }
- 
-//   .ng-select.ng-select-single .ng-select-container  {
-//     background: #fce8ea;
-//     border-color: #fce8ea;
-//     color: #dc3545; 
-//   }
- 
-//   .ng-dropdown-panel {
-//     border: none ; 
-//     right: -8px !important;
-//     left: inherit;
-
-//     .ng-dropdown-panel-items {
-//       .ng-option {
-//         margin-bottom: 10px !important;
-//         background-color: #d5d5d530;
-//         text-align: left; // style option alignment
-//       }
-      
-//       .ng-option.ng-option-selected, .ng-option.ng-option-selected.ng-option-marked { // option selected 
-//         color: #dc3545 !important;
-//         background-color: #fce8ea !important;
-//       }
-
-//       .ng-option.ng-option-marked { // option hover 
-//         background-color: #d5d5d530;
-//         font-weight: 500;
-//       }
- 
-//       .ng-option.ng-option-selected  , .ng-option.ng-option-selected.ng-option-marked { 
-//         .ng-option-label   {
-//           font-weight: 400 !important;
-//         }
-       
-//       }
-
-//     }
-
-//     .scroll-host  {
-//       padding: 10px !important;
-//      box-shadow:0px 10px 15px -3px rgb(6 5 5 / 8%);
-//     }
- 
-//   }
-
-//   .ng-dropdown-panel.ng-select-bottom {
-//     margin-top: 14px; 
-//     min-width: 160px; 
-//   }
- 
-//   .ng-select.ng-select-focused:not(.ng-select-opened) > .ng-select-container {
-//     border-color: transparent;
-//     box-shadow: none;
-//   }
- 
-//   .ng-clear-wrapper {  //hide x button
-//     display: none !important;
-//   }
- 
-//  //////////////////////// mat input //////////////////////////
-
-//   // .mat-mdc-form-field { 
-//   //   width: 100%;
-//   // }
-
-//   .mat-mdc-form-field {
-//     width: 100%;
-//     // position: relative;
-//     // background: yellow;
-//     // bottom: 36px;
-//   }
- 
-
-//   .mat-mdc-form-field-focus-overlay {
-//     background-color: transparent !important;
-//   }
-
-//   .mdc-line-ripple .mdc-line-ripple--active {
-//     &::after , &::before {
-//       border-bottom:none !important ;
-//     }
-//   }
-
-//   .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-line-ripple::before , .mdc-text-field--filled  .mdc-line-ripple::before ,
-//   .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-line-ripple::after , .mdc-text-field--filled  .mdc-line-ripple::after  {
-//     border-bottom:none !important ;
-//   }
-
-//   .mat-mdc-text-field-wrapper {
-//     width: 100%;
-//     height: 50px;
-//     z-index: 1005;
-//     bottom: 28px; 
-//     position: relative;
-//     top: 10px ;
-//   }
- 
-//   .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-text-field__input {
-//     caret-color: #E21B33 !important;
-//     text-indent: 18px !important;
-//     border-radius: 5px !important;
-//     &::placeholder {
-//       color:#B0BAC3 !important;
-//       font-size:14px;
-//     }
-  
-//   }
- 
-//   .mdc-text-field--filled:not(.mdc-text-field--disabled) {
-//     background-color: #fff !important;
-//     border: 1px solid #E6E9EC;
-//     border-radius: 5px;
-//   }
- 
-//   .mdc-text-field--no-label .mat-mdc-form-field-infix { 
-//     min-height: 50px;
-//     padding-top: 14px !important;
-//     padding-bottom: 0 !important;
-//   }
-
-//  ////////////////////////////mat paginator/////////////////////////////
- 
-//  .mat-mdc-paginator-page-size {
-//   display: none !important;
-//  }
-
-//  .mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
-//   background-color: #c31919 !important;
-//  }
-
-//  .mat-mdc-paginator-icon {
-//     fill: lavenderblush !important;
-//  }
-
-//   .mat-mdc-icon-button svg {
-//     filter: brightness(0) saturate(100%) invert(25%) sepia(35%) saturate(4642%) hue-rotate(334deg) brightness(91%) contrast(111%) !important;
-//   }
-
-//   .mat-mdc-paginator {
-//     color:#8088a4; 
-//   }
-
-//  ////////////////////////////PH ITEMS/////////////////////////////
-
-//  .ph-item {
-//   border-radius: 8px ;
-//  }
- 
-//  .owl-carousel.owl-drag .owl-item > img[alt="details"]{
-//  // border-radius: 5px;
-//  // height: 300px;
-//   background: #fbfbfb;
-//   border: 1px solid #f5f1f1;
-//  }
-  
-//  ////////////////////////// ngx-otp-input////////////////////////////
-//  .ngx-otp-input-box {
-//   width: 55px !important;
-//   height: 55px !important;
-//   margin: 10px 20px !important;
-//   padding: .5rem ;
-//   font-size: 1.5rem;
-//   text-align: center;
-//   border: 1px solid #F4F5F7 !important;
-//   border-radius: 5px;
-//   outline: none;
-//   background: #FCFCFD !important;
-//   caret-color: red ;  
-//   @media (max-width:1024px) { margin: 10px 5px !important;} 
-//  }
-
-//  .ngx-otp-input-form {
-//   display: flex !important;
-//   justify-content: center !important;
-//  }
-//  ////////////////////////// mat menu////////////////////////////
-//  .mat-mdc-button:not(:disabled) {
-//     color: #E21B33 !important;
-//     background: #FDE9EB !important;
-//  } 
-
-//  .mat-mdc-button.account { 
-//   color: #000 !important;  
-//   background: transparent !important;  
-//   // &:active , &:hover {
-//   //   // background-color: #FDE9EB !important;
-//   //   //color: #E21B33 !important;
-//   // }
-
-//   .mat-mdc-button-persistent-ripple::before { 
-//     background-color: transparent !important;
-//   }
-// }
-
-// // .mat-mdc-menu-item:not([disabled]):hover {
-// //   color:#000 !important ;
-// // }
-
-//  .mat-ripple {
-//   visibility: hidden !important;
-//  } 
- 
-//  .mat-elevation-z8, .mat-mdc-elevation-specific.mat-elevation-z8 {
-//   // box-shadow: none !important;
-//   box-shadow:0px 5px 5px -3px rgb(230 212 212 / 20%), 0px 8px 10px 1px rgb(255 250 250 / 14%), 0px 3px 14px 2px rgb(131 115 115 / 12%) !important;
-//  }
- 
-//  .mat-mdc-menu-item {
-//   min-width: 230px !important;
-//  }
-
-//  .mat-mdc-menu-item:not([disabled]):hover {
-//   background-color:transparent !important;
-//   color:#000 !important ;
-  
-//  }
-// ////////////////////stepper////////////////////////
-
-//  .mat-horizontal-stepper-header-container {
-//   display: none !important;
-// }
-
-// .mat-stepper-vertical, .mat-stepper-horizontal { 
-//   border-radius: 5px !important;
-// }
-  
-// .modal-header {
-//   border-bottom: none !important;
-// }
- 
-// ////////////////////floating-label////////////////////
-// .form-floating > label {
-//    left: 10px;
-//    color:#A5ABBF !important;
-// }
-
-// .form-floating > .form-control:focus ~ label {
-//   color:#A5ABBF!important;
-// }
-
-// .form-control {
-//   // border:1px solid #F4F5F7 !important;
-//   caret-color: #c31919;
-//   &:focus {
-//     outline: none;
-//     box-shadow:none;
-//   }
-   
-// }
-
-// ///////////////////////Time Picker//////////////////////
-// .clock-face__number > span.active ,.clock-face__clock-hand , .timepicker__header ,.timepicker-button {
-//   background-color: #E21B33 !important;
-//   color:#fff !important ;
-// }
-
-// .clock-face__clock-hand_minute {
-//   &::before {
-//     border-color: #E21B33 !important;
-//   } 
-// }
-
-// .ngx-material-timepicker-toggle {
-//   &:focus {
-//     background-color:transparent !important;
-//   }
- 
-// }
-
-// .timepicker-button {
-//   margin: 0 5px  !important ;
-// }
-
-// //////////////////////mat-date picker/////////////////////
-// .mat-mdc-text-field-wrapper { 
-//   z-index: 99;
-// }
-
-// .mat-datepicker-toggle  {
-//   color: #E21B33 !important;
-// }
-
-// .mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
-//   background-color:transparent !important;
-// }
-
-// .mat-mdc-form-field-has-icon-suffix .mat-mdc-text-field-wrapper {
-//   padding-left: 0 !important;
-//   padding-right: 0 !important;
-// }
-
-// .mat-calendar-body-selected {
-//   background-color: #E21B33 !important;
-// }
- 
-
-// .mat-calendar-body-today:not(.mat-calendar-body-selected):not(.mat-calendar-body-comparison-identical) {
-//   border-color: #FDE9EB  !important;
-//   background-color: #FDE9EB  !important;
-//   color:#E21B33  !important ;
-// }
-
-// .mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover>.mat-calendar-body-cell-content:not(.mat-calendar-body-selected):not(.mat-calendar-body-comparison-identical) {
-//   background-color:#FDE9EB !important;
-//   color:#E21B33  !important ;
-// }
-
-
-// ////////////////////mat slide///////////////////
-// // true case
-// .mdc-switch.mdc-switch--selected:enabled .mdc-switch__handle  {
-//   &::after {
-//     background: #fff !important;
-//     border: 2px solid #E21B33 !important;
-//   }
-// }
-
-// // true case
-// .mdc-switch:enabled .mdc-switch__track {
-//   &::after  {
-//     background: #e21b33 !important;
-//   }  
-// }
-
-// // false case
-// .mdc-switch.mdc-switch--unselected:enabled .mdc-switch__handle  {
-//   &::after {
-//     background: #fff !important;
-//     border: 2px solid #8088A4 !important;
-//   }
-// }
-
-// // false case
-// .mdc-switch:enabled .mdc-switch__track {
-//   &::before  {
-//     background: #8088A4 !important;
-//   } 
-// }
-
-// .mdc-switch .mdc-switch__handle::before {
-//   background: transparent !important;
-// }
-
-// ////////////////////////
-// .mapboxgl-marker{
-//   svg{
-//    path {
-//       fill:red!important
-//     }
-//   }
-// }
-/* You can add global styles to this file, and also import other style files */
-//@import "~bootstrap/dist/css/bootstrap.css";  
-//     "node_modules/bootstrap-icons/font/bootstrap-icons.css",
 @import 'ngx-owl-carousel-o/lib/styles/scss/owl.carousel';
 @import 'ngx-owl-carousel-o/lib/styles/scss/owl.theme.default';
 @import "@ng-select/ng-select/themes/default.theme.css";
 @import 'ngx-toastr/toastr';
 @import 'mapbox-gl/dist/mapbox-gl.css';
 @import '@mapbox/mapbox-gl-geocoder/lib/mapbox-gl-geocoder.css';
+@import "./assets/theme.scss" ;
 @font-face {
   font-family: myFirstFont;
   // src: url('assets/fonts/Open_Sans/OpenSans-Light.ttf'); 
@@ -840,7 +14,7 @@
  
 html, body {
   height: 100vh;  
-  background-color:#fafafa;
+  background-color:$grey;
   scroll-behavior: smooth;
   font-family: myFirstFont !important;
 }
@@ -854,24 +28,24 @@ body {
   }
 
   &::-webkit-scrollbar-track {
-      background: #eceaea;
+      background: $light;
   }
 
   &::-webkit-scrollbar-thumb {
-      background:#E21B33;
+      background:$danger ;
       border-radius: 30px;
   }
 
   &::-webkit-scrollbar-thumb:hover {
-      background: #E21B33;
+      background:$danger ;
   }
 }
 
-.btn-soft-danger {
-  color: #E21B33 !important;
-  border:1px solid #FDE9EB !important;
-  background-color: #FDE9EB !important;
-}
+// .btn-soft-danger {
+//   color:$danger !important;
+//   border:1px solid $soft-danger !important;
+//   background-color:$soft-danger !important;
+// }
 .mat-mdc-menu-panel {
   &::-webkit-scrollbar {
     width:5px !important ;
@@ -879,22 +53,19 @@ body {
   }
 
   &::-webkit-scrollbar-track {
-      background: #eceaea;
+      background:$light;
   }
 
   &::-webkit-scrollbar-thumb {
-      background:#e9e8e8;
+      background:$light;
       border-radius: 30px;
   }
 
   &::-webkit-scrollbar-thumb:hover {
-      background:#E21B33;
+      background:$danger ; 
   }
 }
  
-// .mat-h1, .mat-headline-5, .mat-typography .mat-h1, .mat-typography .mat-headline-5, .mat-typography h1 {
-//   //font-family: myFirstFont !important;
-// }
 
 .mat-typography h1  {
   font-weight: 900 !important;
@@ -912,27 +83,27 @@ body {
   .form-group {
   
     input.form-control {
-      border :1px solid #E6E9EC;
+      border :1px solid $light;
       padding: 12px ;
     
       &::placeholder {
-        color :#B0BAC3;
+        color :$secondary;
       }
 
       &:focus {
         outline: none ;
         box-shadow: none;
-        caret-color: #E21B33;
+        caret-color:$danger ; 
       }
     }
 
     input.form-control.is-invalid {
-      border :1px solid #E21B33 !important;
+      border :1px solid $danger !important;
     }
   }
 
   .card {
-    border-color: #E6E9EC;
+    border-color: $light;
     border-radius:10px;
   }
 
@@ -962,7 +133,7 @@ body {
 
   a {
     text-decoration: none;
-    color:#000 ;
+    color:$dark ;
   }
 //////////////////////Owl-Carousel///////////////////////////
   .banners , .product_carousel , .seller_carousel ,.gift_carousel {
@@ -983,19 +154,19 @@ body {
           width: 35px;
           height: 4px;
           margin: 5px 7px;
-          background: #fff;
+          background:$white ;
           display: block;
           transition: opacity 200ms ease;
           border-radius: 2px;
                 
           &:hover {
-            background: #E6E9EC;
+            background: $light;
           }
         }
 
         &.active {
           span {
-            background: #E21B33 !important;
+            background:$danger !important;
           }
         }
       }
@@ -1018,75 +189,25 @@ body {
         display: inline !important ;
       }
      }
-  
-    // .owl-nav {
-    //   // display:block !important;
-    //   // @media (max-width: 768px) {  display:none !important;  } 
-
-    //   // .owl-prev , .owl-next { 
-    //   //   @media (min-width: 992px) {   bottom: 120px !important;  } 
-    //   //   @media (min-width: 1024px) {   bottom: 125px !important;  } 
-    //   //   @media (min-width: 1440px) {   bottom: 135px !important;  } 
-    //   //   position: absolute;
-    //   //   bottom: 0px;
-    //   //   height: 22px;
-    //   //   width: 22px;
-    //   //   border-radius: 50%;
-      
-    //   //   img{
-    //   //     position: relative;
-    //   //     bottom:4px; 
-    //   //   }
-
-    //   //   &:active , &:hover {
-    //   //     background-color: #FDE9EB;
-    //   //     transition:background-color 0.2s ease-in-out;
-    //   //     img {
-    //   //       transition:filter 0.2s ease-in-out;
-    //   //       filter: brightness(0) saturate(100%) invert(13%) sepia(96%) saturate(3678%) hue-rotate(345deg) brightness(110%) contrast(89%);
-    //   //     }
-    //   //   }
-    //   // }
-
-    //   // .owl-prev { 
-    //   //   left: -30px; 
-    //   //   img {
-    //   //     // bottom: 3px;
-    //   //     // right: 0px;
-    //   //     bottom: 4px;
-    //   //     right: 1px;
-    //   //   }
-    //   // }
-
-    //   // .owl-next {  
-    //   //   right: -30px; 
-    //   //   img{
-    //   //     left: 1px;
-    //   //     // top: -3px;
-    //   //     top: -5px;
-    //   //   }
-    //   // }
-
-    // }
-
+ 
   button.owl-prev , button.owl-next { 
-      background: #FDE9EB;
-      border : 1px solid #FDE9EB;
-      border-radius: 50%;
-      position: relative;
-      z-index: 99;
-      top: 166px;
-      height: 22px;
-      width: 22px;
-  
-      img {
-          margin-bottom: 5px;
-          filter: brightness(0) saturate(100%) invert(27%) sepia(29%) saturate(3572%) hue-rotate(334deg) brightness(106%) contrast(120%);
-      }
-  
-      @media (max-width:600px) { 
-         display: none;
-      }
+    background: $soft-danger;
+    border : 1px solid $soft-danger;
+    border-radius: 50%;
+    position: relative;
+    z-index: 99;
+    top: 166px;
+    height: 22px;
+    width: 22px;
+
+    img {
+        margin-bottom: 5px;
+        filter: brightness(0) saturate(100%) invert(27%) sepia(29%) saturate(3572%) hue-rotate(334deg) brightness(106%) contrast(120%);
+    }
+
+    @media (max-width:600px) { 
+        display: none;
+    }
   
   }
   
@@ -1100,14 +221,17 @@ body {
   button.owl-next {
     top: -182px;
     right: -7px;
-     float: right;
-     @media (max-width:1024px) { 
+    float: right;
+
+    @media (max-width:1024px) { 
         top: -182px;
         right: -25px; 
-     } 
-     @media (max-width:768px) { 
+    } 
+
+    @media (max-width:768px) { 
         right: -26px;
-      }
+    }
+
     img {
       margin-left: 1px; 
     }
@@ -1116,7 +240,7 @@ body {
   .owl-prev.disabled, .owl-next.disabled {
       opacity: 0.5;  
       pointer-events: none;  
-      background-color: #ddd;
+      background-color: $light;
       img {
           filter: brightness(0) saturate(100%) invert(42%) sepia(4%) saturate(924%) hue-rotate(27deg) brightness(94%) contrast(90%);
       }
@@ -1134,20 +258,20 @@ body {
  
   .main_filter {
     .panel-group {
-      border:1px solid #E9EAEF ;
+      border:1px solid $light ;
       border-radius: 5px;
       .panel {  
         .card {
           border-color:transparent ;
           .card-header {
-            color: #000;
+            color: $dark;
             border-bottom: none;
             background-color: transparent;
             padding-bottom: 0px;
             padding: 12px;
             .accordion-toggle {
               .btn-link {
-                color:#000;
+                color:$dark;
                 text-decoration: none;
                 font-weight:500;
                 font-size: 18px;
@@ -1166,7 +290,7 @@ body {
     accordion-group[heading="Filter"] {
     .panel-heading:first-of-type {
         pointer-events: none;
-        background-color: #F4F5F7 !important;
+        background-color:#F4F5F7 !important;
         @media (max-width:425px) {  pointer-events: auto; } 
         .accordion-toggle {
           display: flex;
@@ -1195,6 +319,7 @@ body {
           padding : 0px 20px !important;
         }
       }
+
       .panel-heading:first-of-type {
         pointer-events: auto;
         padding:5px !important;
@@ -1219,8 +344,6 @@ body {
           }
         }
       }
-  
-      
     }
   
   }
@@ -1231,7 +354,7 @@ body {
     max-width: 120px;
     @media (max-width:768px) { max-width:50% } 
     .mdc-tab__text-label { 
-      color:#8088A4 !important;
+      color:$secondary !important;
     }
 
     .mdc-tab__ripple::before {  
@@ -1242,22 +365,22 @@ body {
   
   .mat-mdc-tab.mdc-tab--active   { 
     .mdc-tab__text-label {
-      color:red !important;
+      color:$danger !important;
     }
 
     .mdc-tab__ripple::before {  
-      background-color:#d32435f5 !important; 
+      background-color:$danger !important; 
     }
   }
 
   .mat-mdc-tab .mdc-tab-indicator__content--underline {
-    border-color: red !important;
+    border-color: $danger !important;
     top: 2px;
     position: relative;
   }
   
   .mat-mdc-tab-labels {
-    border-bottom:2px solid #E9E9E9;
+    border-bottom:2px solid $light;
   }
  
   .mat-mdc-tab-ripple {
@@ -1299,9 +422,9 @@ body {
   }
  
   .ng-select.ng-select-single .ng-select-container  {
-    background: #fce8ea;
-    border-color: #fce8ea;
-    color: #dc3545; 
+    background:$soft-danger;
+    border-color:$soft-danger;
+    color:$danger; 
   }
  
   .ng-dropdown-panel {
@@ -1317,8 +440,8 @@ body {
       }
       
       .ng-option.ng-option-selected, .ng-option.ng-option-selected.ng-option-marked { // option selected 
-        color: #dc3545 !important;
-        background-color: #fce8ea !important;
+        color:$danger !important;
+        background-color: $soft-danger !important;
       }
 
       .ng-option.ng-option-marked { // option hover 
@@ -1337,7 +460,7 @@ body {
 
     .scroll-host  {
       padding: 10px !important;
-     box-shadow:0px 10px 15px -3px rgb(6 5 5 / 8%);
+      box-shadow:0px 10px 15px -3px rgb(6 5 5 / 8%);
     }
  
   }
@@ -1385,19 +508,19 @@ body {
   }
  
   .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-text-field__input {
-    caret-color: #E21B33 !important;
+    caret-color:$danger !important;
     text-indent: 18px !important;
     border-radius: 10px !important;
     &::placeholder {
-      color:#B0BAC3 !important;
+      color:$secondary !important;
       font-size:14px;
     }
   
   }
  
   .mdc-text-field--filled:not(.mdc-text-field--disabled) {
-    background-color: #fff !important;
-    border: 1px solid #E6E9EC;
+    background-color:$white !important;
+    border: 1px solid $light;
     border-radius: 10px;
   }
  
@@ -1409,232 +532,227 @@ body {
 
  ////////////////////////////mat paginator/////////////////////////////
  
- .mat-mdc-paginator-page-size {
-  display: none !important;
- }
+  .mat-mdc-paginator-page-size {
+    display: none !important;
+  }
 
- .mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
-  background-color: #c31919 !important;
- }
+  .mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
+    background-color :$danger !important;
+  }
 
- .mat-mdc-paginator-icon {
-    fill: lavenderblush !important;
- }
+  .mat-mdc-paginator-icon {
+      fill:$soft-danger!important;
+  }
 
   .mat-mdc-icon-button svg {
     filter: brightness(0) saturate(100%) invert(25%) sepia(35%) saturate(4642%) hue-rotate(334deg) brightness(91%) contrast(111%) !important;
   }
 
   .mat-mdc-paginator {
-    color:#8088a4; 
+    color:$secondary; 
   }
 
  ////////////////////////////PH ITEMS/////////////////////////////
 
- .ph-item {
-  border-radius: 8px ;
- }
- 
- .owl-carousel.owl-drag .owl-item > img[alt="details"]{
- // border-radius: 5px;
- // height: 300px;
-  background: #fbfbfb;
-  border: 1px solid #f5f1f1;
- }
+  .ph-item {
+    border-radius: 8px ;
+  }
   
+  .owl-carousel.owl-drag .owl-item > img[alt="details"]{
+  // border-radius: 5px;
+  // height: 300px;
+    background: $light;
+    border: 1px solid $light;
+  }
+    
  ////////////////////////// ngx-otp-input////////////////////////////
- .ngx-otp-input-box {
-  width: 55px !important;
-  height: 55px !important;
-  margin: 10px 20px !important;
-  padding: .5rem ;
-  font-size: 1.5rem;
-  text-align: center;
-  border: 1px solid #F4F5F7 !important;
-  border-radius: 5px;
-  outline: none;
-  background: #FCFCFD !important;
-  caret-color: red ;  
-  @media (max-width:1024px) { margin: 10px 5px !important;} 
- }
-
- .ngx-otp-input-form {
-  display: flex !important;
-  justify-content: center !important;
- }
- ////////////////////////// mat menu////////////////////////////
- .mat-mdc-button:not(:disabled) {
-    color: #E21B33 !important;
-    background: #FDE9EB !important;
- } 
-
- .mat-mdc-button.account { 
-  color: #000 !important;  
-  background: transparent !important;  
-  // &:active , &:hover {
-  //   // background-color: #FDE9EB !important;
-  //   //color: #E21B33 !important;
-  // }
-
-  .mat-mdc-button-persistent-ripple::before { 
-    background-color: transparent !important;
-  }
-}
-
-// .mat-mdc-menu-item:not([disabled]):hover {
-//   color:#000 !important ;
-// }
-
- .mat-ripple {
-  visibility: hidden !important;
- } 
- 
- .mat-elevation-z8, .mat-mdc-elevation-specific.mat-elevation-z8 {
-  // box-shadow: none !important;
-  box-shadow:0px 5px 5px -3px rgb(230 212 212 / 20%), 0px 8px 10px 1px rgb(255 250 250 / 14%), 0px 3px 14px 2px rgb(131 115 115 / 12%) !important;
- }
- 
- .mat-mdc-menu-item {
-  min-width: 230px !important;
- }
-
- .mat-mdc-menu-item:not([disabled]):hover {
-  background-color:transparent !important;
-  color:#000 !important ;
-  
- }
-////////////////////stepper////////////////////////
-
- .mat-horizontal-stepper-header-container {
-  display: none !important;
-}
-
-.mat-stepper-vertical, .mat-stepper-horizontal { 
-  border-radius: 5px !important;
-}
-  
-.modal-header {
-  border-bottom: none !important;
-}
- 
-////////////////////floating-label////////////////////
-.form-floating > label {
-   left: 10px;
-   color:#A5ABBF !important;
-}
-
-.form-floating > .form-control:focus ~ label {
-  color:#A5ABBF!important;
-}
-
-.form-control {
-  border:1px solid #F4F5F7 !important;
-  caret-color: #c31919;
-  &:focus {
+  .ngx-otp-input-box {
+    width: 55px !important;
+    height: 55px !important;
+    margin: 10px 20px !important;
+    padding: .5rem ;
+    font-size: 1.5rem;
+    text-align: center;
+    border: 1px solid $light !important;
+    border-radius: 5px;
     outline: none;
-    box-shadow:none;
+    background: $light !important;
+    caret-color: $danger ;  
+    @media (max-width:1024px) { margin: 10px 5px !important;} 
   }
-   
-}
 
-///////////////////////Time Picker//////////////////////
-.clock-face__number > span.active ,.clock-face__clock-hand , .timepicker__header ,.timepicker-button {
-  background-color: #E21B33 !important;
-  color:#fff !important ;
-}
-
-.clock-face__clock-hand_minute {
-  &::before {
-    border-color: #E21B33 !important;
+  .ngx-otp-input-form {
+    display: flex !important;
+    justify-content: center !important;
+  }
+  ////////////////////////// mat menu////////////////////////////
+  .mat-mdc-button:not(:disabled) {
+      color:$danger !important;
+      background: $soft-danger !important;
   } 
-}
 
-.ngx-material-timepicker-toggle {
-  &:focus {
-    background-color:transparent !important;
-  }
- 
-}
+  .mat-mdc-button.account { 
+    color:$dark  !important;  
+    background: transparent !important;  
+    // &:active , &:hover {
+    //   // background-color: $soft-danger !important;
+    //   //color:$danger !important;
+    // }
 
-.timepicker-button {
-  margin: 0 5px  !important ;
-}
-
-//////////////////////mat-date picker/////////////////////
-.mat-mdc-text-field-wrapper { 
-  z-index: 99;
-}
-
-.mat-datepicker-toggle  {
-  color: #E21B33 !important;
-}
-
-.mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
-  background-color:transparent !important;
-}
-
-.mat-mdc-form-field-has-icon-suffix .mat-mdc-text-field-wrapper {
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-}
-
-.mat-calendar-body-selected {
-  background-color: #E21B33 !important;
-}
- 
-
-.mat-calendar-body-today:not(.mat-calendar-body-selected):not(.mat-calendar-body-comparison-identical) {
-  border-color: #FDE9EB  !important;
-  background-color: #FDE9EB  !important;
-  color:#E21B33  !important ;
-}
-
-.mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover>.mat-calendar-body-cell-content:not(.mat-calendar-body-selected):not(.mat-calendar-body-comparison-identical) {
-  background-color:#FDE9EB !important;
-  color:#E21B33  !important ;
-}
-
-
-////////////////////mat slide///////////////////
-// true case
-.mdc-switch.mdc-switch--selected:enabled .mdc-switch__handle  {
-  &::after {
-    background: #fff !important;
-    border: 2px solid #E21B33 !important;
-  }
-}
-
-// true case
-.mdc-switch:enabled .mdc-switch__track {
-  &::after  {
-    background: #e21b33 !important;
-  }  
-}
-
-// false case
-.mdc-switch.mdc-switch--unselected:enabled .mdc-switch__handle  {
-  &::after {
-    background: #fff !important;
-    border: 2px solid #8088A4 !important;
-  }
-}
-
-// false case
-.mdc-switch:enabled .mdc-switch__track {
-  &::before  {
-    background: #8088A4 !important;
-  } 
-}
-
-.mdc-switch .mdc-switch__handle::before {
-  background: transparent !important;
-}
-
-////////////////////////
-.mapboxgl-marker{
-  svg{
-   path {
-      fill:red!important
+    .mat-mdc-button-persistent-ripple::before { 
+      background-color: transparent !important;
     }
   }
-}
+
+  // .mat-mdc-menu-item:not([disabled]):hover {
+  //   color:$dark !important ;
+  // }
+
+  .mat-ripple {
+    visibility: hidden !important;
+  } 
+  
+  .mat-elevation-z8, .mat-mdc-elevation-specific.mat-elevation-z8 {
+    // box-shadow: none !important;
+    box-shadow:0px 5px 5px -3px rgb(230 212 212 / 20%), 0px 8px 10px 1px rgb(255 250 250 / 14%), 0px 3px 14px 2px rgb(131 115 115 / 12%) !important;
+  }
+  
+  .mat-mdc-menu-item {
+    min-width: 230px !important;
+  }
+
+  .mat-mdc-menu-item:not([disabled]):hover {
+      background-color:transparent !important;
+      color:$dark !important ;
+  }
+////////////////////stepper////////////////////////
+
+  .mat-horizontal-stepper-header-container {
+    display: none !important;
+  }
+
+  .mat-stepper-vertical, .mat-stepper-horizontal { 
+    border-radius: 5px !important;
+  }
+    
+  .modal-header {
+    border-bottom: none !important;
+  }
+ 
+////////////////////floating-label////////////////////
+  .form-floating > label {
+    left: 10px;
+    color:$secondary !important;
+  }
+
+  .form-floating > .form-control:focus ~ label {
+    color:$secondary!important;
+  }
+
+  .form-control {
+    border:1px solid $light !important;
+    caret-color: $danger;
+    &:focus {
+      outline: none;
+      box-shadow:none;
+    } 
+  }
+
+///////////////////////Time Picker//////////////////////
+  .clock-face__number > span.active ,.clock-face__clock-hand , .timepicker__header ,.timepicker-button {
+    background-color:$danger!important;
+    color:$white !important ;
+  }
+
+  .clock-face__clock-hand_minute {
+    &::before {
+      border-color:$danger!important;
+    } 
+  }
+
+  .ngx-material-timepicker-toggle {
+    &:focus {
+      background-color:transparent !important;
+    }
+  }
+
+  .timepicker-button {
+    margin: 0 5px  !important ;
+  }
+
+//////////////////////mat-date picker/////////////////////
+  .mat-mdc-text-field-wrapper { 
+    z-index: 99;
+  }
+
+  .mat-datepicker-toggle  {
+    color:$danger !important;
+  }
+
+  .mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
+    background-color:transparent !important;
+  }
+
+  .mat-mdc-form-field-has-icon-suffix .mat-mdc-text-field-wrapper {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .mat-calendar-body-selected {
+    background-color:$danger!important;
+  }
+  
+  .mat-calendar-body-today:not(.mat-calendar-body-selected):not(.mat-calendar-body-comparison-identical) {
+    border-color: $soft-danger !important;
+    background-color:$soft-danger !important;
+    color:$danger !important ;
+  }
+
+  .mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover>.mat-calendar-body-cell-content:not(.mat-calendar-body-selected):not(.mat-calendar-body-comparison-identical) {
+    background-color:$soft-danger !important;
+    color:$danger !important ;
+  }
+  
+////////////////////mat slide///////////////////
+// true case
+  .mdc-switch.mdc-switch--selected:enabled .mdc-switch__handle  {
+    &::after {
+      background:$white !important;
+      border: 2px solid $danger!important;
+    }
+  }
+
+  // true case
+  .mdc-switch:enabled .mdc-switch__track {
+    &::after  {
+      background:$danger!important;
+    }  
+  }
+
+  // false case
+  .mdc-switch.mdc-switch--unselected:enabled .mdc-switch__handle  {
+    &::after {
+      background: $white !important;
+      border: 2px solid $secondary !important;
+    }
+  }
+
+  // false case
+  .mdc-switch:enabled .mdc-switch__track {
+    &::before  {
+      background:$secondary !important;
+    } 
+  }
+
+  .mdc-switch .mdc-switch__handle::before {
+    background: transparent !important;
+  }
+
+////////////Map////////////
+  .mapboxgl-marker{
+    svg{
+    path {
+        fill:$danger!important
+      }
+    }
+  }

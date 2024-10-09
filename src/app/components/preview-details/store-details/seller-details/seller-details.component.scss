@@ -1,3 +1,5 @@
+@import '../../../../../assets/theme.scss';
+
 .coverPhoto {
     background-position: center;
     background-repeat: no-repeat;
@@ -75,19 +77,19 @@
     0% {
       width: 0;
       height: 0;
-      border-color: #212121;
+      border-color:$soft-dark;
       transform: translate(0,0) rotate(45deg);
     }
     33% {
       width: 4px;
       height: 0;
-      border-color: #212121;
+      border-color:$soft-dark;
       transform: translate(0,0) rotate(45deg);
     }
     100% {
       width: 4px;
       height: 8px;
-      border-color: #212121;
+      border-color:$soft-dark;
       transform: translate(0,-8px) rotate(45deg);
     }
   }

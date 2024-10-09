@@ -16,6 +16,6 @@ export class MissingImageDirective {
     this.el.nativeElement.style.backgroundColor='#fde9eb';
     this.el.nativeElement.style.height='200px';
     // this.el.nativeElement.style.width='100%';
-  }
+   }
 }
  

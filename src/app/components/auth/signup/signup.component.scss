@@ -1,7 +1,9 @@
+@import '../../../../assets/theme.scss';
+
   ::ng-deep .ng-select.ng-select-single .ng-select-container { 
-    background-color: #fff;
-    border-color:#e6e9ec;
-    color:#000;
+    background-color: $white;
+    border-color:$light;
+    color:$dark;
     height: 50px;
   }
 

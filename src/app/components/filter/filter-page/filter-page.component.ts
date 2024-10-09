@@ -5,10 +5,10 @@ import { CommonModule, ViewportScroller } from '@angular/common';
 import { ProductComponent } from '../../../shared/product/product.component';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatTabsModule } from '@angular/material/tabs';
-import { TabsComponent } from '../tabs-filter/tabs-filter.component';
+
 import { TopService } from '../../../services/top.service';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
- import { ToastrModule, ToastrService } from 'ngx-toastr';
+import { ToastrModule, ToastrService } from 'ngx-toastr';
 import { timer } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import { EmptyProductComponent } from '../../../shared/empty-product/empty-product.component';
@@ -16,7 +16,7 @@ import { EmptyProductComponent } from '../../../shared/empty-product/empty-produ
 @Component({
   selector: 'app-filter-page',
   standalone: true, 
-  imports: [CommonModule , RouterModule ,FormsModule ,SideFilterComponent ,ProductComponent , MatPaginatorModule  ,EmptyProductComponent,TabsComponent,MatTabsModule , ToastrModule ],   //InfiniteScrollModule
+  imports: [CommonModule , RouterModule ,FormsModule ,SideFilterComponent ,ProductComponent , MatPaginatorModule  ,EmptyProductComponent,MatTabsModule , ToastrModule ],   //InfiniteScrollModule
   templateUrl: './filter-page.component.html',
   styleUrl: './filter-page.component.scss',
   encapsulation: ViewEncapsulation.None

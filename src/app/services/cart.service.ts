@@ -66,8 +66,20 @@ export class CartService {
     return this.http.post(`${environment.endpoint}/cart-item/delete`,formData)
   }
   
-  wishlistShow(){
-    return this.http.get(`${environment.endpoint}/client/wishlist/show`)
+  wishlistShow(search:any){
+    if(search!='') {
+      let lang:any= localStorage.getItem('lang')
+      if(lang && lang=='ar') {
+        return this.http.get(`${environment.endpoint}/client/wishlist/show?search_by_name_ar=${search}`)
+      }
+      else {
+        return this.http.get(`${environment.endpoint}/client/wishlist/show?search_by_name_en=${search}`)
+      }
+    }
+    else {
+      return this.http.get(`${environment.endpoint}/client/wishlist/show`)
+    } 
+   
   }
 
   addToWishList(type:any,id:any){

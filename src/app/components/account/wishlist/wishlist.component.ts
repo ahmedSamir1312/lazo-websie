@@ -22,10 +22,14 @@ export class WishlistComponent implements OnInit {
   matTabGroup!: any;
   products:any=[];
   services:any=[];
-  searchInputValue:any;
+  searchInputValue:any='';
   show_products:boolean=false;
   show_service:boolean=false ;
+  use_search:boolean=false;
   constructor(private service:CartService){
+    this.use_search=false;
+    this.searchInputValue='';
+    
     if(sessionStorage.getItem('tab')){
       this.matTabGroup=sessionStorage.getItem('tab')?.toString()
     }
@@ -52,17 +56,17 @@ export class WishlistComponent implements OnInit {
   resetShowItem(event:any) {
     this.statusLabel =(event.tab.textLabel).toLowerCase() 
     // this.statusIndex =event.index
-    this.wishlistShow()
+    this.wishlistShow(this.searchInputValue)
   }
 
   ngOnInit(): void {
-     this.wishlistShow()
+     this.wishlistShow(this.searchInputValue)
   }
 
-  wishlistShow(){
+  wishlistShow(search:any){
     this.show_products=true ;
     this.show_service=true ;
-    this.service.wishlistShow().subscribe((res:any)=>{
+    this.service.wishlistShow(search).subscribe((res:any)=>{
       switch(this.statusLabel){
         case 'products':{
           this.show_products=false ;
@@ -80,6 +84,8 @@ export class WishlistComponent implements OnInit {
   }
 
   localSearchValue(searchInputValue:any){
-    console.log("searchInputValue",searchInputValue)
+    this.use_search=true
+    // console.log("searchInputValue",searchInputValue)
+    this.wishlistShow(this.searchInputValue)
   }
 }

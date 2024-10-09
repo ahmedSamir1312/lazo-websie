@@ -45,11 +45,6 @@
                     <mat-menu #menu="matMenu">
                       
                       <button class="btn btn-danger p-3" mat-menu-item (click)="$event.stopPropagation()">  
-                        <!-- <div class="form-group">
-                            <img class="search" src="assets/icons/Search.svg" />
-                            <input type="text" class="form-control w-100" (change)="onChangeSearch($event)"> 
-                        </div>  -->
-
                         <form [formGroup]="form"> 
                             <div class="checkbox"> 
                                 @for(category of Categories.controls ;track category){  
@@ -83,9 +78,12 @@
                 <rating-review [data]="feedBack"> </rating-review> 
             </div>
          }
-         @else { <p class="text-danger py-5"> Sorry , No {{type}} For This Store</p> }
+         @else { 
+            <div class="text-center">
+                <img src="../../../../../assets/shared/{{type=='services'?'no-service':'no-products'}}.svg" height="300px">
+                <h3 class="fw-bold"> Sorry , No {{type|titlecase}} For This Store</h3>
+            </div>
+        }
     </div>
-   
-    
    
 </section>

@@ -1,8 +1,10 @@
+@import '../../../../assets/theme.scss';
+
 .checkbox {
   label {
     display: flex; 
     align-items: center; 
-    color: #8088A4;
+    color: $secondary;
     position: relative;
 
     & > span {
@@ -10,7 +12,7 @@
       height: 20px;
       display: flex;
       justify-content: center;
-      border: 2px solid #8088A4;
+      border: 2px solid  $secondary;
       margin-right: 15px;
       border-radius: 3px;
       transition: all .3s;
@@ -23,7 +25,7 @@
             width: 100%;
             height:1px;
             top:30px;
-            background-color:#E9EAEF;
+            background-color: $light;
         }
     } 
   
@@ -35,9 +37,9 @@
     opacity: 0;
 
     &:checked + label  {
-      color: #E21B33;
+      color: $danger;
       & > span {
-          border: 10px solid #E21B33;
+          border: 10px solid $danger;
           animation: bounce 250ms;
           &::before {
             content: '';
@@ -60,19 +62,19 @@
     0% {
       width: 0;
       height: 0;
-      border-color: #212121;
+      border-color: $soft-dark;
       transform: translate(0,0) rotate(45deg);
     }
     33% {
       width: 4px;
       height: 0;
-      border-color: #212121;
+      border-color:$soft-dark;
       transform: translate(0,0) rotate(45deg);
     }
     100% {
       width: 4px;
       height: 8px;
-      border-color: #212121;
+      border-color:$soft-dark;
       transform: translate(0,-8px) rotate(45deg);
     }
   }
@@ -101,7 +103,7 @@
       position: absolute;
       width:86%;
       height: 1px;
-      background-color: #E9EAEF;
+      background-color:$light;
       bottom: 52px;
       left: 15px;
       right: 15px;
@@ -111,42 +113,33 @@
       position: relative;
       bottom: 5px;
       font-weight: 500;
-      color :#8088A4;
+      color :$secondary;
     }
 
     input.input-radio {
       opacity: 1;
-      box-shadow: 0px 0px 0px 1.5px #BBC0CF;
-      background-color: #fff;
+      box-shadow: 0px 0px 0px 1.5px $secondary;
+      background-color: $white;
       font-size: 1em;
       width: 20px;
       height: 20px;
       margin-right: 12px;
-      border: 4px solid #fff;
+      border: 4px solid $white;
       background-clip: border-box;
       border-radius: 50%;
       appearance: none;
       transition: background-color 0.3s, box-shadow 0.3s;
         &:checked  { 
-          box-shadow: 0px 0px 0px 1px #E21B33;
-          background-color: #E21B33;
+          box-shadow: 0px 0px 0px 1px  $danger;
+          background-color: $danger;
       }
        
       &:checked + span.span_radio {
-        color: #E21B33 !important;
+        color: $danger !important;
       }
     }
   }
-
-  // &:first-child {
-  //   &::after {
-  //     content:'';
-  //     position: absolute;
-  //     width: 95%;
-  //     height:1px;
-  //     background-color:#E9EAEF;
-  //   }
-  // }
+ 
 }
 
 
@@ -157,11 +150,11 @@ margin: 0;
 }
 
 input.form-control {
-background-color:#F4F5F7 ;
-border:1px solid #E9EAEF ;
-&::placeholder {
-  color : #A5ABBF;
-}
+  background-color:#F4F5F7 ;
+  border:1px solid $light ;
+  &::placeholder {
+    color :$secondary ;
+  }
 }
 
  
