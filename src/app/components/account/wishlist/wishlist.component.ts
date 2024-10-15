@@ -76,6 +76,7 @@ export class WishlistComponent implements OnInit {
           break ; 
         }
       }
+      console.log("FSDF",this.products , this.services)
     })
   }
 

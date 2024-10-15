@@ -1,8 +1,10 @@
+@import '../../../../assets/theme.scss';
+
 .dashboard {
     height: 100%;
     width: 40%;
     position: absolute;
-    background-color:$grey;;
+    background-color:$grey;
     top: 0px;
     right: 0px;
     bottom: 0px;

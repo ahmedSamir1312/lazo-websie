@@ -70,7 +70,7 @@
                                                 <div class="col-xl-9 col-md-8"> 
                                                     <h2 class="mb-1">{{item?.service?.name}}</h2>
                                                     <p class="text-secondary mb-1">
-                                                    @for(list of item?.service?.lists ; track list) { 
+                                                    @for(list of item?.service?.list ; track list) { 
                                                         @for(selected_item of list?.client_selected_items_in_cart ; track selected_item) {
                                                             <span>{{selected_item?.name_en|titlecase}}</span> 
                                                         }

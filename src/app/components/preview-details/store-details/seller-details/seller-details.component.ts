@@ -73,6 +73,11 @@ export class SellerDetailsComponent implements OnInit {
   
   }
   
+
+  isEmptyObject(obj:any) {
+    return (obj && (Object.keys(obj).length!= 0));
+  }
+  
   resetShowItem(event:any) {
     this.statusIndex =event.index
     this.router.navigate(['/store',this.statusIndex,this.id] )

@@ -45,8 +45,8 @@ export class VerticalGalleryComponent  implements OnInit{
   startPosition: number = 0;
   productImages:any=[]
   addedToCart:boolean=false;
+  service_type:any;
   cart_data:any;
-
   cart_item_id:any;
   cart_item_quantity:any;
  constructor(private router:Router,private route:ActivatedRoute , private cart:CartService , private toastr:ToastrService ,private service:DetailsService ,public modalService: BsModalService ) {
@@ -60,7 +60,7 @@ export class VerticalGalleryComponent  implements OnInit{
     this.addedWishlist=this.data?.wishlist;
     this.addedToCart=this.data?.in_cart; 
     this.cart_item_id=this.data?.cart_item_id ;
-    
+    this.service_type=this.data?.service_type;
     this.route.queryParams.subscribe((params:any) => { 
       if( Object.keys(params).length!=0){
        this.cart_item_quantity =params.quantity  
@@ -170,7 +170,6 @@ export class VerticalGalleryComponent  implements OnInit{
       this.toastr.error(err?.error?.errors[0],'Error');
     })
   }
-
   updateItem(form:any) {
     this.cart.cartUpdate(form).subscribe((res:any)=>{
       console.log("cartUpdate",res)
@@ -223,5 +222,14 @@ export class VerticalGalleryComponent  implements OnInit{
         } 
       }
     })
+  }
+
+  softServiceInstantOrder() {
+    // this.cart.instantOrder('f').subscribe((res:any)=>{
+    //   // service_id , service_quantity , service_selected_list_ids , service_selected_list_items_ids , payment_method , promocode , 
+    //   //  receiver_name , receiver_phone_number ,card_message , card_from , card_to
+    // },(err:any)=>{
+
+    // })
   }
 }

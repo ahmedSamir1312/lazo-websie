@@ -38,6 +38,7 @@
             <mat-tab label="Reviews"></mat-tab>
            </mat-tab-group> 
         </div>
+
         <div class="col-lg-4 col-md-6 col-12"> 
             <div class="text-end">
                 @if(categories.length!=0) {  
@@ -64,6 +65,7 @@
                 }
             </div>
         </div>
+
         @if(!reciever && categories.length!=0 && type!='reviews') {  
             <store-categories-products [data]="{reciever:reciever ,categories: categories , type:type , titles:[]}"> </store-categories-products>
          }
@@ -72,16 +74,27 @@
          }
          @else if(type=='reviews') { 
             <div>  
+                
                 @if(details?.overall_rating) {
                    <h2 class="fw-bold text-start my-4">Store Ratings & Reviews</h2>
                 }
-                <rating-review [data]="feedBack"> </rating-review> 
+
+                @if(isEmptyObject(feedBack)) {
+                    <div class="text-center">
+                        <img src="../../../../../assets/shared/no-reviews.svg" height="300px">
+                        <h3 class="text-secondary fw-bold"> Sorry , No Reviews For This Store</h3>
+                    </div>
+                }
+                @else {
+                   <rating-review [data]="feedBack"> </rating-review>
+                }
+                
             </div>
          }
          @else { 
             <div class="text-center">
                 <img src="../../../../../assets/shared/{{type=='services'?'no-service':'no-products'}}.svg" height="300px">
-                <h3 class="fw-bold"> Sorry , No {{type|titlecase}} For This Store</h3>
+                <h3 class="text-secondary fw-bold"> Sorry , No {{type|titlecase}} For This Store</h3>
             </div>
         }
     </div>

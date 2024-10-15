@@ -387,8 +387,8 @@ body {
     visibility: hidden ; 
   }
   
-  .mat-mdc-tab-body-wrapper {  // to prevent tabs to push down content
-    display: none !important;
+  .mat-mdc-tab-body-wrapper {   
+    height:0px !important;
   }
  ////////////////////////ng-select//////////////////////////
  

@@ -56,8 +56,7 @@ export class CartService {
         formData.append(key,`${value}`)
       }
    }
-
-    return this.http.post(`${environment.endpoint}/cart/update`,formData)
+   return this.http.post(`${environment.endpoint}/cart/update`,formData)
   }
 
   cartDelete(cart_item_id:any){
@@ -81,7 +80,6 @@ export class CartService {
     } 
    
   }
-
   addToWishList(type:any,id:any){
     const formData:any = new FormData()
     switch (type) {
@@ -97,5 +95,14 @@ export class CartService {
     return this.http.post(`${environment.endpoint}/client/wishlist/toggle`,formData)
   }
 
-   
+  instantOrder(form:any){
+    const formData:any = new FormData()
+    for (const [key, value] of Object.entries(form)) {
+      if(value!=null) {
+        formData.append(key,`${value}`)
+      }
+   }
+   return this.http.post(`${environment.endpoint}/client/instant-order/create`,formData)
+     
+  }
 }
