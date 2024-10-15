@@ -16,9 +16,9 @@ export class CartService {
     public getRefreshGift(): Observable<any> { return this.giftsRefresh.asObservable()}  //recieve
     public setRefreshGift(value: any):void { this.giftsRefresh.next(value)} //send
 
-    private deleteCartItemRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
-    public getCartDeleteItem(): Observable<any> { return this.deleteCartItemRefresh.asObservable()}  //recieve
-    public setCartDeleteItem(value: any):void { this.deleteCartItemRefresh.next(value)} //send
+    // private deleteCartItemRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
+    // public getCartDeleteItem(): Observable<any> { return this.deleteCartItemRefresh.asObservable()}  //recieve
+    // public setCartDeleteItem(value: any):void { this.deleteCartItemRefresh.next(value)} //send
 
     private deleteWishlistItemRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
     public getWishlistDeleteItem(): Observable<any> { return this.deleteWishlistItemRefresh.asObservable()}  //recieve
@@ -94,6 +94,7 @@ export class CartService {
     }
     return this.http.post(`${environment.endpoint}/client/wishlist/toggle`,formData)
   }
+
 
   instantOrder(form:any){
     const formData:any = new FormData()

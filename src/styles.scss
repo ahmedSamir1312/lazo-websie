@@ -41,11 +41,12 @@ body {
   }
 }
 
-// .btn-soft-danger {
-//   color:$danger !important;
-//   border:1px solid $soft-danger !important;
-//   background-color:$soft-danger !important;
-// }
+.btn-soft-danger {
+  color:$danger !important;
+  border:1px solid $soft-danger !important;
+  background-color:$soft-danger !important;
+}
+
 .mat-mdc-menu-panel {
   &::-webkit-scrollbar {
     width:5px !important ;

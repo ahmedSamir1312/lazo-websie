@@ -27,6 +27,7 @@ export class ProductComponent implements OnInit {
   items:any=[];
   type:any=''; 
   sent_type:any ;
+  // isHovered = true;
   constructor(private observer:BreakpointObserver , public router:Router , private cart:CartService  ,public modalService: BsModalService, public service:PublicService, private toastr:ToastrService) {
     this.observer.observe(['(max-width:500px)']).subscribe((screenSizes: any) => {  
       if (screenSizes.matches) {
@@ -36,8 +37,7 @@ export class ProductComponent implements OnInit {
       }
     })
   } 
-
-  isHovered = true;
+ 
   ngOnInit(): void {
     this.type=this.data.type;
     this.items=this.data.values;
@@ -57,60 +57,57 @@ export class ProductComponent implements OnInit {
       }
     }
    
-    this.cart.getCartDeleteItem().subscribe((res:any)=>{
-      if(res[0]==true && this.items?.id==res[1]) {
-        this.items.in_cart=false;
-        // console.log("getCartDeleteItem",res ,"asdsadsadsd",this.data?.values)
-      }
-    })
+    // this.cart.getCartDeleteItem().subscribe((res:any)=>{
+    //   if(res[0]==true && this.items?.id==res[1]) {
+    //     this.items.in_cart=false;
+    //   }
+    // })
   }
  
-  prepareCartItem(id:any){
-   let form:any ;
-   let session:any =localStorage.getItem('session_id');
+  // prepareCartItem(id:any){
+  //  let form:any ;
+  //  let session:any =localStorage.getItem('session_id');
  
-   switch(this.sent_type) {
+  //  switch(this.sent_type) {
     
-      case 'product' : {
-        form = {
-          product_id :id, 
-          product_quantity:1,
-          session_id:session?session:null
-        }
-        break ;
-      }
+  //     case 'product' : {
+  //       form = {
+  //         product_id :id, 
+  //         product_quantity:1,
+  //         session_id:session?session:null
+  //       }
+  //       break ;
+  //     }
       
-      case 'service':{
-        form = {
-          service_id :id, 
-          service_quantity:1,
-          session_id:session?session:null
-        }
-        break ;
-      }
-   }
+  //     case 'service':{
+  //       form = {
+  //         service_id :id, 
+  //         service_quantity:1,
+  //         session_id:session?session:null
+  //       }
+  //       break ;
+  //     }
+  //  }
     
-   this.addItemCart(form)
-   
-  }
+  //  this.addItemCart(form)
+  // }
 
-  addItemCart(form:any) {
-    this.cart.addItemToCart(form).subscribe((res:any)=>{
-      if(res?.status) {
-        if(res?.data?.session_id){
-          localStorage.setItem("session_id",res?.data?.session_id) 
-        }
-        this.items.in_cart= true//res?.data?.in_cart
-        this.toastr.success(res?.message ,'Success');
-      }
-      else {
-        this.toastr.error(res?.errors[0],'Error');
-      }
-    },(err:any)=>{
-      this.toastr.error(err?.error?.errors[0],'Error');
-    })
-  }
-  
+  // addItemCart(form:any) {
+  //   this.cart.addItemToCart(form).subscribe((res:any)=>{
+  //     if(res?.status) {
+  //       if(res?.data?.session_id){
+  //         localStorage.setItem("session_id",res?.data?.session_id) 
+  //       }
+  //       this.items.in_cart= true//res?.data?.in_cart
+  //       this.toastr.success(res?.message ,'Success');
+  //     }
+  //     else {
+  //       this.toastr.error(res?.errors[0],'Error');
+  //     }
+  //   },(err:any)=>{
+  //     this.toastr.error(err?.error?.errors[0],'Error');
+  //   })
+  // }
   addToWishList() {
     this.cart.addToWishList(this.sent_type,this.items?.id).subscribe((res:any)=>{
       if(res?.status) {
@@ -134,7 +131,7 @@ export class ProductComponent implements OnInit {
     })
   }
 
-  viewStore(type:any,id:any) {
+  viewStoreDetails(type:any,id:any) {
     this.router.navigate(['/store',type,id]).then(()=>{
       window.scrollTo({
         top:  0,
@@ -143,8 +140,7 @@ export class ProductComponent implements OnInit {
     })
   }
 
-  viewItems(item_id:any) {
-    
+  viewItemsDetails(item_id:any) {
     window.scrollTo({
       top:  0,
       behavior: 'smooth',

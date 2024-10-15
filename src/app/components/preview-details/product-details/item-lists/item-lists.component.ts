@@ -22,7 +22,14 @@ export class ItemListsComponent implements OnInit {
   @Input('data') data:any;
   @ViewChild('elem',{static:false}) elem!: ElementRef;
  
+  public choices:any = [] 
+  public storedLists:any=[]
+  public selected_checks:any=[]
+  public selected_list_items_ids:any
+  public selected_list_ids:any
+
   constructor(private formBuilder:FormBuilder ,private cart:CartService  ,private route:ActivatedRoute) {
+ 
     this.form = this.formBuilder.group({ 
       lists: new FormArray([]) 
     })
@@ -31,7 +38,7 @@ export class ItemListsComponent implements OnInit {
   ngOnInit(): void {
     this.detail_lists=this.data?.data ;
     this.item_in_cart=this.data?.in_cart ;
- 
+  
     if( this.detail_lists && this.detail_lists.length != 0 ) {    
       for(let i=0 ; i<this.detail_lists.length ; i++) {
         this.addList();
@@ -48,6 +55,15 @@ export class ItemListsComponent implements OnInit {
         }
       }
     }
+
+
+    this.cart.getRefreshList().subscribe((res:any)=>{ //empty list after delete item from cart
+      if(res==null) {
+        this.data.in_cart=false ;
+        this.form.reset()
+      }
+      // console.log("detailsssssssss",res)
+    })
   }
   // public checkOutlist:any=[
   //   {
@@ -288,7 +304,6 @@ export class ItemListsComponent implements OnInit {
                 }
               }
             }
-              
           }
         }
         this.checkValue()  
@@ -344,9 +359,7 @@ export class ItemListsComponent implements OnInit {
     this.checkValue()
   }
 
-  public choices:any = [] 
-  public storedLists:any=[]
-  public selected_checks:any=[]
+ 
   checkValue() {
     this.selected_checks=[]
     this.selected_radios = [];
@@ -367,25 +380,25 @@ export class ItemListsComponent implements OnInit {
       this.choices = [...this.selected_checks , ...this.selected_radios] // collect radio and check value in one array 
       let form:any ;
       if(this.choices.length!=0) {
-        let selected_list_items_ids:any=this.convertArrayOfObjToStr(this.choices) // send to api 
+       this.selected_list_items_ids=this.convertArrayOfObjToStr(this.choices) // send to api 
         let lists = this.storedLists.map((x:any) =>  x.list ); //get list ids
         let simpleArray:any = lists.filter((element:any, i:any) => i === lists.indexOf(element)); // remove redundant from list ids
-        let selected_list_ids:any = simpleArray.join(','); // send to api 
-        console.log("selected_list_ids",selected_list_ids)
-        console.log("selected_list_items_ids",selected_list_items_ids)
+        this.selected_list_ids = simpleArray.join(','); // send to api 
+        // console.log("selected_list_ids",this.selected_list_ids)
+        // console.log("selected_list_items_ids",this.selected_list_items_ids)
         switch(this.type) {
           case 'product': {
             form = {
-               product_selected_list_ids :selected_list_ids ,
-               product_selected_list_items_ids :selected_list_items_ids ,
+               product_selected_list_ids :this.selected_list_ids ,
+               product_selected_list_items_ids :this.selected_list_items_ids ,
              }
             this.cart.setRefreshList(form)
             break ;
           }
           case 'service':{
              form = {
-               service_selected_list_ids :selected_list_ids ,
-               service_selected_list_items_ids :selected_list_items_ids ,
+               service_selected_list_ids :this.selected_list_ids ,
+               service_selected_list_items_ids :this.selected_list_items_ids ,
              }
             this.cart.setRefreshList(form)
             break ;
@@ -437,8 +450,7 @@ export class ItemListsComponent implements OnInit {
   }
 
   resetList(parent_index:any) {
-    
-   (this.f['lists']['controls'][parent_index]['controls']['radios']['controls']).forEach((rad:any , indx:any) => {
+    (this.f['lists']['controls'][parent_index]['controls']['radios']['controls']).forEach((rad:any , indx:any) => {
     this.form.value.lists[parent_index].radios[indx]=false;
      this.f['lists']['controls'][parent_index]['controls']['radios']['controls'][indx].patchValue(false)
     });

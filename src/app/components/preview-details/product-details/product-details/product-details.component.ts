@@ -15,6 +15,7 @@ import { ProductComponent } from '../../../../shared/product/product.component';
 import { UrlService } from '../../../../services/url.service';
 import { FilterService } from '../../../../services/filter.service';
 import { DetailsService } from '../../../../services/details.service';
+import { CartService } from '../../../../services/cart.service';
  
 
 @Component({
@@ -79,13 +80,13 @@ export class ProductDetailsComponent implements OnInit {
   } 
   }
   
-  constructor(private route:ActivatedRoute , private details_service:DetailsService, private router:Router , private filter_service:FilterService,  private urlService:UrlService,private viewPortScroller:ViewportScroller  ){ 
+  constructor(private route:ActivatedRoute , private cart:CartService, private router:Router , private filter_service:FilterService,  private urlService:UrlService,private viewPortScroller:ViewportScroller  ){ 
     this.router.events.pipe(filter((event:any) => event instanceof NavigationEnd)).subscribe((event:NavigationEnd) => {
       this.previousUrl = this.currentUrl;
       this.currentUrl = event.url;
       this.urlService.setPreviousUrl(this.previousUrl);
     });
- 
+     this.cart.setRefreshList(null) // to confirm empty lists 
     // switch(this.type) {
     //   case 'product': {
     //     this.details_service.productDetails(this.id).subscribe((res:any)=>{

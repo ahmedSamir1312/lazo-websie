@@ -44,31 +44,56 @@ export class VerticalGalleryComponent  implements OnInit{
   addedWishlist:boolean=true;
   startPosition: number = 0;
   productImages:any=[]
-  addedToCart:boolean=false;
+  addedToCart:any='';
+  cart_status:boolean=false ;
   service_type:any;
   cart_data:any;
   cart_item_id:any;
-  cart_item_quantity:any;
+  cart_item_quantity:any=0;
  constructor(private router:Router,private route:ActivatedRoute , private cart:CartService , private toastr:ToastrService ,private service:DetailsService ,public modalService: BsModalService ) {
-    this.cart.getRefreshList().subscribe((res:any)=>{
-      this.list_form=res;
-    })
   }
 
   ngOnInit(): void {
     this.productImages=this.data?.images;
     this.addedWishlist=this.data?.wishlist;
-    this.addedToCart=this.data?.in_cart; 
+    this.cart_status =this.data?.in_cart ;
+    this.addedToCart=(this.data?.in_cart==true) ? 'Save Changes' :'Add To Cart' ; 
     this.cart_item_id=this.data?.cart_item_id ;
     this.service_type=this.data?.service_type;
+   
+    this.cart.getRefreshList().subscribe((res:any)=>{
+      console.log("getRefreshListgetRefreshListgetRefreshList",res)
+      if(res) {
+        this.list_form=res;
+        this.cart_status =this.data?.in_cart ;
+        this.addedToCart= (this.cart_status==true) ? 'Save Changes' : 'Add To Cart';
+        console.log("dssadsa",this.data?.in_cart)
+      }
+      else {
+        this.addedToCart= 'Add To Cart' ;
+      }
+    
+    })
+
     this.route.queryParams.subscribe((params:any) => { 
+      // console.log("params",params)
       if( Object.keys(params).length!=0){
        this.cart_item_quantity =params.quantity  
       }
       else {
-        this.cart_item_quantity=this.data?.cart_item_quantity
+        this.cart_item_quantity=this.data?.cart_item_quantity;
       }
     })
+    
+
+    //  this.cart.getCartDeleteItem().subscribe((res:any)=>{
+    //   // console.log("ressssssssss",res[1])
+    //   if(res[0]==true ) {
+    //     this.addedToCart='Add To Cart'
+    //     this.cart_status =res[1]
+    //    this.cart.setRefreshList(null) 
+    //   }
+    // })
   }
   
   changeimage(image: any){
@@ -80,9 +105,10 @@ export class VerticalGalleryComponent  implements OnInit{
   }
   
   prepareCartItem(){
+ 
   let form:any ;
   let session:any =localStorage.getItem('session_id');
-  if(this.addedToCart) {
+  if( this.cart_status ==true) {
     switch(this.type) {
       case 'product': {
         form= {
@@ -137,7 +163,8 @@ export class VerticalGalleryComponent  implements OnInit{
       console.log("addItem",res)
       if(res?.status) {
         // this.cart.setRefreshList(null) // Entered edit mode
-        this.addedToCart=true; // Entered edit mode
+        this.data.in_cart=true; // Entered edit mode
+        this.addedToCart='Added';
         if(res?.data?.session_id){
           localStorage.setItem("session_id",res?.data?.session_id) 
         }
@@ -174,8 +201,10 @@ export class VerticalGalleryComponent  implements OnInit{
     this.cart.cartUpdate(form).subscribe((res:any)=>{
       console.log("cartUpdate",res)
       if(res?.status) {
-        this.cart.setRefreshList(null) //   edit mode
-        this.addedToCart=true; //   edit mode
+        // this.cart.setRefreshList(null) //   edit mode
+        // this.addedToCart=true; //   edit mode
+      this.data.in_cart=true; // Entered edit mode
+      this.addedToCart='Saved'; 
       if(res?.data?.session_id){
           localStorage.setItem("session_id",res?.data?.session_id) 
         }

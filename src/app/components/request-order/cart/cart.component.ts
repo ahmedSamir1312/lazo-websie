@@ -120,9 +120,10 @@ export class CartComponent implements OnInit {
   editItem(item_id:any ,quantity:any,type:any) {
     this.quantity=quantity
     this.router.navigate([`/${type}`,item_id], {queryParams: { 'quantity': this.quantity} }).then(()=>{
-     this.cartMenuToggle(false)
-    }).then(()=>{
       document.body.style.overflowY = 'auto';
+     
+    }).then(()=>{
+      this.cartMenuToggle(false)
     }) 
     this.router.routeReuseStrategy.shouldReuseRoute = function () {
       return false;
@@ -200,15 +201,8 @@ export class CartComponent implements OnInit {
       // console.log("deleteItem",res)
       this.subtotal_price=0
       this.getCartItems(); 
-      this.cart.setCartDeleteItem([true,item]) 
-      // this.router.navigate([], { 
-      //   relativeTo: this.route, 
-      //   // queryParams: { quantity: this.quantity},
-      //   queryParamsHandling: 'merge'
-      // }); 
-      // this.router.routeReuseStrategy.shouldReuseRoute = function () {
-      //   return false;
-      // };
+    //  this.cart.setCartDeleteItem([true,item]) 
+     this.cart.setRefreshList(null)
     },(err:any)=>{
 
     })
