@@ -3,7 +3,7 @@
         <div>  
             <div class="coverPhoto" [lazyBackground]="items?.imagePath"> </div> <!--[style.background-image]="'url('+items?.imagePath+')'"-->
             <div class="overlay"> 
-              <div (click)="addToWishList()"> <img src="assets/shared/{{items?.in_wishlist?'in_wishlist':'not_in_wishlist'}}.svg" > </div>   
+              <div (click)="addToWishList()"> <img src="assets/shared/{{items?.in_wishlist?'in_wishlist':'not_in_wishlist'}}.svg" height="32px"> </div>   
             </div>
             
             <div [ngClass]="{'px-2 pb-2':isMobile,'pb-3 px-3':!isMobile}">  

@@ -68,7 +68,7 @@ export class NavbarComponent implements OnInit {
     this.user={}
     localStorage.removeItem("current_admin") ;
     localStorage.removeItem("token") ;
-    this.cart.setRefreshList(null)
+    this.cart.setRefreshSelectedList({list:{} , in_cart:false})
     this.auth.logout();
     // this.auth.currentUserSubject.next(null);
     if(this.router.url!='/') {

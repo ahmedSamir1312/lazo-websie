@@ -81,12 +81,13 @@ export class ProductDetailsComponent implements OnInit {
   }
   
   constructor(private route:ActivatedRoute , private cart:CartService, private router:Router , private filter_service:FilterService,  private urlService:UrlService,private viewPortScroller:ViewportScroller  ){ 
+   
     this.router.events.pipe(filter((event:any) => event instanceof NavigationEnd)).subscribe((event:NavigationEnd) => {
       this.previousUrl = this.currentUrl;
       this.currentUrl = event.url;
       this.urlService.setPreviousUrl(this.previousUrl);
     });
-     this.cart.setRefreshList(null) // to confirm empty lists 
+     
     // switch(this.type) {
     //   case 'product': {
     //     this.details_service.productDetails(this.id).subscribe((res:any)=>{
@@ -123,7 +124,7 @@ export class ProductDetailsComponent implements OnInit {
         this.relatedProducts({categories_ids:this.category_ids , form_web:1 , type:this.type=='product'?'products':'services'})
       }
    })
- 
+    this.cart.setRefreshSelectedList({list:{} , in_cart:this.details?.in_cart}) // to confirm empty lists 
   }
 
 

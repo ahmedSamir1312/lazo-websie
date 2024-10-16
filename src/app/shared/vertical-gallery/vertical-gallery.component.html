@@ -32,7 +32,39 @@
             <button class="btn btn-danger w-100" (click)="softServiceInstantOrder()"> Order Now </button> 
           }
           @else {
-            <button class="btn btn-danger w-100" (click)="prepareCartItem()"  [ngStyle]="{'pointer-events': (addedToCart=='Added'|| addedToCart=='Saved') ? 'none' : 'auto' }" > {{addedToCart}}  </button> 
+            <!--[ngStyle]="{'pointer-events': (addedToCart=='Added'|| addedToCart=='Saved') ? 'none' : 'auto' }"-->
+            <ng-container [ngSwitch]="cart_status">
+              <ng-container *ngSwitchCase="true">
+                  <ng-container [ngSwitch]="addedToCart">
+                    <ng-container *ngSwitchCase="1"> 
+                      <button class="btn btn-danger w-100"> Added </button>
+                    </ng-container>
+                    <ng-container *ngSwitchCase="2">  
+                       <button class="btn btn-danger w-100" (click)="prepareCartItem()"> Save Changes  </button>
+                    </ng-container>
+                    <ng-container *ngSwitchCase="3">
+                       <button class="btn btn-danger w-100"> 
+                        @if((cart_status | showForMs:100 | async)) {
+                          <span class="spinner-border spinner-border-sm mx-1" role="status" aria-hidden="true"></span>
+                        }
+                       Saved  </button>
+                    </ng-container>
+                  </ng-container>
+              </ng-container>
+
+              <ng-container *ngSwitchCase="false">
+                <ng-container [ngSwitch]="addedToCart">
+                   <ng-container *ngSwitchCase="0">
+                      <button class="btn btn-danger w-100" (click)="prepareCartItem() ; addedToCart=1"> Add To Cart  </button>
+                    </ng-container>
+                    <ng-container *ngSwitchCase="1"> 
+                      <button class="btn btn-danger w-100"> Added </button>
+                    </ng-container>
+                </ng-container>
+              </ng-container>
+       
+          
+          </ng-container>
           }
          
         </div>

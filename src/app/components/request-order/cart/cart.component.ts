@@ -68,7 +68,6 @@ export class CartComponent implements OnInit {
     this.cart.cartShow(this.session_id).pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
       if(items!=null){
           this.cart_items=items['cart_items']
-          // console.log("cart_items",this.cart_items)
           this.cart_items.forEach((cart:any) => {
           this.quantity=cart?.quantity
           this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity))  ; 
@@ -94,9 +93,12 @@ export class CartComponent implements OnInit {
       }
       
      },(err:any)=>{
-      this.cart_items=[]
-      localStorage.removeItem('session_id')
-      this.toastr.error(err.error.errors[0],'Error')
+        this.cart_items=[]
+        localStorage.removeItem('session_id')
+        if(err?.error?.errors) {
+          this.toastr.error(err?.error?.errors[0],'Error')
+        }
+        
      })
   }
 
@@ -121,7 +123,6 @@ export class CartComponent implements OnInit {
     this.quantity=quantity
     this.router.navigate([`/${type}`,item_id], {queryParams: { 'quantity': this.quantity} }).then(()=>{
       document.body.style.overflowY = 'auto';
-     
     }).then(()=>{
       this.cartMenuToggle(false)
     }) 
@@ -165,32 +166,33 @@ export class CartComponent implements OnInit {
           else {
             this.shipping_fee=30 ;
           }
-
         this.total_price=this.subtotal_price + this.shipping_fee + this.discount ;
-        this.cartMenuToggle(true) // to prevent closing cart in case of update quantity in url 
-        switch(type){ // to update quantity for specific 
-          case 'product':{
-            if(id==this.route_id){
-              this.router.navigate([], { 
-                relativeTo: this.route, 
-                queryParams: { quantity: this.quantity},
-                queryParamsHandling: 'merge'
-              }); 
-            }
-            break;
-          }
-          case 'service':{
-            if(id==this.route_id){
-              this.router.navigate([], { 
-                relativeTo: this.route, 
-                queryParams: { quantity: this.quantity},
-                queryParamsHandling: 'merge'
-              }); 
-            }
-            break;
-          }
-        }
-           
+        this.cartMenuToggle(true) // to prevent closing cart in case of update quantity in url.
+
+        // to update quantity for specific .
+        // switch(type){  
+        //   case 'product':{
+        //     if(id==this.route_id){
+        //       this.router.navigate([], { 
+        //         relativeTo: this.route, 
+        //         queryParams: { quantity: this.quantity},
+        //         queryParamsHandling: 'merge'
+        //       }); 
+        //     }
+        //     break;
+        //   }
+        //   case 'service':{
+        //     if(id==this.route_id){
+        //       this.router.navigate([], { 
+        //         relativeTo: this.route, 
+        //         queryParams: { quantity: this.quantity},
+        //         queryParamsHandling: 'merge'
+        //       }); 
+        //     }
+        //     break;
+        //   }
+        // }
+
         });
       }
     }) 
@@ -201,8 +203,8 @@ export class CartComponent implements OnInit {
       // console.log("deleteItem",res)
       this.subtotal_price=0
       this.getCartItems(); 
-    //  this.cart.setCartDeleteItem([true,item]) 
-     this.cart.setRefreshList(null)
+   
+     this.cart.setRefreshSelectedList({list:{} , in_cart:false})
     },(err:any)=>{
 
     })

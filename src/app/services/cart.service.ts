@@ -9,8 +9,8 @@ export class CartService {
   
   constructor(private http:HttpClient) {}
     private itemListRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
-    public getRefreshList(): Observable<any> { return this.itemListRefresh.asObservable()}  //recieve
-    public setRefreshList(value: any):void { this.itemListRefresh.next(value)} //send
+    public getRefreshSelectedList(): Observable<any> { return this.itemListRefresh.asObservable()}  //recieve
+    public setRefreshSelectedList(value: any):void { this.itemListRefresh.next(value)} //send
 
     private giftsRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
     public getRefreshGift(): Observable<any> { return this.giftsRefresh.asObservable()}  //recieve
@@ -20,6 +20,8 @@ export class CartService {
     // public getCartDeleteItem(): Observable<any> { return this.deleteCartItemRefresh.asObservable()}  //recieve
     // public setCartDeleteItem(value: any):void { this.deleteCartItemRefresh.next(value)} //send
 
+
+    //To remove (product/service) from wishlist page when toggle heart icon 
     private deleteWishlistItemRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
     public getWishlistDeleteItem(): Observable<any> { return this.deleteWishlistItemRefresh.asObservable()}  //recieve
     public setWishlistDeleteItem(value: any):void { this.deleteWishlistItemRefresh.next(value)} //send
@@ -45,7 +47,7 @@ export class CartService {
      
     
   }
-   
+ 
   cartUpdate(form:any) {
  
     // formData.append('cart_item_id',form?.cart_item_id)
@@ -64,7 +66,6 @@ export class CartService {
     formData.append('cart_item_id',cart_item_id)
     return this.http.post(`${environment.endpoint}/cart-item/delete`,formData)
   }
-  
   wishlistShow(search:any){
     if(search!='') {
       let lang:any= localStorage.getItem('lang')
@@ -94,8 +95,6 @@ export class CartService {
     }
     return this.http.post(`${environment.endpoint}/client/wishlist/toggle`,formData)
   }
-
-
   instantOrder(form:any){
     const formData:any = new FormData()
     for (const [key, value] of Object.entries(form)) {

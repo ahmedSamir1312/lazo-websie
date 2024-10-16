@@ -29,7 +29,6 @@ export class ItemListsComponent implements OnInit {
   public selected_list_ids:any
 
   constructor(private formBuilder:FormBuilder ,private cart:CartService  ,private route:ActivatedRoute) {
- 
     this.form = this.formBuilder.group({ 
       lists: new FormArray([]) 
     })
@@ -38,7 +37,7 @@ export class ItemListsComponent implements OnInit {
   ngOnInit(): void {
     this.detail_lists=this.data?.data ;
     this.item_in_cart=this.data?.in_cart ;
-  
+    
     if( this.detail_lists && this.detail_lists.length != 0 ) {    
       for(let i=0 ; i<this.detail_lists.length ; i++) {
         this.addList();
@@ -56,13 +55,13 @@ export class ItemListsComponent implements OnInit {
       }
     }
 
-
-    this.cart.getRefreshList().subscribe((res:any)=>{ //empty list after delete item from cart
-      if(res==null) {
-        this.data.in_cart=false ;
+   //empty list   
+    this.cart.getRefreshSelectedList().subscribe((res:any)=>{  
+      this.item_in_cart=res?.in_cart;
+      if(Object.keys(res?.list).length==0) {
+        // this.data.in_cart=false ;
         this.form.reset()
       }
-      // console.log("detailsssssssss",res)
     })
   }
   // public checkOutlist:any=[
@@ -392,7 +391,7 @@ export class ItemListsComponent implements OnInit {
                product_selected_list_ids :this.selected_list_ids ,
                product_selected_list_items_ids :this.selected_list_items_ids ,
              }
-            this.cart.setRefreshList(form)
+            this.cart.setRefreshSelectedList({list:form , in_cart:this.item_in_cart})
             break ;
           }
           case 'service':{
@@ -400,16 +399,15 @@ export class ItemListsComponent implements OnInit {
                service_selected_list_ids :this.selected_list_ids ,
                service_selected_list_items_ids :this.selected_list_items_ids ,
              }
-            this.cart.setRefreshList(form)
+            this.cart.setRefreshSelectedList({list:form , in_cart:this.item_in_cart})
             break ;
           }
         }
       }
       else {
         form = {}
-        this.cart.setRefreshList(null)
+        this.cart.setRefreshSelectedList({list:{} , in_cart:this.item_in_cart})
       }
-     
     }
   }
 

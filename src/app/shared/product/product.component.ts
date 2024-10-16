@@ -1,4 +1,4 @@
-import { Component, Input,  OnInit, TemplateRef } from '@angular/core';
+import { Component, Input,  OnInit } from '@angular/core';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { CommonModule } from '@angular/common';
 import { MissingImageDirective } from '../../directives/missing-image.directive';
@@ -27,7 +27,6 @@ export class ProductComponent implements OnInit {
   items:any=[];
   type:any=''; 
   sent_type:any ;
-  // isHovered = true;
   constructor(private observer:BreakpointObserver , public router:Router , private cart:CartService  ,public modalService: BsModalService, public service:PublicService, private toastr:ToastrService) {
     this.observer.observe(['(max-width:500px)']).subscribe((screenSizes: any) => {  
       if (screenSizes.matches) {
@@ -37,7 +36,6 @@ export class ProductComponent implements OnInit {
       }
     })
   } 
- 
   ngOnInit(): void {
     this.type=this.data.type;
     this.items=this.data.values;
@@ -63,11 +61,10 @@ export class ProductComponent implements OnInit {
     //   }
     // })
   }
- 
   // prepareCartItem(id:any){
   //  let form:any ;
   //  let session:any =localStorage.getItem('session_id');
- 
+
   //  switch(this.sent_type) {
     
   //     case 'product' : {
@@ -113,8 +110,7 @@ export class ProductComponent implements OnInit {
       if(res?.status) {
         console.log("wishlist repsonse",res?.data)
         this.items.in_wishlist=res?.data?.in_wishlist
-        // this.service.setPublicHomeRefresh(true)
-       this.cart.setWishlistDeleteItem({type:this.sent_type , id:this.items?.id})
+        this.cart.setWishlistDeleteItem({type:this.sent_type , id:this.items?.id})
       }
       else {
         this.toastr.error(res?.errors[0],'Error');
@@ -130,7 +126,6 @@ export class ProductComponent implements OnInit {
       }
     })
   }
-
   viewStoreDetails(type:any,id:any) {
     this.router.navigate(['/store',type,id]).then(()=>{
       window.scrollTo({
@@ -139,7 +134,6 @@ export class ProductComponent implements OnInit {
       }) ;
     })
   }
-
   viewItemsDetails(item_id:any) {
     window.scrollTo({
       top:  0,
