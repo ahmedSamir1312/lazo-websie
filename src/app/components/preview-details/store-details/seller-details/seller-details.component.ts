@@ -5,7 +5,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { StoreCategoriesProductsComponent } from '../store-categories-products/store-categories-products.component';
-import {MatMenuModule} from '@angular/material/menu';
+import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
 import { SearchByNamePipe } from '../../../../pipes/search-by-name.pipe';
 import { ReadMoreDescriptionComponent } from '../../../../shared/read-more-description/read-more-description.component';
@@ -112,11 +112,5 @@ export class SellerDetailsComponent implements OnInit {
   // console.log("checked_categories",this.checked_categories)
   
   }
-
-  // onChangeSearch(value:any){
-  //   this.searchArr = this.categories.filter((val:any) =>
-  //     val.name.toLowerCase().includes(value)
-  //   );
-  // }
-  
+ 
 }

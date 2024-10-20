@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { CarouselModule } from 'ngx-owl-carousel-o';
 import { ToastrService } from 'ngx-toastr';
 import { CartService } from '../../services/cart.service';
@@ -12,7 +12,7 @@ import { ShowForMsPipe } from '../../pipes/show-for-ms.pipe';
 @Component({
   selector: 'vertical-gallery',
   standalone: true,
-  imports: [ CarouselModule ,CommonModule, FormsModule ,ShowForMsPipe],
+  imports: [ CarouselModule ,CommonModule, RouterModule, FormsModule ,ShowForMsPipe],
   templateUrl: './vertical-gallery.component.html',
   styleUrl: './vertical-gallery.component.scss'
 })
@@ -51,25 +51,37 @@ export class VerticalGalleryComponent  implements OnInit{
   cart_data:any;
   cart_item_id:any;
   cart_item_quantity:any=0;
- constructor(private router:Router,private route:ActivatedRoute , private cart:CartService , private toastr:ToastrService ,private service:DetailsService ,public modalService: BsModalService ) {
+ constructor(private route:ActivatedRoute , private cart:CartService , private toastr:ToastrService ,private service:DetailsService ,public modalService: BsModalService ) {
+  this.route.queryParams.subscribe((params:any) => { 
+    if( Object.keys(params).length!=0){
+     this.cart_item_quantity =params.quantity  
+    }
+    else {
+      this.cart_item_quantity=this.data?.cart_item_quantity;
+    }
+  })
+    
   this.cart.getRefreshSelectedList().subscribe((res:any)=>{
-    console.log("getRefreshSelectedList",res)
-      if(Object.keys(res?.list).length!=0) {
-        this.list_form=res?.list;
-      }
-      else {
-        this.list_form={};
-      }
-      this.cart_status=res?.in_cart
+    this.cart_status=res?.in_cart
+
+    if(Object.keys(res?.list).length!=0) {
+      this.list_form=res?.list;
+    }
+    else {
+      this.list_form={};
+    }
+
+    if(res?.id==this.id) {
+      this.cart_item_quantity=res?.quantity
       if(res?.btn_status){
         this.addedToCart =1
       }
-       else {
+      else {
         this.addedToCart = (this.cart_status) ? 2 : 0
-       }
-      // // this.addedToCart= (this.addedToCart == 0 && this.cart_status) ? 1 :2
-      console.log("this.cart_status",this.cart_status,this.addedToCart )
-    })  
+      }
+    }
+    
+  })  
 }
 
   ngOnInit(): void {
@@ -78,26 +90,7 @@ export class VerticalGalleryComponent  implements OnInit{
     this.cart_status =this.data?.in_cart ;
     this.addedToCart = (this.cart_status) ? 2 : 0
     this.cart_item_id=this.data?.cart_item_id ;
-    this.service_type=this.data?.service_type;
-  
-    //  this.cart.getCartDeleteItem().subscribe((res:any)=>{
-    //   // console.log("ressssssssss",res[1])
-    //   if(res[0]==true ) {
-    //     this.addedToCart='Add To Cart'
-    //     this.cart_status =res[1]
-    
-    //   }
-    // })
-
-    this.route.queryParams.subscribe((params:any) => { 
-      // console.log("params",params)
-      if( Object.keys(params).length!=0){
-       this.cart_item_quantity =params.quantity  
-      }
-      else {
-        this.cart_item_quantity=this.data?.cart_item_quantity;
-      }
-    })
+    this.service_type=this.data?.service_type ;
   }
   
   changeimage(image: any){
@@ -109,69 +102,64 @@ export class VerticalGalleryComponent  implements OnInit{
   }
   
   prepareCartItem(){
- 
-  let form:any ;
-  let session:any =localStorage.getItem('session_id');
-  if( this.cart_status ==true) {
-    // this.addedToCart =3
-    switch(this.type) {
-      case 'product': {
-        form= {
-          ...this.list_form,
-          cart_item_id: this.cart_item_id ,
-          quantity: this.cart_item_quantity  
-        }
-        this.updateItem(form)
-        break ;
-      }
-      case 'service':{
-        form= {
-          ...this.list_form,
-          cart_item_id: this.cart_item_id ,
-          quantity: this.cart_item_quantity  
-        }
-        this.updateItem(form)
-        break ;
-      }
-    }
+    let form:any ;
+    let session:any =localStorage.getItem('session_id');
     
-  }
-  else {
-   
-    switch(this.type) {
-      case 'product': {
-        form = {
-          ...this.list_form,
-          product_id :this.id, 
-          product_quantity:1,
-          session_id:session?session:null
+    if( this.cart_status ==true) {
+      switch(this.type) {
+        case 'product': {
+          form= {
+            ...this.list_form,
+            cart_item_id: this.cart_item_id ,
+            quantity: this.cart_item_quantity  
+          }
+          this.updateItem(form)
+          break ;
         }
-        this.addItem(form)
-        break ;
-      }
-      case 'service':{
-        form = {
-          ...this.list_form,
-          service_id :this.id, 
-          service_quantity:1,
-          session_id:session?session:null
+        case 'service':{
+          form= {
+            ...this.list_form,
+            cart_item_id: this.cart_item_id ,
+            quantity: this.cart_item_quantity  
+          }
+          this.updateItem(form)
+          break ;
         }
-        this.addItem(form)
-        break ;
       }
     }
-  }
-  console.log("form",form)
+    else {
+      switch(this.type) {
+        case 'product': {
+          form = {
+            ...this.list_form,
+            product_id :this.id, 
+            product_quantity:1,
+            session_id:session?session:null
+          }
+          this.addItem(form)
+          break ;
+        }
+        case 'service':{
+          form = {
+            ...this.list_form,
+            service_id :this.id, 
+            service_quantity:1,
+            session_id:session?session:null
+          }
+          this.addItem(form)
+          break ;
+        }
+      }
+    }
+ 
   }
   
   addItem(form:any) {
     this.cart.addItemToCart(form).subscribe((res:any)=>{
-      console.log("addItem",res)
       if(res?.status) {
         this.addedToCart =1
-        this.cart.setRefreshSelectedList({list:{ product_selected_list_ids :form?.product_selected_list_ids , product_selected_list_items_ids : form?.product_selected_list_items_ids} , in_cart:true , btn_status:1})
-       // this.data.in_cart=true; // Entered edit mode
-        // this.addedToCart='Added';
+        this.cart.setRefreshSelectedList({list:{ product_selected_list_ids :form?.product_selected_list_ids , product_selected_list_items_ids : form?.product_selected_list_items_ids} , in_cart:true , btn_status:1 ,id:this.id})
+     
         if(res?.data?.session_id){
           localStorage.setItem("session_id",res?.data?.session_id) 
         }
@@ -205,19 +193,16 @@ export class VerticalGalleryComponent  implements OnInit{
       this.toastr.error(err?.error?.errors[0],'Error');
     })
   }
+
   updateItem(form:any) {
     this.cart.cartUpdate(form).subscribe((res:any)=>{
-      console.log("cartUpdate",res)
-      if(res?.status) {
-        this.addedToCart =3
-        // this.addedToCart=true; //   edit mode
-    //  this.data.in_cart=true; // Entered edit mode
-      // this.addedToCart='Saved'; 
+    if(res?.status) {
+      this.addedToCart =3
+       
       if(res?.data?.session_id){
           localStorage.setItem("session_id",res?.data?.session_id) 
-        }
+      }
         this.toastr.success(res?.message ,'Success');
-       
       }
       else {
         this.toastr.error(res?.errors[0],'Error');
@@ -252,21 +237,13 @@ export class VerticalGalleryComponent  implements OnInit{
     },(err:any)=>{
       if(err?.error?.errors) {
         this.toastr.error(err?.error?.errors[0],'Error'); 
-      }else {
-        // this.toastr.error(err?.error?.message,'Error'); 
+      }
+      else {
         if(err?.error?.message=="Unauthenticated.") {
           this.modalRef = this.modalService.show(UnauthWishlistComponent, {class:'modal-md modal-dialog-centered'});
         } 
       }
     })
   }
-
-  softServiceInstantOrder() {
-    // this.cart.instantOrder('f').subscribe((res:any)=>{
-    //   // service_id , service_quantity , service_selected_list_ids , service_selected_list_items_ids , payment_method , promocode , 
-    //   //  receiver_name , receiver_phone_number ,card_message , card_from , card_to
-    // },(err:any)=>{
-
-    // })
-  }
+ 
 }

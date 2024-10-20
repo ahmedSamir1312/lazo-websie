@@ -35,15 +35,6 @@ export class ProductDetailsComponent implements OnInit {
  public category_ids:any=[];
  public previousUrl:any;
  public currentUrl:any
- 
-//  public product_arr:any = [ 
-//   {  name:'lazo test 1' , imagePath:'assets/no-image.svg' ,price:'100' ,ratings_count:2 , overall_rating:200 } ,
-//   {  name:'lazo test 2' , imagePath:'assets/no-image.svg' ,price:'100' ,ratings_count:2 , overall_rating:200 } ,
-//   {  name:'lazo test 3' , imagePath:'assets/no-image.svg' ,price:'100' ,ratings_count:2 , overall_rating:200 } ,
-//   {  name:'lazo test 4' , imagePath:'assets/no-image.svg' ,price:'100' ,ratings_count:2 , overall_rating:200 } ,
-//   {  name:'lazo test 5' , imagePath:'assets/no-image.svg' ,price:'100' ,ratings_count:2 , overall_rating:200 } ,
-//   {  name:'lazo test 6' , imagePath:'assets/no-image.svg' ,price:'100' ,ratings_count:2 , overall_rating:200 } ,
-//  ]
   
   ProductOptions: OwlOptions = {
   loop: true,
@@ -87,44 +78,20 @@ export class ProductDetailsComponent implements OnInit {
       this.currentUrl = event.url;
       this.urlService.setPreviousUrl(this.previousUrl);
     });
-     
-    // switch(this.type) {
-    //   case 'product': {
-    //     this.details_service.productDetails(this.id).subscribe((res:any)=>{
-    //       console.log("details",res?.data)
-    //       this.details=res?.data 
-    //     })
-    //    break ;
-    //   }
-    //   case 'service': {
-    //     this.details_service.serviceDetails(this.id).subscribe((res:any)=>{
-    //       this.details=res?.data 
-    //     })
-    //    break ;
-    //   }
-    // }
-
+    
+    this.route.data.subscribe((res:any)=>{ 
+        this.details= res?.data?.a?.data;
+        this.feedBack=res?.data?.b?.data;
+        
+        if(this.details?.categories) {  
+          this.category_ids =this.details?.categories.map((category:any)=>{
+              return category?.id
+          })   
+          this.relatedProducts({categories_ids:this.category_ids , form_web:1 , type:this.type=='product'?'products':'services'})
+        }
+    })
    
-    // if(this.details?.categories) {  
-    //   this.category_ids =this.details?.categories.map((category:any)=>{
-    //       return category?.id
-    //   })   
-    //   this.relatedProducts({categories_ids:this.category_ids , form_web:1 , type:this.type=='product'?'products':'services'})
-    //}
-      
-
-   this.route.data.subscribe((res:any)=>{ 
-       this.details= res?.data?.a?.data;
-      this.feedBack=res?.data?.b?.data;
-      console.log("details",this.details)
-      if(this.details?.categories) {  
-        this.category_ids =this.details?.categories.map((category:any)=>{
-            return category?.id
-        })   
-        this.relatedProducts({categories_ids:this.category_ids , form_web:1 , type:this.type=='product'?'products':'services'})
-      }
-   })
-    this.cart.setRefreshSelectedList({list:{} , in_cart:this.details?.in_cart}) // to confirm empty lists 
+    this.cart.setRefreshSelectedList({list:{} , in_cart:this.details?.in_cart , id:this.details?.id}) // to confirm empty lists 
   }
 
 
@@ -137,15 +104,7 @@ export class ProductDetailsComponent implements OnInit {
   }
   
   back(){
-    // if(this.previousUrl?.includes('?')) {
-    //   console.log("ifffff" )
-    //   // this.router.navigateByUrl('some/route', {queryParams: myParamObject});
-    // }else {
-    //   console.log("elseeee" )
-    //   this.router.navigateByUrl(this.previousUrl);
-    // }
-    //console.log("previousUrl",this.previousUrl )
-    this.router.navigateByUrl(this.previousUrl);
+   this.router.navigateByUrl(this.previousUrl);
   }
 
   relatedProducts(form:any){

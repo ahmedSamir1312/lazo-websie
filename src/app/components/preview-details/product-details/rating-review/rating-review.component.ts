@@ -19,8 +19,8 @@ public feeds :any = [];
   constructor() {}
 
   ngOnInit(): void {
-     this.feed_details=this.data ; 
-     this.feeds=this.data?.ratings
+    this.feed_details=this.data ; 
+    this.feeds=this.data?.ratings
   }
 
 }

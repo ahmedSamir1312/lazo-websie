@@ -29,7 +29,8 @@
         <div class="col-10 ps-1 pe-2">
          
           @if(service_type == "soft_card"){
-            <button class="btn btn-danger w-100" (click)="softServiceInstantOrder()"> Order Now </button> 
+            <!--(click)="softServiceInstantOrder()" -->
+            <button class="btn btn-danger w-100" [routerLink]="['/checkout']" [queryParams]="{id:id}"> Order Now </button> 
           }
           @else {
             <!--[ngStyle]="{'pointer-events': (addedToCart=='Added'|| addedToCart=='Saved') ? 'none' : 'auto' }"-->

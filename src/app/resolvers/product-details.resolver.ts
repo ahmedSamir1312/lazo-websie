@@ -17,7 +17,6 @@ export const productDetailsResolver: ResolveFn<any> = (route, state) => {
   }
  }
  else {
-
   obsArg ={  
     a : inject(DetailsService).productDetails(Id),
     b : inject(DetailsService).productReviews(Id),

@@ -88,7 +88,6 @@ export class CartComponent implements OnInit {
       }
 
       if(this.code){
-        // console.log("getCartItems",this.subtotal_price,this.shipping_fee)
         this.getDiscountValue(this.code)
       }
       
@@ -132,7 +131,7 @@ export class CartComponent implements OnInit {
   
   }
 
-  updateItem(item_id:any ,id:any,type:any,item_quantity:any,btn_type:any) {
+  updateItem(item_id:any ,id:any,item_quantity:any,btn_type:any , lists:any) {
     this.subtotal_price=0;
     item_quantity = +item_quantity
        
@@ -169,42 +168,18 @@ export class CartComponent implements OnInit {
         this.total_price=this.subtotal_price + this.shipping_fee + this.discount ;
         this.cartMenuToggle(true) // to prevent closing cart in case of update quantity in url.
 
-        // to update quantity for specific .
-        // switch(type){  
-        //   case 'product':{
-        //     if(id==this.route_id){
-        //       this.router.navigate([], { 
-        //         relativeTo: this.route, 
-        //         queryParams: { quantity: this.quantity},
-        //         queryParamsHandling: 'merge'
-        //       }); 
-        //     }
-        //     break;
-        //   }
-        //   case 'service':{
-        //     if(id==this.route_id){
-        //       this.router.navigate([], { 
-        //         relativeTo: this.route, 
-        //         queryParams: { quantity: this.quantity},
-        //         queryParamsHandling: 'merge'
-        //       }); 
-        //     }
-        //     break;
-        //   }
-        // }
-
+        this.cart.setRefreshSelectedList({list:lists , in_cart:true  , id:id , quantity:this.quantity})
+        
         });
       }
     }) 
   }
-
-  deleteItem(cart_item_id:any ,item:any){
+  
+  deleteItem(cart_item_id:any , id:any){
     this.cart.cartDelete(cart_item_id).subscribe((res:any)=>{
-      // console.log("deleteItem",res)
       this.subtotal_price=0
       this.getCartItems(); 
-   
-     this.cart.setRefreshSelectedList({list:{} , in_cart:false})
+      this.cart.setRefreshSelectedList({list:{} , in_cart:false  , id:id , quantity:0})
     },(err:any)=>{
 
     })

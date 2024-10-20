@@ -15,12 +15,7 @@ export class CartService {
     private giftsRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
     public getRefreshGift(): Observable<any> { return this.giftsRefresh.asObservable()}  //recieve
     public setRefreshGift(value: any):void { this.giftsRefresh.next(value)} //send
-
-    // private deleteCartItemRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
-    // public getCartDeleteItem(): Observable<any> { return this.deleteCartItemRefresh.asObservable()}  //recieve
-    // public setCartDeleteItem(value: any):void { this.deleteCartItemRefresh.next(value)} //send
-
-
+ 
     //To remove (product/service) from wishlist page when toggle heart icon 
     private deleteWishlistItemRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
     public getWishlistDeleteItem(): Observable<any> { return this.deleteWishlistItemRefresh.asObservable()}  //recieve

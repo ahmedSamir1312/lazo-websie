@@ -111,7 +111,7 @@ export class CheckoutCartComponent implements OnInit {
   getCartItems(){
     this.total_price=0;
     this.cart.cartShow(this.session_id).pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
-     console.log("checkout cartShow",items)
+     //console.log("checkout cartShow",items)
       if(items!=null){
          
           this.cart_items=items['cart_items']
@@ -225,7 +225,7 @@ export class CheckoutCartComponent implements OnInit {
  
   deleteCartItem(id:any){
     this.cart.cartDelete(id).subscribe((res:any)=>{
-      console.log("deleteItem",res)
+     // console.log("deleteItem",res)
       this.subtotal_price=0
       this.getCartItems();
     },(err:any)=>{
