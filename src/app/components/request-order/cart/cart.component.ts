@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { map } from 'rxjs';
+import { map, timer } from 'rxjs';
 import { ActivatedRoute, Router, RouterModule  } from '@angular/router';
  
 import { ToastrService } from 'ngx-toastr';
@@ -68,6 +68,7 @@ export class CartComponent implements OnInit {
     this.cart.cartShow(this.session_id).pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
       if(items!=null){
           this.cart_items=items['cart_items']
+          console.log("cart_items",this.cart_items)
           this.cart_items.forEach((cart:any) => {
           this.quantity=cart?.quantity
           this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity))  ; 
@@ -131,7 +132,7 @@ export class CartComponent implements OnInit {
   
   }
 
-  updateItem(item_id:any ,id:any,item_quantity:any,btn_type:any , lists:any) {
+  updateItem(item_id:any,type:any ,id:any,item_quantity:any,btn_type:any , lists:any,stock_quantity:any) {
     this.subtotal_price=0;
     item_quantity = +item_quantity
        
@@ -150,29 +151,37 @@ export class CartComponent implements OnInit {
       //session_id:this.session_id||null
      }
     this.quantity=item_quantity;
-
-    this.cart.cartUpdate(form).subscribe((res:any)=>{
-      this.cart_items=res?.data['cart_items'];
-      if (res?.status) {
-        this.cart_items.forEach((cart:any) => {
-       
-          this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity))  ; 
-          this.subtotal_price=Number((this.subtotal_price).toFixed(3))
-
-          if(this.subtotal_price>500){
-            this.shipping_fee=0 ;
-          }
-          else {
-            this.shipping_fee=30 ;
-          }
-        this.total_price=this.subtotal_price + this.shipping_fee + this.discount ;
-        this.cartMenuToggle(true) // to prevent closing cart in case of update quantity in url.
-
-        this.cart.setRefreshSelectedList({list:lists , in_cart:true  , id:id , quantity:this.quantity})
-        
-        });
+    console.log(this.quantity ,stock_quantity)
+   
+    // timer(300).subscribe(()=>{
+      if((this.quantity!=Number(stock_quantity)) && type=='product') {
+        this.toastr.error(`The available quantity in store is ${stock_quantity}`,'Error')
       }
-    }) 
+      else {
+        this.cart.cartUpdate(form).subscribe((res:any)=>{
+          this.cart_items=res?.data['cart_items'];
+          if (res?.status) {
+            this.cart_items.forEach((cart:any) => {
+            
+              this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity))  ; 
+              this.subtotal_price=Number((this.subtotal_price).toFixed(3))
+    
+              if(this.subtotal_price>500){
+                this.shipping_fee=0 ;
+              }
+              else {
+                this.shipping_fee=30 ;
+              }
+            this.total_price=this.subtotal_price + this.shipping_fee + this.discount ;
+            this.cartMenuToggle(true) // to prevent closing cart in case of update quantity in url.
+    
+            this.cart.setRefreshSelectedList({list:lists , in_cart:true  , id:id , quantity:this.quantity})
+            
+            });
+          }
+        }) 
+      }
+    // })
   }
   
   deleteItem(cart_item_id:any , id:any){

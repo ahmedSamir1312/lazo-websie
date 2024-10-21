@@ -90,14 +90,5 @@ export class CartService {
     }
     return this.http.post(`${environment.endpoint}/client/wishlist/toggle`,formData)
   }
-  instantOrder(form:any){
-    const formData:any = new FormData()
-    for (const [key, value] of Object.entries(form)) {
-      if(value!=null) {
-        formData.append(key,`${value}`)
-      }
-   }
-   return this.http.post(`${environment.endpoint}/client/instant-order/create`,formData)
-     
-  }
+ 
 }

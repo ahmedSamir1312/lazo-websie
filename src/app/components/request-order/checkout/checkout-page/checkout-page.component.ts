@@ -23,7 +23,7 @@ import { OrdersService } from '../../../../services/orders.service';
 import { CartService } from '../../../../services/cart.service';
 import { CheckoutCartComponent } from '../checkout-cart/checkout-cart.component';
 import { CheckoutStepsComponent } from '../checkout-steps/checkout-steps.component';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { DetailsService } from '../../../../services/details.service';
 
 @Component({
@@ -85,26 +85,42 @@ export class CheckoutPageComponent implements OnInit {
   public instant_show:boolean=false ;
   details:any;
 
-  constructor(private route:ActivatedRoute,private public_service:PublicService , private service_details:DetailsService,private order_service:OrdersService,private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService ,private toastr:ToastrService) {
+  constructor(private route:ActivatedRoute, private router:Router,private public_service:PublicService , private service_details:DetailsService,private order_service:OrdersService,private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService ,private toastr:ToastrService) {
     this.selected_gift=JSON.parse(sessionStorage.getItem('gift')|| '{}');
     this.selected_card=JSON.parse(sessionStorage.getItem('card')|| '{}');
 
     this.form = this.formBuilder.group({
       payment_method:['Credit Card'],
-      gift_box_id:[null],   
-      gift_card_id:[null], 
-      order_type:[null, Validators.required ],
-      receiver_name:[null, Validators.required ],
-      receiver_phone:[null,[Validators.required , Validators.pattern("^(5)([0-9]){8,10}$") ]],
-      receiver_address:[null], //from map required incase of self_order 
-      receiver_address_details:[null, Validators.required ],
-      card_to:[null], 
-      card_from:[null], //name
-      card_message :[null, Validators.required], 
-      delivery_time:[null, Validators.required],
-      delivery_date:[null, Validators.required],
-      is_identity_secret:[0, Validators.required],
       promocode:[null], 
+      hard_cart:this.formBuilder.group({ 
+        gift_box_id:[null],   
+        gift_card_id:[null], 
+        order_type:[null, Validators.required ],
+        receiver_name:[null, Validators.required ],
+        receiver_phone:[null,[Validators.required , Validators.pattern("^(5)([0-9]){8,10}$") ]],
+        card_to:[null], 
+        card_from:[null], //name
+        card_message :[null, Validators.required], 
+        receiver_address:[null], //from map required incase of self_order 
+        receiver_address_details:[null, Validators.required ],
+        delivery_time:[null, Validators.required],
+        delivery_date:[null, Validators.required],
+        is_identity_secret:[0, Validators.required],
+      }),
+
+      soft_cart:this.formBuilder.group({ 
+        service_id : [null, Validators.required],
+        service_quantity : [null, Validators.required], 
+        service_selected_list_ids : [null, Validators.required], 
+        service_selected_list_items_ids : [null, Validators.required], 
+
+        receiver_name:[null, Validators.required ],
+        receiver_phone:[null,[Validators.required , Validators.pattern("^(5)([0-9]){8,10}$") ]],
+        card_to:[null], 
+        card_from:[null], //name
+        card_message :[null, Validators.required], 
+
+      })
     })
 
     this.giftBoxs();
@@ -119,7 +135,7 @@ export class CheckoutPageComponent implements OnInit {
                 gift.selected=false
               });
               this.selected_gift = {}
-              this.form.patchValue({
+              this.f['hard_cart'].patchValue({
                 gift_box_id:null
               })
               break ;
@@ -129,7 +145,7 @@ export class CheckoutPageComponent implements OnInit {
                 card.selected=false
               });
               this.selected_card = {}
-              this.form.patchValue({
+              this.f['hard_cart'].patchValue({
                 gift_card_id:null
               })
               break ;
@@ -147,7 +163,6 @@ export class CheckoutPageComponent implements OnInit {
         this.instant_show=false
       }
     })
- 
   }
  
   ngOnInit(): void {
@@ -158,22 +173,22 @@ export class CheckoutPageComponent implements OnInit {
     if(this.instant_show) {
       this.stepper.selectedIndex=2;
     }
-   }
+  }
   
-   getServiceDetails(id:any){
+  getServiceDetails(id:any){
     this.service_details.serviceDetails(id).subscribe((res:any)=>{
-      this.details= res?.data ;
+      this.details = res?.data ;
       console.log("details",this.details)
     })
-   }
+  }
+
   openMapModel() {
     this.modalRef = this.modalService.show(MapComponent, {class:'modal-lg modal-dialog-centered' ,backdrop:'static' ,keyboard:false});
     this.modalRef.content.event.subscribe((address:any) => {
-      this.form.patchValue({
+      this.f['hard_cart'].patchValue({
         receiver_address:address
       })
     });
- 
   }
 
   giftBoxs() {
@@ -186,7 +201,7 @@ export class CheckoutPageComponent implements OnInit {
       }
      else if((Object.keys(this.selected_gift)).length!=0) {
          
-        this.form.patchValue({
+        this.f['hard_cart'].patchValue({
           gift_box_id:this.selected_gift?.id || null
         })
   
@@ -212,7 +227,7 @@ export class CheckoutPageComponent implements OnInit {
         });
       }
      else if((Object.keys(this.selected_card)).length!=0) {
-        this.form.patchValue({
+        this.f['hard_cart'].patchValue({
           gift_card_id:this.selected_card?.id || null
         })
         
@@ -246,7 +261,7 @@ export class CheckoutPageComponent implements OnInit {
   }
  
   getGiftBox(event:any) {
-    this.form.patchValue({
+    this.f['hard_cart'].patchValue({
       gift_box_id: event.gifts?.id
     })
 
@@ -264,7 +279,7 @@ export class CheckoutPageComponent implements OnInit {
   }
 
   getGiftCard(event:any) {
-    this.form.patchValue({
+    this.f['hard_cart'].patchValue({
       gift_card_id: event.cards?.id
     })
  
@@ -283,12 +298,13 @@ export class CheckoutPageComponent implements OnInit {
  
   identitiChange(event:any){
     if(event.checked==true) {
-      this.form.patchValue({
+      this.f['hard_cart'].patchValue({
+      // this.form.patchValue({
         is_identity_secret:1
       })
     }
     else {
-      this.form.patchValue({
+      this.f['hard_cart'].patchValue({
         is_identity_secret:0
       })
     }
@@ -303,26 +319,32 @@ export class CheckoutPageComponent implements OnInit {
     this.form.patchValue({
       promocode:event!=true ? event :null,
     })
-    console.log("SSS",stepper.selectedIndex)
-    if(stepper.selectedIndex<=1&&!this.instant_show) {  
+    this.counter++
+    if((stepper.selectedIndex == 0) && (!this.instant_show)) {  
       stepper.next();
-      //if(stepper.selectedIndex==1){
-      this.counter++
-        if(this.counter>=2) {
-          this.submitted=true;
+    }
+    else if ((stepper.selectedIndex==1) && (!this.instant_show)) {
+      if(this.counter>=2) {
+        this.submitted=true;
+        if(this.form.invalid){return;}
+        // this.order_service.makeOrder(this.form.value).subscribe((res:any)=>{
+        //   this.toastr.success(res?.message,'Success')
+        //   sessionStorage.removeItem('gift')
+        //   sessionStorage.removeItem('card')
+        //   sessionStorage.removeItem('promo_code')
+        //   this.router.navigate(['/orders']);
+        // },(err:any)=>{
+        //   this.toastr.error(err.error.errors[0],'Error')
+        // })
       
-          if(this.form.invalid){return;}
-          this.order_service.makeOrder(this.form.value).subscribe((res:any)=>{
-            sessionStorage.removeItem('gift')
-            sessionStorage.removeItem('card')
-            sessionStorage.removeItem('promo_code')
-            this.toastr.success(res?.message,'Success')
-          },(err:any)=>{
-            this.toastr.error(err.error.errors[0],'Error')
-          })
-        
-        }
-      //} 
+      }
+       
+    }
+    else if (this.instant_show) {
+      console.log("Here Here Here Here Here")
+      // this.order_service.instantOrder(this.form).subscribe((res:any)=>{
+
+      // })
     }
   }
 }

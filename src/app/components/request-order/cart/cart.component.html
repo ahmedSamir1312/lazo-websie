@@ -49,9 +49,9 @@
                                 <div class="row justify-content-between"> 
                                     <div class="col-md-7 col-9 align-self-center">
                                         <div class="qty-container">
-                                            <button class="qty-btn-minus  btn btn-danger btn-rounded mr-1" type="button" (click)="updateItem(item?.id, item?.product_id, item?.quantity,false,{product_selected_list_ids:item?.product_selected_list_ids ,product_selected_list_items_ids:item?.product_selected_list_items_ids})" [disabled]="item?.quantity==1"> <img src="assets/icons/minus.svg"> </button>
+                                            <button class="qty-btn-minus  btn btn-danger btn-rounded mr-1" type="button" (click)="updateItem(item?.id,'product', item?.product_id, item?.quantity,false,{product_selected_list_ids:item?.product_selected_list_ids ,product_selected_list_items_ids:item?.product_selected_list_items_ids},item?.product?.has_stock)" [disabled]="item?.quantity==1"> <img src="assets/icons/minus.svg"> </button>
                                             <input type="text" name="qty" [value]="item?.quantity" class="input-qty" disabled/>
-                                            <button class="qty-btn-plus btn btn-danger btn-rounded ml-1" type="button"  (click)="updateItem(item?.id, item?.product_id, item?.quantity,true ,{product_selected_list_ids:item?.product_selected_list_ids ,product_selected_list_items_ids:item?.product_selected_list_items_ids})"> <img src="assets/icons/plus.svg"> </button>
+                                            <button class="qty-btn-plus btn btn-danger btn-rounded ml-1" type="button"  (click)="updateItem(item?.id, 'product',item?.product_id, item?.quantity,true ,{product_selected_list_ids:item?.product_selected_list_ids ,product_selected_list_items_ids:item?.product_selected_list_items_ids},item?.product?.has_stock)"> <img src="assets/icons/plus.svg"> </button>
                                         </div>
                                     </div>
                                     <div class="col-md-5 col-3 align-self-center text-end edit">
@@ -100,10 +100,10 @@
                                 </div>
                                 <div class="row justify-content-between"> 
                                     <div class="col-md-7 col-9 align-self-center">
-                                        <div class="qty-container">
-                                            <button class="qty-btn-minus  btn btn-danger btn-rounded mr-1" type="button" (click)="updateItem(item?.id, item?.service_id,item?.quantity,false , {service_selected_list_ids:item?.service_selected_list_ids , service_selected_list_items_ids:item?.service_selected_list_items_ids})" [disabled]="item?.quantity==1"> <img src="assets/icons/minus.svg"> </button>
+                                        <div class="qty-container"> 
+                                            <button class="qty-btn-minus  btn btn-danger btn-rounded mr-1" type="button" (click)="updateItem(item?.id,'service', item?.service_id,item?.quantity,false , {service_selected_list_ids:item?.service_selected_list_ids , service_selected_list_items_ids:item?.service_selected_list_items_ids} ,item?.service?.has_stock)" [disabled]="item?.quantity==1"> <img src="assets/icons/minus.svg"> </button>
                                             <input type="text" name="qty" [value]="item?.quantity" class="input-qty" disabled/>
-                                            <button class="qty-btn-plus btn btn-danger btn-rounded ml-1" type="button"  (click)="updateItem(item?.id ,item?.service_id,item?.quantity,true ,{service_selected_list_ids:item?.service_selected_list_ids , service_selected_list_items_ids:item?.service_selected_list_items_ids})"> <img src="assets/icons/plus.svg"> </button>
+                                            <button class="qty-btn-plus btn btn-danger btn-rounded ml-1" type="button"  (click)="updateItem(item?.id ,'service',item?.service_id,item?.quantity,true ,{service_selected_list_ids:item?.service_selected_list_ids , service_selected_list_items_ids:item?.service_selected_list_items_ids},item?.service?.has_stock)"> <img src="assets/icons/plus.svg"> </button>
                                         </div>
                                     </div>
                                     
