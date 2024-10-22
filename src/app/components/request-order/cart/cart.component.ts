@@ -68,10 +68,11 @@ export class CartComponent implements OnInit {
     this.cart.cartShow(this.session_id).pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
       if(items!=null){
           this.cart_items=items['cart_items']
-          console.log("cart_items",this.cart_items)
+         // console.log("cart_items",this.cart_items)
           this.cart_items.forEach((cart:any) => {
           this.quantity=cart?.quantity
-          this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity))  ; 
+          // this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity))  ; 
+          this.subtotal_price += (Number(cart?.cart_item_total_after_discount)* Number(cart?.quantity))  ; 
           this.subtotal_price=Number((this.subtotal_price).toFixed(3))
 
           if(this.subtotal_price>500){
@@ -151,10 +152,10 @@ export class CartComponent implements OnInit {
       //session_id:this.session_id||null
      }
     this.quantity=item_quantity;
-    console.log(this.quantity ,stock_quantity)
+    //console.log(this.quantity ,stock_quantity)
    
     // timer(300).subscribe(()=>{
-      if((this.quantity!=Number(stock_quantity)) && type=='product') {
+      if((this.quantity>Number(stock_quantity)) && type=='product') {
         this.toastr.error(`The available quantity in store is ${stock_quantity}`,'Error')
       }
       else {
@@ -163,7 +164,9 @@ export class CartComponent implements OnInit {
           if (res?.status) {
             this.cart_items.forEach((cart:any) => {
             
-              this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity))  ; 
+              // this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity))  ; 
+              this.subtotal_price += (Number(cart?.cart_item_total_after_discount)* Number(cart?.quantity))  ; 
+               
               this.subtotal_price=Number((this.subtotal_price).toFixed(3))
     
               if(this.subtotal_price>500){

@@ -63,7 +63,7 @@ export class VerticalGalleryComponent  implements OnInit{
     
   this.cart.getRefreshSelectedList().subscribe((res:any)=>{
     this.cart_status=res?.in_cart
-
+  
     if(Object.keys(res?.list).length!=0) {
       this.list_form=res?.list;
     }
@@ -73,11 +73,12 @@ export class VerticalGalleryComponent  implements OnInit{
 
     if(res?.id==this.id) {
       this.cart_item_quantity=res?.quantity
-      if(res?.btn_status){
+      if( res?.btn_status ){
         this.addedToCart =1
       }
       else {
         this.addedToCart = (this.cart_status) ? 2 : 0
+        // console.log("cart_status cart_status",res?.btn_status ,res?.in_cart)
       }
     }
     
@@ -246,4 +247,5 @@ export class VerticalGalleryComponent  implements OnInit{
     })
   }
  
+  
 }

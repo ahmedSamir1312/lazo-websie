@@ -149,21 +149,30 @@ export class ItemListsComponent implements OnInit {
     this.checkValue()
   }
 
- 
+  list_name:any = []
+  soft_prices:any=[];
   checkValue() {
     this.selected_checks=[]
     this.selected_radios = [];
+    this.list_name=[]
+    this.soft_prices=[];
     if(this.form.value?.lists.length!=0) {
       this.form.value?.lists.forEach((list:any ,i:any ) => { 
         list.items.forEach((item:any , e:any)=>{
           if(item==true) {
             this.selected_checks.push({list:this.detail_lists[i]?.id,items:this.detail_lists[i]?.items[e]?.id})
+          
+            this.list_name.push(this.detail_lists[i]?.items[e]?.name)
+            this.soft_prices.push(this.detail_lists[i]?.items[e]?.price)
           }
         })
 
         list.radios.forEach((rad:any , e:any)=>{
           if(rad==true) {
             this.selected_radios.push({list:this.detail_lists[i]?.id,items:this.detail_lists[i]?.items[e]?.id})
+           
+            this.list_name.push(this.detail_lists[i]?.items[e]?.name)
+            this.soft_prices.push(Number(this.detail_lists[i]?.items[e]?.price))
           }
         })
       })
@@ -174,7 +183,8 @@ export class ItemListsComponent implements OnInit {
         let lists = this.storedLists.map((x:any) =>  x.list ); //get list ids
         let simpleArray:any = lists.filter((element:any, i:any) => i === lists.indexOf(element)); // remove redundant from list ids
         this.selected_list_ids = simpleArray.join(','); // send to api 
-       
+        // console.log("selected_list_ids",this.selected_list_ids)
+        // console.log("selected_list_items_ids",this.selected_list_items_ids)
         switch(this.type) {
           case 'product': {
             form = {
@@ -189,6 +199,10 @@ export class ItemListsComponent implements OnInit {
                service_selected_list_ids :this.selected_list_ids ,
                service_selected_list_items_ids :this.selected_list_items_ids ,
              }
+            sessionStorage.setItem("soft_list_names",JSON.stringify(this.list_name))
+            sessionStorage.setItem("soft_list_prices",JSON.stringify(this.soft_prices))
+            sessionStorage.setItem("soft_list_ids",JSON.stringify(form))
+            console.log("formformformform",form)
             this.cart.setRefreshSelectedList({list:form , in_cart:this.item_in_cart, id:this.data?.data[0]?.service_id})
             break ;
           }
@@ -242,6 +256,9 @@ export class ItemListsComponent implements OnInit {
     this.form.value.lists[parent_index].radios[indx]=false;
      this.f['lists']['controls'][parent_index]['controls']['radios']['controls'][indx].patchValue(false)
     });
+    sessionStorage.removeItem("soft_list_names")
+    sessionStorage.removeItem("soft_list_ids")
+    // this.item_in_cart = false;
    this.checkValue();
   } 
 

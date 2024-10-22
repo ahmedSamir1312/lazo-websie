@@ -36,6 +36,7 @@ import { DetailsService } from '../../../../services/details.service';
 export class CheckoutPageComponent implements OnInit {
   @ViewChild('stepper', { static: true })stepper!:MatStepper
   submitted:boolean=false;
+  soft_submitted:boolean=false;
   cardShow:boolean=false ;
   showMap:boolean=false;
   giftOptions: OwlOptions = {
@@ -83,15 +84,24 @@ export class CheckoutPageComponent implements OnInit {
   public modalRef?: BsModalRef;
   counter:number=0;
   public instant_show:boolean=false ;
-  details:any;
-
+  public details:any;
+  public soft_service_id!:any;
+  public service_lists_ids:any
+ 
   constructor(private route:ActivatedRoute, private router:Router,private public_service:PublicService , private service_details:DetailsService,private order_service:OrdersService,private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService ,private toastr:ToastrService) {
     this.selected_gift=JSON.parse(sessionStorage.getItem('gift')|| '{}');
     this.selected_card=JSON.parse(sessionStorage.getItem('card')|| '{}');
 
+    this.cart.getRefreshSelectedList().subscribe((res:any)=>{ 
+      // console.log("Soft Service Lists",res)
+      this.service_lists_ids=res?.list 
+    })
+    
     this.form = this.formBuilder.group({
+
       payment_method:['Credit Card'],
       promocode:[null], 
+
       hard_cart:this.formBuilder.group({ 
         gift_box_id:[null],   
         gift_card_id:[null], 
@@ -115,10 +125,10 @@ export class CheckoutPageComponent implements OnInit {
         service_selected_list_items_ids : [null, Validators.required], 
 
         receiver_name:[null, Validators.required ],
-        receiver_phone:[null,[Validators.required , Validators.pattern("^(5)([0-9]){8,10}$") ]],
+        receiver_phone_number:[null,[Validators.required , Validators.pattern("^(5)([0-9]){8,10}$") ]],
         card_to:[null], 
-        card_from:[null], //name
-        card_message :[null, Validators.required], 
+        card_from:[null],  
+        card_message :[null], 
 
       })
     })
@@ -158,6 +168,7 @@ export class CheckoutPageComponent implements OnInit {
     this.route.queryParams.subscribe((params:any) => { 
       if(Object.keys(params).length!=0){
         this.instant_show=true
+        this.soft_service_id=params?.id
       }
       else {
         this.instant_show=false
@@ -172,13 +183,27 @@ export class CheckoutPageComponent implements OnInit {
   ngAfterViewInit() {
     if(this.instant_show) {
       this.stepper.selectedIndex=2;
+      this.getServiceDetails(this.soft_service_id)
+      sessionStorage.removeItem('gift')
+      sessionStorage.removeItem('card')
+      this.cart.setRefreshGift({is_deleted:true,gift:{},card:{}})
+     
+      let selected_ids:any=sessionStorage.getItem("soft_list_ids")
+      if(JSON.parse(selected_ids) && Object.keys(JSON.parse(selected_ids)).length!=0) {
+        this.service_lists_ids=JSON.parse(selected_ids)
+      }
+      
     }
   }
   
   getServiceDetails(id:any){
     this.service_details.serviceDetails(id).subscribe((res:any)=>{
       this.details = res?.data ;
-      console.log("details",this.details)
+      // console.log("details",res?.data)
+      this.f['soft_cart'].patchValue({
+        service_id : this.details?.id,
+        service_quantity :1, 
+      })
     })
   }
 
@@ -326,25 +351,44 @@ export class CheckoutPageComponent implements OnInit {
     else if ((stepper.selectedIndex==1) && (!this.instant_show)) {
       if(this.counter>=2) {
         this.submitted=true;
-        if(this.form.invalid){return;}
-        // this.order_service.makeOrder(this.form.value).subscribe((res:any)=>{
-        //   this.toastr.success(res?.message,'Success')
-        //   sessionStorage.removeItem('gift')
-        //   sessionStorage.removeItem('card')
-        //   sessionStorage.removeItem('promo_code')
-        //   this.router.navigate(['/orders']);
-        // },(err:any)=>{
-        //   this.toastr.error(err.error.errors[0],'Error')
-        // })
+       
+        if(this.f['hard_cart'].invalid){return;}
+        let hard_form = {
+          ...this.form.value.hard_cart , 
+          payment_method:this.form.value.payment_method ,
+          promocode : this.form.value.promocode
+        }
+      
+        this.order_service.makeOrder(hard_form).subscribe((res:any)=>{
+          this.toastr.success(res?.message,'Success')
+          sessionStorage.removeItem('gift')
+          sessionStorage.removeItem('card')
+          sessionStorage.removeItem('promo_code')
+          this.router.navigate(['/orders']);
+        },(err:any)=>{
+          this.toastr.error(err.error.errors[0],'Error')
+        })
       
       }
-       
     }
-    else if (this.instant_show) {
-      console.log("Here Here Here Here Here")
-      // this.order_service.instantOrder(this.form).subscribe((res:any)=>{
-
-      // })
+    else if (this.instant_show) {  
+      this.soft_submitted=true ;
+      if(this.f['soft_cart'].invalid){return;}
+      let soft_form = {
+        ...this.form.value.soft_cart , 
+        ...this.service_lists_ids ,
+        payment_method:this.form.value.payment_method ,
+        promocode : this.form.value.promocode
+      }
+      
+      this.order_service.instantOrder(soft_form).subscribe((res:any)=>{
+        this.router.navigate(['/orders']);
+        sessionStorage.removeItem("soft_list_names")
+        sessionStorage.removeItem("soft_list_ids")
+        sessionStorage.removeItem("soft_list_prices")
+      },(err:any)=>{
+      this.toastr.error(err.error.errors[0],'Error')
+      })
     }
   }
 }

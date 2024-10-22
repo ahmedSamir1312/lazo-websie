@@ -25,16 +25,18 @@
         line-height: 30px;
         h2 ,h3 {
             font-weight: 600;
-            &:nth-of-type(2) {
-                del {
-                    font-weight: 500;
-                    font-size: 18px;
-                    @media (max-width:768px) {  
-                        font-size: 15px;
+            //&:nth-of-type(2) {
+                span {
+                    del {
+                        font-weight: 500;
+                        font-size: 18px;
+                        @media (max-width:768px) {  
+                            font-size: 15px;
+                        }
+                    
                     }
-                
                 }
-            }
+            //}
         }
 
         p {
@@ -148,7 +150,12 @@
         padding: 15px 0px !important;
     }
 }
- 
+
+#promocode {
+    &::placeholder {
+        font-size: 15px;
+    }
+}
 @keyframes fadeInRight {
     from {
       opacity: 0;

@@ -14,15 +14,15 @@
                                         <div class="items_description">
                                             <div class="row justify-content-between">
                                                 <div class="col-xl-9 col-md-8"> 
-                                                    <h2 class="mb-1">{{item?.product?.name}}</h2>
+                                                    <h2 class="mb-1">{{item?.product?.name|titlecase}}</h2>
                                                     <p class="text-secondary mb-1">
                                                     @for(list of item?.product?.lists ; track list) { 
                                                         @for(selected_item of list?.client_selected_items_in_cart ; track selected_item) {
-                                                            <span>{{selected_item?.name_en|titlecase}}</span> 
+                                                            <span>{{selected_item?.name|titlecase}}</span> 
                                                         }
                                                     }
                                                     </p>    
-                                                    <h2 class="text-danger"> 
+                                                    <!-- <h2 class="text-danger"> 
                                                         @if(item?.product?.price_after_discount && (item?.product?.price_after_discount != item?.product?.price)){
                                                             SAR {{item?.product?.price_after_discount}} <span class="text-secondary"> <del> SAR {{item?.product?.price}}</del> </span> 
                                                         }
@@ -30,6 +30,14 @@
                                                             SAR {{item?.product?.price}} 
                                                         }
                                                         
+                                                    </h2> -->
+                                                    <h2 class="text-danger"> 
+                                                        @if(item?.cart_item_total_after_discount && (item?.cart_item_total_after_discount != item?.cart_item_total_before_discount ) ){
+                                                            SAR {{item?.cart_item_total_after_discount}} <span class="text-secondary"> <del> SAR {{item?.cart_item_total_before_discount}}</del> </span> 
+                                                        }
+                                                        @else {
+                                                            SAR {{item?.cart_item_total_before_discount}} 
+                                                        }
                                                     </h2>
                                                 </div>
                                                 <div class="col-xl-3 col-md-4 text-end"> 
@@ -49,9 +57,9 @@
                                 <div class="row justify-content-between"> 
                                     <div class="col-md-7 col-9 align-self-center">
                                         <div class="qty-container">
-                                            <button class="qty-btn-minus  btn btn-danger btn-rounded mr-1" type="button" (click)="updateItem(item?.id,'product', item?.product_id, item?.quantity,false,{product_selected_list_ids:item?.product_selected_list_ids ,product_selected_list_items_ids:item?.product_selected_list_items_ids},item?.product?.has_stock)" [disabled]="item?.quantity==1"> <img src="assets/icons/minus.svg"> </button>
+                                            <button class="qty-btn-minus  btn btn-danger btn-rounded mr-1" type="button" (click)="updateItem(item?.id,'product', item?.product_id, item?.quantity,false,{product_selected_list_ids:item?.product_selected_list_ids ,product_selected_list_items_ids:item?.product_selected_list_items_ids},item?.product?.amount)" [disabled]="item?.quantity==1"> <img src="assets/icons/minus.svg"> </button>
                                             <input type="text" name="qty" [value]="item?.quantity" class="input-qty" disabled/>
-                                            <button class="qty-btn-plus btn btn-danger btn-rounded ml-1" type="button"  (click)="updateItem(item?.id, 'product',item?.product_id, item?.quantity,true ,{product_selected_list_ids:item?.product_selected_list_ids ,product_selected_list_items_ids:item?.product_selected_list_items_ids},item?.product?.has_stock)"> <img src="assets/icons/plus.svg"> </button>
+                                            <button class="qty-btn-plus btn btn-danger btn-rounded ml-1" type="button"  (click)="updateItem(item?.id, 'product',item?.product_id, item?.quantity,true ,{product_selected_list_ids:item?.product_selected_list_ids ,product_selected_list_items_ids:item?.product_selected_list_items_ids},item?.product?.amount)"> <img src="assets/icons/plus.svg"> </button>
                                         </div>
                                     </div>
                                     <div class="col-md-5 col-3 align-self-center text-end edit">
@@ -69,22 +77,29 @@
                                         <div class="items_description">
                                             <div class="row justify-content-between">
                                                 <div class="col-xl-9 col-md-8"> 
-                                                    <h2 class="mb-1">{{item?.service?.name}}</h2>
+                                                    <h2 class="mb-1">{{item?.service?.name|titlecase}}</h2>
                                                     <p class="text-secondary mb-1">
-                                                    @for(list of item?.service?.list ; track list) { 
+                                                    @for(list of item?.service?.lists ; track list) { 
                                                         @for(selected_item of list?.client_selected_items_in_cart ; track selected_item) {
-                                                            <span>{{selected_item?.name_en|titlecase}}</span> 
+                                                            <span>{{selected_item?.name |titlecase}}</span> zzz
                                                         }
                                                     }
                                                     </p>    
-                                                    <h2 class="text-danger"> 
+                                                    <!-- <h2 class="text-danger"> 
                                                         @if(item?.service?.price_after_discount && (item?.service?.price_after_discount != item?.service?.price)){
                                                             SAR {{item?.service?.price_after_discount}} <span class="text-secondary"> <del> SAR {{item?.service?.price}}</del> </span> 
                                                         }
                                                         @else {
                                                             SAR {{item?.service?.price}} 
                                                         }
-                                                        
+                                                    </h2> -->
+                                                    <h2 class="text-danger"> 
+                                                        @if(item?.cart_item_total_after_discount && (item?.cart_item_total_after_discount != item?.cart_item_total_before_discount ) ){
+                                                            SAR {{item?.cart_item_total_after_discount}} <span class="text-secondary"> <del> SAR {{item?.cart_item_total_before_discount}}</del> </span> 
+                                                        }
+                                                        @else {
+                                                            SAR {{item?.cart_item_total_before_discount}} 
+                                                        }
                                                     </h2>
                                                 </div>
                                                 <div class="col-xl-3 col-md-4 text-end"> 
@@ -101,9 +116,9 @@
                                 <div class="row justify-content-between"> 
                                     <div class="col-md-7 col-9 align-self-center">
                                         <div class="qty-container"> 
-                                            <button class="qty-btn-minus  btn btn-danger btn-rounded mr-1" type="button" (click)="updateItem(item?.id,'service', item?.service_id,item?.quantity,false , {service_selected_list_ids:item?.service_selected_list_ids , service_selected_list_items_ids:item?.service_selected_list_items_ids} ,item?.service?.has_stock)" [disabled]="item?.quantity==1"> <img src="assets/icons/minus.svg"> </button>
+                                            <button class="qty-btn-minus  btn btn-danger btn-rounded mr-1" type="button" (click)="updateItem(item?.id,'service', item?.service_id,item?.quantity,false , {service_selected_list_ids:item?.service_selected_list_ids , service_selected_list_items_ids:item?.service_selected_list_items_ids} ,'')" [disabled]="item?.quantity==1"> <img src="assets/icons/minus.svg"> </button>
                                             <input type="text" name="qty" [value]="item?.quantity" class="input-qty" disabled/>
-                                            <button class="qty-btn-plus btn btn-danger btn-rounded ml-1" type="button"  (click)="updateItem(item?.id ,'service',item?.service_id,item?.quantity,true ,{service_selected_list_ids:item?.service_selected_list_ids , service_selected_list_items_ids:item?.service_selected_list_items_ids},item?.service?.has_stock)"> <img src="assets/icons/plus.svg"> </button>
+                                            <button class="qty-btn-plus btn btn-danger btn-rounded ml-1" type="button"  (click)="updateItem(item?.id ,'service',item?.service_id,item?.quantity,true ,{service_selected_list_ids:item?.service_selected_list_ids , service_selected_list_items_ids:item?.service_selected_list_items_ids},'')"> <img src="assets/icons/plus.svg"> </button>
                                         </div>
                                     </div>
                                     
