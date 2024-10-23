@@ -3,6 +3,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { OrderListComponent } from '../order-list/order-list.component';
+import { OrdersService } from '../../../../services/orders.service';
 
 @Component({
   selector: 'app-order-tabs',
@@ -13,15 +14,18 @@ import { OrderListComponent } from '../order-list/order-list.component';
 })
 export class OrderTabsComponent implements OnInit{
 
-  statusLabel:any='new';
-  statusIndex:any='0';
+  statusLabel:any ;
+  statusIndex:any ;
   matTabGroup!: any;
   status!:any
-  constructor(){
+  constructor(private order:OrdersService){
     this.status=sessionStorage.getItem('status') 
     if(sessionStorage.getItem('status')){
-      this.status= sessionStorage.getItem('status') 
-      console.log("statusstatusstatusstatus",this.status)
+      this.statusIndex= sessionStorage.getItem('status') 
+      this.matTabGroup=this.statusIndex
+    }else {
+      this.statusIndex=0;
+      sessionStorage.setItem("statusIndex",this.statusIndex)
     }
   }
 
@@ -29,6 +33,7 @@ export class OrderTabsComponent implements OnInit{
     this.statusLabel =(event.tab.textLabel).toLowerCase() 
     this.statusIndex =event.index
     sessionStorage.setItem("status",this.statusIndex)
+    this.order.setRefreshOrderStep({name:this.statusLabel , number:this.statusIndex})
   }
 
   ngOnInit(): void {

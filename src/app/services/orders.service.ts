@@ -13,7 +13,9 @@ export class OrdersService {
   public getRefreshDiscount(): Observable<any> { return this.discountRefresh.asObservable()}  //recieve
   public setRefreshDiscount(value: any):void { this.discountRefresh.next(value)} //send
 
-
+  private stepRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
+  public getRefreshOrderStep(): Observable<any> { return this.stepRefresh.asObservable()}  //recieve
+  public setRefreshOrderStep(value: any):void { this.stepRefresh.next(value)} //send
   constructor(private http:HttpClient) {}
 
   promoCode(code:any) {

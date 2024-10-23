@@ -124,7 +124,7 @@ export class LoginComponent implements OnInit {
     (res:any)=>{
       //console.log("success" ,res)
       if(res.status && res?.is_exist){
-        this.toastr.success(res.message ,'Success');
+       // this.toastr.success(res.message ,'Success');
         this.router.navigate(['/auth','login',this.form.value.phone]) 
       }
       else {

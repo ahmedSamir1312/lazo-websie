@@ -105,7 +105,7 @@ export class ProfileComponent implements OnInit{
           })  
         }
       
-        this.toastr.success(res?.message ,'Success');
+       // this.toastr.success(res?.message ,'Success');
         stepper.next();
         // this.router.navigate(['/profile'])
       }

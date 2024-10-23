@@ -47,6 +47,18 @@ body {
   background-color:$soft-danger !important;
 }
 
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
 .mat-mdc-menu-panel {
   &::-webkit-scrollbar {
     width:5px !important ;
@@ -760,3 +772,4 @@ body {
       }
     }
   }
+

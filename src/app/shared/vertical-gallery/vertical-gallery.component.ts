@@ -84,7 +84,7 @@ export class VerticalGalleryComponent  implements OnInit{
     
   })  
 }
-
+ product_amout :number =0
   ngOnInit(): void {
     this.productImages=this.data?.images;
     this.addedWishlist=this.data?.wishlist;
@@ -92,6 +92,7 @@ export class VerticalGalleryComponent  implements OnInit{
     this.addedToCart = (this.cart_status) ? 2 : 0
     this.cart_item_id=this.data?.cart_item_id ;
     this.service_type=this.data?.service_type ;
+    this.product_amout =this.data?.amount
   }
   
   changeimage(image: any){

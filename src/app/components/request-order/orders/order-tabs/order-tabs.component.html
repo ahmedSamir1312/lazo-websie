@@ -7,8 +7,8 @@
           <mat-tab label="Finished"></mat-tab>
           <mat-tab label="Cancelled"></mat-tab>
         </mat-tab-group>
-        @if(statusLabel){
-           <order-list [status]="statusLabel"></order-list>
+        @if(status){
+           <order-list [status]="status"></order-list>
         }
         </div>
     </div>

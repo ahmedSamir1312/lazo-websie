@@ -110,7 +110,6 @@ export class VerifyComponent implements OnInit  {
 
 
   login() {
-
     let form = {
       phone:this.phone,
       session_id:this.session_id ? this.session_id : null
@@ -118,7 +117,7 @@ export class VerifyComponent implements OnInit  {
 
     this.service.login(form).subscribe((res:any)=>{
       if(res?.status) {
-        this.toastr.success(res?.message ,'Success');
+      //  this.toastr.success(res?.message ,'Success');
         localStorage.setItem("token",res?.data?.access_token) 
         // localStorage.setItem("current_admin",JSON.stringify(res?.data)) 
         localStorage.removeItem("session_id") 
@@ -131,10 +130,8 @@ export class VerifyComponent implements OnInit  {
     (err:any)=>{
       this.toastr.error(err?.error?.errors[0],'Error')
     })
- 
   }
-
-
+ 
   signup() { 
     let signupForm:any =JSON.parse(sessionStorage.getItem('signup_form')|| '{}')
     let form = {
@@ -145,7 +142,7 @@ export class VerifyComponent implements OnInit  {
     this.service.signup(form).subscribe((res:any)=>{
 
       if(res?.status) {
-        this.toastr.success(res?.message ,'success');
+       // this.toastr.success(res?.message ,'success');
         localStorage.setItem("token",res?.data?.access_token) 
         // localStorage.setItem("current_admin",JSON.stringify(res?.data)) 
         localStorage.removeItem("session_id") 

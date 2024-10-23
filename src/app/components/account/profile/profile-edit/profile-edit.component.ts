@@ -49,7 +49,7 @@ export class ProfileEditComponent implements OnInit{
   saveProfile() {
     this.service.editProfile(this.form.value).subscribe((res:any)=>{
       if(res?.status) {
-        this.toastr.success(res?.message ,'Success');
+      //  this.toastr.success(res?.message ,'Success');
         this.router.navigate(['/profile'])
       }
       else {
@@ -105,7 +105,7 @@ export class ProfileEditComponent implements OnInit{
       this.public_service.uploadFiles(this.uploded_img).subscribe((res:any)=>{
      
         if(res.status==true) {
-          this.toastr.success(res.message ,'Success');
+        //  this.toastr.success(res.message ,'Success');
           this.form.patchValue({
             image:res['data'][0]
           })

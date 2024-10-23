@@ -183,8 +183,6 @@ export class ItemListsComponent implements OnInit {
         let lists = this.storedLists.map((x:any) =>  x.list ); //get list ids
         let simpleArray:any = lists.filter((element:any, i:any) => i === lists.indexOf(element)); // remove redundant from list ids
         this.selected_list_ids = simpleArray.join(','); // send to api 
-        // console.log("selected_list_ids",this.selected_list_ids)
-        // console.log("selected_list_items_ids",this.selected_list_items_ids)
         switch(this.type) {
           case 'product': {
             form = {
@@ -202,15 +200,14 @@ export class ItemListsComponent implements OnInit {
             sessionStorage.setItem("soft_list_names",JSON.stringify(this.list_name))
             sessionStorage.setItem("soft_list_prices",JSON.stringify(this.soft_prices))
             sessionStorage.setItem("soft_list_ids",JSON.stringify(form))
-            console.log("formformformform",form)
             this.cart.setRefreshSelectedList({list:form , in_cart:this.item_in_cart, id:this.data?.data[0]?.service_id})
             break ;
           }
         }
       }
       else {
-        form = {}
-        this.cart.setRefreshSelectedList({list:{} , in_cart:this.item_in_cart })
+        form = {} 
+        this.cart.setRefreshSelectedList({list:{} , in_cart:this.item_in_cart, id:(this.type=='product') ? this.data?.data[0]?.product_id : this.data?.data[0]?.service_id })
       }
     }
   }
@@ -258,8 +255,7 @@ export class ItemListsComponent implements OnInit {
     });
     sessionStorage.removeItem("soft_list_names")
     sessionStorage.removeItem("soft_list_ids")
-    // this.item_in_cart = false;
-   this.checkValue();
+    this.checkValue();
   } 
 
   
