@@ -138,7 +138,7 @@
                                                 <input autocomplete="off" style=" pointer-events: none;"  type="text" class="form-control" id="location" placeholder="Select Location on map" formControlName="receiver_address">
                                                 <img src="assets/icons/location.svg" (click)="openMapModel()">   
                                             </div>
-
+                                        
                                             @if(submitted && f.hard_cart.controls?.receiver_address?.errors?.required ) {  <!-- && showMap -->
                                                 <div class="errors" style="position: relative; top: -25px;">
                                                    <p class="text-danger mt-2"> *This field is required</p>

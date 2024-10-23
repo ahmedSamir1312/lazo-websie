@@ -27,6 +27,7 @@
     "@ng-select/ng-select": "^12.0.7",
     "@types/mapbox__mapbox-gl-geocoder": "^5.0.0",
     "angular-feather": "^6.5.1",
+    "aos": "^2.3.4",
     "bootstrap": "^5.3.3",
     "express": "^4.18.2",
     "feather-icons": "^4.29.2",

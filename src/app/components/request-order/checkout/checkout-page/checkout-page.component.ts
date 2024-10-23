@@ -6,7 +6,7 @@ import { MatStepper, MatStepperModule } from '@angular/material/stepper';
  
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
-import { NgxMaterialTimepickerModule } from 'ngx-material-timepicker';
+// import { NgxMaterialTimepickerModule } from 'ngx-material-timepicker';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatNativeDateModule } from '@angular/material/core';
@@ -25,11 +25,11 @@ import { CheckoutCartComponent } from '../checkout-cart/checkout-cart.component'
 import { CheckoutStepsComponent } from '../checkout-steps/checkout-steps.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DetailsService } from '../../../../services/details.service';
-
+//NgxMaterialTimepickerModule
 @Component({
   selector: 'app-checkout-page',
   standalone: true,
-  imports: [CommonModule, FormsModule ,ReactiveFormsModule,CheckoutCartComponent ,CheckoutStepsComponent ,MapComponent ,MatStepperModule ,CarouselModule ,NgSelectModule ,NgxMaterialTimepickerModule ,MatDatepickerModule , MatFormFieldModule ,MatNativeDateModule ,MatInputModule ,MatSlideToggleModule],
+  imports: [CommonModule, FormsModule ,ReactiveFormsModule,CheckoutCartComponent ,CheckoutStepsComponent ,MapComponent ,MatStepperModule ,CarouselModule ,NgSelectModule ,MatDatepickerModule , MatFormFieldModule ,MatNativeDateModule ,MatInputModule ,MatSlideToggleModule],
   templateUrl: './checkout-page.component.html',
   styleUrl: './checkout-page.component.scss'
 })
@@ -272,16 +272,21 @@ export class CheckoutPageComponent implements OnInit {
   changeOrderType(event:any){
     if (event=='self_order') {
       this.showMap=false ;
+      this.f['hard_cart']['controls']['receiver_address'].setValidators([Validators.required]);
+      this.f['hard_cart']['controls']['receiver_address'].updateValueAndValidity();
     }
   }
 
-  changeRecipientStatus(event:any){
-    if( ( (this.form.value.order_type == 'receiver_order') && (this.showMap == false)) || (this.form.value.order_type=='self_order') ) {
-      this.form.controls['receiver_address'].setValidators([Validators.required]);
-      this.form.controls['receiver_address'].updateValueAndValidity();
+  changeRecipientStatus(event:any) {
+    console.log("event",  this.form.value?.hard_cart?.order_type)
+    if(((this.form.value?.hard_cart?.order_type == 'receiver_order') && (this.showMap == false))) { // || (this.form.value?.hard_cart?.order_type=='self_order')
+      this.f['hard_cart']['controls']['receiver_address'].setValidators([Validators.required]);
+      this.f['hard_cart']['controls']['receiver_address'].updateValueAndValidity();
+ 
+    
     } else {
-      this.form.controls['receiver_address'].clearValidators();
-      this.form.controls['receiver_address'].updateValueAndValidity();
+      this.f['hard_cart']['controls']['receiver_address'].clearValidators();
+      this.f['hard_cart']['controls']['receiver_address'].updateValueAndValidity();
     }
   }
  

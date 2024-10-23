@@ -26,6 +26,7 @@ export class OrderListComponent implements OnInit{
       }
     })
   }
+
   ngOnInit(): void {
     this.status= this.tab_number
     console.log(typeof(this.status))
