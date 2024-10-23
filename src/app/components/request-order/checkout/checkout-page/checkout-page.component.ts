@@ -112,7 +112,7 @@ export class CheckoutPageComponent implements OnInit {
         card_from:[null], //name
         card_message :[null, Validators.required], 
         receiver_address:[null], //from map required incase of self_order 
-        receiver_address_details:[null, Validators.required ],
+        receiver_address_details:[null], //, Validators.required 
         delivery_time:[null, Validators.required],
         delivery_date:[null, Validators.required],
         is_identity_secret:[0, Validators.required],
