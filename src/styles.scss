@@ -3,10 +3,11 @@
 @import 'ngx-owl-carousel-o/lib/styles/scss/owl.theme.default';
 @import "@ng-select/ng-select/themes/default.theme.css";
 @import 'ngx-toastr/toastr';
+
 @import 'mapbox-gl/dist/mapbox-gl.css';
 @import '@mapbox/mapbox-gl-geocoder/lib/mapbox-gl-geocoder.css';
 @import "./assets/theme.scss" ; // bootstrap colors
-@import "aos/dist/aos.css";
+//  @import "aos/dist/aos.css";
 @font-face {
   font-family: myFirstFont;
   // src: url('assets/fonts/Open_Sans/OpenSans-Light.ttf'); 
@@ -56,9 +57,9 @@ input::-webkit-inner-spin-button {
 }
 
 /* Firefox */
-input[type=number] {
-  -moz-appearance: textfield;
-}
+// input[type=number] {
+//   -moz-appearance: textfield;
+// }
 
 .mat-mdc-menu-panel {
   &::-webkit-scrollbar {
@@ -401,9 +402,9 @@ input[type=number] {
     visibility: hidden ; 
   }
   
-  .mat-mdc-tab-body-wrapper {   
-   // height:0px !important;
-  }
+  // .mat-mdc-tab-body-wrapper {   
+  //  // height:0px !important;
+  // }
  ////////////////////////ng-select//////////////////////////
  
   .ng-select  {

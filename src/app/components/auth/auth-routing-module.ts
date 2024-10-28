@@ -5,10 +5,10 @@ import { SignupComponent } from './signup/signup.component';
 import { VerifyComponent } from './verify/verify.component';
  
 const routes: Routes = [
-  { path: '', redirectTo: 'login',pathMatch: 'full'},
-  {path: 'login', component: LoginComponent},
-  {path: 'signup',component: SignupComponent},
-  { path: ':from/:phone',component: VerifyComponent},
+  // { path: '', redirectTo: 'login',pathMatch: 'full'},
+  {path:'', component: LoginComponent},
+  {path:'signup',component: SignupComponent},
+  { path:':from/:phone',component: VerifyComponent},
   
 ];
  

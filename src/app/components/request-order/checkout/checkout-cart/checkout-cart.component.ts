@@ -154,7 +154,7 @@ export class CheckoutCartComponent implements OnInit {
           // this.counter++ ;
           // this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity)); 
           this.subtotal_price += (Number(cart?.cart_item_total_after_discount)* Number(cart?.quantity));
-           this.subtotal_price=Number((this.subtotal_price).toFixed(3))
+           this.subtotal_price=Number((this.subtotal_price).toFixed(2))
           if(this.subtotal_price>500){
             this.shipping_fee=0 ;
           }else {
@@ -213,7 +213,7 @@ export class CheckoutCartComponent implements OnInit {
         this.cart_items.forEach((cart:any) => {
           // this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity));
           this.subtotal_price += (Number(cart?.cart_item_total_after_discount)* Number(cart?.quantity));
-          this.subtotal_price=Number((this.subtotal_price).toFixed(3)) 
+          this.subtotal_price=Number((this.subtotal_price).toFixed(2)) 
           if(this.subtotal_price>500){
             this.shipping_fee=0 ;
           }else {
@@ -294,7 +294,7 @@ export class CheckoutCartComponent implements OnInit {
         sessionStorage.setItem('promo_code',this.code)
         if(res?.data?.type=="percent") {
           this.discount=(this.subtotal_price*(res?.data?.value))/100 ;
-          this.discount=Number((this.discount).toFixed(3)) 
+          this.discount=Number((this.discount).toFixed(2)) 
         }
         else {
           this.discount=res?.data?.value;

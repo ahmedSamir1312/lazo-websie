@@ -65,15 +65,15 @@ export class CartComponent implements OnInit {
   }
 
   getCartItems(){
-    this.cart.cartShow(this.session_id).pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
-      if(items!=null){
-          this.cart_items=items['cart_items']
+    this.cart.cartShow(this.session_id).subscribe((res:any) => { //.pipe(map((res:any)=>res['data']))
+      if(res?.data.length!=0){
+          this.cart_items=res['data']['cart_items']
          // console.log("cart_items",this.cart_items)
           this.cart_items.forEach((cart:any) => {
           this.quantity=cart?.quantity
           // this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity))  ; 
           this.subtotal_price += (Number(cart?.cart_item_total_after_discount)* Number(cart?.quantity))  ; 
-          this.subtotal_price=Number((this.subtotal_price).toFixed(3))
+          this.subtotal_price=Number((this.subtotal_price).toFixed(2))
 
           if(this.subtotal_price>500){
             this.shipping_fee=0 ;
@@ -107,7 +107,7 @@ export class CartComponent implements OnInit {
     this.service.promoCode(code).subscribe((res:any)=>{
       if(res?.data?.type=="percent") {
         this.discount=(this.subtotal_price*(res?.data?.value))/100 ;
-        this.discount=Number((this.discount).toFixed(3)) 
+        this.discount=Number((this.discount).toFixed(2)) 
       }
       else {
         this.discount=res?.data?.value;
@@ -167,7 +167,7 @@ export class CartComponent implements OnInit {
               // this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity))  ; 
               this.subtotal_price += (Number(cart?.cart_item_total_after_discount)* Number(cart?.quantity))  ; 
                
-              this.subtotal_price=Number((this.subtotal_price).toFixed(3))
+              this.subtotal_price=Number((this.subtotal_price).toFixed(2))
     
               if(this.subtotal_price>500){
                 this.shipping_fee=0 ;

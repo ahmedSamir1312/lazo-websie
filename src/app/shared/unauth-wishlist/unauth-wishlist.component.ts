@@ -12,10 +12,11 @@ import { timer } from 'rxjs';
   styleUrl: './unauth-wishlist.component.scss'
 })
 export class UnauthWishlistComponent implements OnInit {
-  // public modalRef?: BsModalRef; 
+ public data : any; 
+ public id :any;
   constructor(private router:Router,public modalService: BsModalService) {}
   ngOnInit() {
-     
+     console.log("bodybodybodybody",this.data )
   }
 
   goWishlistAuth(status:any) {
@@ -23,11 +24,11 @@ export class UnauthWishlistComponent implements OnInit {
     timer(100).subscribe((res:any)=>{
       switch(status) {
         case "login" :{
-          this.router.navigate(['auth/login'])
+          this.router.navigate(['auth'], {queryParams: { path: this.data}})
           break ;
         };
         case "signup" :{
-          this.router.navigate(['auth/signup'])
+          this.router.navigate(['auth/signup'], {queryParams: { path:this.data}})
           break ;
         }
        

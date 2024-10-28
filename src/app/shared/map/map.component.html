@@ -1,10 +1,7 @@
 <section class="p-3">
     <div class="card-header mb-2">
         <h1 class="text-center text-default mb-0 mt-3"> {{data?.title}}</h1>
-          <!-- <button type="button" class="btn-close close float-end" aria-label="Close" (click)="bsModalRef.hide();close()">
-              <span aria-hidden="true" class="visually-hidden">&times;</span>
-          </button>
-    -->
+          
      </div>     
      <div class="card-body">
 
@@ -15,7 +12,7 @@
                   <div class="map m-auto" id="map" ></div>
               </div>
               <div class="col-12 mt-4 text-center">
-                <div class="form-group custom_input"> <!--[hidden]="showSpinner"-->
+                <div class="form-group custom_input">  
                   <input class="form-control " readonly type="text" [value]="locationName ? locationName :'No result for selected longitude and latitude '" placeholder="location Name" #element>  
                   <img src="assets/icons/location.svg">  
                 </div>
@@ -30,7 +27,5 @@
                 </div>
               </div>
           </div>
-  
-     
     </div>
   </section>

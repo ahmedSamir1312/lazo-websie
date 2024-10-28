@@ -8,11 +8,9 @@ import { jwtInterceptor } from './helpers/jwt.interceptor';
 import { provideClientHydration } from '@angular/platform-browser';
 import { errorInterceptor } from './helpers/error.interceptor';
  
- 
 // import { PublicService } from './public.service';
 const serverConfig: ApplicationConfig = {
   providers: [
-  
     provideServerRendering(),
     provideClientHydration(),
     provideAnimations(),

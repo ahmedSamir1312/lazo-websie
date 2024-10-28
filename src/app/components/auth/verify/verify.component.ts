@@ -17,7 +17,7 @@ import { AuthService } from '../../../services/auth.service';
   styleUrl: './verify.component.scss'
 })
 export class VerifyComponent implements OnInit  {
-  public otpOptions: NgxOtpInputComponentOptions ={otpLength	:4 ,autoFocus :true ,showBlinkingCursor:false  }
+  public otpOptions: NgxOtpInputComponentOptions ={otpLength:4 ,autoFocus :true ,showBlinkingCursor:false  }
   public phone:any =  this.route.snapshot.params['phone']
   public from:any =  this.route.snapshot.params['from']
   public otp: any='';
@@ -26,17 +26,24 @@ export class VerifyComponent implements OnInit  {
   timeRemaining :any;
   @Input('data') data:any; 
   @Output() verify = new EventEmitter<any>();
- 
+  public path:any='';
   verify_profile:boolean=false;
   constructor(private zone:NgZone ,private service: AuthService, private router:Router,private route:ActivatedRoute  ,private toastr: ToastrService  ) {  
     this.session_id =  localStorage.getItem("session_id")  || null
     this.zone.run(() => { this.timeRemaining  =timer(0, 500).pipe(map((n )=> (150 - n) * 500 ) ,takeUntil(this.onDestroy), takeWhile((n: number) =>n>= 0)) })  
+ 
+    this.route.queryParams.subscribe(params => {
+      console.log("params",params)
+      if(params['path']) {
+        this.path=params['path']
+      }
+    });
   } 
 
   ngOnInit(): void {
   //  Aos.init()  
     if(this.data) {
-      console.log( 'verify')
+      console.log('verify')
       this.verify_profile=true;
       this.phone=this.data?.phone
     }
@@ -108,7 +115,6 @@ export class VerifyComponent implements OnInit  {
     })
   }
 
-
   login() {
     let form = {
       phone:this.phone,
@@ -121,7 +127,15 @@ export class VerifyComponent implements OnInit  {
         localStorage.setItem("token",res?.data?.access_token) 
         // localStorage.setItem("current_admin",JSON.stringify(res?.data)) 
         localStorage.removeItem("session_id") 
-        this.router.navigate(['/'])
+        if(this.path=='') {
+          this.router.navigate(['/'])
+        }
+        else if(this.path=='checkout') {
+          this.router.navigate(['/checkout'])
+        }
+        else if (this.path!='checkout') {
+          this.router.navigate(['/checkout'], {queryParams: {id:this.path}})
+        }
       }
       else {
         this.toastr.error(res?.errors[0],'Error');
@@ -147,7 +161,16 @@ export class VerifyComponent implements OnInit  {
         // localStorage.setItem("current_admin",JSON.stringify(res?.data)) 
         localStorage.removeItem("session_id") 
         sessionStorage.removeItem("signup_form") 
-        this.router.navigate(['/'])
+        // this.router.navigate(['/'])
+        if(this.path=='') {
+          this.router.navigate(['/'])
+        }
+        else if(this.path=='checkout') {
+          this.router.navigate(['/checkout'])
+        }
+        else if (this.path!='checkout') {
+          this.router.navigate(['/checkout'], {queryParams: {id:this.path}})
+        }
       }
       else {
         this.toastr.error(res?.errors[0],'error');
@@ -160,7 +183,27 @@ export class VerifyComponent implements OnInit  {
 
   }
 
-  
+  back(type:any) {
+  switch(type) {
+    case 'login': {
+      if(this.path=='') { 
+        this.router.navigate(['auth'], {queryParams: {phone:this.phone}})
+      }else {
+        this.router.navigate(['auth'], {queryParams: {phone:this.phone , path: this.path}})
+      }
+   break ;
+    }  ;
+    case 'signup': {
+      if(this.path=='') { 
+        this.router.navigate(['/auth/signup'], {queryParams: {phone:this.phone}})
+      }else {
+        this.router.navigate(['/auth/signup'], {queryParams: {phone:this.phone , path: this.path}})
+      }
+     break ;
+    } ;
+  }
+    
+  }
 }
  
 

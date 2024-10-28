@@ -63,13 +63,7 @@ export class CartService {
   }
   wishlistShow(search:any){
     if(search!='') {
-      let lang:any= localStorage.getItem('lang')
-      if(lang && lang=='ar') {
-        return this.http.get(`${environment.endpoint}/client/wishlist/show?search_by_name_ar=${search}`)
-      }
-      else {
-        return this.http.get(`${environment.endpoint}/client/wishlist/show?search_by_name_en=${search}`)
-      }
+      return this.http.get(`${environment.endpoint}/client/wishlist/show?search_by_name=${search}`)
     }
     else {
       return this.http.get(`${environment.endpoint}/client/wishlist/show`)

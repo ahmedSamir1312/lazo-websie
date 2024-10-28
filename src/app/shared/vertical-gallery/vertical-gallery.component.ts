@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { CarouselModule } from 'ngx-owl-carousel-o';
 import { ToastrService } from 'ngx-toastr';
 import { CartService } from '../../services/cart.service';
@@ -49,21 +49,12 @@ export class VerticalGalleryComponent  implements OnInit{
   cart_status:boolean=false ;
   service_type:any;
   cart_data:any;
-  cart_item_id:any;
-  cart_item_quantity:any=0;
- constructor(private route:ActivatedRoute , private cart:CartService , private toastr:ToastrService ,private service:DetailsService ,public modalService: BsModalService ) {
-  this.route.queryParams.subscribe((params:any) => { 
-    if( Object.keys(params).length!=0){
-     this.cart_item_quantity =params.quantity  
-    }
-    else {
-      this.cart_item_quantity=this.data?.cart_item_quantity;
-    }
-  })
-    
+  public cart_item_id:any;
+  public cart_item_quantity:any=0;
+ constructor(private route:ActivatedRoute ,private router:Router , private cart:CartService , private toastr:ToastrService ,private service:DetailsService ,public modalService: BsModalService ) {
   this.cart.getRefreshSelectedList().subscribe((res:any)=>{
     this.cart_status=res?.in_cart
-  
+   //this.cart_item_id=res?.cart_item_id
     if(Object.keys(res?.list).length!=0) {
       this.list_form=res?.list;
     }
@@ -72,16 +63,19 @@ export class VerticalGalleryComponent  implements OnInit{
     }
 
     if(res?.id==this.id) {
-      this.cart_item_quantity=res?.quantity
-      if( res?.btn_status ){
+      if(res?.quantity) {
+        this.cart_item_quantity=res?.quantity
+      }
+       
+      if(res?.btn_status){
         this.addedToCart =1
       }
       else {
         this.addedToCart = (this.cart_status) ? 2 : 0
-        // console.log("cart_status cart_status",res?.btn_status ,res?.in_cart)
+         
       }
     }
-    
+    console.log("cart_status cart_status",res)
   })  
 }
  product_amout :number =0
@@ -92,7 +86,16 @@ export class VerticalGalleryComponent  implements OnInit{
     this.addedToCart = (this.cart_status) ? 2 : 0
     this.cart_item_id=this.data?.cart_item_id ;
     this.service_type=this.data?.service_type ;
-    this.product_amout =this.data?.amount
+    this.product_amout =this.data?.amount ; 
+
+    this.route.queryParams.subscribe((params:any) => { 
+      if( Object.keys(params).length!=0){
+       this.cart_item_quantity =params['quantity']  
+      }
+      else {
+        this.cart_item_quantity=this.data?.cart_item_quantity;
+      }
+    })
   }
   
   changeimage(image: any){
@@ -108,12 +111,14 @@ export class VerticalGalleryComponent  implements OnInit{
     let session:any =localStorage.getItem('session_id');
     
     if( this.cart_status ==true) {
+      
       switch(this.type) {
         case 'product': {
           form= {
             ...this.list_form,
             cart_item_id: this.cart_item_id ,
-            quantity: this.cart_item_quantity  
+            quantity: this.cart_item_quantity  ,
+            session_id:session?session:null
           }
           this.updateItem(form)
           break ;
@@ -122,7 +127,8 @@ export class VerticalGalleryComponent  implements OnInit{
           form= {
             ...this.list_form,
             cart_item_id: this.cart_item_id ,
-            quantity: this.cart_item_quantity  
+            quantity: this.cart_item_quantity   ,
+            session_id:session?session:null
           }
           this.updateItem(form)
           break ;
@@ -197,6 +203,7 @@ export class VerticalGalleryComponent  implements OnInit{
   }
 
   updateItem(form:any) {
+    console.log("update",form)
     this.cart.cartUpdate(form).subscribe((res:any)=>{
     if(res?.status) {
       this.addedToCart =3
@@ -248,5 +255,16 @@ export class VerticalGalleryComponent  implements OnInit{
     })
   }
  
-  
+  softServiceInstantOrder(){
+    if((localStorage.getItem('token'))) {
+      this.router.navigate(['/checkout'], {queryParams: { 'id': this.id}})
+    }
+    else {
+      const initialState = {
+        data: this.id,
+       // id:this.id
+      };
+      this.modalRef = this.modalService.show(UnauthWishlistComponent , { initialState, class: 'modal-md modal-dialog-centered'});
+    }
+  }
 }

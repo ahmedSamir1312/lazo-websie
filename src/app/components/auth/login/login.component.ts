@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { afterNextRender, Component,  OnInit } from '@angular/core'; // inject, Input, NgZone,
+import { Component,  OnInit } from '@angular/core'; // inject, Input, NgZone,
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
@@ -20,11 +20,16 @@ export class LoginComponent implements OnInit {
   phone:any='';
   // session_id:any ;
   allow:boolean=false
-  
+  public path:any='';
   constructor( private service:AuthService, private route:ActivatedRoute ,private router: Router ,private formbuilder:FormBuilder  ,private toastr: ToastrService) { //,private service:AuthenticationService 
     this.route.queryParams.subscribe(params => {
-      this.phone = params['phone']
-      // this.allow = params['allow']
+      console.log("params",params)
+      if(params['phone']) {
+        this.phone = params['phone']
+      }
+      if(params['path']) {
+       this.path=params['path']
+      }
     });
     
   // afterNextRender(() => {
@@ -57,8 +62,14 @@ export class LoginComponent implements OnInit {
   }
 
   goSignUp() {
-    if(this.phone) {
-      this.router.navigate(['/auth/signup'], {queryParams: {phone:this.phone}});  
+    if(this.phone!='' && this.path!='') {
+      this.router.navigate(['/auth/signup'], {queryParams: {phone:this.phone ,path:this.path}});  
+    }
+    else if (this.phone=='' && this.path!='') {
+      this.router.navigate(['/auth/signup'], {queryParams: {path:this.path}}); 
+    }
+    else if (this.phone!='' && this.path=='') {
+      this.router.navigate(['/auth/signup'], {queryParams: {phone:this.phone}}); 
     }
     else {
       this.router.navigate(['/auth/signup'])
@@ -125,7 +136,13 @@ export class LoginComponent implements OnInit {
       //console.log("success" ,res)
       if(res.status && res?.is_exist){
        // this.toastr.success(res.message ,'Success');
+       if ( this.path=='') {
         this.router.navigate(['/auth','login',this.form.value.phone]) 
+       }
+       else {
+        this.router.navigate(['/auth','login',this.form.value.phone], {queryParams: {path:this.path}}); 
+       }
+       
       }
       else {
         if(res?.errors) {

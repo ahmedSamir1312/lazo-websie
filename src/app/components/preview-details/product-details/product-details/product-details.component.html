@@ -14,7 +14,7 @@
   <div class="row info">
  
     <div class="col-xl-4 col-lg-5 col-md-6 col-12 pb-0 mt-3">   
-      @if(details){
+      @if(isEmptyObject(details)){
         <vertical-gallery [data]="{images:details?.images , wishlist:details?.in_wishlist , in_cart:details?.in_cart  , cart_item_id:details?.cart_item_id , cart_item_quantity:details?.cart_item_quantity , service_type:(type=='product'?null :details?.card_type ) , amount:(type=='product'?details?.amount :null)}"></vertical-gallery> 
       }
     </div> 
@@ -203,7 +203,11 @@
           </div>
  
           <div class="col-12"> 
-            <item-lists [data]="{data:details?.lists , in_cart:details?.in_cart , item_id:details?.id}"></item-lists>     
+         
+          @if(isEmptyObject(details)) { 
+           
+            <item-lists [data]="{data:details?.lists , in_cart:details?.in_cart , item_id:details?.id}"></item-lists>   
+          }  
           </div>
          
         </div>
@@ -270,13 +274,13 @@
 
   </div>
 
-  @if(details?.overall_rating) {   
+  @if( details?.overall_rating) {   
     <h2 class="fw-bold text-start my-4">Product Ratings & Reviews</h2>
   } 
 
   <rating-review [data] = "feedBack"> </rating-review> 
  
-  @if(related_data.length!=0) {  
+  @if(  related_data.length!=0) {  
     <div class="products">  
       <div class="row my-4"> 
           <div class="col-12 align-self-center"> <h2 class="fw-bold mb-0"> Related {{type|titlecase}}s </h2> </div> 

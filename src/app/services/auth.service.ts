@@ -15,7 +15,6 @@ export class AuthService {
       this.currentUserSubject = new BehaviorSubject<any>(JSON.parse(localStorage.getItem('current_admin') || '{}'));
       this.currentUser = this.currentUserSubject.asObservable();
     // }
- 
   }
 
   login(form:any){

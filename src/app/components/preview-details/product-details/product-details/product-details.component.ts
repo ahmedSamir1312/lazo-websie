@@ -71,7 +71,7 @@ export class ProductDetailsComponent implements OnInit {
   } 
   }
   
-  constructor(private route:ActivatedRoute , private cart:CartService, private router:Router , private filter_service:FilterService,  private urlService:UrlService,private viewPortScroller:ViewportScroller  ){ 
+  constructor(private route:ActivatedRoute ,private service:DetailsService , private cart:CartService, private router:Router , private filter_service:FilterService,  private urlService:UrlService,private viewPortScroller:ViewportScroller  ){ 
    
     this.router.events.pipe(filter((event:any) => event instanceof NavigationEnd)).subscribe((event:NavigationEnd) => {
       this.previousUrl = this.currentUrl;
@@ -79,19 +79,30 @@ export class ProductDetailsComponent implements OnInit {
       this.urlService.setPreviousUrl(this.previousUrl);
     });
     
-    this.route.data.subscribe((res:any)=>{ 
-        this.details= res?.data?.a?.data;
-        this.feedBack=res?.data?.b?.data;
-        
-        if(this.details?.categories) {  
-          this.category_ids =this.details?.categories.map((category:any)=>{
-              return category?.id
-          })   
-          this.relatedProducts({categories_ids:this.category_ids , form_web:1 , type:this.type=='product'?'products':'services'})
-        }
+    this.service.productDetails(this.id).subscribe((res:any)=>{
+      this.details= res?.data  ;
+      this.cart.setRefreshSelectedList({list:{} , in_cart:this.details?.in_cart , id:this.details?.id}) // to confirm empty lists 
+      console.log("details",res?.data)
+      if(this.details?.categories) {  
+        this.category_ids =this.details?.categories.map((category:any)=>{
+            return category?.id
+        })   
+        this.relatedProducts({categories_ids:this.category_ids , form_web:1 , type:this.type=='product'?'products':'services'})
+      }
     })
+    this.route.data.subscribe((res:any)=>{ 
+    //     this.details= res?.data?.a?.data;
+       this.feedBack=res?.data?.data;
+      // console.log("routerouteroute",res?.data)
+    //     if(this.details?.categories) {  
+    //       this.category_ids =this.details?.categories.map((category:any)=>{
+    //           return category?.id
+    //       })   
+    //       this.relatedProducts({categories_ids:this.category_ids , form_web:1 , type:this.type=='product'?'products':'services'})
+    //     }
+   })
    
-    this.cart.setRefreshSelectedList({list:{} , in_cart:this.details?.in_cart , id:this.details?.id}) // to confirm empty lists 
+   
   }
 
 

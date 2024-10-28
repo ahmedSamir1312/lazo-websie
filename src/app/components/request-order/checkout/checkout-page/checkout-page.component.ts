@@ -25,6 +25,7 @@ import { CheckoutCartComponent } from '../checkout-cart/checkout-cart.component'
 import { CheckoutStepsComponent } from '../checkout-steps/checkout-steps.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DetailsService } from '../../../../services/details.service';
+import { UnauthWishlistComponent } from '../../../../shared/unauth-wishlist/unauth-wishlist.component';
 //NgxMaterialTimepickerModule
 @Component({
   selector: 'app-checkout-page',
@@ -181,7 +182,7 @@ export class CheckoutPageComponent implements OnInit {
   }
 
   ngAfterViewInit() {
-    if(this.instant_show) {
+    if(this.instant_show && (localStorage.getItem('token'))) {
       this.stepper.selectedIndex=2;
       this.getServiceDetails(this.soft_service_id)
       sessionStorage.removeItem('gift')
@@ -192,8 +193,7 @@ export class CheckoutPageComponent implements OnInit {
       if(JSON.parse(selected_ids) && Object.keys(JSON.parse(selected_ids)).length!=0) {
         this.service_lists_ids=JSON.parse(selected_ids)
       }
-      
-    }
+    } 
   }
   
   getServiceDetails(id:any){
@@ -351,7 +351,16 @@ export class CheckoutPageComponent implements OnInit {
     })
     this.counter++
     if((stepper.selectedIndex == 0) && (!this.instant_show)) {  
-      stepper.next();
+      if( (localStorage.getItem('token'))) {
+        stepper.next();
+      }
+      else {
+        const initialState = {
+          data: 'checkout',
+        };
+        this.modalRef = this.modalService.show(UnauthWishlistComponent , { initialState, class: 'modal-md modal-dialog-centered'});
+      }
+     
     }
     else if ((stepper.selectedIndex==1) && (!this.instant_show)) {
       if(this.counter>=2) {
@@ -375,6 +384,7 @@ export class CheckoutPageComponent implements OnInit {
         })
       
       }
+       
     }
     else if (this.instant_show) {  
       this.soft_submitted=true ;

@@ -1,14 +1,10 @@
 import { Component, ElementRef, EventEmitter, OnInit, ViewChild } from '@angular/core';
- 
 import * as mapboxgl from 'mapbox-gl';
-// import MapboxGeocoder from '@mapbox/mapbox-gl-geocoder';
 import { timer } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { PublicService } from '../../services/public.service';
-// import MapboxGeocoder from '@mapbox/mapbox-gl-geocoder';
 import { BsModalRef, ModalModule } from 'ngx-bootstrap/modal';
 import MapboxGeocoder from '@mapbox/mapbox-gl-geocoder';
- 
  
 @Component({
   selector: 'app-map',
@@ -57,7 +53,7 @@ export class MapComponent implements OnInit{
    this.currentLocation(46.738586,24.774265)
     // Add the control to the map.
     const geocoder = new MapboxGeocoder({
-      accessToken: 'pk.eyJ1Ijoia29yeXdrYSIsImEiOiJja2p1ajdlOWozMnF2MzBtajRvOTVzZDRpIn0.nnlX7TDuZ3zuGkZGr_oA3A',
+      accessToken:'pk.eyJ1Ijoia29yeXdrYSIsImEiOiJja2p1ajdlOWozMnF2MzBtajRvOTVzZDRpIn0.nnlX7TDuZ3zuGkZGr_oA3A',
       mapboxgl: mapboxgl,
       flyTo: {
         center: [46.738586,24.774265] ,

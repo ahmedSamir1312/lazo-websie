@@ -64,7 +64,7 @@ export class AuthLayoutComponent implements OnInit {
   constructor(private router:Router) { 
     // this.router.events.subscribe((event:any) => {  
     //   //console.log("event",event.url)
-    //   if((event instanceof NavigationEnd)) { // && (event.url!='/auth/login')
+    //   if((event instanceof NavigationEnd)) { // && (event.url!='/auth]')
     //     timer(100).subscribe((res)=>{
     //       this.activeSlides.next();
     //       //this.activeSlides.to(1)

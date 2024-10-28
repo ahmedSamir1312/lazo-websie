@@ -5,6 +5,7 @@
   "projects": {
     "lazo-website": {
       "projectType": "application",
+    
       "schematics": {
         "@schematics/angular:component": {
           "style": "scss"
@@ -33,7 +34,6 @@
               "@angular/material/prebuilt-themes/indigo-pink.css",
               "node_modules/bootstrap/scss/bootstrap.scss",
               "node_modules/ngx-toastr/toastr.css" ,
-              "src/assets/theme.scss",
               "src/styles.scss"
             ],
             "scripts": [
@@ -47,13 +47,13 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "3mb",
-                  "maximumError": "5mb"
+                  "maximumWarning": "1mb",
+                  "maximumError": "3mb"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "5kb",
-                  "maximumError": "8kb"
+                  "maximumWarning": "3kb",
+                  "maximumError": "5kb"
                 }
               ],
               "fileReplacements": [
@@ -79,6 +79,10 @@
           "defaultConfiguration": "production"
         },
         "serve": {
+          "options": {                      
+                             
+            "ssl": true
+          },
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
@@ -113,7 +117,6 @@
               "@angular/material/prebuilt-themes/indigo-pink.css",
               "node_modules/bootstrap/scss/bootstrap.scss",
               "node_modules/ngx-toastr/toastr.css" ,
-              "src/assets/theme.scss",
               "src/styles.scss"
             ],
             "scripts": [

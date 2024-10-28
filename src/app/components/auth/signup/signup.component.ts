@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { afterNextRender, Component, EventEmitter, OnInit, Output } from '@angular/core';
+import {  Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
@@ -25,9 +25,16 @@ export class SignupComponent implements OnInit {
   cities:any=[];
   phone: any='';
   // session_id:any ;
+  public path:any='';
   constructor( private service:AuthService, private public_service:PublicService,private route:ActivatedRoute ,private router: Router  ,private formbuilder:FormBuilder  ,private toastr: ToastrService) { //,private service:AuthenticationService 
     this.route.queryParams.subscribe(params => {
-      this.phone = params['phone']
+      console.log("params",params)
+      if(params['phone']) {
+         this.phone = params['phone'];
+      }
+      if(params['path']) {
+        this.path=params['path']
+      }
     });
 
     // afterNextRender(() => {
@@ -131,11 +138,24 @@ export class SignupComponent implements OnInit {
   }
 
   goSignIn() {
-    if(this.phone) {
-      this.router.navigate(['/auth/login'], {queryParams: {phone:this.phone}});  
+    // if(this.phone) {
+    //   this.router.navigate(['auth'], {queryParams: {phone:this.phone}});  
+    // }
+    // else {
+    //   this.router.navigate(['auth'])
+    // }
+
+    if(this.phone!='' && this.path!='') {
+      this.router.navigate(['auth'], {queryParams: {phone:this.phone ,path:this.path}});  
+    }
+    else if (this.phone=='' && this.path!='') {
+      this.router.navigate(['auth'], {queryParams: {path:this.path}}); 
+    }
+    else if (this.phone!='' && this.path=='') {
+      this.router.navigate(['auth'], {queryParams: {phone:this.phone}}); 
     }
     else {
-      this.router.navigate(['/auth/login'])
+      this.router.navigate(['auth'])
     }
   }
  
@@ -176,8 +196,16 @@ export class SignupComponent implements OnInit {
      // console.log("success" ,res)
       if(res.status==true){
         this.toastr.success(res.message ,'Success');
-        this.router.navigate(['/auth','signup',this.form.value.phone]) 
+        // this.router.navigate(['/','signup',this.form.value.phone]) 
         sessionStorage.setItem('signup_form',JSON.stringify(this.form.value))
+
+        if ( this.path=='') {
+          this.router.navigate(['/auth','signup',this.form.value.phone]) 
+         }
+         else {
+          this.router.navigate(['/auth','signup',this.form.value.phone], {queryParams: {path:this.path}}); 
+         }
+
       }
       else {
         this.toastr.error(res?.errors[0],'Error');
