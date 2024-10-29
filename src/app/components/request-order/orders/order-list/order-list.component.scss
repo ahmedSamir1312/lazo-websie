@@ -1,0 +1,40 @@
+.order_info {  
+    ul {
+        li {
+        line-height: 30px;
+        @media (max-width:1024px) {
+            line-height: 40px;
+        }
+        &:nth-last-of-type(1) {
+                @media (min-width:1440px) { 
+                text-align: end;
+                }
+        }
+        }
+    }
+}
+.store_name {
+    text-align: start; 
+    @media (max-width:500px) { 
+        text-align: center; 
+        margin-top: 12px;
+    }
+}
+
+.order_details_link {
+    display: block;
+    @media (max-width:500px) { 
+        display: none;
+    }
+}
+
+.order_details_btn {
+    display: none;
+    @media (max-width:500px) { 
+       display: block;
+    }
+}
+
+li {
+    align-self: center;
+}

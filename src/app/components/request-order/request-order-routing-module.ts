@@ -10,7 +10,7 @@ import { OrderTabsComponent } from './orders/order-tabs/order-tabs.component';
 const routes: Routes = [
     { path:'checkout', component: CheckoutPageComponent}, 
     { path:'orders', component: OrderTabsComponent},
-    { path:'orders/:id', component: OrderDetailsComponent} 
+    { path:'order-details/:id', component: OrderDetailsComponent} 
 ];
  
 @NgModule({

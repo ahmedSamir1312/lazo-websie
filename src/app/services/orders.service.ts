@@ -45,6 +45,11 @@ export class OrdersService {
    return this.http.post(`${environment.endpoint}/client/instant-order/create`,formData)
      
   }
+
+  ordersList(status:any){
+    return this.http.get(`${environment.endpoint}/client/orders?status=${status}`)
+  }
+
 }
 
  

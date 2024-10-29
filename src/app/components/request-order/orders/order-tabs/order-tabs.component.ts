@@ -15,17 +15,16 @@ import { OrdersService } from '../../../../services/orders.service';
 export class OrderTabsComponent implements OnInit{
 
   statusLabel:any ;
-  statusIndex:any ;
+  statusIndex:any=0;
   matTabGroup!: any;
-  status!:any
+ 
   constructor(private order:OrdersService){
-    this.status=sessionStorage.getItem('status') 
     if(sessionStorage.getItem('status')){
-      this.statusIndex= sessionStorage.getItem('status') 
-      this.matTabGroup=this.statusIndex
-    }else {
+      this.matTabGroup = sessionStorage.getItem('status') 
+    }
+    else {
       this.statusIndex=0;
-      sessionStorage.setItem("statusIndex",this.statusIndex)
+      sessionStorage.setItem("status",this.statusIndex)
     }
   }
 
