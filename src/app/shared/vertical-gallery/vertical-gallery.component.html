@@ -29,7 +29,14 @@
         <div class="col-10 ps-1 pe-2">
          
           @if(service_type == "soft_card"){
-           <button class="btn btn-danger w-100"   (click)="softServiceInstantOrder()"> Order Now </button> 
+              <button class="btn btn-danger w-100"   (click)="softServiceInstantOrder()"> Order Now </button> 
+              <!-- <a href="#" class="a_animated">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                Button
+              </a> -->
           }
           @else {
             <ng-container [ngSwitch]="cart_status">
