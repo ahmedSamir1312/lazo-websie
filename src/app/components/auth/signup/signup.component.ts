@@ -191,7 +191,9 @@ export class SignupComponent implements OnInit {
       phone: this.form.value.phone,
       account_type:'client'
     }
-
+    if(this.form.invalid) {
+      return ;
+    }
     this.service.sendOtp(send_form).subscribe((res:any)=>{
      // console.log("success" ,res)
       if(res.status==true){

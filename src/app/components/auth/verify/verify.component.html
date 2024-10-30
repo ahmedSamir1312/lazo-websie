@@ -31,7 +31,12 @@
 
         <div class="form-group text-center mt-3 mb-5 pt-1">
             <div class="col-md-12 col-sm-12 reset">
-                <button class="btn btn-danger text-white w-100 mt-2 mb-3" (click)="confirmCode()"> Send </button> 
+
+                <!-- <button class="btn btn-danger text-white w-100 mt-2 mb-3" (click)="confirmCode()"> Send </button>  -->
+                <button class="animated-button mt-3" (click)="confirmCode()">
+                    <span>Send</span>
+                    <div class="liquid"></div>
+                </button>
                 <p class="my-4"> Verification code will be sent within <span class="text-danger">  {{  timeRemaining | async | date:'mm:ss' }}  </span> </p>
                 <a class="text-danger" (click)="sendCode()" [ngStyle]="{'pointer-events':(timeRemaining | async)!= 0? 'none' : 'auto' }">Resend verification code</a>
             </div>

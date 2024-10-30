@@ -1,16 +1,12 @@
-<section class="dashboard w-100">  
-    
-    <div class="card p-4 mt-4"> 
+<section class="dashboard">  
+    <div class="card mt-4"> 
        <div class="row justify-content-between" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"> 
        
-            <div class="col-lg-1 col-md-2 col-12  text-center align-self-center"> 
-                <div style="height:70px;width:70px;background-color: red;margin: auto; border-radius: 50% ;background-position: center center ; background-repeat: no-repeat ;background-size: cover ; object-fit: cover; background-image:url('../../../../../assets/test/no-image.svg') ;">
-                    <!-- <img src="../../../../../assets/test/no-image.svg"  height="100%" width="100%" style="border-radius: 50%;">  -->
-                </div>
-            
+            <div class="col-lg-1 col-md-2 col-12 text-center align-self-center"> 
+                <div class="store_img"></div>
             </div>
 
-            <div class="col-lg-11 col-md-10 col-12 text-end align-self-center" [routerLink]="['/order-details',1]"> 
+            <div class="col-lg-11 col-md-10 col-12 text-end align-self-center"> 
                 <div class="row">
                     <div class=" col-md-6 col-12 align-self-center"> 
                         <div class="store_name">
@@ -18,125 +14,55 @@
                             <h2 class="mb-0 fw-bold"> Abbas Store</h2>
                         </div>
                     </div>
-                    <div class="col-md-6 order_details_link align-self-center"> 
-                    <img src="assets/icons/Arrow-Up.svg"  style=" padding:10px; background-color: #fde9eb; height:40px; width: 40px; border-radius: 5px;"> 
-                </div>
+
+                    <div class="col-md-6 order_details_link align-self-center" [routerLink]="['details',1]"> 
+                       <img src="assets/icons/Arrow-Up.svg"> 
+                    </div>
                 </div>
             </div>
 
-            <div class="col-12 order_info align-self-center mt-5"> 
-                <h2 class="fw-bold mb-1 px-3"> Order Info </h2>
-                <ul class="row list-unstyled p-3">
-                    <li class="col-xl-2 col-md-4 col-12 px-0"> 
-                        <img src="assets/orders/order_id.svg"> Order ID  
+            <div class="col-12 order_info align-self-center mt-4"> 
+                <h2 class="fw-bold mb-1 px-2"> Order Info </h2>
+                <ul class="row list-unstyled mb-0 px-2 pt-3">
+                    <li class="col-xl-2 col-md-4 col-12"> 
+                        <img src="assets/orders/order_id.svg">  
+                        <h4 class="d-inline"> Order ID </h4>   
                         <span class="text-secondary mx-1"> #123456 </span> 
                     </li>
-                    <li class="col-xl-2 col-md-4 col-12 px-0"> 
-                        <img src="assets/orders/total_price.svg"> Total Price  
+                    <li class="col-xl-2 col-md-4 col-12"> 
+                        <img src="assets/orders/total_price.svg"> 
+                        <h4 class="d-inline">  Total Price </h4>   
                         <span class="text-secondary mx-1"> SAR 250 </span> 
                     </li>
-                    <li class="col-xl-2 col-md-4 col-12 px-0"> 
-                        <img src="assets/orders/items_num.svg"> Items  
+                    <li class="col-xl-2 col-md-4 col-12"> 
+                        <img src="assets/orders/items_num.svg">    
+                        <h4 class="d-inline"> Items </h4>   
                         <span class="text-secondary mx-1"> 3 Items </span> 
                     </li>
-                    <li class="col-xl-2 col-md-4 col-12 px-0"> 
-                        <img src="assets/orders/date.svg"> Date 
+                    <li class="col-xl-2 col-md-4 col-12"> 
+                        <img src="assets/orders/date.svg"> 
+                        <h4 class="d-inline"> Date </h4>   
                         <span class="text-secondary mx-1">  13/5/2024 </span> 
                     </li>
-                    <li class="col-xl-2 col-md-4 col-12 px-0"> 
-                        <img src="assets/orders/time.svg"> Time 
-                        <span class="text-secondary mx-1">06:00AM, 06:00PM</span> 
+                    <li class="col-xl-2 col-md-4 col-12"> 
+                        <img src="assets/orders/time.svg"> 
+                        <h4 class="d-inline"> Time </h4>  
+                        <span class="text-secondary mx-1">9:00 AM to 3:00 PM</span> 
                     </li>  
-                    <li class="col-xl-2 col-md-4 col-12 px-0"> 
-                        <img src="assets/orders/order_status.svg"> Status 
+                    <li class="col-xl-2 col-md-4 col-12"> 
+                        <img src="assets/orders/order_status.svg"> 
+                        <h4 class="d-inline"> Status </h4>
                         <span class="text-secondary mx-1"> Pending </span>
                     </li>
                 </ul>
             </div>
 
-            <div class="col-12 order_details_btn align-self-center"> 
+            <div class="col-12 mt-2 order_details_btn align-self-center"> 
                 <button class="btn btn-danger w-100"> View Details </button>
             </div>
 
         </div>
-    </div>
-
-    <div class="card p-4 mt-4">
-        <div class="col-12 align-self-center"> 
-            <h2 class="fw-bold px-3"> Recipient Info </h2>
-            <ul class="row list-unstyled p-3 m-2" style="    background: #FCFCFD; margin-bottom: 0px; border-radius: 5px; border: 1px solid #E6E9EC;">
-                <li class="col-lg-4 col-12 px-0"> 
-                    <img src="assets/orders/order_id.svg"> Recipient Name
-                    <span class="text-secondary mx-1">Mohamed Farag </span> 
-                </li>
-                <li class="col-lg-4 col-12 px-0"> 
-                    <img src="assets/orders/total_price.svg"> Recipient Phone 
-                    <span class="text-secondary mx-1"> 05524332153 </span> 
-                </li>
-                <li class="col-lg-4 col-12 px-0"> 
-                    <img src="assets/orders/items_num.svg"> Location  
-                    <span class="text-secondary mx-1"> Luxury Roses Trading Company - Vat No. 3104105 CR No. 1010574986 </span> 
-                </li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="card p-4 mt-4">
-        <div class="col-12 align-self-center"> 
-            <h2 class="fw-bold px-3"> Products </h2>
-            <div class="row  p-3 m-2" style="background: #FCFCFD; margin-bottom: 0px; border-radius: 5px; border: 1px solid #E6E9EC;">
-                <div class="col-lg-1 col-md-2 col-12  text-center align-self-center"> 
-                    <div style="height:70px;width:70px;background-color: red;margin: auto ; border-radius: 5px;background-position: center center ; background-repeat: no-repeat ;background-size: cover ; object-fit: cover; background-image:url('../../../../../assets/test/no-image.svg') ;">
-                        <!-- <img src="../../../../../assets/test/no-image.svg"  height="100%" width="100%" style="border-radius: 50%;">  -->
-                    </div>
-                
-                </div>
-    
-                <div class="col-lg-11 col-md-10 col-12 text-end align-self-center"> 
-                    <div class="row">
-                        <div class=" col-md-6 col-12 align-self-center"> 
-                            <div class="store_name">
-                                <h2 class="mb-0 fw-bold"> Abbas Store</h2>
-                                <p class="text-secondary mb-1">Extra Item 1 - Extra Item 2 - Extra Item 1 - Extra Item 2</p>
-                                <p class="text-danger mb-1">SAR 350</p>
-                            </div>
-                        </div>
-                        <div class="col-md-6 order_details_link align-self-center"> 
-                            <span class="text-secondary"> #C561655 </span>
-                    </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="card p-4 mt-4">
-        <div class="col-12 align-self-center"> 
-            <h2 class="fw-bold px-3"> Payment Details </h2>
-            <ul class="row list-unstyled p-3 m-2" style="    background: #FCFCFD; margin-bottom: 0px; border-radius: 5px; border: 1px solid #E6E9EC;">
-                <li class="col-lg-4 col-12 px-0"> 
-                    <span> Payment Method </span>   
-                    <span class="text-secondary mx-1">Wallet Balance - Credit Card </span> 
-                </li>
-                <li class="col-lg-2 col-12 px-0"> 
-                    <span> Order Price </span> 
-                    <span class="text-secondary mx-1"> SAR 1,200</span> 
-                </li>
-                <li class="col-lg-2 col-12 px-0"> 
-                    <span>Shipping Fees </span>   
-                    <span class="text-secondary mx-1"> SAR 50 </span> 
-                </li>
-                <li class="col-lg-2 col-12 px-0"> 
-                    <span class="text-danger"> Discount </span>   
-                    <span class="text-danger mx-1">SAR 50</span> 
-                </li>
-                <li class="col-lg-2 col-12 px-0"> 
-                    <span> Total Price  </span>  
-                    <span class="text-secondary mx-1"> SAR 1,200 </span> 
-                </li>
-            </ul>
-        </div>
-    </div>
+    </div> 
 </section>
  
 

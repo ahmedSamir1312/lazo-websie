@@ -773,3 +773,84 @@ input::-webkit-inner-spin-button {
     }
   }
 
+
+
+ 
+/////////////////////////animated auth btn///////////////////////
+ .animated-button {
+  font-size: 15px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  border-radius: 5px;
+  transition: 0.2s;
+  transform: scale(1.1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;  
+  border: none;
+  width: 91%;
+
+  span {
+      position: relative;
+      z-index: 1;
+      color: #fff;
+  }
+    
+  .liquid {
+      position: absolute;
+      top: -60px;
+      left: 0;
+      width: 100%;
+      height: 200px;
+      background: #881624;
+      box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.7);
+      z-index: 0;
+      transition: 0.6s;
+
+      &::after, &::before {
+          position: absolute;
+          content: "";
+          width: 200%;
+          height: 200%;
+          top: 0;
+          left: 0;
+          transform: translate(-25%, -75%);
+      }
+
+      &::after {
+          border-radius: 45%;
+          background: rgb(220 53 69);
+          box-shadow: 0 0 10px 5px #881624, inset 0 0 5px #f6c1c8;
+          animation: _ngcontent-ng-c1839061863_animate 5s linear infinite;
+          opacity: 0.8;
+        }
+        
+      &::before {
+          border-radius: 40%;
+          box-shadow: 0 0 10px 5px #881624, inset 0 0 5px #f6c1c8;
+          background: rgba(26, 26, 26, 0.5);
+          animation: animate 7s linear infinite;
+      }
+  }
+
+  &:hover .liquid {
+      top: -120px;
+  }
+  
+  &:hover {
+      transition-delay: 0.2s;
+  }
+ }
+
+@keyframes animate {
+  0% {
+    transform: translate(-25%, -75%) rotate(0);
+  }
+  100% {
+    transform: translate(-25%, -75%) rotate(360deg);
+  }
+}
+
+/////////////////////////animated auth btn///////////////////////
