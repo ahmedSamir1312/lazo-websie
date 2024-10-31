@@ -12,6 +12,7 @@ import { LoginComponent } from '../../components/auth/login/login.component';
 import { UnauthWishlistComponent } from '../unauth-wishlist/unauth-wishlist.component';
 import { NgOptimizedImage } from '@angular/common'
 import { LazyBackgroundDirective } from '../../directives/lazy-background.directive';
+// import Aos from 'aos';
 @Component({
   selector: 'app-product',
   standalone: true,
@@ -37,6 +38,7 @@ export class ProductComponent implements OnInit {
     })
   } 
   ngOnInit(): void {
+    // Aos.init();  
     this.type=this.data.type;
     this.items=this.data.values;
 

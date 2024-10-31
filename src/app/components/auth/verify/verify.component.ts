@@ -5,7 +5,7 @@ import { NgxOtpInputComponent, NgxOtpInputComponentOptions } from 'ngx-otp-input
 import { CommonModule } from '@angular/common';
 import { map, Subject, takeUntil, takeWhile, timer } from 'rxjs';
 import { AuthService } from '../../../services/auth.service';
- 
+import Aos from 'aos';
 //import { interval, map, Subscription, take, timer } from 'rxjs';
  
 
@@ -28,6 +28,7 @@ export class VerifyComponent implements OnInit  {
   @Output() verify = new EventEmitter<any>();
   public path:any='';
   verify_profile:boolean=false;
+   
   constructor(private zone:NgZone ,private service: AuthService, private router:Router,private route:ActivatedRoute  ,private toastr: ToastrService  ) {  
     this.session_id =  localStorage.getItem("session_id")  || null
     this.zone.run(() => { this.timeRemaining  =timer(0, 500).pipe(map((n )=> (150 - n) * 500 ) ,takeUntil(this.onDestroy), takeWhile((n: number) =>n>= 0)) })  
@@ -41,7 +42,7 @@ export class VerifyComponent implements OnInit  {
   } 
 
   ngOnInit(): void {
-  //  Aos.init()  
+    Aos.init();  
     if(this.data) {
       console.log('verify')
       this.verify_profile=true;

@@ -7,7 +7,7 @@ import { AuthService } from '../../../services/auth.service';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { PublicService } from '../../../services/public.service';
 import { environment } from '../../../../environments/environment';
-
+import Aos from 'aos';
 @Component({
   selector: 'app-signup',
   standalone: true,
@@ -53,7 +53,7 @@ export class SignupComponent implements OnInit {
    }
 
   ngOnInit() {
-    //Aos.init()
+   Aos.init();
    let signupForm =JSON.parse(sessionStorage.getItem('signup_form')|| '{}')
     if(Object.keys(signupForm).length!=0) {
       this.form.patchValue({

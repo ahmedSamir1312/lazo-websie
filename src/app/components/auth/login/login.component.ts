@@ -3,9 +3,9 @@ import { Component,  OnInit } from '@angular/core'; // inject, Input, NgZone,
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-// import {  map , takeWhile, timer } from 'rxjs';
 import { AuthService } from '../../../services/auth.service';
-// import { AsyncPipe } from '@angular/common';
+import Aos from 'aos';
+
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -39,7 +39,7 @@ export class LoginComponent implements OnInit {
   }
   
   ngOnInit() {
-    //Aos.init()
+   Aos.init();
     this.form = this.formbuilder.group({
       phone:[(this.phone),[ Validators.required , Validators.pattern("^(5)([0-9]){8}$") ] ], // 9 numbers start with 5    // || '589898989'
       // session_id:[this.session_id ? this.session_id : null ] 

@@ -34,7 +34,7 @@ export const routes: Routes = [
         loadChildren: () => import('./components/account/account-routing-module').then(m => m.AccountRoutingModule)
       },
       {
-        path:'orders',
+        path:'',
         loadChildren: () => import('./components/request-order/request-order-routing-module').then(m => m.OrderRoutingModule)
       },
     ] 

@@ -11,7 +11,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { EmptyProductComponent } from '../../../shared/empty-product/empty-product.component';
 import { LazyBackgroundDirective } from '../../../directives/lazy-background.directive';
- 
+import Aos from 'aos';
 @Component({
   selector: 'app-home-page',
   standalone: true,
@@ -151,6 +151,7 @@ export class HomePageComponent implements OnInit{
   }
 
   ngOnInit(): void {
+   Aos.init();  
    this.topHomeData() ;
    this.homeBanners();
   //  this.topSeller();
