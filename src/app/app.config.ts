@@ -6,7 +6,7 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 import { FeatherModule } from 'angular-feather';
 import { ChevronLeft, ChevronRight} from 'angular-feather/icons';
  
-import {  HttpClientModule, provideHttpClient, withInterceptors } from '@angular/common/http';
+import {  HttpClient, HttpClientModule, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { PublicService } from './services/public.service';
 import { FilterService } from './services/filter.service';
 import { provideAnimations } from '@angular/platform-browser/animations';
@@ -25,6 +25,8 @@ const icons = {
   ChevronRight,
   ChevronLeft,
 };
+
+ 
 export const appConfig: ApplicationConfig = {
    providers: [ importProvidersFrom(HttpClientModule),provideRouter(routes), provideClientHydration(), provideAnimationsAsync()   // required animations module
     , importProvidersFrom(FeatherModule.pick(icons)) ,UrlService , PublicService , FilterService , DetailsService ,AuthService ,CartService ,OrdersService,ProfileService,  provideAnimations(),provideToastr() ,

@@ -6,12 +6,12 @@ import { FormsModule } from '@angular/forms';
 import { ProductComponent } from '../../../shared/product/product.component';
 import { EmptyProductComponent } from '../../../shared/empty-product/empty-product.component';
 import { CartService } from '../../../services/cart.service';
- 
+import {TranslateModule} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-wishlist',
   standalone: true,
-  imports: [ CommonModule,FormsModule,MatTabsModule ,RouterModule ,ProductComponent,EmptyProductComponent],
+  imports: [ CommonModule,FormsModule,MatTabsModule ,RouterModule ,ProductComponent,EmptyProductComponent,TranslateModule],
   templateUrl: './wishlist.component.html',
   styleUrl: './wishlist.component.scss'
 })

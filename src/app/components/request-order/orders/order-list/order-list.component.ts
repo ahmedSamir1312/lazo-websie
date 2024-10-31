@@ -55,8 +55,6 @@ export class OrderListComponent implements OnInit{
       }
     }
     this.getOrders(this.tab_name)
-   
-
   }
  
   getOrders(name:any) {
