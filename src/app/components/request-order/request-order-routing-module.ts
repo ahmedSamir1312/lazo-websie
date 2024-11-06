@@ -8,8 +8,8 @@ import { OrderTabsComponent } from './orders/order-tabs/order-tabs.component';
  
 
 const routes: Routes = [
-  { path:'', component: OrderTabsComponent},
-  { path:'details/:id', component: OrderDetailsComponent} ,
+  { path:'orders', component: OrderTabsComponent},
+  { path:'order-details', component: OrderDetailsComponent} ,
   { path:'checkout', component: CheckoutPageComponent}  
 ];
  

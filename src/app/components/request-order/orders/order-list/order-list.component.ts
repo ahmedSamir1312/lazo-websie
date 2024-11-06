@@ -1,20 +1,22 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { MomentPipe } from '../../../../pipes/moment.pipe';
 import { OrdersService } from '../../../../services/orders.service';
  
 
 @Component({
   selector: 'order-list',
   standalone: true,
-  imports: [CommonModule , RouterModule],
+  imports: [CommonModule , RouterModule ,MomentPipe],
   templateUrl: './order-list.component.html',
   styleUrl: './order-list.component.scss'
 })
 export class OrderListComponent implements OnInit{
   @Input('status') status:any;
   tab_name:any;
-  // tab_number:any
+  orders:any=[];
+ 
   constructor(private order:OrdersService){
   
     if(sessionStorage.getItem('status')){
@@ -30,12 +32,14 @@ export class OrderListComponent implements OnInit{
         this.status=step_obj?.number;
         this.tab_name=step_obj?.name;
         this.getOrders(this.tab_name)
-       }
+       } 
+       
+        
+       
     })
   }
 
   ngOnInit(): void {
-    
     switch(this.status){
       case '0':  {
         this.tab_name='new' ;
@@ -59,7 +63,8 @@ export class OrderListComponent implements OnInit{
  
   getOrders(name:any) {
     this.order.ordersList(name).subscribe((res:any)=>{
-      console.log("orders",res?.data['data'])
+      this.orders=res?.data['data']
+      console.log("orders",this.orders )
     })
   }
 }
