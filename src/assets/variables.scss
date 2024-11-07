@@ -1,6 +1,7 @@
+
 $primary:#001F3F;
 $success:#02B730;
-$info: #28acf4;
+$info: #CDCB02;
 $warning: #FFB58B;
 $danger: #E21B33;
 $light: #E9EAEF;
@@ -8,11 +9,11 @@ $grey:#FAFAFA;
 $secondary:#A5ABBF;
 $white: #ffffff;
 $dark: #000000;
-
+$yellow:#CDCB02; 
 
 $soft-primary: #B0BAC3;
 $soft-success:#ECF5F1 ;
-$soft-info:#eaf8fe;
+$soft-info:#f9feea;
 $soft-warning:#FEF3EA ;
 $soft-danger:#FDE9EB;
 $soft-dark: #212121;
@@ -28,7 +29,7 @@ $theme-colors: (
   "grey":$grey,
   "white" : $white,
   "dark": $dark,
-  
+  "yellow":$yellow,
   "soft-primary":$soft-primary,
   "soft-success":$soft-success ,
   "soft-info":$soft-info,
@@ -38,3 +39,5 @@ $theme-colors: (
    
   
 );
+ 
+ 

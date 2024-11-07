@@ -9,14 +9,11 @@ import { ActivatedRoute } from '@angular/router';
   styleUrl: './order-details.component.scss'
 })
 export class OrderDetailsComponent implements OnInit {
-  order_id:any;
+  public order_id:any =  this.route.snapshot.params['id']
+  public order_type:any =  this.route.snapshot.params['type']
   constructor(private route:ActivatedRoute) {
-    this.route.queryParams.subscribe(params => {
-      console.log("params",params['id'])
-       if(params['id']) {
-        this.order_id=params['id']
-       } 
-    });
+    //collective  , soft , instant
+   console.log("detail_params",this.order_id , this.order_type)
   }
   ngOnInit(): void {
    

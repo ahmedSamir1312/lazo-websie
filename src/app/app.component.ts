@@ -26,9 +26,7 @@ export class AppComponent implements OnInit {
     
     translate.setDefaultLang(this.lang);
     translate.use(this.lang);
-    
-    
-   
+  
     this.HomeData()
   }
 
