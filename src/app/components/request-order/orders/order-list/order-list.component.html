@@ -4,7 +4,7 @@
             <div class="card mt-4"> 
                 <div class="row justify-content-between"> 
                    
-                    @if(order?.order_family=="ready_made") {   <!-- all items from one provider--> 
+                    @if(order?.order_family == "ready_made") {   <!-- all items from one provider--> 
                         <div class="col-lg-1 col-md-2 col-12 text-center align-self-center"> 
                             <div class="self_made_img" [style.background-image]="'url('+order?.order_items[0]?.provider?.imagePath+')'"></div>
                         </div>
@@ -17,12 +17,12 @@
                                     </div>
                                 </div>
                                 @if(order?.type== "instant_order"){  <!-- for soft services only -->
-                                    <div class="col-md-6 order_details_link align-self-center" [routerLink]="['/order-details','instant',order?.id]"> <!--[queryParams]="{id:order?.id , instant:true}"--> 
+                                    <div class="col-md-6 order_details_link align-self-center" [routerLink]="['/',tab_name,'instant',order?.id]"> <!--[queryParams]="{id:order?.id , instant:true}"--> 
                                         <img src="assets/icons/Arrow-Up.svg"> 
                                     </div>
                                 }
                                 @else { <!-- for products and hard services -->
-                                    <div class="col-md-6 order_details_link align-self-center" [routerLink]="['/order-details','soft',order?.id]"> <!--[queryParams]="{id:order?.id}"--> 
+                                    <div class="col-md-6 order_details_link align-self-center" [routerLink]="['/',tab_name,'soft',order?.id]"> <!--[queryParams]="{id:order?.id}"--> 
                                         <img src="assets/icons/Arrow-Up.svg"> 
                                     </div>
                                 }
@@ -44,7 +44,7 @@
                                     </div>
                                 </div>
 
-                                <div class="col-md-6 order_details_link align-self-center" [routerLink]="['/order-details','collective',order?.id]"> <!--[queryParams]="{id:order?.id ,collective:true}"--> 
+                                <div class="col-md-6 order_details_link align-self-center" [routerLink]="['/',tab_name,'collective',order?.id]"> <!--[queryParams]="{id:order?.id ,collective:true}"--> 
                                    <img src="assets/icons/Arrow-Up.svg"> 
                                 </div>
                             </div>
@@ -53,8 +53,8 @@
                     }
 
                     <div class="col-12 order_info align-self-center mt-4"> 
-                        <h2 class="fw-bold mb-1 px-2"> Order Info </h2>
-                        <ul class="row list-unstyled mb-0 px-2 pt-3">
+                        <!-- <h2 class="fw-bold mb-1 px-2"> Order Info </h2> -->
+                        <ul class="row list-unstyled mb-0 px-2 ">
                             <li class="col-xl-2 col-md-4 col-12"> 
                                 <img src="assets/orders/order_id.svg">  
                                 <h4 class="d-inline"> Order ID </h4>   
@@ -85,7 +85,7 @@
                             <li class="col-xl-2 col-md-4 col-12"> 
                                 <img src="assets/orders/time.svg"> 
                                 <h4 class="d-inline"> Time </h4>  
-                                <span class="text-secondary mx-1"> {{order?.delivery_time}} </span> 
+                                <span class="text-secondary"> {{order?.delivery_time}} </span> <!-- mx-1-->
                             </li> 
                             }
 
@@ -93,64 +93,60 @@
                                 <img src="assets/orders/order_status.svg"> 
                                 <h4 class="d-inline"> Status </h4>
                                 <span class=" mx-1"> 
-                                    <container-element  [ngSwitch]="order?.status_id"> 
 
-                                        <ng-container *ngSwitchCase="'1'"> 
+                                    @switch(order?.status_id) {
+                                        @case ('1') {
                                             <span class="text-yellow"> Pending</span>
-                                        </ng-container> 
-                
-                                        <ng-container *ngSwitchCase="'2'"> 
+                                        } 
+                                        @case ('2') {
                                             <span class="text-yellow"> Pending</span>
-                                        </ng-container> 
-
-                                        <ng-container *ngSwitchCase="'3'"> 
+                                        } 
+                                        @case ('3') {
                                             <span class="text-yellow"> Pending</span>
-                                        </ng-container> 
-
-                                        <ng-container *ngSwitchCase="'4'"> 
+                                        } 
+                                        @case ('4') {
                                             <span class="text-success"> Preparing</span>
-                                        </ng-container> 
-
-                                        <ng-container *ngSwitchCase="'5'"> 
+                                        } 
+                                        @case ('5') {
                                             <span class="text-warning"> Shipped</span>
-                                        </ng-container> 
-
-                                        <ng-container *ngSwitchCase="'5.5'"> 
+                                        } 
+                                        @case ('5.5') {
                                             <span class="text-info"> Delivered</span>
-                                        </ng-container> 
-
-                                        @if(order?.order_family=='collective') { 
-
-                                            <ng-container *ngSwitchCase="'6'"> 
-                                                <span class="text-info"> Packaging</span>
-                                            </ng-container> 
-
-                                            <ng-container *ngSwitchCase="'6.5'"> 
-                                                <span class="text-info"> Shipped</span>
-                                            </ng-container> 
-
-                                            <ng-container *ngSwitchCase="'7'"> 
-                                                <span class="text-info"> Delivered</span>
-                                            </ng-container> 
-
-                                        }
-                                        <ng-container *ngSwitchCase="'8'"> 
+                                        } 
+                                        @case ('8') {
                                             <span class="text-success"> Finished</span>
-                                        </ng-container> 
-
-                                        <ng-container *ngSwitchCase="'10'"> 
+                                        } 
+                                        @case ('10') {
+                                            <span class="text-danger"> Cancelled </span>
+                                        } 
+                                        @case ('11') {
+                                            <span class="text-danger"> Cancelled </span>
+                                        } 
+                                        @case ('12') {
                                             <span class="text-danger"> Cancelled</span>
-                                        </ng-container> 
-                                        <ng-container *ngSwitchCase="'11'"> 
-                                            <span class="text-danger"> Cancelled</span>
-                                        </ng-container> 
-                                    </container-element>   
-                                 </span>
+                                        } 
+                                    }
+    
+                                    @if(order?.order_family=='collective') { 
+                                        @switch(order?.status_id) {
+                                            @case ('6') {
+                                                <span class="text-info"> Packaging</span>
+                                            } 
+                                            @case ('6.5') {
+                                                <span class="text-info"> Shipped</span>
+                                            } 
+                                            @case ('7') {
+                                                <span class="text-info"> Delivered</span>
+                                            } 
+                                        }
+                                    }
+                                    
+                                </span>
                             </li>
                         </ul>
                     </div>
                
-                    @if((order?.rejected_providers_ids!=null) && (order?.rejected_order_items!=null)) { 
+                    @if((order?.rejected_providers_ids!=null) && (order?.rejected_order_items!=null) && (tab_name=='new')) { 
                         <div class="col-12 complete_order mt-3">
                             <div class="row justify-content-between"> 
                                 <div class="col-xl-9 col-md-7 col-12 align-self-center">
@@ -159,11 +155,11 @@
                                 <div class="col-xl-3 col-md-5 col-12 align-self-center">
                                     <div class="row justify-content-center">
                                         <div class="col-6"> <!--send 13-->
-                                            <button class="btn btn-danger btn-sm my-2 w-100"> Complete <span>Order</span> </button>
+                                            <button class="btn btn-danger btn-sm my-2 w-100" (click)="manageOrder(order?.id ,13)"> Complete <span>Order</span> </button>
                                         </div>
 
                                         <div class="col-6"> <!--send 12-->
-                                            <button class="btn btn-soft-danger btn-sm my-2  w-100"> Cancel <span>Order</span> </button>
+                                            <button class="btn btn-soft-danger btn-sm my-2  w-100" (click)="manageOrder(order?.id,12)"> Cancel <span>Order</span> </button>
                                         </div>
 
                                     </div> 
@@ -176,10 +172,10 @@
                     <!--order details will appear in sm only-->
                     <div class="col-12 mt-2 order_details_btn align-self-center"> 
                         @if(order?.type == "instant_order"){  <!-- for soft services only in sm -->
-                            <button class="btn btn-danger w-100" [routerLink]="['/order-details','instant',order?.id]"> View Details </button> <!--[queryParams]="{id:order?.id , instant:true}"-->
+                            <button class="btn btn-danger w-100" [routerLink]="['/',tab_name,'instant',order?.id]"> View Details </button> <!--[queryParams]="{id:order?.id , instant:true}"-->
                         }
                         @else { <!-- for products and hard services only in sm -->
-                            <button class="btn btn-danger w-100" [routerLink]="['/order-details','soft',order?.id]"> View Details </button> <!--[queryParams]="{id:order?.id}"-->
+                            <button class="btn btn-danger w-100" [routerLink]="['/',tab_name,'soft',order?.id]"> View Details </button> <!--[queryParams]="{id:order?.id}"-->
                         }
                     </div>
             </div>

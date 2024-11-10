@@ -1,3 +1,131 @@
+// .card { 
+    
+//     .order_info {  
+//         ul {
+//             li {
+//             line-height: 30px;
+//             @media (max-width:1024px) {
+//                 line-height: 40px;
+//             }
+//             &:nth-last-of-type(1) {
+//                     @media (min-width:1440px) { 
+//                     text-align: end;
+//                     }
+//             }
+//             }
+
+//             &:nth-of-type(1) {
+//                 li {
+//                     &:nth-of-type(2) , &:nth-last-of-type(2) {  //For time in  Order Info list
+//                     span {
+//                         letter-spacing: 0px;
+//                     }
+//                     @media (min-width:768px) { 
+//                         padding: 0;
+//                     }
+//                     }
+//                 }
+//             }
+//         }
+
+//         .recipient { 
+//             background: #FCFCFD;
+//             margin-bottom: 0px;
+//             border-radius: 5px; 
+//             border: 1px solid #E6E9EC;
+//         }
+//     }
+
+//     &:not(:nth-of-type(1)) { // Recipient Info list && Payment Details list
+//         .order_info {
+//             li {
+//                 &:nth-last-of-type(1) { 
+//                     text-align: start !important;
+//                 }
+//             }
+//         }
+            
+//     }
+
+//     .order {
+//         background: #FCFCFD; 
+//         margin-bottom: 0px; 
+//         border-radius: 5px; 
+//         border: 1px solid #E6E9EC;
+//         .order_items {
+//             height:100px;
+//             width:auto;
+//             background-color: red;
+//             margin: auto ; 
+//             border-radius: 5px;
+//             background-position: center center ;
+//             background-repeat: no-repeat ;
+//             background-size: cover ;
+//             object-fit: cover; 
+//             background-image:url('../../../../../assets/test/no-image.svg') ;
+//         }
+//     }
+  
+//     .payment {
+//         background: #FCFCFD; 
+//         margin-bottom: 0px;
+//         border-radius: 5px;
+//         border: 1px solid #E6E9EC;
+//     }
+//     padding: 25px;
+//     @media (max-width:375px) { 
+//       padding: 10px;
+//     }
+// }
+
+// .store_name {
+//     text-align: start; 
+//     @media (max-width:500px) { 
+//         text-align: center; 
+//         margin-top: 12px;
+//     }
+// }
+
+// .store_img {
+//     height:70px;
+//     width:70px;
+//     background-color: red;
+//     margin: auto;
+//     border-radius: 50% ;
+//     background-position: center center ; 
+//     background-repeat: no-repeat ;
+//     background-size: cover ; 
+//     object-fit: cover; 
+//     background-image:url('../../../../../assets/test/no-image.svg') ;
+// }
+
+// .order_details_link {
+//     display: block;
+//     @media (max-width:500px) { 
+//         display: none;
+//     }
+
+//     img {
+//         padding:10px; 
+//         background-color: #fde9eb;
+//         height:40px;
+//         width: 40px; 
+//         border-radius: 5px;
+//     }
+// }
+
+// .order_details_btn {
+//     display: none;
+//     @media (max-width:500px) { 
+//        display: block;
+//     }
+// }
+
+// li {
+//     align-self: center;
+// }
+
+@import "../../../../../assets/variables.scss";
 .card { 
     
     .order_info {  
@@ -7,14 +135,14 @@
             @media (max-width:1024px) {
                 line-height: 40px;
             }
-            &:nth-last-of-type(1) {
+            &:nth-last-of-type(1) { //return
                     @media (min-width:1440px) { 
                     text-align: end;
                     }
             }
             }
 
-            &:nth-of-type(1) {
+            &:nth-of-type(1) { //return
                 li {
                     &:nth-of-type(2) , &:nth-last-of-type(2) {  //For time in  Order Info list
                     span {
@@ -62,7 +190,7 @@
             background-repeat: no-repeat ;
             background-size: cover ;
             object-fit: cover; 
-            background-image:url('../../../../../assets/test/no-image.svg') ;
+            // background-image:url('../../../../../assets/test/no-image.svg') ;
         }
     }
   
@@ -86,10 +214,10 @@
     }
 }
 
-.store_img {
+.self_made_img {
     height:70px;
     width:70px;
-    background-color: red;
+    background-color: #E21B33;
     margin: auto;
     border-radius: 50% ;
     background-position: center center ; 
@@ -97,6 +225,20 @@
     background-size: cover ; 
     object-fit: cover; 
     background-image:url('../../../../../assets/test/no-image.svg') ;
+}
+
+.collective_img {
+    height: 70px;
+    width: 70px;
+    border-radius: 50%;
+    background-color: #E21B33;
+    margin: auto;
+    padding: 8px 5px 0px 5px;
+    img {
+        height: 80%;
+        width: 80%;
+        filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(1%) hue-rotate(211deg) brightness(112%) contrast(101%);
+   }  
 }
 
 .order_details_link {
@@ -119,6 +261,38 @@
     @media (max-width:500px) { 
        display: block;
     }
+}
+
+.complete_order {
+    background-color: #FCFCFD;
+    border: 1px solid #E6E9EC ; 
+    margin: auto;
+    border-radius: 5px;
+  
+    span {
+        @media (max-width:800px) { 
+            display: none;
+        }
+    }
+
+    // div:has(button) {
+    //     text-align: right;
+    //     @media (max-width:500px) { 
+    //         text-align: center;
+    //     }
+    // }
+
+    // div:has(p) {
+    //     text-align: left;
+    // }
+
+    // button {
+    //     @media (max-width:500px) { 
+    //        width: 45%;
+    //        margin-right:5 !important;
+    //        margin-left: 5 !important;
+    //     } 
+    // }
 }
 
 li {

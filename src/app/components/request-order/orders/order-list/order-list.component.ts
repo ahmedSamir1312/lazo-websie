@@ -67,4 +67,18 @@ export class OrderListComponent implements OnInit{
       console.log("orders",this.orders )
     })
   }
+
+  manageOrder(order_id:any,status_id:any) { // complete 13 , cancel 12
+    let form = {
+      order_id: order_id,
+      status_id:status_id
+    }
+   console.log("tab_name",this.tab_name)
+   this.order.manageOrder(form).subscribe((res:any)=>{
+    console.log("manageOrder",res?.data)
+    if(res?.status){
+      this.getOrders(this.tab_name)
+    }
+   })
+  }
 }

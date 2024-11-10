@@ -45,11 +45,20 @@ export class OrdersService {
    return this.http.post(`${environment.endpoint}/client/instant-order/create`,formData)
      
   }
-
+ 
   ordersList(status:any){
     return this.http.get(`${environment.endpoint}/client/orders?status=${status}`)
   }
+  orderDetails(order_id:any){
+    return this.http.get(`${environment.endpoint}/client/order/show?order_id=${order_id}`)
+  }
 
+  manageOrder(form:any){
+    const formData:any = new FormData();
+    formData.append('order_id',form?.order_id)
+    formData.append('status_id',form?.status_id)
+   return this.http.post(`${environment.endpoint}/client/order/manage`,formData)
+  }
 }
 
  
