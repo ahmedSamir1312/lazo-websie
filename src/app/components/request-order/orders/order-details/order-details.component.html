@@ -246,11 +246,13 @@
                     <h4 class="d-inline"> Recipient Phone  </h4>
                     <span class="text-secondary mx-1"> {{order?.receiver_phone_number}} </span> 
                 </li>
+                @if(order_type!='instant') { 
                 <li class="col-lg-5 col-12 px-0"> 
                     <img src="assets/orders/items_num.svg">    
                     <h4 class="d-inline"> Location </h4>
                     <span class="text-secondary mx-1"> {{order?.receiver_address_details}}</span> 
                 </li>
+                }
             </ul>
         </div>
     </div>
@@ -259,68 +261,78 @@
         <div class="col-12 align-self-center"> 
             <h2 class="fw-bold px-2"> {{order_type!='instant'?'Order Items':'Services'}} </h2>
             @for(item of order?.order_items ; track order) { 
-                @if(item?.product!=null) { <!--product--> 
-                    <div class="row px-2 py-3 m-2 order">
-                        
-                        <div class="col-xl-2 col-md-3 col-12  text-center align-self-center"> 
-                            <div class="order_items" [style.background-image]="'url('+item?.product?.imagePath+')'"></div>
-                        </div>
-            
-                        <div class="col-xl-10 col-md-9 col-12 text-end align-self-center"> 
-                            <div class="row">
-                                <div class=" col-md-8 col-12 align-self-center"> 
-                                    <div class="store_name">
-                                        <h2 class="fw-bold mb-2">
-                                            {{item?.product?.name|titlecase}}
-                                            @if(item?.cancellation_reason!=null){
-                                                <span class="badge bg-danger bg-sm"> Cancelled</span>
-                                            }
-                                        </h2>
-                                        @if(item?.selected_products_list_items_names.length) {
-                                            <p class="text-secondary">Extra Item 1 - Extra Item 2 - Extra Item 1 - Extra Item 2</p>
-                                        }  
-                                        
-                                        <span class="text-danger">SAR {{item?.price}}</span>
+                @if((tab_name!='cancelled' && item?.cancellation_reason==null) || (tab_name=='cancelled')){
+                    @if(item?.product!=null) { <!--product--> 
+                        <div class="row px-2 py-3 m-2 order">
+                            
+                            <div class="col-xl-2 col-md-3 col-12  text-center align-self-center"> 
+                                <div class="order_items" [style.background-image]="'url('+item?.product?.imagePath+')'"></div>
+                            </div>
+                
+                            <div class="col-xl-10 col-md-9 col-12 text-end align-self-center"> 
+                                <div class="row">
+                                    <div class=" col-md-8 col-12 align-self-center"> 
+                                        <div class="store_name">
+                                            <h2 class="fw-bold mb-2">
+                                                {{item?.product?.name|titlecase}} <small class="text-secondary"> ({{item?.provider?.name|titlecase}})</small>
+                                                <!-- @if(item?.cancellation_reason!=null){
+                                                    <span class="badge bg-danger bg-sm"> cancelled</span>
+                                                } -->
+                                            </h2>
+                                            @if(item?.selected_products_list_items_names.length) {
+                                                <p class="text-secondary"> 
+                                                    @for(name of item?.selected_products_list_items_names ; track name) {
+                                                    <span class="list_name mx-1">{{name|titlecase}}</span>
+                                                    }
+                                                </p>
+                                            }  
+                                            
+                                            <h4 class="text-danger fw-bold">SAR {{item?.lists_total_price!=null ? ( item?.lists_total_price+item?.price) : item?.price}}</h4>
+                                        </div>
                                     </div>
+                                    <div class="col-md-4 order_details_link align-self-center"> 
+                                        <span class="text-secondary"> #C561655 </span>
                                 </div>
-                                <div class="col-md-4 order_details_link align-self-center"> 
-                                    <span class="text-secondary"> #C561655 </span>
+                                </div>
                             </div>
+                            
+                        </div> 
+                    }
+                    @else { <!--service--> 
+                        <div class="row px-2 py-3 m-2 order">
+                            
+                            <div class="col-xl-2 col-md-3 col-12  text-center align-self-center"> 
+                                <div class="order_items" [style.background-image]="'url('+item?.service?.imagePath+')'"></div>
                             </div>
-                        </div>
-                        
-                    </div> 
-                }
-                @else { <!--service--> 
-                    <div class="row px-2 py-3 m-2 order">
-                        
-                        <div class="col-xl-2 col-md-3 col-12  text-center align-self-center"> 
-                            <div class="order_items" [style.background-image]="'url('+item?.service?.imagePath+')'"></div>
-                        </div>
-            
-                        <div class="col-xl-10 col-md-9 col-12 text-end align-self-center"> 
-                            <div class="row">
-                                <div class=" col-md-8 col-12 align-self-center"> 
-                                    <div class="store_name">
-                                        <h2 class="fw-bold mb-2">
-                                        {{item?.service?.name|titlecase}}
-                                        @if(item?.cancellation_reason!=null){
-                                            <span class="badge bg-danger bg-sm"> Cancelled</span>
-                                        }
-                                        </h2>
-                                        @if(item?.selected_services_list_items_names.length) {
-                                            <p class="text-secondary">Extra Item 1 - Extra Item 2 - Extra Item 1 - Extra Item 2</p>
-                                        }                                        
-                                        <span class="text-danger">SAR {{item?.price}}</span>
+                
+                            <div class="col-xl-10 col-md-9 col-12 text-end align-self-center"> 
+                                <div class="row">
+                                    <div class=" col-md-8 col-12 align-self-center"> 
+                                        <div class="store_name">
+                                            <h2 class="fw-bold mb-2">
+                                            {{item?.service?.name|titlecase}}  <small class="text-secondary">({{item?.provider?.name|titlecase}})</small>
+                                            <!-- @if(item?.cancellation_reason!=null){
+                                                <span class="badge bg-danger bg-sm"> cancelled</span>
+                                            } -->
+                                            </h2>
+                                            @if(item?.selected_services_list_items_names.length) {
+                                                <p class="text-secondary">
+                                                    @for(name of item?.selected_services_list_items_names ; track name) {
+                                                        <span class="list_name mx-1">{{name|titlecase}}</span>
+                                                    }
+                                                </p>  
+                                            }                                     
+                                            <h4 class="text-danger fw-bold">SAR {{item?.lists_total_price!=null ? ( item?.lists_total_price+item?.price) : item?.price}}</h4>
+                                        </div>
                                     </div>
+                                    <div class="col-md-4 order_details_link align-self-center"> 
+                                        <span class="text-secondary"> #C561655 </span>
                                 </div>
-                                <div class="col-md-4 order_details_link align-self-center"> 
-                                    <span class="text-secondary"> #C561655 </span>
+                                </div>
                             </div>
-                            </div>
-                        </div>
-                        
-                    </div> 
+                            
+                        </div> 
+                    }
                 }
             }
         </div>
@@ -334,10 +346,12 @@
                     <h4 class="d-inline"> Payment Method </h4>   
                     <span class="text-secondary mx-1"> {{order?.payment_method}} </span> 
                 </li>
+                @if(order?.total != order?.total_before_discount ) { 
                 <li class="col-lg-2 col-12"> 
                     <h4 class="d-inline"> Order Price </h4> 
                     <span class="text-secondary mx-1"> SAR {{order?.total_before_discount}}</span> 
                 </li>
+                }
                 @if(order_type!='instant'){  
                 <li class="col-lg-2 col-12"> 
                     <h4 class="d-inline">Shipping Fees </h4> 

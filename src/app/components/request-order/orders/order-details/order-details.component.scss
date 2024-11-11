@@ -204,6 +204,18 @@
     @media (max-width:375px) { 
       padding: 10px;
     }
+
+    .list_name {
+        &:not(:last-of-type) {
+            &::after {
+                content: ' ,';
+            }
+        }
+    }
+
+    small {
+        font-weight: 500;
+    }
 }
 
 .store_name {

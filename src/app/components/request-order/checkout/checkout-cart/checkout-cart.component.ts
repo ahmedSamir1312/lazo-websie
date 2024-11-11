@@ -140,13 +140,14 @@ export class CheckoutCartComponent implements OnInit {
           this.item_price = this.item_price+(+prices[i])  
          }
         }   
-      //  console.log("SSS",this.data?.detail?.price_after_discount)
+    
         this.subtotal_price=Number(+this.data?.detail?.price_after_discount) + Number(+this.item_price);
-        if(this.subtotal_price>500){
-          this.shipping_fee=0 ;
-        }else {
-          this.shipping_fee=30 ;
-        }
+        // if(this.subtotal_price>500){  // because there is no shipping fee for soft service
+        //   this.shipping_fee=0 ;
+        // }else {
+        //   this.shipping_fee=30 ;
+        // }
+        this.shipping_fee=0 ; 
         this.total_price=this.subtotal_price + this.shipping_fee + this.discount;
       
       } 

@@ -13,7 +13,7 @@
                                 <div class="col-md-6 col-12 align-self-center"> 
                                     <div class="store_name"> 
                                         <p class="text-secondary mb-1">Store Name</p>
-                                        <h2 class="mb-0 fw-bold"> {{order?.order_items[0]?.provider?.name}}</h2>
+                                        <h2 class="mb-0 fw-bold"> {{order?.order_items[0]?.provider?.name|titlecase}}</h2>
                                     </div>
                                 </div>
                                 @if(order?.type== "instant_order"){  <!-- for soft services only -->

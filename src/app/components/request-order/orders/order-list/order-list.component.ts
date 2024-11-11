@@ -8,7 +8,7 @@ import { OrdersService } from '../../../../services/orders.service';
 @Component({
   selector: 'order-list',
   standalone: true,
-  imports: [CommonModule , RouterModule ,MomentPipe],
+  imports: [CommonModule , RouterModule ,MomentPipe],  
   templateUrl: './order-list.component.html',
   styleUrl: './order-list.component.scss'
 })
