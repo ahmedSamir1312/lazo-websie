@@ -22,7 +22,7 @@
                                     </div>
                                 }
                                 @else { <!-- for products and hard services -->
-                                    <div class="col-md-6 order_details_link align-self-center" [routerLink]="['/',tab_name,'soft',order?.id]"> <!--[queryParams]="{id:order?.id}"--> 
+                                    <div class="col-md-6 order_details_link align-self-center" [routerLink]="['/',tab_name,'hard',order?.id]"> <!--[queryParams]="{id:order?.id}"--> 
                                         <img src="assets/icons/Arrow-Up.svg"> 
                                     </div>
                                 }
@@ -73,21 +73,21 @@
                                 <span class="text-secondary mx-1"> {{order?.order_items.length}} Items </span> 
                             </li>
 
-                            @if(order?.delivery_date) { 
+                            <!-- @if(order?.delivery_date) {  -->
                             <li class="col-xl-2 col-md-4 col-12"> 
                                 <img src="assets/orders/date.svg"> 
                                 <h4 class="d-inline"> Date </h4>   
                                 <span class="text-secondary mx-1"> {{order?.delivery_date}}</span> 
                             </li> 
-                            }
+                            <!-- } -->
 
-                            @if(order?.delivery_time) {  
+                            <!-- @if(order?.delivery_time) {   -->
                             <li class="col-xl-2 col-md-4 col-12"> 
                                 <img src="assets/orders/time.svg"> 
                                 <h4 class="d-inline"> Time </h4>  
                                 <span class="text-secondary"> {{order?.delivery_time}} </span> <!-- mx-1-->
                             </li> 
-                            }
+                            <!-- } -->
 
                             <li class="col-xl-2 col-md-4 col-12"> 
                                 <img src="assets/orders/order_status.svg"> 
@@ -123,6 +123,9 @@
                                             <span class="text-danger"> Cancelled </span>
                                         } 
                                         @case ('12') {
+                                            <span class="text-danger"> Cancelled</span>
+                                        } 
+                                        @case ('14') {
                                             <span class="text-danger"> Cancelled</span>
                                         } 
                                     }
@@ -175,7 +178,7 @@
                             <button class="btn btn-danger w-100" [routerLink]="['/',tab_name,'instant',order?.id]"> View Details </button> <!--[queryParams]="{id:order?.id , instant:true}"-->
                         }
                         @else { <!-- for products and hard services only in sm -->
-                            <button class="btn btn-danger w-100" [routerLink]="['/',tab_name,'soft',order?.id]"> View Details </button> <!--[queryParams]="{id:order?.id}"-->
+                            <button class="btn btn-danger w-100" [routerLink]="['/',tab_name,'hard',order?.id]"> View Details </button> <!--[queryParams]="{id:order?.id}"-->
                         }
                     </div>
             </div>

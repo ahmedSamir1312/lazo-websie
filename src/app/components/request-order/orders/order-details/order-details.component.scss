@@ -217,6 +217,34 @@
         font-weight: 500;
     }
 }
+.store {
+    @media (max-width:500px) { 
+        justify-content: center;
+    }
+
+    .order_details_link {
+        display: block;
+        @media (max-width:500px) { 
+            display: none;
+        }
+    
+        img {
+            padding:10px; 
+            background-color: #fde9eb;
+            height:40px;
+            width: 40px; 
+            border-radius: 5px;
+        }
+    }
+ 
+}
+
+.order_details_btn {
+    display: none;
+    @media (max-width:500px) { 
+    display: block;
+    }
+}
 
 .store_name {
     text-align: start; 
@@ -253,27 +281,7 @@
    }  
 }
 
-.order_details_link {
-    display: block;
-    @media (max-width:500px) { 
-        display: none;
-    }
-
-    img {
-        padding:10px; 
-        background-color: #fde9eb;
-        height:40px;
-        width: 40px; 
-        border-radius: 5px;
-    }
-}
-
-.order_details_btn {
-    display: none;
-    @media (max-width:500px) { 
-       display: block;
-    }
-}
+ 
 
 .complete_order {
     background-color: #FCFCFD;
@@ -316,5 +324,13 @@ li {
 
   
   
-   
- 
+.refrence_num , .sold_by {
+    text-align: end;
+}
+.refrence_num , .price , .sold_by , .selected_items{
+
+    @media (max-width:500px) { 
+        text-align: center;
+        margin-bottom: 10px;
+    }
+}

@@ -38,8 +38,11 @@ export class OrdersService {
   instantOrder(form:any){
     const formData:any = new FormData()
     for (const [key, value] of Object.entries(form)) {
-      if(value!=null) {
+      if(value!=null && key!='delivery_date' ) {
         formData.append(key,`${value}`)
+      }
+      if(value!=null&& key=='delivery_date') { 
+        formData.append(key, moment(value).format('DD MMM YYYY') )
       }
    }
    return this.http.post(`${environment.endpoint}/client/instant-order/create`,formData)

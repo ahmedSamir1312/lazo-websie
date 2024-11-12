@@ -1,12 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
+import { BsModalRef, BsModalService, ModalModule } from 'ngx-bootstrap/modal';
 import { OrdersService } from '../../../../services/orders.service';
+import { RateOrderProductsComponent } from '../../../../shared/rate-order-products/rate-order-products.component';
 
 @Component({
   selector: 'app-order-details',
   standalone: true,
-  imports: [CommonModule,RouterModule],
+  imports: [CommonModule,RouterModule,ModalModule,RateOrderProductsComponent],
   templateUrl: './order-details.component.html',
   styleUrl: './order-details.component.scss'
 })
@@ -15,9 +17,12 @@ export class OrderDetailsComponent implements OnInit {
   public order_id:any =  this.route.snapshot.params['id']
   public order_type:any =  this.route.snapshot.params['type']
   public order:any ;
-  constructor(private service:OrdersService,private route:ActivatedRoute) {
-    //collective  , soft , instant
-   console.log("detail_params", this.tab_name ,this.order_id , this.order_type)
+  public modalRef?:BsModalRef;
+ 
+  constructor(private service:OrdersService,private route:ActivatedRoute ,public modalService: BsModalService) {
+    //collective  , hard , instant
+  //  console.log("detail_params", this.tab_name ,this.order_id , this.order_type)
+  
   }
   ngOnInit(): void {
    this.getOrderDetails();
@@ -42,5 +47,17 @@ export class OrderDetailsComponent implements OnInit {
     }
    })
   }
+
+  rateOrderProducts() {
+    const initialState = {
+      data:this.order?.order_items,
+    };
+ 
+    this.modalRef = this.modalService.show(RateOrderProductsComponent, { initialState, class: 'modal-lg modal-dialog-centered'});
+  }
+
+
+  
+
 
 }

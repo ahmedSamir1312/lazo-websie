@@ -226,7 +226,6 @@
                                            
                                         </div>
 
-                                       
                                         <div class="col-12">
                                             <div class="recipient p-3 mb-3" style="background-color:#F4F5F7;border:1px solid #E9EAEF ;border-radius: 5px;"> 
                                                 <div class="row"> 
@@ -257,7 +256,7 @@
 
                                         @if(soft_submitted && f.soft_cart.controls?.receiver_name?.errors?.required) { 
                                             <div class="errors">
-                                            <p class="text-danger mt-2"> *This field is required</p>
+                                               <p class="text-danger mt-2"> *This field is required</p>
                                             </div>
                                         }
                                     </div>
@@ -277,6 +276,55 @@
                                             </div>
                                         }
                                     </div>
+
+
+                                    <h2 class="fw-bold mx-2">Delivery info</h2>
+                                        
+                                    <div class="col-12">   
+                                        <mat-form-field>
+                                            <mat-label>Date</mat-label>
+                                            <input matInput [matDatepicker]="soft_picker" formControlName="delivery_date" (dateChange)="changeDeliveryDate($event)">
+                                            <mat-datepicker-toggle matIconSuffix [for]="soft_picker"></mat-datepicker-toggle>
+                                            <mat-datepicker #soft_picker></mat-datepicker>
+                                        </mat-form-field>
+
+                                        @if(submitted && f.soft_cart.controls?.delivery_date?.errors?.required) { 
+                                            <div class="errors custom_error" >
+                                               <p class="text-danger mt-2"> *This field is required</p>
+                                            </div>
+                                        }
+                                    </div>
+
+                                    <div class="col-12 mt-2">  
+                                          
+                                        <div class="form-group text-end mt-4" (click)="show_time_range=!show_time_range">
+                                            <input type="text" class="form-control" id="delivery_time" placeholder="From" readonly [value]="form.value.soft_cart.delivery_time">
+                                            <img src="assets/icons/time_circle.svg">   
+                                        </div>
+                                    
+                                        <div class="time_range mb-4" [ngClass]="{'hide':!show_time_range , 'show':show_time_range}"> 
+                                            <div class="radio">
+                                                <label for="item1">  
+                                                    <input type="radio" class="input-radio" id="item1" value="9:00 AM to 3:00 PM" name="delivery_time" formControlName="delivery_time" (change)="show_time_range=false">
+                                                    <span class="span_radio item_name"> 9:00 AM to 3:00 PM</span> 
+                                                </label>
+                                            </div> 
+                                            <div class="radio">
+                                                <label for="item2">  
+                                                    <input type="radio" class="input-radio" id="item2" value="3:00 PM to 12:00 AM" name="delivery_time" formControlName="delivery_time" (change)="show_time_range=false">
+                                                    <span class="span_radio item_name"> 3:00 PM to 12:00 AM</span> 
+                                                </label>
+                                            </div>
+                                        </div>
+                                        
+                                        @if(submitted && f.soft_cart.controls?.delivery_time?.errors?.required) { 
+                                            <div class="errors custom_error">
+                                               <p class="text-danger mt-2"> *This field is required</p>
+                                            </div>
+                                        }
+                                       
+                                    </div>
+
                                     <h2 class="fw-bold mx-2">Add your message</h2>
 
                                     <div class="form-floating col-12 mb-3">

@@ -1,14 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { MomentPipe } from '../../../../pipes/moment.pipe';
 import { OrdersService } from '../../../../services/orders.service';
  
 
 @Component({
   selector: 'order-list',
   standalone: true,
-  imports: [CommonModule , RouterModule ,MomentPipe],  
+  imports: [CommonModule , RouterModule  ],  
   templateUrl: './order-list.component.html',
   styleUrl: './order-list.component.scss'
 })
