@@ -2,11 +2,11 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormArray , FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { BsModalRef, BsModalService, ModalModule } from 'ngx-bootstrap/modal';
-
+import { NgxStarRatingModule } from 'ngx-star-rating';
 @Component({
   selector: 'rate-order-products',
   standalone: true,
-  imports: [CommonModule,ModalModule,FormsModule,ReactiveFormsModule,],
+  imports: [CommonModule,ModalModule,FormsModule,ReactiveFormsModule,NgxStarRatingModule],
   templateUrl: './rate-order-products.component.html',
   styleUrl: './rate-order-products.component.scss'
 })
