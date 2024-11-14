@@ -3,10 +3,10 @@
 @import 'ngx-owl-carousel-o/lib/styles/scss/owl.theme.default';
 @import "@ng-select/ng-select/themes/default.theme.css";
 @import 'ngx-toastr/toastr';
-
 @import 'mapbox-gl/dist/mapbox-gl.css';
 @import '@mapbox/mapbox-gl-geocoder/lib/mapbox-gl-geocoder.css';
-@import "./assets/theme.scss" ; // bootstrap colors
+@import "./assets/variables.scss";
+@import '../node_modules/bootstrap/scss/bootstrap.scss';
 @import "aos/dist/aos.css";
 @font-face {
   font-family: myFirstFont;
@@ -42,6 +42,11 @@ body {
       background:$danger ;
   }
 }
+
+.badge {
+  padding:4px !important;
+  border-radius: 5px !important;
+} 
 
 .btn-soft-danger {
   color:$danger !important;

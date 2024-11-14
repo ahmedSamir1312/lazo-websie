@@ -26,6 +26,7 @@ import { CheckoutStepsComponent } from '../checkout-steps/checkout-steps.compone
 import { ActivatedRoute, Router } from '@angular/router';
 import { DetailsService } from '../../../../services/details.service';
 import { UnauthWishlistComponent } from '../../../../shared/unauth-wishlist/unauth-wishlist.component';
+import moment from 'moment';
 //NgxMaterialTimepickerModule
 @Component({
   selector: 'app-checkout-page',
@@ -122,9 +123,10 @@ export class CheckoutPageComponent implements OnInit {
       soft_cart:this.formBuilder.group({ 
         service_id : [null, Validators.required],
         service_quantity : [null, Validators.required], 
-        service_selected_list_ids : [null, Validators.required], 
-        service_selected_list_items_ids : [null, Validators.required], 
-
+        service_selected_list_ids : [null], 
+        service_selected_list_items_ids : [null], 
+        delivery_time:[null, Validators.required],
+        delivery_date:[null, Validators.required],
         receiver_name:[null, Validators.required ],
         receiver_phone_number:[null,[Validators.required , Validators.pattern("^(5)([0-9]){8,10}$") ]],
         card_to:[null], 
@@ -341,6 +343,8 @@ export class CheckoutPageComponent implements OnInit {
   }
  
   changeDeliveryDate(event:any){
+    // let date:any=moment(event.value).format('D MMM YYYY')
+    //console.log(moment(event.value).format('D MMM YYYY'))
   }
 
   get f():any {return this.form.controls}
@@ -380,7 +384,7 @@ export class CheckoutPageComponent implements OnInit {
           sessionStorage.removeItem('promo_code')
           this.router.navigate(['/orders']);
         },(err:any)=>{
-          this.toastr.error(err.error.errors[0],'Error')
+          this.toastr.error(err?.error?.errors[0],'Error')
         })
       
       }
@@ -388,7 +392,8 @@ export class CheckoutPageComponent implements OnInit {
     }
     else if (this.instant_show) {  
       this.soft_submitted=true ;
-      if(this.f['soft_cart'].invalid){return;}
+     
+      if(this.f['soft_cart'].invalid){ return;}
       let soft_form = {
         ...this.form.value.soft_cart , 
         ...this.service_lists_ids ,

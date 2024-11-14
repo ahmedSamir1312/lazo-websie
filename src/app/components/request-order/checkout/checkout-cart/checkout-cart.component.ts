@@ -1,9 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import { map } from 'rxjs';
+import { map, timer } from 'rxjs';
 import { CartService } from '../../../../services/cart.service';
 import { OrdersService } from '../../../../services/orders.service';
  
@@ -32,9 +32,18 @@ export class CheckoutCartComponent implements OnInit {
   public gift_price:number=0;
   public card_price:number=0;
   @Input('data') data:any;
-  item_price:number=0
-  constructor(private cart:CartService , private service:OrdersService  ,private toastr: ToastrService ,private router:Router){
- 
+  item_price:number=0;
+
+  is_instant_order:boolean=false ;
+  constructor(private cart:CartService , private service:OrdersService  ,private toastr: ToastrService ,private router:Router , private route:ActivatedRoute){
+    this.route.queryParams.subscribe(params => {
+      console.log("params",params['id'])
+       if(params['id']) {
+        this.is_instant_order=true
+       }else {
+        this.is_instant_order=false
+       }
+    });
     if(localStorage.getItem('session_id')){
       this.session_id=localStorage.getItem('session_id')
     }
@@ -108,45 +117,51 @@ export class CheckoutCartComponent implements OnInit {
   }
   public service_lists_names:any
   ngOnInit(): void {
-    if(this.data?.type!='soft') {
-      this.getCartItems();
-    }
-    else {
-      this.item_price=0;
-      this.gift_price=0; 
-      this.card_price=0;
-     
-      let selected_names:any=sessionStorage.getItem("soft_list_names")
-      let names:any =(JSON.parse(selected_names))
-      if(names && names.length!=0) {
-        this.service_lists_names=names
-      }
-      
-      let selected_prices:any =sessionStorage.getItem("soft_list_prices")
-      let prices:any=(JSON.parse(selected_prices))
-      if(prices && prices.length!=0) {
-       for(let i=0 ; i<prices.length ;i++) {
-        this.item_price = this.item_price+(+prices[i])  
-       }
-      }   
-    //  console.log("SSS",this.data?.detail?.price_after_discount)
-      this.subtotal_price=Number(+this.data?.detail?.price_after_discount) + Number(+this.item_price);
-      if(this.subtotal_price>500){
-        this.shipping_fee=0 ;
-      }else {
-        this.shipping_fee=30 ;
-      }
-      this.total_price=this.subtotal_price + this.shipping_fee + this.discount;
     
-    }
+    //this.data?.type!='soft'
+      if(!this.is_instant_order) {
+        this.getCartItems();
+      }
+      else {
+        this.item_price=0;
+        this.gift_price=0; 
+        this.card_price=0;
+       
+        let selected_names:any=sessionStorage.getItem("soft_list_names")
+        let names:any =(JSON.parse(selected_names))
+        if(names && names.length!=0) {
+          this.service_lists_names=names
+        }
+        
+        let selected_prices:any =sessionStorage.getItem("soft_list_prices")
+        let prices:any=(JSON.parse(selected_prices))
+        if(prices && prices.length!=0) {
+         for(let i=0 ; i<prices.length ;i++) {
+          this.item_price = this.item_price+(+prices[i])  
+         }
+        }   
+    
+        this.subtotal_price=Number(+this.data?.detail?.price_after_discount) + Number(+this.item_price);
+        // if(this.subtotal_price>500){  // because there is no shipping fee for soft service
+        //   this.shipping_fee=0 ;
+        // }else {
+        //   this.shipping_fee=30 ;
+        // }
+        this.shipping_fee=0 ; 
+        this.total_price=this.subtotal_price + this.shipping_fee + this.discount;
+      
+      } 
+   
    
   }
+//  ngAfterViewInit(){
  
+//   }
   
   getCartItems(){
     this.total_price=0;
     this.cart.cartShow(this.session_id).pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
-     //console.log("checkout cartShow",items)
+      console.log("checkout cartShow",items)
       if(items!=null){
          
           this.cart_items=items['cart_items']
@@ -233,8 +248,10 @@ export class CheckoutCartComponent implements OnInit {
    else {
      if(this.code && this.submitted && !this.codeError) {
      this.slide.emit(this.code);
+     console.log("else if")
     }else {
       this.slide.emit(true);
+      console.log("else")
     }
    } 
    

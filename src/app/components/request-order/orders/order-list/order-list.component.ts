@@ -7,14 +7,15 @@ import { OrdersService } from '../../../../services/orders.service';
 @Component({
   selector: 'order-list',
   standalone: true,
-  imports: [CommonModule , RouterModule],
+  imports: [CommonModule , RouterModule  ],  
   templateUrl: './order-list.component.html',
   styleUrl: './order-list.component.scss'
 })
 export class OrderListComponent implements OnInit{
   @Input('status') status:any;
   tab_name:any;
-  // tab_number:any
+  orders:any=[];
+ 
   constructor(private order:OrdersService){
   
     if(sessionStorage.getItem('status')){
@@ -30,12 +31,14 @@ export class OrderListComponent implements OnInit{
         this.status=step_obj?.number;
         this.tab_name=step_obj?.name;
         this.getOrders(this.tab_name)
-       }
+       } 
+       
+        
+       
     })
   }
 
   ngOnInit(): void {
-    
     switch(this.status){
       case '0':  {
         this.tab_name='new' ;
@@ -59,7 +62,22 @@ export class OrderListComponent implements OnInit{
  
   getOrders(name:any) {
     this.order.ordersList(name).subscribe((res:any)=>{
-      console.log("orders",res?.data['data'])
+      this.orders=res?.data['data']
+      console.log("orders",this.orders )
     })
+  }
+
+  manageOrder(order_id:any,status_id:any) { // complete 13 , cancel 12
+    let form = {
+      order_id: order_id,
+      status_id:status_id
+    }
+   console.log("tab_name",this.tab_name)
+   this.order.manageOrder(form).subscribe((res:any)=>{
+    console.log("manageOrder",res?.data)
+    if(res?.status){
+      this.getOrders(this.tab_name)
+    }
+   })
   }
 }
