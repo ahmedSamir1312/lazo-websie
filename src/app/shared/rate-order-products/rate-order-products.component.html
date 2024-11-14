@@ -14,62 +14,109 @@
                     <h2 class="fw-bold">Rate Products</h2>
                 </div>
                 
-                <form [formGroup]="form" class="col-12">
+                <form [formGroup]="form" class="col-12" [ngClass]="{'my-4':toggle_rate ,'my-0':!toggle_rate }">
                     <div class="card p-3" formArrayName="lists">
                       
                     @for(item of lists().controls ; track item){ 
                         <ng-container  [formGroupName]="$index">  
-                        <!-- @if(item?.product!=null) {  -->
-                        <div class="row my-2"> 
-                            <div class="col-lg-3 col-md-12 col-12 align-self-center mb-3">
-                                <div class="items_image" [style.background-image]="'url('+data[$index]?.product?.imagePath+')'"> </div>  
-                            </div>
+                        @if(data[$index]?.product!=null) {   <!--service-->
+                            <div class="row my-2"> 
+                                <div class="col-lg-2 col-md-12 col-12 align-self-center mb-3">
+                                    <div class="items_image" [style.background-image]="'url('+data[$index]?.product?.imagePath+')'"> </div>  
+                                </div>
 
-                            <div class="col-lg-9 col-md-12 col-12 align-self-baseline mb-2">
-                                <div class="items_description">
-                                    <div class="row">
-                                        <div class="col-12 align-self-center">
-                                            <div class="row"> 
-                                                <div class="col-md-8 col-12 align-self-center"> 
-                                                    <h3 class="mb-1 fw-bold">{{data[$index]?.product?.name |titlecase}}</h3>
-                                                </div>
-                                                <!-- <div class="col-12">
-                                                    <ngx-star-rating formControlName="ratings" [id]="'rating'" [disabled]="true"></ngx-star-rating>
-                                                </div> -->
-                                                <div class="col-md-4 col-12 align-self-center code">  
-                                                   <p class="text-secondary mb-1"> #C561655 </p>
-                                                </div>
-                                            </div> 
-                                        </div>
-                                        <div class="col-12 my-1 align-self-center">
-                                        @if(isEmptyObject(data[$index]?.selected_products_list_items_names)){  
-                                            <p class="text-secondary"> 
-                                                @for(selected of data[$index]?.selected_products_list_items_names ; track selected){  
-                                                <span> {{selected|titlecase}}</span>
-                                                }
-                                            </p>
-                                        }
-                                        </div>
-                                        <div class="col-12 form-floating align-self-center">
-                                            <textarea rows="10" class="form-control" formControlName="comments" id="soft_card_message" placeholder="Type your message and express your feeling" autocomplete="off"></textarea>  
-                                            <label for="soft_card_message"> Write your message </label>
+                                <div class="col-lg-10 col-md-12 col-12 align-self-baseline mb-2">
+                                    <div class="items_description">
+                                        <div class="row">
+                                            <div class="col-12 align-self-center">
+                                                <div class="row"> 
+                                                    <div class="col-md-8 col-12 align-self-center"> 
+                                                        <h2 class="mb-1 fw-bold">{{data[$index]?.product?.name |titlecase}}</h2>
+                                                    </div>
+                                    
+                                                    <div class="col-md-4 col-12 align-self-center code">  
+                                                    <p class="text-secondary mb-1"> #{{data[$index].id}} </p>
+                                                    </div>
+                                                </div> 
+                                            </div>
+                                            <div class="col-12 my-1 align-self-center">
+                                            @if(isEmptyObject(data[$index]?.selected_products_list_items_names)){  
+                                                <p class="text-secondary"> 
+                                                    @for(selected of data[$index]?.selected_products_list_items_names ; track selected){  
+                                                    <span> {{selected|titlecase}}</span>
+                                                    }
+                                                </p>
+                                            }
+                                            </div>
+                            
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                        <!-- }
-                        @else {
 
-                        } -->
+                                <div class="col-12 my-2">
+                                    <ngx-stars [readonly]="false" [color]="'#ffc107'" [size]="2" (ratingOutput)="onRatingSet($index,$event)" [initialStars]="data[$index].rating"></ngx-stars> 
+                                </div>
+                            
+                                <div class="col-12 form-floating align-self-center">
+                                    <textarea rows="10" class="form-control" formControlName="comments" id="soft_card_message" placeholder="Type your message and express your feeling" autocomplete="off"></textarea>  
+                                    <label for="soft_card_message"> Write your message </label>
+                                </div>
+                            </div>
+                        }
+                        @else { <!--service-->
+                            <div class="row my-2"> 
+                                <div class="col-lg-2 col-md-12 col-12 align-self-center mb-3">
+                                    <div class="items_image" [style.background-image]="'url('+data[$index]?.service?.imagePath+')'"> </div>  
+                                </div>
+
+                                <div class="col-lg-10 col-md-12 col-12 align-self-baseline mb-2">
+                                    <div class="items_description">
+                                        <div class="row">
+                                            <div class="col-12 align-self-center">
+                                                <div class="row"> 
+                                                    <div class="col-md-8 col-12 align-self-center"> 
+                                                        <h2 class="mb-1 fw-bold">{{data[$index]?.service?.name |titlecase}}</h2>
+                                                    </div>
+                                    
+                                                    <div class="col-md-4 col-12 align-self-center code">  
+                                                    <p class="text-secondary mb-1"> #{{data[$index].id}} </p>
+                                                    </div>
+                                                </div> 
+                                            </div>
+                                            <div class="col-12 my-1 align-self-center">
+                                            @if(isEmptyObject(data[$index]?.selected_services_list_items_names)){  
+                                                <p class="text-secondary"> 
+                                                    @for(selected of data[$index]?.selected_services_list_items_names ; track selected){  
+                                                    <span> {{selected|titlecase}}</span>
+                                                    }
+                                                </p>
+                                            }
+                                            </div>
+                            
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 my-2">
+                                    <ngx-stars [readonly]="false" [color]="'#ffc107'" [size]="2" (ratingOutput)="onRatingSet($index,$event)" [initialStars]="data[$index].rating"></ngx-stars> 
+                                </div>
+                            
+                                <div class="col-12 form-floating align-self-center">
+                                    <textarea rows="10" class="form-control" formControlName="comments" id="soft_card_message" placeholder="Type your message and express your feeling" autocomplete="off"></textarea>  
+                                    <label for="soft_card_message"> Write your message </label>
+                                </div>
+                            </div>
+                        } 
                        </ng-container>
                     }
                     </div>
                 </form>
 
-                <div class="col-12 my-3 text-center">
-                    <button class="btn btn-danger w-100"   style="padding:12px" (click)="saveRating()">Save Rating</button>   
-                </div>
+                @if(!toggle_rate){
+                    <div class="col-12 my-3 text-center">
+                        <button class="btn btn-danger w-100" style="padding:12px" (click)="saveRating()">Save Rating</button>   
+                    </div>
+                }
             </div>
         </div>
     </div>  

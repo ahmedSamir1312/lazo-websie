@@ -4,7 +4,7 @@
             <ul class="nav navbar-nav">
                 <li class="nav-item active">
                     <a class="nav-link">
-                        <img src="assets/icons/location.svg" alt="logo"> <span class="text-danger mx-1">Riyadh v1.24</span>
+                        <img src="assets/icons/location.svg" alt="logo"> <span class="text-danger mx-1">Riyadh v1.25</span>
                     </a>
                 </li>
             </ul>
@@ -69,7 +69,7 @@
                                 <li [routerLink]="['/profile']">  
                                    <a> <img class="ms-2 me-1" src="../../../assets/menu/profile.svg">  Profile </a> 
                                 </li>
-                                <li [routerLink]="['/orders']"> 
+                                <li [routerLink]="['/orders']" (click)="setOrderTab()"> 
                                    <a> <img class="ms-2 me-1" src="../../../assets/menu/orders.svg">  Orders </a>
                                 </li> 
                                 <li [routerLink]="['/wishlist']">   

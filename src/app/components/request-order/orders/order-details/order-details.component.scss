@@ -129,7 +129,7 @@
 .card { 
     
     .order_info {  
-        ul {
+        ul:not(.cancelled) {
             li {
             line-height: 30px;
             @media (max-width:1024px) {
@@ -162,6 +162,12 @@
             border-radius: 5px; 
             border: 1px solid #E6E9EC;
         }
+
+       .cancelled { 
+        li {
+            line-height: 30px;
+        }
+       }
     }
 
     &:not(:nth-of-type(1)) { // Recipient Info list && Payment Details list
@@ -238,6 +244,13 @@
     }
  
 }
+
+// .cancelled {
+//     @media (min-width:992px) { 
+//        margin-right: 5px;  
+//         margin-left: 5px;
+//     }
+// }
 
 .order_details_btn {
     display: none;

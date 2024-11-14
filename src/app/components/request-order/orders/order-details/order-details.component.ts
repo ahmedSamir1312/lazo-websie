@@ -4,11 +4,12 @@ import { ActivatedRoute, RouterModule } from '@angular/router';
 import { BsModalRef, BsModalService, ModalModule } from 'ngx-bootstrap/modal';
 import { OrdersService } from '../../../../services/orders.service';
 import { RateOrderProductsComponent } from '../../../../shared/rate-order-products/rate-order-products.component';
+import { CancelOrderComponent } from '../../../../shared/cancel-order/cancel-order.component';
 
 @Component({
   selector: 'app-order-details',
   standalone: true,
-  imports: [CommonModule,RouterModule,ModalModule,RateOrderProductsComponent],
+  imports: [CommonModule,RouterModule,ModalModule,RateOrderProductsComponent,CancelOrderComponent],
   templateUrl: './order-details.component.html',
   styleUrl: './order-details.component.scss'
 })
@@ -27,6 +28,7 @@ export class OrderDetailsComponent implements OnInit {
   ngOnInit(): void {
    this.getOrderDetails();
   }
+
   getOrderDetails() {
    this.service.orderDetails(this.order_id).subscribe((res:any)=>{
     this.order=res?.data;
@@ -35,17 +37,16 @@ export class OrderDetailsComponent implements OnInit {
   }
 
   manageOrder(order_id:any,status_id:any) { // complete 13 , cancel 12
-    let form = {
-      order_id: order_id,
-      status_id:status_id
-    }
-   console.log("tab_name",this.tab_name)
-   this.service.manageOrder(form).subscribe((res:any)=>{
-    console.log("manageOrder",res?.data)
-    if(res?.status){
-      this.getOrderDetails()
-    }
-   })
+  
+    const initialState = {
+      data :{order_id: order_id,status_id:status_id}
+    };
+
+   this.modalRef = this.modalService.show(CancelOrderComponent, { initialState, class: 'modal-lg modal-dialog-centered'});
+   this.modalRef.content.event.subscribe((id:any) => {
+    this.getOrderDetails();
+    console.log("event_emmited")
+   });
   }
 
   rateOrderProducts() {

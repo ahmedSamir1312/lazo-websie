@@ -113,4 +113,9 @@ export class NavbarComponent implements OnInit {
         element.classList.remove('navbar-inverse');
       }
   }
+
+
+  setOrderTab() {
+    sessionStorage.setItem('status','0')
+  }
 }

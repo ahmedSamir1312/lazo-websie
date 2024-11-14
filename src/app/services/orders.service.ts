@@ -52,6 +52,7 @@ export class OrdersService {
   ordersList(status:any){
     return this.http.get(`${environment.endpoint}/client/orders?status=${status}`)
   }
+
   orderDetails(order_id:any){
     return this.http.get(`${environment.endpoint}/client/order/show?order_id=${order_id}`)
   }
@@ -61,6 +62,16 @@ export class OrdersService {
     formData.append('order_id',form?.order_id)
     formData.append('status_id',form?.status_id)
    return this.http.post(`${environment.endpoint}/client/order/manage`,formData)
+  }
+
+  ratingOrder(form:any) {
+    const formData:any = new FormData();
+    for(let i=0 ; i<form.length ; i++){
+      formData.append('order_items_ids'+'['+i+']' ,form[i].order_items_ids)
+      formData.append('ratings'+'['+i+']' ,form[i].ratings)
+      formData.append('comments'+'['+i+']' ,form[i].comments)
+    }
+    return this.http.post(`${environment.endpoint}/client/order/rating`,formData)
   }
 }
 

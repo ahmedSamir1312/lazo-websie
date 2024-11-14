@@ -382,6 +382,9 @@ export class CheckoutPageComponent implements OnInit {
           sessionStorage.removeItem('gift')
           sessionStorage.removeItem('card')
           sessionStorage.removeItem('promo_code')
+
+          sessionStorage.setItem('status','0')
+
           this.router.navigate(['/orders']);
         },(err:any)=>{
           this.toastr.error(err?.error?.errors[0],'Error')
@@ -402,6 +405,9 @@ export class CheckoutPageComponent implements OnInit {
       }
       
       this.order_service.instantOrder(soft_form).subscribe((res:any)=>{
+
+        sessionStorage.setItem('status','0')
+        
         this.router.navigate(['/orders']);
         sessionStorage.removeItem("soft_list_names")
         sessionStorage.removeItem("soft_list_ids")

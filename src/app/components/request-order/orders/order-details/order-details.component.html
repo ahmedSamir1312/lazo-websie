@@ -28,7 +28,7 @@
                                 <button class="btn btn-danger" (click)="manageOrder(order?.id,14)">Cancel Order </button>   
                             } 
                             @else if(tab_name=='finished' && order?.status_id==8) {
-                                <button class="btn btn-danger" (click)="rateOrderProducts()">Rate Products </button>  
+                                <button class="btn btn-danger" (click)="rateOrderProducts()"> {{(order?.rating==0) ? 'Rate Items' : 'Rated' }} </button> 
                             }
                         </div>
                     </div>
@@ -52,7 +52,7 @@
                                 <button class="btn btn-danger" (click)="manageOrder(order?.id,14)">Cancel Order </button>   
                             } 
                             @else if(tab_name=='finished' && order?.status_id==8) {
-                                <button class="btn btn-danger" (click)="rateOrderProducts()">Rate Products </button>  
+                                <button class="btn btn-danger" (click)="rateOrderProducts()"> {{(order?.rating==0) ? 'Rate Items' : 'Rated' }} </button>  
                             }
                         </div>
                     </div>
@@ -65,7 +65,7 @@
                     <button class="btn btn-danger w-100" (click)="manageOrder(order?.id,14)">Cancel Order </button>   
                 } 
                 @else if(tab_name=='finished' && order?.status_id==8) {
-                    <button class="btn btn-danger w-100" (click)="rateOrderProducts()">Rate Products </button>  
+                    <button class="btn btn-danger" (click)="rateOrderProducts()"> {{(order?.rating==0) ? 'Rate Items' : 'Rated' }} </button>  
                 }
             </div>
 
@@ -193,22 +193,58 @@
         </div>
     </div> 
     
+    @if(order?.status_id=='10' || order?.status_id=='11' || order?.status_id=='12' || order?.status_id=='13' || order?.status_id=='14') {
+        <div class="card mt-4">
+            <div class="col-12 order_info  align-self-center"> 
+                <h2 class="fw-bold px-2"> Cancelled on </h2>
+                <ul class="row  cancelled list-unstyled recipient px-2 py-3 m-2">
+                    <li class="col-xl-2 col-md-6 col-12"> 
+                        <img src="assets/orders/date.svg"> 
+                        <h4 class="d-inline"> Date </h4>   
+                        <span class="text-secondary mx-1"> {{order?.delivery_date}}</span> 
+                    </li> 
+                  
+                    <li class="col-xl-3 col-md-6 col-12"> 
+                        <img src="assets/orders/time.svg"> 
+                        <h4 class="d-inline"> Time </h4>  
+                        <span class="text-secondary mx-1"> {{order?.delivery_time}} </span> <!-- mx-1-->
+                    </li> 
+                    @if(order?.status_id=='10' || order?.status_id=='11' ) { 
+    
+                    <li class="col-xl-2 col-md-6 col-12"> 
+                        <img src="assets/orders/cancelled_by.svg" class="mb-1">    
+                        <h4 class="d-inline">Cancelled By </h4>
+                        <span class="text-secondary mx-1"> {{order?.cancelled_by}}</span> 
+                    </li>
+    
+                    <li class="col-xl-5 col-md-6 col-12"> 
+                        <img src="assets/orders/cancelled_by.svg"  class="mb-1">       
+                        <h4 class="d-inline"> Reason for Cancelation </h4>
+                        <span class="text-secondary mx-1"> {{order?.cancellation_reason}}</span> 
+                    </li>
+                    }
+                </ul>
+            </div>
+        </div>
+        }
+
+        
     <div class="card mt-4">
         <div class="col-12 order_info  align-self-center"> 
             <h2 class="fw-bold px-2"> Recipient Info </h2>
             <ul class="row list-unstyled recipient px-2 py-3 m-2">
-                <li class="col-lg-3 col-12 px-0"> 
+                <li class="col-xl-4 col-12 px-0"> 
                     <img src="assets/orders/order_id.svg">  
                     <h4 class="d-inline"> Recipient Name </h4>   
                     <span class="text-secondary mx-1">{{order?.receiver_name}} </span> 
                 </li>
-                <li class="col-lg-3 col-12 px-0"> 
+                <li class="col-xl-3 col-12 px-0"> 
                     <img src="assets/orders/total_price.svg">  
                     <h4 class="d-inline"> Recipient Phone  </h4>
                     <span class="text-secondary mx-1"> {{order?.receiver_phone_number}} </span> 
                 </li>
                 @if(order_type!='instant') { 
-                <li class="col-lg-5 col-12 px-0"> 
+                <li class="col-xl-5 col-12 px-0"> 
                     <img src="assets/orders/items_num.svg">    
                     <h4 class="d-inline"> Location </h4>
                     <span class="text-secondary mx-1"> {{order?.receiver_address_details}}</span> 
@@ -318,29 +354,29 @@
         <div class="col-12 align-self-center order_info"> 
             <h2 class="fw-bold px-2"> Payment Details </h2>
             <ul class="row list-unstyled payment px-2 py-3 m-2">
-                <li class="col-lg-3 col-12"> 
+                <li class="col-xl-3 col-12"> 
                     <h4 class="d-inline"> Payment Method </h4>   
                     <span class="text-secondary mx-1"> {{order?.payment_method}} </span> 
                 </li>
-                @if(order?.total != order?.total_before_discount ) { 
-                <li class="col-lg-2 col-12"> 
+                <!-- @if(order_type!='instant' && (order?.total != order?.total_before_discount) ) {  -->
+                <li class="col-xl-2 col-12"> 
                     <h4 class="d-inline"> Order Price </h4> 
                     <span class="text-secondary mx-1"> SAR {{order?.total_before_discount}}</span> 
                 </li>
-                }
+                <!-- } -->
                 @if(order_type!='instant'){  
-                <li class="col-lg-2 col-12"> 
+                <li class="col-xl-2 col-12"> 
                     <h4 class="d-inline">Shipping Fees </h4> 
                     <span class="text-secondary mx-1"> SAR {{order?.shipping_fee}} </span> 
                 </li>
                 }
                 @if(order?.discount!=0) {  
-                <li class="col-lg-2 col-12"> 
+                <li class="col-xl-2 col-12"> 
                     <h4 class="d-inline text-danger">Discount </h4> 
                     <span class="text-danger mx-1">SAR {{order?.discount}}</span> 
                 </li>
                }
-                <li class="col-lg-2 col-12"> 
+                <li class="col-xl-2 col-12"> 
                     <h4 class="d-inline">Total Price </h4> 
                     <span class="text-secondary mx-1"> SAR {{order?.total}} </span> 
                 </li>

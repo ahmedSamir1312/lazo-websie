@@ -859,3 +859,21 @@ input::-webkit-inner-spin-button {
 }
 
 /////////////////////////animated auth btn///////////////////////
+/// 
+/// 
+/// 
+
+::ng-deep {
+
+  .star .star-half {
+    background-color: #ffc107 !important;
+    height: 22px !important;
+    width: 25px !important;
+}
+
+.star .star-empty {
+  background-color: grey !important;
+  }
+
+}
+     
