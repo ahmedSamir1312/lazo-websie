@@ -75,7 +75,7 @@ export class VerticalGalleryComponent  implements OnInit{
          
       }
     }
-    console.log("cart_status cart_status",res)
+   // console.log("cart_status cart_status",res)
   })  
 }
  product_amout :number =0
@@ -203,7 +203,7 @@ export class VerticalGalleryComponent  implements OnInit{
   }
 
   updateItem(form:any) {
-    console.log("update",form)
+   // console.log("update",form)
     this.cart.cartUpdate(form).subscribe((res:any)=>{
     if(res?.status) {
       this.addedToCart =3

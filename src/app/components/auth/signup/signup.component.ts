@@ -28,7 +28,7 @@ export class SignupComponent implements OnInit {
   public path:any='';
   constructor( private service:AuthService, private public_service:PublicService,private route:ActivatedRoute ,private router: Router  ,private formbuilder:FormBuilder  ,private toastr: ToastrService) { //,private service:AuthenticationService 
     this.route.queryParams.subscribe(params => {
-      console.log("params",params)
+     // console.log("params",params)
       if(params['phone']) {
          this.phone = params['phone'];
       }

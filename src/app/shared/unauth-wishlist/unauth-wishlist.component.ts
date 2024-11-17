@@ -16,7 +16,7 @@ export class UnauthWishlistComponent implements OnInit {
  public id :any;
   constructor(private router:Router,public modalService: BsModalService) {}
   ngOnInit() {
-     console.log("bodybodybodybody",this.data )
+    // console.log("bodybodybodybody",this.data )
   }
 
   goWishlistAuth(status:any) {

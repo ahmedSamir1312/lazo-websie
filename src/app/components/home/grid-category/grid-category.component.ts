@@ -12,7 +12,7 @@ export class GridCategoryComponent implements OnInit{
   @Input() cicon!: string;
   @Input() clabel!: string;
   ngOnInit(): void {
-   console.log(this.cicon , this.clabel)
+   //console.log(this.cicon , this.clabel)
   }
  
 }

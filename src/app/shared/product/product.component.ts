@@ -111,7 +111,7 @@ export class ProductComponent implements OnInit {
     if(localStorage.getItem('token')) { 
       this.cart.addToWishList(this.sent_type,this.items?.id).subscribe((res:any)=>{
         if(res?.status) {
-          console.log("wishlist repsonse",res?.data)
+        // console.log("wishlist repsonse",res?.data)
           this.items.in_wishlist=res?.data?.in_wishlist
           this.cart.setWishlistDeleteItem({type:this.sent_type , id:this.items?.id})
         }

@@ -32,7 +32,7 @@ export class OrderDetailsComponent implements OnInit {
   getOrderDetails() {
    this.service.orderDetails(this.order_id).subscribe((res:any)=>{
     this.order=res?.data;
-    console.log("order details",this.order)
+    //console.log("order details",this.order)
    })
   }
 
@@ -45,13 +45,14 @@ export class OrderDetailsComponent implements OnInit {
    this.modalRef = this.modalService.show(CancelOrderComponent, { initialState, class: 'modal-lg modal-dialog-centered'});
    this.modalRef.content.event.subscribe((id:any) => {
     this.getOrderDetails();
-    console.log("event_emmited")
+   // console.log("event_emmited")
    });
   }
 
   rateOrderProducts() {
     const initialState = {
-      data:this.order?.order_items,
+      data:{items:this.order?.order_items,is_rated:this.order?.rating}
+       
     };
  
     this.modalRef = this.modalService.show(RateOrderProductsComponent, { initialState, class: 'modal-lg modal-dialog-centered'});

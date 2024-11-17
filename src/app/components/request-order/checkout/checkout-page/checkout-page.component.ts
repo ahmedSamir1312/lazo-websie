@@ -280,7 +280,7 @@ export class CheckoutPageComponent implements OnInit {
   }
 
   changeRecipientStatus(event:any) {
-    console.log("event",  this.form.value?.hard_cart?.order_type)
+    //console.log("event",  this.form.value?.hard_cart?.order_type)
     if(((this.form.value?.hard_cart?.order_type == 'receiver_order') && (this.showMap == false))) { // || (this.form.value?.hard_cart?.order_type=='self_order')
       this.f['hard_cart']['controls']['receiver_address'].setValidators([Validators.required]);
       this.f['hard_cart']['controls']['receiver_address'].updateValueAndValidity();
@@ -382,10 +382,10 @@ export class CheckoutPageComponent implements OnInit {
           sessionStorage.removeItem('gift')
           sessionStorage.removeItem('card')
           sessionStorage.removeItem('promo_code')
-
           sessionStorage.setItem('status','0')
-
-          this.router.navigate(['/orders']);
+          // this.router.navigate(['/orders']);
+          window.location.href = res?.data?.payment_link;
+         
         },(err:any)=>{
           this.toastr.error(err?.error?.errors[0],'Error')
         })
@@ -405,10 +405,10 @@ export class CheckoutPageComponent implements OnInit {
       }
       
       this.order_service.instantOrder(soft_form).subscribe((res:any)=>{
-
         sessionStorage.setItem('status','0')
-        
-        this.router.navigate(['/orders']);
+        // this.router.navigate(['/orders']);
+        window.location.href = res?.data?.payment_link;
+        console.log("SSSS",res)
         sessionStorage.removeItem("soft_list_names")
         sessionStorage.removeItem("soft_list_ids")
         sessionStorage.removeItem("soft_list_prices")

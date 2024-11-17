@@ -63,7 +63,7 @@ export class OrderListComponent implements OnInit{
   getOrders(name:any) {
     this.order.ordersList(name).subscribe((res:any)=>{
       this.orders=res?.data['data']
-      console.log("orders",this.orders )
+     // console.log("orders",this.orders )
     })
   }
 
@@ -72,9 +72,9 @@ export class OrderListComponent implements OnInit{
       order_id: order_id,
       status_id:status_id
     }
-   console.log("tab_name",this.tab_name)
+   //console.log("tab_name",this.tab_name)
    this.order.manageOrder(form).subscribe((res:any)=>{
-    console.log("manageOrder",res?.data)
+    //console.log("manageOrder",res?.data)
     if(res?.status){
       this.getOrders(this.tab_name)
     }

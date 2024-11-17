@@ -37,7 +37,7 @@ export class CheckoutCartComponent implements OnInit {
   is_instant_order:boolean=false ;
   constructor(private cart:CartService , private service:OrdersService  ,private toastr: ToastrService ,private router:Router , private route:ActivatedRoute){
     this.route.queryParams.subscribe(params => {
-      console.log("params",params['id'])
+     // console.log("params",params['id'])
        if(params['id']) {
         this.is_instant_order=true
        }else {
@@ -161,7 +161,7 @@ export class CheckoutCartComponent implements OnInit {
   getCartItems(){
     this.total_price=0;
     this.cart.cartShow(this.session_id).pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
-      console.log("checkout cartShow",items)
+     // console.log("checkout cartShow",items)
       if(items!=null){
          
           this.cart_items=items['cart_items']
@@ -248,10 +248,10 @@ export class CheckoutCartComponent implements OnInit {
    else {
      if(this.code && this.submitted && !this.codeError) {
      this.slide.emit(this.code);
-     console.log("else if")
+     //console.log("else if")
     }else {
       this.slide.emit(true);
-      console.log("else")
+     // console.log("else")
     }
    } 
    

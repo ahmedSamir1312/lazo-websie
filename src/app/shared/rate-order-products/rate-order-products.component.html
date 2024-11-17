@@ -14,15 +14,15 @@
                     <h2 class="fw-bold">Rate Products</h2>
                 </div>
                 
-                <form [formGroup]="form" class="col-12" [ngClass]="{'my-4':toggle_rate ,'my-0':!toggle_rate }">
+                <form [formGroup]="form" class="col-12" [ngClass]="{'my-4':is_rated==0 ,'my-0':is_rated!=0 }">
                     <div class="card p-3" formArrayName="lists">
                       
                     @for(item of lists().controls ; track item){ 
                         <ng-container  [formGroupName]="$index">  
-                        @if(data[$index]?.product!=null) {   <!--service-->
+                        @if(data.items[$index]?.product!=null) {   <!--service-->
                             <div class="row my-2"> 
                                 <div class="col-lg-2 col-md-12 col-12 align-self-center mb-3">
-                                    <div class="items_image" [style.background-image]="'url('+data[$index]?.product?.imagePath+')'"> </div>  
+                                    <div class="items_image" [style.background-image]="'url('+data.items[$index]?.product?.imagePath+')'"> </div>  
                                 </div>
 
                                 <div class="col-lg-10 col-md-12 col-12 align-self-baseline mb-2">
@@ -31,18 +31,18 @@
                                             <div class="col-12 align-self-center">
                                                 <div class="row"> 
                                                     <div class="col-md-8 col-12 align-self-center"> 
-                                                        <h2 class="mb-1 fw-bold">{{data[$index]?.product?.name |titlecase}}</h2>
+                                                        <h2 class="mb-1 fw-bold">{{data.items[$index]?.product?.name |titlecase}}</h2>
                                                     </div>
                                     
                                                     <div class="col-md-4 col-12 align-self-center code">  
-                                                    <p class="text-secondary mb-1"> #{{data[$index].id}} </p>
+                                                    <p class="text-secondary mb-1"> #{{data.items[$index].id}} </p>
                                                     </div>
                                                 </div> 
                                             </div>
                                             <div class="col-12 my-1 align-self-center">
-                                            @if(isEmptyObject(data[$index]?.selected_products_list_items_names)){  
+                                            @if(isEmptyObject(data.items[$index]?.selected_products_list_items_names)){  
                                                 <p class="text-secondary"> 
-                                                    @for(selected of data[$index]?.selected_products_list_items_names ; track selected){  
+                                                    @for(selected of data.items[$index]?.selected_products_list_items_names ; track selected){  
                                                     <span> {{selected|titlecase}}</span>
                                                     }
                                                 </p>
@@ -54,11 +54,11 @@
                                 </div>
 
                                 <div class="col-12 my-2">
-                                    <ngx-stars [readonly]="false" [color]="'#ffc107'" [size]="2" (ratingOutput)="onRatingSet($index,$event)" [initialStars]="data[$index].rating"></ngx-stars> 
+                                    <ngx-stars [readonly]="is_rated!=0" [color]="'#ffc107'" [size]="2" (ratingOutput)="onRatingSet($index,$event)" [initialStars]="data.items[$index].rating"></ngx-stars> 
                                 </div>
                             
                                 <div class="col-12 form-floating align-self-center">
-                                    <textarea rows="10" class="form-control" formControlName="comments" id="soft_card_message" placeholder="Type your message and express your feeling" autocomplete="off"></textarea>  
+                                    <textarea rows="2" [readOnly]="is_rated!=0" class="form-control" formControlName="comments" id="soft_card_message" placeholder="Type your message and express your feeling" autocomplete="off"></textarea>  
                                     <label for="soft_card_message"> Write your message </label>
                                 </div>
                             </div>
@@ -66,7 +66,7 @@
                         @else { <!--service-->
                             <div class="row my-2"> 
                                 <div class="col-lg-2 col-md-12 col-12 align-self-center mb-3">
-                                    <div class="items_image" [style.background-image]="'url('+data[$index]?.service?.imagePath+')'"> </div>  
+                                    <div class="items_image" [style.background-image]="'url('+data.items[$index]?.service?.imagePath+')'"> </div>  
                                 </div>
 
                                 <div class="col-lg-10 col-md-12 col-12 align-self-baseline mb-2">
@@ -75,18 +75,18 @@
                                             <div class="col-12 align-self-center">
                                                 <div class="row"> 
                                                     <div class="col-md-8 col-12 align-self-center"> 
-                                                        <h2 class="mb-1 fw-bold">{{data[$index]?.service?.name |titlecase}}</h2>
+                                                        <h2 class="mb-1 fw-bold">{{data.items[$index]?.service?.name |titlecase}}</h2>
                                                     </div>
                                     
                                                     <div class="col-md-4 col-12 align-self-center code">  
-                                                    <p class="text-secondary mb-1"> #{{data[$index].id}} </p>
+                                                    <p class="text-secondary mb-1"> #{{data.items[$index].id}} </p>
                                                     </div>
                                                 </div> 
                                             </div>
                                             <div class="col-12 my-1 align-self-center">
-                                            @if(isEmptyObject(data[$index]?.selected_services_list_items_names)){  
+                                            @if(isEmptyObject(data.items[$index]?.selected_services_list_items_names)){  
                                                 <p class="text-secondary"> 
-                                                    @for(selected of data[$index]?.selected_services_list_items_names ; track selected){  
+                                                    @for(selected of data.items[$index]?.selected_services_list_items_names ; track selected){  
                                                     <span> {{selected|titlecase}}</span>
                                                     }
                                                 </p>
@@ -98,11 +98,11 @@
                                 </div>
 
                                 <div class="col-12 my-2">
-                                    <ngx-stars [readonly]="false" [color]="'#ffc107'" [size]="2" (ratingOutput)="onRatingSet($index,$event)" [initialStars]="data[$index].rating"></ngx-stars> 
+                                    <ngx-stars [readonly]="is_rated!=0" [color]="'#ffc107'" [size]="2" (ratingOutput)="onRatingSet($index,$event)" [initialStars]="data.items[$index].rating"></ngx-stars> 
                                 </div>
                             
                                 <div class="col-12 form-floating align-self-center">
-                                    <textarea rows="10" class="form-control" formControlName="comments" id="soft_card_message" placeholder="Type your message and express your feeling" autocomplete="off"></textarea>  
+                                    <textarea rows="2" class="form-control" formControlName="comments" id="soft_card_message" placeholder="Type your message and express your feeling" autocomplete="off"></textarea>  
                                     <label for="soft_card_message"> Write your message </label>
                                 </div>
                             </div>
@@ -112,7 +112,7 @@
                     </div>
                 </form>
 
-                @if(!toggle_rate){
+                @if(is_rated==0){
                     <div class="col-12 my-3 text-center">
                         <button class="btn btn-danger w-100" style="padding:12px" (click)="saveRating()">Save Rating</button>   
                     </div>

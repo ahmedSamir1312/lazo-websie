@@ -679,6 +679,13 @@ input::-webkit-inner-spin-button {
     } 
   }
 
+  .form-floating > .form-control {
+    height: auto !important;
+  }
+
+  // textarea.form-control {
+  //   resize: none !important;
+  // }
 ///////////////////////Time Picker//////////////////////
   .clock-face__number > span.active ,.clock-face__clock-hand , .timepicker__header ,.timepicker-button {
     background-color:$danger!important;

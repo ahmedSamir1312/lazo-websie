@@ -75,7 +75,7 @@ export class MapComponent implements OnInit{
     });
     
     this.map.on('click', (e:any) => {
-     console.log("event",e);
+    // console.log("event",e);
      this.lat = e.lngLat.lat;
      this.long = e.lngLat.lng;
      this.marker.setLngLat([e.lngLat.lng,e.lngLat.lat])
@@ -88,7 +88,7 @@ export class MapComponent implements OnInit{
     search[0].value='' ;
     if(navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(position => {
-      console.log("set position",position);
+      //console.log("set position",position);
       this.lat = position.coords.latitude;
       this.long = position.coords.longitude;
       
@@ -113,7 +113,7 @@ export class MapComponent implements OnInit{
         this.location.getLocationName(long , lat , this.accessToken).subscribe((name:any) => {
           timer(300).subscribe((res:any)=>{
             this.locationName=name.features[0]?.place_name || null;
-            console.log("currentLocation",this.locationName ,name)
+            //console.log("currentLocation",this.locationName ,name)
           })
         })
       });
@@ -126,7 +126,7 @@ export class MapComponent implements OnInit{
       this.long = location.result.geometry.coordinates[0];
       this.lat = location.result.geometry.coordinates[1];
       this.marker.setLngLat([this.long, this.lat])
-      console.log("selectLocation",this.locationName)
+      //console.log("selectLocation",this.locationName)
   })
    
   }

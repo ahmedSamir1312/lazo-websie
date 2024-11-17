@@ -18,23 +18,23 @@ export class RateOrderProductsComponent implements OnInit{
   data:any;
   form!:FormGroup;
   public order_id:any =  this.route.snapshot.params['id'];
-  toggle_rate:boolean=false
+  is_rated:any;
+
   constructor(public order:OrdersService, public route:ActivatedRoute , public modalService: BsModalService , private formBuilder:FormBuilder , private toastr:ToastrService){}
   ngOnInit(): void {
     this.form = this.formBuilder.group({
       lists: this.formBuilder.array([]),
     }) 
 
-    console.log("datadata",this.data)
- 
-    for(let i=0 ; i<this.data.length ; i++) {
+    //("datadata",this.data.items,this.data.is_rated)
+     
+    for(let i=0 ; i<this.data.items.length ; i++) {
       this.addList();
-      this.f['lists']['controls'][i]['controls']['order_items_ids'].value=this.data[i]?.id;
-      // this.f['lists']['controls'][i]['controls']['ratings'].value=this.data[i]?.rating;
-      this.f['lists']['controls'][i]['controls']['comments'].value=this.data[i]?.rating_comment;
-      if( this.f['lists']['controls'][i]['controls']['ratings'].value=this.data[i]?.rating!=0){
-        this.toggle_rate=true
-      }
+      this.f['lists']['controls'][i]['controls']['order_items_ids'].value=this.data.items[i]?.id;
+      this.f['lists']['controls'][i]['controls']['comments'].value=this.data.items[i]?.rating_comment;
+      // if( this.f['lists']['controls'][i]['controls']['ratings'].value=this.data.items[i]?.rating!=0){
+      //   this.toggle_rate=true
+      // }
       // else {
       //   this.toggle_rate=false
       // }

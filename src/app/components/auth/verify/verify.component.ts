@@ -34,7 +34,7 @@ export class VerifyComponent implements OnInit  {
     this.zone.run(() => { this.timeRemaining  =timer(0, 500).pipe(map((n )=> (150 - n) * 500 ) ,takeUntil(this.onDestroy), takeWhile((n: number) =>n>= 0)) })  
  
     this.route.queryParams.subscribe(params => {
-      console.log("params",params)
+     // console.log("params",params)
       if(params['path']) {
         this.path=params['path']
       }
@@ -44,7 +44,7 @@ export class VerifyComponent implements OnInit  {
   ngOnInit(): void {
     Aos.init();  
     if(this.data) {
-      console.log('verify')
+     // console.log('verify')
       this.verify_profile=true;
       this.phone=this.data?.phone
     }

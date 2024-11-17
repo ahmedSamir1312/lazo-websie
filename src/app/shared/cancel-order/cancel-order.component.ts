@@ -1,6 +1,6 @@
 import { Component, EventEmitter, OnInit } from '@angular/core';
 import { OrdersService } from '../../services/orders.service';
-import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { BsModalService } from 'ngx-bootstrap/modal';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
@@ -15,7 +15,7 @@ export class CancelOrderComponent implements OnInit {
   public event: EventEmitter<any> = new EventEmitter();
   constructor(private order:OrdersService ,public modalService: BsModalService , private toastr:ToastrService) {}
   ngOnInit(): void {
-    console.log(this.data)
+   // console.log(this.data)
   }
    
 
@@ -25,7 +25,7 @@ export class CancelOrderComponent implements OnInit {
       status_id:this.data?.status_id
     }
     this.order.manageOrder(form).subscribe((res:any)=>{
-    console.log("manageOrder",res?.data)
+   // console.log("manageOrder",res?.data)
     if(res?.status){
       this.event.emit(true) ;
       this.modalService.hide();
