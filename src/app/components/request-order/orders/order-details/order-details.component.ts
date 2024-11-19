@@ -19,7 +19,7 @@ export class OrderDetailsComponent implements OnInit {
   public order_type:any =  this.route.snapshot.params['type']
   public order:any ;
   public modalRef?:BsModalRef;
- 
+  toogle_tabs:boolean=true ;
   constructor(private service:OrdersService,private route:ActivatedRoute ,public modalService: BsModalService) {
     //collective  , hard , instant
   //  console.log("detail_params", this.tab_name ,this.order_id , this.order_type)
@@ -30,9 +30,13 @@ export class OrderDetailsComponent implements OnInit {
   }
 
   getOrderDetails() {
-   this.service.orderDetails(this.order_id).subscribe((res:any)=>{
+    this.toogle_tabs=true;
+    this.service.orderDetails(this.order_id).subscribe((res:any)=>{
+    this.toogle_tabs=false;
     this.order=res?.data;
     //console.log("order details",this.order)
+   },(err:any)=>{
+    this.toogle_tabs=false;
    })
   }
 
@@ -42,8 +46,8 @@ export class OrderDetailsComponent implements OnInit {
       data :{order_id: order_id,status_id:status_id}
     };
 
-   this.modalRef = this.modalService.show(CancelOrderComponent, { initialState, class: 'modal-lg modal-dialog-centered'});
-   this.modalRef.content.event.subscribe((id:any) => {
+    this.modalRef = this.modalService.show(CancelOrderComponent, { initialState, class: 'modal-lg modal-dialog-centered'});
+    this.modalRef.content.event.subscribe((id:any) => {
     this.getOrderDetails();
    // console.log("event_emmited")
    });
@@ -52,14 +56,8 @@ export class OrderDetailsComponent implements OnInit {
   rateOrderProducts() {
     const initialState = {
       data:{items:this.order?.order_items,is_rated:this.order?.rating}
-       
     };
- 
     this.modalRef = this.modalService.show(RateOrderProductsComponent, { initialState, class: 'modal-lg modal-dialog-centered'});
   }
-
-
-  
-
-
+ 
 }

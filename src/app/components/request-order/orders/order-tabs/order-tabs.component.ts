@@ -1,19 +1,20 @@
-import { Component, OnInit } from '@angular/core';
-import { MatTabsModule } from '@angular/material/tabs';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { MatTabGroup, MatTabsModule } from '@angular/material/tabs';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { OrderListComponent } from '../order-list/order-list.component';
 import { OrdersService } from '../../../../services/orders.service';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-order-tabs',
   standalone: true,
-  imports: [OrderListComponent,MatTabsModule],
+  imports: [OrderListComponent,MatTabsModule,MatButtonModule],
   templateUrl: './order-tabs.component.html',
   styleUrl: './order-tabs.component.scss'
 })
 export class OrderTabsComponent implements OnInit{
-
+  @ViewChild(MatTabGroup, {static: false}) tabGroup!: MatTabGroup;
   statusLabel:any ;
   statusIndex:any=0;
   matTabGroup!: any;

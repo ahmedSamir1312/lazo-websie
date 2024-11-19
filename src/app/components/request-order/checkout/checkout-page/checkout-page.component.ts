@@ -210,12 +210,12 @@ export class CheckoutPageComponent implements OnInit {
   }
 
   openMapModel() {
-    this.modalRef = this.modalService.show(MapComponent, {class:'modal-lg modal-dialog-centered' ,backdrop:'static' ,keyboard:false});
-    this.modalRef.content.event.subscribe((address:any) => {
-      this.f['hard_cart'].patchValue({
-        receiver_address:address
-      })
-    });
+    this.modalRef = this.modalService.show(MapComponent, {class:'modal-lg modal-dialog-centered'  }); //,backdrop:'static' ,keyboard:false
+    // this.modalRef.content.event.subscribe((address:any) => {
+    //   this.f['hard_cart'].patchValue({
+    //     receiver_address:address
+    //   })
+    // });
   }
 
   giftBoxs() {

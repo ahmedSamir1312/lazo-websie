@@ -171,3 +171,9 @@
 li {
     align-self: center;
 }
+
+::ng-deep {
+    .ph-picture { 
+        height: 90px !important;
+    }
+}

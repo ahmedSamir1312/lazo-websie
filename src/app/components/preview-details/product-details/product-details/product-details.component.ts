@@ -48,7 +48,7 @@ export class ProductDetailsComponent implements OnInit {
   dots: false,
   autoHeight: true,
   autoWidth: true,
-  nav: true ,
+  nav: false ,
   responsive: {
     0: {
       items: 2

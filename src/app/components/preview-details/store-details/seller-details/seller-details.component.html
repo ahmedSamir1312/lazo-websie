@@ -44,23 +44,21 @@
                 @if(categories.length!=0) {  
                     <button mat-button [matMenuTriggerFor]="menu" class="filter"> <img src="assets/icons/Filter.svg"> Filter by Category</button>
                     <mat-menu #menu="matMenu">
-                      
-                      <button class="btn btn-danger p-3" mat-menu-item (click)="$event.stopPropagation()">  
-                        <form [formGroup]="form"> 
-                            <div class="checkbox"> 
-                                @for(category of Categories.controls ;track category){  
-                                    <ng-container formArrayName="categories_ids"> 
-                                        <input [id]="'category'+$index" type="checkbox" [formControlName]="$index" (change)="getCheckedValues($event)">
-                                        <label [for]="'category'+$index" class="checkbox col-12">
-                                            <span></span>
-                                            {{categories[$index]?.name}}
-                                        </label>
-                                    </ng-container>
-                                }
-                            </div>
-                        </form> 
-                      </button>
-                   
+                        <button class="btn btn-danger p-3" mat-menu-item (click)="$event.stopPropagation()">  
+                            <form [formGroup]="form"> 
+                                <div class="checkbox"> 
+                                    @for(category of Categories.controls ;track category){  
+                                        <ng-container formArrayName="categories_ids"> 
+                                            <input [id]="'category'+$index" type="checkbox" [formControlName]="$index" (change)="getCheckedValues($event)">
+                                            <label [for]="'category'+$index" class="checkbox col-12">
+                                                <span></span>
+                                                {{categories[$index]?.name}}
+                                            </label>
+                                        </ng-container>
+                                    }
+                                </div>
+                            </form> 
+                        </button>
                     </mat-menu>
                 }
             </div>

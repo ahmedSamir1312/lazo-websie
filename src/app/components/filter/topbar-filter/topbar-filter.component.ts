@@ -1,4 +1,4 @@
-import { Component, ElementRef,  OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef,  NgZone,  OnInit, ViewChild } from '@angular/core';
 import { CommonModule, LocationStrategy } from '@angular/common';
 import { ActivatedRoute, NavigationEnd, Router, RouterModule } from '@angular/router';
 import { HttpClientModule } from '@angular/common/http';
@@ -19,7 +19,8 @@ import { TopService } from '../../../services/top.service';
   standalone: true,
   imports: [ CommonModule ,FormsModule, HttpClientModule ,RouterModule,CollapseModule , MatMenuModule , MatIconModule ,NgSelectModule, MatInputModule, LocalSearchPipe],
   templateUrl: './topbar-filter.component.html',
-  styleUrl: './topbar-filter.component.scss'
+  styleUrl: './topbar-filter.component.scss',
+  
 })
 export class TopbarFilterComponent implements OnInit {
   @ViewChild('search',{static:false}) search!:ElementRef;
@@ -38,7 +39,7 @@ export class TopbarFilterComponent implements OnInit {
   public showResults:boolean=false;
   public results:any= [] //['result one' , 'result two' , 'result three']
 
-  constructor(private public_service:PublicService , private filter_service:FilterService , private top_service:TopService  , private route:ActivatedRoute , private router:Router ,private location: LocationStrategy) {
+  constructor( private public_service:PublicService , private filter_service:FilterService , private top_service:TopService  , private route:ActivatedRoute , private router:Router ,private location: LocationStrategy) {
    
     this.route.queryParams.subscribe((params:any) => { 
       if( Object.keys(params).length==0 ) {  // if change filter page close history 
@@ -127,11 +128,11 @@ export class TopbarFilterComponent implements OnInit {
       } 
     });
   }
-
+   
   ngOnInit(): void {
     this.filterList();
   }
- 
+   
   filterList(){
     this.public_service.homeCategories.pipe(map((response:any)=>response)).subscribe((categories:any)=>{
       this.categories=categories;
@@ -184,8 +185,17 @@ export class TopbarFilterComponent implements OnInit {
     this.searchSelect=event
     this.top_service.setTopFilterRefresh({title:this.searchSelect,value:null})
   }
+  @ViewChild('ngSelect', { static: true }) ngSelect: any;
+  ngAfterViewInit() {
+    const dropdownElement = this.ngSelect.element;
+    dropdownElement.addEventListener('click', (event: any) => {
+      //  this.onChangeSearch(this.searchText)
+      console.log("searchSelect",event,this.searchSelect)
+    });
+  }
 
   onChangeSearch(value:any){
+   console.log("vvvvvv", this.searchSelect)
     this.setHistory(this.searchText);
  
     this.searchArr = this.results.filter((val:any) => {

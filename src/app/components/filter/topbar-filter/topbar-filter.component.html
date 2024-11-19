@@ -43,11 +43,9 @@
         <div class="form-group">
 
           <div class="filter text-end">   
-            <ng-select  [(ngModel)]="searchSelect" (change)="searchInputFilterValue($event) ; onChangeSearch(searchText)">    
-            
-              @for(type of types ; track type) {
-                
-               <ng-option [value]="type"> {{type}} </ng-option>    <!--[disabled]="type == 'categories' || type== 'occasions'"-->
+            <ng-select [(ngModel)]="searchSelect" #ngSelect (change)="searchInputFilterValue($event) ;onChangeSearch(searchText)"> <!--(click)=" onChangeSearch(searchText)"-->
+               @for(type of types ; track type) {
+                <ng-option [value]="type"   > {{type}} </ng-option>   
               } 
             </ng-select>
           </div>

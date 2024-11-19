@@ -19,7 +19,7 @@ export class PaymentSuccessComponent implements OnInit{
         if(params['respMessage']) {
          this.respMessage = params['respMessage']
         }else {
-          this.router.navigate(['/orders']);
+          // this.router.navigate(['/orders']);
         }
       })
       console.log("respMessage",this.respMessage)

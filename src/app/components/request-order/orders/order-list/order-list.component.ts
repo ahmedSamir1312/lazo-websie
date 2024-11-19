@@ -15,7 +15,7 @@ export class OrderListComponent implements OnInit{
   @Input('status') status:any;
   tab_name:any;
   orders:any=[];
- 
+  toogle_tabs:boolean=true ;
   constructor(private order:OrdersService){
   
     if(sessionStorage.getItem('status')){
@@ -28,6 +28,7 @@ export class OrderListComponent implements OnInit{
  
     this.order.getRefreshOrderStep().subscribe((step_obj:any)=>{
       if(Object.keys(step_obj).length!=0) {
+        this.toogle_tabs=true;
         this.status=step_obj?.number;
         this.tab_name=step_obj?.name;
         this.getOrders(this.tab_name)
@@ -39,6 +40,7 @@ export class OrderListComponent implements OnInit{
   }
 
   ngOnInit(): void {
+    
     switch(this.status){
       case '0':  {
         this.tab_name='new' ;
@@ -61,9 +63,13 @@ export class OrderListComponent implements OnInit{
   }
  
   getOrders(name:any) {
+    this.toogle_tabs=true;
     this.order.ordersList(name).subscribe((res:any)=>{
+      this.toogle_tabs=false;
       this.orders=res?.data['data']
      // console.log("orders",this.orders )
+    },(err:any)=>{
+      this.toogle_tabs=false;
     })
   }
 

@@ -29,7 +29,8 @@
 
           <div class="col-lg-4 col-12 m-auto">
             @if(type=='product' && details?.has_stock=='1') { 
-              <p class="stock text-success mb-0 mt-2"> {{details?.amount !=0 ? details?.amount +'  In Stock' : ' Out Of Stock'}}</p>
+              <!-- <p class="stock text-success mb-0 mt-2"> {{details?.amount !=0 ? details?.amount +'  In Stock' : ' Out Of Stock'}}</p> -->
+              <p class="stock text-success mb-0 mt-2"> {{details?.amount !=0 ? 'In Stock' : 'Out Of Stock'}}</p>
             }
           </div>
           
@@ -75,16 +76,12 @@
               <ul class="list-unstyled">
 
                 <li> 
-                   <span> Product Color : </span> 
-
-                   @if(details?.colors.length!=0) {
-
+                  <span> Product Color : </span> 
+                  @if(details?.colors.length!=0) {
                     @for(color of details?.colors ; track color) {  
                       <span class="text-secondary multi">  <span class="d-inline-block color" [style.backgroundColor]="color?.hexcode"></span> {{color?.name|titlecase}} </span>
                     } 
-
                   }
-  
                 </li>
 
                 <li> 
@@ -101,7 +98,6 @@
                   @else { 
                     <span class="text-secondary"> No sizes available </span>
                   }
-                
                 </li>
 
                 <li> 
@@ -278,15 +274,15 @@
     <h2 class="fw-bold text-start my-4">Product Ratings & Reviews</h2>
   } 
 
-  <rating-review [data] = "feedBack"> </rating-review> 
+  <rating-review [data]="feedBack"> </rating-review> 
  
-  @if(  related_data.length!=0) {  
+  @if(related_data.length!=0) {  
     <div class="products">  
       <div class="row my-4"> 
           <div class="col-12 align-self-center"> <h2 class="fw-bold mb-0"> Related {{type|titlecase}}s </h2> </div> 
           <!-- <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" (click)="getAllRelatedProducts()"> See All </a> </div> [routerLink]= "['/filter']" [queryParams]=" { 'type' : type == 'service' ? 'services' : 'products' } " -->
       </div>
-      <div class="product_carousel"> 
+      <div class="product_carousel mb-3"> 
           <owl-carousel-o [options]="ProductOptions">
               @for(product of related_data ; track product ) {
                 <ng-template carouselSlide>

@@ -1,4 +1,4 @@
-@if(orders.length!=0) {  
+@if(orders.length!=0 && !toogle_tabs) {  
     <section class="dashboard">  
         @for(order of orders ; track order) { 
             <div class="card mt-4"> 
@@ -181,12 +181,42 @@
                             <button class="btn btn-danger w-100" [routerLink]="['/',tab_name,'hard',order?.id]"> View Details </button> <!--[queryParams]="{id:order?.id}"-->
                         }
                     </div>
-            </div>
+                </div>
             </div> 
         }
     </section>
 }
-@else {  
+@else if( toogle_tabs) {
+
+    @for(item of [].constructor(4); track item) {  
+        <div class="ph-item mt-4">
+
+            <div class="col-xl-1 col-md-2 col-12">
+                <div class="ph-avatar" style="width: 80px;"></div>
+            </div>
+
+            <div class="col-xl-10 col-md-10 col-12 align-self-center">
+                <div class="ph-row">
+                    <div class="ph-col-2"></div>
+                    <div class="ph-col-10 empty"></div>
+                    <div class="ph-col-4"></div>
+                    <div class="ph-col-8 empty"></div>
+                    <div class="ph-col-6"></div>
+                    <div class="ph-col-6 empty"></div>
+               
+                </div>
+            </div>
+
+            <div class="ph-col-12">
+                <div class="ph-row">
+                    <div class="ph-col-12 big"></div>
+                    <div class="ph-col-12 big"></div>
+                </div>
+            </div>
+         </div>
+    }
+}
+@else if(orders.length==0 && !toogle_tabs) {  
     <div class="row justify-content-center empty mt-4">
         <div class="col-12 align-self-center">
             <div class="text-center">  
@@ -197,6 +227,7 @@
         </div>
     </div>
 }
+ 
  
 
  
