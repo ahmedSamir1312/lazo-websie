@@ -120,12 +120,10 @@ export class ProductDetailsComponent implements OnInit {
     //       })   
     //       this.relatedProducts({categories_ids:this.category_ids , form_web:1 , type:this.type=='product'?'products':'services'})
     //     }
-   })
-   
+    })
    
   }
-
-
+ 
   isEmptyObject(obj:any) {
     return (obj && (Object.keys(obj).length!= 0));
   }

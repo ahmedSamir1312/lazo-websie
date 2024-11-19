@@ -25,9 +25,9 @@ export class RateOrderProductsComponent implements OnInit{
     this.form = this.formBuilder.group({
       lists: this.formBuilder.array([]),
     }) 
-
-    //("datadata",this.data.items,this.data.is_rated)
-     
+    this.is_rated=this.data.is_rated
+    console.log("datadata",this.data.items,this.data.is_rated)
+      
     for(let i=0 ; i<this.data.items.length ; i++) {
       this.addList();
       this.f['lists']['controls'][i]['controls']['order_items_ids'].value=this.data.items[i]?.id;

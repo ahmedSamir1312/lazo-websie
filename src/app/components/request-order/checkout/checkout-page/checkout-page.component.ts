@@ -114,6 +114,7 @@ export class CheckoutPageComponent implements OnInit {
         card_from:[null], //name
         card_message :[null, Validators.required], 
         receiver_address:[null], //from map required incase of self_order 
+        lat_lng:[null],
         receiver_address_details:[null], //, Validators.required 
         delivery_time:[null, Validators.required],
         delivery_date:[null, Validators.required],
@@ -170,17 +171,64 @@ export class CheckoutPageComponent implements OnInit {
 
     this.route.queryParams.subscribe((params:any) => { 
       if(Object.keys(params).length!=0){
-        this.instant_show=true
-        this.soft_service_id=params?.id
+        this.instant_show=true;
+        this.soft_service_id=params?.id;
+        let soft=JSON.parse(localStorage.getItem('checkout_soft_form')||'{}')
+        if(Object.keys(soft).length!=0) {
+         
+          this.form.patchValue({
+            payment_method:'Credit Card' ,
+            promocode:soft?.promocode || null
+          })
+          this.f['soft_cart'].patchValue({ 
+            service_id :soft?.service_id || null ,
+            service_quantity :soft?.service_quantity || null ,
+            service_selected_list_ids : soft?.service_selected_list_ids || null , 
+            service_selected_list_items_ids : soft?.service_selected_list_items_ids || null , 
+            delivery_time: soft?.delivery_time || null ,
+            delivery_date:soft?.delivery_date || null ,
+            receiver_name:soft?.receiver_name || null ,
+            receiver_phone_number:soft?.receiver_phone_number || null ,
+            card_to:soft?.card_to || null , 
+            card_from:soft?.card_from || null ,  
+            card_message :soft?.card_message || null ,
+          })
+        }
       }
       else {
-        this.instant_show=false
+        this.instant_show=false;
+        let hard=JSON.parse(localStorage.getItem('checkout_hard_form')||'{}')
+        if(Object.keys(hard).length!=0) {
+          console.log("hardhardhardhardhard",hard) 
+          this.form.patchValue({
+            payment_method:'Credit Card' ,
+            promocode:hard?.promocode || null
+          })
+
+          this.f['hard_cart'].patchValue({
+            gift_box_id:hard?.gift_box_id || null , 
+            gift_card_id:hard?.gift_card_id || null  , 
+            order_type:hard?.order_type || null  ,
+            receiver_name:hard?.receiver_name || null  ,
+            receiver_phone:hard?.receiver_phone || null  ,
+            card_to:hard?.card_to || null  , 
+            card_from:hard?.card_from || null  ,
+            card_message :hard?.card_message || null  ,
+            receiver_address:hard?.receiver_address || null  ,
+            lat_lng:hard?.lat_lng || null  ,
+            receiver_address_details:hard?.receiver_address_details || null  ,
+            delivery_time:hard?.delivery_time || null  ,
+            delivery_date:hard?.delivery_date || null  ,
+            is_identity_secret:hard?.is_identity_secret || null  ,
+          })
+        }
       }
     })
+
+   
   }
  
   ngOnInit(): void {
-    
   }
 
   ngAfterViewInit() {
@@ -210,12 +258,13 @@ export class CheckoutPageComponent implements OnInit {
   }
 
   openMapModel() {
-    this.modalRef = this.modalService.show(MapComponent, {class:'modal-lg modal-dialog-centered'  }); //,backdrop:'static' ,keyboard:false
-    // this.modalRef.content.event.subscribe((address:any) => {
-    //   this.f['hard_cart'].patchValue({
-    //     receiver_address:address
-    //   })
-    // });
+    this.modalRef = this.modalService.show(MapComponent, {class:'modal-lg modal-dialog-centered'}); //,backdrop:'static' ,keyboard:false
+    this.modalRef.content.event.subscribe((address:any) => {
+      this.f['hard_cart'].patchValue({
+        receiver_address:address?.location,
+        lat_lng:address?.lat+','+address?.long
+      })
+     });
   }
 
   giftBoxs() {
@@ -276,6 +325,9 @@ export class CheckoutPageComponent implements OnInit {
       this.showMap=false ;
       this.f['hard_cart']['controls']['receiver_address'].setValidators([Validators.required]);
       this.f['hard_cart']['controls']['receiver_address'].updateValueAndValidity();
+
+      this.f['hard_cart']['controls']['lat_lng'].setValidators([Validators.required]);
+      this.f['hard_cart']['controls']['lat_lng'].updateValueAndValidity();
     }
   }
 
@@ -284,11 +336,17 @@ export class CheckoutPageComponent implements OnInit {
     if(((this.form.value?.hard_cart?.order_type == 'receiver_order') && (this.showMap == false))) { // || (this.form.value?.hard_cart?.order_type=='self_order')
       this.f['hard_cart']['controls']['receiver_address'].setValidators([Validators.required]);
       this.f['hard_cart']['controls']['receiver_address'].updateValueAndValidity();
+
+      this.f['hard_cart']['controls']['lat_lng'].setValidators([Validators.required]);
+      this.f['hard_cart']['controls']['lat_lng'].updateValueAndValidity();
  
     
     } else {
       this.f['hard_cart']['controls']['receiver_address'].clearValidators();
       this.f['hard_cart']['controls']['receiver_address'].updateValueAndValidity();
+
+      this.f['hard_cart']['controls']['lat_lng'].clearValidators(); 
+      this.f['hard_cart']['controls']['lat_lng'].updateValueAndValidity();
     }
   }
  
@@ -376,13 +434,13 @@ export class CheckoutPageComponent implements OnInit {
           payment_method:this.form.value.payment_method ,
           promocode : this.form.value.promocode
         }
-      
+        localStorage.setItem('checkout_hard_form',JSON.stringify(hard_form))
         this.order_service.makeOrder(hard_form).subscribe((res:any)=>{
           this.toastr.success(res?.message,'Success')
-          sessionStorage.removeItem('gift')
-          sessionStorage.removeItem('card')
-          sessionStorage.removeItem('promo_code')
-          sessionStorage.setItem('status','0')
+          // sessionStorage.removeItem('gift')
+          // sessionStorage.removeItem('card')
+          // sessionStorage.removeItem('promo_code')
+          // sessionStorage.setItem('status','0')
           // this.router.navigate(['/orders']);
           window.location.href = res?.data?.payment_link;
          
@@ -403,15 +461,14 @@ export class CheckoutPageComponent implements OnInit {
         payment_method:this.form.value.payment_method ,
         promocode : this.form.value.promocode
       }
-      
+      localStorage.setItem('checkout_soft_form',JSON.stringify(soft_form))
       this.order_service.instantOrder(soft_form).subscribe((res:any)=>{
-        sessionStorage.setItem('status','0')
-        // this.router.navigate(['/orders']);
-        window.location.href = res?.data?.payment_link;
-        console.log("SSSS",res)
-        sessionStorage.removeItem("soft_list_names")
-        sessionStorage.removeItem("soft_list_ids")
-        sessionStorage.removeItem("soft_list_prices")
+        // sessionStorage.removeItem("soft_list_names")
+        // sessionStorage.removeItem("soft_list_ids")
+        // sessionStorage.removeItem("soft_list_prices")
+        // sessionStorage.setItem('status','0')
+       // this.router.navigate(['/orders']);
+       window.location.href = res?.data?.payment_link;
       },(err:any)=>{
       this.toastr.error(err.error.errors[0],'Error')
       })

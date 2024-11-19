@@ -19,7 +19,7 @@
                       
                     @for(item of lists().controls ; track item){ 
                         <ng-container  [formGroupName]="$index">  
-                        @if(data.items[$index]?.product!=null) {   <!--service-->
+                        @if(data.items[$index]?.product!=null) {   <!--product-->
                             <div class="row my-2"> 
                                 <div class="col-lg-2 col-md-12 col-12 align-self-center mb-3">
                                     <div class="items_image" [style.background-image]="'url('+data.items[$index]?.product?.imagePath+')'"> </div>  
