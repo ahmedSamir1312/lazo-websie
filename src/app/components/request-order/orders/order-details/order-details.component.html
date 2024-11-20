@@ -30,7 +30,7 @@
                                 <button class="btn btn-danger" (click)="manageOrder(order?.id,14)">Cancel Order </button>   
                             } 
                             @else if(tab_name=='finished' && order?.status_id==8) {
-                                <button class="btn btn-danger" (click)="rateOrderProducts()"> {{(order?.rating==0) ? 'Rate Items' : 'Rated' }} </button> 
+                                <button class="btn btn-danger" (click)="rateOrderProducts()"> {{(order?.rating==null) ? 'Rate Items' : 'Rated' }} </button> 
                             }
                         </div>
                     </div>
@@ -54,7 +54,7 @@
                                 <button class="btn btn-danger" (click)="manageOrder(order?.id,14)">Cancel Order </button>   
                             } 
                             @else if(tab_name=='finished' && order?.status_id==8) {
-                                <button class="btn btn-danger" (click)="rateOrderProducts()"> {{(order?.rating==0) ? 'Rate Items' : 'Rated' }} </button>  
+                                <button class="btn btn-danger" (click)="rateOrderProducts()"> {{(order?.rating==null) ? 'Rate Items' : 'Rated' }} </button>  
                             }
                         </div>
                     </div>
@@ -67,7 +67,7 @@
                     <button class="btn btn-danger w-100" (click)="manageOrder(order?.id,14)">Cancel Order </button>   
                 } 
                 @else if(tab_name=='finished' && order?.status_id==8) {
-                    <button class="btn btn-danger w-100" (click)="rateOrderProducts()"> {{(order?.rating==0) ? 'Rate Items' : 'Rated' }} </button>  
+                    <button class="btn btn-danger w-100" (click)="rateOrderProducts()"> {{(order?.rating==null) ? 'Rate Items' : 'Rated' }} </button>  
                 }
             </div>
 

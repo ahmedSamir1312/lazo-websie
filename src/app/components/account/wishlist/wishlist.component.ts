@@ -26,6 +26,7 @@ export class WishlistComponent implements OnInit {
   show_products:boolean=false;
   show_service:boolean=false ;
   use_search:boolean=false;
+  
   constructor(private service:CartService){
     this.use_search=false;
     this.searchInputValue='';

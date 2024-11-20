@@ -180,6 +180,7 @@ export class CheckoutPageComponent implements OnInit {
             payment_method:'Credit Card' ,
             promocode:soft?.promocode || null
           })
+
           this.f['soft_cart'].patchValue({ 
             service_id :soft?.service_id || null ,
             service_quantity :soft?.service_quantity || null ,
@@ -193,13 +194,14 @@ export class CheckoutPageComponent implements OnInit {
             card_from:soft?.card_from || null ,  
             card_message :soft?.card_message || null ,
           })
+
         }
       }
       else {
         this.instant_show=false;
         let hard=JSON.parse(localStorage.getItem('checkout_hard_form')||'{}')
         if(Object.keys(hard).length!=0) {
-          console.log("hardhardhardhardhard",hard) 
+
           this.form.patchValue({
             payment_method:'Credit Card' ,
             promocode:hard?.promocode || null

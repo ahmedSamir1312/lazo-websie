@@ -14,7 +14,7 @@
                     <h2 class="fw-bold">Rate Products</h2>
                 </div>
                 
-                <form [formGroup]="form" class="col-12" [ngClass]="{'my-4':is_rated==0 ,'my-0':is_rated!=0 }">
+                <form [formGroup]="form" class="col-12" [ngClass]="{'my-4':is_rated==null ,'my-0':is_rated!=null }">
                     <div class="card p-3" formArrayName="lists">
                       
                     @for(item of lists().controls ; track item){ 
@@ -54,11 +54,11 @@
                                 </div>
 
                                 <div class="col-12 my-2">
-                                    <ngx-stars [readonly]="is_rated!=0" [color]="'#ffc107'" [size]="2" (ratingOutput)="onRatingSet($index,$event)" [initialStars]="data.items[$index].rating"></ngx-stars> 
+                                    <ngx-stars [readonly]="is_rated!=null" [color]="'#ffc107'" [size]="2" (ratingOutput)="onRatingSet($index,$event)" [initialStars]="data.items[$index].rating"></ngx-stars> 
                                 </div>
                             
                                 <div class="col-12 form-floating align-self-center">
-                                    <textarea rows="2" [readOnly]="is_rated!=0" class="form-control" formControlName="comments" id="soft_card_message" placeholder="Type your message and express your feeling" autocomplete="off"></textarea>  
+                                    <textarea rows="2" [readOnly]="is_rated!=null" class="form-control" formControlName="comments" id="soft_card_message" placeholder="Type your message and express your feeling" autocomplete="off"></textarea>  
                                     <label for="soft_card_message"> Write your message </label>
                                 </div>
                             </div>
@@ -98,7 +98,7 @@
                                 </div>
 
                                 <div class="col-12 my-2">
-                                    <ngx-stars [readonly]="is_rated!=0" [color]="'#ffc107'" [size]="2" (ratingOutput)="onRatingSet($index,$event)" [initialStars]="data.items[$index].rating"></ngx-stars> 
+                                    <ngx-stars [readonly]="is_rated!=null" [color]="'#ffc107'" [size]="2" (ratingOutput)="onRatingSet($index,$event)" [initialStars]="data.items[$index].rating"></ngx-stars> 
                                 </div>
                             
                                 <div class="col-12 form-floating align-self-center">
@@ -112,7 +112,7 @@
                     </div>
                 </form>
 
-                @if(is_rated==0){
+                @if(is_rated==null){
                     <div class="col-12 my-3 text-center">
                         <button class="btn btn-danger w-100" style="padding:12px" (click)="saveRating()">Save Rating</button>   
                     </div>
