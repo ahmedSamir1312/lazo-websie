@@ -3,10 +3,12 @@ import { CanActivateFn, Router } from '@angular/router';
 
 export const authGuard: CanActivateFn = (route, state) => {
    const router = inject(Router);
-//     if (localStorage.getItem('current_admin')) {
+    if (localStorage.getItem('current_admin')) {
     return true;
-//   }	   
-//    router.navigate(['/']);
-//   return false;
+  }	
+  else {
+    router.navigate(['/']);
+    return false;
+  }   
  
 };

@@ -33,7 +33,7 @@ export class CheckoutCartComponent implements OnInit {
   public card_price:number=0;
   @Input('data') data:any;
   item_price:number=0;
-
+  cart_type:any ;
   is_instant_order:boolean=false ;
   constructor(private cart:CartService , private service:OrdersService  ,private toastr: ToastrService ,private router:Router , private route:ActivatedRoute){
     this.route.queryParams.subscribe(params => {
@@ -43,7 +43,14 @@ export class CheckoutCartComponent implements OnInit {
        }else {
         this.is_instant_order=false
        }
+
+       if(params['type']) {
+        this.cart_type='ready_made'
+       }else {
+        this.cart_type='unready_made'
+       }
     });
+
     if(localStorage.getItem('session_id')){
       this.session_id=localStorage.getItem('session_id')
     }
@@ -97,8 +104,6 @@ export class CheckoutCartComponent implements OnInit {
            }
         })
       }
-
-    
     })
     
     this.service.getRefreshDiscount().subscribe((res:any)=>{
@@ -119,10 +124,14 @@ export class CheckoutCartComponent implements OnInit {
   ngOnInit(): void {
     
     //this.data?.type!='soft'
-      if(!this.is_instant_order) {
+      if(!this.is_instant_order) { // hard order divided into read_made or collective
         this.getCartItems();
+        if(this.cart_type=='ready_made') {
+          this.gift_price=0; 
+          this.card_price=0;
+        }
       }
-      else {
+      else { // soft order 
         this.item_price=0;
         this.gift_price=0; 
         this.card_price=0;
@@ -154,22 +163,22 @@ export class CheckoutCartComponent implements OnInit {
    
    
   }
-//  ngAfterViewInit(){
+ ngAfterViewInit(){
  
-//   }
+  }
   
   getCartItems(){
     this.total_price=0;
     this.cart.cartShow(this.session_id).pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
-     // console.log("checkout cartShow",items)
+     
       if(items!=null){
-         
+        this.slide.emit(items?.shipment_type);
           this.cart_items=items['cart_items']
           this.cart_items.forEach((cart:any) => {
           // this.counter++ ;
           // this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity)); 
           this.subtotal_price += (Number(cart?.cart_item_total_after_discount)* Number(cart?.quantity));
-           this.subtotal_price=Number((this.subtotal_price).toFixed(2))
+          this.subtotal_price=Number((this.subtotal_price).toFixed(2))
           if(this.subtotal_price>500){
             this.shipping_fee=0 ;
           }else {
@@ -186,7 +195,7 @@ export class CheckoutCartComponent implements OnInit {
       if(sessionStorage.getItem('promo_code')){
         this.code=sessionStorage.getItem('promo_code') 
         this.checkPromoCode()
-       }
+      }
      },(err:any)=>{ 
       this.cart_items=[]
       localStorage.removeItem('session_id')
@@ -226,6 +235,7 @@ export class CheckoutCartComponent implements OnInit {
       this.cart_items=res?.data['cart_items'];
       if (res?.status) {
         this.cart_items.forEach((cart:any) => {
+          this.slide.emit(res?.data?.shipment_type);
           // this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity));
           this.subtotal_price += (Number(cart?.cart_item_total_after_discount)* Number(cart?.quantity));
           this.subtotal_price=Number((this.subtotal_price).toFixed(2)) 
@@ -242,7 +252,7 @@ export class CheckoutCartComponent implements OnInit {
   }
  
   goNextStep(){
-   if(!this.isEmptyObject(this.gift_item) && (this.data?.type!='soft')){
+   if(!this.isEmptyObject(this.gift_item) && (this.data?.type!='soft') && this.cart_type!='ready_made'){
     this.toastr.error('You have to choose gift box','Error')
    }
    else {
