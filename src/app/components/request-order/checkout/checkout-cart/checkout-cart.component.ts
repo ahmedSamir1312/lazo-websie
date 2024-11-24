@@ -19,6 +19,7 @@ export class CheckoutCartComponent implements OnInit {
   hide:boolean=false ;
   submitted:boolean=false;
   @Output()slide = new EventEmitter<any>();
+  @Output()deleteCart = new EventEmitter<any>();
   public code:any='';
   cart_items:any=[];
   session_id:any=null;
@@ -125,7 +126,7 @@ export class CheckoutCartComponent implements OnInit {
     
     //this.data?.type!='soft'
       if(!this.is_instant_order) { // hard order divided into read_made or collective
-        this.getCartItems();
+        this.getCartItems(false);
         if(this.cart_type=='ready_made') {
           this.gift_price=0; 
           this.card_price=0;
@@ -163,33 +164,42 @@ export class CheckoutCartComponent implements OnInit {
    
    
   }
- ngAfterViewInit(){
+  ngAfterViewInit(){
  
   }
   
-  getCartItems(){
+  getCartItems(deleted:boolean){
     this.total_price=0;
     this.cart.cartShow(this.session_id).pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
-     
-      if(items!=null){
-        this.slide.emit(items?.shipment_type);
-          this.cart_items=items['cart_items']
-          this.cart_items.forEach((cart:any) => {
-          // this.counter++ ;
-          // this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity)); 
-          this.subtotal_price += (Number(cart?.cart_item_total_after_discount)* Number(cart?.quantity));
-          this.subtotal_price=Number((this.subtotal_price).toFixed(2))
-          if(this.subtotal_price>500){
-            this.shipping_fee=0 ;
-          }else {
-            this.shipping_fee=30 ;
-          }
+    
+      if(items.length!=0){
+        this.service.setdeleteRefresh(false)
+        if(deleted==false) {
+          this.slide.emit(items?.shipment_type);
+        }else {
+          this.slide.emit({type:items?.shipment_type ,delete:true});
+        }
         
-          });
+        this.cart_items=items['cart_items']
+        this.cart_items.forEach((cart:any) => {
+        // this.counter++ ;
+        // this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity)); 
+        this.subtotal_price += (Number(cart?.cart_item_total_after_discount)* Number(cart?.quantity));
+        this.subtotal_price=Number((this.subtotal_price).toFixed(2))
+        if(this.subtotal_price>500){
+          this.shipping_fee=0 ;
+        }else {
+          this.shipping_fee=30 ;
+        }
+      
+        });
+
+        
       }
-      else {
-         this.cart_items=[]
-      }
+     else {
+       this.cart_items=[]
+       console.log("items",items)
+     }
       this.total_price=this.subtotal_price + this.shipping_fee + this.discount;
 
       if(sessionStorage.getItem('promo_code')){
@@ -198,6 +208,7 @@ export class CheckoutCartComponent implements OnInit {
       }
      },(err:any)=>{ 
       this.cart_items=[]
+     
       localStorage.removeItem('session_id')
       this.toastr.error(err.error.errors[0],'Error')
      }) 
@@ -288,10 +299,17 @@ export class CheckoutCartComponent implements OnInit {
   }
  
   deleteCartItem(id:any){
+
+    let del=this.cart_items.length
     this.cart.cartDelete(id).subscribe((res:any)=>{
-     // console.log("deleteItem",res)
+      console.log("deleteItem",res)
       this.subtotal_price=0
-      this.getCartItems();
+      this.getCartItems(true);
+      if(del==1) {
+       this.service.setdeleteRefresh(true)
+        //  this.deleteCart.emit(true)
+   }
+    //  console.log("cart_itemscart_itemscart_itemscart_items",this.cart_items.length )
     },(err:any)=>{
 
     })

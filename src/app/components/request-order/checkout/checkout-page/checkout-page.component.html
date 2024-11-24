@@ -1,5 +1,7 @@
 <section class=" checkout" > 
-    <div class="row"> 
+    @if(hide){  <!--[hidden]="!hide"-->
+    <div class="row"  > 
+        
         <div class="col-xl-8 col-md-7 col-12"> 
             <div class="row stick_row">  
                 <div class="col-12 align-self-center mb-4"> 
@@ -12,194 +14,293 @@
                 </div>
 
                 <div class="col-12 align-self-center">  
-                <form [formGroup]="form"> 
-                    <mat-stepper labelPosition="bottom" #stepper>  
-                        <mat-step label="gift" aria-selected="true">
-                        @defer { 
-                            <div class="gift_carousel px-3 my-2 pb-3" >  
-                                <h2 class="fw-bold pt-3 px-1 mb-0"> Wrap your gift </h2>
-                             
-                                <owl-carousel-o [options]="giftOptions">
-                                    @for(gift of gifts ;track gift.id) {
-                                        <ng-template carouselSlide>  
-                                            <checkout-steps [data]="{gifts:gift}" (giftBox)="getGiftBox($event)"></checkout-steps>  
-                                        </ng-template>
-                                    }
-                                </owl-carousel-o>
-                               
-                                <h2 class="fw-bold pt-3 px-1 mb-0 d-inline-block">Choose your gift card </h2> <span class="text-secondary">(Optional)</span> 
+                    <form [formGroup]="form"> 
+                        <mat-stepper labelPosition="bottom" #stepper>  
+                            <mat-step label="gift" aria-selected="true">
+                            @defer { 
+                                <div class="gift_carousel px-3 my-2 pb-3" >  
+                                    <h2 class="fw-bold pt-3 px-1 mb-0"> Wrap your gift </h2>
                                 
-                                <owl-carousel-o [options]="giftOptions">
-                                    @for(card of cards ;track card) {
-                                        <ng-template carouselSlide > 
-                                            <checkout-steps [data]="{cards:card}" (giftCard)="getGiftCard($event)"></checkout-steps>   
-                                        </ng-template>
-                                    }
-                                </owl-carousel-o>  
-                            </div> 
-                        }
-                        @loading (minimum 700ms){
-                            @for(item  of [].constructor(2) ;track item) { 
-                                <h2 class="fw-bold pt-3 px-1"> {{$index==0 ?'Wrap your gift':'Choose your gift card (optional)'}} </h2>
-                                <owl-carousel-o [options]="giftOptions" class="gift_placeholder">
-                                    @for(card of [].constructor(5) ;track card) { 
-                                        <ng-template carouselSlide> 
-                                            <div class="ph-item">
-                                                <div class="ph-col-12">
-                                                    <div class="ph-picture"></div>
-                                                    <div class="ph-row">
-                                                        <div class="ph-col-6 big"></div>
-                                                        <div class="ph-col-6 empty"></div>
-                                                    
+                                    <owl-carousel-o [options]="giftOptions">
+                                        @for(gift of gifts ;track gift.id) {
+                                            <ng-template carouselSlide>  
+                                                <checkout-steps [data]="{gifts:gift}" (giftBox)="getGiftBox($event)"></checkout-steps>  
+                                            </ng-template>
+                                        }
+                                    </owl-carousel-o>
+                                
+                                    <h2 class="fw-bold pt-3 px-1 mb-0 d-inline-block">Choose your gift card </h2> <span class="text-secondary">(Optional)</span> 
+                                    
+                                    <owl-carousel-o [options]="giftOptions">
+                                        @for(card of cards ;track card) {
+                                            <ng-template carouselSlide > 
+                                                <checkout-steps [data]="{cards:card}" (giftCard)="getGiftCard($event)"></checkout-steps>   
+                                            </ng-template>
+                                        }
+                                    </owl-carousel-o>  
+                                </div> 
+                            }
+                            @loading (minimum 700ms){
+                                @for(item  of [].constructor(2) ;track item) { 
+                                    <h2 class="fw-bold pt-3 px-1"> {{$index==0 ?'Wrap your gift':'Choose your gift card (optional)'}} </h2>
+                                    <owl-carousel-o [options]="giftOptions" class="gift_placeholder">
+                                        @for(card of [].constructor(5) ;track card) { 
+                                            <ng-template carouselSlide> 
+                                                <div class="ph-item">
+                                                    <div class="ph-col-12">
+                                                        <div class="ph-picture"></div>
+                                                        <div class="ph-row">
+                                                            <div class="ph-col-6 big"></div>
+                                                            <div class="ph-col-6 empty"></div>
+                                                        
+                                                        </div>
                                                     </div>
+                                                
+                                                    <div>
+                                                        <div class="ph-row">
+                                                            <div class="ph-col-12"></div>
+                                                            <div class="ph-col-12"></div>
+                                                        
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </ng-template>
+                                        }
+                                    </owl-carousel-o>  
+                                }
+                            }
+                            </mat-step>
+
+                            <mat-step  formGroupName="hard_cart"  label="tab2" aria-selected="true">
+                                <!-- <form [formGroup]="form">  -->
+                                    <div class="order_details p-3">  
+                                        <div class="row">  
+                                            <div class="col-12 mb-3">
+                                                <ng-select class="mt-1" placeholder="Choose Order Type"  formControlName="order_type" [multiple]="false" (change)="changeOrderType($event)">
+                                                @for(type of order_types ; track type){  
+                                                    <ng-option [value]="type"> {{type=='self_order'?'Self Order' : 'Receiver Order'}} </ng-option>
+                                                }
+                                                </ng-select>
+
+                                                @if(submitted && f.hard_cart.controls.order_type?.errors?.required) { 
+                                                    <div class="errors">
+                                                    <p class="text-danger mt-2"> *This field is required</p>
+                                                    </div>
+                                                }
+                                            </div>
+
+                                            @if(form.value.hard_cart.order_type=='receiver_order'){
+                                                <h2 class="fw-bold mx-2"> Recipient Info</h2>
+                                                <div class="col-12">
+                                                    <div class="recipient mb-3 p-3" style="background-color:#F4F5F7;border:1px solid #E9EAEF ;border-radius: 5px;"> 
+                                                            <div class="row"> 
+                                                                <div class="col-11 align-self-center">
+                                                                    <h3 class="mb-1">Ask the recipient for the address</h3>
+                                                                    <p class="text-secondary">We will collect the address from the recipient. Delivery time may be impacted if recipient is unreachable </p>
+                                                                </div>
+                                                                <div class="col-1 text-end align-self-center">
+                                                                    <mat-slide-toggle class="example-margin" [checked]="showMap" (change)="showMap=!showMap ;changeRecipientStatus($event)"></mat-slide-toggle>
+                                                                </div>
+                                                            </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                            
+                                            <h2 class="fw-bold mx-2">Location</h2>
+
+                                            <div class="form-floating col-12 mb-3">
+                                                <input autocomplete="off" type="text" class="form-control" id="name" placeholder="Receiver Name" formControlName="receiver_name">
+                                                <label for="name"> Receiver Name</label>
+
+                                                @if(submitted && f.hard_cart.controls?.receiver_name?.errors?.required) { 
+                                                    <div class="errors">
+                                                    <p class="text-danger mt-2"> *This field is required</p>
+                                                    </div>
+                                                }
+                                            </div>
+
+                                            <div class="form-floating col-12 mb-3">
+                                                <input autocomplete="off" type="number" [min]="0" class="form-control" id="phone" placeholder="Recipient Phone" formControlName="receiver_phone">
+                                                <label for="phone"> Recipient Phone</label>
+
+                                                @if(submitted &&f.hard_cart.controls?.receiver_phone?.errors) { 
+                                                    <div class="errors">
+                                                        @if(f.hard_cart.controls?.receiver_phone?.errors?.required) { 
+                                                        <p class="text-danger mt-2"> *This field is required</p>
+                                                        }
+                                                        @else if(f.hard_cart.controls?.receiver_phone?.errors?.pattern) { 
+                                                        <p class="text-danger mt-2"> *This field must be 9 number and start with 5 </p>
+                                                        }
+                                                    </div>
+                                                }
+                                            </div>
+
+                                            <!-- @if(showMap){   -->
+                                                <div class="form-group text-end col-12">
+                                                    <input autocomplete="off" style=" pointer-events: none;"  type="text" class="form-control" id="location" placeholder="Select Location on map" formControlName="receiver_address">
+                                                    <img src="assets/icons/location.svg" (click)="openMapModel()">   
                                                 </div>
                                             
-                                                <div>
-                                                    <div class="ph-row">
-                                                        <div class="ph-col-12"></div>
-                                                        <div class="ph-col-12"></div>
-                                                    
+                                                @if(submitted && f.hard_cart.controls?.receiver_address?.errors?.required ) {  <!-- && showMap -->
+                                                    <div class="errors" style="position: relative; top: -25px;">
+                                                    <p class="text-danger mt-2"> *This field is required</p>
+                                                    </div>
+                                                }
+                                            <!-- } -->
+
+                                            <div class="form-floating col-12 mb-3">
+                                                <input autocomplete="off" type="text" class="form-control" id="address_details" placeholder="Address Details" formControlName="receiver_address_details"> <!--Address Details (optional)-->
+                                                <label for="address_details">Address Details (optional) </label>
+                                            </div>
+                                            
+                                            <h2 class="fw-bold mx-2">Add your message</h2>
+
+                                            <div class="form-floating col-12 mb-3">
+                                                <input autocomplete="off" type="text" class="form-control" id="card_from" placeholder="From: (optional)" formControlName="card_from">
+                                                <label for="card_from"> From: (optional)</label>
+                                            </div>
+
+                                            <div class="form-floating col-12 mb-3">
+                                                <input autocomplete="off" type="text" class="form-control" id="card_to" placeholder="To: (optional)" formControlName="card_to">
+                                                <label for="card_to"> To: (optional)</label>
+                                            </div>
+
+                                            <div class="form-floating col-12 mb-3">
+                                                <textarea rows="6" class="form-control" id="card_message" placeholder="Type your message and express your feeling" formControlName="card_message" autocomplete="off"></textarea>
+                                                <label for="card_message"> Message </label>
+                                                @if(submitted && f.hard_cart.controls?.card_message?.errors?.required) { 
+                                                    <div class="errors">
+                                                    <p class="text-danger mt-2"> *This field is required</p>
+                                                    </div>
+                                                }
+                                            </div>
+
+                                            <h2 class="fw-bold mx-2">Delivery info</h2>
+                                            
+                                            <div class="col-12">   
+                                                <mat-form-field>
+                                                    <mat-label>Date</mat-label>
+                                                    <input matInput [matDatepicker]="picker" formControlName="delivery_date" (dateChange)="changeDeliveryDate($event)">
+                                                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                                                    <mat-datepicker #picker></mat-datepicker>
+                                                </mat-form-field>
+
+                                                @if(submitted && f.hard_cart.controls?.delivery_date?.errors?.required) { 
+                                                    <div class="errors custom_error" >
+                                                    <p class="text-danger mt-2"> *This field is required</p>
+                                                    </div>
+                                                }
+                                            </div>
+
+                                            <div class="col-12">  
+                                                <!-- (timeChanged)="startTimeChanges($event ,index)" -->
+                                                <!-- <div class="toggle-example">
+                                                    <input [ngxTimepicker]="toggleTimepicker" [disableClick]="true" readonly placeholder="From" formControlName="delivery_time">  
+                                                    <ngx-material-timepicker-toggle [for]="toggleTimepicker"></ngx-material-timepicker-toggle>
+                                                    <ngx-material-timepicker #toggleTimepicker></ngx-material-timepicker>
+                                                </div>  -->
+
+                                                <div class="form-group text-end mb-0 mt-4" (click)="show_time_range=!show_time_range">
+                                                    <input type="text" class="form-control" id="delivery_time" placeholder="From" readonly [value]="form.value.hard_cart.delivery_time">
+                                                    <img src="assets/icons/time_circle.svg">   
+                                                </div>
+                                            
+                                                <div class="time_range mb-4" [ngClass]="{'hide':!show_time_range , 'show':show_time_range}"> 
+                                                    <div class="radio">
+                                                        <label for="item1">  
+                                                            <input type="radio" class="input-radio" id="item1" value="9:00 AM to 3:00 PM" name="delivery_time" formControlName="delivery_time" (change)="show_time_range=false">
+                                                            <span class="span_radio item_name"> 9:00 AM to 3:00 PM</span> 
+                                                        </label>
+                                                    </div> 
+                                                    <div class="radio">
+                                                        <label for="item2">  
+                                                            <input type="radio" class="input-radio" id="item2" value="3:00 PM to 12:00 AM" name="delivery_time" formControlName="delivery_time" (change)="show_time_range=false">
+                                                            <span class="span_radio item_name"> 3:00 PM to 12:00 AM</span> 
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                
+                                                @if(submitted && f.hard_cart.controls?.delivery_time?.errors?.required) { 
+                                                    <div class="errors custom_error">
+                                                    <p class="text-danger mt-2"> *This field is required</p>
+                                                    </div>
+                                                }
+                                            
+                                            </div>
+
+                                            <div class="col-12">
+                                                <div class="recipient p-3 mb-3" style="background-color:#F4F5F7;border:1px solid #E9EAEF ;border-radius: 5px;"> 
+                                                    <div class="row"> 
+                                                        <div class="col-11 align-self-center">
+                                                            <h3 class="mb-1">Keep my identity secret</h3>
+                                                            <p class="text-secondary">By checking this box, we will not share any of your personal details with the recipient even if they call to ask.</p>
+                                                        </div>
+                                                        <div class="col-1 text-end align-self-center">
+                                                            <mat-slide-toggle class="example-margin" formControlName="is_identity_secret" (change)="identityChange($event)"></mat-slide-toggle>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </ng-template>
-                                    }
-                                </owl-carousel-o>  
-                            }
-                        }
-                        </mat-step>
 
-                        <mat-step  formGroupName="hard_cart"  label="tab2" aria-selected="true">
-                            <!-- <form [formGroup]="form">  -->
+                                        </div>
+                                    </div>
+                                <!-- </form> -->
+                            </mat-step>
+                        @if(instant_show){  
+                            <mat-step formGroupName="soft_cart" label="soft_service" aria-selected="true">
+
                                 <div class="order_details p-3">  
                                     <div class="row">  
-                                        <div class="col-12 mb-3">
-                                            <ng-select class="mt-1" placeholder="Choose Order Type"  formControlName="order_type" [multiple]="false" (change)="changeOrderType($event)">
-                                            @for(type of order_types ; track type){  
-                                                <ng-option [value]="type"> {{type=='self_order'?'Self Order' : 'Receiver Order'}} </ng-option>
-                                            }
-                                            </ng-select>
-
-                                            @if(submitted && f.hard_cart.controls.order_type?.errors?.required) { 
-                                                <div class="errors">
-                                                   <p class="text-danger mt-2"> *This field is required</p>
-                                                </div>
-                                            }
-                                        </div>
-
-                                        @if(form.value.hard_cart.order_type=='receiver_order'){
-                                            <h2 class="fw-bold mx-2"> Recipient Info</h2>
-                                            <div class="col-12">
-                                                <div class="recipient mb-3 p-3" style="background-color:#F4F5F7;border:1px solid #E9EAEF ;border-radius: 5px;"> 
-                                                        <div class="row"> 
-                                                            <div class="col-11 align-self-center">
-                                                                <h3 class="mb-1">Ask the recipient for the address</h3>
-                                                                <p class="text-secondary">We will collect the address from the recipient. Delivery time may be impacted if recipient is unreachable </p>
-                                                            </div>
-                                                            <div class="col-1 text-end align-self-center">
-                                                                <mat-slide-toggle class="example-margin" [checked]="showMap" (change)="showMap=!showMap ;changeRecipientStatus($event)"></mat-slide-toggle>
-                                                            </div>
-                                                        </div>
-                                                </div>
-                                            </div>
-                                        }
-                                        
-                                        <h2 class="fw-bold mx-2">Location</h2>
-
+                                        <h2 class="fw-bold mx-2"> Recipient Info</h2>
                                         <div class="form-floating col-12 mb-3">
-                                            <input autocomplete="off" type="text" class="form-control" id="name" placeholder="Receiver Name" formControlName="receiver_name">
-                                            <label for="name"> Receiver Name</label>
+                                            <input autocomplete="off" type="text" class="form-control" id="reciever_name" placeholder="Receiver Name" formControlName="receiver_name">
+                                            <label for="reciever_name"> Receiver Name</label>
 
-                                            @if(submitted && f.hard_cart.controls?.receiver_name?.errors?.required) { 
+                                            @if(soft_submitted && f.soft_cart.controls?.receiver_name?.errors?.required) { 
                                                 <div class="errors">
-                                                   <p class="text-danger mt-2"> *This field is required</p>
+                                                <p class="text-danger mt-2"> *This field is required</p>
                                                 </div>
                                             }
                                         </div>
 
                                         <div class="form-floating col-12 mb-3">
-                                            <input autocomplete="off" type="number" [min]="0" class="form-control" id="phone" placeholder="Recipient Phone" formControlName="receiver_phone">
-                                            <label for="phone"> Recipient Phone</label>
+                                            <input autocomplete="off" type="number" [min]="0" class="form-control" id="reciever_phone" placeholder="Recipient Phone" formControlName="receiver_phone_number">
+                                            <label for="reciever_phone"> Recipient Phone</label>
 
-                                            @if(submitted &&f.hard_cart.controls?.receiver_phone?.errors) { 
+                                            @if(soft_submitted &&f.soft_cart.controls?.receiver_phone_number?.errors) { 
                                                 <div class="errors">
-                                                    @if(f.hard_cart.controls?.receiver_phone?.errors?.required) { 
-                                                      <p class="text-danger mt-2"> *This field is required</p>
+                                                    @if(f.soft_cart.controls?.receiver_phone_number?.errors?.required) { 
+                                                    <p class="text-danger mt-2"> *This field is required</p>
                                                     }
-                                                    @else if(f.hard_cart.controls?.receiver_phone?.errors?.pattern) { 
-                                                      <p class="text-danger mt-2"> *This field must be 9 number and start with 5 </p>
+                                                    @else if(f.soft_cart.controls?.receiver_phone_number?.errors?.pattern) { 
+                                                    <p class="text-danger mt-2"> *This field must be 9 number and start with 5 </p>
                                                     }
                                                 </div>
                                             }
                                         </div>
 
-                                        <!-- @if(showMap){   -->
-                                            <div class="form-group text-end col-12">
-                                                <input autocomplete="off" style=" pointer-events: none;"  type="text" class="form-control" id="location" placeholder="Select Location on map" formControlName="receiver_address">
-                                                <img src="assets/icons/location.svg" (click)="openMapModel()">   
-                                            </div>
-                                        
-                                            @if(submitted && f.hard_cart.controls?.receiver_address?.errors?.required ) {  <!-- && showMap -->
-                                                <div class="errors" style="position: relative; top: -25px;">
-                                                   <p class="text-danger mt-2"> *This field is required</p>
-                                                </div>
-                                            }
-                                        <!-- } -->
-
-                                        <div class="form-floating col-12 mb-3">
-                                            <input autocomplete="off" type="text" class="form-control" id="address_details" placeholder="Address Details" formControlName="receiver_address_details"> <!--Address Details (optional)-->
-                                            <label for="address_details">Address Details (optional) </label>
-                                        </div>
-                                        
-                                        <h2 class="fw-bold mx-2">Add your message</h2>
-
-                                        <div class="form-floating col-12 mb-3">
-                                            <input autocomplete="off" type="text" class="form-control" id="card_from" placeholder="From: (optional)" formControlName="card_from">
-                                            <label for="card_from"> From: (optional)</label>
-                                        </div>
-
-                                        <div class="form-floating col-12 mb-3">
-                                            <input autocomplete="off" type="text" class="form-control" id="card_to" placeholder="To: (optional)" formControlName="card_to">
-                                            <label for="card_to"> To: (optional)</label>
-                                        </div>
-
-                                        <div class="form-floating col-12 mb-3">
-                                            <textarea rows="6" class="form-control" id="card_message" placeholder="Type your message and express your feeling" formControlName="card_message" autocomplete="off"></textarea>
-                                            <label for="card_message"> Message </label>
-                                            @if(submitted && f.hard_cart.controls?.card_message?.errors?.required) { 
-                                                <div class="errors">
-                                                   <p class="text-danger mt-2"> *This field is required</p>
-                                                </div>
-                                            }
-                                        </div>
 
                                         <h2 class="fw-bold mx-2">Delivery info</h2>
-                                        
+                                            
                                         <div class="col-12">   
                                             <mat-form-field>
                                                 <mat-label>Date</mat-label>
-                                                <input matInput [matDatepicker]="picker" formControlName="delivery_date" (dateChange)="changeDeliveryDate($event)">
-                                                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-                                                <mat-datepicker #picker></mat-datepicker>
+                                                <input matInput [matDatepicker]="soft_picker" formControlName="delivery_date" (dateChange)="changeDeliveryDate($event)">
+                                                <mat-datepicker-toggle matIconSuffix [for]="soft_picker"></mat-datepicker-toggle>
+                                                <mat-datepicker #soft_picker></mat-datepicker>
                                             </mat-form-field>
 
-                                            @if(submitted && f.hard_cart.controls?.delivery_date?.errors?.required) { 
+                                            @if(submitted && f.soft_cart.controls?.delivery_date?.errors?.required) { 
                                                 <div class="errors custom_error" >
-                                                   <p class="text-danger mt-2"> *This field is required</p>
+                                                <p class="text-danger mt-2"> *This field is required</p>
                                                 </div>
                                             }
                                         </div>
 
-                                        <div class="col-12">  
-                                              <!-- (timeChanged)="startTimeChanges($event ,index)" -->
-                                              <!-- <div class="toggle-example">
-                                                <input [ngxTimepicker]="toggleTimepicker" [disableClick]="true" readonly placeholder="From" formControlName="delivery_time">  
-                                                <ngx-material-timepicker-toggle [for]="toggleTimepicker"></ngx-material-timepicker-toggle>
-                                                <ngx-material-timepicker #toggleTimepicker></ngx-material-timepicker>
-                                            </div>  -->
-
-                                            <div class="form-group text-end mb-0 mt-4" (click)="show_time_range=!show_time_range">
-                                                <input type="text" class="form-control" id="delivery_time" placeholder="From" readonly [value]="form.value.hard_cart.delivery_time">
+                                        <div class="col-12 mt-2">  
+                                            
+                                            <div class="form-group text-end mt-4" (click)="show_time_range=!show_time_range">
+                                                <input type="text" class="form-control" id="delivery_time" placeholder="From" readonly [value]="form.value.soft_cart.delivery_time">
                                                 <img src="assets/icons/time_circle.svg">   
                                             </div>
                                         
@@ -218,145 +319,45 @@
                                                 </div>
                                             </div>
                                             
-                                            @if(submitted && f.hard_cart.controls?.delivery_time?.errors?.required) { 
+                                            @if(submitted && f.soft_cart.controls?.delivery_time?.errors?.required) { 
                                                 <div class="errors custom_error">
-                                                   <p class="text-danger mt-2"> *This field is required</p>
+                                                <p class="text-danger mt-2"> *This field is required</p>
                                                 </div>
                                             }
-                                           
+                                        
                                         </div>
 
-                                        <div class="col-12">
-                                            <div class="recipient p-3 mb-3" style="background-color:#F4F5F7;border:1px solid #E9EAEF ;border-radius: 5px;"> 
-                                                <div class="row"> 
-                                                    <div class="col-11 align-self-center">
-                                                        <h3 class="mb-1">Keep my identity secret</h3>
-                                                        <p class="text-secondary">By checking this box, we will not share any of your personal details with the recipient even if they call to ask.</p>
-                                                    </div>
-                                                    <div class="col-1 text-end align-self-center">
-                                                        <mat-slide-toggle class="example-margin" formControlName="is_identity_secret" (change)="identityChange($event)"></mat-slide-toggle>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                        <h2 class="fw-bold mx-2">Add your message</h2>
+
+                                        <div class="form-floating col-12 mb-3">
+                                            <input autocomplete="off" type="text" class="form-control" id="soft_card_from" placeholder="From: (optional)" formControlName="card_from">
+                                            <label for="soft_card_from"> From: (optional)</label>
                                         </div>
 
+                                        <div class="form-floating col-12 mb-3">
+                                            <input autocomplete="off" type="text" class="form-control" id="soft_card_to" placeholder="To: (optional)" formControlName="card_to">
+                                            <label for="soft_card_to"> To: (optional)</label>
+                                        </div>
+
+                                        <div class="form-floating col-12 mb-3">
+                                            <textarea rows="6" class="form-control" id="soft_card_message" placeholder="Type your message and express your feeling" formControlName="card_message" autocomplete="off"></textarea>
+                                            <label for="soft_card_message"> Message </label>
+                                        </div>
                                     </div>
                                 </div>
-                            <!-- </form> -->
-                        </mat-step>
-                       @if(instant_show){  
-                        <mat-step formGroupName="soft_cart" label="soft_service" aria-selected="true">
-
-                            <div class="order_details p-3">  
-                                <div class="row">  
-                                    <h2 class="fw-bold mx-2"> Recipient Info</h2>
-                                    <div class="form-floating col-12 mb-3">
-                                        <input autocomplete="off" type="text" class="form-control" id="reciever_name" placeholder="Receiver Name" formControlName="receiver_name">
-                                        <label for="reciever_name"> Receiver Name</label>
-
-                                        @if(soft_submitted && f.soft_cart.controls?.receiver_name?.errors?.required) { 
-                                            <div class="errors">
-                                               <p class="text-danger mt-2"> *This field is required</p>
-                                            </div>
-                                        }
-                                    </div>
-
-                                    <div class="form-floating col-12 mb-3">
-                                        <input autocomplete="off" type="number" [min]="0" class="form-control" id="reciever_phone" placeholder="Recipient Phone" formControlName="receiver_phone_number">
-                                        <label for="reciever_phone"> Recipient Phone</label>
-
-                                        @if(soft_submitted &&f.soft_cart.controls?.receiver_phone_number?.errors) { 
-                                            <div class="errors">
-                                                @if(f.soft_cart.controls?.receiver_phone_number?.errors?.required) { 
-                                                <p class="text-danger mt-2"> *This field is required</p>
-                                                }
-                                                @else if(f.soft_cart.controls?.receiver_phone_number?.errors?.pattern) { 
-                                                <p class="text-danger mt-2"> *This field must be 9 number and start with 5 </p>
-                                                }
-                                            </div>
-                                        }
-                                    </div>
-
-
-                                    <h2 class="fw-bold mx-2">Delivery info</h2>
-                                        
-                                    <div class="col-12">   
-                                        <mat-form-field>
-                                            <mat-label>Date</mat-label>
-                                            <input matInput [matDatepicker]="soft_picker" formControlName="delivery_date" (dateChange)="changeDeliveryDate($event)">
-                                            <mat-datepicker-toggle matIconSuffix [for]="soft_picker"></mat-datepicker-toggle>
-                                            <mat-datepicker #soft_picker></mat-datepicker>
-                                        </mat-form-field>
-
-                                        @if(submitted && f.soft_cart.controls?.delivery_date?.errors?.required) { 
-                                            <div class="errors custom_error" >
-                                               <p class="text-danger mt-2"> *This field is required</p>
-                                            </div>
-                                        }
-                                    </div>
-
-                                    <div class="col-12 mt-2">  
-                                          
-                                        <div class="form-group text-end mt-4" (click)="show_time_range=!show_time_range">
-                                            <input type="text" class="form-control" id="delivery_time" placeholder="From" readonly [value]="form.value.soft_cart.delivery_time">
-                                            <img src="assets/icons/time_circle.svg">   
-                                        </div>
-                                    
-                                        <div class="time_range mb-4" [ngClass]="{'hide':!show_time_range , 'show':show_time_range}"> 
-                                            <div class="radio">
-                                                <label for="item1">  
-                                                    <input type="radio" class="input-radio" id="item1" value="9:00 AM to 3:00 PM" name="delivery_time" formControlName="delivery_time" (change)="show_time_range=false">
-                                                    <span class="span_radio item_name"> 9:00 AM to 3:00 PM</span> 
-                                                </label>
-                                            </div> 
-                                            <div class="radio">
-                                                <label for="item2">  
-                                                    <input type="radio" class="input-radio" id="item2" value="3:00 PM to 12:00 AM" name="delivery_time" formControlName="delivery_time" (change)="show_time_range=false">
-                                                    <span class="span_radio item_name"> 3:00 PM to 12:00 AM</span> 
-                                                </label>
-                                            </div>
-                                        </div>
-                                        
-                                        @if(submitted && f.soft_cart.controls?.delivery_time?.errors?.required) { 
-                                            <div class="errors custom_error">
-                                               <p class="text-danger mt-2"> *This field is required</p>
-                                            </div>
-                                        }
-                                       
-                                    </div>
-
-                                    <h2 class="fw-bold mx-2">Add your message</h2>
-
-                                    <div class="form-floating col-12 mb-3">
-                                        <input autocomplete="off" type="text" class="form-control" id="soft_card_from" placeholder="From: (optional)" formControlName="card_from">
-                                        <label for="soft_card_from"> From: (optional)</label>
-                                    </div>
-
-                                    <div class="form-floating col-12 mb-3">
-                                        <input autocomplete="off" type="text" class="form-control" id="soft_card_to" placeholder="To: (optional)" formControlName="card_to">
-                                        <label for="soft_card_to"> To: (optional)</label>
-                                    </div>
-
-                                    <div class="form-floating col-12 mb-3">
-                                        <textarea rows="6" class="form-control" id="soft_card_message" placeholder="Type your message and express your feeling" formControlName="card_message" autocomplete="off"></textarea>
-                                        <label for="soft_card_message"> Message </label>
-                                    </div>
-                                </div>
-                            </div>
-                        </mat-step>
+                            </mat-step>
                         }
-                    </mat-stepper>
-                </form>
-                    
+                        </mat-stepper>
+                    </form>
                 </div>    
             </div>
         </div>
-
+      
         <div class="col-xl-4 col-md-5 col-12">  
             <div class="row">
                 <div class="col-12 mb-5 align-self-center"> <h1 style="visibility: hidden;"> SIDE </h1></div>
                 <div class="col-12 align-self-center">  
-                @if(details) {  
+                @if(details) {  <!--(deleteCart)="hideWholePage($event)" -->
                    <checkout-cart (slide)="slideStepper($event,stepper)" [data]="{type:(instant_show==true) ? 'soft' : 'hard' ,detail:details } "></checkout-cart>
                 }
                 @else{
@@ -365,6 +366,11 @@
                 </div>
             </div>
         </div>
+       
     </div>
+    }
+    @else { <!-- [hidden]="hide"-->
+    <div class="row"> no items</div>
+}
 </section>
  

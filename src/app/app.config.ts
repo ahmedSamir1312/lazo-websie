@@ -29,7 +29,13 @@ const icons = {
  
 export const appConfig: ApplicationConfig = {
    providers: [ importProvidersFrom(HttpClientModule),provideRouter(routes), provideClientHydration(), provideAnimationsAsync()   // required animations module
-    , importProvidersFrom(FeatherModule.pick(icons)) ,UrlService , PublicService , FilterService , DetailsService ,AuthService ,CartService ,OrdersService,ProfileService,  provideAnimations(),provideToastr() ,
+    , importProvidersFrom(FeatherModule.pick(icons)) ,UrlService , PublicService , FilterService , DetailsService ,AuthService ,CartService ,OrdersService,ProfileService,  provideAnimations(),provideToastr({
+      timeOut: 5000,        // Duration in milliseconds
+      positionClass: 'toast-bottom-left', // Position of toast on the screen
+      preventDuplicates: true, // Prevent duplicate toasts
+      closeButton: true,   // Show a close button on the toast
+      progressBar: true,   // Show a progress bar
+    }  ) ,
     provideHttpClient(withInterceptors([jwtInterceptor ,errorInterceptor])) , provideRouter(routes, withComponentInputBinding()),BsModalService
     ] 
 };

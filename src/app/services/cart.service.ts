@@ -61,6 +61,7 @@ export class CartService {
     formData.append('cart_item_id',cart_item_id)
     return this.http.post(`${environment.endpoint}/cart-item/delete`,formData)
   }
+  
   wishlistShow(search:any){
     if(search!='') {
       return this.http.get(`${environment.endpoint}/client/wishlist/show?search_by_name=${search}`)

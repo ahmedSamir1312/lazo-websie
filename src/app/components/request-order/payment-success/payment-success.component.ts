@@ -56,6 +56,7 @@ export class PaymentSuccessComponent implements OnInit{
         sessionStorage.removeItem("soft_list_names")
         sessionStorage.removeItem("soft_list_ids")
         sessionStorage.removeItem("soft_list_prices")
+        sessionStorage.removeItem('promo_code')
         break ;
       }
     }
@@ -86,7 +87,7 @@ export class PaymentSuccessComponent implements OnInit{
        }
        else {
         if (this.shipment_type=='ready_made') {
-          initialState = {
+          initialState = { 
             data:'packaged',
           };
          }

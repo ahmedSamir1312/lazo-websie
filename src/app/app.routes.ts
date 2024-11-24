@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { AppLayoutComponent } from './layout/app-layout/app-layout.component';
 import { AuthLayoutComponent } from './layout/auth-layout/auth-layout.component';
-import { authGuard } from './guards/auth.guard';
+// import { authGuard } from './guards/auth.guard';
  
 export const routes: Routes = [
   // {
@@ -36,7 +36,7 @@ export const routes: Routes = [
       },
       {
         path:'',
-        canActivate: [authGuard],
+        // canActivate: [authGuard],
         loadChildren: () => import('./components/request-order/request-order-routing-module').then(m => m.OrderRoutingModule)
       },
     ] 

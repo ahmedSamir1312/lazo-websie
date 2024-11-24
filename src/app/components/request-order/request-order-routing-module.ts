@@ -1,5 +1,6 @@
  import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { authGuard } from '../../guards/auth.guard';
 // import { authGuard } from '../../guards/auth.guard';
  
 import { CheckoutPageComponent } from './checkout/checkout-page/checkout-page.component';
@@ -9,10 +10,10 @@ import { PaymentSuccessComponent } from './payment-success/payment-success.compo
  
 
 const routes: Routes = [
-  { path:'orders', component: OrderTabsComponent},
-  { path:':name/:type/:id', component: OrderDetailsComponent} ,
-  { path:'checkout', component: CheckoutPageComponent} ,
-  { path:'payment', component: PaymentSuccessComponent}  
+  { path:'orders', component: OrderTabsComponent  ,  canActivate: [authGuard]},
+  { path:':name/:type/:id', component: OrderDetailsComponent  ,  canActivate: [authGuard]} ,
+  { path:'checkout', component: CheckoutPageComponent } ,
+  { path:'payment', component: PaymentSuccessComponent ,  canActivate: [authGuard]}  
 ];
  
 @NgModule({
