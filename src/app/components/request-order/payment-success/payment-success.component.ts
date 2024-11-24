@@ -16,6 +16,7 @@ export class PaymentSuccessComponent implements OnInit{
   type:any;
   status!:boolean;
   service_id:any;
+  shipment_type:any;
   public modalRef?: BsModalRef;
   constructor(public modalService: BsModalService ,public route:ActivatedRoute , public router:Router ) {
     this.route.queryParams.subscribe((params:any) => {
@@ -28,6 +29,7 @@ export class PaymentSuccessComponent implements OnInit{
 
         if(params['type']=='hard') {
           this.type='hard'
+          this.shipment_type=params['shipment_type']
         }else {
           this.type='soft'
           this.service_id=params['service_id']
@@ -63,16 +65,37 @@ export class PaymentSuccessComponent implements OnInit{
   backToInstantOrder(type:any) {
     if((localStorage.getItem('token'))) {
       if(type=='hard') {
-        this.router.navigate(['/checkout'])
+        if(this.shipment_type=='read_made') {
+          this.router.navigate(['/checkout'], {queryParams: { 'type': 'packaged'}})
+        }
+        else {
+          this.router.navigate(['/checkout'])
+        }
+        
       }
       else {
         this.router.navigate(['/checkout'], {queryParams: { 'id': this.service_id}})
       }
     }
     else {
-      const initialState = {
-        data: this.service_id,
-      };
+      let  initialState :any;
+      if(this.type=='soft') {
+        initialState = {
+          data: this.service_id,
+        };
+       }
+       else {
+        if (this.shipment_type=='ready_made') {
+          initialState = {
+            data:'packaged',
+          };
+         }
+         else {
+          initialState = {
+            data:'unpackaged',
+          };
+       }
+       }
       this.modalRef = this.modalService.show(UnauthWishlistComponent , { initialState, class: 'modal-md modal-dialog-centered'});
     }
   

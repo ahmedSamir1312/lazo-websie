@@ -28,12 +28,13 @@ export class CartComponent implements OnInit {
   public discount:number=0 ;
   public quantity:number=0
   public route_id:any;
+  public cart_type:any; 
   constructor(private cart:CartService , private router:Router ,private route :ActivatedRoute, private service:OrdersService , private toastr:ToastrService){
     const urlTree = this.router.parseUrl(this.router.url);
     const segmentGroup = urlTree.root.children['primary'];  
     if (segmentGroup) {
       const segments = segmentGroup.segments;
-      this.route_id = segments[1]?.path;   
+      this.route_id = segments[0]?.path; 
     }
   
     if(localStorage.getItem('session_id')){
@@ -52,23 +53,33 @@ export class CartComponent implements OnInit {
   cartMenuToggle(status:any) {
     this.hide=status
     this.cartEvent.emit(status);
+    if(this.route_id=='checkout'){
+      console.log('wwww')
+      this.service.setRefreshDiscount({page:'checkout',cart_items:this.cart_items ,subtotal_price:this.subtotal_price ,total_price:this.total_price , shipping_fee:this.shipping_fee , discount:this.discount})
+    }
   }
 
   goCheckout(){
     this.hide==true
     this.cartMenuToggle(false) ; 
-   if(this.router.url=='/checkout'){
-      this.service.setRefreshDiscount({page:'checkout',cart_items:this.cart_items ,subtotal_price:this.subtotal_price ,total_price:this.total_price , shipping_fee:this.shipping_fee , discount:this.discount})
-    }else {
-     this.router.navigate(['/checkout']);
-    }
+   
+    if(this.route_id!='checkout'){
+      console.log('wwww22')
+      if(this.cart_type=="ready_made") {
+        this.router.navigate(['/checkout'], {queryParams: { 'type': "packaged"}});
+      }
+      else { //collective cart so user should select gift 
+        this.router.navigate(['/checkout']);
+      }
+    }  
+   
   }
 
   getCartItems(){
     this.cart.cartShow(this.session_id).subscribe((res:any) => { //.pipe(map((res:any)=>res['data']))
       if(res?.data.length!=0){
+          this.cart_type=res?.data?.shipment_type ;
           this.cart_items=res['data']['cart_items']
-         // console.log("cart_items",this.cart_items)
           this.cart_items.forEach((cart:any) => {
           this.quantity=cart?.quantity
           // this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity))  ; 
@@ -134,7 +145,8 @@ export class CartComponent implements OnInit {
   }
 
   updateItem(item_id:any,type:any ,id:any,item_quantity:any,btn_type:any , lists:any,stock_quantity:any) {
-    this.subtotal_price=0;
+    
+    // this.subtotal_price=0;
     item_quantity = +item_quantity
        
      if(btn_type == false && item_quantity>1)
@@ -153,12 +165,12 @@ export class CartComponent implements OnInit {
      }
     this.quantity=item_quantity;
     //console.log(this.quantity ,stock_quantity)
-   
     // timer(300).subscribe(()=>{
       if((this.quantity>Number(stock_quantity)) && type=='product') {
         this.toastr.error(`The available quantity in store is ${stock_quantity}`,'Error')
       }
       else {
+        this.subtotal_price=0;
         this.cart.cartUpdate(form).subscribe((res:any)=>{
           this.cart_items=res?.data['cart_items'];
           if (res?.status) {

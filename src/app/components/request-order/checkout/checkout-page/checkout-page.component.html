@@ -4,9 +4,9 @@
             <div class="row stick_row">  
                 <div class="col-12 align-self-center mb-4"> 
                     <h1 class="fw-bold mb-0">   
-                        <a (click)="((stepper.selectedIndex !=0 && !instant_show)? (stepper.previous()) : ''); counter=0">  
-                            <img src="assets/icons/Arrow_Left.svg" [hidden]="stepper.selectedIndex ==0 || instant_show">  
-                            {{stepper.selectedIndex !=0 ? 'Delivery Details' : 'Cart'}}
+                        <a (click)="((stepper?.selectedIndex !=0 && !instant_show && !is_ready_made)? (stepper.previous()) : ''); counter=0">  
+                            <img src="assets/icons/Arrow_Left.svg" [hidden]="stepper?.selectedIndex ==0 || instant_show || is_ready_made">  
+                            {{(stepper?.selectedIndex !=0 ? 'Delivery Details' : 'Cart')}}
                         </a>
                     </h1>
                 </div>
@@ -234,7 +234,7 @@
                                                         <p class="text-secondary">By checking this box, we will not share any of your personal details with the recipient even if they call to ask.</p>
                                                     </div>
                                                     <div class="col-1 text-end align-self-center">
-                                                        <mat-slide-toggle class="example-margin" formControlName="is_identity_secret" (change)="identitiChange($event)"></mat-slide-toggle>
+                                                        <mat-slide-toggle class="example-margin" formControlName="is_identity_secret" (change)="identityChange($event)"></mat-slide-toggle>
                                                     </div>
                                                 </div>
                                             </div>
@@ -244,7 +244,7 @@
                                 </div>
                             <!-- </form> -->
                         </mat-step>
-
+                       @if(instant_show){  
                         <mat-step formGroupName="soft_cart" label="soft_service" aria-selected="true">
 
                             <div class="order_details p-3">  
@@ -344,6 +344,7 @@
                                 </div>
                             </div>
                         </mat-step>
+                        }
                     </mat-stepper>
                 </form>
                     
@@ -356,7 +357,7 @@
                 <div class="col-12 mb-5 align-self-center"> <h1 style="visibility: hidden;"> SIDE </h1></div>
                 <div class="col-12 align-self-center">  
                 @if(details) {  
-                   <checkout-cart (slide)="slideStepper($event,stepper)" [data]="{type:(instant_show==true) ? 'soft' : 'hard' ,detail:details} "></checkout-cart>
+                   <checkout-cart (slide)="slideStepper($event,stepper)" [data]="{type:(instant_show==true) ? 'soft' : 'hard' ,detail:details } "></checkout-cart>
                 }
                 @else{
                     <checkout-cart (slide)="slideStepper($event,stepper)"></checkout-cart>

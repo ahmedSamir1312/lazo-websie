@@ -67,8 +67,8 @@ export class VerifyComponent implements OnInit  {
  
     this.service.sendOtp(send_form).subscribe((res:any)=>{
      // console.log("success" ,res)
-      if(res.status==true){
-        this.toastr.success(res.message ,'Success');
+      if(res?.status==true){
+        this.toastr.success(res?.message ,'Success');
         this.zone.run(() => { this.timeRemaining  =timer(0, 500).pipe(map((n:any) =>  (75- n) * 1000 ) ,takeUntil( this.onDestroy ),takeWhile((n: number) => n >= 0 ) )  })  
       
       }
@@ -77,7 +77,7 @@ export class VerifyComponent implements OnInit  {
       }
     },
     (err:any)=>{
-      this.toastr.error(err.error.errors[0],'Error')
+      this.toastr.error(err?.error?.errors[0],'Error')
     })
   
   } 
@@ -131,10 +131,13 @@ export class VerifyComponent implements OnInit  {
         if(this.path=='') {
           this.router.navigate(['/'])
         }
-        else if(this.path=='checkout') {
+        else if(this.path=='packaged') {
+          this.router.navigate(['/checkout'], {queryParams: {type:this.path}})
+        }
+        else if (this.path=='unpackaged') {
           this.router.navigate(['/checkout'])
         }
-        else if (this.path!='checkout') {
+        else{
           this.router.navigate(['/checkout'], {queryParams: {id:this.path}})
         }
       }
@@ -166,10 +169,13 @@ export class VerifyComponent implements OnInit  {
         if(this.path=='') {
           this.router.navigate(['/'])
         }
-        else if(this.path=='checkout') {
+        else if(this.path=='packaged') {
+          this.router.navigate(['/checkout'], {queryParams: {type:this.path}})
+        }
+        else if (this.path=='unpackaged') {
           this.router.navigate(['/checkout'])
         }
-        else if (this.path!='checkout') {
+        else {
           this.router.navigate(['/checkout'], {queryParams: {id:this.path}})
         }
       }

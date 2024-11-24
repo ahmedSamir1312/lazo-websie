@@ -134,7 +134,7 @@ export class LoginComponent implements OnInit {
     this.service.sendOtp(send_form).subscribe(
     (res:any)=>{
       //console.log("success" ,res)
-      if(res.status && res?.is_exist){
+      if(res?.status && res?.is_exist){
        // this.toastr.success(res.message ,'Success');
        if ( this.path=='') {
         this.router.navigate(['/auth','login',this.form.value.phone]) 
@@ -154,7 +154,7 @@ export class LoginComponent implements OnInit {
       }
     },
     (err:any)=>{
-      this.toastr.error(err.error.errors[0],'Error')
+      this.toastr.error(err?.error?.errors[0],'Error')
     })
 
   }

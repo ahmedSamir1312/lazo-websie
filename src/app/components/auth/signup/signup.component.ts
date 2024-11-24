@@ -196,12 +196,12 @@ export class SignupComponent implements OnInit {
     }
     this.service.sendOtp(send_form).subscribe((res:any)=>{
      // console.log("success" ,res)
-      if(res.status==true){
-        this.toastr.success(res.message ,'Success');
+      if(res?.status==true){
+        this.toastr.success(res?.message ,'Success');
         // this.router.navigate(['/','signup',this.form.value.phone]) 
         sessionStorage.setItem('signup_form',JSON.stringify(this.form.value))
 
-        if ( this.path=='') {
+        if (this.path=='') {
           this.router.navigate(['/auth','signup',this.form.value.phone]) 
          }
          else {
@@ -214,7 +214,7 @@ export class SignupComponent implements OnInit {
       }
     },
     (err:any)=>{
-      this.toastr.error(err.error.errors[0],'Error')
+      this.toastr.error(err?.error?.errors[0],'Error')
     })
 
   }
