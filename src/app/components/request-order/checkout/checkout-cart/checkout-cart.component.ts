@@ -3,7 +3,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import { map, timer } from 'rxjs';
+import { map } from 'rxjs';
 import { CartService } from '../../../../services/cart.service';
 import { OrdersService } from '../../../../services/orders.service';
  
@@ -16,7 +16,7 @@ import { OrdersService } from '../../../../services/orders.service';
   styleUrl: './checkout-cart.component.scss'
 })
 export class CheckoutCartComponent implements OnInit {
-  hide:boolean=false ;
+  hide:boolean=true ;
   submitted:boolean=false;
   @Output()slide = new EventEmitter<any>();
   @Output()deleteCart = new EventEmitter<any>();
@@ -118,7 +118,7 @@ export class CheckoutCartComponent implements OnInit {
         this.discount=res.discount;
       }
     })
- 
+    console.log("loaded")
     
   }
   public service_lists_names:any
@@ -126,7 +126,7 @@ export class CheckoutCartComponent implements OnInit {
     
     //this.data?.type!='soft'
       if(!this.is_instant_order) { // hard order divided into read_made or collective
-        this.getCartItems(false);
+        this.getCartItems();
         if(this.cart_type=='ready_made') {
           this.gift_price=0; 
           this.card_price=0;
@@ -168,17 +168,18 @@ export class CheckoutCartComponent implements OnInit {
  
   }
   
-  getCartItems(deleted:boolean){
+  getCartItems(){
     this.total_price=0;
     this.cart.cartShow(this.session_id).pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
     
       if(items.length!=0){
-        this.service.setdeleteRefresh(false)
-        if(deleted==false) {
-          this.slide.emit(items?.shipment_type);
-        }else {
-          this.slide.emit({type:items?.shipment_type ,delete:true});
-        }
+        // this.service.setdeleteRefresh(items)
+        console.log("items ++ ",items)
+        // if(deleted==false) {
+        //   this.slide.emit(items?.shipment_type);
+        // }else {
+        //   this.slide.emit({type:items?.shipment_type ,delete:true});
+        // }
         
         this.cart_items=items['cart_items']
         this.cart_items.forEach((cart:any) => {
@@ -196,9 +197,10 @@ export class CheckoutCartComponent implements OnInit {
 
         
       }
-     else {
+     else if(items.length==0){
        this.cart_items=[]
-       console.log("items",items)
+      //  this.service.setdeleteRefresh(items)
+       console.log(" no items",items)
      }
       this.total_price=this.subtotal_price + this.shipping_fee + this.discount;
 
@@ -208,7 +210,7 @@ export class CheckoutCartComponent implements OnInit {
       }
      },(err:any)=>{ 
       this.cart_items=[]
-     
+      console.log(" no items" )
       localStorage.removeItem('session_id')
       this.toastr.error(err.error.errors[0],'Error')
      }) 
@@ -300,15 +302,15 @@ export class CheckoutCartComponent implements OnInit {
  
   deleteCartItem(id:any){
 
-    let del=this.cart_items.length
+    // let del=this.cart_items.length
     this.cart.cartDelete(id).subscribe((res:any)=>{
       console.log("deleteItem",res)
       this.subtotal_price=0
-      this.getCartItems(true);
-      if(del==1) {
-       this.service.setdeleteRefresh(true)
-        //  this.deleteCart.emit(true)
-   }
+      this.getCartItems( );
+      // if(del==1) {
+      //  this.service.setdeleteRefresh(true)
+      //   //  this.deleteCart.emit(true)
+      // }
     //  console.log("cart_itemscart_itemscart_itemscart_items",this.cart_items.length )
     },(err:any)=>{
 

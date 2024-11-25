@@ -17,9 +17,9 @@ export class OrdersService {
   public getRefreshOrderStep(): Observable<any> { return this.stepRefresh.asObservable()}  //recieve
   public setRefreshOrderStep(value: any):void { this.stepRefresh.next(value)} //send
 
-  private deleteRefresh:BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
-  public getdeleteRefresh(): Observable<boolean> { return this.deleteRefresh.asObservable()}  //recieve
-  public setdeleteRefresh(value: boolean):void { this.deleteRefresh.next(value)} //send
+  private deleteRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
+  public getdeleteRefresh(): Observable<any> { return this.deleteRefresh.asObservable()}  //recieve
+  public setdeleteRefresh(value: any):void { this.deleteRefresh.next(value)} //send
   constructor(private http:HttpClient) {}
 
   promoCode(code:any) {

@@ -26,7 +26,7 @@ import { CheckoutStepsComponent } from '../checkout-steps/checkout-steps.compone
 import { ActivatedRoute, Router } from '@angular/router';
 import { DetailsService } from '../../../../services/details.service';
 import { UnauthWishlistComponent } from '../../../../shared/unauth-wishlist/unauth-wishlist.component';
-import moment from 'moment';
+ 
 //NgxMaterialTimepickerModule
 @Component({
   selector: 'app-checkout-page',
@@ -90,7 +90,7 @@ export class CheckoutPageComponent implements OnInit {
   public service_lists_ids:any
   public instant_show:boolean=false ; // for soft order
   public is_ready_made:boolean=false ; // for hard order read_made cart 
-  public hide:boolean=true ; 
+  public show:boolean=true ; 
   constructor(private route:ActivatedRoute,private router:Router,private public_service:PublicService , private service_details:DetailsService,private order_service:OrdersService,private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService ,private toastr:ToastrService) {
     this.selected_gift=JSON.parse(sessionStorage.getItem('gift')|| '{}');
     this.selected_card=JSON.parse(sessionStorage.getItem('card')|| '{}');
@@ -234,17 +234,19 @@ export class CheckoutPageComponent implements OnInit {
       }
     })
 
-    this.order_service.getdeleteRefresh().subscribe((res:any)=>{
-      console.log("getRefreshOrderStepgetRefreshOrderStepgetRefreshOrderStepgetRefreshOrderStep",res ,typeof(res))
-      if(res==true){
-        this.hide=false
-       }
-       else {
-        this.hide=true
-       }
-      
-    })
+
+    // this.order_service.getdeleteRefresh().subscribe((res:any)=>{
+     
+    //   console.log("getRefreshOrderStepgetRefreshOrderStepgetRefreshOrderStepgetRefreshOrderStep",res , this.counter )
+    //   if(res.length!=0 && this.counter!=0){
+    //     this.show=true
+    //   }
+    //   else if(res.length==0 && this.counter!=0){
+    //     this.show=false
+    //   }
+    // })
   }
+  
   
   ngOnInit(): void {
   }
@@ -273,10 +275,10 @@ export class CheckoutPageComponent implements OnInit {
  
   hideWholePage(event:any){
   //  if(event){
-  //   this.hide=false
+  //   this.show=false
   //  }
   //  else {
-  //   this.hide=true
+  //   this.show=true
   //  }
   //  console.log("hideWholePagehideWholePagehideWholePage",event)
   }
