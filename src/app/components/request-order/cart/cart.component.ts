@@ -96,7 +96,7 @@ export class CartComponent implements OnInit {
           else {
             this.shipping_fee=30 ;
           }
-          this.total_price=this.subtotal_price + this.shipping_fee + this.discount  ;
+          this.total_price=this.subtotal_price + this.shipping_fee-this.discount  ;
          
         });
       }
@@ -128,7 +128,7 @@ export class CartComponent implements OnInit {
       else {
         this.discount=res?.data?.value;
       }
-      this.total_price=this.subtotal_price + this.shipping_fee + this.discount ;
+      this.total_price=this.subtotal_price + this.shipping_fee- this.discount ;
     },(err:any)=>{
       this.discount=0;
       // this.toastr.error('Error',err?.error?.errors[0])
@@ -192,7 +192,7 @@ export class CartComponent implements OnInit {
               else {
                 this.shipping_fee=30 ;
               }
-            this.total_price=this.subtotal_price + this.shipping_fee + this.discount ;
+            this.total_price=this.subtotal_price + this.shipping_fee -this.discount ;
             this.cartMenuToggle(true) // to prevent closing cart in case of update quantity in url.
     
             this.cart.setRefreshSelectedList({list:lists , in_cart:true  , id:id , quantity:this.quantity})

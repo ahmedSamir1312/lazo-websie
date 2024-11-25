@@ -33,7 +33,7 @@
         </div>
         <div [ngClass]="{'px-2 pb-2':isMobile ,'pb-3 px-3':!isMobile}"> 
             <!-- @if((type=="services") && (items?.card_type== "soft_card")) { -->
-                <button class="btn btn-danger w-100"  (click)="viewItemsDetails(items?.id)">View Details </button> 
+                <button class="btn btn-danger w-100"  (click)="viewItemsDetails(items?.id)">View Details</button> 
             <!-- }
             @else {
               <button class="btn btn-danger w-100" (click)="prepareCartItem(items?.id)" [disabled]="items?.in_cart"> {{(items?.in_cart)? 'Added' : 'Add to cart' }} </button> 

@@ -158,7 +158,7 @@ export class CheckoutCartComponent implements OnInit {
         //   this.shipping_fee=30 ;
         // }
         this.shipping_fee=0 ; 
-        this.total_price=this.subtotal_price + this.shipping_fee + this.discount;
+        this.total_price=this.subtotal_price + this.shipping_fee- this.discount;
       
       } 
    
@@ -202,7 +202,7 @@ export class CheckoutCartComponent implements OnInit {
       //  this.service.setdeleteRefresh(items)
       // console.log(" no items",items)
      }
-      this.total_price=this.subtotal_price + this.shipping_fee + this.discount;
+      this.total_price=this.subtotal_price + this.shipping_fee - this.discount;
 
       if(sessionStorage.getItem('promo_code')){
         this.code=sessionStorage.getItem('promo_code') 
@@ -257,7 +257,7 @@ export class CheckoutCartComponent implements OnInit {
           }else {
             this.shipping_fee=30 ;
           }
-          this.total_price=this.subtotal_price + this.shipping_fee + this.discount ;
+          this.total_price=this.subtotal_price + this.shipping_fee - this.discount ;
         });
      
       }
@@ -307,7 +307,7 @@ export class CheckoutCartComponent implements OnInit {
       console.log("deleteItem",res)
       this.subtotal_price=0
       this.getCartItems();
-      if(res.message=='cart item deleted successfully and whole cart deleted as there is no any item left') {
+      if((res?.items_count==0)) {
         this.service.setdeleteRefresh('delete')
       //   //  this.deleteCart.emit(true)
       }
@@ -326,7 +326,7 @@ export class CheckoutCartComponent implements OnInit {
     if(!this.code){
       this.codeError=false;
       this.discount=0 ;
-      this.total_price=this.subtotal_price + this.shipping_fee + this.discount ;
+      this.total_price=this.subtotal_price + this.shipping_fee - this.discount ;
       sessionStorage.removeItem('promo_code')
     }
   }
@@ -346,7 +346,7 @@ export class CheckoutCartComponent implements OnInit {
         else {
           this.discount=res?.data?.value;
         }
-        this.total_price=this.subtotal_price + this.shipping_fee + this.discount ;
+        this.total_price=this.subtotal_price + this.shipping_fee- this.discount ;
       
       },(err:any)=>{
         this.codeError=true;
