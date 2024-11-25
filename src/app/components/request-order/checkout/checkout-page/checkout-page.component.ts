@@ -26,12 +26,14 @@ import { CheckoutStepsComponent } from '../checkout-steps/checkout-steps.compone
 import { ActivatedRoute, Router } from '@angular/router';
 import { DetailsService } from '../../../../services/details.service';
 import { UnauthWishlistComponent } from '../../../../shared/unauth-wishlist/unauth-wishlist.component';
+import { EmptyCartComponent } from '../../empty-cart/empty-cart.component';
+import { CartComponent } from '../../cart/cart.component';
  
 //NgxMaterialTimepickerModule
 @Component({
   selector: 'app-checkout-page',
   standalone: true,
-  imports: [CommonModule, FormsModule ,ReactiveFormsModule,CheckoutCartComponent ,CheckoutStepsComponent ,MapComponent ,MatStepperModule ,CarouselModule ,NgSelectModule ,MatDatepickerModule , MatFormFieldModule ,MatNativeDateModule ,MatInputModule ,MatSlideToggleModule],
+  imports: [CommonModule, FormsModule ,ReactiveFormsModule,CheckoutCartComponent ,CheckoutStepsComponent ,CartComponent ,EmptyCartComponent ,MapComponent ,MatStepperModule ,CarouselModule ,NgSelectModule ,MatDatepickerModule , MatFormFieldModule ,MatNativeDateModule ,MatInputModule ,MatSlideToggleModule],
   templateUrl: './checkout-page.component.html',
   styleUrl: './checkout-page.component.scss'
 })
@@ -138,7 +140,7 @@ export class CheckoutPageComponent implements OnInit {
       })
     })
 
-    this.giftBoxs();
+    this.giftBoxs(); 
     this.giftCards();
    
     this.cart.getRefreshGift().subscribe((res:any)=>{
@@ -235,16 +237,17 @@ export class CheckoutPageComponent implements OnInit {
     })
 
 
-    // this.order_service.getdeleteRefresh().subscribe((res:any)=>{
+    this.order_service.getdeleteRefresh().subscribe((res:any)=>{
      
-    //   console.log("getRefreshOrderStepgetRefreshOrderStepgetRefreshOrderStepgetRefreshOrderStep",res , this.counter )
-    //   if(res.length!=0 && this.counter!=0){
-    //     this.show=true
-    //   }
-    //   else if(res.length==0 && this.counter!=0){
-    //     this.show=false
-    //   }
-    // })
+      console.log("getRefreshOrderStepgetRefreshOrderStepgetRefreshOrderStepgetRefreshOrderStep",res )
+      if(res=='delete'){
+        this.show=false
+        this.router.navigate(['/cart'])
+      }
+      else  {
+        this.show=true
+      }
+    })
   }
   
   

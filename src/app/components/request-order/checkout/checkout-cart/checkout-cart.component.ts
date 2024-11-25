@@ -173,12 +173,12 @@ export class CheckoutCartComponent implements OnInit {
     this.cart.cartShow(this.session_id).pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
     
       if(items.length!=0){
-        // this.service.setdeleteRefresh(items)
+        this.service.setdeleteRefresh(null)
         console.log("items ++ ",items)
         // if(deleted==false) {
         //   this.slide.emit(items?.shipment_type);
         // }else {
-        //   this.slide.emit({type:items?.shipment_type ,delete:true});
+          this.slide.emit({type:items?.shipment_type ,delete:true});
         // }
         
         this.cart_items=items['cart_items']
@@ -200,7 +200,7 @@ export class CheckoutCartComponent implements OnInit {
      else if(items.length==0){
        this.cart_items=[]
       //  this.service.setdeleteRefresh(items)
-       console.log(" no items",items)
+      // console.log(" no items",items)
      }
       this.total_price=this.subtotal_price + this.shipping_fee + this.discount;
 
@@ -306,11 +306,11 @@ export class CheckoutCartComponent implements OnInit {
     this.cart.cartDelete(id).subscribe((res:any)=>{
       console.log("deleteItem",res)
       this.subtotal_price=0
-      this.getCartItems( );
-      // if(del==1) {
-      //  this.service.setdeleteRefresh(true)
+      this.getCartItems();
+      if(res.message=='cart item deleted successfully and whole cart deleted as there is no any item left') {
+        this.service.setdeleteRefresh('delete')
       //   //  this.deleteCart.emit(true)
-      // }
+      }
     //  console.log("cart_itemscart_itemscart_itemscart_items",this.cart_items.length )
     },(err:any)=>{
 

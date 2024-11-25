@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { map, timer } from 'rxjs';
+ 
 import { ActivatedRoute, Router, RouterModule  } from '@angular/router';
  
 import { ToastrService } from 'ngx-toastr';
@@ -29,6 +29,7 @@ export class CartComponent implements OnInit {
   public quantity:number=0
   public route_id:any;
   public cart_type:any; 
+ 
   constructor(private cart:CartService , private router:Router ,private route :ActivatedRoute, private service:OrdersService , private toastr:ToastrService){
     const urlTree = this.router.parseUrl(this.router.url);
     const segmentGroup = urlTree.root.children['primary'];  
@@ -48,8 +49,9 @@ export class CartComponent implements OnInit {
 
   ngOnInit(): void {
    this.getCartItems();
-  }
- 
+ }
+  
+  
   cartMenuToggle(status:any) {
     this.hide=status
     this.cartEvent.emit(status);
@@ -62,7 +64,7 @@ export class CartComponent implements OnInit {
   goCheckout(){
     this.hide==true
     this.cartMenuToggle(false) ; 
-   
+    this.service.setdeleteRefresh(null)
     if(this.route_id!='checkout'){
       console.log('wwww22')
       if(this.cart_type=="ready_made") {
@@ -76,10 +78,12 @@ export class CartComponent implements OnInit {
   }
 
   getCartItems(){
+   
     this.cart.cartShow(this.session_id).subscribe((res:any) => { //.pipe(map((res:any)=>res['data']))
       if(res?.data.length!=0){
           this.cart_type=res?.data?.shipment_type ;
           this.cart_items=res['data']['cart_items']
+          console.log("cart_itemscart_itemscart_items",this.cart_items)
           this.cart_items.forEach((cart:any) => {
           this.quantity=cart?.quantity
           // this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity))  ; 
@@ -98,6 +102,7 @@ export class CartComponent implements OnInit {
       }
       else {
         this.cart_items=[]
+        console.log("enteredd22")
       }
 
       if(this.code){
