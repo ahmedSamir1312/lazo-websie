@@ -461,7 +461,7 @@ export class CheckoutPageComponent implements OnInit {
     
    
     
-    if((localStorage.getItem('token'))) {
+    // if((localStorage.getItem('token'))) {
       if(Object.keys(event).length == 0) {  //coming from side cart
     //  if((stepper.selectedIndex == 0)&& (!this.instant_show) && (!this.is_ready_made)) {  
         if(event=='ready_made' && !this.is_ready_made) { // in case user remove the type query param
@@ -554,26 +554,29 @@ export class CheckoutPageComponent implements OnInit {
           //console.log("eventeventeventevent2222222222",event)
         }
       }
-    }
-    else {
+    // }
+    // else {
+   if(!(localStorage.getItem('token'))) {
      let initialState:any ;
      if( this.instant_show==true) {
       initialState = {
         data: this.soft_service_id,
+      
       };
      }
      else if (this.is_ready_made==true) {
       initialState = {
         data:'packaged',
+    
       };
      }
      else {
       initialState = {
         data:'unpackaged',
+      
       };
      }
-      
-      this.modalRef = this.modalService.show(UnauthWishlistComponent , { initialState, class: 'modal-md modal-dialog-centered'});
+      this.modalRef = this.modalService.show(UnauthWishlistComponent , { initialState , backdrop:'static', keyboard : false ,class: 'modal-md modal-dialog-centered'});
     }
   }
 }
