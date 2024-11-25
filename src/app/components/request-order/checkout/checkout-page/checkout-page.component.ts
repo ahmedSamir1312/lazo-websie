@@ -445,7 +445,6 @@ export class CheckoutPageComponent implements OnInit {
   get f():any {return this.form.controls}
  
 
-
   slideStepper(event:any,stepper:MatStepper) {
     this.form.patchValue({
       promocode:event!=true ? event :null,

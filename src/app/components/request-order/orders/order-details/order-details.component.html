@@ -211,20 +211,20 @@
                         <h4 class="d-inline"> Time </h4>  
                         <span class="text-secondary mx-1"> {{order?.delivery_time}} </span> <!-- mx-1-->
                     </li> 
-                    @if(order?.status_id=='10' || order?.status_id=='11' ) { 
-    
+                    
+                    @if(order?.cancelled_by) { 
                     <li class="col-xl-2 col-md-6 col-12"> 
                         <img src="assets/orders/cancelled_by.svg" class="mb-1">    
                         <h4 class="d-inline">Cancelled By </h4>
                         <span class="text-secondary mx-1"> {{order?.cancelled_by}}</span> 
                     </li>
-    
-                    <li class="col-xl-5 col-md-6 col-12"> 
+                    } 
+                    <!-- <li class="col-xl-5 col-md-6 col-12"> 
                         <img src="assets/orders/cancelled_by.svg"  class="mb-1">       
                         <h4 class="d-inline"> Reason for Cancelation </h4>
                         <span class="text-secondary mx-1"> {{order?.cancellation_reason}}</span> 
-                    </li>
-                    }
+                    </li> -->
+  
                 </ul>
             </div>
         </div>

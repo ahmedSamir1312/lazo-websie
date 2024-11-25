@@ -208,6 +208,9 @@ export class CartComponent implements OnInit {
     this.cart.cartDelete(cart_item_id).subscribe((res:any)=>{
       this.subtotal_price=0
       this.getCartItems(); 
+      if((res?.items_count==0)) {
+       sessionStorage.removeItem('promo_code')
+      }
       this.cart.setRefreshSelectedList({list:{} , in_cart:false  , id:id , quantity:0})
     },(err:any)=>{
 

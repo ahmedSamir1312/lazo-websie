@@ -309,7 +309,7 @@ export class CheckoutCartComponent implements OnInit {
       this.getCartItems();
       if((res?.items_count==0)) {
         this.service.setdeleteRefresh('delete')
-      //   //  this.deleteCart.emit(true)
+        sessionStorage.removeItem('promo_code')
       }
     //  console.log("cart_itemscart_itemscart_itemscart_items",this.cart_items.length )
     },(err:any)=>{

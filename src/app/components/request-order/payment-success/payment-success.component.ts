@@ -56,7 +56,7 @@ export class PaymentSuccessComponent implements OnInit{
         sessionStorage.removeItem("soft_list_names")
         sessionStorage.removeItem("soft_list_ids")
         sessionStorage.removeItem("soft_list_prices")
-        sessionStorage.removeItem('promo_code')
+        
         break ;
       }
     }

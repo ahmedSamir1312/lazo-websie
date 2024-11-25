@@ -7,7 +7,7 @@
     </div>
     <form class="mt-3" [formGroup]="form"> <!--(ngSubmit)="submit()"-->
         <div class="form-group col-md-12 mt-4 mb-3">
-            <input type="text" class="form-control" placeholder="Phone Number" formControlName='phone' (change)="getPhoneNumber($event)" (keyup)="updatePhoneNumber()" [ngClass]="{'is-invalid':submitted && f.phone.errors}">  
+            <input type="text" autocomplete="off" class="form-control" placeholder="Phone Number" formControlName='phone' (change)="getPhoneNumber($event)" (keyup)="updatePhoneNumber()" [ngClass]="{'is-invalid':submitted && f.phone.errors}">  
             @if(submitted && f.phone.errors) { 
                 <div class="errors">
                     @if(f.phone.errors.required) { 
