@@ -1,0 +1,98 @@
+<form [formGroup]="form"> 
+    <div class="order_details p-3">  
+        <div class="row">  
+            <h2 class="fw-bold mx-2"> Recipient Info</h2>
+            <div class="form-floating col-12 mb-3">
+                <input autocomplete="off" type="text" class="form-control" id="reciever_name" placeholder="Receiver Name" formControlName="receiver_name">
+                <label for="reciever_name"> Receiver Name</label>
+
+                @if( f?.receiver_name?.errors?.required) { 
+                    <div class="errors">
+                    <p class="text-danger mt-2"> *This field is required</p>
+                    </div>
+                }
+            </div>
+
+            <div class="form-floating col-12 mb-3">
+                <input autocomplete="off" type="number" [min]="0" class="form-control" id="reciever_phone" placeholder="Recipient Phone" formControlName="receiver_phone_number">
+                <label for="reciever_phone"> Recipient Phone</label>
+
+                @if( f?.receiver_phone_number?.errors) { 
+                    <div class="errors">
+                        @if(f?.receiver_phone_number?.errors?.required) { 
+                        <p class="text-danger mt-2"> *This field is required</p>
+                        }
+                        @else if(f?.receiver_phone_number?.errors?.pattern) { 
+                        <p class="text-danger mt-2"> *This field must be 9 number and start with 5 </p>
+                        }
+                    </div>
+                }
+            </div>
+
+
+            <h2 class="fw-bold mx-2">Delivery info</h2>
+                
+            <div class="col-12">   
+                <mat-form-field>
+                    <mat-label>Date</mat-label> 
+                    <input matInput [matDatepicker]="soft_picker" formControlName="delivery_date">
+                    <mat-datepicker-toggle matIconSuffix [for]="soft_picker"></mat-datepicker-toggle>
+                    <mat-datepicker #soft_picker></mat-datepicker>
+                </mat-form-field>
+
+                @if( f?.delivery_date?.errors?.required) { 
+                    <div class="errors custom_error" >
+                    <p class="text-danger mt-2"> *This field is required</p>
+                    </div>
+                }
+            </div>
+
+            <div class="col-12 mt-2">  
+                
+                <div class="form-group text-end mt-4" (click)="show_time_range=!show_time_range">
+                    <input type="text" class="form-control" id="delivery_time" placeholder="From" readonly [value]="form.value.delivery_time">
+                    <img src="assets/icons/time_circle.svg">   
+                </div>
+            
+                <div class="time_range mb-4" [ngClass]="{'hide':!show_time_range , 'show':show_time_range}"> 
+                    <div class="radio">
+                        <label for="item1">  
+                            <input type="radio" class="input-radio" id="item1" value="9:00 AM to 3:00 PM" name="delivery_time" formControlName="delivery_time" (change)="show_time_range=false">
+                            <span class="span_radio item_name"> 9:00 AM to 3:00 PM</span> 
+                        </label>
+                    </div> 
+                    <div class="radio">
+                        <label for="item2">  
+                            <input type="radio" class="input-radio" id="item2" value="3:00 PM to 12:00 AM" name="delivery_time" formControlName="delivery_time" (change)="show_time_range=false">
+                            <span class="span_radio item_name"> 3:00 PM to 12:00 AM</span> 
+                        </label>
+                    </div>
+                </div>
+                
+                @if( f?.delivery_time?.errors?.required) { 
+                    <div class="errors custom_error">
+                    <p class="text-danger mt-2"> *This field is required</p>
+                    </div>
+                }
+            
+            </div>
+
+            <h2 class="fw-bold mx-2">Add your message</h2>
+
+            <div class="form-floating col-12 mb-3">
+                <input autocomplete="off" type="text" class="form-control" id="soft_card_from" placeholder="From: (optional)" formControlName="card_from">
+                <label for="soft_card_from"> From: (optional)</label>
+            </div>
+
+            <div class="form-floating col-12 mb-3">
+                <input autocomplete="off" type="text" class="form-control" id="soft_card_to" placeholder="To: (optional)" formControlName="card_to">
+                <label for="soft_card_to"> To: (optional)</label>
+            </div>
+
+            <div class="form-floating col-12 mb-3">
+                <textarea rows="6" class="form-control" id="soft_card_message" placeholder="Type your message and express your feeling" formControlName="card_message" autocomplete="off"></textarea>
+                <label for="soft_card_message"> Message </label>
+            </div>
+        </div>
+    </div>
+</form>

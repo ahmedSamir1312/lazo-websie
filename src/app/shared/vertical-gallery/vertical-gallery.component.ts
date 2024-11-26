@@ -254,10 +254,11 @@ export class VerticalGalleryComponent  implements OnInit{
       }
     })
   }
- 
+  
   softServiceInstantOrder(){
     if((localStorage.getItem('token'))) {
-      this.router.navigate(['/checkout'], {queryParams: { 'id': this.id}})
+       this.router.navigate(['/checkout'], {queryParams: { 'id': this.id}})
+      // this.router.navigate(['/instant'], {queryParams: { 'id': this.id}})
     }
     else {
       const initialState = {

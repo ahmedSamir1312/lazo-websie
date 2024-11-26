@@ -1,0 +1,379 @@
+ 
+import { CommonModule } from '@angular/common';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+import { map } from 'rxjs';
+import { CartService } from '../../../../services/cart.service';
+import { OrdersService } from '../../../../services/orders.service';
+ 
+@Component({
+  selector: 'refactor-checkout-cart',
+  standalone: true,
+  imports: [CommonModule ,RouterModule, FormsModule ,ReactiveFormsModule],
+  templateUrl: './refactor-checkout-cart.component.html',
+  styleUrl: './refactor-checkout-cart.component.scss',
+ 
+})
+export class RefactorCheckoutCartComponent implements OnInit {
+  hide:boolean=true ;
+  submitted:boolean=false;
+ @Output()slide = new EventEmitter<any>();
+  @Output()deleteCart = new EventEmitter<any>();
+  @Input() data:any;
+  public code:any='';
+  cart_items:any=[];
+  session_id:any=null;
+  codeError:boolean=false;
+  public subtotal_price:number=0;
+  public total_price:number=0;
+  public shipping_fee:number=0 ;
+  public discount:any=0;
+  gift_item:any={};
+  card_item:any={};
+  public gift_price:number=0;
+  public card_price:number=0;
+ 
+  item_price:number=0;
+  cart_type:any ;
+  is_instant_order:boolean=false ;
+  public refactor_type:any = this.route.snapshot.params['type'];
+  constructor(private cart:CartService , private service:OrdersService  ,private toastr: ToastrService ,private router:Router , private route:ActivatedRoute){
+    
+    // this.route.queryParams.subscribe(params => {
+     // console.log("params",params['id'])
+      //  if(params['id']) {
+      //   this.is_instant_order=true
+      //  }else {
+      //   this.is_instant_order=false
+      //  }
+
+      //  if(params['type']) {
+      //   this.cart_type='ready_made'
+      //  }else {
+      //   this.cart_type='unready_made'
+      //  }
+   // });
+
+    if(localStorage.getItem('session_id')){
+      this.session_id=localStorage.getItem('session_id')
+    }
+
+    if(sessionStorage.getItem('gift')) {
+      this.gift_item=JSON.parse(sessionStorage.getItem('gift') || '{}');
+      this.gift_price=this.gift_item?.price || 0;
+    }
+
+    if(sessionStorage.getItem('card')) {
+      this.card_item=JSON.parse(sessionStorage.getItem('card') || '{}');
+      this.card_price=this.card_item?.price || 0;
+    }
+ 
+    this.cart.getRefreshGift().subscribe((res:any)=>{
+   
+      if(res.is_deleted==false) {
+        Object.entries(res).forEach((item:any)=>{
+          switch(item[0]){
+            case 'gift' : {
+              this.gift_item=item[1];
+              this.gift_price=Number(this.gift_item?.price) || 0;
+               
+              break ;
+            };
+            case 'card' : {
+              this.card_item=item[1];
+              this.card_price=Number(this.card_item?.price) ||0 ;
+              break ;
+             };
+           }
+        })
+      }
+      else {
+        Object.entries(res).forEach((item:any)=>{
+          switch(item[0]){
+            case 'gift' : {
+              if(!this.isEmptyObject(item[1])) {
+                this.gift_item={}
+                this.gift_price=  0;
+              }
+              break ;
+            };
+            case 'card' : {
+              if(!this.isEmptyObject(item[1])) {
+                this.card_item={}
+                this.card_price=  0;
+              }
+              break ;
+             };
+           }
+        })
+      }
+    })
+    
+    this.service.getRefreshDiscount().subscribe((res:any)=>{
+      // console.log("getRefreshDiscount",res)
+      this.total_price=0
+      if(Object.keys(res).length!=0 && res?.page=='checkout') {
+        this.cart_items=res.cart_items ;
+        this.subtotal_price=res.subtotal_price;   
+        this.total_price=res.total_price;
+        this.shipping_fee=res.shipping_fee;
+        this.discount=res.discount;
+      }
+    })
+ 
+    /////////refactor/////////
+    switch(this.refactor_type) {
+      case 'ready_made' :{
+        this.cart_type='ready_made';
+        this.is_instant_order=false
+        break; 
+      }  
+      case 'unready_made' :{
+        this.cart_type='unready_made';
+        this.is_instant_order=false
+        break; 
+      }  
+      case 'instant' :{
+        this.cart_type=''
+        this.is_instant_order=true
+        break; 
+      }  
+    } 
+   
+    /////////refactor/////////
+  }
+  public service_lists_names:any
+  ngOnInit(): void {
+    
+    //this.data?.type!='soft'
+      if(!this.is_instant_order) { // hard order divided into read_made or collective
+        this.getCartItems();
+        if(this.cart_type=='ready_made') {
+          this.gift_price=0; 
+          this.card_price=0;
+        }
+      }
+      else { // soft order 
+        this.item_price=0;
+        this.gift_price=0; 
+        this.card_price=0;
+       
+        let selected_names:any=sessionStorage.getItem("soft_list_names")
+        let names:any =(JSON.parse(selected_names))
+        if(names && names.length!=0) {
+          this.service_lists_names=names
+        }
+        
+        let selected_prices:any =sessionStorage.getItem("soft_list_prices")
+        let prices:any=(JSON.parse(selected_prices))
+        if(prices && prices.length!=0) {
+         for(let i=0 ; i<prices.length ;i++) {
+          this.item_price = this.item_price+(+prices[i])  
+         }
+        }   
+    
+        this.subtotal_price=Number(+this.data?.detail?.price_after_discount) + Number(+this.item_price);
+        // if(this.subtotal_price>500){  // because there is no shipping fee for soft service
+        //   this.shipping_fee=0 ;
+        // }else {
+        //   this.shipping_fee=30 ;
+        // }
+        this.shipping_fee=0 ; 
+        this.total_price=this.subtotal_price + this.shipping_fee- this.discount;
+      
+      } 
+   
+   
+  }
+  ngAfterViewInit(){
+ 
+  }
+  
+  getCartItems(){
+    this.total_price=0;
+    this.cart.cartShow(this.session_id).pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
+    
+      if(items.length!=0){
+        this.service.setdeleteRefresh(null)
+        console.log("items ++ ",items)
+        // if(deleted==false) {
+        //   this.slide.emit(items?.shipment_type);
+        // }else {
+          this.slide.emit({type:items?.shipment_type ,delete:true});
+        // }
+        
+        this.cart_items=items['cart_items']
+        this.cart_items.forEach((cart:any) => {
+        // this.counter++ ;
+        // this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity)); 
+        this.subtotal_price += (Number(cart?.cart_item_total_after_discount)* Number(cart?.quantity));
+        this.subtotal_price=Number((this.subtotal_price).toFixed(2))
+        if(this.subtotal_price>500){
+          this.shipping_fee=0 ;
+        }else {
+          this.shipping_fee=30 ;
+        }
+      });
+     }
+     else if(items.length==0){
+       this.cart_items=[]
+      //  this.service.setdeleteRefresh(items)
+      // console.log(" no items",items)
+     }
+      this.total_price=this.subtotal_price + this.shipping_fee - this.discount;
+
+      if(sessionStorage.getItem('promo_code')){
+        this.code=sessionStorage.getItem('promo_code') 
+        this.checkPromoCode()
+      }
+     },(err:any)=>{ 
+      this.cart_items=[]
+      console.log(" no items" )
+      localStorage.removeItem('session_id')
+      this.toastr.error(err.error.errors[0],'Error')
+     }) 
+
+    
+  }
+
+  editItem(item_id:any,cart_item_id:any ,quantity:any ,type:any) {
+    this.router.navigate([`/${type}`,item_id],{queryParams: {quantity:quantity}})  
+    this.router.routeReuseStrategy.shouldReuseRoute = function () {
+      return false;
+    };
+  }
+
+  updateItem(item_id:any ,item_quantity:any,btn_type:any) {
+    this.subtotal_price=0;
+    item_quantity = +item_quantity
+       
+     if(btn_type == false && item_quantity>1)
+     {
+      item_quantity--
+     }
+     if(btn_type == true)
+     {
+      item_quantity++
+     }
+
+     let form:any = {
+      cart_item_id:item_id,
+      quantity:item_quantity,
+      //session_id:this.session_id||null
+     }
+
+     this.cart.cartUpdate(form).subscribe((res:any)=>{
+      this.cart_items=res?.data['cart_items'];
+      if (res?.status) {
+        this.cart_items.forEach((cart:any) => {
+          this.slide.emit(res?.data?.shipment_type);
+          // this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity));
+          this.subtotal_price += (Number(cart?.cart_item_total_after_discount)* Number(cart?.quantity));
+          this.subtotal_price=Number((this.subtotal_price).toFixed(2)) 
+          if(this.subtotal_price>500){
+            this.shipping_fee=0 ;
+          }else {
+            this.shipping_fee=30 ;
+          }
+          this.total_price=this.subtotal_price + this.shipping_fee - this.discount ;
+        });
+     
+      }
+     })
+  }
+ 
+  goNextStep(){
+   if(!this.isEmptyObject(this.gift_item) && (this.data?.type!='soft') && this.cart_type!='ready_made'){
+    this.toastr.error('You have to choose gift box','Error')
+   }
+   else {
+     if(this.code && this.submitted && !this.codeError) {
+     this.slide.emit(this.code);
+     //console.log("else if")
+    }else {
+      this.slide.emit(true);
+    }
+   } 
+   
+  }
+ 
+ 
+  deleteItem(type:any) {
+    switch(type){
+      case 'gift' : {
+        this.gift_item={};
+        this.gift_price=0;
+        this.cart.setRefreshGift({is_deleted:true,gift:this.gift_item,card:this.card_item})
+        sessionStorage.removeItem('gift')
+       break ;
+      };
+      case 'card' : {
+        this.card_item={};
+        this.card_price=0;
+        this.cart.setRefreshGift({is_deleted:true,gift:this.gift_item,card:this.card_item})
+        sessionStorage.removeItem('card')
+        break ;
+       };
+     }
+    
+  }
+ 
+  deleteCartItem(id:any){
+
+    // let del=this.cart_items.length
+    this.cart.cartDelete(id).subscribe((res:any)=>{
+      console.log("deleteItem",res)
+      this.subtotal_price=0
+      this.getCartItems();
+      if((res?.items_count==0)) {
+        this.service.setdeleteRefresh('delete')
+        sessionStorage.removeItem('promo_code')
+      }
+    //  console.log("cart_itemscart_itemscart_itemscart_items",this.cart_items.length )
+    },(err:any)=>{
+
+    })
+  }
+  
+  isEmptyObject(obj:any) {
+    return (obj && (Object.keys(obj).length!= 0));
+  }
+
+  getPromoCode(event:any){
+    this.code=event.target.value
+    if(!this.code){
+      this.codeError=false;
+      this.discount=0 ;
+      this.total_price=this.subtotal_price + this.shipping_fee - this.discount ;
+      sessionStorage.removeItem('promo_code')
+    }
+  }
+ 
+  checkPromoCode(){
+    this.submitted=true;
+    this.discount=0;
+    if(this.code) {
+      this.service.promoCode(this.code).subscribe((res:any)=>{
+        this.codeError=false;
+        this.code=res?.data?.code;
+        sessionStorage.setItem('promo_code',this.code)
+        if(res?.data?.type=="percent") {
+          this.discount=(this.subtotal_price*(res?.data?.value))/100 ;
+          this.discount=Number((this.discount).toFixed(2)) 
+        }
+        else {
+          this.discount=res?.data?.value;
+        }
+        this.total_price=this.subtotal_price + this.shipping_fee- this.discount ;
+      
+      },(err:any)=>{
+        this.codeError=true;
+        this.toastr.error(err?.error?.errors[0],'Error')
+      })
+    }
+  }
+}
+
+ 

@@ -8,7 +8,10 @@ import { OrderDetailsComponent } from './orders/order-details/order-details.comp
 import { OrderTabsComponent } from './orders/order-tabs/order-tabs.component';
 import { PaymentSuccessComponent } from './payment-success/payment-success.component';
 import { EmptyCartComponent } from './empty-cart/empty-cart.component';
-import { CartComponent } from './cart/cart.component';
+ 
+ 
+import { RefactorCheckoutComponent } from './refactor/refactor-checkout/refactor-checkout.component';
+ 
  
 
 const routes: Routes = [
@@ -16,7 +19,12 @@ const routes: Routes = [
   { path:':name/:type/:id', component: OrderDetailsComponent  ,  canActivate: [authGuard]} ,
   { path:'checkout', component: CheckoutPageComponent } ,
   { path:'payment', component: PaymentSuccessComponent ,  canActivate: [authGuard]},
-  {path:'cart',component:EmptyCartComponent} 
+  {path:'cart',component:EmptyCartComponent},
+
+
+  //refactor
+  {path:':type',component:RefactorCheckoutComponent},
+   
 ];
  
 @NgModule({
