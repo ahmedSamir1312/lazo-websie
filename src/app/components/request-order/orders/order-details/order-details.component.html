@@ -292,7 +292,7 @@
                                     </div>
 
                                     <div class="col-md-5 col-12 align-self-center price"> 
-                                       <h4 class="text-danger mb-0 fw-bold">SAR {{item?.lists_total_price!=null ? ( (item?.lists_total_price+item?.price)*(item.quantity)) : ((item?.price)*(item.quantity))}}</h4>
+                                       <h4 class="text-danger mb-0 fw-bold">SAR {{(item?.lists_total_price!=null ? ( (item?.lists_total_price+item?.price)*(item.quantity)) : ((item?.price)*(item.quantity))).toFixed(2)}}</h4>
                                     </div>
 
                                     <div class="col-md-7 col-12 align-self-center sold_by"> 
@@ -335,7 +335,7 @@
                                     </div>
 
                                     <div class="col-md-5 col-12 align-self-center price"> 
-                                       <h4 class="text-danger mb-0 fw-bold">SAR {{item?.lists_total_price!=null ? ((item?.lists_total_price+item?.price)*(item?.quantity)) : ((item?.price)*(item?.quantity))}}</h4>
+                                       <h4 class="text-danger mb-0 fw-bold">SAR {{(item?.lists_total_price!=null ? ((item?.lists_total_price+item?.price)*(item?.quantity)) : ((item?.price)*(item?.quantity))).toFixed(2)}}</h4>
                                     </div>
 
                                     <div class="col-md-7 col-12 align-self-center sold_by"> 

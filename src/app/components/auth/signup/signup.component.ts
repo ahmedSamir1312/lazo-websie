@@ -187,6 +187,7 @@ export class SignupComponent implements OnInit {
   // }
 
   SendOtp() {
+    this.submitted=true;
     let send_form:any ={
       phone: this.form.value.phone,
       account_type:'client'

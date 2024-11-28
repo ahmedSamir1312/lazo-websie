@@ -367,6 +367,13 @@ export class CheckoutPageComponent implements OnInit {
 
       this.f['hard_cart']['controls']['lat_lng'].setValidators([Validators.required]);
       this.f['hard_cart']['controls']['lat_lng'].updateValueAndValidity();
+
+      this.f['hard_cart']['controls']['card_message'].setValidators([]);
+      this.f['hard_cart']['controls']['card_message'].updateValueAndValidity();
+
+    }else {
+      this.f['hard_cart']['controls']['card_message'].setValidators([Validators.required]);
+      this.f['hard_cart']['controls']['card_message'].updateValueAndValidity();
     }
   }
 
@@ -461,122 +468,121 @@ export class CheckoutPageComponent implements OnInit {
     
    
     
-  //   // if((localStorage.getItem('token'))) {
-  //     if(Object.keys(event).length == 0) {  //coming from side cart
-  //   //  if((stepper.selectedIndex == 0)&& (!this.instant_show) && (!this.is_ready_made)) {  
-  //       if(event=='ready_made' && !this.is_ready_made) { // in case user remove the type query param
-  //         this.router.navigate(['/checkout'], {queryParams: { 'type': 'packaged'}})
-  //         this.counter=1;
-  //         stepper.next();
-  //       } 
-  //       else if(event=='ready_made' && this.is_ready_made) { 
-  //         this.counter=1;
-  //         stepper.next();
-  //       }
-  //       else if (this.instant_show) {  
-  //         this.soft_submitted=true ;
-  //         if(this.f['soft_cart'].invalid){ return;}
-  //         let soft_form = {
-  //           ...this.form.value.soft_cart , 
-  //           ...this.service_lists_ids ,
-  //           payment_method:this.form.value.payment_method ,
-  //           promocode : this.form.value.promocode
-  //         }
-  //         localStorage.setItem('checkout_soft_form',JSON.stringify(soft_form))
-  //         this.order_service.instantOrder(soft_form).subscribe((res:any)=>{
-  //           // sessionStorage.removeItem("soft_list_names")
-  //           // sessionStorage.removeItem("soft_list_ids")
-  //           // sessionStorage.removeItem("soft_list_prices")
-  //           // sessionStorage.setItem('status','0')
-  //         // this.router.navigate(['/orders']);
-  //         window.location.href = res?.data?.payment_link;
-  //         },(err:any)=>{
-  //         this.toastr.error(err.error.errors[0],'Error')
-  //         })
-  //       }
-  //       else {
-  //         // if(this.is_ready_made) { this.counter++ }
-  //       this.counter++; 
-  //       if(this.counter!=1 && stepper?.selectedIndex==0) {
-  //         stepper.next();
-  //       }
+  
+      if(Object.keys(event).length == 0) {  //coming from side cart
+      
+        if(event=='ready_made' && !this.is_ready_made) { // in case user remove the type query param
+          this.router.navigate(['/checkout'], {queryParams: { 'type': 'packaged'}})
+          this.counter=1;
+          stepper.next();
+        } 
+        else if(event=='ready_made' && this.is_ready_made) { 
+          this.counter=1;
+          stepper.next();
+        }
+        else if (this.instant_show) {  
+          this.soft_submitted=true ;
+          if(this.f['soft_cart'].invalid){ return;}
+          let soft_form = {
+            ...this.form.value.soft_cart , 
+            ...this.service_lists_ids ,
+            payment_method:this.form.value.payment_method ,
+            promocode : this.form.value.promocode
+          }
+          localStorage.setItem('checkout_soft_form',JSON.stringify(soft_form))
+          this.order_service.instantOrder(soft_form).subscribe((res:any)=>{
+            // sessionStorage.removeItem("soft_list_names")
+            // sessionStorage.removeItem("soft_list_ids")
+            // sessionStorage.removeItem("soft_list_prices")
+            // sessionStorage.setItem('status','0')
+          // this.router.navigate(['/orders']);
+          window.location.href = res?.data?.payment_link;
+          },(err:any)=>{
+          this.toastr.error(err.error.errors[0],'Error')
+          })
+        }
+        else {
+          // if(this.is_ready_made) { this.counter++ }
+        this.counter++; 
+        if(this.counter!=1 && stepper?.selectedIndex==0) {
+          stepper.next();
+        }
         
-  //       else if( this.counter>=2 && stepper?.selectedIndex==1) {
-  //           //console.log("sadsdasasdsad")
-  //           this.submitted=true;
+        else if( this.counter>=2 && stepper?.selectedIndex==1) {
+            //console.log("sadsdasasdsad")
+            this.submitted=true;
           
-  //           if(this.f['hard_cart'].invalid){return;}
-  //           let hard_form = {
-  //             ...this.form.value.hard_cart , 
-  //             payment_method:this.form.value.payment_method ,
-  //             promocode : this.form.value.promocode
-  //           }
-  //           localStorage.setItem('checkout_hard_form',JSON.stringify(hard_form))
-  //           this.order_service.makeOrder(hard_form).subscribe((res:any)=>{
-  //             this.toastr.success(res?.message,'Success')
-  //             // sessionStorage.removeItem('gift')
-  //             // sessionStorage.removeItem('card')
-  //             // sessionStorage.removeItem('promo_code')
-  //             // sessionStorage.setItem('status','0')
-  //             // this.router.navigate(['/orders']);
-  //             window.location.href = res?.data?.payment_link;
+            if(this.f['hard_cart'].invalid){return;}
+            let hard_form = {
+              ...this.form.value.hard_cart , 
+              payment_method:this.form.value.payment_method ,
+              promocode : this.form.value.promocode
+            }
+            localStorage.setItem('checkout_hard_form',JSON.stringify(hard_form))
+            this.order_service.makeOrder(hard_form).subscribe((res:any)=>{
+              this.toastr.success(res?.message,'Success')
+              // sessionStorage.removeItem('gift')
+              // sessionStorage.removeItem('card')
+              // sessionStorage.removeItem('promo_code')
+              // sessionStorage.setItem('status','0')
+              // this.router.navigate(['/orders']);
+              window.location.href = res?.data?.payment_link;
             
-  //           },(err:any)=>{
-  //             this.toastr.error(err?.error?.errors[0],'Error')
-  //           })
+            },(err:any)=>{
+              this.toastr.error(err?.error?.errors[0],'Error')
+            })
           
-  //         }
+          }
           
-  //       }
-  //     }
-  //     else { //after delete checkout item 
-  //       console.log("eventeventeventevent",event)
-  //       if(event.type=='unready_made') {
-  //         this.counter=0
-  //         this.router.navigate([], {
-  //           queryParams: {
-  //             'id': null,
-  //             'type': null,
-  //           },
-  //           queryParamsHandling: 'merge'
-  //         })
-  //         //console.log("eventeventeventevent1111111111",event)
-  //       }
-  //       else if(event.type=='ready_made') {
-  //         stepper.selectedIndex=1
-  //         this.router.navigate([], {
-  //           queryParams: {
-  //             'id': null,
-  //             'type': 'packaged',
-  //           },
-  //           queryParamsHandling: 'merge'
-  //         })
-  //         //console.log("eventeventeventevent2222222222",event)
-  //       }
-  //     }
-  //   // }
-  //   // else {
-  //  if(!(localStorage.getItem('token'))) {
-  //    let initialState:any ;
-  //    if( this.instant_show==true) {
-  //     initialState = {
-  //       data: this.soft_service_id,
+        }
+      }
+      else { //after delete checkout item 
+        console.log("eventeventeventevent",event)
+        if(event.type=='unready_made') {
+          this.counter=0
+          this.router.navigate([], {
+            queryParams: {
+              'id': null,
+              'type': null,
+            },
+            queryParamsHandling: 'merge'
+          })
+          //console.log("eventeventeventevent1111111111",event)
+        }
+        else if(event.type=='ready_made') {
+          stepper.selectedIndex=1
+          this.router.navigate([], {
+            queryParams: {
+              'id': null,
+              'type': 'packaged',
+            },
+            queryParamsHandling: 'merge'
+          })
+          //console.log("eventeventeventevent2222222222",event)
+        }
+      }
+   
+   if(!(localStorage.getItem('token'))) {
+     let initialState:any ;
+     if( this.instant_show==true) {
+      initialState = {
+        data: this.soft_service_id,
       
-  //     };
-  //    }
-  //    else if (this.is_ready_made==true) {
-  //     initialState = {
-  //       data:'packaged',
+      };
+     }
+     else if (this.is_ready_made==true) {
+      initialState = {
+        data:'packaged',
     
-  //     };
-  //    }
-  //    else {
-  //     initialState = {
-  //       data:'unpackaged',
+      };
+     }
+     else {
+      initialState = {
+        data:'unpackaged',
       
-  //     };
-  //    }
-  //     this.modalRef = this.modalService.show(UnauthWishlistComponent , { initialState , backdrop:'static', keyboard : false ,class: 'modal-md modal-dialog-centered'});
-  //   }
+      };
+     }
+      this.modalRef = this.modalService.show(UnauthWishlistComponent , { initialState , backdrop:'static', keyboard : false ,class: 'modal-md modal-dialog-centered'});
+    }
   }
 }

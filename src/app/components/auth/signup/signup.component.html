@@ -29,15 +29,15 @@
                 </div>
             }
         </div>
-
+ 
         <div class="form-group col-md-12 mt-4 mb-3">
             <input type="text" class="form-control" placeholder="Phone Number" formControlName='phone' (change)="getPhoneNumber($event)" (keyup)="updatePhoneNumber()" [ngClass]="{'is-invalid':submitted && f.phone.errors}">
-            @if(submitted && f.phone.errors) { 
+            @if(submitted && f.phone?.errors) { 
                 <div class="errors">
                     @if(f.phone.errors.required) { 
                       <p class="text-danger mt-2"> *This field is required</p>
                     }
-                    @else if(f.phone.errors.pattern) { 
+                    @else if(f?.phone.errors?.pattern) { 
                         <p class="text-danger mt-2"> *This field must be 9 number and start with 5 </p>
                     }
                 </div>

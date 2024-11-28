@@ -172,7 +172,7 @@ export class VerticalGalleryComponent  implements OnInit{
           localStorage.setItem("session_id",res?.data?.session_id) 
         }
 
-        this.toastr.success(res?.message ,'Success');
+        //this.toastr.success(res?.message ,'Success');
 
         res?.data?.cart_items.forEach((item:any) => { 
           switch(this.type) {
@@ -211,7 +211,7 @@ export class VerticalGalleryComponent  implements OnInit{
       if(res?.data?.session_id){
           localStorage.setItem("session_id",res?.data?.session_id) 
       }
-        this.toastr.success(res?.message ,'Success');
+      //  this.toastr.success(res?.message ,'Success');
       }
       else {
         this.toastr.error(res?.errors[0],'Error');
@@ -224,7 +224,7 @@ export class VerticalGalleryComponent  implements OnInit{
   addToWishList() {
     this.cart.addToWishList(this.type,this.id).subscribe((res:any)=>{
       if(res?.status) {
-        this.toastr.success(res?.message ,'Success');
+      //  this.toastr.success(res?.message ,'Success');
          switch (this.type) {
           case 'product' : {
             this.service.productDetails(this.id).subscribe((res:any)=>{

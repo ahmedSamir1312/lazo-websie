@@ -9,7 +9,7 @@ import { CancelOrderComponent } from '../../../../shared/cancel-order/cancel-ord
 @Component({
   selector: 'app-order-details',
   standalone: true,
-  imports: [CommonModule,RouterModule,ModalModule,RateOrderProductsComponent,CancelOrderComponent],
+  imports: [CommonModule,RouterModule,ModalModule],
   templateUrl: './order-details.component.html',
   styleUrl: './order-details.component.scss'
 })

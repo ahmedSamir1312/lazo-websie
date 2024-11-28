@@ -113,7 +113,12 @@ export class CartComponent implements OnInit {
         this.cart_items=[]
         localStorage.removeItem('session_id')
         if(err?.error?.errors) {
-          this.toastr.error(err?.error?.errors[0],'Error')
+          if(!(localStorage.getItem('access_token'))&& !(localStorage.getItem('session_id'))) {
+            return;
+          }else {
+            this.toastr.error(err?.error?.errors[0],'Error')
+          }
+         
         }
         
      })
