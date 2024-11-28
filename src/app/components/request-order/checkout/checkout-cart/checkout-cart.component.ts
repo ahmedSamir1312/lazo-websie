@@ -3,11 +3,10 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import { map } from 'rxjs';
 import { CartService } from '../../../../services/cart.service';
 import { OrdersService } from '../../../../services/orders.service';
+import { map } from 'rxjs';
  
-
 @Component({
   selector: 'checkout-cart',
   standalone: true,
@@ -15,6 +14,7 @@ import { OrdersService } from '../../../../services/orders.service';
   templateUrl: './checkout-cart.component.html',
   styleUrl: './checkout-cart.component.scss'
 })
+
 export class CheckoutCartComponent implements OnInit {
   hide:boolean=true ;
   submitted:boolean=false;
@@ -35,8 +35,11 @@ export class CheckoutCartComponent implements OnInit {
   @Input('data') data:any;
   item_price:number=0;
   cart_type:any ;
-  is_instant_order:boolean=false ;
+  is_instant_order:boolean=false;
+  public service_lists_names:any;
+
   constructor(private cart:CartService , private service:OrdersService  ,private toastr: ToastrService ,private router:Router , private route:ActivatedRoute){
+   
     this.route.queryParams.subscribe(params => {
      // console.log("params",params['id'])
        if(params['id']) {
@@ -118,54 +121,50 @@ export class CheckoutCartComponent implements OnInit {
         this.discount=res.discount;
       }
     })
-    console.log("loaded")
-    
+ 
   }
-  public service_lists_names:any
+ 
   ngOnInit(): void {
-    
     //this.data?.type!='soft'
-      if(!this.is_instant_order) { // hard order divided into read_made or collective
-        this.getCartItems();
-        if(this.cart_type=='ready_made') {
-          this.gift_price=0; 
-          this.card_price=0;
-        }
-      }
-      else { // soft order 
-        this.item_price=0;
+    if(!this.is_instant_order) { // hard order divided into read_made or collective
+      this.getCartItems();
+      if(this.cart_type=='ready_made') {
         this.gift_price=0; 
         this.card_price=0;
-       
-        let selected_names:any=sessionStorage.getItem("soft_list_names")
-        let names:any =(JSON.parse(selected_names))
-        if(names && names.length!=0) {
-          this.service_lists_names=names
-        }
-        
-        let selected_prices:any =sessionStorage.getItem("soft_list_prices")
-        let prices:any=(JSON.parse(selected_prices))
-        if(prices && prices.length!=0) {
-         for(let i=0 ; i<prices.length ;i++) {
-          this.item_price = this.item_price+(+prices[i])  
-         }
-        }   
-    
-        this.subtotal_price=Number(+this.data?.detail?.price_after_discount) + Number(+this.item_price);
-        // if(this.subtotal_price>500){  // because there is no shipping fee for soft service
-        //   this.shipping_fee=0 ;
-        // }else {
-        //   this.shipping_fee=30 ;
-        // }
-        this.shipping_fee=0 ; 
-        this.total_price=this.subtotal_price + this.shipping_fee- this.discount;
+      }
+    }
+    else { // soft order 
+      this.item_price=0;
+      this.gift_price=0; 
+      this.card_price=0;
       
-      } 
-   
-   
+      let selected_names:any=sessionStorage.getItem("soft_list_names")
+      let names:any =(JSON.parse(selected_names))
+      if(names && names.length!=0) {
+        this.service_lists_names=names
+      }
+      
+      let selected_prices:any =sessionStorage.getItem("soft_list_prices")
+      let prices:any=(JSON.parse(selected_prices))
+      if(prices && prices.length!=0) {
+        for(let i=0 ; i<prices.length ;i++) {
+        this.item_price = this.item_price+(+prices[i])  
+        }
+      }   
+  
+      this.subtotal_price=Number(+this.data?.detail?.price_after_discount) + Number(+this.item_price);
+      // if(this.subtotal_price>500){  // because there is no shipping fee for soft service
+      //   this.shipping_fee=0 ;
+      // }else {
+      //   this.shipping_fee=30 ;
+      // }
+      this.shipping_fee=0 ; 
+      this.total_price=this.subtotal_price + this.shipping_fee- this.discount;
+    
+    } 
   }
+
   ngAfterViewInit(){
- 
   }
   
   getCartItems(){
@@ -214,8 +213,6 @@ export class CheckoutCartComponent implements OnInit {
       localStorage.removeItem('session_id')
       this.toastr.error(err.error.errors[0],'Error')
      }) 
-
-    
   }
 
   editItem(item_id:any,cart_item_id:any ,quantity:any ,type:any) {
