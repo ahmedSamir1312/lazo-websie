@@ -6,7 +6,7 @@
                 <input autocomplete="off" type="text" class="form-control" id="reciever_name" placeholder="Receiver Name" formControlName="receiver_name">
                 <label for="reciever_name"> Receiver Name</label>
 
-                @if( f?.receiver_name?.errors?.required) { 
+                @if(submitted && f?.receiver_name?.errors?.required) { 
                     <div class="errors">
                     <p class="text-danger mt-2"> *This field is required</p>
                     </div>
@@ -17,12 +17,12 @@
                 <input autocomplete="off" type="number" [min]="0" class="form-control" id="reciever_phone" placeholder="Recipient Phone" formControlName="receiver_phone_number">
                 <label for="reciever_phone"> Recipient Phone</label>
 
-                @if( f?.receiver_phone_number?.errors) { 
+                @if(submitted && f?.receiver_phone_number?.errors) { 
                     <div class="errors">
-                        @if(f?.receiver_phone_number?.errors?.required) { 
+                        @if(submitted && f?.receiver_phone_number?.errors?.required) { 
                         <p class="text-danger mt-2"> *This field is required</p>
                         }
-                        @else if(f?.receiver_phone_number?.errors?.pattern) { 
+                        @else if(submitted && f?.receiver_phone_number?.errors?.pattern) { 
                         <p class="text-danger mt-2"> *This field must be 9 number and start with 5 </p>
                         }
                     </div>
@@ -40,7 +40,7 @@
                     <mat-datepicker #soft_picker></mat-datepicker>
                 </mat-form-field>
 
-                @if( f?.delivery_date?.errors?.required) { 
+                @if(submitted && f?.delivery_date?.errors?.required) { 
                     <div class="errors custom_error" >
                     <p class="text-danger mt-2"> *This field is required</p>
                     </div>
@@ -69,7 +69,7 @@
                     </div>
                 </div>
                 
-                @if( f?.delivery_time?.errors?.required) { 
+                @if(submitted && f?.delivery_time?.errors?.required) { 
                     <div class="errors custom_error">
                     <p class="text-danger mt-2"> *This field is required</p>
                     </div>

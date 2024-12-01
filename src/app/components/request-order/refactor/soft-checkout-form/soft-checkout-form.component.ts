@@ -17,17 +17,11 @@ export class SoftCheckoutFormComponent implements OnInit {
   form!:FormGroup ;
   show_time_range:boolean=false ;
   @Output()soft = new EventEmitter<any>();
-
+  submitted:boolean=false;
   constructor(private formBuilder:FormBuilder) {}
   
   ngOnInit(): void {
     this.form = this.formBuilder.group({
-      // payment_method:['Credit Card'],
-      // promocode:[null], 
-      // service_id : [null, Validators.required],
-      // service_quantity : [null, Validators.required], 
-      // service_selected_list_ids : [null], 
-      // service_selected_list_items_ids : [null], 
       delivery_time:[null, Validators.required],
       delivery_date:[null, Validators.required],
       receiver_name:[null, Validators.required ],
@@ -41,12 +35,6 @@ export class SoftCheckoutFormComponent implements OnInit {
     let soft=JSON.parse(localStorage.getItem('checkout_soft_form')||'{}')
     if(Object.keys(soft).length!=0) {
       this.form.patchValue({
-        // payment_method:'Credit Card' ,
-        // promocode:soft?.promocode || null,
-        // service_id :soft?.service_id || null ,
-        // service_quantity :soft?.service_quantity || null ,
-        // service_selected_list_ids : soft?.service_selected_list_ids || null , 
-        // service_selected_list_items_ids : soft?.service_selected_list_items_ids || null , 
         delivery_time: soft?.delivery_time || null ,
         delivery_date:soft?.delivery_date || null ,
         receiver_name:soft?.receiver_name || null ,

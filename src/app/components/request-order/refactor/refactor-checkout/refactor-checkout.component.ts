@@ -35,8 +35,8 @@ import { SoftCheckoutFormComponent } from '../soft-checkout-form/soft-checkout-f
 })
 export class RefactorCheckoutComponent implements OnInit {
   public type:any = this.route.snapshot.params['type'];
-  
-   @ViewChild('stepper', { static: false }) stepper!:MatStepper
+   is_empty=false;
+   @ViewChild('stepper') stepper!: MatStepper;
     submitted:boolean=false;
     soft_submitted:boolean=false;
     cardShow:boolean=false ;
@@ -93,7 +93,7 @@ export class RefactorCheckoutComponent implements OnInit {
     public service_lists_ids:any
     public instant_show:boolean=false ; // for soft order
     public is_ready_made:boolean=false ; // for hard order read_made cart 
-    public show:boolean=true ; 
+    
     constructor(private route:ActivatedRoute,private router:Router,private public_service:PublicService , private service_details:DetailsService,private order_service:OrdersService,private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService ,private toastr:ToastrService) {
       this.selected_gift=JSON.parse(sessionStorage.getItem('gift')|| '{}');
       this.selected_card=JSON.parse(sessionStorage.getItem('card')|| '{}');
@@ -114,10 +114,13 @@ export class RefactorCheckoutComponent implements OnInit {
           service_selected_list_items_ids : [null], 
         })
       })
-
+  
       this.cart.getRefreshSelectedList().subscribe((res:any)=>{ 
-        console.log("Soft Service Lists",res)
-        this.service_lists_ids=res?.list 
+        // console.log("Soft Service Lists",res)
+        if(res){
+          this.service_lists_ids=res?.list 
+        }
+        
       })
 
       this.giftBoxs(); 
@@ -155,6 +158,16 @@ export class RefactorCheckoutComponent implements OnInit {
       this.route.queryParams.subscribe((params:any) => { 
         if(params['id']){ // soft service
           this.soft_service_id=params?.id;
+        }
+        else {
+          if(this.type=='instant'){
+            this.is_empty=true
+            this.router.navigate(['/cart'])
+          }
+          // else{
+          //   this.is_empty=false
+          // }
+         
         }
       })
       //     let soft=JSON.parse(localStorage.getItem('checkout_soft_form')||'{}')
@@ -218,23 +231,24 @@ export class RefactorCheckoutComponent implements OnInit {
       // })
   
   
-      // this.order_service.getdeleteRefresh().subscribe((res:any)=>{
-       
-      //   console.log("getRefreshOrderStepgetRefreshOrderStepgetRefreshOrderStepgetRefreshOrderStep",res )
-      //   if(res=='delete'){
-      //     this.show=false
-      //     this.router.navigate(['/cart'])
-      //   }
-      //   else  {
-      //     this.show=true
-      //   }
-      // })
+      this.order_service.getdeleteRefresh().subscribe((res:any)=>{ //to handel case of delete cart items
+       if(res=='delete'){
+          this.is_empty=true
+          this.router.navigate(['/cart'])
+        }
+        else  {
+          this.is_empty=false;
+         
+        }
+        console.log("After Deleteeeeee",res)
+      })
     }
     
     getSoftForm(event:any){
       this.soft_cart_output_form=event
       console.log("getSoftForm",this.soft_cart_output_form)
     }
+
     gethardForm(event:any){
       this.hard_cart_output_form=event
       console.log("gethardForm",this.hard_cart_output_form)
@@ -244,8 +258,8 @@ export class RefactorCheckoutComponent implements OnInit {
     }
   
     ngAfterViewInit() {
-     
-      if(this.type=='instant') {  
+      
+      if(this.type=='instant' && this.soft_service_id) {  
         this.getServiceDetails(this.soft_service_id)
         sessionStorage.removeItem('gift')
         sessionStorage.removeItem('card')
@@ -256,14 +270,13 @@ export class RefactorCheckoutComponent implements OnInit {
           this.service_lists_ids=JSON.parse(selected_ids)
         }
       } 
-      else if (this.type=='ready-made') { 
+      else if (this.type=='ready_made') { 
         sessionStorage.removeItem('gift')
         sessionStorage.removeItem('card')
         this.cart.setRefreshGift({is_deleted:true,gift:{},card:{}})
       }
+      
     }
-   
-    
     getServiceDetails(id:any){
       this.service_details.serviceDetails(id).subscribe((res:any)=>{
         this.details = res?.data ;
@@ -369,14 +382,20 @@ export class RefactorCheckoutComponent implements OnInit {
     
     slideStepper(event:any,stepper:MatStepper) {
       let form :any;
-      this.counter++ ;
-
+      console.log((!(event?.delete) && event?.type==this.type && this.type=="unready_made" && stepper.selectedIndex==0))
+      console.log(( (event?.delete) , event?.type==this.type , this.type=="unready_made", stepper.selectedIndex==0))
       this.form.patchValue({
-        promocode:(event!=true) ? event :null, 
+        promocode:(event?.code) ? event.code :null, 
       })
-     
+      if(!(event?.delete) && event?.type==this.type && this.type=="unready_made" && stepper.selectedIndex==0) {
+         this.counter++ ;
+        // console.log("counter",this.counter , stepper?.selectedIndex)
+      }
+      else  {
+        this.router.navigate([`${event?.type}`])
+      }
       switch(this.type) {
-        case 'ready-made': {
+        case 'ready_made': {
           form = {
             promocode:this.form.value.promocode,
             payment_method:this.form.value.payment_method,
@@ -385,8 +404,10 @@ export class RefactorCheckoutComponent implements OnInit {
           console.log("type====>ready-made",form)
           break;
         }
-        case 'unready-made': {
-          if(this.counter==2&& stepper.selectedIndex==0){
+        
+        case 'unready_made': {
+       
+          if(this.counter==1&& stepper.selectedIndex==0){ //this.counter==1&& 
             stepper.next();
           }
           else if(this.counter>=2&& stepper.selectedIndex==1){

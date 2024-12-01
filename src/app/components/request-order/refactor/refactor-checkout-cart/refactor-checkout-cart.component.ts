@@ -37,25 +37,10 @@ export class RefactorCheckoutCartComponent implements OnInit {
  
   item_price:number=0;
   cart_type:any ;
-  is_instant_order:boolean=false ;
+  counter:any=0
   public refactor_type:any = this.route.snapshot.params['type'];
   constructor(private cart:CartService , private service:OrdersService  ,private toastr: ToastrService ,private router:Router , private route:ActivatedRoute){
-    
-    // this.route.queryParams.subscribe(params => {
-     // console.log("params",params['id'])
-      //  if(params['id']) {
-      //   this.is_instant_order=true
-      //  }else {
-      //   this.is_instant_order=false
-      //  }
-
-      //  if(params['type']) {
-      //   this.cart_type='ready_made'
-      //  }else {
-      //   this.cart_type='unready_made'
-      //  }
-   // });
-
+   
     if(localStorage.getItem('session_id')){
       this.session_id=localStorage.getItem('session_id')
     }
@@ -111,33 +96,33 @@ export class RefactorCheckoutCartComponent implements OnInit {
       }
     })
     
-    this.service.getRefreshDiscount().subscribe((res:any)=>{
-      // console.log("getRefreshDiscount",res)
-      this.total_price=0
-      if(Object.keys(res).length!=0 && res?.page=='checkout') {
-        this.cart_items=res.cart_items ;
-        this.subtotal_price=res.subtotal_price;   
-        this.total_price=res.total_price;
-        this.shipping_fee=res.shipping_fee;
-        this.discount=res.discount;
-      }
-    })
+    // this.service.getRefreshDiscount().subscribe((res:any)=>{
+    //   // console.log("getRefreshDiscount",res)
+    //   this.total_price=0
+    //   if(Object.keys(res).length!=0 && res?.page=='checkout') {
+    //     this.cart_items=res.cart_items ;
+    //     this.subtotal_price=res.subtotal_price;   
+    //     this.total_price=res.total_price;
+    //     this.shipping_fee=res.shipping_fee;
+    //     this.discount=res.discount;
+    //   }
+    // })
  
     /////////refactor/////////
     switch(this.refactor_type) {
       case 'ready_made' :{
         this.cart_type='ready_made';
-        this.is_instant_order=false
+   
         break; 
       }  
       case 'unready_made' :{
         this.cart_type='unready_made';
-        this.is_instant_order=false
+    
         break; 
       }  
       case 'instant' :{
         this.cart_type=''
-        this.is_instant_order=true
+     
         break; 
       }  
     } 
@@ -146,9 +131,8 @@ export class RefactorCheckoutCartComponent implements OnInit {
   }
   public service_lists_names:any
   ngOnInit(): void {
-    
-    //this.data?.type!='soft'
-      if(!this.is_instant_order) { // hard order divided into read_made or collective
+
+      if(this.refactor_type!="instant") { // hard order divided into read_made or collective
         this.getCartItems();
         if(this.cart_type=='ready_made') {
           this.gift_price=0; 
@@ -175,11 +159,6 @@ export class RefactorCheckoutCartComponent implements OnInit {
         }   
     
         this.subtotal_price=Number(+this.data?.detail?.price_after_discount) + Number(+this.item_price);
-        // if(this.subtotal_price>500){  // because there is no shipping fee for soft service
-        //   this.shipping_fee=0 ;
-        // }else {
-        //   this.shipping_fee=30 ;
-        // }
         this.shipping_fee=0 ; 
         this.total_price=this.subtotal_price + this.shipping_fee- this.discount;
       
@@ -284,21 +263,22 @@ export class RefactorCheckoutCartComponent implements OnInit {
      })
   }
  
+ 
   goNextStep(){
-   if(!this.isEmptyObject(this.gift_item) && (this.data?.type!='soft') && this.cart_type!='ready_made'){
+
+   if(!this.isEmptyObject(this.gift_item) && (this.refactor_type=='unready_made') ){
     this.toastr.error('You have to choose gift box','Error')
    }
    else {
      if(this.code && this.submitted && !this.codeError) {
-     this.slide.emit(this.code);
+     this.slide.emit({code:this.code});
      //console.log("else if")
     }else {
-      this.slide.emit(true);
+      this.slide.emit({type:this.refactor_type});
     }
    } 
    
   }
- 
  
   deleteItem(type:any) {
     switch(type){

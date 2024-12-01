@@ -48,25 +48,25 @@ export class HardCheckoutFormComponent implements OnInit {
       is_identity_secret:[0],
     })
  
-    let hard=JSON.parse(localStorage.getItem('checkout_hard_form')||'{}')
-    if(Object.keys(hard).length!=0) {
-      this.form.patchValue({
-        // payment_method:'Credit Card' ,
-        // promocode:hard?.promocode || null ,
-        order_type:hard?.order_type || null  ,
-        receiver_name:hard?.receiver_name || null  ,
-        receiver_phone:hard?.receiver_phone || null  ,
-        card_to:hard?.card_to || null  , 
-        card_from:hard?.card_from || null  ,
-        card_message :hard?.card_message || null  ,
-        receiver_address:hard?.receiver_address || null  ,
-        lat_lng:hard?.lat_lng || null  ,
-        receiver_address_details:hard?.receiver_address_details || null  ,
-        delivery_time:hard?.delivery_time || null  ,
-        delivery_date:hard?.delivery_date || null  ,
-        is_identity_secret:hard?.is_identity_secret || null  ,
-      })
-    }
+    // let hard=JSON.parse(localStorage.getItem('checkout_hard_form')||'{}')
+    // if(Object.keys(hard).length!=0) {
+    //   this.form.patchValue({
+    //     // payment_method:'Credit Card' ,
+    //     // promocode:hard?.promocode || null ,
+    //     order_type:hard?.order_type || null  ,
+    //     receiver_name:hard?.receiver_name || null  ,
+    //     receiver_phone:hard?.receiver_phone || null  ,
+    //     card_to:hard?.card_to || null  , 
+    //     card_from:hard?.card_from || null  ,
+    //     card_message :hard?.card_message || null  ,
+    //     receiver_address:hard?.receiver_address || null  ,
+    //     lat_lng:hard?.lat_lng || null  ,
+    //     receiver_address_details:hard?.receiver_address_details || null  ,
+    //     delivery_time:hard?.delivery_time || null  ,
+    //     delivery_date:hard?.delivery_date || null  ,
+    //     is_identity_secret:hard?.is_identity_secret || null  ,
+    //   })
+    // }
   }
    
   ngOnInit(): void {

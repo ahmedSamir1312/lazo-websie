@@ -68,10 +68,12 @@ export class CartComponent implements OnInit {
     if(this.route_id!='checkout'){
       console.log('wwww22')
       if(this.cart_type=="ready_made") {
-        this.router.navigate(['/checkout'], {queryParams: { 'type': "packaged"}});
+         this.router.navigate(['/checkout'], {queryParams: { 'type': "packaged"}});
+       // this.router.navigate(['/ready_made']);
       }
       else { //collective cart so user should select gift 
         this.router.navigate(['/checkout']);
+       // this.router.navigate(['/unready_made']);
       }
     }  
    

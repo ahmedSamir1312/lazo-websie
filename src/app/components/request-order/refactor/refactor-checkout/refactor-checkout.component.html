@@ -1,31 +1,30 @@
+ 
 <section class="checkout"> 
+<!-- @if(!is_empty){   -->
     <div class="row"> 
         <div class="col-xl-8 col-md-7 col-12">
             <div class="col-12 align-self-center mb-4"> 
                 <h1 class="fw-bold mb-0">  
-                    <!-- @switch(type) {
-                        @case ('unready-made') { 
-                            <a (click)="((stepper?.selectedIndex!=0)? (stepper.previous()) : ''); counter=1">  
+                    @switch(type) {
+                        @case ('unready_made') { 
+                            <a (click)="((stepper?.selectedIndex!=0)? (stepper?.previous()) : ''); counter=0">  
                                 <img src="assets/icons/Arrow_Left.svg" [hidden]="stepper?.selectedIndex ==0">  
                                 {{(stepper?.selectedIndex !=0 ? 'Delivery Details' : 'Cart')}}
                             </a>
                         }
                         @default  {
-                            <a>  Cart </a>  
+                            <a>  Delivery Details </a>  
                         } 
-                    } -->
-                    <a (click)="((stepper?.selectedIndex !=0 && type=='unready-made')? (stepper.previous()) : ''); counter=1">  
-                        <img src="assets/icons/Arrow_Left.svg" [hidden]="stepper?.selectedIndex ==0 ||(type!='unready-made')">  
-                        {{(stepper?.selectedIndex !=0 ? 'Delivery Details' : 'Cart')}}
-                    </a>
+                    }
                 </h1>
             </div>
 
             @switch(type) {
-                @case ('ready-made') {  
+                @case ('ready_made') {  
                     <hard-checkout-form (hard)="gethardForm($event)"></hard-checkout-form>
                 }
-                @case ('unready-made') { 
+                @case ('unready_made') { 
+                   
                     <mat-stepper labelPosition="bottom" #stepper>  
                         <mat-step label="gift" aria-selected="true">
                         @defer { 
@@ -95,12 +94,25 @@
         </div>
         <div class="col-xl-4 col-md-5 col-12">
             @if(details) {  <!--(deleteCart)="hideWholePage($event)" -->
-            <refactor-checkout-cart (slide)="slideStepper($event,stepper)" [data]="{type:(instant_show==true) ? 'soft' : 'hard' ,detail:details } "></refactor-checkout-cart>
+            <refactor-checkout-cart (slide)="slideStepper($event,stepper)" [data]="{type:type ,detail:details } "></refactor-checkout-cart>
             }
             @else{
-                <refactor-checkout-cart (slide)="slideStepper($event,stepper)"></refactor-checkout-cart>
+            <refactor-checkout-cart (slide)="slideStepper($event,stepper)"></refactor-checkout-cart>
             }
-          
+       </div>
+    </div>
+<!-- }
+@else {
+    <div class="row align-self-center">
+        <div class="col-12"> 
+            <h1 class="fw-bold mb-0">  <a>  Cart </a> </h1>
+        </div>
+        <div class="col-12 text-center">  
+            <img src="assets/shared/empty_cart.svg">
+            <h1 class="fw-bold"> No Items Added </h1>
+            <h3 class="text-secondary"> When you add Items in cart , they will appear here</h3>
         </div>
     </div>
+} -->
 </section>
+ 
