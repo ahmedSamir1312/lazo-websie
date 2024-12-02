@@ -56,7 +56,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
     }
  
     this.cart.getRefreshGift().subscribe((res:any)=>{
-   
+      console.log("ssssssss",res)
       if(res.is_deleted==false) {
         Object.entries(res).forEach((item:any)=>{
           switch(item[0]){
@@ -112,17 +112,14 @@ export class RefactorCheckoutCartComponent implements OnInit {
     switch(this.refactor_type) {
       case 'ready_made' :{
         this.cart_type='ready_made';
-   
         break; 
       }  
       case 'unready_made' :{
         this.cart_type='unready_made';
-    
         break; 
       }  
       case 'instant' :{
         this.cart_type=''
-     
         break; 
       }  
     } 

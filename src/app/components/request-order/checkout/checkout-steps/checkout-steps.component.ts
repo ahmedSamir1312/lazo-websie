@@ -41,12 +41,12 @@ export class CheckoutStepsComponent implements OnInit {
     switch(this.type) {
       case 'gifts' : {
          this.giftBox.emit({gifts:item})
-        //  this.items.selected=true;
+       // this.items.selected=true;
          break;
       };
       case 'cards' : {
         this.giftCard.emit({cards:item})
-        // this.items.selected=true;
+       // this.items.selected=true;
         break;
       };
     }

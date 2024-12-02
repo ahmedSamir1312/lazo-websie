@@ -127,8 +127,10 @@ export class RefactorCheckoutComponent implements OnInit {
       this.giftCards();
      
       this.cart.getRefreshGift().subscribe((res:any)=>{
+        console.log("getRefreshGiftgetRefreshGiftgetRefreshGiftgetRefreshGift",res)
        if(res.is_deleted==true) {
           Object.entries(res).forEach((item:any)=>{
+            console.log("giftgift",item[1])
             switch(item[0]){
               case 'gift' : {
                 this.gifts.filter((gift:any) => {
@@ -142,7 +144,7 @@ export class RefactorCheckoutComponent implements OnInit {
               };
               case 'card' : {
                 this.cards.filter((card:any) => {
-                  card.selected=false
+                 card.selected=false
                 });
                 this.selected_card = {}
                 this.f['hard_cart'].patchValue({
