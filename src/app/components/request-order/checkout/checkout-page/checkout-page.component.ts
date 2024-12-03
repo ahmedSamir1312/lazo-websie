@@ -238,8 +238,6 @@ export class CheckoutPageComponent implements OnInit {
 
 
     this.order_service.getdeleteRefresh().subscribe((res:any)=>{
-     
-      console.log("getRefreshOrderStepgetRefreshOrderStepgetRefreshOrderStepgetRefreshOrderStep",res )
       if(res=='delete'){
         this.show=false
         this.router.navigate(['/cart'])

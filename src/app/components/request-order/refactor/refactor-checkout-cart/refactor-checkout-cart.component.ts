@@ -7,6 +7,7 @@ import { ToastrService } from 'ngx-toastr';
 import { map } from 'rxjs';
 import { CartService } from '../../../../services/cart.service';
 import { OrdersService } from '../../../../services/orders.service';
+import { RefactorCheckoutService } from '../../../../services/refactor-checkout.service';
  
 @Component({
   selector: 'refactor-checkout-cart',
@@ -37,9 +38,11 @@ export class RefactorCheckoutCartComponent implements OnInit {
  
   item_price:number=0;
   cart_type:any ;
-  counter:any=0
+  counter:any=0;
+
   public refactor_type:any = this.route.snapshot.params['type'];
-  constructor(private cart:CartService , private service:OrdersService  ,private toastr: ToastrService ,private router:Router , private route:ActivatedRoute){
+
+  constructor(private refactor_service:RefactorCheckoutService ,private cart:CartService , private service:OrdersService  ,private toastr: ToastrService ,private router:Router , private route:ActivatedRoute){
    
     if(localStorage.getItem('session_id')){
       this.session_id=localStorage.getItem('session_id')
@@ -56,7 +59,6 @@ export class RefactorCheckoutCartComponent implements OnInit {
     }
  
     this.cart.getRefreshGift().subscribe((res:any)=>{
-      console.log("ssssssss",res)
       if(res.is_deleted==false) {
         Object.entries(res).forEach((item:any)=>{
           switch(item[0]){
@@ -87,7 +89,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
             case 'card' : {
               if(!this.isEmptyObject(item[1])) {
                 this.card_item={}
-                this.card_price=  0;
+                this.card_price= 0;
               }
               break ;
              };
@@ -170,12 +172,10 @@ export class RefactorCheckoutCartComponent implements OnInit {
   getCartItems(){
     this.total_price=0;
     this.cart.cartShow(this.session_id).pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
-    
       if(items.length!=0){
         this.service.setdeleteRefresh(null)
-        console.log("items ++ ",items)
         // if(deleted==false) {
-        //   this.slide.emit(items?.shipment_type);
+        // this.slide.emit(items?.shipment_type);
         // }else {
           this.slide.emit({type:items?.shipment_type ,delete:true});
         // }

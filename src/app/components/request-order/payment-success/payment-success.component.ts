@@ -45,61 +45,48 @@ export class PaymentSuccessComponent implements OnInit{
         sessionStorage.removeItem('gift')
         sessionStorage.removeItem('card')
         sessionStorage.removeItem('promo_code')
-
+  
         localStorage.removeItem('checkout_hard_form')
         localStorage.removeItem('checkout_soft_form')
 
-        break ;
-      };
-      case 'Rejected' : {
-        this.status=false;
         sessionStorage.removeItem("soft_list_names")
         sessionStorage.removeItem("soft_list_ids")
         sessionStorage.removeItem("soft_list_prices")
         
         break ;
+      };
+      case 'Rejected' : {
+        this.status=false;
+        // sessionStorage.removeItem("soft_list_names")
+        // sessionStorage.removeItem("soft_list_ids")
+        // sessionStorage.removeItem("soft_list_prices")
+        break ;
       }
     }
-    // this.router.navigate(['/orders']);
   }
  
-  backToInstantOrder(type:any) {
+  backToOrders(type:any) {
     if((localStorage.getItem('token'))) {
       if(type=='hard') {
-        if(this.shipment_type=='read_made') {
-          this.router.navigate(['/checkout'], {queryParams: { 'type': 'packaged'}})
-        }
-        else {
-          this.router.navigate(['/checkout'])
-        }
-        
+        this.router.navigate(['/',this.shipment_type])
       }
       else {
-        this.router.navigate(['/checkout'], {queryParams: { 'id': this.service_id}})
+        this.router.navigate(['/instant'], {queryParams: { 'id': this.service_id}})
       }
     }
     else {
-      let  initialState :any;
+      let initialState :any;
       if(this.type=='soft') {
         initialState = {
           data: this.service_id,
         };
-       }
-       else {
-        if (this.shipment_type=='ready_made') {
-          initialState = { 
-            data:'packaged',
-          };
-         }
-         else {
-          initialState = {
-            data:'unpackaged',
-          };
-       }
-       }
+      }
+      else {
+        initialState = { 
+          data:this.shipment_type,
+        };   
+      }
       this.modalRef = this.modalService.show(UnauthWishlistComponent , { initialState, class: 'modal-md modal-dialog-centered'});
     }
-  
-  }
-   
+  } 
 }

@@ -1,179 +1,234 @@
- 
-.checkout_cart {
-    background: #fff;
-    padding-top: 15px;
-    border-radius: 10px;
-    margin-bottom: 10px;
-   .card {
-        background-color: #FCFCFD;
-        border-color: #E6E9EC;
-    }
+.checkout {
+    .stick_row {
+        min-height:100px; 
+        border-radius: 5px; 
+        position: sticky;
+        top:30%;
 
-    .items_image { //../../../../assets/shared/cart_test.svg
-        background-image: url('../../../../../assets/shared/cart_test.svg'); 
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        height: 110px;
-        border-radius: 5px;
-        @media (max-width:500px) { 
-            height: 165px;
+        .gift_carousel {
+            background-color: #fff; 
+            border-radius: 10px;
         }
     }
 
-    .items_description {
-        line-height: 30px;
-        h2 ,h3 {
-            font-weight: 600;
-            //&:nth-of-type(2) {
-                span {
-                    del {
-                        font-weight: 500;
-                        font-size: 18px;
-                        @media (max-width:768px) {  
-                            font-size: 15px;
-                        }
-                    
-                    }
-                }
-            //}
-        }
-
-        p {
-            span {
-                &:not(:last-of-type) {
-                    &::after {
-                        content:'ــ' ;
-                        margin-left: 4px;
-                        margin-right: 4px;
-                    }
-                }
-            }
-        }
+   .custom_error{
+       bottom: 25px;
+       position: relative;
     }
 
-    .edit {
-        button {
-            @media (max-width:800px) { 
-                padding: 7px 10px !important;
-                span {
-                    display: none;
-                }
-            }
-
-            @media (max-width:375px) { 
-                padding: 4px 6px !important;
-            }
+    ::ng-deep { 
+        .ng-select {
+          bottom: 4px ;
         }
-    }
-  
-    img.cart_edit {
-       filter: brightness(0) saturate(100%) invert(18%) sepia(95%) saturate(5230%) hue-rotate(351deg) brightness(93%) contrast(92%);
-        margin-bottom: 2px;
-    }
-
-    .qty-container .input-qty{
-        text-align: center;
-        border: none;
-        max-width:55px;
-        margin: 0 5px; 
-        background-color: transparent;
-        font-weight: 600;
-        &:focus{ 
-            border:none;
-            outline:none;
-            caret-color: #E21B33;
-        }
-
-        @media (max-width:1024px) {  
-            max-width:42px;
-        }
-
-        @media (max-width:768px) {  
-            max-width:60px;
-            margin: 0px; 
-        }
-
         
-    }
-
-    .qty-container .qty-btn-minus,
-    .qty-container .qty-btn-plus{
-        border: 1px solid #E21B33;
-        padding: 10px 13px;
-        font-size: 10px;
-        height: 38px;
-        width: 38px;
-        transition: 0.3s;
-
-        @media (max-width:500px) { 
-        padding: 5px;
-        font-size: 5px;
-        height: 32px;
-        width: 32px;
+        .ng-select.ng-select-single .ng-select-container {
+            background: #FCFCFD  ;
+            border-color:#f4f5f7 ;
+            color:#000  ;
+            height: 58px;
+            border-radius:5px;
         }
-    }
     
-    .btn-rounded{
-        border-radius:5px;
-    }
+        .ng-select.ng-select-opened.ng-select-bottom > .ng-select-container {
+            border-radius: 5px ;
+        }
 
-    &::-webkit-scrollbar {
-        width:5px !important ;
-        height:5px !important;
-    }
+        .ng-dropdown-panel {
+            right: 0px !important;
+        }
+
+        .ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
+            background-color: #FCFCFD  ;
+            margin-bottom: 0px !important ;
+            &:not(:last-of-type ){
+                border-bottom:1px solid #f4f5f7 ;
+            }
+            
+            &:hover {
+                font-weight: 400 !important;
+                background-color:#eff1f3 ;
+            }
+        }
     
-    &::-webkit-scrollbar-track {
-        background: #eceaea;
-    }
+        .ng-select .ng-select-container .ng-value-container .ng-placeholder {
+            color: #b0bac7 ;
+        }
 
-    &::-webkit-scrollbar-thumb {
-        background:#E21B33;
-        border-radius: 30px;
-    }
+        .ng-dropdown-panel .scroll-host {
+          padding: 0px !important; 
+        }
 
-    &::-webkit-scrollbar-thumb:hover {
-        background: #E21B33;
-    }
+        .ng-dropdown-panel.ng-select-bottom {
+           margin-top: 0px !important; 
+        }
 
-    .payment {
-        li {
-            h3  {
-                display: inline-block;
-                font-weight: 500;
+        ///////////time picker/////////
+   
+        ngx-material-timepicker-toggle {
+            border: 1px solid #f4f5f7;
+            /* height: 40px; */
+            display: block;
+            position: relative;
+            bottom: 4px;
+            z-index: 99;
+            height: 50px;
+            border-radius: 5px;
+
+            button {
+                float: right;
+                margin-top: 8px;
+                margin-right: 8px;
+                svg {
+                    filter: brightness(0) saturate(100%) invert(17%) sepia(83%) saturate(4301%) hue-rotate(344deg) brightness(91%) contrast(94%);
+                }
+            }
+        }
+ 
+        ///////////datepicker/////////
+        .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+            border: 1px solid #e9eaef !important;
+            border-radius: 5px !important;
+        }
+
+        .mat-mdc-form-field {
+            position: relative !important;
+            top: 25px !important;
+        }
+       
+        .mdc-floating-label {
+            font-size: 14px !important;
+            color:#a6abc0 !important;
+            font-weight: 500 !important; 
+            left: 10px !important;
+
+            span {
+                &::after {
+                    display: none !important;
+                }
+            }
+        }    
+        
+        .mdc-floating-label--float-above {
+            font-size: 18px !important;
+        }
+        
+        .mat-mdc-form-field-infix {
+            pointer-events: none !important;
+        }
+
+        .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-text-field__input { 
+            text-indent: 12px !important;
+        }
+
+        .gift_placeholder {
+            .owl-nav {
+                display: none !important;
             }
         }
     }
-
-    .ph-item {
-        margin:0px 0px 15px !important;
-        padding: 15px 0px !important;
+   
+    .toggle-example {
+        input {
+         position: absolute;
+         top: 16%;
+         left: 10px;
+         width: 50%;
+         border: none !important;
+        
+            &::placeholder {
+                font-size: 14px;
+                color:#a5abbf;
+            }
+        }
+         position: relative;
+         top: 25%;
     }
  
 }
-
-#promocode {
-    &::placeholder {
-        font-size: 15px;
-    }
-}
-
-@keyframes fadeInRight {
-    from {
-      opacity: 0;
-      transform: translateX(300px);
-    }
-    to {
-      opacity: 1;
-    }
-}
-
-@keyframes fadeOut {
-    100% {opacity:0.2}
-    50% {opacity: 0}
-}
-
  
+.form-group {
+    input.form-control {
+        position: relative;
+        height: 55px;
+        &::placeholder {
+            font-size: 14px;
+            color:#a5abbf;
+        }
+    }
+     
+    img {
+        position: relative;
+        bottom: 38px;
+        right: 10px ;
+        z-index: 99;
+    }
+}
+
+.radio {
+    label {
+      cursor: pointer;
+      padding: 10px 0px;
+    
+      &::after {
+        content: "";
+        position: absolute;
+        width: 88%;
+        height: 1px;
+        background-color: #f4f5f7 ; //#E9EAEF;
+        bottom: 78px;
+        left: 55px;
+      }
+      
+      span.span_radio {
+        position: relative;
+        bottom: 5px;
+        // font-weight: 500;
+        color :#8088A4;
+      }
+  
+      input.input-radio {
+        opacity: 1;
+        box-shadow: 0px 0px 0px 1.5px #8088a4;
+        background-color: #fff;
+        font-size: 1em;
+        width: 20px;
+        height: 20px;
+        margin-right: 12px;
+        border: 4px solid #fff;
+        background-clip: border-box;
+        border-radius: 50%;
+        appearance: none;
+        transition: background-color 0.3s, box-shadow 0.3s;
+          &:checked  { 
+            box-shadow: 0px 0px 0px 1px #E21B33;
+            background-color: #E21B33;
+        }
+         
+        &:checked + span.span_radio {
+          color: #E21B33 !important;
+        }
+      }
+    }
+   
+} 
+
+.time_range {
+    padding:15px 10px ;
+    border:1px solid #f4f5f7 ; 
+    border-radius: 5px;
+    transition: display 1s ease-in-out;
+}
+
+.time_range.hide {
+    display: none; 
+    animation: 500ms fadeOut ease-in-out;
+}
+
+.time_range.show {
+    display: block; 
+    animation: 500ms fadeIn ease-in-out;
+}
+
 @keyframes fadeIn {
     0% {
       opacity: 0;
@@ -195,5 +250,3 @@
     transform: translateY(1.5rem);
 }
 }
- 
-

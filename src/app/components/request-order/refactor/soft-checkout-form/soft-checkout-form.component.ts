@@ -5,6 +5,7 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { RefactorCheckoutService } from '../../../../services/refactor-checkout.service';
 
 @Component({
   selector: 'soft-checkout-form',
@@ -18,9 +19,7 @@ export class SoftCheckoutFormComponent implements OnInit {
   show_time_range:boolean=false ;
   @Output()soft = new EventEmitter<any>();
   submitted:boolean=false;
-  constructor(private formBuilder:FormBuilder) {}
-  
-  ngOnInit(): void {
+  constructor(private formBuilder:FormBuilder ,private refactor_service:RefactorCheckoutService) {
     this.form = this.formBuilder.group({
       delivery_time:[null, Validators.required],
       delivery_date:[null, Validators.required],
@@ -30,8 +29,7 @@ export class SoftCheckoutFormComponent implements OnInit {
       card_from:[null],  
       card_message :[null], 
     })
-
-
+ 
     let soft=JSON.parse(localStorage.getItem('checkout_soft_form')||'{}')
     if(Object.keys(soft).length!=0) {
       this.form.patchValue({
@@ -45,10 +43,17 @@ export class SoftCheckoutFormComponent implements OnInit {
       })
     }
 
-
+    this.refactor_service.getFormValidation().subscribe((res:any)=>{
+      if(res==false) {
+        this.submitted=true;
+      } 
+    })
+  }
+  
+  ngOnInit(): void {
     this.form.valueChanges.subscribe((value) => {
-      if(this.form.valid)
-      this.soft.emit(this.form.value)
+      // if(this.form.valid) {}
+      this.soft.emit({form:this.form.value,status:this.form.valid})
       // console.log('soft Form value changed:', this.form.value);
     });
   }

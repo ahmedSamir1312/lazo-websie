@@ -117,8 +117,7 @@ export class CheckoutCartComponent implements OnInit {
         this.discount=res.discount;
       }
     })
-    console.log("loaded")
-    
+ 
   }
   public service_lists_names:any
   ngOnInit(): void {

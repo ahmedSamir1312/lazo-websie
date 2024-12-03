@@ -13,6 +13,7 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { MapComponent } from '../../../../shared/map/map.component';
 import { CartService } from '../../../../services/cart.service';
 import { ActivatedRoute, Router } from '@angular/router';
+import { RefactorCheckoutService } from '../../../../services/refactor-checkout.service';
  
 @Component({
   selector: 'hard-checkout-form',
@@ -29,7 +30,7 @@ export class HardCheckoutFormComponent implements OnInit {
   show_time_range:boolean=false ; 
   public modalRef?: BsModalRef;
   @Output()hard = new EventEmitter<any>();
-  constructor(private route:ActivatedRoute,private router:Router,private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService ) {
+  constructor(private refactor_service:RefactorCheckoutService ,private route:ActivatedRoute,private router:Router,private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService ) {
     
     this.form = this.formBuilder.group({
       // payment_method:['Credit Card'],
@@ -47,33 +48,41 @@ export class HardCheckoutFormComponent implements OnInit {
       delivery_date:[null, Validators.required],
       is_identity_secret:[0],
     })
- 
-    // let hard=JSON.parse(localStorage.getItem('checkout_hard_form')||'{}')
-    // if(Object.keys(hard).length!=0) {
-    //   this.form.patchValue({
-    //     // payment_method:'Credit Card' ,
-    //     // promocode:hard?.promocode || null ,
-    //     order_type:hard?.order_type || null  ,
-    //     receiver_name:hard?.receiver_name || null  ,
-    //     receiver_phone:hard?.receiver_phone || null  ,
-    //     card_to:hard?.card_to || null  , 
-    //     card_from:hard?.card_from || null  ,
-    //     card_message :hard?.card_message || null  ,
-    //     receiver_address:hard?.receiver_address || null  ,
-    //     lat_lng:hard?.lat_lng || null  ,
-    //     receiver_address_details:hard?.receiver_address_details || null  ,
-    //     delivery_time:hard?.delivery_time || null  ,
-    //     delivery_date:hard?.delivery_date || null  ,
-    //     is_identity_secret:hard?.is_identity_secret || null  ,
-    //   })
-    // }
+    
+    this.refactor_service.getFormValidation().subscribe((res:any)=>{
+      if(res==false) {
+        this.submitted=true;
+      } 
+    })
+
+    let hard=JSON.parse(localStorage.getItem('checkout_hard_form')||'{}')
+    if(Object.keys(hard).length!=0) {
+      this.form.patchValue({
+        order_type:hard?.order_type || null  ,
+        receiver_name:hard?.receiver_name || null  ,
+        receiver_phone:hard?.receiver_phone || null  ,
+        card_to:hard?.card_to || null  , 
+        card_from:hard?.card_from || null  ,
+        card_message :hard?.card_message || null  ,
+        receiver_address:hard?.receiver_address || null  ,
+        lat_lng:hard?.lat_lng || null  ,
+        receiver_address_details:hard?.receiver_address_details || null  ,
+        delivery_time:hard?.delivery_time || null  ,
+        delivery_date:hard?.delivery_date || null  ,
+        is_identity_secret:hard?.is_identity_secret || null  ,
+      })
+
+      if(hard?.receiver_address==null && hard?.order_type=="receiver_order") { 
+        this.showMap=true;
+      }
+    //  this.hard.emit({form:hard,status:true})
+    }
   }
    
   ngOnInit(): void {
     this.form.valueChanges.subscribe((value) => {
-      if(this.form.valid)
-      this.hard.emit(this.form.value)
-      // console.log('hard Form value changed:', this.form.value);
+      this.hard.emit({form:this.form.value,status:this.form.valid})
+      console.log('hard Form value changed:',{form:this.form.value,status:this.form.valid});
     });
   }
 

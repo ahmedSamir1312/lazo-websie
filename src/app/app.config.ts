@@ -20,6 +20,7 @@ import { BsModalService } from 'ngx-bootstrap/modal';
 import { UrlService } from './services/url.service';
 import { OrdersService } from './services/orders.service';
 import { errorInterceptor } from './helpers/error.interceptor';
+import { RefactorCheckoutService } from './services/refactor-checkout.service';
  
 const icons = {
   ChevronRight,
@@ -29,7 +30,7 @@ const icons = {
  
 export const appConfig: ApplicationConfig = {
    providers: [ importProvidersFrom(HttpClientModule),provideRouter(routes), provideClientHydration(), provideAnimationsAsync()   // required animations module
-    , importProvidersFrom(FeatherModule.pick(icons)) ,UrlService , PublicService , FilterService , DetailsService ,AuthService ,CartService ,OrdersService,ProfileService,  provideAnimations(),provideToastr({
+    , importProvidersFrom(FeatherModule.pick(icons)) ,UrlService , PublicService , FilterService , DetailsService ,AuthService ,CartService ,OrdersService,ProfileService, RefactorCheckoutService, provideAnimations(),provideToastr({
       timeOut: 5000,        // Duration in milliseconds
       positionClass: 'toast-bottom-left', // Position of toast on the screen
       preventDuplicates: true, // Prevent duplicate toasts

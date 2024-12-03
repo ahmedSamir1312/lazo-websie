@@ -190,12 +190,12 @@ export class TopbarFilterComponent implements OnInit {
     const dropdownElement = this.ngSelect.element;
     dropdownElement.addEventListener('click', (event: any) => {
       //  this.onChangeSearch(this.searchText)
-      console.log("searchSelect",event,this.searchSelect)
+      // console.log("searchSelect",event,this.searchSelect)
     });
   }
 
   onChangeSearch(value:any){
-   console.log("vvvvvv", this.searchSelect)
+  // console.log("vvvvvv", this.searchSelect)
     this.setHistory(this.searchText);
  
     this.searchArr = this.results.filter((val:any) => {

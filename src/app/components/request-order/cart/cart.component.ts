@@ -56,7 +56,6 @@ export class CartComponent implements OnInit {
     this.hide=status
     this.cartEvent.emit(status);
     if(this.route_id=='checkout'){
-      console.log('wwww')
       this.service.setRefreshDiscount({page:'checkout',cart_items:this.cart_items ,subtotal_price:this.subtotal_price ,total_price:this.total_price , shipping_fee:this.shipping_fee , discount:this.discount})
     }
   }
@@ -66,7 +65,6 @@ export class CartComponent implements OnInit {
     this.cartMenuToggle(false) ; 
     this.service.setdeleteRefresh(null)
     if(this.route_id!='checkout'){
-      console.log('wwww22')
       if(this.cart_type=="ready_made") {
         // this.router.navigate(['/checkout'], {queryParams: { 'type': "packaged"}});
       this.router.navigate(['/ready_made']);
@@ -85,7 +83,7 @@ export class CartComponent implements OnInit {
       if(res?.data.length!=0){
           this.cart_type=res?.data?.shipment_type ;
           this.cart_items=res['data']['cart_items']
-          console.log("cart_itemscart_itemscart_items",this.cart_items)
+          // console.log("cart_items",this.cart_items)
           this.cart_items.forEach((cart:any) => {
           this.quantity=cart?.quantity
           // this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity))  ; 
@@ -104,7 +102,6 @@ export class CartComponent implements OnInit {
       }
       else {
         this.cart_items=[]
-        console.log("enteredd22")
       }
 
       if(this.code){
