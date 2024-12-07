@@ -131,14 +131,14 @@ export class VerifyComponent implements OnInit  {
         if(this.path=='') {
           this.router.navigate(['/'])
         }
-        else if(this.path=='packaged') {
-          this.router.navigate(['/checkout'], {queryParams: {type:this.path}})
+        else if(this.path=='ready_made') {
+          this.router.navigate(['/','ready_made'])
         }
-        else if (this.path=='unpackaged') {
-          this.router.navigate(['/checkout'])
+        else if (this.path=='unready_made') {
+          this.router.navigate(['/','unready_made'])
         }
         else{
-          this.router.navigate(['/checkout'], {queryParams: {id:this.path}})
+          this.router.navigate(['/','instant'], {queryParams: {id:this.path}})
         }
       }
       else {
@@ -169,14 +169,14 @@ export class VerifyComponent implements OnInit  {
         if(this.path=='') {
           this.router.navigate(['/'])
         }
-        else if(this.path=='packaged') {
-          this.router.navigate(['/checkout'], {queryParams: {type:this.path}})
+        else if(this.path=='ready_made') {
+          this.router.navigate(['/','ready_made'])
         }
-        else if (this.path=='unpackaged') {
-          this.router.navigate(['/checkout'])
+        else if (this.path=='unready_made') {
+          this.router.navigate(['/','unready_made'])
         }
-        else {
-          this.router.navigate(['/checkout'], {queryParams: {id:this.path}})
+        else{
+          this.router.navigate(['/','instant'], {queryParams: {id:this.path}})
         }
       }
       else {

@@ -5,6 +5,7 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { RefactorCheckoutService } from '../../../../services/refactor-checkout.service';
 
 @Component({
   selector: 'soft-checkout-form',
@@ -17,17 +18,9 @@ export class SoftCheckoutFormComponent implements OnInit {
   form!:FormGroup ;
   show_time_range:boolean=false ;
   @Output()soft = new EventEmitter<any>();
-
-  constructor(private formBuilder:FormBuilder) {}
-  
-  ngOnInit(): void {
+  submitted:boolean=false;
+  constructor(private formBuilder:FormBuilder ,private refactor_service:RefactorCheckoutService) {
     this.form = this.formBuilder.group({
-      // payment_method:['Credit Card'],
-      // promocode:[null], 
-      // service_id : [null, Validators.required],
-      // service_quantity : [null, Validators.required], 
-      // service_selected_list_ids : [null], 
-      // service_selected_list_items_ids : [null], 
       delivery_time:[null, Validators.required],
       delivery_date:[null, Validators.required],
       receiver_name:[null, Validators.required ],
@@ -36,17 +29,10 @@ export class SoftCheckoutFormComponent implements OnInit {
       card_from:[null],  
       card_message :[null], 
     })
-
-
+ 
     let soft=JSON.parse(localStorage.getItem('checkout_soft_form')||'{}')
     if(Object.keys(soft).length!=0) {
       this.form.patchValue({
-        // payment_method:'Credit Card' ,
-        // promocode:soft?.promocode || null,
-        // service_id :soft?.service_id || null ,
-        // service_quantity :soft?.service_quantity || null ,
-        // service_selected_list_ids : soft?.service_selected_list_ids || null , 
-        // service_selected_list_items_ids : soft?.service_selected_list_items_ids || null , 
         delivery_time: soft?.delivery_time || null ,
         delivery_date:soft?.delivery_date || null ,
         receiver_name:soft?.receiver_name || null ,
@@ -57,10 +43,17 @@ export class SoftCheckoutFormComponent implements OnInit {
       })
     }
 
-
+    this.refactor_service.getFormValidation().subscribe((res:any)=>{
+      if(res==false) {
+        this.submitted=true;
+      } 
+    })
+  }
+  
+  ngOnInit(): void {
     this.form.valueChanges.subscribe((value) => {
-      if(this.form.valid)
-      this.soft.emit(this.form.value)
+      // if(this.form.valid) {}
+      this.soft.emit({form:this.form.value,status:this.form.valid})
       // console.log('soft Form value changed:', this.form.value);
     });
   }

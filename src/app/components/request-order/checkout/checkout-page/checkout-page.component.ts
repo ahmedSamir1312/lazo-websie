@@ -33,7 +33,7 @@ import { CartComponent } from '../../cart/cart.component';
 @Component({
   selector: 'app-checkout-page',
   standalone: true,
-  imports: [CommonModule, FormsModule ,ReactiveFormsModule,CheckoutCartComponent ,CheckoutStepsComponent ,CartComponent ,EmptyCartComponent ,MapComponent ,MatStepperModule ,CarouselModule ,NgSelectModule ,MatDatepickerModule , MatFormFieldModule ,MatNativeDateModule ,MatInputModule ,MatSlideToggleModule],
+  imports: [CommonModule, FormsModule ,ReactiveFormsModule,CheckoutCartComponent ,CheckoutStepsComponent ,EmptyCartComponent ,MatStepperModule ,CarouselModule ,NgSelectModule ,MatDatepickerModule , MatFormFieldModule ,MatNativeDateModule ,MatInputModule ,MatSlideToggleModule],
   templateUrl: './checkout-page.component.html',
   styleUrl: './checkout-page.component.scss'
 })
@@ -238,8 +238,6 @@ export class CheckoutPageComponent implements OnInit {
 
 
     this.order_service.getdeleteRefresh().subscribe((res:any)=>{
-     
-      console.log("getRefreshOrderStepgetRefreshOrderStepgetRefreshOrderStepgetRefreshOrderStep",res )
       if(res=='delete'){
         this.show=false
         this.router.navigate(['/cart'])

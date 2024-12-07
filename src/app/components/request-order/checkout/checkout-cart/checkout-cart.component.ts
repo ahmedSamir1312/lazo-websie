@@ -70,7 +70,6 @@ export class CheckoutCartComponent implements OnInit {
     }
  
     this.cart.getRefreshGift().subscribe((res:any)=>{
-   
       if(res.is_deleted==false) {
         Object.entries(res).forEach((item:any)=>{
           switch(item[0]){

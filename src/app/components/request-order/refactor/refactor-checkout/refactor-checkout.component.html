@@ -1,106 +1,119 @@
+ 
 <section class="checkout"> 
+<!-- @if(!is_empty){   -->
     <div class="row"> 
         <div class="col-xl-8 col-md-7 col-12">
-            <div class="col-12 align-self-center mb-4"> 
-                <h1 class="fw-bold mb-0">  
-                    <!-- @switch(type) {
-                        @case ('unready-made') { 
-                            <a (click)="((stepper?.selectedIndex!=0)? (stepper.previous()) : ''); counter=1">  
-                                <img src="assets/icons/Arrow_Left.svg" [hidden]="stepper?.selectedIndex ==0">  
-                                {{(stepper?.selectedIndex !=0 ? 'Delivery Details' : 'Cart')}}
-                            </a>
-                        }
-                        @default  {
-                            <a>  Cart </a>  
-                        } 
-                    } -->
-                    <a (click)="((stepper?.selectedIndex !=0 && type=='unready-made')? (stepper.previous()) : ''); counter=1">  
-                        <img src="assets/icons/Arrow_Left.svg" [hidden]="stepper?.selectedIndex ==0 ||(type!='unready-made')">  
-                        {{(stepper?.selectedIndex !=0 ? 'Delivery Details' : 'Cart')}}
-                    </a>
-                </h1>
-            </div>
-
-            @switch(type) {
-                @case ('ready-made') {  
-                    <hard-checkout-form (hard)="gethardForm($event)"></hard-checkout-form>
-                }
-                @case ('unready-made') { 
-                    <mat-stepper labelPosition="bottom" #stepper>  
-                        <mat-step label="gift" aria-selected="true">
-                        @defer { 
-                            <div class="gift_carousel px-3 my-2 pb-3" >  
-                                <h2 class="fw-bold pt-3 px-1 mb-0"> Wrap your gift </h2>
-                            
-                                <owl-carousel-o [options]="giftOptions">
-                                    @for(gift of gifts ;track gift.id) {
-                                        <ng-template carouselSlide>  
-                                            <checkout-steps [data]="{gifts:gift}" (giftBox)="getGiftBox($event)"></checkout-steps>  
-                                        </ng-template>
-                                    }
-                                </owl-carousel-o>
-                            
-                                <h2 class="fw-bold pt-3 px-1 mb-0 d-inline-block">Choose your gift card </h2> <span class="text-secondary">(Optional)</span> 
-                                
-                                <owl-carousel-o [options]="giftOptions">
-                                    @for(card of cards ;track card) {
-                                        <ng-template carouselSlide > 
-                                            <checkout-steps [data]="{cards:card}" (giftCard)="getGiftCard($event)"></checkout-steps>   
-                                        </ng-template>
-                                    }
-                                </owl-carousel-o>  
-                            </div> 
-                        }
-                        @loading (minimum 700ms){
-                            @for(item  of [].constructor(2) ;track item) { 
-                                <h2 class="fw-bold pt-3 px-1"> {{$index==0 ?'Wrap your gift':'Choose your gift card (optional)'}} </h2>
-                                <owl-carousel-o [options]="giftOptions" class="gift_placeholder">
-                                    @for(card of [].constructor(5) ;track card) { 
-                                        <ng-template carouselSlide> 
-                                            <div class="ph-item">
-                                                <div class="ph-col-12">
-                                                    <div class="ph-picture"></div>
-                                                    <div class="ph-row">
-                                                        <div class="ph-col-6 big"></div>
-                                                        <div class="ph-col-6 empty"></div>
-                                                    
-                                                    </div>
-                                                </div>
-                                            
-                                                <div>
-                                                    <div class="ph-row">
-                                                        <div class="ph-col-12"></div>
-                                                        <div class="ph-col-12"></div>
-                                                    
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </ng-template>
-                                    }
-                                </owl-carousel-o>  
+            <div class="row stick_row" >  
+                <div class="col-12 align-self-center mb-4"> 
+                    <h1 class="fw-bold mb-0">  
+                        @switch(type) {
+                            @case ('unready_made') { 
+                                <a (click)="((stepper?.selectedIndex!=0)? (stepper?.previous()) : ''); counter=0">  
+                                    <img src="assets/icons/Arrow_Left.svg" [hidden]="stepper?.selectedIndex ==0">  
+                                    {{(stepper?.selectedIndex !=0 ? 'Delivery Details' : 'Cart')}}
+                                </a>
                             }
+                            @default  {
+                                <a>  Delivery Details </a>  
+                            } 
                         }
-                        </mat-step>
+                    </h1>
+                </div>
 
-                        <mat-step label="tab2" aria-selected="true">
-                            <hard-checkout-form (hard)="gethardForm($event)"></hard-checkout-form>
-                        </mat-step>
-                    </mat-stepper>
+                @switch(type) {
+                    @case ('ready_made') {  
+                        <hard-checkout-form (hard)="gethardForm($event)"></hard-checkout-form>
+                    }
+                    @case ('unready_made') { 
+                    
+                        <mat-stepper labelPosition="bottom" #stepper>  
+                            <mat-step label="gift" aria-selected="true">
+                            @defer { 
+                                <div class="gift_carousel px-3 my-2 pb-3" >  
+                                    <h2 class="fw-bold pt-3 px-1 mb-0"> Wrap your gift </h2>
+                                
+                                    <owl-carousel-o [options]="giftOptions">
+                                        @for(gift of gifts ;track gift.id) {
+                                            <ng-template carouselSlide>  
+                                                <checkout-steps [data]="{gifts:gift}" (giftBox)="getGiftBox($event)"></checkout-steps>  
+                                            </ng-template>
+                                        }
+                                    </owl-carousel-o>
+                                
+                                    <h2 class="fw-bold pt-3 px-1 mb-0 d-inline-block">Choose your gift card </h2> <span class="text-secondary">(Optional)</span> 
+                                    
+                                    <owl-carousel-o [options]="giftOptions">
+                                        @for(card of cards ;track card) {
+                                            <ng-template carouselSlide > 
+                                                <checkout-steps [data]="{cards:card}" (giftCard)="getGiftCard($event)"></checkout-steps>   
+                                            </ng-template>
+                                        }
+                                    </owl-carousel-o>  
+                                </div> 
+                            }
+                            @loading (minimum 700ms){
+                                @for(item  of [].constructor(2) ;track item) { 
+                                    <h2 class="fw-bold pt-3 px-1"> {{$index==0 ?'Wrap your gift':'Choose your gift card (optional)'}} </h2>
+                                    <owl-carousel-o [options]="giftOptions" class="gift_placeholder">
+                                        @for(card of [].constructor(5) ;track card) { 
+                                            <ng-template carouselSlide> 
+                                                <div class="ph-item">
+                                                    <div class="ph-col-12">
+                                                        <div class="ph-picture"></div>
+                                                        <div class="ph-row">
+                                                            <div class="ph-col-6 big"></div>
+                                                            <div class="ph-col-6 empty"></div>
+                                                        
+                                                        </div>
+                                                    </div>
+                                                
+                                                    <div>
+                                                        <div class="ph-row">
+                                                            <div class="ph-col-12"></div>
+                                                            <div class="ph-col-12"></div>
+                                                        
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </ng-template>
+                                        }
+                                    </owl-carousel-o>  
+                                }
+                            }
+                            </mat-step>
+
+                            <mat-step label="tab2" aria-selected="true">
+                                <hard-checkout-form (hard)="gethardForm($event)"></hard-checkout-form>
+                            </mat-step>
+                        </mat-stepper>
+                    }
+                    @case('instant'){
+                    <soft-checkout-form (soft)="getSoftForm($event)"></soft-checkout-form>
+                    }
                 }
-                @case('instant'){
-                  <soft-checkout-form (soft)="getSoftForm($event)"></soft-checkout-form>
-                }
-            }
-       
+            </div>
         </div>
         <div class="col-xl-4 col-md-5 col-12">
             @if(details) {  <!--(deleteCart)="hideWholePage($event)" -->
-            <refactor-checkout-cart (slide)="slideStepper($event,stepper)" [data]="{type:(instant_show==true) ? 'soft' : 'hard' ,detail:details } "></refactor-checkout-cart>
+            <refactor-checkout-cart (slide)="slideStepper($event,stepper)" [data]="{type:type ,detail:details } "></refactor-checkout-cart>
             }
             @else{
-                <refactor-checkout-cart (slide)="slideStepper($event,stepper)"></refactor-checkout-cart>
+            <refactor-checkout-cart (slide)="slideStepper($event,stepper)"></refactor-checkout-cart>
             }
-          
+       </div>
+    </div>
+<!-- }
+@else {
+    <div class="row align-self-center">
+        <div class="col-12"> 
+            <h1 class="fw-bold mb-0">  <a>  Cart </a> </h1>
+        </div>
+        <div class="col-12 text-center">  
+            <img src="assets/shared/empty_cart.svg">
+            <h1 class="fw-bold"> No Items Added </h1>
+            <h3 class="text-secondary"> When you add Items in cart , they will appear here</h3>
         </div>
     </div>
+} -->
 </section>
+ 

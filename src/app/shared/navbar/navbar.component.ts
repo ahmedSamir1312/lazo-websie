@@ -102,7 +102,6 @@ export class NavbarComponent implements OnInit {
     this.notificationEvent.emit(status)
   }
  
-
   @HostListener('window:scroll', ['$event'])
 
   onWindowScroll() {
