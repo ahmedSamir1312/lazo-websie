@@ -2,28 +2,32 @@
 <section class="checkout"> 
 <!-- @if(!is_empty){   -->
     <div class="row"> 
+        <div class="col-12 align-self-center mb-4"> 
+            <h1 class="fw-bold mb-0">  
+                @switch(type) {
+                    @case ('unready_made') { 
+                        <a (click)="((stepper?.selectedIndex!=0)? (stepper?.previous()) : ''); counter=0">  
+                            <img src="assets/icons/Arrow_Left.svg" [hidden]="stepper?.selectedIndex ==0">  
+                            {{(stepper?.selectedIndex !=0 ? 'Delivery Details' : 'Cart')}}
+                        </a>
+                    }
+                    @default  {
+                        <a>  Delivery Details </a>  
+                    } 
+                }
+            </h1>
+        </div>
         <div class="col-xl-8 col-md-7 col-12">
-            <div class="row stick_row" >  
-                <div class="col-12 align-self-center mb-4"> 
-                    <h1 class="fw-bold mb-0">  
-                        @switch(type) {
-                            @case ('unready_made') { 
-                                <a (click)="((stepper?.selectedIndex!=0)? (stepper?.previous()) : ''); counter=0">  
-                                    <img src="assets/icons/Arrow_Left.svg" [hidden]="stepper?.selectedIndex ==0">  
-                                    {{(stepper?.selectedIndex !=0 ? 'Delivery Details' : 'Cart')}}
-                                </a>
-                            }
-                            @default  {
-                                <a>  Delivery Details </a>  
-                            } 
-                        }
-                    </h1>
-                </div>
+            <div class="row stick_row">  
+                
 
                 @switch(type) {
+
                     @case ('ready_made') {  
+
                         <hard-checkout-form (hard)="gethardForm($event)"></hard-checkout-form>
                     }
+
                     @case ('unready_made') { 
                     
                         <mat-stepper labelPosition="bottom" #stepper>  
@@ -87,18 +91,21 @@
                             </mat-step>
                         </mat-stepper>
                     }
+
                     @case('instant'){
-                    <soft-checkout-form (soft)="getSoftForm($event)"></soft-checkout-form>
+
+                        <soft-checkout-form (soft)="getSoftForm($event)"></soft-checkout-form>
+
                     }
                 }
             </div>
         </div>
         <div class="col-xl-4 col-md-5 col-12">
             @if(details) {  <!--(deleteCart)="hideWholePage($event)" -->
-            <refactor-checkout-cart (slide)="slideStepper($event,stepper)" [data]="{type:type ,detail:details } "></refactor-checkout-cart>
+               <refactor-checkout-cart (slide)="slideStepper($event,stepper)" [data]="{type:type ,detail:details } "></refactor-checkout-cart>
             }
             @else{
-            <refactor-checkout-cart (slide)="slideStepper($event,stepper)"></refactor-checkout-cart>
+               <refactor-checkout-cart (slide)="slideStepper($event,stepper)"></refactor-checkout-cart>
             }
        </div>
     </div>

@@ -98,17 +98,17 @@ export class RefactorCheckoutCartComponent implements OnInit {
       }
     })
     
-    // this.service.getRefreshDiscount().subscribe((res:any)=>{
-    //   // console.log("getRefreshDiscount",res)
-    //   this.total_price=0
-    //   if(Object.keys(res).length!=0 && res?.page=='checkout') {
-    //     this.cart_items=res.cart_items ;
-    //     this.subtotal_price=res.subtotal_price;   
-    //     this.total_price=res.total_price;
-    //     this.shipping_fee=res.shipping_fee;
-    //     this.discount=res.discount;
-    //   }
-    // })
+    this.service.getRefreshDiscount().subscribe((res:any)=>{
+      // console.log("getRefreshDiscount",res)
+      this.total_price=0
+      if(Object.keys(res).length!=0 && res?.page=='checkout') {
+        this.cart_items=res.cart_items ;
+        this.subtotal_price=res.subtotal_price;   
+        this.total_price=res.total_price;
+        this.shipping_fee=res.shipping_fee;
+        this.discount=res.discount;
+      }
+    })
  
     /////////refactor/////////
     switch(this.refactor_type) {
@@ -165,6 +165,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
    
    
   }
+
   ngAfterViewInit(){
  
   }
@@ -179,8 +180,8 @@ export class RefactorCheckoutCartComponent implements OnInit {
         // }else {
           this.slide.emit({type:items?.shipment_type ,delete:true});
         // }
-        
-        this.cart_items=items['cart_items']
+        this.cart_items=items['cart_items'];
+        console.log("cart_items",items?.shipment_type)
         this.cart_items.forEach((cart:any) => {
         // this.counter++ ;
         // this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity)); 
@@ -221,7 +222,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
     };
   }
 
-  updateItem(item_id:any ,item_quantity:any,btn_type:any) {
+  updateItem(item_id:any ,item_quantity:any,btn_type:any,type:any , stock_quantity:any) {
     this.subtotal_price=0;
     item_quantity = +item_quantity
        
@@ -240,24 +241,31 @@ export class RefactorCheckoutCartComponent implements OnInit {
       //session_id:this.session_id||null
      }
 
-     this.cart.cartUpdate(form).subscribe((res:any)=>{
-      this.cart_items=res?.data['cart_items'];
-      if (res?.status) {
-        this.cart_items.forEach((cart:any) => {
-          this.slide.emit(res?.data?.shipment_type);
-          // this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity));
-          this.subtotal_price += (Number(cart?.cart_item_total_after_discount)* Number(cart?.quantity));
-          this.subtotal_price=Number((this.subtotal_price).toFixed(2)) 
-          if(this.subtotal_price>500){
-            this.shipping_fee=0 ;
-          }else {
-            this.shipping_fee=30 ;
-          }
-          this.total_price=this.subtotal_price + this.shipping_fee - this.discount ;
-        });
-     
-      }
-     })
+     if((item_quantity>Number(stock_quantity)) && type=='product') {
+      this.toastr.error(`The available quantity in store is ${stock_quantity}`,'Error')
+    }
+    else {
+      this.subtotal_price=0;
+      this.cart.cartUpdate(form).subscribe((res:any)=>{
+        this.cart_items=res?.data['cart_items'];
+        if (res?.status) {
+          this.cart_items.forEach((cart:any) => {
+            this.slide.emit(res?.data?.shipment_type);
+            // this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity));
+            this.subtotal_price += (Number(cart?.cart_item_total_after_discount)* Number(cart?.quantity));
+            this.subtotal_price=Number((this.subtotal_price).toFixed(2)) 
+            if(this.subtotal_price>500){
+              this.shipping_fee=0 ;
+            }else {
+              this.shipping_fee=30 ;
+            }
+            this.total_price=this.subtotal_price + this.shipping_fee - this.discount ;
+          });
+       
+        }
+       })
+    }
+   
   }
  
  

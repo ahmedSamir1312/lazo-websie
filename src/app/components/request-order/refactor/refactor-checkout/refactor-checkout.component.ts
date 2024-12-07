@@ -107,10 +107,11 @@ export class RefactorCheckoutComponent implements OnInit {
     public soft_cart_output_form:any ; //to save form in any change in soft check out component
     public hard_cart_output_form:any ; //to save form in any change in hard check out component
 
-    hard_storage:any ; // to save hard form from local storage incase order fail
-    soft_storage:any // to save soft form from local storage incase order fail
+    hard_storage:any={} ; // to save hard form from local storage incase order fail
+    soft_storage:any={} // to save soft form from local storage incase order fail
 
     constructor(private route:ActivatedRoute,private router:Router ,private refactor_service:RefactorCheckoutService,private public_service:PublicService , private service_details:DetailsService,private order_service:OrdersService,private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService ,private toastr:ToastrService) {
+       this.refactor_service.setFormValidation(true)
       this.selected_gift=JSON.parse(sessionStorage.getItem('gift')|| '{}');
       this.selected_card=JSON.parse(sessionStorage.getItem('card')|| '{}');
      
@@ -224,13 +225,13 @@ export class RefactorCheckoutComponent implements OnInit {
     getSoftForm(event:any){
       this.soft_cart_output_form=event.form
       this.form_status=event.status
-      console.log("getSoftForm",this.soft_cart_output_form)
+      console.log("getSoftForm",event)
     }
  
     gethardForm(event:any){
       this.hard_cart_output_form=event.form
       this.form_status=event.status
-      console.log("gethardForm",this.hard_cart_output_form)
+      console.log("gethardForm",event)
     }
    
     ngOnInit(): void {
@@ -255,7 +256,36 @@ export class RefactorCheckoutComponent implements OnInit {
         this.cart.setRefreshGift({is_deleted:true,gift:{},card:{}})
       }
       
+      if(!localStorage.getItem('token')) {
+        let initialState:any ;
+  
+        switch(this.type){
+          case 'ready_made': {
+            initialState = {
+              data: 'ready_made',
+            };
+            break;
+          }
+          
+          case 'unready_made': {
+            initialState = {
+              data: 'unready_made',
+            };
+            break;
+          }
+  
+          case 'instant': {
+            initialState = {
+              data: this.soft_service_id,
+            };
+            break;
+          }
+        }
+  
+        this.modalRef = this.modalService.show(UnauthWishlistComponent , { initialState , backdrop:'static', keyboard : false ,class: 'modal-md modal-dialog-centered'});
+      }
     }
+
     getServiceDetails(id:any){
       this.service_details.serviceDetails(id).subscribe((res:any)=>{
         this.details = res?.data ;
@@ -360,123 +390,129 @@ export class RefactorCheckoutComponent implements OnInit {
    
     slideStepper(event:any,stepper:MatStepper) {
       let send_form :any;
+   
       this.form.patchValue({
         promocode:(event?.code) ? event.code :null, 
       })
+
       if((localStorage.getItem('token'))) {
 
-      if(!(event?.delete) && event?.type==this.type && this.type=="unready_made") { // && stepper.selectedIndex==0
-         this.counter++ ;
-      }
-      else if((event?.delete) && (event?.type!=this.type)) {
-        this.router.navigate([`${event?.type}`])
-      }
-      else if((event?.delete) && (event?.type==this.type)) {
-        return ;
-      }
-      
-      switch(this.type){
-        case 'ready_made': {
-          send_form = {
-            promocode:this.form.value.promocode,
-            payment_method:this.form.value.payment_method,
-            ...this.hard_cart_output_form
-          }
-          if(this.form_status==false && (Object.keys(this.hard_storage).length==0)){
-            this.refactor_service.setFormValidation(this.form_status)
-          }
-          else {
-            console.log("type====>ready-made")
-            localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
-            this.order_service.makeOrder(send_form).subscribe((res:any)=>{
-              window.location.href = res?.data?.payment_link;
-             },(err:any)=>{
-               this.toastr.error(err?.error?.errors[0],'Error')
-             })
-          }
-          break;
+        if(!(event?.delete) && event?.type==this.type && this.type=="unready_made") { // && stepper.selectedIndex==0
+          this.counter++ ;
+        }
+        else if((event?.delete) && (event?.type!=this.type)) {
+          this.router.navigate([`${event?.type}`])
+        }
+        else if((event?.delete) && (event?.type==this.type)) {
+          return ;
         }
         
-        case 'unready_made': {
-       
-          if(this.counter==1&& stepper.selectedIndex==0){ //this.counter==1&& 
-            stepper.next();
-          }
-          else if(this.counter>1&& stepper.selectedIndex==1){
-            console.log("type====>unready-made",this.form_status)
+        switch(this.type){
+          case 'ready_made': {
+            if(!event?.type) {
+              return ;
+            }
             send_form = {
               promocode:this.form.value.promocode,
               payment_method:this.form.value.payment_method,
-              ...this.form.value.hard_cart,
               ...this.hard_cart_output_form
             }
-
-            if(this.form_status==false && (Object.keys(this.hard_storage).length==0)){
+            console.log("Here",(this.form_status==false && (Object.keys(this.hard_storage).length==0)))
+            if((this.form_status==false && (Object.keys(this.hard_storage).length==0))) {
               this.refactor_service.setFormValidation(this.form_status)
             }
             else {
-              localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
+              console.log("type====>ready-made") 
               this.order_service.makeOrder(send_form).subscribe((res:any)=>{
+                localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
                 window.location.href = res?.data?.payment_link;
-               },(err:any)=>{
-                 this.toastr.error(err?.error?.errors[0],'Error')
-               })
+              },(err:any)=>{
+                this.toastr.error(err?.error?.errors[0],'Error')
+              })
             }
-          } 
-          break;
-        }
-
-        case 'instant': {
-          send_form = {
-            promocode:this.form.value.promocode,
-            payment_method:this.form.value.payment_method,
-            ...this.form.value.soft_cart,
-            ...this.soft_cart_output_form
+            break;
           }
-          this.refactor_service.setFormValidation(this.form_status)
-          //console.log("type====>instant",form)
-          localStorage.setItem('checkout_soft_form',JSON.stringify(send_form))
-          this.order_service.instantOrder(send_form).subscribe((res:any)=>{
-              // sessionStorage.removeItem("soft_list_names")
-              // sessionStorage.removeItem("soft_list_ids")
-              // sessionStorage.removeItem("soft_list_prices")
-              // sessionStorage.setItem('status','0')
-            window.location.href = res?.data?.payment_link;
-            },(err:any)=>{
-            this.toastr.error(err.error.errors[0],'Error')
-          })
-          break;
-        }
-      }
-    }
-    else {
-      let initialState:any ;
-
-      switch(this.type){
-        case 'ready_made': {
-          initialState = {
-            data: 'ready_made',
-          };
-          break;
-        }
+          
+          case 'unready_made': {
         
-        case 'unready_made': {
-          initialState = {
-            data: 'unready_made',
-          };
-          break;
-        }
+            if(this.counter==1&& stepper.selectedIndex==0){ //this.counter==1&& 
+              stepper.next();
+            }
+            else if(this.counter>1&& stepper.selectedIndex==1){
+              console.log("type====>unready-made",this.form_status)
+              send_form = {
+                promocode:this.form.value.promocode,
+                payment_method:this.form.value.payment_method,
+                ...this.form.value.hard_cart,
+                ...this.hard_cart_output_form
+              }
 
-        case 'instant': {
-          initialState = {
-            data: this.soft_service_id,
-          };
-          break;
+              if(this.form_status==false && (Object.keys(this.hard_storage).length==0)){
+                this.refactor_service.setFormValidation(this.form_status)
+              }
+              else {
+                this.order_service.makeOrder(send_form).subscribe((res:any)=>{
+                  localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
+                  window.location.href = res?.data?.payment_link;
+                },(err:any)=>{
+                  this.toastr.error(err?.error?.errors[0],'Error')
+                })
+              }
+            } 
+            break;
+          }
+
+          case 'instant': {
+            send_form = {
+              promocode:this.form.value.promocode,
+              payment_method:this.form.value.payment_method,
+              ...this.form.value.soft_cart,
+              ...this.soft_cart_output_form
+            }
+            this.refactor_service.setFormValidation(this.form_status)
+            //console.log("type====>instant",form)
+            this.order_service.instantOrder(send_form).subscribe((res:any)=>{
+              localStorage.setItem('checkout_soft_form',JSON.stringify(send_form))
+                // sessionStorage.removeItem("soft_list_names")
+                // sessionStorage.removeItem("soft_list_ids")
+                // sessionStorage.removeItem("soft_list_prices")
+                // sessionStorage.setItem('status','0')
+              window.location.href = res?.data?.payment_link;
+              },(err:any)=>{
+              this.toastr.error(err.error.errors[0],'Error')
+            })
+            break;
+          }
         }
       }
+      else {
+        let initialState:any ;
 
-      this.modalRef = this.modalService.show(UnauthWishlistComponent , { initialState , backdrop:'static', keyboard : false ,class: 'modal-md modal-dialog-centered'});
+        switch(this.type){
+          case 'ready_made': {
+            initialState = {
+              data: 'ready_made',
+            };
+            break;
+          }
+          
+          case 'unready_made': {
+            initialState = {
+              data: 'unready_made',
+            };
+            break;
+          }
+
+          case 'instant': {
+            initialState = {
+              data: this.soft_service_id,
+            };
+            break;
+          }
+        }
+
+        this.modalRef = this.modalService.show(UnauthWishlistComponent , { initialState , backdrop:'static', keyboard : false ,class: 'modal-md modal-dialog-centered'});
+      }
     }
-  }
 }
   

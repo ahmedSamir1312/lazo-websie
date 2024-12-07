@@ -124,6 +124,8 @@ export class VerifyComponent implements OnInit  {
 
     this.service.login(form).subscribe((res:any)=>{
       if(res?.status) {
+        localStorage.removeItem('checkout_hard_form')
+        localStorage.removeItem('checkout_soft_form')
       //  this.toastr.success(res?.message ,'Success');
         localStorage.setItem("token",res?.data?.access_token) 
         // localStorage.setItem("current_admin",JSON.stringify(res?.data)) 
@@ -158,7 +160,8 @@ export class VerifyComponent implements OnInit  {
     }
 
     this.service.signup(form).subscribe((res:any)=>{
-
+      localStorage.removeItem('checkout_hard_form')
+      localStorage.removeItem('checkout_soft_form')
       if(res?.status) {
        // this.toastr.success(res?.message ,'success');
         localStorage.setItem("token",res?.data?.access_token) 

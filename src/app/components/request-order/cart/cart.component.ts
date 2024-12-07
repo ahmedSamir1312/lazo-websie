@@ -36,6 +36,8 @@ export class CartComponent implements OnInit {
     if (segmentGroup) {
       const segments = segmentGroup.segments;
       this.route_id = segments[0]?.path; 
+      console.clear()
+      console.log(" this.route_id", this.route_id)
     }
   
     if(localStorage.getItem('session_id')){
@@ -55,7 +57,7 @@ export class CartComponent implements OnInit {
   cartMenuToggle(status:any) {
     this.hide=status
     this.cartEvent.emit(status);
-    if(this.route_id=='checkout'){
+    if((this.route_id=='ready_made')|| (this.route_id=='unready_made')||(this.route_id=='instant')){
       this.service.setRefreshDiscount({page:'checkout',cart_items:this.cart_items ,subtotal_price:this.subtotal_price ,total_price:this.total_price , shipping_fee:this.shipping_fee , discount:this.discount})
     }
   }
@@ -64,16 +66,16 @@ export class CartComponent implements OnInit {
     this.hide==true
     this.cartMenuToggle(false) ; 
     this.service.setdeleteRefresh(null)
-    if(this.route_id!='checkout'){
-      if(this.cart_type=="ready_made") {
+    // if(this.route_id!='checkout'){
+      // if(this.cart_type=="ready_made") {
         // this.router.navigate(['/checkout'], {queryParams: { 'type': "packaged"}});
-      this.router.navigate(['/ready_made']);
-      }
-      else { //collective cart so user should select gift 
+      this.router.navigate([`/${this.cart_type}`]);
+      // }
+      // else { //collective cart so user should select gift 
        // this.router.navigate(['/checkout']);
-       this.router.navigate(['/unready_made']);
-      }
-    }  
+      //  this.router.navigate(['/unready_made']);
+      // }
+    // }  
    
   }
 
@@ -112,7 +114,7 @@ export class CartComponent implements OnInit {
         this.cart_items=[]
         localStorage.removeItem('session_id')
         if(err?.error?.errors) {
-          if(!(localStorage.getItem('access_token'))&& !(localStorage.getItem('session_id'))) {
+          if(!(localStorage.getItem('token'))&& !(localStorage.getItem('session_id'))) {
             return;
           }else {
             this.toastr.error(err?.error?.errors[0],'Error')

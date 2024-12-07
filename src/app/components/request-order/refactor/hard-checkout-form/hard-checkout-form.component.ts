@@ -50,6 +50,7 @@ export class HardCheckoutFormComponent implements OnInit {
     })
     
     this.refactor_service.getFormValidation().subscribe((res:any)=>{
+      console.log("dasasdsd form hard",res)
       if(res==false) {
         this.submitted=true;
       } 
@@ -105,7 +106,16 @@ export class HardCheckoutFormComponent implements OnInit {
 
       this.f['lat_lng'].setValidators([Validators.required]);
       this.f['lat_lng'].updateValueAndValidity();
+
+      this.f['card_message'].setValidators([]);
+      this.f['card_message'].updateValueAndValidity();
+
     }
+    else {
+      this.f['card_message'].setValidators([Validators.required]);
+      this.f['card_message'].updateValueAndValidity();
+    }
+    
   }
 
   changeRecipientStatus(event:any) {

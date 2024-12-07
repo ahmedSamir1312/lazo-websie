@@ -5,7 +5,7 @@ import { Component, OnInit  ,  HostListener, ViewEncapsulation, EventEmitter, Ou
 import { FormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatMenuModule } from "@angular/material/menu";
-import { Router, RouterModule } from "@angular/router";
+import { NavigationEnd, Router, RouterModule } from "@angular/router";
 import { AuthService } from "../../services/auth.service";
 import { CartService } from "../../services/cart.service";
 import { PublicService } from "../../services/public.service";
@@ -31,13 +31,25 @@ export class NavbarComponent implements OnInit {
   public clicked = false;
   _el: any;
   user:any ={};
-  
+  showCart:boolean=true;
   constructor(private auth:AuthService ,private cart:CartService , public service:PublicService,private router:Router) { 
     this.auth.currentUser.subscribe((currentUserSubject:any) => {
       this.user = currentUserSubject ; 
      // console.log("userrrr",this.user)
     })
     
+    // this.router.events.subscribe((event:any) => {  
+    //   if((event instanceof NavigationEnd)) { //to hide cart icon in checkout page
+    //     console.log("event")  
+    //     const url =event.url.split('/')[1];
+    //     if(url=='ready_made' || url=='unready_made' || url=='instant') {
+    //        this.showCart=false;
+    //     }
+    //     else {
+    //      this.showCart=true;
+    //     }
+    //   } 
+    // });
   }
  
   ngOnInit() {}
