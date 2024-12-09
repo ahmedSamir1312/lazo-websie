@@ -7,7 +7,7 @@ import { ProductComponent } from '../../../shared/product/product.component';
 import { EmptyProductComponent } from '../../../shared/empty-product/empty-product.component';
 import { CartService } from '../../../services/cart.service';
 import {TranslateModule} from '@ngx-translate/core';
-
+import Aos from 'aos';
 @Component({
   selector: 'app-wishlist',
   standalone: true,
@@ -26,7 +26,7 @@ export class WishlistComponent implements OnInit {
   show_products:boolean=false;
   show_service:boolean=false ;
   use_search:boolean=false;
-  
+ 
   constructor(private service:CartService){
     this.use_search=false;
     this.searchInputValue='';
@@ -57,7 +57,8 @@ export class WishlistComponent implements OnInit {
   }
 
   ngOnInit(): void {
-     this.wishlistShow(this.searchInputValue)
+    Aos.init();  
+    this.wishlistShow(this.searchInputValue)
   }
 
   wishlistShow(search:any){

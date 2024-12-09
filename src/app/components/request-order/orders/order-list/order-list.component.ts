@@ -2,12 +2,13 @@ import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { OrdersService } from '../../../../services/orders.service';
- 
+import Aos from 'aos';
+import { MomentPipe } from '../../../../pipes/moment.pipe';
 
 @Component({
   selector: 'order-list',
   standalone: true,
-  imports: [CommonModule , RouterModule  ],  
+  imports: [CommonModule , RouterModule ,MomentPipe ],  
   templateUrl: './order-list.component.html',
   styleUrl: './order-list.component.scss'
 })
@@ -17,7 +18,7 @@ export class OrderListComponent implements OnInit{
   orders:any=[];
   toogle_tabs:boolean=true ;
   constructor(private order:OrdersService){
-  
+    Aos.init();  
     if(sessionStorage.getItem('status')){
       this.status=sessionStorage.getItem('status') 
     }

@@ -11,7 +11,7 @@
     </div>
     
 @if(!toogle_tabs) {  
-    <div class="card mt-4"> 
+    <div class="card mt-4" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"> 
         <div class="row justify-content-between"> 
            
             @if(order?.order_family == "ready_made") {   <!-- all items from one provider--> 
@@ -94,8 +94,10 @@
 
                     <li class="col-xl-2 col-md-4 col-12"> 
                         <img src="assets/orders/date.svg"> 
-                        <h4 class="d-inline"> Date </h4>   
-                        <span class="text-secondary mx-1"> {{order?.delivery_date}}</span> 
+                        <h4 class="d-inline"> Date </h4>  
+                         
+                        <span class="text-secondary mx-1"> {{(order?.created_at|moment:'YYYY-MM-DD')}}  </span>
+                        <!-- <span class="text-secondary mx-1"> {{order?.delivery_date}}</span>  -->
                     </li> 
                   
                     <li class="col-xl-2 col-md-4 col-12"> 
@@ -196,7 +198,7 @@
     </div> 
     
     @if(order?.status_id=='10' || order?.status_id=='11' || order?.status_id=='12' || order?.status_id=='13' || order?.status_id=='14') {
-        <div class="card mt-4">
+        <div class="card mt-4" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
             <div class="col-12 order_info  align-self-center"> 
                 <h2 class="fw-bold px-2"> Cancelled on </h2>
                 <ul class="row  cancelled list-unstyled recipient px-2 py-3 m-2">
@@ -230,7 +232,7 @@
         </div>
     }
    
-    <div class="card mt-4">
+    <div class="card mt-4" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
         <div class="col-12 order_info  align-self-center"> 
             <h2 class="fw-bold px-2"> Recipient Info </h2>
             <ul class="row list-unstyled recipient px-2 py-3 m-2">
@@ -244,7 +246,7 @@
                     <h4 class="d-inline"> Recipient Phone  </h4>
                     <span class="text-secondary mx-1"> {{order?.receiver_phone_number}} </span> 
                 </li>
-                @if(order_type!='instant') { 
+                @if(order_type!='instant' && order?.receiver_address_details) { 
                 <li class="col-xl-5 col-12 px-0"> 
                     <img src="assets/orders/items_num.svg">    
                     <h4 class="d-inline"> Location </h4>
@@ -255,7 +257,7 @@
         </div>
     </div>
 
-    <div class="card mt-4">
+    <div class="card mt-4" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
         <div class="col-12 align-self-center"> 
             <h2 class="fw-bold px-2"> {{order_type!='instant'?'Order Items':'Services'}} </h2>
             @for(item of order?.order_items ; track order) { 
@@ -351,7 +353,7 @@
         </div>
     </div>
 
-    <div class="card mt-4">
+    <div class="card mt-4" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
         <div class="col-12 align-self-center order_info"> 
             <h2 class="fw-bold px-2"> Payment Details </h2>
             <ul class="row list-unstyled payment px-2 py-3 m-2">

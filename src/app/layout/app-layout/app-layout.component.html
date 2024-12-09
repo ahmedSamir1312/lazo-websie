@@ -1,11 +1,13 @@
 <section class="layout" >
- 
+  @if(!mob_toggle) { 
     <app-navbar (cartEvent)="cartMenuToggle($event)" (notificationEvent)="bellMenuToggle($event)"></app-navbar> 
- 
+  }
+  @else {
+    <mobile-navbar (cartEvent)="cartMenuToggle($event)" (notificationEvent)="bellMenuToggle($event)"></mobile-navbar>
+  }
     <app-topbar-filter></app-topbar-filter> 
-  
     <div class="container">
-        <div class="content" style="position: relative; top: 215px;">
+        <div class="content">
             <router-outlet></router-outlet>  
         </div>
     </div>

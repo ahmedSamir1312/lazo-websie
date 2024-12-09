@@ -1,0 +1,97 @@
+<section class="mobile-nav" [ngStyle]="{'height': showMenu==true ? '100vh' : 'auto' ,'overflowY': showMenu==true ? 'scroll' : 'hidden' }">
+    <div class="top-nav"  >
+
+        <div (click)="goHome(); accountTogggle=true ;pofileToggle=true ; bellsToggle=true ; cartToggle=true"> 
+          <img src="assets/shared/logo.svg" alt="logo" height="35px"> 
+        </div>
+      
+        <input id="menu-toggle" type="checkbox" (change)="toggleNavbar($event)"/>
+      
+        <label class='menu-button-container' for="menu-toggle">
+          <div class='menu-button'></div>
+        </label>
+      
+        <ul class="menu" (click)="onClick($event)">
+            @if(!isEmptyObject(user)) {
+                <li class=" row">
+                    <div class="col-6">
+                        <button class="btn btn-danger btn-sm w-100" [routerLink]="['auth']">Login</button>
+                    </div>
+                    <div class="col-6">
+                        <button class="btn btn-outline-danger btn-sm w-100" [routerLink]="['auth/signup']">Signup</button> 
+                    </div>
+                </li>
+            }
+
+            <li (click)="cartMenuToggle(cartToggle)"> 
+                <a>  
+                    <img class="ms-2 me-1 icon" src="assets/icons/cart.svg" alt="cart" height="18px" width="18px"> Cart
+                </a>
+            </li>
+
+            @if(isEmptyObject(user)) {
+                
+                <li [routerLink]="['/profile']">  
+                    <a> 
+                    <img class="ms-2 me-1" src="../../../assets/menu/profile.svg"> Profile 
+                    </a> 
+                </li>
+    
+                <li [routerLink]="['/orders']" (click)="setOrderTab()"> 
+                    <a> 
+                    <img class="ms-2 me-1" src="../../../assets/menu/orders.svg">  Orders
+                    </a>
+                </li> 
+
+                <li [routerLink]="['/wishlist']">   
+                <a> 
+                    <img class="ms-2 me-1" src="../../../assets/menu/heart.svg"> Wishlist 
+                </a>
+                </li> 
+
+                <li> 
+                <a (click)="notificationMenuToggle(bellsToggle) ; bellsToggle=!bellsToggle">  
+                    <img class="ms-2 me-1 icon" src="assets/icons/bell.svg" alt="bell" height="18px" width="18px"> Notifications
+                </a>
+                </li>   
+            }
+
+            <li> 
+                <a> 
+                    <img class="ms-2 me-1" src="../../../assets/menu/lang.svg"> Language 
+                </a> 
+                <span class="lang text-danger float-end mx-1"> English</span>
+            </li>  
+
+            <li> 
+                <a> 
+                    <img class="ms-2 me-1" src="../../../assets/menu/contact.svg"> Contact Us
+                </a>
+            </li>   
+
+            <li>  
+                <a> 
+                    <img class="ms-2 me-1" src="../../../assets/menu/faq.svg"> FAQ
+                </a>
+            </li>     
+
+            <li> 
+                <a> 
+                    <img class="ms-2 me-1" src="../../../assets/menu/terms.svg"> Terms & Conditions
+                </a>
+            </li> 
+
+            <li>  
+                <a> 
+                    <img class="ms-2 me-1" src="../../../assets/menu/privacy.svg"> Privacy & Policy 
+                </a>
+            </li>     
+            
+            @if(isEmptyObject(user)) {
+                <li (click)="Logout()">  
+                    <a class="text-danger"> <img class="ms-2 me-1" src="../../../assets/menu/signup.svg"> Sign out </a> 
+                </li>  
+            }
+        </ul>
+    </div>
+</section>

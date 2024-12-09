@@ -1,0 +1,109 @@
+ 
+import { CommonModule } from "@angular/common";
+import { HttpClientModule } from "@angular/common/http";
+import { Component, OnInit  ,  HostListener, ViewEncapsulation, EventEmitter, Output } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { MatButtonModule } from "@angular/material/button";
+import { MatMenuModule } from "@angular/material/menu";
+import { NavigationEnd, Router, RouterModule } from "@angular/router";
+import { timer } from "rxjs";
+import { AuthService } from "../../services/auth.service";
+import { CartService } from "../../services/cart.service";
+import { PublicService } from "../../services/public.service";
+ 
+ 
+
+@Component({
+  selector: 'mobile-navbar',
+  standalone: true,
+  imports: [ FormsModule, HttpClientModule ,RouterModule ,CommonModule , MatButtonModule, MatMenuModule],
+  templateUrl: './mobile-navbar.component.html',
+  styleUrl: './mobile-navbar.component.scss'
+})
+export class MobileNavbarComponent implements OnInit {
+ 
+  @Output() cartEvent = new EventEmitter<boolean>();
+  @Output() notificationEvent = new EventEmitter<boolean>();
+  cartToggle:boolean=true ;
+  pofileToggle:boolean=true ;
+  bellsToggle:boolean=true ;
+  accountTogggle:boolean=true; 
+  user:any ={};
+  showCart:boolean=true;
+  showMenu:boolean=false
+  constructor(private auth:AuthService ,private cart:CartService , public service:PublicService,private router:Router) { 
+    this.auth.currentUser.subscribe((currentUserSubject:any) => {
+      this.user = currentUserSubject ; 
+    })
+  }
+ 
+  ngOnInit() {}
+
+ 
+  onClick(event:any) {
+    timer(100).subscribe((res:any)=>{
+      this.showMenu=false; 
+      (<HTMLInputElement>document.getElementById('menu-toggle')).checked=false;
+    })
+  }
+
+  isEmptyObject(obj:any) {
+    return (obj && (Object.keys(obj).length!= 0));
+  }
+  
+  toggleNavbar(event:any) {
+    if(event.target.checked==true){
+      this.showMenu=true
+    }else {
+      this.showMenu=false 
+    }
+  }
+
+  goHome() {
+    if(this.router.url!='/') {
+      timer(100).subscribe((res:any)=>{
+        this.showMenu=false; 
+        (<HTMLInputElement>document.getElementById('menu-toggle')).checked=false;
+        this.router.navigate(['/'])
+      })
+     
+    } 
+    else {
+      // this.service.Home().subscribe((res:any)=>{
+      //   this.service.setPublicHomeRefresh(res)
+      // })
+    }
+  
+  }
+
+  Logout() {
+    this.user={}
+    localStorage.removeItem("current_admin") ;
+    localStorage.removeItem("token") ;
+    this.cart.setRefreshSelectedList({list:{} , in_cart:false})
+    this.auth.logout();
+    // this.auth.currentUserSubject.next(null);
+    if(this.router.url!='/') {
+      this.router.navigate(['/'])
+    } 
+    else {
+      this.service.Home().subscribe((res:any)=>{
+        this.service.setPublicHomeRefresh(res)
+     })
+    }
+  }
+ 
+  cartMenuToggle(status:any){
+    this.cartToggle=!this.cartToggle
+    this.cartEvent.emit(status)
+  }
+  
+  notificationMenuToggle(status:any) {
+    this.bellsToggle=!this.bellsToggle
+    this.notificationEvent.emit(status)
+  }
+  
+  setOrderTab() {
+    sessionStorage.setItem('status','0')
+  }
+}

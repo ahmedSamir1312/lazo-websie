@@ -10,7 +10,7 @@ export function createTranslateLoader(http: HttpClient) {
 }
  
 @NgModule({
-  declarations: [],
+  declarations: [ ],
   imports: [
     CommonModule,
     HttpClientModule,

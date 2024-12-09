@@ -31,6 +31,7 @@ export class CartComponent implements OnInit {
   public cart_type:any; 
  
   constructor(private cart:CartService , private router:Router ,private route :ActivatedRoute, private service:OrdersService , private toastr:ToastrService){
+    console.log("Finish orders")
     const urlTree = this.router.parseUrl(this.router.url);
     const segmentGroup = urlTree.root.children['primary'];  
     if (segmentGroup) {

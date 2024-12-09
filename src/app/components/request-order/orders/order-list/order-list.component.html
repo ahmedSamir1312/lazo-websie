@@ -1,7 +1,7 @@
 @if(orders.length!=0 && !toogle_tabs) {  
     <section class="dashboard">  
         @for(order of orders ; track order) { 
-            <div class="card mt-4"> 
+            <div class="card mt-4" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"> 
                 <div class="row justify-content-between"> 
                    
                     @if(order?.order_family == "ready_made") {   <!-- all items from one provider--> 
@@ -77,7 +77,7 @@
                             <li class="col-xl-2 col-md-4 col-12"> 
                                 <img src="assets/orders/date.svg"> 
                                 <h4 class="d-inline"> Date </h4>   
-                                <span class="text-secondary mx-1"> {{order?.delivery_date}}</span> 
+                                <span class="text-secondary mx-1"> {{(order?.created_at|moment:'YYYY-MM-DD')}}</span> 
                             </li> 
                             <!-- } -->
 

@@ -5,11 +5,12 @@ import { BsModalRef, BsModalService, ModalModule } from 'ngx-bootstrap/modal';
 import { OrdersService } from '../../../../services/orders.service';
 import { RateOrderProductsComponent } from '../../../../shared/rate-order-products/rate-order-products.component';
 import { CancelOrderComponent } from '../../../../shared/cancel-order/cancel-order.component';
-
+import Aos from 'aos';
+import { MomentPipe } from '../../../../pipes/moment.pipe';
 @Component({
   selector: 'app-order-details',
   standalone: true,
-  imports: [CommonModule,RouterModule,ModalModule],
+  imports: [CommonModule,RouterModule,ModalModule,MomentPipe],
   templateUrl: './order-details.component.html',
   styleUrl: './order-details.component.scss'
 })
@@ -23,7 +24,7 @@ export class OrderDetailsComponent implements OnInit {
   constructor(private service:OrdersService,private route:ActivatedRoute ,public modalService: BsModalService) {
     //collective  , hard , instant
   //  console.log("detail_params", this.tab_name ,this.order_id , this.order_type)
-  
+  Aos.init();  
   }
   ngOnInit(): void {
    this.getOrderDetails();

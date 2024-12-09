@@ -6,9 +6,9 @@ import moment from 'moment';
 })
 export class MomentPipe implements PipeTransform {
 
-  transform(value: Date|moment.Moment, ...args: any[]): any {
-    let [format] = args;
+  transform(value: string | Date | moment.Moment, format: string = 'MMMM Do YYYY, h:mm:ss a'): string {
+    if (!value) return '';
     return moment(value).format(format);
-}
+  }
 
 }

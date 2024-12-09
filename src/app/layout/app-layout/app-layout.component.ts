@@ -9,12 +9,14 @@ import { CartService } from '../../services/cart.service';
 import { TopbarFilterComponent } from '../../components/filter/topbar-filter/topbar-filter.component';
 import { CartComponent } from '../../components/request-order/cart/cart.component';
 import { NotificationComponent } from '../../components/account/notification/notification.component';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { MobileNavbarComponent } from '../../shared/mobile-navbar/mobile-navbar.component';
  
 
 @Component({
   selector: 'app-app-layout',
   standalone: true,
-  imports: [RouterModule,NavbarComponent ,TopbarFilterComponent ,CartComponent ,NotificationComponent ,CommonModule],
+  imports: [RouterModule,NavbarComponent ,TopbarFilterComponent ,CartComponent ,MobileNavbarComponent ,CommonModule],
   templateUrl: './app-layout.component.html',
   styleUrl: './app-layout.component.scss',
 })
@@ -23,11 +25,20 @@ export class AppLayoutComponent implements OnInit{
   menuState:any = 'out';
   cartHide:boolean=false ;
   bellHide:boolean=false ;
-  constructor( private router:Router , private route:ActivatedRoute ,private cart:CartService) {
+  mob_toggle:boolean=false;
+  constructor( private router:Router , private route:ActivatedRoute ,private observer: BreakpointObserver,private cart:CartService) {
     window.scrollTo({
       top:  0,
       behavior: 'smooth',
     }) ;
+
+    this.observer.observe(['(max-width: 500px)']).subscribe((screenSizes: any) => {
+      if (screenSizes.matches) {
+       this.mob_toggle=true
+      } else {
+       this.mob_toggle=false
+      }
+    });
   }
 
   ngOnInit(): void {

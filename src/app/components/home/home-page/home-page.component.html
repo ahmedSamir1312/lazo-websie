@@ -26,18 +26,18 @@
    }
 </section>
  
-<section class="categories" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"> 
+<section class="categories"> 
     <div class="row my-5"> 
         <div class="col-md-6 col-9 align-self-center"> <h1 class="fw-bold mb-0"> Explore Categories </h1> </div>
         <!-- <div class="col-md-6 col-3 text-end text-danger fw-bold align-self-center"> <a> See All </a> </div> -->
     </div>
   <!-- <h1 class="text-center text-danger"> {{'Categories Coming Soon'}} </h1> -->
   <div> 
-    <app-category></app-category>
+    <app-category data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"></app-category>
   </div>
 </section>
 
-<section class="sellers" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"> 
+<section class="sellers"> 
     <div class="row my-5">
         <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Top sellers </h1> </div>
         @if(seller_arr.length!=0  && list_show == false ) {  
@@ -49,7 +49,7 @@
             <owl-carousel-o [options]="SellerOptions"> 
             @for(seller of seller_arr ; track seller) { 
                     <ng-template carouselSlide>
-                        <div class="card">
+                        <div class="card" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
                             <app-product [data]="{type:'seller',values:seller}"> </app-product>
                         </div>
                     </ng-template> 
@@ -69,19 +69,19 @@
     </div>
 </section>
  
-<section class="occasions" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
+<section class="occasions">
     <div class="row my-5"> 
         <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Gift by Occasion </h1> </div>
         <!-- <div class="col-md-6 col-4 text-end text-danger fw-bold align-self-center"> <a> See All </a> </div> -->
     </div>
 
     <div> 
-       <app-occasions></app-occasions> 
+       <app-occasions data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"></app-occasions> 
     </div>
     <!-- <h1 class="text-center text-danger"> {{'Occasions Coming Soon'}} </h1> -->
 </section> 
 
-<section class="products" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">  
+<section class="products">  
     <div class="row my-5"> 
         <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Best products </h1> </div>
         @if(product_arr.length!=0  && list_show == false ) {  
@@ -96,7 +96,7 @@
             <owl-carousel-o [options]="ProductOptions" #owlElement (translated)="checkCarousel($event)">
                 @for(product of product_arr ; track product) {
                     <ng-template carouselSlide>
-                        <div class="card">
+                        <div class="card" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
                             <app-product [data]="{type:'products',values:product}"> </app-product>
                         </div>
                     </ng-template> 
@@ -119,7 +119,7 @@
     </div>  
 </section>
  
-<section class="services" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">  
+<section class="services">  
 
     <div class="row my-5"> 
         <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Best Services </h1> </div>
@@ -133,8 +133,8 @@
             <owl-carousel-o [options]="ProductOptions">
             @for(service of service_arr ; track service ) {
                 <ng-template carouselSlide>
-                    <div class="card">
-                        <app-product [data]="{type:'services',values:service}"> </app-product>
+                    <div class="card" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
+                        <app-product [data]="{type:'services',values:service}" > </app-product>
                     </div>
                 </ng-template> 
             }
