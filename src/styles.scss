@@ -336,7 +336,7 @@ input::-webkit-inner-spin-button {
 
     accordion-group:not(accordion-group[heading="Filter"]) {
       .card {
-        margin-top: 10px; 
+      //  margin-top: 10px; 
 
         .card-body {
           padding : 0px 20px !important;
@@ -371,6 +371,9 @@ input::-webkit-inner-spin-button {
   
   }
 
+  .panel .accordion-child:not(.panel-open){
+    border-bottom: 1px solid #e9eaef !important;
+  }
  /////////////////////////mat Tabs//////////////////////////
 
   .mat-mdc-tab.mdc-tab {
@@ -896,3 +899,5 @@ input::-webkit-inner-spin-button {
 .leaflet-bottom {
   display: none !important;
 }
+
+ 

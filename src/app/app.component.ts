@@ -17,17 +17,33 @@ export class AppComponent implements OnInit {
   title = 'lazo-website';
   lang='';
 
-  constructor(private public_service:PublicService ,private translate: TranslateService) { 
-    if(sessionStorage.getItem('lang')=='ar') {
-     this.lang='ar';
-    }
-    else {
-    this.lang='en';
-    }
-    
-    translate.setDefaultLang(this.lang);
-    translate.use(this.lang);
   
+  constructor(private service:PublicService ,private translate: TranslateService) { 
+    this.service.getLanguage().subscribe((lang:any)=>{
+     
+      if(lang) {
+        this.lang=lang
+      }
+      else {
+        if(sessionStorage.getItem('lang')=='ar') {
+          this.lang='ar';
+        }
+        else {
+          this.lang='en';
+        }
+      }
+
+      
+      if(this.lang=='ar'){
+        document.body.setAttribute('lang','ar')
+      }
+      else {
+        document.body.setAttribute('lang','en')
+      }
+ 
+      this.translate.setDefaultLang(this.lang);
+      this.translate.use(this.lang);
+     })
     this.HomeData()
   }
 
@@ -35,12 +51,12 @@ export class AppComponent implements OnInit {
   }
   
   HomeData() {
-    this.public_service.Home().subscribe((res:any)=>{ 
+    this.service.Home().subscribe((res:any)=>{ 
       this.data=res['data']
       console.log("Home",this.data)
-      this.public_service.homeBanners.next(res?.data?.banners)
-      this.public_service.homeCategories.next(res?.data?.categories);
-      this.public_service.homeOccasions.next(res?.data?.occasions)
+      this.service.homeBanners.next(res?.data?.banners)
+      this.service.homeCategories.next(res?.data?.categories);
+      this.service.homeOccasions.next(res?.data?.occasions)
     }) 
   }
 }

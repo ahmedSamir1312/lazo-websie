@@ -6,6 +6,7 @@ import { FormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatMenuModule } from "@angular/material/menu";
 import { NavigationEnd, Router, RouterModule } from "@angular/router";
+import { TranslateService } from "@ngx-translate/core";
 import { AuthService } from "../../services/auth.service";
 import { CartService } from "../../services/cart.service";
 import { PublicService } from "../../services/public.service";
@@ -32,11 +33,40 @@ export class NavbarComponent implements OnInit {
   _el: any;
   user:any ={};
   showCart:boolean=true;
-  constructor(private auth:AuthService ,private cart:CartService , public service:PublicService,private router:Router) { 
+  lang:any='en';
+  constructor(private auth:AuthService ,private cart:CartService , public service:PublicService,private router:Router ,private translate:TranslateService) { 
     this.auth.currentUser.subscribe((currentUserSubject:any) => {
       this.user = currentUserSubject ; 
      // console.log("userrrr",this.user)
     })
+    
+    // this.service.getLanguage().subscribe((lang:any)=>{
+     
+    //  if(lang) {
+    //     this.lang=lang
+    //  }
+    //  else {
+    //     if(sessionStorage.getItem('lang')=='ar') {
+    //       this.lang='ar';
+    //     }
+    //     else {
+    //       this.lang='en';
+    //     }
+    //  }
+    
+    // if(this.lang=='ar'){
+    //   document.body.setAttribute('lang','ar')
+    //   console.log("lang",this.lang=='ar')
+    // }
+    // else {
+    //  document.body.setAttribute('lang','en')
+    // }
+
+    // this.translate.setDefaultLang(this.lang);
+    // this.translate.use(this.lang);
+    // })
+
+    
     
     // this.router.events.subscribe((event:any) => {  
     //   if((event instanceof NavigationEnd)) { //to hide cart icon in checkout page
@@ -53,7 +83,17 @@ export class NavbarComponent implements OnInit {
   }
  
   ngOnInit() {}
-
+  changeLanguage(lang:any){
+    if(lang=='ar') {
+      this.lang='en';
+    }
+    else {
+      this.lang='ar';
+    }
+    this.service.setLanguage(this.lang)
+    sessionStorage.setItem('lang',this.lang)
+  }
+ 
   isEmptyObject(obj:any) {
     return (obj && (Object.keys(obj).length!= 0));
   }
@@ -115,17 +155,7 @@ export class NavbarComponent implements OnInit {
   }
  
   @HostListener('window:scroll', ['$event'])
-
-  // onWindowScroll() {
-  //     let element = document.querySelector('.navbar') as HTMLElement;
-  //     if (window.pageYOffset >= element.clientHeight) {
-  //       element.classList.add('navbar-inverse');
-  //     } else {
-  //       element.classList.remove('navbar-inverse');
-  //     }
-  // }
-
-
+  
   setOrderTab() {
     sessionStorage.setItem('status','0')
   }

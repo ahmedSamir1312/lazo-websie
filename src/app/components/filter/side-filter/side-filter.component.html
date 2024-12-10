@@ -30,7 +30,7 @@
      
             @if( type_field=='category' || type_field=='top_seller' || type_field=='stores' || (type_field=='search_results' && !searchSelection)   || (type_field=='filter_result' && !searchSelection) ) {
             <accordion-group heading="Promotion" class="accordion-child" [isOpen]="true" accordionRotateImage>
-                <span accordion-heading >
+                <span accordion-heading>
                     <img src="../../assets/icons/down-arrow.svg"> 
                 </span>
                 <div class="radio">
@@ -68,7 +68,7 @@
             <!-- } -->
     
             @if (searchSelection!='services') { 
-            <accordion-group heading="Occasions"  class="accordion-child" [isOpen]="true" accordionRotateImage>
+            <accordion-group heading="Occasions"  class="accordion-child" [isOpen]="false" accordionRotateImage>
                 <span accordion-heading >
                     <img src="../../assets/icons/down-arrow.svg"> 
                 </span>
@@ -85,7 +85,7 @@
                 </div>
             </accordion-group>
             }
-            <accordion-group heading="Rating" class="accordion-child" [isOpen]="true" accordionRotateImage>
+            <accordion-group heading="Rating" class="accordion-child" [isOpen]="false" accordionRotateImage>
                 <span accordion-heading >
                     <img src="../../assets/icons/down-arrow.svg"> 
                 </span>
@@ -93,7 +93,7 @@
                     @for(rate of Rates.controls; track rate ){ 
                         <ng-container formArrayName="ratings"> 
                             <input [id]="'rate'+$index" type="checkbox" [formControlName]="$index">
-                            <label [for]="'rate'+$index" class="col-12 checkbox">
+                            <label [for]="'rate'+$index" class="col-12 checkbox stars">
                                 <span></span>
                                 <img class="me-2" src="assets/icons/Star.svg" height="16px" width="16px">  {{rates[$index].value}}
                             </label>

@@ -36,7 +36,8 @@
               "node_modules/ngx-toastr/toastr.css",
               "node_modules/leaflet/dist/leaflet.css",
               "src/assets/variables.scss",
-              "src/styles.scss" 
+               "src/styles.scss",
+               "src/assets/rtl.scss"
               
             ],
             "scripts": [
@@ -121,7 +122,8 @@
               "node_modules/ngx-toastr/toastr.css",
               "node_modules/leaflet/dist/leaflet.css",
               "src/assets/variables.scss",
-              "src/styles.scss" 
+              "src/styles.scss",
+              "src/assets/rtl.scss" 
               
             ],
             "scripts": [

@@ -11,6 +11,9 @@ export class PublicService {
   public getPublicHomeRefresh(): Observable<any> { return this.homeRefresh.asObservable()}  //recieve
   public setPublicHomeRefresh(value: any):void { this.homeRefresh.next(value)} //send
 
+  private lang:BehaviorSubject<any> = new BehaviorSubject<any>('');
+  public getLanguage(): Observable<any> { return this.lang.asObservable()}  //recieve
+  public setLanguage(value: any):void { this.lang.next(value)} //send
 
  public homeBanners= new BehaviorSubject<Array<any>>([]);
  public homeCategories= new BehaviorSubject<Array<any>>([]);

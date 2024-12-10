@@ -21,7 +21,7 @@ import Aos from 'aos';
   encapsulation: ViewEncapsulation.None
 })
 export class HomePageComponent implements OnInit{
- 
+  lang:any='en';
   slidesStore:any = [
     {path:'assets/main_banner.svg' ,id:'1' ,alt:'1' ,title:'test'} ,
     {path:'assets/main_banner.svg' ,id:'2' ,alt:'2',title:'test'} ,
@@ -29,6 +29,7 @@ export class HomePageComponent implements OnInit{
   ]
 
   customOptions: OwlOptions = {
+    rtl:this.lang,
     loop: false,
     rewind: true,
     mouseDrag: true,
@@ -54,6 +55,7 @@ export class HomePageComponent implements OnInit{
   }
  
   ProductOptions: OwlOptions = {
+    rtl:this.lang,
     loop: false,
     rewind: true,
     center:false,
@@ -90,7 +92,7 @@ export class HomePageComponent implements OnInit{
   }
 
   SellerOptions: OwlOptions = {
-    // rtl:false,
+    rtl:this.lang,
     loop: false,
     rewind: true,
     center:false,
@@ -140,7 +142,10 @@ export class HomePageComponent implements OnInit{
       behavior: 'smooth',
     }) ;
     
- 
+    this.public_service.getLanguage().subscribe((lang:any)=>{ 
+      this.lang=lang
+    })
+
     this.public_service.getPublicHomeRefresh().subscribe((res:any)=>{
      if(Object.keys(res).length!=0) {
       this.product_arr= res['data']?.top_rated_products;
