@@ -111,6 +111,7 @@
                         <h4 class="d-inline"> Status </h4>
                         <span class=" mx-1"> 
                             @switch(order?.status_id) {
+
                                 @case ('1') {
                                     <span class="text-yellow"> Pending</span>
                                 } 
@@ -120,18 +121,21 @@
                                 @case ('3') {
                                     <span class="text-yellow"> Pending</span>
                                 } 
+
                                 @case ('4') {
-                                    <span class="text-success"> Preparing</span>
+                                    <span class="text-info"> Preparing</span>
                                 } 
                                 @case ('5') {
-                                    <span class="text-warning"> Shipped</span>
+                                    <span class="text-info"> Preparing</span>
                                 } 
                                 @case ('5.5') {
-                                    <span class="text-info"> Delivered</span>
+                                    <span class="text-info"> Preparing</span>
                                 } 
+                                 
                                 @case ('8') {
                                     <span class="text-success"> Finished</span>
                                 } 
+
                                 @case ('10') {
                                     <span class="text-danger"> Cancelled </span>
                                 } 
@@ -149,13 +153,13 @@
                             @if(order?.order_family=='collective') { 
                                 @switch(order?.status_id) {
                                     @case ('6') {
-                                        <span class="text-info"> Packaging</span>
+                                        <span class="text-info"> Preparing</span>
                                     } 
                                     @case ('6.5') {
-                                        <span class="text-info"> Shipped</span>
+                                        <span class="text-info"> Preparing</span>
                                     } 
                                     @case ('7') {
-                                        <span class="text-info"> Delivered</span>
+                                        <span class="text-warning"> Shipped</span>
                                     } 
                                 }
                             }
@@ -188,11 +192,11 @@
                 </div>
             }
 
-            @if( ((order?.rejected_providers_ids==null) && (order?.rejected_order_items==null) && (tab_name=='new')) && (order?.status_id=='1' || order?.status_id=='2' ||  order?.status_id=='3' || order?.status_id=='5'|| order?.status_id=='5.5' || order?.status_id=='6.5'|| order?.status_id=='7')) { 
+            <!-- @if( ((order?.rejected_providers_ids==null) && (order?.rejected_order_items==null) && (tab_name=='new')) && (order?.status_id=='1' || order?.status_id=='2' ||  order?.status_id=='3' || order?.status_id=='5'|| order?.status_id=='5.5' || order?.status_id=='6.5'|| order?.status_id=='7')) { 
                 <div class="col-12 complete_order mt-3">
                     <p class="p-3 mb-0">{{order?.status}}</p>
                 </div>
-            }
+            } -->
  
         </div>
     </div> 
@@ -221,12 +225,13 @@
                         <span class="text-secondary mx-1"> {{order?.cancelled_by}}</span> 
                     </li>
                     } 
-                    <!-- <li class="col-xl-5 col-md-6 col-12"> 
+                    @if(order?.cancelled_by=='admin') { 
+                    <li class="col-xl-5 col-md-6 col-12"> 
                         <img src="assets/orders/cancelled_by.svg"  class="mb-1">       
                         <h4 class="d-inline"> Reason for Cancelation </h4>
                         <span class="text-secondary mx-1"> {{order?.cancellation_reason}}</span> 
-                    </li> -->
-  
+                    </li>
+                    }
                 </ul>
             </div>
         </div>
