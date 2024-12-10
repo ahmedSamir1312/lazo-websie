@@ -390,14 +390,14 @@ export class RefactorCheckoutComponent implements OnInit {
    
     slideStepper(event:any,stepper:MatStepper) {
       let send_form :any;
-   
+      console.log("eventeventeventeventeventevent",event)
       this.form.patchValue({
         promocode:(event?.code) ? event.code :null, 
       })
 
       if((localStorage.getItem('token'))) {
 
-        if(!(event?.delete) && event?.type==this.type && this.type=="unready_made") { // && stepper.selectedIndex==0
+        if((!(event?.delete) && event?.type==this.type && this.type=="unready_made")) { // && stepper.selectedIndex==0
           this.counter++ ;
         }
         else if((event?.delete) && (event?.type!=this.type)) {

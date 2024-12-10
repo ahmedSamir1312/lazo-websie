@@ -1,9 +1,9 @@
-import { Component,OnInit } from '@angular/core';
+import { Component,OnInit, ViewChild } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { PublicService } from './services/public.service';
 import { SharedModule } from './shared.module';
-  
+
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -16,6 +16,7 @@ export class AppComponent implements OnInit {
   data:any=[];
   title = 'lazo-website';
   lang='';
+
   constructor(private public_service:PublicService ,private translate: TranslateService) { 
     if(sessionStorage.getItem('lang')=='ar') {
      this.lang='ar';

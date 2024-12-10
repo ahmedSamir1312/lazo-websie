@@ -9,7 +9,7 @@ import { ChevronLeft, ChevronRight} from 'angular-feather/icons';
 import {  HttpClient, HttpClientModule, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { PublicService } from './services/public.service';
 import { FilterService } from './services/filter.service';
-import { provideAnimations } from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule, provideAnimations } from '@angular/platform-browser/animations';
 import { provideToastr } from 'ngx-toastr';
 import { DetailsService } from './services/details.service';
 import { jwtInterceptor } from './helpers/jwt.interceptor';
@@ -21,6 +21,7 @@ import { UrlService } from './services/url.service';
 import { OrdersService } from './services/orders.service';
 import { errorInterceptor } from './helpers/error.interceptor';
 import { RefactorCheckoutService } from './services/refactor-checkout.service';
+import { NgxSpinnerModule } from '@hardpool/ngx-spinner';
  
 const icons = {
   ChevronRight,
@@ -36,7 +37,8 @@ export const appConfig: ApplicationConfig = {
       preventDuplicates: true, // Prevent duplicate toasts
       closeButton: true,   // Show a close button on the toast
       progressBar: true,   // Show a progress bar
-    }  ) ,
+    }) ,NgxSpinnerModule  ,
+    BrowserAnimationsModule,
     provideHttpClient(withInterceptors([jwtInterceptor ,errorInterceptor])) , provideRouter(routes, withComponentInputBinding()),BsModalService
     ] 
 };

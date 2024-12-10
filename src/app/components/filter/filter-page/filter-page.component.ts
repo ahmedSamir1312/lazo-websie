@@ -13,6 +13,7 @@ import { FormsModule } from '@angular/forms';
 import { EmptyProductComponent } from '../../../shared/empty-product/empty-product.component';
  // import { InfiniteScrollModule } from 'ngx-infinite-scroll';
  import Aos from 'aos';
+
 @Component({
   selector: 'app-filter-page',
   standalone: true, 

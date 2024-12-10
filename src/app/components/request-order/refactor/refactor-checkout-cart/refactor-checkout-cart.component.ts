@@ -276,7 +276,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
    }
    else {
      if(this.code && this.submitted && !this.codeError) {
-     this.slide.emit({code:this.code});
+     this.slide.emit({type:this.refactor_type,code:this.code});
      //console.log("else if")
     }else {
       this.slide.emit({type:this.refactor_type});
