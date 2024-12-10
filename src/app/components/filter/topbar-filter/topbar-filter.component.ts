@@ -136,12 +136,10 @@ export class TopbarFilterComponent implements OnInit {
   filterList(){
     this.public_service.homeCategories.pipe(map((response:any)=>response)).subscribe((categories:any)=>{
       this.categories=categories;
-   //   console.log("filterCategories",this.categories)
     })
 
     this.public_service.homeOccasions.pipe(map((response:any)=>response)).subscribe((occasions:any)=>{
-    this.occasions=occasions;
-     // console.log("homeOccasions",this.occasions)
+      this.occasions=occasions;
     })
   
   }
@@ -153,26 +151,13 @@ export class TopbarFilterComponent implements OnInit {
     
     switch(type){
       case 'category' : {
-        // if(this.searchText) {
-        //   this.router.navigate(['/filter'], {queryParams: { category:obj?.id,search:this.searchText}}); 
-        //   return ;
-        // }
-       // else {
         this.top_service.setPublicSearchRefresh(null)
         this.router.navigate(['/filter'], {queryParams: { category:obj?.id} });  
-           
-     //   }
         break ;
       }
       case 'occasion' : {
-        // if(this.searchText) {
-        //   this.router.navigate(['/filter'], {queryParams: { occasion: obj?.id,search:this.searchText}}); 
-        //   return ;
-        // }
-        // else {
-          this.top_service.setPublicSearchRefresh(null)
-          this.router.navigate(['/filter'], {queryParams: { occasion: obj?.id} });  
-        // }
+        this.top_service.setPublicSearchRefresh(null)
+        this.router.navigate(['/filter'], {queryParams: { occasion: obj?.id} });  
         break ;
       }
     }
@@ -185,13 +170,9 @@ export class TopbarFilterComponent implements OnInit {
     this.searchSelect=event
     this.top_service.setTopFilterRefresh({title:this.searchSelect,value:null})
   }
-  @ViewChild('ngSelect', { static: true }) ngSelect: any;
+ 
   ngAfterViewInit() {
-    const dropdownElement = this.ngSelect.element;
-    dropdownElement.addEventListener('click', (event: any) => {
-      //  this.onChangeSearch(this.searchText)
-      // console.log("searchSelect",event,this.searchSelect)
-    });
+    
   }
 
   onChangeSearch(value:any){

@@ -8,10 +8,10 @@
           <a>Categories <img src="assets/icons/down-arrow.svg" height="20px"> </a>
           <div class="mega-menu-container">
             <div class="mega-menu-grid">
-              <div class="sub-nav-column  container">
+              <div class="sub-nav-column container">
                 <ul class="collection row">
                   @for(category of categories ; track category ){
-                    <li class="collection-item col-md-4"  >
+                    <li class="collection-item col-md-4">
                         <a (click)="filterTopbar('category',category)"> {{(category?.name_en || '') | titlecase}} <img src="assets/icons/down-arrow.svg" height="16px"> </a>
                     </li>
                   } 
@@ -27,7 +27,7 @@
               <div class="sub-nav-column container">
                 <ul class="collection row">
                   @for(occasion of occasions ; track occasion ){
-                    <li class=" collection-item col-md-4" > 
+                    <li class="collection-item col-md-4"> 
                       <a  (click)="filterTopbar('occasion',occasion)">  {{(occasion?.name_en || '') | titlecase}} <img src="assets/icons/down-arrow.svg" height="16px"> </a>
                     </li>
                   } 
@@ -45,7 +45,7 @@
           <div class="filter text-end">   
             <ng-select [(ngModel)]="searchSelect" #ngSelect (change)="searchInputFilterValue($event) ;onChangeSearch(searchText)"> <!--(click)=" onChangeSearch(searchText)"-->
                @for(type of types ; track type) {
-                <ng-option [value]="type"   > {{type}} </ng-option>   
+                <ng-option [value]="type"> {{type}} </ng-option>   
               } 
             </ng-select>
           </div>
