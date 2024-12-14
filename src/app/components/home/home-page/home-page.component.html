@@ -29,7 +29,7 @@
  
 <section class="categories"> 
     <div class="row my-5"> 
-        <div class="col-md-6 col-9 align-self-center"> <h1 class="fw-bold mb-0"> Explore Categories </h1> </div>
+        <div class="col-md-6 col-9 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.CATEGORIES'|translate}} </h1> </div>
         <!-- <div class="col-md-6 col-3 text-end text-danger fw-bold align-self-center"> <a> See All </a> </div> -->
     </div>
   <!-- <h1 class="text-center text-danger"> {{'Categories Coming Soon'}} </h1> -->
@@ -40,7 +40,7 @@
 
 <section class="sellers"> 
     <div class="row my-5">
-        <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Top sellers </h1> </div>
+        <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.SELLERS'|translate}} </h1> </div>
         @if(seller_arr.length!=0  && list_show == false ) {  
             <div class="col-md-6 col-4 text-end align-self-center"> <a class=" text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'top_seller' }"> See All </a> </div>
         }
@@ -66,13 +66,13 @@
                 }
             </owl-carousel-o> 
         }
-        @else if (seller_arr.length == 0 && list_show == false) {  No Stores Yet }
+        @else if (seller_arr.length == 0 && list_show == false) { {{'HOME.NO_STORES'|translate}} }
     </div>
 </section>
  
 <section class="occasions">
     <div class="row my-5"> 
-        <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Gift by Occasion </h1> </div>
+        <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.OCCAIONS'|translate}} </h1> </div>
         <!-- <div class="col-md-6 col-4 text-end text-danger fw-bold align-self-center"> <a> See All </a> </div> -->
     </div>
 
@@ -84,7 +84,7 @@
 
 <section class="products">  
     <div class="row my-5"> 
-        <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Best products </h1> </div>
+        <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.PRODUCTS'|translate}} </h1> </div>
         @if(product_arr.length!=0  && list_show == false ) {  
            <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'best_products' }"> See All </a> </div>
         }
@@ -116,14 +116,14 @@
             }
             </owl-carousel-o>
         }
-        @else if(product_arr.length==0 && list_show == false) { No Products Yet }
+        @else if(product_arr.length==0 && list_show == false) { {{'HOME.NO_PRODUCTS'|translate}} }
     </div>  
 </section>
  
 <section class="services">  
 
     <div class="row my-5"> 
-        <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> Best Services </h1> </div>
+        <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0">{{'HOME.SERVICES'|translate}} </h1> </div>
         @if(service_arr.length!=0 && list_show == false) { 
            <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'best_services' }"> See All </a> </div>
         }
@@ -150,7 +150,7 @@
                 }
             </owl-carousel-o>
         }
-        @else if(service_arr.length==0 && list_show == false) { No Services Yet }
+        @else if(service_arr.length==0 && list_show == false) { {{'HOME.NO_SERVICES'|translate}} }
     </div> 
 
 </section>

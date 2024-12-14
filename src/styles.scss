@@ -310,8 +310,9 @@ input::-webkit-inner-spin-button {
     }
     
 
-    accordion-group[heading="Filter"] {
-    .panel-heading:first-of-type {
+    // accordion-group[heading="Filter"] {
+    accordion-group[name="Filter"]{ 
+     .panel-heading:first-of-type {
         pointer-events: none;
         background-color:#F4F5F7 !important;
         @media (max-width:425px) {  pointer-events: auto; } 
@@ -334,7 +335,8 @@ input::-webkit-inner-spin-button {
       }
     }
 
-    accordion-group:not(accordion-group[heading="Filter"]) {
+    // accordion-group:not(accordion-group[heading="Filter"]) {
+      accordion-group:not(accordion-group[name="Filter"]) {
       .card {
       //  margin-top: 10px; 
 

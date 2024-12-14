@@ -5,11 +5,12 @@ import { MatRadioModule } from '@angular/material/radio';
 import { ActivatedRoute } from '@angular/router';
 import { timer } from 'rxjs';
 import { CartService } from '../../../../services/cart.service';
+import { TranslateModule } from '@ngx-translate/core';
  
 @Component({
   selector: 'item-lists',
   standalone: true,
-  imports: [ CommonModule,FormsModule, ReactiveFormsModule , MatRadioModule],
+  imports: [ CommonModule,FormsModule,TranslateModule, ReactiveFormsModule , MatRadioModule],
   templateUrl: './item-lists.component.html',
   styleUrl: './item-lists.component.scss'
 })

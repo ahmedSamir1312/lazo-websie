@@ -1,12 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { ReadMoreDescriptionComponent } from '../../../../shared/read-more-description/read-more-description.component';
+import { TranslateModule } from '@ngx-translate/core';
  
 
 @Component({
   selector: 'rating-review',
   standalone: true,
-  imports: [CommonModule , ReadMoreDescriptionComponent],
+  imports: [CommonModule ,TranslateModule, ReadMoreDescriptionComponent],
   templateUrl: './rating-review.component.html',
   styleUrl: './rating-review.component.scss'
 })

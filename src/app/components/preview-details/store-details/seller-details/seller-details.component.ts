@@ -10,13 +10,14 @@ import { MatButtonModule } from '@angular/material/button';
 import { SearchByNamePipe } from '../../../../pipes/search-by-name.pipe';
 import { ReadMoreDescriptionComponent } from '../../../../shared/read-more-description/read-more-description.component';
 import { RatingReviewComponent } from '../../product-details/rating-review/rating-review.component';
+import { TranslateModule } from '@ngx-translate/core';
  
  
  
 @Component({
   selector: 'app-seller-details',
   standalone: true,
-  imports: [CommonModule,RouterModule ,FormsModule, MatButtonModule, MatMenuModule , ReactiveFormsModule ,NgSelectModule,MatTabsModule,SearchByNamePipe,StoreCategoriesProductsComponent ,ReadMoreDescriptionComponent ,RatingReviewComponent],
+  imports: [CommonModule ,TranslateModule,RouterModule ,FormsModule, MatButtonModule, MatMenuModule , ReactiveFormsModule ,NgSelectModule,MatTabsModule,StoreCategoriesProductsComponent ,ReadMoreDescriptionComponent ,RatingReviewComponent],
   templateUrl: './seller-details.component.html',
   styleUrl: './seller-details.component.scss'
 })

@@ -5,7 +5,7 @@
         <h1 class="fw-bold mb-0">   
           <a class="lazo_title" (click)="back()"> <!--[routerLink]="['/']"   [routerLink]="['/filter']" [queryParams]="{ type:type+'s' }"-->    
             <img src="assets/icons/Arrow_Left.svg">  
-            {{type|titlecase}} Details
+            {{type|translate}} {{'PRODUCT_DETAILS.DETAILS'|translate}}
           </a>
          </h1>
       </div>
@@ -30,23 +30,23 @@
           <div class="col-lg-4 col-12 m-auto">
             @if(type=='product' && details?.has_stock=='1') { 
               <!-- <p class="stock text-success mb-0 mt-2"> {{details?.amount !=0 ? details?.amount +'  In Stock' : ' Out Of Stock'}}</p> -->
-              <p class="stock text-success mb-0 mt-2"> {{details?.amount !=0 ? 'In Stock' : 'Out Of Stock'}}</p>
+              <p class="stock text-success mb-0 mt-2"> {{ ( (details?.amount !=0) ? ('BUTTONS.IN_STOCK') : ('BUTTONS.OUT_STOCK') ) |translate}}</p>
             }
           </div>
           
           <div class="col-lg-8 col-md-8 col-7 mt-3 mx-auto">
             <h1 class="price mb-0 mt-2"> 
               @if( ( !details?.price_after_discount ) || (details?.price == details?.price_after_discount) ) {
-                <span class="text-danger fw-bold"> SAR {{details?.price}} </span>
+                <span class="text-danger fw-bold"> {{'APP.SAR'|translate}} {{details?.price}} </span>
               }
               @else {
-                <span class="text-danger fw-bold"> SAR {{details?.price_after_discount}} </span>
+                <span class="text-danger fw-bold"> {{'APP.SAR'|translate}} {{details?.price_after_discount}} </span>
                 <span class="text-secondary"> 
-                  <del> SAR {{details?.price}} </del> 
+                  <del> {{'APP.SAR'|translate}} {{details?.price}} </del> 
                </span> 
               }
                 
-              <small class="w-100 text-secondary d-block"> All prices include VAT</small>
+              <small class="w-100 text-secondary d-block">{{'PRODUCT_DETAILS.HINT'|translate}}</small>
             </h1>
           </div>
 
@@ -62,21 +62,21 @@
 
           @if(details?.description) {  
             <div class="col-lg-12 col-12 mt-3  m-auto">
-              <h2 class="mb-0 mt-2 fw-bold">Description</h2>
+              <h2 class="mb-0 mt-2 fw-bold">{{'PRODUCT_DETAILS.DESCRIPTION'|translate}}</h2>
               <read-more-description [data]="details?.description"></read-more-description>
             </div>
           }
 
           <div class="col-lg-12 col-12 mt-3  m-auto">
-           
-            <h2 class="fw-bold mb-0">About {{type|titlecase}}</h2>
+             
+            <h2 class="fw-bold mb-0">{{'PRODUCT_DETAILS.ABOUT'|translate}} {{type|translate}}</h2>
 
             @if(type=='product') {  <!-- Product Details-->
 
               <ul class="list-unstyled">
 
                 <li> 
-                  <span> Product Color : </span> 
+                  <span> {{'PRODUCT_DETAILS.COLOR'|translate}} </span> 
                   @if(details?.colors.length!=0) {
                     @for(color of details?.colors ; track color) {  
                       <span class="text-secondary multi">  <span class="d-inline-block color" [style.backgroundColor]="color?.hexcode"></span> {{color?.name|titlecase}} </span>
@@ -85,7 +85,7 @@
                 </li>
 
                 <li> 
-                  <span> Product Size : </span>
+                  <span>{{'PRODUCT_DETAILS.SIZE'|translate}} </span>
 
                   @if(details?.sizes.length!=0) {
 
@@ -96,13 +96,13 @@
                   }
 
                   @else { 
-                    <span class="text-secondary"> No sizes available </span>
+                    <span class="text-secondary">{{'PRODUCT_DETAILS.NO_AVAILABLE_SIZE'|translate}} </span>
                   }
                 </li>
 
                 <li> 
 
-                  <span> Categories : </span> 
+                  <span> {{'PRODUCT_DETAILS.CATEGORIES'|translate}} </span> 
 
                   @if(details?.categories.length!=0) {
 
@@ -112,14 +112,14 @@
 
                   }
                   @else { 
-                    <span class="text-secondary"> No categories available </span>
+                    <span class="text-secondary"> {{'PRODUCT_DETAILS.NO_AVAILABLE_CATEGORIES'|translate}} </span>
                   }
 
                 </li>
 
                 <li> 
 
-                  <span> Occasions : </span>
+                  <span>{{'PRODUCT_DETAILS.OCCASIONS'|translate}} </span>
 
                   @if(details?.occasions.length!=0) {
 
@@ -130,12 +130,12 @@
                     }
                   }
                   @else { 
-                    <span class="text-secondary"> No occasions available </span>
+                    <span class="text-secondary">{{'PRODUCT_DETAILS.NO_AVAILABLE_OCCASIONS'|translate}} </span>
                   }
                 </li>
 
                 <li> 
-                  <span> Expected Time for processing : </span>
+                  <span> {{'PRODUCT_DETAILS.EXPECTED_TIME'|translate}}</span>
                   <span class="text-secondary"> {{details?.expected_processing_time}}</span>
                 </li>
 
@@ -146,13 +146,13 @@
               <ul class="list-unstyled">
 
                 <li> 
-                  <span> Expected Time for processing : </span>
+                  <span> {{'PRODUCT_DETAILS.EXPECTED_TIME'|translate}} </span>
                   <span class="text-secondary"> {{details?.duration}}</span>
                 </li>
 
                 <li> 
 
-                  <span> Card Type : </span>
+                  <span>{{'PRODUCT_DETAILS.CARD_TYPE'|translate}}</span>
                   <ng-container [ngSwitch]="details?.card_type">
                     <span class="text-secondary" *ngSwitchCase="'soft_card'">{{'soft card' | titlecase}}</span>
                     <span class="text-secondary" *ngSwitchCase="'hard_card'">{{'hard card' | titlecase}}</span>
@@ -162,23 +162,23 @@
                 </li>
 
                 <li> 
-                  <span> Price for hard card :</span>
-                  <span class="text-secondary">  SAR {{ details?.card_price || 0}}</span>
+                  <span>{{'PRODUCT_DETAILS.HARD_PRICE'|translate}}</span>
+                  <span class="text-secondary">  {{'APP.SAR'|translate}} {{ details?.card_price || 0}}</span>
                 </li>
     
                 <li> 
-                  <span> Card Expiration :</span>
+                  <span>{{'PRODUCT_DETAILS.CARD_DATE'|translate}}</span>
                   <span class="text-secondary"> {{details?.card_expiration}}</span>
                 </li>
 
                 <li> 
-                  <span> provide this service out of the store :</span>
+                  <span>{{'PRODUCT_DETAILS.ONLINE_STORE'|translate}}</span>
                   <span class="text-secondary"> {{details?.is_service_deliverable_outside_store==1?'Yes':'No'}}</span>
                 </li>
 
                 <li> 
 
-                  <span> Categories : </span> 
+                  <span>{{'PRODUCT_DETAILS.CATEGORIES'|translate}}</span> 
 
                   @if(details?.categories.length!=0) {
 
@@ -188,7 +188,7 @@
 
                   }
                   @else { 
-                    <span class="text-secondary"> No categories available </span>
+                    <span class="text-secondary"> {{'PRODUCT_DETAILS.NO_AVAILABLE_CATEGORIES'|translate}}</span>
                   }
 
                 </li>
@@ -212,7 +212,7 @@
  
   </div>
  
-  <h2 class="fw-bold my-4">Sold By</h2>
+  <h2 class="fw-bold my-4">  {{'PRODUCT_DETAILS.SOLD_BY'|translate}} </h2>
 
   <div class="row sold_by"> 
 
@@ -271,7 +271,7 @@
   </div>
 
   @if( details?.overall_rating) {   
-    <h2 class="fw-bold my-4">Product Ratings & Reviews</h2>
+    <h2 class="fw-bold my-4"> {{'PRODUCT_DETAILS.RATING_REVIEWS'|translate}}</h2>
   } 
 
   <rating-review [data]="feedBack"> </rating-review> 
@@ -279,7 +279,7 @@
   @if(related_data.length!=0) {  
     <div class="products">  
       <div class="row my-4"> 
-          <div class="col-12 align-self-center"> <h2 class="fw-bold mb-0"> Related {{type|titlecase}}s </h2> </div> 
+          <div class="col-12 align-self-center"> <h2 class="fw-bold mb-0"> {{'PRODUCT_DETAILS.RELATED_PRODUCTS'|translate}} {{type|translate}} </h2> </div> 
           <!-- <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" (click)="getAllRelatedProducts()"> See All </a> </div> [routerLink]= "['/filter']" [queryParams]=" { 'type' : type == 'service' ? 'services' : 'products' } " -->
       </div>
       <div class="product_carousel mb-3"> 

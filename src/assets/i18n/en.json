@@ -1,6 +1,21 @@
 {
+    "products":"products",
+    "services":"services",
+    "stores":"stores" ,
+
+    "product":"product",
+    "service":"service",
+    "store":"store" ,
+
     "APP": {
-      "NAME":"LAZO" 
+      "NAME":"LAZO",
+      "LOCATION":"Riyadh",
+      "LANG":"Language",
+      "CONTACT_US":"Contact Us",
+      "FAQ":"FAQ",
+      "TERMS_CONDITIONS":"Terms & Conditions",
+      "PRIVACY_POLICY":"Privacy Policy",
+      "SAR":"SAR"      
     },
   
     "AUTH_SLIDER": {
@@ -19,13 +34,140 @@
         "TITLE":"Login",
         "WELCOME_MESSAGE":"Welcome Back!",
         "WELCOME_DESCRIPTION":"Hala! Let's get started",
-        "HAVE_ACCOUNT":"Don’t have an account?"
+        "DONT_HAVE_ACCOUNT":"Don’t have an account?"
     },
-    "SIGNUP":{
-        "TITLE":"Signup"
+
+    "SIGNUP": {
+        "TITLE":"Signup",
+        "WELCOME_MESSAGE":"Welcome Friend!",
+        "HAVE_ACCOUNT":"Have an account?"
     },
-    "VALIDATION":{
-        "VALIDATION_REQUIRED_MESSAGE":"*This field is required",
-        "VALIDATION_PHONE_PATTERN":"*This field must be 9 number and start with 5"
+
+    "VERIFY": {
+        "TITLE":"Verification Code",
+        "DESCRIPTION":"Please enter the verification code you received from",
+        "BACK_LOGIN":"Back To Log in",
+        "BACK_SIGNUP":"Back To Sign up",
+        "HINT":"Verification code will be sent within ",
+        "RESEND":"Resend verification code",
+        "SEND":"Send"
+    },
+     
+    "BUTTONS": {
+      "LOGIN":"Login",
+      "SIGN_OUT":"Sign Out",
+      "ACCOUNT":"Account",
+      "SEE_ALL":"See All",
+      "CATEGORIES":"Categories",
+      "OCCAIONS":"Occasions",
+      "PRODUCTS":"Products",
+      "SERVICES":"Services",
+      "STORES":"Stores",
+      "RATINGS":"Ratings",
+      "VIEW_DETAILS":"View Details",
+      "VIEW_STORE":"View Store",
+       
+      "ORDER_NOW":"Order Now",
+      "ADDED":"Added",
+      "SAVED":"Saved",
+      "OUT_STOCK":"Out Of Stock",
+      "IN_STOCK":"In Stock",
+      "ADD_TO_CART":"Add To Cart",
+      "SAVE_CHANGES":"Save Changes",
+      "MORE":"More",
+      "LESS":"Less",
+
+      "APPLY":"Apply",
+      "RESET":"Reset",
+      "FILTER":"Filter",
+      "PRICE":"Price",
+      "PROMOTION":"Promotion",
+      "PROMOT":"Promoted",
+      "NOT_PROMOT":"Not Promoted"
+    },
+     
+    "VALIDATION": {
+        "REQUIRED_MESSAGE":"*This field is required",
+        "PHONE_PATTERN":"*This field must be 9 number and start with 5",
+        "IMAGE_SIZE":"Image size must be less than 600KB"
+    },
+     
+    "PLACEHOLDERS": {
+      "FULL_NAME":"Full Name",
+      "PHONE":"Phone Number",
+      "EMAIL":"Email Address (optional)",
+      "SEARCH_BY":"Search by",
+      "FROM":"From",
+      "TO":"To" 
+     },
+
+    "HOME": {
+      "CATEGORIES":"Explore Categories",
+      "SELLERS":"Top sellers",
+      "OCCAIONS":"Gift by Occasion",
+      "PRODUCTS":"Best products",
+      "SERVICES":"Best Services",
+
+      "NO_STORES":"No Stores Yet",
+      "NO_PRODUCTS":"No Products Yet",
+      "NO_SERVICES":"No Services Yet"
+    },
+    
+    "PROFILE": {
+     "TITLE":"Profile"
+    },
+
+    "ORDERS": {
+     "TITLE":"Orders"
+    },
+
+    "WHISHLIST" : {
+     "TITLE":"Wishlist"
+    },
+     
+    "PRODUCT_DETAILS" : {
+      "DETAILS":"Details",
+      "HINT":"All prices include VAT",
+      "DESCRIPTION":"Description",
+      "ABOUT":"About",
+      "EXPECTED_TIME":"Expected Time for processing :",
+      "CARD_TYPE":"Card Type :",
+      "HARD_PRICE":"Price for hard card :",
+      "CARD_DATE":"Card Expiration :",
+      "ONLINE_STORE":"provide this service out of the store :",
+
+      "CATEGORIES":"Categories :",
+      "NO_AVAILABLE_CATEGORIES":"No categories available",
+
+      "OCCASIONS":"Occasions :",
+      "NO_AVAILABLE_OCCASIONS":"No occasions available",
+
+      "COLOR":"Product Color :",
+
+      "SIZE":"Product Size :",
+      "NO_AVAILABLE_SIZE":"No sizes available", 
+
+      "SOLD_BY":"Sold By",
+      "RATING_REVIEWS":"Product Ratings & Reviews",
+      "BASED_ON":"Based on",
+      "RELATED_PRODUCTS":"Related",
+      "RATE":"ratings",
+
+      "REVIEWS":"reviews",
+      "VIEW":"View",
+ 
+      "RADIO_ITEM":"Choose one item only",
+      "CHECK_ITEM":"Choose more than one item"
+    }, 
+
+    "STORE_DETAILS": {
+      "ABOUT":"About Store",
+      "FILTER":"Filter by Category",
+      "RATING_REVIEWS":"Store Ratings & Reviews",
+      "NO_REVIEWS":"Sorry , No Reviews For This Store",
+      "NO_TYPE":"Sorry , No",
+      "NO_STORE":"For This Store"
     }
 }
+
+ 

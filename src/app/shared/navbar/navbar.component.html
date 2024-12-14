@@ -4,7 +4,7 @@
             <ul class="nav navbar-nav">
                 <li class="nav-item active">
                     <a class="nav-link">
-                        <img src="assets/icons/location.svg" alt="logo"> <span class="text-danger mx-1">Riyadh v1.36</span>
+                        <img src="assets/icons/location.svg" alt="logo"> <span class="text-danger mx-1">{{'APP.LOCATION'|translate}} v1.37</span>
                     </a>
                 </li>
             </ul>
@@ -56,11 +56,11 @@
                
                 @if(isEmptyObject(user)) {
                     <li class="nav-item my-auto">  
-                        <button mat-button [matMenuTriggerFor]="accountMenu" class="account" (click)="accountTogggle=!accountTogggle ;pofileToggle=true ; bellsToggle=true ; cartToggle=true"> Account <img src="../../../assets/menu/down_arrow.svg"> </button>  
+                        <button mat-button [matMenuTriggerFor]="accountMenu" class="account" (click)="accountTogggle=!accountTogggle ;pofileToggle=true ; bellsToggle=true ; cartToggle=true"> {{'BUTTONS.ACCOUNT'|translate}} <img src="../../../assets/menu/down_arrow.svg"> </button>  
                         <mat-menu #accountMenu="matMenu"  >
                         <button class="btn btn-danger p-3" mat-menu-item>   
                                 <ul class="list-unstyled account_list"> 
-                                    <li>  
+                                    <!-- <li>  
                                         <a class="d-flex"> 
                                             <img class="mx-2" src="../../../assets/menu/balance.svg"> 
                                             <div> 
@@ -68,38 +68,38 @@
                                             <h2 class="mb-0">SAR {{user?.client?.balance}}</h2>
                                             </div>
                                         </a> 
-                                    </li>
+                                    </li> -->
 
                                     <li [routerLink]="['/profile']">  
-                                    <a> <img class="ms-2 me-1" src="../../../assets/menu/profile.svg">  <span> Profile </span> </a> 
+                                    <a> <img class="ms-2 me-1" src="../../../assets/menu/profile.svg"> <span> {{'PROFILE.TITLE'|translate}} </span> </a> 
                                     </li>
                                     <li [routerLink]="['/orders']" (click)="setOrderTab()"> 
-                                    <a> <img class="ms-2 me-1" src="../../../assets/menu/orders.svg"> <span> Orders </span> </a>
+                                    <a> <img class="ms-2 me-1" src="../../../assets/menu/orders.svg"> <span> {{'ORDERS.TITLE'|translate}} </span> </a>
                                     </li> 
                                     <li [routerLink]="['/wishlist']">   
-                                        <a> <img class="ms-2 me-1" src="../../../assets/menu/heart.svg"> <span> Wishlist </span>  </a>
+                                        <a> <img class="ms-2 me-1" src="../../../assets/menu/heart.svg"> <span> {{'WHISHLIST.TITLE'|translate}} </span> </a>
                                     </li>    
                                     <li (click)="changeLanguage(lang)"> 
                                         <a> <img class="ms-2 me-1" src="../../../assets/menu/lang.svg">    
-                                            <span> Language </span>
+                                            <span> {{'APP.LANG'|translate}} </span>
                                             <span class="lang text-danger float-end mx-1"> {{ lang == 'en' ? 'English' : 'عربي' }}</span>
                                         </a> 
                                       
                                     </li>   
                                     <li> 
-                                        <a> <img class="ms-2 me-1" src="../../../assets/menu/contact.svg">  <span> Contact Us </span>  </a>
+                                        <a> <img class="ms-2 me-1" src="../../../assets/menu/contact.svg"> <span> {{'APP.CONTACT_US'|translate}} </span> </a>
                                     </li>   
                                     <li>  
-                                        <a> <img class="ms-2 me-1" src="../../../assets/menu/faq.svg">  <span> FAQ </span>  </a>
+                                        <a> <img class="ms-2 me-1" src="../../../assets/menu/faq.svg"> <span> {{'APP.FAQ'|translate}} </span> </a>
                                     </li>     
                                     <li> 
-                                        <a> <img class="ms-2 me-1" src="../../../assets/menu/terms.svg"> <span> Terms & Conditions </span>   </a>
+                                        <a> <img class="ms-2 me-1" src="../../../assets/menu/terms.svg"> <span> {{'APP.TERMS_CONDITIONS'|translate}} </span> </a>
                                     </li>     
                                     <li>  
-                                        <a> <img class="ms-2 me-1" src="../../../assets/menu/privacy.svg">  <span> Privacy & Policy </span>  </a>
+                                        <a> <img class="ms-2 me-1" src="../../../assets/menu/privacy.svg"> <span> {{'APP.PRIVACY_POLICY'|translate}} </span> </a>
                                     </li>     
                                     <li (click)="Logout()">  
-                                        <a class="text-danger"> <img class="ms-2 me-1" src="../../../assets/menu/signup.svg"> <span> Sign out </span>   </a> 
+                                        <a class="text-danger"> <img class="ms-2 me-1" src="../../../assets/menu/signup.svg"> <span> {{'BUTTONS.SIGN_OUT'|translate}} </span> </a> 
                                     </li>     
                                 </ul> 
                             </button>
@@ -110,7 +110,7 @@
                     <li class="nav-item my-auto">
                       
                         <div class="wrapper">
-                            <a href="" role="button" [routerLink]="['auth']">Login</a>
+                            <a href="" role="button" [routerLink]="['auth']"> {{'BUTTONS.LOGIN'|translate}} </a>
                         </div>
                          
                     </li>

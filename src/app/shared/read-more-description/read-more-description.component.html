@@ -5,6 +5,6 @@
     </p>     
 </div> 
 @if(showMore){  
-   <a style="position: relative; z-index: 9;background-color:#fff ; padding: 0 0 0 2px;" class="float-end" [ngClass]="{'text-success less':!toogleShowText , 'text-danger more':toogleShowText}"  (click)="readMore()"> {{ toogleShowText? 'More' : 'Less'}}</a>
+   <a style="position: relative; z-index: 9;background-color:#fff ; padding: 0 0 0 2px;" class="float-end" [ngClass]="{'text-success less':!toogleShowText , 'text-danger more':toogleShowText}"  (click)="readMore()"> {{ ((toogleShowText)? ('BUTTONS.LESS') : ('BUTTONS.MORE'))|translate}}</a>
 }
   

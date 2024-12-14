@@ -16,12 +16,13 @@ import { UrlService } from '../../../../services/url.service';
 import { FilterService } from '../../../../services/filter.service';
 import { DetailsService } from '../../../../services/details.service';
 import { CartService } from '../../../../services/cart.service';
+import { TranslateModule } from '@ngx-translate/core';
  
 
 @Component({
   selector: 'app-product-details',
   standalone: true,
-  imports: [ CommonModule,RouterModule ,CarouselModule,FormsModule ,VerticalGalleryComponent ,RatingReviewComponent ,ReadMoreDescriptionComponent ,ProductComponent ,ItemListsComponent], 
+  imports: [ CommonModule,RouterModule ,TranslateModule ,CarouselModule,FormsModule ,VerticalGalleryComponent ,RatingReviewComponent ,ReadMoreDescriptionComponent ,ProductComponent ,ItemListsComponent], 
   templateUrl: './product-details.component.html',
   styleUrl: './product-details.component.scss',
   encapsulation: ViewEncapsulation.None

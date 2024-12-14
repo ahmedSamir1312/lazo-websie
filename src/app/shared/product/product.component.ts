@@ -1,22 +1,20 @@
 import { Component, Input,  OnInit } from '@angular/core';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { CommonModule } from '@angular/common';
-import { MissingImageDirective } from '../../directives/missing-image.directive';
 import {  Router, RouterModule } from '@angular/router';
 import { HttpClientModule } from '@angular/common/http';
 import { CartService } from '../../services/cart.service';
 import { ToastrService } from 'ngx-toastr';
 import { PublicService } from '../../services/public.service';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
-import { LoginComponent } from '../../components/auth/login/login.component';
 import { UnauthWishlistComponent } from '../unauth-wishlist/unauth-wishlist.component';
-import { NgOptimizedImage } from '@angular/common'
 import { LazyBackgroundDirective } from '../../directives/lazy-background.directive';
+import { TranslateModule } from '@ngx-translate/core';
 // import Aos from 'aos';
 @Component({
   selector: 'app-product',
   standalone: true,
-  imports: [CommonModule ,HttpClientModule , RouterModule ,NgOptimizedImage,MissingImageDirective ,LazyBackgroundDirective , LoginComponent] ,  
+  imports: [CommonModule ,HttpClientModule , RouterModule ,TranslateModule ,LazyBackgroundDirective ] ,  
   templateUrl: './product.component.html',
   styleUrl: './product.component.scss'
 })

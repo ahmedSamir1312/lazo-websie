@@ -9,11 +9,12 @@ import { CommonModule, ViewportScroller } from '@angular/common';
 import { PublicService } from '../../../services/public.service';
 import { FilterService } from '../../../services/filter.service';
 import { TopService } from '../../../services/top.service';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-side-filter',
   standalone: true,
-  imports: [ CommonModule ,MatCheckboxModule,AccordionModule , FormsModule , ReactiveFormsModule ,AccordionRotateImageDirective , RouterModule],
+  imports: [ CommonModule ,MatCheckboxModule,AccordionModule ,TranslateModule, FormsModule , ReactiveFormsModule ,AccordionRotateImageDirective , RouterModule],
   templateUrl: './side-filter.component.html',
   styleUrl: './side-filter.component.scss'
 })

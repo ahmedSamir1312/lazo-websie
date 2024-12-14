@@ -7,7 +7,7 @@
                     <div class="list row">
                            <div class="col-8 my-3">
                                 <h2 class="fw-bold text-start mb-2">{{detail_lists[parent_index]?.name_en |titlecase}} {{detail_lists[parent_index]?.id}}</h2> <!--{{detail_lists[parent_index]?.id}}-->
-                                <span class="text-secondary"> {{detail_lists[parent_index]?.is_multi_selectable=='1'? ' Choose more than one item' : 'Choose one item only' }}  </span>
+                                <span class="text-secondary"> {{ ( (detail_lists[parent_index]?.is_multi_selectable=='1') ? ('PRODUCT_DETAILS.CHECK_ITEM') : ('PRODUCT_DETAILS.RADIO_ITEM') )|translate }}  </span>
                            </div>
                          
                           @if(detail_lists[parent_index]?.is_multi_selectable=='0' && f['lists']['controls'][parent_index]['controls']['radios'].value.includes(true)) {
@@ -37,7 +37,7 @@
                                         </div>
                                     
                                         <div class="col-lg-2 col-md-3 col-12 item_price px-0 my-auto">  
-                                            <span class="text-secondary"> SAR {{detail_lists[parent_index].items[child_index]?.price}} </span>
+                                            <span class="text-secondary"> {{'APP.SAR'|translate}} {{detail_lists[parent_index].items[child_index]?.price}} </span>
                                         </div> 
 
                                     </div>
@@ -64,7 +64,7 @@
                                         </div>
                                     
                                         <div class="col-lg-2 col-md-3 col-12 item_price px-0 my-auto">  
-                                            <span class="text-secondary"> SAR {{detail_lists[parent_index].items[radio_child_index]?.price}} </span>
+                                            <span class="text-secondary"> {{'APP.SAR'|translate}} {{detail_lists[parent_index].items[radio_child_index]?.price}} </span>
                                         </div> 
                             
                                     </div>

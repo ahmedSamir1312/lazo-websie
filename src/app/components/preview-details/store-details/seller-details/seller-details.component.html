@@ -22,7 +22,7 @@
             <div class="coverPhoto" [style.background-image]="'url('+details?.coverImagePath+')'"> </div>  
         </div>
         <div class="col-12 mt-4"> 
-            <h2 class="fw-bold"> About Store</h2>
+            <h2 class="fw-bold">{{'STORE_DETAILS.ABOUT'|translate}}</h2>
             @if(details?.bio) {  
               <read-more-description [data]="details?.bio"></read-more-description>
             }
@@ -42,7 +42,7 @@
         <div class="col-lg-4 col-md-6 col-12"> 
             <div class="text-end">
                 @if(categories.length!=0) {  
-                    <button mat-button [matMenuTriggerFor]="menu" class="filter"> <img src="assets/icons/Filter.svg"> Filter by Category</button>
+                    <button mat-button [matMenuTriggerFor]="menu" class="filter"> <img src="assets/icons/Filter.svg">{{'STORE_DETAILS.FILTER'|translate}}</button>
                     <mat-menu #menu="matMenu">
                         <button class="btn btn-danger p-3" mat-menu-item (click)="$event.stopPropagation()">  
                             <form [formGroup]="form"> 
@@ -74,13 +74,13 @@
             <div>  
                 
                 @if(details?.overall_rating) {
-                   <h2 class="fw-bold text-start my-4">Store Ratings & Reviews</h2>
+                   <h2 class="fw-bold text-start my-4">{{'STORE_DETAILS.RATING_REVIEWS'|translate}} </h2>
                 }
 
                 @if(isEmptyObject(feedBack)) {
                     <div class="text-center">
                         <img src="../../../../../assets/shared/no-reviews.svg" height="300px">
-                        <h3 class="text-secondary fw-bold"> Sorry , No Reviews For This Store</h3>
+                        <h3 class="text-secondary fw-bold"> {{'STORE_DETAILS.NO_REVIEWS'|translate}}</h3>
                     </div>
                 }
                 @else {
@@ -92,7 +92,7 @@
          @else { 
             <div class="text-center">
                 <img src="../../../../../assets/shared/{{type=='services'?'no-service':'no-products'}}.svg" height="300px">
-                <h3 class="text-secondary fw-bold"> Sorry , No {{type|titlecase}} For This Store</h3>
+                <h3 class="text-secondary fw-bold"> {{'STORE_DETAILS.NO_TYPE'|translate}} {{type|translate}} {{'STORE_DETAILS.NO_STORE'|translate}}  </h3>
             </div>
         }
     </div>

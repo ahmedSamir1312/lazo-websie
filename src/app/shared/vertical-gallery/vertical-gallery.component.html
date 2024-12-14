@@ -29,7 +29,7 @@
         <div class="col-10 ps-1 pe-2">
          
           @if(service_type == "soft_card"){
-              <button class="btn btn-danger w-100"   (click)="softServiceInstantOrder()"> Order Now </button> 
+              <button class="btn btn-danger w-100"   (click)="softServiceInstantOrder()">{{'BUTTONS.ORDER_NOW'|translate}} </button> 
               <!-- <a href="#" class="a_animated">
                 <span></span>
                 <span></span>
@@ -43,17 +43,18 @@
               <ng-container *ngSwitchCase="true">
                   <ng-container [ngSwitch]="addedToCart">
                     <ng-container *ngSwitchCase="1"> 
-                      <button class="btn btn-danger w-100"> Added </button>
+                      <button class="btn btn-danger w-100"> {{'BUTTONS.ADDED'|translate}} </button>
                     </ng-container>
                     <ng-container *ngSwitchCase="2">  
-                       <button class="btn btn-danger w-100" (click)="prepareCartItem()" [disabled]="type=='product'&&product_amout==0"> {{(type=='product'&&product_amout==0) ? 'Out Of Stock' : 'Save Changes'}}    </button>
+                       <button class="btn btn-danger w-100" (click)="prepareCartItem()" [disabled]="type=='product'&&product_amout==0"> {{( (type=='product'&&product_amout==0) ? ('BUTTONS.OUT_STOCK') : ('BUTTONS.SAVE_CHANGES') ) |translate}}    </button>
                     </ng-container>
                     <ng-container *ngSwitchCase="3">
                        <button class="btn btn-danger w-100"> 
                         @if((cart_status | showForMs:100 | async)) {
                           <span class="spinner-border spinner-border-sm mx-1" role="status" aria-hidden="true"></span>
                         }
-                       Saved  </button>
+                        {{'BUTTONS.SAVED'|translate}}
+                      </button>
                     </ng-container>
                   </ng-container>
               </ng-container>
@@ -61,10 +62,10 @@
               <ng-container *ngSwitchCase="false">
                 <ng-container [ngSwitch]="addedToCart">
                    <ng-container *ngSwitchCase="0">
-                      <button class="btn btn-danger w-100" (click)="prepareCartItem() ; addedToCart=1" [disabled]="type=='product'&&product_amout==0"> {{(type=='product'&&product_amout==0) ? 'Out Of Stock' : 'Add To Cart'}} </button>
+                      <button class="btn btn-danger w-100" (click)="prepareCartItem() ; addedToCart=1" [disabled]="type=='product'&&product_amout==0"> {{( (type=='product'&&product_amout==0) ? ('BUTTONS.OUT_STOCK') : ('BUTTONS.ADD_TO_CART') ) |translate}} </button>
                     </ng-container>
                     <ng-container *ngSwitchCase="1"> 
-                      <button class="btn btn-danger w-100"> Added </button>
+                      <button class="btn btn-danger w-100"> {{'BUTTONS.ADDED'|translate}} </button>
                     </ng-container>
                 </ng-container>
               </ng-container>

@@ -6,15 +6,15 @@ import { FormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatMenuModule } from "@angular/material/menu";
 import { NavigationEnd, Router, RouterModule } from "@angular/router";
-import { TranslateService } from "@ngx-translate/core";
+import { TranslateModule, TranslateService } from "@ngx-translate/core";
 import { AuthService } from "../../services/auth.service";
 import { CartService } from "../../services/cart.service";
 import { PublicService } from "../../services/public.service";
- 
+  
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [  FormsModule, HttpClientModule ,RouterModule ,CommonModule , MatButtonModule, MatMenuModule], 
+  imports: [  FormsModule, HttpClientModule ,RouterModule ,TranslateModule ,CommonModule , MatButtonModule, MatMenuModule], 
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
   encapsulation: ViewEncapsulation.None

@@ -8,11 +8,12 @@ import { PublicService } from '../../../../services/public.service';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ProfileService } from '../../../../services/profile.service';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-profile-edit',
   standalone: true,
-  imports: [CommonModule , FormsModule , ReactiveFormsModule , NgSelectModule , RouterModule ],
+  imports: [CommonModule , FormsModule , ReactiveFormsModule ,TranslateModule, NgSelectModule , RouterModule ],
   templateUrl: './profile-edit.component.html',
   styleUrl: './profile-edit.component.scss'
 })
@@ -26,7 +27,7 @@ export class ProfileEditComponent implements OnInit{
   public form!:FormGroup ;
   
  
-  constructor( private formBuilder:FormBuilder  ,  private service:ProfileService , private public_service:PublicService, private toastr:ToastrService , private router:Router , private route:ActivatedRoute) {
+  constructor( private formBuilder:FormBuilder  ,  private service:ProfileService , private public_service:PublicService, private toastr:ToastrService , private router:Router , private route:ActivatedRoute ,private translate:TranslateService) {
     this.form = this.formBuilder.group({ 
       image:[null,Validators.required],
       name:[null,Validators.required],
@@ -119,7 +120,7 @@ export class ProfileEditComponent implements OnInit{
         this.toastr.error(err.error.errors[0],'Error')
       })
     } else {
-      this.toastr.error("Image size must be less than 600KB" ,'Error');
+      this.toastr.error(this.translate.instant('VALIDATION.IMAGE_SIZE') ,'Error');
     }
   }
  

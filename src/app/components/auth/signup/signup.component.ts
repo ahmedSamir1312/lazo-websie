@@ -8,12 +8,13 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { PublicService } from '../../../services/public.service';
 import { environment } from '../../../../environments/environment';
 import Aos from 'aos';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
  
  
 @Component({
   selector: 'app-signup',
   standalone: true,
-  imports: [FormsModule,ReactiveFormsModule, NgSelectModule  ,RouterModule ,CommonModule],
+  imports: [FormsModule,ReactiveFormsModule, TranslateModule, NgSelectModule  ,RouterModule ,CommonModule],
   templateUrl: './signup.component.html',
   styleUrl: './signup.component.scss'
 })
@@ -28,7 +29,7 @@ export class SignupComponent implements OnInit {
   phone: any='';
   // session_id:any ;
   public path:any='';
-  constructor( private service:AuthService, private public_service:PublicService,private route:ActivatedRoute ,private router: Router  ,private formbuilder:FormBuilder  ,private toastr: ToastrService) { //,private service:AuthenticationService 
+  constructor( private service:AuthService, private public_service:PublicService,private route:ActivatedRoute ,private router: Router  ,private formbuilder:FormBuilder  ,private toastr: ToastrService ,private translate:TranslateService) { //,private service:AuthenticationService 
     this.route.queryParams.subscribe(params => {
      // console.log("params",params)
       if(params['phone']) {
@@ -108,7 +109,7 @@ export class SignupComponent implements OnInit {
       })
     } 
     else {
-      this.toastr.error("Image size must be less than 600KB" ,'Error');
+      this.toastr.error(this.translate.instant('VALIDATION.IMAGE_SIZE') ,'Error');
     }
   }
  

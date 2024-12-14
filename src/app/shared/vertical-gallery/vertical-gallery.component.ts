@@ -9,10 +9,11 @@ import { DetailsService } from '../../services/details.service';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { UnauthWishlistComponent } from '../unauth-wishlist/unauth-wishlist.component';
 import { ShowForMsPipe } from '../../pipes/show-for-ms.pipe';
+import { TranslateModule } from '@ngx-translate/core';
 @Component({
   selector: 'vertical-gallery',
   standalone: true,
-  imports: [ CarouselModule ,CommonModule, RouterModule, FormsModule ,ShowForMsPipe],
+  imports: [ CarouselModule ,CommonModule ,TranslateModule, RouterModule, FormsModule ,ShowForMsPipe],
   templateUrl: './vertical-gallery.component.html',
   styleUrl: './vertical-gallery.component.scss'
 })

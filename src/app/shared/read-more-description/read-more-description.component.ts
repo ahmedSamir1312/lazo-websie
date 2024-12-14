@@ -1,11 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, Input, OnInit, Renderer2, ViewChild } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { timer } from 'rxjs';
 
 @Component({
   selector: 'read-more-description',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule,TranslateModule],
   templateUrl: './read-more-description.component.html',
   styleUrl: './read-more-description.component.scss'
 })

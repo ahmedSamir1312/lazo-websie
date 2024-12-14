@@ -1,27 +1,25 @@
  
 <form [formGroup]="form" class="mb-3"> 
     <accordion>
-        <!-- cat=> filter by cat return sellers of this cat  (no categories no tabs) , occasion=> filter with occasion , topseller=> topseller -->
-        <!-- <div class="title p-3"> <h2 class="mb-0"> <img class="me-1" src="assets/icons/Filter.svg" height="22px"> Filter</h2> </div> -->
-        <accordion-group heading="Filter" [isOpen]="true" class="filter_title"> 
+        <accordion-group [heading]="'BUTTONS.FILTER'|translate" [isOpen]="true" class="filter_title" [attr.name]="'Filter'"> <!--'BUTTONS.FILTER'|translate-->
             <span accordion-heading>
                 <img class="ms-1" src="assets/icons/Filter.svg"> 
             </span>
     
             @if( type_field=='occasion' || type_field=='best_products' || type_field=='best_services'  || type_field=='products' || type_field=='services' || (type_field=='search_results' && searchSelection) || (type_field=='filter_result' && searchSelection)   ) {
-            <accordion-group heading="Price" class="accordion-child" [isOpen]="true"  accordionRotateImage>
+            <accordion-group [heading]="'BUTTONS.PRICE'|translate" class="accordion-child" [isOpen]="true"  accordionRotateImage>
                 <span accordion-heading>
                     <img src="../../assets/icons/down-arrow.svg"> 
                 </span>
                 <div class="row">
                     <div class="col-lg-6 col-12 my-1">
                         <div class="form-group">
-                            <input type="number" class="form-control" formControlName="price_from" placeholder="From">  
+                            <input type="number" class="form-control" formControlName="price_from" placeholder="{{'PLACEHOLDERS.FROM'|translate}}">  
                         </div>
                     </div> 
                     <div class="col-lg-6 col-12 my-1">
                         <div class="form-group">
-                            <input type="number" class="form-control " formControlName="price_to" placeholder="To">  
+                            <input type="number" class="form-control " formControlName="price_to" placeholder="{{'PLACEHOLDERS.TO'|translate}}">  
                         </div>
                     </div> 
                 </div>
@@ -29,27 +27,27 @@
             }
      
             @if( type_field=='category' || type_field=='top_seller' || type_field=='stores' || (type_field=='search_results' && !searchSelection)   || (type_field=='filter_result' && !searchSelection) ) {
-            <accordion-group heading="Promotion" class="accordion-child" [isOpen]="true" accordionRotateImage>
+            <accordion-group [heading]="'BUTTONS.PROMOTION'|translate" class="accordion-child" [isOpen]="true" accordionRotateImage>
                 <span accordion-heading>
                     <img src="../../assets/icons/down-arrow.svg"> 
                 </span>
                 <div class="radio">
                     <label>
                         <input type="radio" class="input-radio off " name="is_promoted" formControlName="is_promoted" [value]="1" checked>  
-                        <span class="span_radio"> Promoted </span>
+                        <span class="span_radio"> {{'BUTTONS.PROMOT'|translate}} </span>
                     </label>
                 </div>
                 <div class="radio">
                     <label>
                         <input type="radio" name="is_promoted" class="input-radio" formControlName="is_promoted" [value]="0">  
-                        <span class="span_radio"> Not Promoted </span>
+                        <span class="span_radio"> {{'BUTTONS.NOT_PROMOT'|translate}} </span>
                     </label>
                 </div>
             </accordion-group>
             }
           
             <!-- @if(type_field!='category') {   -->
-            <accordion-group heading="Categories" class="accordion-child" [isOpen]="true" accordionRotateImage>
+            <accordion-group [heading]="'BUTTONS.CATEGORIES'|translate" class="accordion-child" [isOpen]="true" accordionRotateImage>
                 <span accordion-heading >
                     <img src="../../assets/icons/down-arrow.svg"> 
                 </span>
@@ -68,7 +66,7 @@
             <!-- } -->
     
             @if (searchSelection!='services') { 
-            <accordion-group heading="Occasions"  class="accordion-child" [isOpen]="false" accordionRotateImage>
+            <accordion-group [heading]="'BUTTONS.OCCAIONS'|translate"  class="accordion-child" [isOpen]="false" accordionRotateImage>
                 <span accordion-heading >
                     <img src="../../assets/icons/down-arrow.svg"> 
                 </span>
@@ -85,7 +83,7 @@
                 </div>
             </accordion-group>
             }
-            <accordion-group heading="Rating" class="accordion-child" [isOpen]="false" accordionRotateImage>
+            <accordion-group [heading]="'BUTTONS.RATINGS'|translate" class="accordion-child" [isOpen]="false" accordionRotateImage>
                 <span accordion-heading >
                     <img src="../../assets/icons/down-arrow.svg"> 
                 </span>
@@ -104,8 +102,8 @@
             
             <div class="col-12 text-center">
                 <div class="my-4 mx-3">
-                    <button class="btn btn-danger w-100 mb-2" (click)="applyForm()"> Apply </button>
-                    <button class="btn btn-outline-danger w-100 mt-2" (click)="resetForm()"> Reset </button>
+                    <button class="btn btn-danger w-100 mb-2" (click)="applyForm()"> {{'BUTTONS.APPLY'|translate}} </button>
+                    <button class="btn btn-outline-danger w-100 mt-2" (click)="resetForm()"> {{'BUTTONS.RESET'|translate}} </button>
                 </div>
             </div>
         </accordion-group>

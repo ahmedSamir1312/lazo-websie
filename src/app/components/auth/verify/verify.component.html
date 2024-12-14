@@ -7,14 +7,14 @@
             <!--[routerLink]="['/auth']" [queryParams]="{phone:phone}"-->
             <a (click)="back('login')"> 
                 <img src="assets/icons/back.png" height="20px" width="auto" alt="back icon">
-                <span class="mx-2">Back To Log in   </span>
+                <span class="mx-2">{{'VERIFY.BACK_LOGIN' |translate}}</span>
             </a>
         }
         @else {
             <!--[routerLink]="['/signup']" [queryParams]="{phone:phone}"-->
             <a (click)="back('signup')"> 
                 <img src="assets/icons/back.png" height="20px" width="auto" alt="back icon">
-                <span class="mx-2">Back To Sign up   </span>
+                <span class="mx-2"> {{'VERIFY.BACK_SIGNUP' |translate}} </span>
             </a>
         }
         
@@ -22,8 +22,8 @@
     }
     <div class=" " [ngClass]="{'space_right':!verify_profile , 'space_right_profile': verify_profile}">
         <div class="text-center my-3" >
-          <h1 class="text-default fw-bold mb-3"> Verification Code</h1>
-          <p class="text-muted mb-2">Please enter the verification code you received from</p>
+          <h1 class="text-default fw-bold mb-3"> {{'VERIFY.TITLE' |translate}}</h1>
+          <p class="text-muted mb-2">{{'VERIFY.DESCRIPTION' |translate}}</p>
           <p class="fw-bold my-3">{{phone}}</p>
         </div>
     
@@ -34,11 +34,11 @@
 
                 <!-- <button class="btn btn-danger text-white w-100 mt-2 mb-3" (click)="confirmCode()"> Send </button>  -->
                 <button class="animated-button mt-3" (click)="confirmCode()">
-                    <span>Send</span>
+                    <span>{{'VERIFY.SEND' |translate}}</span>
                     <div class="liquid"></div>
                 </button>
-                <p class="my-4"> Verification code will be sent within <span class="text-danger">  {{  timeRemaining | async | date:'mm:ss' }}  </span> </p>
-                <a class="text-danger" (click)="sendCode()" [ngStyle]="{'pointer-events':(timeRemaining | async)!= 0? 'none' : 'auto' }">Resend verification code</a>
+                <p class="my-4">{{'VERIFY.HINT' |translate}} <span class="text-danger">  {{  timeRemaining | async | date:'mm:ss' }}  </span> </p>
+                <a class="text-danger" (click)="sendCode()" [ngStyle]="{'pointer-events':(timeRemaining | async)!= 0? 'none' : 'auto' }">{{'VERIFY.RESEND' |translate}}</a>
             </div>
         </div>  
       

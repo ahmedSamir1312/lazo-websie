@@ -10,7 +10,7 @@
 
         <div class="col-8 text-end m-auto" >  
         <span class="text-secondary"> 
-            Based on  {{feed_details?.overall_rating || 0 }} ratings
+           {{'PRODUCT_DETAILS.BASED_ON'|translate}} {{feed_details?.overall_rating || 0 }} {{'PRODUCT_DETAILS.RATE'|translate}}
         </span>
         </div> 
     
@@ -63,7 +63,7 @@
     @if(feeds.length>3) {  
         <div class="row justify-content-end my-3" > 
             <div class="col-md-4 col-12 text-end px-0">
-                <button class="btn btn-outline-danger" (click)="toggleShow=!toggleShow"> View {{toggleShow ? 'less' :'more'}} reviews </button>
+                <button class="btn btn-outline-danger" (click)="toggleShow=!toggleShow"> {{'PRODUCT_DETAILS.VIEW'|translate}} {{( (toggleShow) ? ('BUTTONS.LESS') : ('BUTTONS.MORE') ) |translate}}  {{'PRODUCT_DETAILS.REVIEWS'|translate}}   </button>
             </div> 
         </div>
     }

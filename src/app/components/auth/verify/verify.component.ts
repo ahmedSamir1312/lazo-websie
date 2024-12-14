@@ -6,13 +6,14 @@ import { CommonModule } from '@angular/common';
 import { map, Subject, takeUntil, takeWhile, timer } from 'rxjs';
 import { AuthService } from '../../../services/auth.service';
 import Aos from 'aos';
+import { TranslateModule } from '@ngx-translate/core';
 //import { interval, map, Subscription, take, timer } from 'rxjs';
  
 
 @Component({
   selector: 'app-verify',
   standalone: true,
-  imports: [ RouterModule, CommonModule, NgxOtpInputComponent  ],
+  imports: [ RouterModule, CommonModule, NgxOtpInputComponent ,TranslateModule],
   templateUrl: './verify.component.html',
   styleUrl: './verify.component.scss'
 })

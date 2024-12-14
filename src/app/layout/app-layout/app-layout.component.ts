@@ -1,14 +1,10 @@
 import { Component , OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { NavbarComponent } from '../../shared/navbar/navbar.component';
- 
- 
 import { CommonModule } from '@angular/common';
- 
 import { CartService } from '../../services/cart.service';
 import { TopbarFilterComponent } from '../../components/filter/topbar-filter/topbar-filter.component';
 import { CartComponent } from '../../components/request-order/cart/cart.component';
-import { NotificationComponent } from '../../components/account/notification/notification.component';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { MobileNavbarComponent } from '../../shared/mobile-navbar/mobile-navbar.component';
 import { TranslateModule } from '@ngx-translate/core';

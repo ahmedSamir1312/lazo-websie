@@ -13,11 +13,12 @@ import { FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { MatInputModule } from '@angular/material/input';
 import { TopService } from '../../../services/top.service';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-topbar-filter',
   standalone: true,
-  imports: [ CommonModule ,FormsModule, HttpClientModule ,RouterModule,CollapseModule , MatMenuModule , MatIconModule ,NgSelectModule, MatInputModule, LocalSearchPipe],
+  imports: [ CommonModule ,FormsModule, TranslateModule, HttpClientModule ,RouterModule,CollapseModule , MatMenuModule , MatIconModule ,NgSelectModule, MatInputModule, LocalSearchPipe],
   templateUrl: './topbar-filter.component.html',
   styleUrl: './topbar-filter.component.scss',
   
@@ -27,8 +28,9 @@ export class TopbarFilterComponent implements OnInit {
 
   public categories:any=[];
   public occasions:any=[]
-
-  public types:any=['products' ,'services' , 'stores']
+   
+  // public types:any=['products' ,'services' , 'stores']
+  public types:any= [this.translate.instant('products') , this.translate.instant('services') , this.translate.instant('stores')]
   public searchSelect:any="products"
   public selectedValue:any;
 
@@ -39,7 +41,7 @@ export class TopbarFilterComponent implements OnInit {
   public showResults:boolean=false;
   public results:any= [] //['result one' , 'result two' , 'result three']
 
-  constructor( private public_service:PublicService , private filter_service:FilterService , private top_service:TopService  , private route:ActivatedRoute , private router:Router ,private location: LocationStrategy) {
+  constructor( private public_service:PublicService , private filter_service:FilterService , private top_service:TopService  , private route:ActivatedRoute , private router:Router ,private location: LocationStrategy , private translate:TranslateService) {
    
     this.route.queryParams.subscribe((params:any) => { 
       if( Object.keys(params).length==0 ) {  // if change filter page close history 
