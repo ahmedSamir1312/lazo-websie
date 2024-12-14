@@ -3,7 +3,7 @@
   <div class="row"> 
       <div class="col-12 align-self-center mt-3 mb-4"> 
         <h1 class="fw-bold mb-0">   
-          <a (click)="back()"> <!--[routerLink]="['/']"   [routerLink]="['/filter']" [queryParams]="{ type:type+'s' }"-->    
+          <a class="lazo_title" (click)="back()"> <!--[routerLink]="['/']"   [routerLink]="['/filter']" [queryParams]="{ type:type+'s' }"-->    
             <img src="assets/icons/Arrow_Left.svg">  
             {{type|titlecase}} Details
           </a>
@@ -24,7 +24,7 @@
         <div class="row">
 
           <div class="m-auto col-lg-8 col-12"> <!--[ngClass]="{'col-lg-8 col-12':type=='product' ,'col-12':type!='product'}"-->
-            <h1 class="text-start mb-0 mt-2" style="font-weight:700;"> {{details?.name|titlecase}} </h1>
+            <h1 class="mb-0 mt-2" style="font-weight:700;"> {{details?.name|titlecase}} </h1>
           </div>
 
           <div class="col-lg-4 col-12 m-auto">
@@ -35,7 +35,7 @@
           </div>
           
           <div class="col-lg-8 col-md-8 col-7 mt-3 mx-auto">
-            <h1 class="price text-start mb-0 mt-2"> 
+            <h1 class="price mb-0 mt-2"> 
               @if( ( !details?.price_after_discount ) || (details?.price == details?.price_after_discount) ) {
                 <span class="text-danger fw-bold"> SAR {{details?.price}} </span>
               }
@@ -62,14 +62,14 @@
 
           @if(details?.description) {  
             <div class="col-lg-12 col-12 mt-3  m-auto">
-              <h2 class="text-start mb-0 mt-2 fw-bold">Description</h2>
+              <h2 class="mb-0 mt-2 fw-bold">Description</h2>
               <read-more-description [data]="details?.description"></read-more-description>
             </div>
           }
 
           <div class="col-lg-12 col-12 mt-3  m-auto">
            
-            <h2 class="fw-bold text-start mb-0">About {{type|titlecase}}</h2>
+            <h2 class="fw-bold mb-0">About {{type|titlecase}}</h2>
 
             @if(type=='product') {  <!-- Product Details-->
 
@@ -212,7 +212,7 @@
  
   </div>
  
-  <h2 class="fw-bold text-start my-4">Sold By</h2>
+  <h2 class="fw-bold my-4">Sold By</h2>
 
   <div class="row sold_by"> 
 
@@ -271,7 +271,7 @@
   </div>
 
   @if( details?.overall_rating) {   
-    <h2 class="fw-bold text-start my-4">Product Ratings & Reviews</h2>
+    <h2 class="fw-bold my-4">Product Ratings & Reviews</h2>
   } 
 
   <rating-review [data]="feedBack"> </rating-review> 

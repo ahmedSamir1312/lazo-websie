@@ -46,6 +46,7 @@ export class RefactorCheckoutComponent implements OnInit {
    @ViewChild('stepper') stepper!: MatStepper;
    
     giftOptions: OwlOptions = {
+      // rtl:false,
       loop: true,
       center:false,
       mouseDrag: true,
@@ -94,7 +95,7 @@ export class RefactorCheckoutComponent implements OnInit {
 
     public modalRef?: BsModalRef;
     counter:number=0;
-
+    lang:any='en';
     ////////show soft service details///////////
 
     public details:any;
@@ -111,7 +112,19 @@ export class RefactorCheckoutComponent implements OnInit {
     soft_storage:any={} // to save soft form from local storage incase order fail
 
     constructor(private route:ActivatedRoute,private router:Router ,private refactor_service:RefactorCheckoutService,private public_service:PublicService , private service_details:DetailsService,private order_service:OrdersService,private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService ,private toastr:ToastrService) {
-       this.refactor_service.setFormValidation(true)
+      this.public_service.getLanguage().subscribe((lang:any)=>{ 
+        console.log("langlanglang",lang)
+        if(lang) {
+          this.lang=lang;
+          this.giftOptions.rtl = (this.lang=='en') ? false : true  ;
+        }
+        else {
+          this.giftOptions.rtl =false;
+        }
+      
+      })
+     
+      this.refactor_service.setFormValidation(true)
       this.selected_gift=JSON.parse(sessionStorage.getItem('gift')|| '{}');
       this.selected_card=JSON.parse(sessionStorage.getItem('card')|| '{}');
      

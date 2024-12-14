@@ -1,5 +1,31 @@
 {
-    "MSG": {
-        "Hello":"hello"
+    "APP": {
+      "NAME":"LAZO" 
+    },
+  
+    "AUTH_SLIDER": {
+
+      "TITLE_ONE":" Welcome to",
+      "DESCRIPTION_ONE":"Unique platform to make gift giving a special and easy experience. Discover carefully selected products and services for every occasion.",
+     
+      "TITLE_TWO":"Create your perfect gift",
+      "DESCRIPTION_TWO":"Choose products from different stores and design your own gift. We will wrap it in an elegant style befitting your loved one.",
+      
+      "TITLE_THREE":"Distinctive gifts and services",
+      "DESCRIPTION_THREE":"Choose from ready-made gifts or service cards, a seamless purchasing experience and fast delivery."
+    },
+
+    "LOGIN": {
+        "TITLE":"Login",
+        "WELCOME_MESSAGE":"Welcome Back!",
+        "WELCOME_DESCRIPTION":"Hala! Let's get started",
+        "HAVE_ACCOUNT":"Don’t have an account?"
+    },
+    "SIGNUP":{
+        "TITLE":"Signup"
+    },
+    "VALIDATION":{
+        "VALIDATION_REQUIRED_MESSAGE":"*This field is required",
+        "VALIDATION_PHONE_PATTERN":"*This field must be 9 number and start with 5"
     }
 }

@@ -19,9 +19,9 @@
                                                 <h2 class="mb-0">{{item?.product?.name|titlecase}}</h2>
                                             </div>
                                             
-                                            <div class="col-3 align-self-baseline text-end">  
-                                                <button class="btn btn-sm" type="button" (click)="deleteCartItem(item?.id)" style="background: #fde9eb;border-radius: 20%;height: 35px; width: 35px;"> 
-                                                    <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ;position: relative;bottom: 42%;right: 18%;">  
+                                            <div class="col-3 align-self-baseline text-end delete_checkout_item">  
+                                                <button class="btn btn-sm" type="button" (click)="deleteCartItem(item?.id)"> 
+                                                    <img src="../../../assets/icons/delete.svg" height="20px">  
                                                 </button>
                                             </div>
                                             
@@ -86,9 +86,9 @@
                                                 <h2 class="mb-0">{{item?.service?.name|titlecase}}</h2>
                                             </div>
 
-                                            <div class="col-3 align-self-baseline text-end">  
-                                                <button class="btn btn-sm" type="button" (click)="deleteCartItem(item?.id)" style="background: #fde9eb;border-radius: 20%;height: 35px; width: 35px;"> 
-                                                    <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ;position: relative;bottom: 42%;right: 18%;">   
+                                            <div class="col-3 align-self-baseline text-end delete_checkout_item">  
+                                                <button class="btn btn-sm" type="button" (click)="deleteCartItem(item?.id)"> 
+                                                    <img src="../../../assets/icons/delete.svg" height="20px">   
                                                 </button>
                                             </div>
 
@@ -254,9 +254,9 @@
                 <div class="col-12">
                     <h2 class="fw-bold mb-0 pt-3"> Save on your order</h2>
                     <div class="form-group mb-0" > 
-                        <img src="assets/icons/promo_code.svg" height="25px" style="position: relative;top: 38px;left :8px;" [ngStyle]= "{'filter': codeError ? 'brightness(0) saturate(100%) invert(18%) sepia(75%) saturate(6306%) hue-rotate(346deg) brightness(93%) contrast(91%)':''}">  
+                        <img src="assets/icons/promo_code.svg" class="promo_icon" height="25px" [ngStyle]= "{'filter': codeError ? 'brightness(0) saturate(100%) invert(18%) sepia(75%) saturate(6306%) hue-rotate(346deg) brightness(93%) contrast(91%)':''}">  
                         <input type="text" class="form-control" id="promocode" placeholder="Enter Voucher code" [(ngModel)]="code" [ngClass]="{'is-invalid':codeError}" style="text-indent:25px;" (keyup)="getPromoCode($event)">
-                        <a class="text-danger" style=" position: relative; bottom: 35px;  float: right;text-decoration: underline; " (click)="checkPromoCode()" [ngStyle]="{'right': codeError ? '30px' : '20px' }"> Submit </a>
+                        <a class="text-danger promo_submit" (click)="checkPromoCode()" [ngStyle]="{'right': codeError ? '30px' : '20px' }"> Submit </a>
                     </div>
                 </div>
                 <div class="col-12">

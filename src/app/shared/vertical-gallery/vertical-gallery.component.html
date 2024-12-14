@@ -2,7 +2,7 @@
 
   <div class="sticky row pb-0 justify-content-center">
 
-    <div class="col-lg-2 col-md-3 col-3 px-1 text-start">  <!-- m-auto align-self-center-->
+    <div class="small_gallery col-lg-2 col-md-3 col-3 px-1 text-start">  <!-- m-auto align-self-center-->
       @for( small_image of productImages  ; track small_image; let index=$index) { 
       <div class="image-preview" (click)="slider.to(small_image.imagePath); changeimage(index)" [ngClass]="{'active': startPosition == index}">
         <!-- <img [src]="small_image.imagePath">  -->
@@ -10,8 +10,8 @@
       </div>
       }
     </div> 
-
-    <div class="col-lg-10 col-md-9 col-9 m-auto align-self-center px-1" style="border-radius:5px;"> 
+  
+    <div class="main_gallery col-lg-10 col-md-9 col-9 m-auto align-self-center px-1" style="border-radius:5px;"> 
         <owl-carousel-o [options]="sliderOptions" #slider (dragging)="isDragging($event)"> 
           @for( big_image of productImages  ; track big_image; let index=$index) { 
             <ng-container> 
@@ -24,7 +24,7 @@
         </owl-carousel-o>  
     </div>
     
-    <div class="col-12 mt-3"> 
+    <div class="col-12 mt-3 order_item"> 
       <div class="row"> 
         <div class="col-10 ps-1 pe-2">
          

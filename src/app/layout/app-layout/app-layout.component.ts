@@ -11,12 +11,13 @@ import { CartComponent } from '../../components/request-order/cart/cart.componen
 import { NotificationComponent } from '../../components/account/notification/notification.component';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { MobileNavbarComponent } from '../../shared/mobile-navbar/mobile-navbar.component';
+import { TranslateModule } from '@ngx-translate/core';
  
 
 @Component({
   selector: 'app-app-layout',
   standalone: true,
-  imports: [RouterModule,NavbarComponent ,TopbarFilterComponent ,CartComponent ,MobileNavbarComponent ,CommonModule],
+  imports: [RouterModule, TranslateModule,NavbarComponent ,TopbarFilterComponent ,CartComponent ,MobileNavbarComponent ,CommonModule],
   templateUrl: './app-layout.component.html',
   styleUrl: './app-layout.component.scss',
 })

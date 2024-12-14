@@ -7,7 +7,7 @@
         <div class="col-md-4 col-12">
             <div class="form-group">
                 <input class="form-control" style="text-indent: 20px;" autocomplete="off" name="local_search" placeholder="Search {{statusLabel|titlecase}}" [(ngModel)]="searchInputValue" (keyup.enter)="localSearchValue(searchInputValue)">
-                <img class="icon" src="assets/icons/Search.svg" alt="search" style="position: relative; bottom: 36px;left: 8px;" (click)="localSearchValue(searchInputValue)"> 
+                <img class="local-search-icon" src="assets/icons/Search.svg" alt="search"  (click)="localSearchValue(searchInputValue)"> 
             </div>  
         </div>
     </div>

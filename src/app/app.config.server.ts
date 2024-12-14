@@ -1,26 +1,76 @@
 import { mergeApplicationConfig, ApplicationConfig } from '@angular/core';
-import { provideServerRendering } from '@angular/platform-server';
 import { appConfig } from './app.config';
-import { provideToastr } from 'ngx-toastr';
-import { provideAnimations } from '@angular/platform-browser/animations';
-import { provideHttpClient, withInterceptors } from '@angular/common/http';
-import { jwtInterceptor } from './helpers/jwt.interceptor';
+import {  importProvidersFrom } from '@angular/core';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { routes } from './app.routes';
 import { provideClientHydration } from '@angular/platform-browser';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { FeatherModule } from 'angular-feather';
+import { ChevronLeft, ChevronRight} from 'angular-feather/icons';
+import { HttpClient, HttpClientModule, provideHttpClient, withInterceptors } from '@angular/common/http';
+import { PublicService } from './services/public.service';
+import { FilterService } from './services/filter.service';
+import { BrowserAnimationsModule, provideAnimations } from '@angular/platform-browser/animations';
+import { provideToastr } from 'ngx-toastr';
+import { DetailsService } from './services/details.service';
+import { jwtInterceptor } from './helpers/jwt.interceptor';
+import { AuthService } from './services/auth.service';
+import { CartService } from './services/cart.service';
+import { ProfileService } from './services/profile.service';
+import { BsModalService } from 'ngx-bootstrap/modal';
+import { UrlService } from './services/url.service';
+import { OrdersService } from './services/orders.service';
 import { errorInterceptor } from './helpers/error.interceptor';
+import { RefactorCheckoutService } from './services/refactor-checkout.service';
+import { NgxSpinnerModule } from '@hardpool/ngx-spinner';
+import { TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
  
-// import { PublicService } from './public.service';
-const serverConfig: ApplicationConfig = {
-  providers: [
-    provideServerRendering(),
-    provideClientHydration(),
-    provideAnimations(),
-    provideToastr(),
-    provideHttpClient(withInterceptors([jwtInterceptor,errorInterceptor]))
-
-   
-  ] 
-  // provideAnimations(), 
-  //provideToastr()
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+ 
+const icons = {
+  ChevronRight,
+  ChevronLeft,
 };
 
+export function HttpLoaderFactory(httpClient: HttpClient) {
+  return  new  TranslateHttpLoader(httpClient, './assets/i18n/', '.json');
+}
+ 
+const serverConfig: ApplicationConfig = {
+  providers: [
+    importProvidersFrom(HttpClientModule),
+        provideRouter(routes),
+        provideClientHydration(), 
+        provideAnimationsAsync() ,
+        importProvidersFrom(FeatherModule.pick(icons)) ,
+        provideAnimations(),
+        provideToastr({timeOut: 5000, positionClass: 'toast-bottom-left',  preventDuplicates: true, closeButton: true,  progressBar: true}),
+        provideHttpClient(withInterceptors([jwtInterceptor ,errorInterceptor])) ,
+        provideRouter(routes, withComponentInputBinding()),
+        NgxSpinnerModule  ,
+        BrowserAnimationsModule,
+        BsModalService,
+        TranslateService,
+        UrlService ,
+        PublicService ,
+        FilterService ,
+        DetailsService ,
+        AuthService ,
+        CartService ,
+        OrdersService,
+        ProfileService,
+        RefactorCheckoutService,
+        importProvidersFrom(TranslateModule.forRoot({
+          defaultLanguage: 'en',
+              loader: {
+                  provide: TranslateLoader,
+                  useFactory: (HttpLoaderFactory),
+                  deps: [HttpClient]
+              },
+       }))
+  ] 
+  
+};
+
+ 
 export const config = mergeApplicationConfig(appConfig, serverConfig);

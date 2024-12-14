@@ -40,8 +40,8 @@
                                                                 <img [src]="slide?.image" height="200px">
                                                             </div>
                                                             <h3 class="fw-bold text-center"> {{slide?.title}} 
-                                                             @if(slide?.id==1) {
-                                                                <span class="text-danger"> Lazo! </span>
+                                                             @if(slide?.id==1) { 
+                                                                <span class="text-danger"> {{'APP.NAME'|translate}}! </span>
                                                              }
                                                             </h3> 
                                                             <p class="mt-2 text-center text-secondary" style=" height: 50px;"> {{slide?.description}}</p>

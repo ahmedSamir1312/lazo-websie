@@ -8,10 +8,12 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { PublicService } from '../../../services/public.service';
 import { environment } from '../../../../environments/environment';
 import Aos from 'aos';
+ 
+ 
 @Component({
   selector: 'app-signup',
   standalone: true,
-  imports: [FormsModule,ReactiveFormsModule, NgSelectModule ,RouterModule ,CommonModule],
+  imports: [FormsModule,ReactiveFormsModule, NgSelectModule  ,RouterModule ,CommonModule],
   templateUrl: './signup.component.html',
   styleUrl: './signup.component.scss'
 })

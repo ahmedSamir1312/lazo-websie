@@ -157,6 +157,26 @@
     }
 }
 
+.delete_checkout_item {
+  button {
+    background: #fde9eb;border-radius: 20%;height: 35px; width: 35px;
+    img {
+        vertical-align:middle ;position: relative;bottom: 42%;right: 18%;
+    }
+  }
+}
+
+.promo_icon {
+    position: relative;top: 38px;left :8px;
+}
+
+.promo_submit { 
+    position: relative; 
+    bottom: 35px;  
+    float: right;
+    text-decoration: underline;    
+}
+
 @keyframes fadeInRight {
     from {
       opacity: 0;

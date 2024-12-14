@@ -64,7 +64,7 @@
             <!-- @if(showMap){   -->
                 <div class="form-group text-end col-12">
                     <input autocomplete="off" style=" pointer-events: none;"  type="text" class="form-control" id="location" placeholder="Select Location on map" formControlName="receiver_address">
-                    <img src="assets/icons/location.svg" (click)="openMapModel()">   
+                    <img class="promo_submit" src="assets/icons/location.svg" (click)="openMapModel()">   
                 </div>
             
                 @if(submitted && f?.receiver_address?.errors?.required ) {  <!-- && showMap -->
@@ -128,7 +128,7 @@
 
                 <div class="form-group text-end mb-0 mt-4" (click)="show_time_range=!show_time_range">
                     <input type="text" class="form-control" id="delivery_time" placeholder="From" readonly [value]="form.value.delivery_time">
-                    <img src="assets/icons/time_circle.svg">   
+                    <img class="promo_submit"src="assets/icons/time_circle.svg">   
                 </div>
             
                 <div class="time_range mb-4" [ngClass]="{'hide':!show_time_range , 'show':show_time_range}"> 

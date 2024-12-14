@@ -5,11 +5,14 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '../../../services/auth.service';
 import Aos from 'aos';
+ 
+import {  TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
-  selector: 'app-login',
+  selector: 'app-login', 
   standalone: true,
-  imports: [FormsModule,ReactiveFormsModule ,RouterModule ,CommonModule],
+  imports: [FormsModule,ReactiveFormsModule ,TranslateModule ,RouterModule ,CommonModule ],
+ 
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
 })
@@ -21,7 +24,7 @@ export class LoginComponent implements OnInit {
   // session_id:any ;
   allow:boolean=false
   public path:any='';
-  constructor( private service:AuthService, private route:ActivatedRoute ,private router: Router ,private formbuilder:FormBuilder  ,private toastr: ToastrService) { //,private service:AuthenticationService 
+  constructor( private service:AuthService, private route:ActivatedRoute ,private router: Router ,private formbuilder:FormBuilder  ,private toastr: ToastrService ,private translate:TranslateService) { //,private translate:TranslateService,private service:AuthenticationService 
     this.route.queryParams.subscribe(params => {
      // console.log("params",params)
       if(params['phone']) {
@@ -35,7 +38,7 @@ export class LoginComponent implements OnInit {
   // afterNextRender(() => {
       // this.session_id =  localStorage.getItem("session_id")  
    // })
-  
+  console.log("LOGIN",this.translate.instant('LOGIN.WELCOME_MESSAGE'))
   }
   
   ngOnInit() {

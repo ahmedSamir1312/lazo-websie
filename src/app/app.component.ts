@@ -1,17 +1,24 @@
-import { Component,OnInit, ViewChild } from '@angular/core';
+import { Component,OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
+import {  TranslateModule, TranslateService } from '@ngx-translate/core';
 import { PublicService } from './services/public.service';
-import { SharedModule } from './shared.module';
+ 
+ 
+ 
+import { CommonModule } from '@angular/common';
+
+ 
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet , SharedModule ],
+  imports: [CommonModule,RouterOutlet], 
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
- 
+  
 })
+
+ 
 export class AppComponent implements OnInit {
   data:any=[];
   title = 'lazo-website';
@@ -19,7 +26,7 @@ export class AppComponent implements OnInit {
 
   
   constructor(private service:PublicService ,private translate: TranslateService) { 
-    this.service.getLanguage().subscribe((lang:any)=>{
+     this.service.getLanguage().subscribe((lang:any)=>{
      
       if(lang) {
         this.lang=lang
@@ -59,5 +66,9 @@ export class AppComponent implements OnInit {
       this.service.homeOccasions.next(res?.data?.occasions)
     }) 
   }
+
+ 
+  
 }
+ 
  

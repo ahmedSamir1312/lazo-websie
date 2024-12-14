@@ -5,8 +5,7 @@ import { provideClientHydration } from '@angular/platform-browser';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { FeatherModule } from 'angular-feather';
 import { ChevronLeft, ChevronRight} from 'angular-feather/icons';
- 
-import {  HttpClient, HttpClientModule, provideHttpClient, withInterceptors } from '@angular/common/http';
+import { HttpClient, HttpClientModule, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { PublicService } from './services/public.service';
 import { FilterService } from './services/filter.service';
 import { BrowserAnimationsModule, provideAnimations } from '@angular/platform-browser/animations';
@@ -22,24 +21,53 @@ import { OrdersService } from './services/orders.service';
 import { errorInterceptor } from './helpers/error.interceptor';
 import { RefactorCheckoutService } from './services/refactor-checkout.service';
 import { NgxSpinnerModule } from '@hardpool/ngx-spinner';
+import { TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+ 
  
 const icons = {
   ChevronRight,
   ChevronLeft,
 };
 
- 
+export function HttpLoaderFactory(httpClient: HttpClient) {
+  return  new  TranslateHttpLoader(httpClient, './assets/i18n/', '.json');
+}
+
 export const appConfig: ApplicationConfig = {
-   providers: [ importProvidersFrom(HttpClientModule),provideRouter(routes), provideClientHydration(), provideAnimationsAsync()   // required animations module
-    , importProvidersFrom(FeatherModule.pick(icons)) ,UrlService , PublicService , FilterService , DetailsService ,AuthService ,CartService ,OrdersService,ProfileService, RefactorCheckoutService, provideAnimations(),provideToastr({
-      timeOut: 5000,        // Duration in milliseconds
-      positionClass: 'toast-bottom-left', // Position of toast on the screen
-      preventDuplicates: true, // Prevent duplicate toasts
-      closeButton: true,   // Show a close button on the toast
-      progressBar: true,   // Show a progress bar
-    }) ,NgxSpinnerModule  ,
-    BrowserAnimationsModule,
-    provideHttpClient(withInterceptors([jwtInterceptor ,errorInterceptor])) , provideRouter(routes, withComponentInputBinding()),BsModalService
-    ] 
+   providers: [
+     importProvidersFrom(HttpClientModule),
+     provideRouter(routes),
+     provideClientHydration(), 
+     provideAnimationsAsync() ,
+     importProvidersFrom(FeatherModule.pick(icons)) ,
+     provideAnimations(),
+     provideToastr({timeOut: 5000, positionClass: 'toast-bottom-left',  preventDuplicates: true, closeButton: true,  progressBar: true}),
+     provideHttpClient(withInterceptors([jwtInterceptor ,errorInterceptor])  ) ,
+     provideRouter(routes, withComponentInputBinding()),
+     NgxSpinnerModule  ,
+     BrowserAnimationsModule,
+     BsModalService,
+     TranslateService,
+     UrlService ,
+     PublicService ,
+     FilterService ,
+     DetailsService ,
+     AuthService ,
+     CartService ,
+     OrdersService,
+     ProfileService,
+     RefactorCheckoutService,
+     
+   importProvidersFrom(TranslateModule.forRoot({
+    defaultLanguage: 'en',
+        loader: {
+            provide: TranslateLoader,
+            useFactory: (HttpLoaderFactory),
+            deps: [HttpClient]
+        },
+   }))
+  ] 
 };
    
+ 

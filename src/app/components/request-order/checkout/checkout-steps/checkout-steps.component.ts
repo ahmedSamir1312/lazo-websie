@@ -18,7 +18,8 @@ export class CheckoutStepsComponent implements OnInit {
   type:any;
   @Output()giftBox = new EventEmitter<any>();
   @Output()giftCard = new EventEmitter<any>();
-  constructor(private cart:CartService) {}
+  constructor(private cart:CartService) {
+  }
   
   ngOnInit(): void {
     this.items=this.data;

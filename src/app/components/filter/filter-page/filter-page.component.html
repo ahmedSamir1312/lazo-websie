@@ -3,9 +3,9 @@
       <div class="col-md-8 col-12 align-self-center mt-3 mb-4"> 
         <h1 class="fw-bold mb-0">   
           @if(address){ 
-            <a [routerLink]="['/']">   
+            <a class="lazo_title" [routerLink]="['/']">   
               <img src="assets/icons/Arrow_Left.svg">  
-              {{address|titlecase}} 
+              <span>  {{address|titlecase}}  </span>
               @if(sub_address) {
                 <span class="text-danger">{{sub_address|titlecase}}</span>  
               }
@@ -18,7 +18,7 @@
         @if(showLocalSearch) {  
         <div class="form-group">
           <input class="form-control" style="text-indent: 20px;" autocomplete="off" name="local_search" placeholder="search in filter result" [(ngModel)]="searchInputValue" (keyup.enter)="localSearchValue(searchInputValue)">
-          <img class="icon" src="assets/icons/Search.svg" alt="search" style="position: relative; bottom:34px; left:5px"> 
+          <img class="local-search-icon" src="assets/icons/Search.svg" alt="search"> 
         </div>  
        }
       </div> 

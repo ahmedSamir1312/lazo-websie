@@ -12,10 +12,12 @@ import { CommonModule } from '@angular/common';
 import { EmptyProductComponent } from '../../../shared/empty-product/empty-product.component';
 import { LazyBackgroundDirective } from '../../../directives/lazy-background.directive';
 import Aos from 'aos';
+ 
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 @Component({
-  selector: 'app-home-page',
+  selector: 'app-home-page', 
   standalone: true,
-  imports:[HttpClientModule , RouterModule ,CommonModule, CarouselModule ,ProductComponent ,LazyBackgroundDirective,EmptyProductComponent,CategoryComponent , OccasionsComponent ],   
+  imports:[HttpClientModule , TranslateModule,  RouterModule ,CommonModule, CarouselModule ,ProductComponent ,LazyBackgroundDirective,EmptyProductComponent,CategoryComponent , OccasionsComponent ],    
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.scss',
   encapsulation: ViewEncapsulation.None
@@ -29,7 +31,7 @@ export class HomePageComponent implements OnInit{
   ]
 
   customOptions: OwlOptions = {
-    rtl:this.lang,
+    rtl:false,
     loop: false,
     rewind: true,
     mouseDrag: true,
@@ -55,7 +57,7 @@ export class HomePageComponent implements OnInit{
   }
  
   ProductOptions: OwlOptions = {
-    rtl:this.lang,
+    rtl:false,
     loop: false,
     rewind: true,
     center:false,
@@ -92,7 +94,7 @@ export class HomePageComponent implements OnInit{
   }
 
   SellerOptions: OwlOptions = {
-    rtl:this.lang,
+    rtl:false,
     loop: false,
     rewind: true,
     center:false,
@@ -135,7 +137,7 @@ export class HomePageComponent implements OnInit{
   public list_show:boolean=false ;
   disablePrev = true; // Initially disable the "Previous" button
   disableNext = false;
-  constructor(private public_service:PublicService  , public element:ElementRef ) { 
+  constructor(private public_service:PublicService  , public element:ElementRef ,private translate:TranslateService) {  
  
     window.scrollTo({
       top:  0,
@@ -143,7 +145,13 @@ export class HomePageComponent implements OnInit{
     }) ;
     
     this.public_service.getLanguage().subscribe((lang:any)=>{ 
-      this.lang=lang
+      if(lang) {
+      this.lang=lang;
+      this.customOptions.rtl = (this.lang=='en') ? false : true  ;
+      this.SellerOptions.rtl= (this.lang=='en') ? false : true  ;
+      this.ProductOptions.rtl= (this.lang=='en') ? false : true  ;
+      }
+   
     })
 
     this.public_service.getPublicHomeRefresh().subscribe((res:any)=>{
