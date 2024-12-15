@@ -36,10 +36,6 @@ body:lang(ar){
     float: right !important;
   }
  
-  // .owl-carousel .owl-stage-outer {
-  //   direction: ltr !important;
-  // }
-
   .product_carousel button.owl-prev, .product_carousel button.owl-next, .seller_carousel button.owl-prev, .seller_carousel button.owl-next, .gift_carousel button.owl-prev, .gift_carousel button.owl-next  {
     display: none !important;
   }
@@ -86,12 +82,35 @@ body:lang(ar){
         left: -8px !important;
         transform: rotate(90deg) !important;
       }
+    }
+    .sub-nav {
+      justify-content: end !important;
+      .mega-menu-grid  > * {
+        text-align: right !important;
+      }
+      .collection {
+        .collection-item {
+          a {
+            display: flex !important;
+            span {
+              align-self: center;
+              order: 2 !important;
+            }
+            img {
+              align-self: center;
+              order: 1 !important;
+              transform: rotate(90deg) !important;
+            }
+          }
+        }
+      }
+       
     } 
   } 
  }  
- 
+  
  .ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
-  text-align: right !important;
+   text-align: right !important;
  }
 
  //////////////Side Filter Pages/////////////////

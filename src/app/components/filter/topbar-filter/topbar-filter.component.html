@@ -12,7 +12,10 @@
                 <ul class="collection row">
                   @for(category of categories ; track category ){
                     <li class="collection-item col-md-4">
-                        <a (click)="filterTopbar('category',category)"> {{(category?.name_en || '') | titlecase}} <img src="assets/icons/down-arrow.svg" height="16px"> </a>
+                        <a (click)="filterTopbar('category',category)"> 
+                          <span>{{(category?.name_en || '') | titlecase}}</span> 
+                          <img src="assets/icons/down-arrow.svg" height="16px"> 
+                        </a>
                     </li>
                   } 
                 </ul>  
@@ -28,7 +31,10 @@
                 <ul class="collection row">
                   @for(occasion of occasions ; track occasion ){
                     <li class="collection-item col-md-4"> 
-                      <a  (click)="filterTopbar('occasion',occasion)">  {{(occasion?.name_en || '') | titlecase}} <img src="assets/icons/down-arrow.svg" height="16px"> </a>
+                      <a  (click)="filterTopbar('occasion',occasion)">  
+                        <span>{{(occasion?.name_en || '') | titlecase}}</span> 
+                        <img src="assets/icons/down-arrow.svg" height="16px"> 
+                      </a>
                     </li>
                   } 
                 </ul>

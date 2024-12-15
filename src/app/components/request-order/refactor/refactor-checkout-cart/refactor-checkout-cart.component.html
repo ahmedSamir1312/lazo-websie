@@ -1,5 +1,5 @@
 <section class="checkout_cart"> 
-    <h2 class="px-3 fw-bold">All Products</h2>
+    <h2 class="px-3 fw-bold"> {{'CART.ALL_PRODUCTS'|translate}}</h2>
     <div class="container-fluid">  
         @defer{   
             @if(refactor_type!='instant') { 
@@ -34,21 +34,13 @@
                                                     }
                                                 }
                                                 </p>    
-                                                <!-- <h3 class="text-danger"> 
-                                                    @if(item?.product?.price_after_discount && (item?.product?.price_after_discount != item?.product?.price)){
-                                                        SAR {{item?.product?.price_after_discount}} <span class="text-secondary"> <del> SAR {{item?.product?.price}}</del> </span> 
-                                                    }
-                                                    @else {
-                                                        SAR {{item?.product?.price}} 
-                                                    }
-                                                    
-                                                </h3> -->
+                                               
                                                 <h2 class="text-danger"> 
                                                     @if(item?.cart_item_total_after_discount && (item?.cart_item_total_after_discount != item?.cart_item_total_before_discount ) ){
-                                                        SAR {{item?.cart_item_total_after_discount}} <span class="text-secondary"> <del> SAR {{item?.cart_item_total_before_discount}}</del> </span> 
+                                                        {{'APP.SAR'|translate}} {{item?.cart_item_total_after_discount}} <span class="text-secondary"> <del> {{'APP.SAR'|translate}} {{item?.cart_item_total_before_discount}}</del> </span> 
                                                     }
                                                     @else {
-                                                        SAR {{item?.cart_item_total_before_discount}} 
+                                                        {{'APP.SAR'|translate}} {{item?.cart_item_total_before_discount}} 
                                                     }
                                                 </h2>
                                             </div>
@@ -69,7 +61,7 @@
 
                                 <div class="col-md-4 col-3 align-self-center text-end edit">
                                     <!--[disabled]="item?.product?.lists.length==0"-->
-                                    <button class="btn btn-soft-danger btn-sm" type="button" (click)="editItem(item?.product?.id,item?.id,item?.quantity , 'product')"> <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px"><span> Edit </span></button>
+                                    <button class="btn btn-soft-danger btn-sm" type="button" (click)="editItem(item?.product?.id,item?.id,item?.quantity , 'product')"> <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px"><span> {{'BUTTONS.EDIT'|translate}} </span></button>
                                 </div>
                             </div>
                         } 
@@ -100,27 +92,17 @@
                                                     }
                                                 }
                                                 </p>    
-                                                <!-- <h3 class="text-danger"> 
-                                                    @if(item?.service?.price_after_discount && (item?.service?.price_after_discount != item?.service?.price)){
-                                                        SAR {{item?.service?.price_after_discount}} <span class="text-secondary"> <del> SAR {{item?.service?.price}}</del> </span> 
-                                                    }
-                                                    @else {
-                                                        SAR {{item?.service?.price}} 
-                                                    }
-                                                    
-                                                </h3> -->
+                                                
                                                 <h2 class="text-danger"> 
                                                     @if(item?.cart_item_total_after_discount && (item?.cart_item_total_after_discount != item?.cart_item_total_before_discount ) ){
-                                                        SAR {{item?.cart_item_total_after_discount}} <span class="text-secondary"> <del> SAR {{item?.cart_item_total_before_discount}}</del> </span> 
+                                                        {{'APP.SAR'|translate}} {{item?.cart_item_total_after_discount}} <span class="text-secondary"> <del> {{'APP.SAR'|translate}} {{item?.cart_item_total_before_discount}}</del> </span> 
                                                     }
                                                     @else {
-                                                        SAR {{item?.cart_item_total_before_discount}} 
+                                                        {{'APP.SAR'|translate}} {{item?.cart_item_total_before_discount}} 
                                                     }
                                                 </h2>
                                         </div>
-                                        <!-- <div class="col-xl-3 col-md-4"> 
-                                            <button class="btn btn-sm" (click)="deleteCartItem(item?.id)" style=" background: #fde9eb; border-radius: 50%;height:40px; width:40px;"> <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ; margin-bottom: 5px;">   </button>
-                                        </div> -->
+                                       
                                         </div>
                                     
                                     </div>
@@ -137,8 +119,7 @@
                                 </div>
 
                                 <div class="col-md-4 col-3 align-self-center text-end edit">
-                                    <!--[disabled]="item?.service?.lists.length==0"-->
-                                    <button class="btn btn-soft-danger btn-sm" type="button" (click)="editItem(item?.service?.id , item?.id,item?.quantity, 'service')"> <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px"> <span> Edit </span> </button>
+                                    <button class="btn btn-soft-danger btn-sm" type="button" (click)="editItem(item?.service?.id , item?.id,item?.quantity, 'service')"> <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px"> <span> {{'BUTTONS.EDIT'|translate}} </span> </button>
                                 </div>
                             </div>
                         }
@@ -159,12 +140,12 @@
                                         <div class="col-12 align-self-center">
                                             <div class="row"> 
                                                 <div class="col-6 align-self-center"> 
-                                                    <h3 class="text-danger mb-0">  SAR {{gift_item?.price}} </h3>
+                                                    <h3 class="text-danger mb-0">  {{'APP.SAR'|translate}} {{gift_item?.price}} </h3>
                                                 </div>
                                                 <div class="col-6 align-self-start">  
                                                     <button class="btn btn-soft-danger btn-sm" type="button" (click)="deleteItem('gift')"> 
                                                         <img src="assets/icons/delete.svg" height="20px">
-                                                        <span> Delete </span>
+                                                        <span> {{'BUTTONS.DELETE'|translate}}  </span>
                                                     </button> 
                                                 </div>
                                             </div>
@@ -190,12 +171,12 @@
                                         <div class="col-12 align-self-center">
                                             <div class="row"> 
                                                 <div class="col-6 align-self-center">  
-                                                    <h3 class="text-danger mb-0">  SAR {{card_item?.price}} </h3> 
+                                                    <h3 class="text-danger mb-0">  {{'APP.SAR'|translate}} {{card_item?.price}} </h3> 
                                                 </div>
                                                 <div class="col-6 align-self-start">   
                                                     <button class="btn btn-soft-danger btn-sm" type="button" (click)="deleteItem('card')"> 
                                                         <img src="assets/icons/delete.svg" height="20px">
-                                                        <span> Delete </span>
+                                                        <span> {{'BUTTONS.DELETE'|translate}} </span>
                                                     </button> 
                                                 </div>
                                             </div>
@@ -235,10 +216,10 @@
                                 <div class="col-12">   
                                     <h3 class="text-danger"> 
                                         @if(data?.detail?.price_after_discount && (data?.detail?.price_after_discount != data?.detail?.price)){
-                                            SAR {{data?.detail?.price_after_discount + item_price}} <span class="text-secondary"> <del> SAR {{data?.detail?.price + item_price}}</del> </span> 
+                                            {{'APP.SAR'|translate}} {{data?.detail?.price_after_discount + item_price}} <span class="text-secondary"> <del> {{'APP.SAR'|translate}} {{data?.detail?.price + item_price}}</del> </span> 
                                         }
                                         @else {
-                                            SAR {{data?.detail?.price +item_price}} 
+                                            {{'APP.SAR'|translate}} {{data?.detail?.price +item_price}} 
                                         }
                                         
                                     </h3>
@@ -252,46 +233,46 @@
             }
             <div class="row">
                 <div class="col-12">
-                    <h2 class="fw-bold mb-0 pt-3"> Save on your order</h2>
+                    <h2 class="fw-bold mb-0 pt-3">{{'CART.SAVE_ORDER'|translate}}</h2>
                     <div class="form-group mb-0" > 
                         <img src="assets/icons/promo_code.svg" class="promo_icon" height="25px" [ngStyle]= "{'filter': codeError ? 'brightness(0) saturate(100%) invert(18%) sepia(75%) saturate(6306%) hue-rotate(346deg) brightness(93%) contrast(91%)':''}">  
-                        <input type="text" class="form-control" id="promocode" placeholder="Enter Voucher code" [(ngModel)]="code" [ngClass]="{'is-invalid':codeError}" style="text-indent:25px;" (keyup)="getPromoCode($event)">
-                        <a class="text-danger promo_submit" (click)="checkPromoCode()" [ngStyle]="{'right': codeError ? '30px' : '20px' }"> Submit </a>
+                        <input type="text" class="form-control" id="promocode" placeholder="{{'PLACEHOLDERS.CODE'|translate}}" [(ngModel)]="code" [ngClass]="{'is-invalid':codeError}" style="text-indent:25px;" (keyup)="getPromoCode($event)">
+                        <a class="text-danger promo_submit" (click)="checkPromoCode()" [ngStyle]="{'right': codeError ? '30px' : '20px' }"> {{'BUTTONS.SUBMIT'|translate}} </a>
                     </div>
                 </div>
                 <div class="col-12">
-                    <h2 class="fw-bold py-2"> Payment Summary </h2>
+                    <h2 class="fw-bold py-2"> {{'CART.PAYMENT_SUMMARY'|translate}} </h2>
                     <div class="card mt-2 mb-5 p-3">
                     
                         <ul class="payment mb-0 list-unstyled"> 
                             @if(( refactor_type!='instant') || (refactor_type=='instant' && discount != 0)){  <!-- hide order price in case no discount because order_price==total_price -->
                             <li class="row">
-                                <h3 class="col-lg-4 col-md-6 col-6"> Order Price </h3>
-                                <h3 class="col-lg-8 col-md-6 col-6 text-end text-secondary"> SAR {{((+subtotal_price) + this.gift_price + this.card_price ).toFixed(2)}} </h3>
+                                <h3 class="col-lg-4 col-md-6 col-6"> {{'CART.ORDER_PRICE'|translate}} </h3>
+                                <h3 class="col-lg-8 col-md-6 col-6 text-end text-secondary"> {{'APP.SAR'|translate}} {{((+subtotal_price) + this.gift_price + this.card_price ).toFixed(2)}} </h3>
                             </li>
                            } 
                             @if(shipping_fee!=0){ <!-- no shipping fee for instant order-->
                             <li class="row">
-                                <h3 class="col-lg-5 col-md-8 col-8"> Shipping Fees </h3>
-                                <h3 class="col-lg-7 col-md-4 col-4 text-end text-secondary"> SAR {{shipping_fee}} </h3>
+                                <h3 class="col-lg-5 col-md-8 col-8">{{'CART.SHIPPING_FEE'|translate}} </h3>
+                                <h3 class="col-lg-7 col-md-4 col-4 text-end text-secondary"> {{'APP.SAR'|translate}} {{shipping_fee}} </h3>
                             </li>
                            }
                             @if(discount!=0){ <!-- show discount in case of its existense -->
                                 <li class="row">
-                                    <h3 class="col-lg-4 col-md-5 col-6 text-danger"> Discount </h3>
-                                    <h3 class="col-lg-8 col-md-7 col-6 text-end text-danger"> SAR {{discount}} </h3>
+                                    <h3 class="col-lg-4 col-md-5 col-6 text-danger"> {{'CART.DISCOUNT'|translate}} </h3>
+                                    <h3 class="col-lg-8 col-md-7 col-6 text-end text-danger"> {{'APP.SAR'|translate}} {{discount}} </h3>
                                 </li>
                             }
                             <li class="row">
-                                <h3 class="col-md-4 col-6 fw-bold mb-0"> Total Price </h3>
-                                <h3 class="col-md-8 col-6 text-end fw-bold mb-0"> SAR {{(((subtotal_price+ this.gift_price + this.card_price +shipping_fee) - discount)).toFixed(2)}} </h3>
+                                <h3 class="col-md-4 col-6 fw-bold mb-0">{{'CART.TOTAL_PRICE'|translate}} </h3>
+                                <h3 class="col-md-8 col-6 text-end fw-bold mb-0"> {{'APP.SAR'|translate}} {{(((subtotal_price+ this.gift_price + this.card_price +shipping_fee) - discount)).toFixed(2)}} </h3>
                             </li>
                         </ul>
                     </div>
                 </div>
                 <div class="col-12"> 
                     <div class="mb-3">
-                        <button class="btn btn-danger w-100" type="submit" (click)="goNextStep()"> Check Out </button>
+                        <button class="btn btn-danger w-100" type="submit" (click)="goNextStep()"> {{'CART.CHECKOUT'|translate}} </button>
                     </div>
                 </div>
             </div>

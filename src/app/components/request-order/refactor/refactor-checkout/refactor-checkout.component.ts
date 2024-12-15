@@ -9,6 +9,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatStepper, MatStepperModule } from '@angular/material/stepper';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { TranslateModule } from '@ngx-translate/core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { ToastrService } from 'ngx-toastr';
@@ -29,7 +30,7 @@ import { SoftCheckoutFormComponent } from '../soft-checkout-form/soft-checkout-f
 @Component({
   selector: 'app-refactor-checkout',
   standalone: true,
-  imports: [CommonModule ,RouterModule, FormsModule ,ReactiveFormsModule ,SoftCheckoutFormComponent ,HardCheckoutFormComponent ,RefactorCheckoutCartComponent ,CheckoutStepsComponent ,MatStepperModule ,CarouselModule ,NgSelectModule ,MatDatepickerModule , MatFormFieldModule ,MatNativeDateModule ,MatInputModule ,MatSlideToggleModule],
+  imports: [CommonModule ,RouterModule , TranslateModule, FormsModule ,ReactiveFormsModule ,SoftCheckoutFormComponent ,HardCheckoutFormComponent ,RefactorCheckoutCartComponent ,CheckoutStepsComponent ,MatStepperModule ,CarouselModule ,NgSelectModule ,MatDatepickerModule , MatFormFieldModule ,MatNativeDateModule ,MatInputModule ,MatSlideToggleModule],
   templateUrl: './refactor-checkout.component.html',
   styleUrl: './refactor-checkout.component.scss',
   encapsulation: ViewEncapsulation.None

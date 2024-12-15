@@ -1,13 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import {  BsModalService } from 'ngx-bootstrap/modal';
 import { timer } from 'rxjs';
 
 @Component({
   selector: 'unauth-wishlist',
   standalone: true,
-  imports: [CommonModule ],
+  imports: [CommonModule ,TranslateModule],
   templateUrl: './unauth-wishlist.component.html',
   styleUrl: './unauth-wishlist.component.scss'
 })

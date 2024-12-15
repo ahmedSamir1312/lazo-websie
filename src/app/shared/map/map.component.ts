@@ -5,6 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import * as L from 'leaflet';
 import { timer } from 'rxjs';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 //npm install --save-dev @types/leaflet   
 //npm install --save-dev @types/leaflet
@@ -22,7 +23,7 @@ L.Marker.prototype.options.icon = DefaultIcon;
 @Component({
   selector: 'map',
   standalone: true,
-  imports: [CommonModule ,ModalModule ,FormsModule , ReactiveFormsModule],
+  imports: [CommonModule ,TranslateModule,ModalModule ,FormsModule , ReactiveFormsModule],
   templateUrl: './map.component.html',
   styleUrl: './map.component.scss'
 })
@@ -36,20 +37,7 @@ L.Marker.prototype.options.icon = DefaultIcon;
     long:any=46.738586;
     lat:any=24.774265;
     public event: EventEmitter<any> = new EventEmitter();
-  constructor(private http: HttpClient ,  public bsModalRef: BsModalRef){
- 
-   
-  }
-  // constructor(private http: HttpClient, @Inject(MAT_DIALOG_DATA) public data: any,
-  
-  // public dialogRef: MatDialogRef<MapComponent> ) {
-  //   if(this.data.data && this.data.data.address !=null){
-  //     this.Location_name=this.data.data.address
-  //     const long_lat:any = this.data.data.lat_lng.split(',');
-  //     this.long=long_lat[0]
-  //     this.lat=long_lat[1]
-  //   }
-  // }
+  constructor(private http: HttpClient ,  public bsModalRef: BsModalRef , private translate:TranslateService){}
   
   ngOnInit(): void {
   } 
@@ -58,7 +46,6 @@ L.Marker.prototype.options.icon = DefaultIcon;
     timer(100).subscribe(()=>{
       this.initializeMap();
     })
- 
   }
 
   initializeMap() {
@@ -93,10 +80,10 @@ L.Marker.prototype.options.icon = DefaultIcon;
     const url = `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&addressdetails=1`;
   
     this.http.get(url).subscribe((response: any) => {
-     this.Location_name=response.display_name || 'Unknown location'
+     this.Location_name=response.display_name || this.translate.instant('MAP.UNKNOWN_LOCATION')
       // alert(`Latitude: ${lat}, Longitude: ${lon}\nLocation Name: ${locationName}`);
     }, (error:any) => {
-      console.error('Error in geocoding:', error);
+      console.error(this.translate.instant('MAP.GEOCODE_ERROR') , error);
       //alert('Failed to retrieve location name.');
     });
   }
@@ -107,7 +94,7 @@ L.Marker.prototype.options.icon = DefaultIcon;
       if (response && response.length > 0) {
         this.lat = response[0].lat;
         this.long = response[0].lon;
-        const locationName = response[0].display_name || 'Unknown location';
+        const locationName = response[0].display_name || this.translate.instant('MAP.UNKNOWN_LOCATION');
         this.Location_name = locationName;
         // الانتقال إلى الموقع الذي تم العثور عليه
         this.map.setView([this.lat, this.long], 13);
@@ -120,8 +107,8 @@ L.Marker.prototype.options.icon = DefaultIcon;
       } else {
         // alert('No results found for your search.');
       }
-    }, (error:any) => {
-      console.error('Error in geocoding search:', error);
+    }, (error:any) => {    
+      console.error( this.translate.instant('MAP.SEARCH_ERROR'), error);
       // alert('Failed to search location.');
     });
   }

@@ -8,15 +8,15 @@
   <div class="container-fluid">
     <div class="row">
         <div class="col-12 text-center">
-            <h2 class="fw-bold mb-1">Cancel Order ?</h2>
+            <h2 class="fw-bold mb-1">{{'ORDERS.CANCEL_ORDER'|translate}}</h2>
             <img src="assets/orders/cancel.svg"> 
-            <h2 class="text-secondary">Are you sure you want to cancel order?</h2>
+            <h2 class="text-secondary">{{'ORDERS.CONFIRM_CANCEL_ORDER'|translate}}</h2>
             <div class="row justify-content-center">
                 <div class="col-md-6 col-12 text-end"> 
-                    <button class="btn btn-danger w-50 mb-3" (click)="manageOrder()"> Yes</button>
+                    <button class="btn btn-danger w-50 mb-3" (click)="manageOrder()"> {{'BUTTONS.YES'|translate}} </button>
                 </div>
                 <div class="col-md-6 col-12 text-start"> 
-                    <button class="btn btn-soft-danger w-50 mb-3"  (click)="modalService.hide()"> No</button>
+                    <button class="btn btn-soft-danger w-50 mb-3"  (click)="modalService.hide()"> {{'BUTTONS.NO'|translate}}</button>
                 </div>
             </div>
           

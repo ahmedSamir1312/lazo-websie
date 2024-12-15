@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
  
 import { ActivatedRoute, Router, RouterModule  } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
  
 import { ToastrService } from 'ngx-toastr';
 import { CartService } from '../../../services/cart.service';
@@ -10,7 +11,7 @@ import { OrdersService } from '../../../services/orders.service';
 @Component({
   selector: 'cart',
   standalone: true,
-  imports: [CommonModule,RouterModule],
+  imports: [CommonModule ,TranslateModule,RouterModule],
   templateUrl: './cart.component.html',
   styleUrl: './cart.component.scss'
 })

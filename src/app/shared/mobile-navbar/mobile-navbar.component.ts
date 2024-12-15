@@ -6,6 +6,7 @@ import { FormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatMenuModule } from "@angular/material/menu";
 import { NavigationEnd, Router, RouterModule } from "@angular/router";
+import { TranslateModule } from "@ngx-translate/core";
 import { timer } from "rxjs";
 import { AuthService } from "../../services/auth.service";
 import { CartService } from "../../services/cart.service";
@@ -16,7 +17,7 @@ import { PublicService } from "../../services/public.service";
 @Component({
   selector: 'mobile-navbar',
   standalone: true,
-  imports: [ FormsModule, HttpClientModule ,RouterModule ,CommonModule , MatButtonModule, MatMenuModule],
+  imports: [ FormsModule, HttpClientModule ,TranslateModule ,RouterModule ,CommonModule , MatButtonModule, MatMenuModule],
   templateUrl: './mobile-navbar.component.html',
   styleUrl: './mobile-navbar.component.scss'
 })

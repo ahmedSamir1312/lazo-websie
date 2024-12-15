@@ -15,14 +15,14 @@
             <h1 class="fw-bold mt-3">{{status?' Your payment proccess was successful':'Your payment proccess faild'}} </h1>
             <!-- <h2 class="text-secondary mt-2">{{status?'Now you can track your order from':'Try to make a new order again from'}} <a  [routerLink]="'/orders'" [ngClass]="{'text-success':status ,'text-danger':!status }"> here</a></h2>  -->
             @if(status) {
-               <h2 class="text-secondary mt-2">  Now you can track your order from  <a class="text-success" [routerLink]="'/orders'"> here </a> </h2> 
+               <h2 class="text-secondary mt-2"> {{'ORDERS.TRACK_ORDER'|translate}} <a class="text-success" [routerLink]="'/orders'"> {{'BUTTONS.HERE'|translate}} </a> </h2> 
             }
             @else {
-                @if(type=='hard') {
-                    <h2 class="text-secondary mt-2"> Try to make a new order again from  <a class="text-danger" (click)="backToOrders('hard')"> here </a> </h2> 
+                @if(type=='hard') { 
+                    <h2 class="text-secondary mt-2"> {{'ORDERS.MAKE_ORDER'|translate}}  <a class="text-danger" (click)="backToOrders('hard')"> {{'BUTTONS.HERE'|translate}} </a> </h2> 
                 }
                 @else {
-                    <h2 class="text-secondary mt-2"> Try to make a new order again from  <a class="text-danger" (click)="backToOrders('soft')"> here </a> </h2> 
+                    <h2 class="text-secondary mt-2"> {{'ORDERS.MAKE_ORDER'|translate}} <a class="text-danger" (click)="backToOrders('soft')"> {{'BUTTONS.HERE'|translate}} </a> </h2> 
                 }
             }
         </div>

@@ -15,17 +15,17 @@
             @if(!isEmptyObject(user)) {
                 <li class=" row">
                     <div class="col-6">
-                        <button class="btn btn-danger btn-sm w-100" [routerLink]="['auth']">Login</button>
+                        <button class="btn btn-danger btn-sm w-100" [routerLink]="['auth']">{{'LOGIN.TITLE' |translate}}</button>
                     </div>
                     <div class="col-6">
-                        <button class="btn btn-outline-danger btn-sm w-100" [routerLink]="['auth/signup']">Signup</button> 
+                        <button class="btn btn-outline-danger btn-sm w-100" [routerLink]="['auth/signup']">{{'SIGNUP.TITLE' |translate}}</button> 
                     </div>
                 </li>
             }
 
             <li (click)="cartMenuToggle(cartToggle)"> 
                 <a>  
-                    <img class="ms-2 me-1 icon" src="assets/icons/cart.svg" alt="cart" height="18px" width="18px"> Cart
+                    <img class="ms-2 me-1 icon" src="assets/icons/cart.svg" alt="cart" height="18px" width="18px"> {{'CART.TITLE'|translate}}
                 </a>
             </li>
 
@@ -33,63 +33,63 @@
                 
                 <li [routerLink]="['/profile']">  
                     <a> 
-                    <img class="ms-2 me-1" src="../../../assets/menu/profile.svg"> Profile 
+                    <img class="ms-2 me-1" src="../../../assets/menu/profile.svg"> {{'PROFILE.TITLE'|translate}} 
                     </a> 
                 </li>
     
                 <li [routerLink]="['/orders']" (click)="setOrderTab()"> 
                     <a> 
-                    <img class="ms-2 me-1" src="../../../assets/menu/orders.svg">  Orders
+                    <img class="ms-2 me-1" src="../../../assets/menu/orders.svg"> {{'ORDERS.TITLE'|translate}} 
                     </a>
                 </li> 
 
                 <li [routerLink]="['/wishlist']">   
                 <a> 
-                    <img class="ms-2 me-1" src="../../../assets/menu/heart.svg"> Wishlist 
+                    <img class="ms-2 me-1" src="../../../assets/menu/heart.svg"> {{'WHISHLIST.TITLE'|translate}}  
                 </a>
                 </li> 
 
                 <li> 
                 <a (click)="notificationMenuToggle(bellsToggle) ; bellsToggle=!bellsToggle">  
-                    <img class="ms-2 me-1 icon" src="assets/icons/bell.svg" alt="bell" height="18px" width="18px"> Notifications
+                    <img class="ms-2 me-1 icon" src="assets/icons/bell.svg" alt="bell" height="18px" width="18px"> {{'NOTIFICATIONS.TITLE'|translate}}
                 </a>
                 </li>   
             }
 
             <li> 
                 <a> 
-                    <img class="ms-2 me-1" src="../../../assets/menu/lang.svg"> Language 
+                    <img class="ms-2 me-1" src="../../../assets/menu/lang.svg"> {{'APP.LANG'|translate}}   
                 </a> 
                 <span class="lang text-danger float-end mx-1"> English</span>
             </li>  
 
             <li> 
                 <a> 
-                    <img class="ms-2 me-1" src="../../../assets/menu/contact.svg"> Contact Us
+                    <img class="ms-2 me-1" src="../../../assets/menu/contact.svg"> {{'APP.CONTACT_US'|translate}}
                 </a>
             </li>   
 
             <li>  
                 <a> 
-                    <img class="ms-2 me-1" src="../../../assets/menu/faq.svg"> FAQ
+                    <img class="ms-2 me-1" src="../../../assets/menu/faq.svg"> {{'APP.FAQ'|translate}}
                 </a>
             </li>     
 
             <li> 
                 <a> 
-                    <img class="ms-2 me-1" src="../../../assets/menu/terms.svg"> Terms & Conditions
+                    <img class="ms-2 me-1" src="../../../assets/menu/terms.svg"> {{'APP.TERMS_CONDITIONS'|translate}}
                 </a>
             </li> 
 
             <li>  
                 <a> 
-                    <img class="ms-2 me-1" src="../../../assets/menu/privacy.svg"> Privacy & Policy 
+                    <img class="ms-2 me-1" src="../../../assets/menu/privacy.svg">  {{'APP.PRIVACY_POLICY'|translate}} 
                 </a>
             </li>     
             
             @if(isEmptyObject(user)) {
                 <li (click)="Logout()">  
-                    <a class="text-danger"> <img class="ms-2 me-1" src="../../../assets/menu/signup.svg"> Sign out </a> 
+                    <a class="text-danger"> <img class="ms-2 me-1" src="../../../assets/menu/signup.svg"> {{'BUTTONS.SIGN_OUT'|translate}}  </a> 
                 </li>  
             }
         </ul>

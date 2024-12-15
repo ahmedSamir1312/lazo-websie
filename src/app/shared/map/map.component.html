@@ -1,18 +1,18 @@
 <section class="container add_admin p-4">
     <div class="row">
-        <div class="col-12 form-group">
-            <input class="form-control" type="text" [(ngModel)]="searchQuery" placeholder="Search for a location..." (keyup.enter)="searchLocation(searchQuery)"/>
+        <div class="col-12 form-group"> 
+            <input class="form-control" type="text" [(ngModel)]="searchQuery" placeholder="{{'MAP.SEARCH'|translate}}" (keyup.enter)="searchLocation(searchQuery)"/>
             <div id="map" class="my-3"></div>
         </div>
      
     <div class="col-12 form-group my-3">
-        <input class="form-control" type="text" [value]="Location_name?Location_name :'' " placeholder="Search for a location..." [readOnly]="true"/>
+        <input class="form-control" type="text" [value]="Location_name?Location_name :'' " placeholder="{{'MAP.SEARCH'|translate}}" [readOnly]="true"/>
     </div>
     <div class="col-6">
-        <button class=" w-100 btn btn-dark" (click)="locateUser()">Locate Me</button>
+        <button class=" w-100 btn btn-dark" (click)="locateUser()">{{'BUTTONS.LOCATE_ME'|translate}}</button>
     </div>
     <div class="col-6">
-        <button class=" w-100 btn btn-outline-dark" (click)="close()">Set Location</button>
+        <button class=" w-100 btn btn-outline-dark" (click)="close()">{{'BUTTONS.SET_LOCATION'|translate}} </button>
     </div>
 </div>
 </section>

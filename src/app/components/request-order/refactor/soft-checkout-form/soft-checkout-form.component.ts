@@ -5,12 +5,13 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { TranslateModule } from '@ngx-translate/core';
 import { RefactorCheckoutService } from '../../../../services/refactor-checkout.service';
 
 @Component({
   selector: 'soft-checkout-form',
   standalone: true,
-  imports: [CommonModule, FormsModule ,ReactiveFormsModule,MatDatepickerModule, MatFormFieldModule ,MatNativeDateModule ,MatInputModule],
+  imports: [CommonModule,TranslateModule, FormsModule ,ReactiveFormsModule,MatDatepickerModule, MatFormFieldModule ,MatNativeDateModule ,MatInputModule],
   templateUrl: './soft-checkout-form.component.html',
   styleUrl: './soft-checkout-form.component.scss'
 })

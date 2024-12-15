@@ -4,11 +4,12 @@ import { RouterModule } from '@angular/router';
 import { OrdersService } from '../../../../services/orders.service';
 import Aos from 'aos';
 import { MomentPipe } from '../../../../pipes/moment.pipe';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'order-list',
   standalone: true,
-  imports: [CommonModule , RouterModule ,MomentPipe ],  
+  imports: [CommonModule , RouterModule ,TranslateModule,MomentPipe ],  
   templateUrl: './order-list.component.html',
   styleUrl: './order-list.component.scss'
 })

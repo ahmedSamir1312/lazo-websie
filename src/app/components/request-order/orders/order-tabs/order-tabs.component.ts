@@ -5,11 +5,12 @@ import { CommonModule } from '@angular/common';
 import { OrderListComponent } from '../order-list/order-list.component';
 import { OrdersService } from '../../../../services/orders.service';
 import { MatButtonModule } from '@angular/material/button';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-order-tabs',
   standalone: true,
-  imports: [OrderListComponent,MatTabsModule,MatButtonModule],
+  imports: [OrderListComponent,MatTabsModule,MatButtonModule,TranslateModule],
   templateUrl: './order-tabs.component.html',
   styleUrl: './order-tabs.component.scss'
 })

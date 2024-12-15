@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { map } from 'rxjs';
 import { CartService } from '../../../../services/cart.service';
@@ -12,7 +13,7 @@ import { RefactorCheckoutService } from '../../../../services/refactor-checkout.
 @Component({
   selector: 'refactor-checkout-cart',
   standalone: true,
-  imports: [CommonModule ,RouterModule, FormsModule ,ReactiveFormsModule],
+  imports: [CommonModule ,RouterModule ,TranslateModule, FormsModule ,ReactiveFormsModule],
   templateUrl: './refactor-checkout-cart.component.html',
   styleUrl: './refactor-checkout-cart.component.scss',
  
@@ -42,7 +43,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
 
   public refactor_type:any = this.route.snapshot.params['type'];
 
-  constructor(private refactor_service:RefactorCheckoutService ,private cart:CartService , private service:OrdersService  ,private toastr: ToastrService ,private router:Router , private route:ActivatedRoute){
+  constructor(private refactor_service:RefactorCheckoutService ,private cart:CartService , private service:OrdersService  ,private translate:TranslateService,private toastr: ToastrService ,private router:Router , private route:ActivatedRoute){
    
     if(localStorage.getItem('session_id')){
       this.session_id=localStorage.getItem('session_id')
@@ -272,7 +273,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
   goNextStep(){
 
    if(!this.isEmptyObject(this.gift_item) && (this.refactor_type=='unready_made') ){
-    this.toastr.error('You have to choose gift box','Error')
+    this.toastr.error(this.translate.instant("REQUIRED_GIFT"),'Error')
    }
    else {
      if(this.code && this.submitted && !this.codeError) {

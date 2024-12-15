@@ -1,13 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { UnauthWishlistComponent } from '../../../shared/unauth-wishlist/unauth-wishlist.component';
 
 @Component({
   selector: 'payment-success',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule,TranslateModule, RouterModule],
   templateUrl: './payment-success.component.html',
   styleUrl: './payment-success.component.scss'
 })

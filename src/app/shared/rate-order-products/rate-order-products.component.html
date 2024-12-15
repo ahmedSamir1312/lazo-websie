@@ -11,7 +11,7 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-12 text-center">
-                    <h2 class="fw-bold">Rate Products</h2>
+                    <h2 class="fw-bold">{{'ORDERS.RATE_PRODUCT'|translate}}</h2>
                 </div>
                 
                 <form [formGroup]="form" class="col-12" [ngClass]="{'my-4':is_rated==null ,'my-0':is_rated!=null }">
@@ -58,8 +58,8 @@
                                 </div>
                             
                                 <div class="col-12 form-floating align-self-center">
-                                    <textarea rows="2" [readOnly]="is_rated!=null" class="form-control" formControlName="comments" id="soft_card_message" placeholder="Type your message and express your feeling" autocomplete="off"></textarea>  
-                                    <label for="soft_card_message"> Write your message </label>
+                                    <textarea rows="2" [readOnly]="is_rated!=null" class="form-control" formControlName="comments" id="soft_card_message" placeholder="{{'PLACEHOLDERS.COMMENT'|translate}}" autocomplete="off"></textarea>  
+                                    <label for="soft_card_message">{{'PLACEHOLDERS.WRITE_MESSAGE'|translate}} </label>
                                 </div>
                             </div>
                         }
@@ -102,8 +102,8 @@
                                 </div>
                             
                                 <div class="col-12 form-floating align-self-center">
-                                    <textarea rows="2" class="form-control" formControlName="comments" id="soft_card_message" placeholder="Type your message and express your feeling" autocomplete="off"></textarea>  
-                                    <label for="soft_card_message"> Write your message </label>
+                                    <textarea rows="2" class="form-control" formControlName="comments" id="soft_card_message" placeholder="{{'PLACEHOLDERS.COMMENT'|translate}}" autocomplete="off"></textarea>  
+                                    <label for="soft_card_message"> {{'PLACEHOLDERS.WRITE_MESSAGE'|translate}} </label>
                                 </div>
                             </div>
                         } 
@@ -114,7 +114,7 @@
 
                 @if(is_rated==null){
                     <div class="col-12 my-3 text-center">
-                        <button class="btn btn-danger w-100" style="padding:12px" (click)="saveRating()">Save Rating</button>   
+                        <button class="btn btn-danger w-100" style="padding:12px" (click)="saveRating()">{{'BUTTONS.SAVE_RATING'|translate}} </button>   
                     </div>
                 }
             </div>

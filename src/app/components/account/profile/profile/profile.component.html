@@ -2,13 +2,13 @@
 <div class="row justify-content-between"> 
     <div class="col-auto align-self-center mt-3 mb-4"> 
         <h1 class="fw-bold mb-0"> 
-            Profile 
+            {{'PROFILE.TITLE'|translate}} 
         </h1>
     </div>
 
     <div class="col-auto align-self-center mt-3 mb-4"> 
         <button class="btn btn-danger" [routerLink]="['/profile-edit']">  
-            <img src="assets/icons/edit_profile.svg">  Edit Profile 
+            <img src="assets/icons/edit_profile.svg">   {{'PROFILE.EDIT_PROFILE'|translate}} 
         </button>
     </div>
 </div>
@@ -29,50 +29,30 @@
     </div>
 
     <div class="row my-4">
-
-        <!-- <div class="form-group col-md-6 col-12 mb-3">
-            <label for="name" class="m-1 text-dark">
-            Full Name
-            </label>
-            <input autocomplete="off" type="text" id="name" class="form-control" placeholder="Full Name" formControlName="name" readonly/>
-        </div> -->
+ 
         <div class="form-floating  col-md-6 col-12 mb-3">
-            <input autocomplete="off" type="text" class="form-control" id="name" placeholder=" Full Name" formControlName="name" readonly>
-            <label for="name"> Full Name</label>
+            <input autocomplete="off" type="text" class="form-control" id="name" placeholder="{{'PLACEHOLDERS.FULL_NAME'|translate}}" formControlName="name" readonly>
+            <label for="name">{{'PLACEHOLDERS.FULL_NAME'|translate}}</label>
         </div>
-        
-        <!-- <div class="form-group col-md-6 col-12">
-            <label for="phone" class="my-1 text-dark">Phone Number</label>
-            <input autocomplete="off" type="text" id="phone" class="form-control" placeholder="536******"  formControlName="phone" readonly/>
-
-            <div class="eye" (click)="openEditModel(edit)">  
-               <img class="" src="assets/icons/edit.svg" height="25px" alt=""/>
-            </div>
-        </div> -->
-
+         
         <div class="form-floating  col-md-6 col-12 mb-3">
-            <input autocomplete="off" type="text" class="form-control" id="phone" placeholder="536******" formControlName="phone" readonly>
-            <label for="phone">Phone Number</label>
+            <input autocomplete="off" type="text" class="form-control" id="phone" placeholder="{{'PLACEHOLDERS.PHONE_EX'|translate}}" formControlName="phone" readonly>
+            <label for="phone">{{'PLACEHOLDERS.PHONE'|translate}}</label>  
 
             <div class="eye" (click)="openEditModel(edit)">  
                 <img class="" src="assets/icons/edit.svg" height="25px" alt=""/>
              </div>
         </div>
-        
-        <!-- <div class="form-group col-md-6 col-12 mb-3">
-            <label for="email" class="m-1 text-dark">Email Address</label>
-            <input autocomplete="off" type="text" id="email" class="form-control" placeholder="Email Address" formControlName="email" readonly/>
-        </div> -->
-
+         
         <div class="form-floating  col-md-6 col-12 mb-3">
-            <input autocomplete="off" type="email" class="form-control" id="email" placeholder="Email Address" formControlName="email" readonly>
-            <label for="email">Email Address</label>
+            <input autocomplete="off" type="email" class="form-control" id="email" placeholder="{{'PLACEHOLDERS.REQUIRED_EMAIL'|translate}}" formControlName="email" readonly>
+            <label for="email">{{'PLACEHOLDERS.REQUIRED_EMAIL'|translate}}</label>
         </div>
     
 
         <div class="form-floating  col-md-6 col-12 mb-3">
             <input autocomplete="off" type="text" class="form-control" id="city" placeholder="City" formControlName="city_id" readonly>
-            <label for="city">City</label>
+            <label for="city">{{'PLACEHOLDERS.CITY'|translate}}</label>
         </div>
 
         <!-- <div class="col-md-6 col-12 form-group">

@@ -2,11 +2,12 @@ import { Component, EventEmitter, OnInit } from '@angular/core';
 import { OrdersService } from '../../services/orders.service';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { ToastrService } from 'ngx-toastr';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-cancel-order',
   standalone: true,
-  imports: [],
+  imports: [TranslateModule],
   templateUrl: './cancel-order.component.html',
   styleUrl: './cancel-order.component.scss'
 })

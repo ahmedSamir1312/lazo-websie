@@ -9,12 +9,13 @@ import { ProfileService } from '../../../../services/profile.service';
 import { BsModalRef,  BsModalService,  ModalModule } from 'ngx-bootstrap/modal';
 import { VerifyComponent } from '../../../auth/verify/verify.component';
 import {MatStepper, MatStepperModule} from '@angular/material/stepper';
+import { TranslateModule } from '@ngx-translate/core';
  
  
 @Component({
   selector: 'app-profile',
   standalone: true,
-  imports: [CommonModule , FormsModule , ReactiveFormsModule , NgSelectModule , RouterModule ,ModalModule ,VerifyComponent ,MatStepperModule],
+  imports: [CommonModule , TranslateModule,FormsModule , ReactiveFormsModule , NgSelectModule , RouterModule ,ModalModule ,VerifyComponent ,MatStepperModule],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.scss'
 })

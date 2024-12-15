@@ -7,10 +7,11 @@ import { RateOrderProductsComponent } from '../../../../shared/rate-order-produc
 import { CancelOrderComponent } from '../../../../shared/cancel-order/cancel-order.component';
 import Aos from 'aos';
 import { MomentPipe } from '../../../../pipes/moment.pipe';
+import { TranslateModule } from '@ngx-translate/core';
 @Component({
   selector: 'app-order-details',
   standalone: true,
-  imports: [CommonModule,RouterModule,ModalModule,MomentPipe],
+  imports: [CommonModule,RouterModule,ModalModule,TranslateModule,MomentPipe],
   templateUrl: './order-details.component.html',
   styleUrl: './order-details.component.scss'
 })

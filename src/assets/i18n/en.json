@@ -6,7 +6,7 @@
     "product":"product",
     "service":"service",
     "store":"store" ,
-
+     
     "APP": {
       "NAME":"LAZO",
       "LOCATION":"Riyadh",
@@ -28,6 +28,11 @@
       
       "TITLE_THREE":"Distinctive gifts and services",
       "DESCRIPTION_THREE":"Choose from ready-made gifts or service cards, a seamless purchasing experience and fast delivery."
+    },
+     
+    "AUTH_POPUP":{
+      "UNAUTH_TITLE":"You need to login / Sign Up first",
+      "UNAUTH_DESCRIPTION":"You can see your notifications when you login."
     },
 
     "LOGIN": {
@@ -74,31 +79,68 @@
       "IN_STOCK":"In Stock",
       "ADD_TO_CART":"Add To Cart",
       "SAVE_CHANGES":"Save Changes",
+      "SAVE":"SAVE",
       "MORE":"More",
       "LESS":"Less",
-
+      "EDIT":"Edit",
+      "ADD":"Add",
+      "DELETE":"Delete",
       "APPLY":"Apply",
       "RESET":"Reset",
       "FILTER":"Filter",
       "PRICE":"Price",
       "PROMOTION":"Promotion",
       "PROMOT":"Promoted",
-      "NOT_PROMOT":"Not Promoted"
+      "NOT_PROMOT":"Not Promoted",
+      "CANCEL_ORDER":"Cancel Order",
+      "NO_ORDERS":" No Orders Added",
+      "NO_ORDERS_DESCRIPTION":"When you make any order, it will appears here",
+
+      "RATE_ITEMS":"Rate Items",
+      "RATED":"Rated",
+      "SAVE_RATING":"Save Rating",
+      "HERE":"here",
+      "YES":"Yes",
+      "NO":"No",
+      "LOCATE_ME":"Locate Me",
+      "SET_LOCATION":"Set Location",
+      "SUBMIT":"Submit"
     },
      
+    "MAP":{
+     "UNKNOWN_LOCATION":"Unknown location",
+     "SEARCH_ERROR":"Error in geocoding search :",
+     "SEARCH":"Search for a location ...",
+     "GEOCODE_ERROR":"Error in geocoding :"
+    },
+
     "VALIDATION": {
         "REQUIRED_MESSAGE":"*This field is required",
         "PHONE_PATTERN":"*This field must be 9 number and start with 5",
-        "IMAGE_SIZE":"Image size must be less than 600KB"
+        "IMAGE_SIZE":"Image size must be less than 600KB" 
     },
      
     "PLACEHOLDERS": {
       "FULL_NAME":"Full Name",
       "PHONE":"Phone Number",
+      "PHONE_EX":"536******",
+      "REQUIRED_EMAIL":"Email Address",
       "EMAIL":"Email Address (optional)",
+      "CITY":"City",
       "SEARCH_BY":"Search by",
       "FROM":"From",
-      "TO":"To" 
+      "TO":"To",
+      "WRITE_MESSAGE":"Write your message",
+      "COMMENT":"Type your message and express your feeling",
+      "CODE":"Enter Voucher code",
+      "OPTIONAL":"(Optional)",
+      "TIME_FROM":"9:00 AM to 3:00 PM",
+      "TIME_TO":"3:00 PM to 12:00 AM",
+      "FROM_OPTIONAL":"From: (optional)",
+      "TO_OPTIONAL":"To: (optional)",
+      "MESSAGE":"Message",
+      "ORDER_TYPE":"Choose Order Type",
+      "ADDRESS_DETAILS":"Address Details"
      },
 
     "HOME": {
@@ -114,17 +156,107 @@
     },
     
     "PROFILE": {
-     "TITLE":"Profile"
+     "TITLE":"Profile",
+     "EDIT_PROFILE":"Edit Profile"
     },
-
+     
     "ORDERS": {
-     "TITLE":"Orders"
+     "TITLE":"Orders",
+     "ORDER":"Order",
+     "DETAILS":"Order details",
+  
+     "NEW":"New",
+     "CURRENT":"Current",
+     "FINISHED":"Finished",
+     "CANCELLED":"Cancelled",
+     
+     "PENDING":"Pending",
+     "PREPARING":"Preparing",
+     "SHIPPED":"Shipped",
+
+     "ORDER_INFO":"Order Info",
+     "STORE_NAME":"Store Name",
+     "MULTIPLE_STORE":"More than store",
+     "ORDER_ID":"Order ID",
+     "PRICE":"Price",
+     "ITEMS":"Items",
+     "DATE":"Date",
+     "TIME":"Time",
+     "STATUS":"Status",
+     
+     "COMPLETE":"Complete",
+     "CANCEL":"Cancel",
+
+     "CANCELLED_ON":"Cancelled on",
+     "CANCELLED_BY":"Cancelled By ",
+     "CANCELLED_REASON":"Reason for Cancelation",
+
+     "RECIPIENT_INFO":"Recipient Info",
+     "RECIPIENT_NAME":"Recipient Name",
+     "RECIPIENT_PHONE":"Recipient Phone",
+     "RECIPIENT_LOCATION":"Location",
+
+     "PAYMENT_DETAILS":"Payment Details",
+     "PAYMENT_METHOD":"Payment Method",
+
+     "ORDER_ITEM":"Order item",
+     "ORDER_ITEMS":"Order Items",
+     "CANCEL_MESSAGE":"is cancelled . Keep other items & complete order, or cancel?",
+
+     "TRACK_ORDER":"Now you can track your order from",
+     "MAKE_ORDER":"Try to make a new order again from",
+
+     "RATE_PRODUCT":"Rate Products",
+
+     "CANCEL_ORDER":"Cancel Order?",
+     "CONFIRM_CANCEL_ORDER":"Are you sure you want to cancel order?"
+    },
+     
+    "CART":{
+      "TITLE":"Cart",
+      "ORDER_PRICE":"Order Price",
+      "DISCOUNT":"Discount",
+      "SHIPPING_FEE":"Shipping Fee",
+      "TOTAL_PRICE":"Total Price",
+      "PAYMENT_SUMMARY":"Payment Summary",
+      "CHECKOUT":"CheckOut",
+      "CONTINUE_SHOPPING":"Continue Shopping",
+      "NO_ITEM":"No Items Added",
+      "NO_ITEM_DESCRIPTION":"When you add Items in cart , they will appear here" ,
+
+      "ALL_PRODUCTS":"All Products",
+      "SAVE_ORDER":"Save on your order",
+
+      "REQUIRED_GIFT":"You have to choose gift box",
+      "DELIVEY_DETAILS":"Delivery Details",
+      "DELIVERY_INFO":"Delivery info",
+      "WRAP_GIFT":"Wrap your gift",
+      "CHOOSE_CARD":"Choose your gift card",
+
+      "RECIEVER_NAME":"Receiver Name",
+      "ADD_MESAGE":"Add your message",
+
+      "ASK_ADDRESS":"Ask the recipient for the address",
+      "ASK_DESCRIPTION":"We will collect the address from the recipient. Delivery time may be impacted if recipient is unreachable ",
+      "SELF_ORDER":"Self Order",
+      "RECIEVER_ORDER":"Receiver Order",
+      "SELECT_LOCATION":"Select Location on map",
+      "SECRET_IDENTITY":"Keep my identity secret",
+      "SECRET_IDENTITY_DETAILS":"By checking this box, we will not share any of your personal details with the recipient even if they call to ask."
     },
 
     "WHISHLIST" : {
-     "TITLE":"Wishlist"
+     "TITLE":"Wishlist",
+     "NO_MATCH":"No items match your filters",
+     "NO_PRODUCT":"No Product Found",
+     "NO_SERVICE":"No Service Found",
+     "ADJUST_FILTER":"Try broadening your search terms or adjusting your filters.",
+     "ADD_PRODUCT":"When you add any product to your Wishlist, it will appear here",
+     "ADD_SERVICE":"When you add any service to your Wishlist, it will appear here" 
     },
-     
+    "NOTIFICATIONS":{
+      "TITLE":"Notifications"
+    },
     "PRODUCT_DETAILS" : {
       "DETAILS":"Details",
       "HINT":"All prices include VAT",
@@ -168,6 +300,7 @@
       "NO_TYPE":"Sorry , No",
       "NO_STORE":"For This Store"
     }
+
 }
 
  

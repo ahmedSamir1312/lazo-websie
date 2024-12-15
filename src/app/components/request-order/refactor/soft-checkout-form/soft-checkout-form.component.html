@@ -1,40 +1,40 @@
 <form [formGroup]="form"> 
     <div class="order_details p-3">  
         <div class="row">  
-            <h2 class="fw-bold mx-2"> Recipient Info</h2>
+            <h2 class="fw-bold mx-2">{{'ORDERS.RECIPIENT_INFO'|translate}}</h2>
             <div class="form-floating col-12 mb-3">
-                <input autocomplete="off" type="text" class="form-control" id="reciever_name" placeholder="Receiver Name" formControlName="receiver_name">
-                <label for="reciever_name"> Receiver Name</label>
+                <input autocomplete="off" type="text" class="form-control" id="reciever_name" placeholder=" {{'CART.RECIEVER_NAME'|translate}}" formControlName="receiver_name">
+                <label for="reciever_name"> {{'CART.RECIEVER_NAME'|translate}}</label>
 
                 @if(submitted && f?.receiver_name?.errors?.required) { 
                     <div class="errors">
-                    <p class="text-danger mt-2"> *This field is required</p>
+                    <p class="text-danger mt-2"> {{'VALIDATION.REQUIRED_MESSAGE' |translate}}</p>
                     </div>
                 }
             </div>
 
             <div class="form-floating col-12 mb-3">
-                <input autocomplete="off" type="number" [min]="0" class="form-control" id="reciever_phone" placeholder="Recipient Phone" formControlName="receiver_phone_number">
-                <label for="reciever_phone"> Recipient Phone</label>
+                <input autocomplete="off" type="number" [min]="0" class="form-control" id="reciever_phone" placeholder="{{'ORDERS.RECIPIENT_PHONE'|translate}}" formControlName="receiver_phone_number">
+                <label for="reciever_phone"> {{'ORDERS.RECIPIENT_PHONE'|translate}}  </label>
 
                 @if(submitted && f?.receiver_phone_number?.errors) { 
                     <div class="errors">
                         @if(submitted && f?.receiver_phone_number?.errors?.required) { 
-                        <p class="text-danger mt-2"> *This field is required</p>
+                        <p class="text-danger mt-2"> {{'VALIDATION.REQUIRED_MESSAGE' |translate}}</p>
                         }
                         @else if(submitted && f?.receiver_phone_number?.errors?.pattern) { 
-                        <p class="text-danger mt-2"> *This field must be 9 number and start with 5 </p>
+                        <p class="text-danger mt-2"> {{'VALIDATION.PHONE_PATTERN' |translate}} </p>
                         }
                     </div>
                 }
             </div>
 
 
-            <h2 class="fw-bold mx-2">Delivery info</h2>
+            <h2 class="fw-bold mx-2">{{'CART.DELIVERY_INFO'|translate}}</h2>  
                 
             <div class="col-12">   
                 <mat-form-field>
-                    <mat-label>Date</mat-label> 
+                    <mat-label>{{'ORDERS.DATE'|translate}}</mat-label> 
                     <input matInput [matDatepicker]="soft_picker" formControlName="delivery_date">
                     <mat-datepicker-toggle matIconSuffix [for]="soft_picker"></mat-datepicker-toggle>
                     <mat-datepicker #soft_picker></mat-datepicker>
@@ -42,7 +42,7 @@
 
                 @if(submitted && f?.delivery_date?.errors?.required) { 
                     <div class="errors custom_error" >
-                    <p class="text-danger mt-2"> *This field is required</p>
+                    <p class="text-danger mt-2"> {{'VALIDATION.REQUIRED_MESSAGE' |translate}}</p>
                     </div>
                 }
             </div>
@@ -50,7 +50,7 @@
             <div class="col-12 mt-2">  
                 
                 <div class="form-group text-end mt-4" (click)="show_time_range=!show_time_range">
-                    <input type="text" class="form-control" id="delivery_time" placeholder="From" readonly [value]="form.value.delivery_time">
+                    <input type="text" class="form-control" id="delivery_time" placeholder="{{'PLACEHOLDERS.FROM'|translate}}" readonly [value]="form.value.delivery_time">
                     <img class="promo_submit" src="assets/icons/time_circle.svg">   
                 </div>
             
@@ -58,40 +58,40 @@
                     <div class="radio">
                         <label for="item1">  
                             <input type="radio" class="input-radio" id="item1" value="9:00 AM to 3:00 PM" name="delivery_time" formControlName="delivery_time" (change)="show_time_range=false">
-                            <span class="span_radio item_name"> 9:00 AM to 3:00 PM</span> 
+                            <span class="span_radio item_name">{{'PLACEHOLDERS.TIME_FROM'|translate}}</span> 
                         </label>
                     </div> 
                     <div class="radio">
                         <label for="item2">  
                             <input type="radio" class="input-radio" id="item2" value="3:00 PM to 12:00 AM" name="delivery_time" formControlName="delivery_time" (change)="show_time_range=false">
-                            <span class="span_radio item_name"> 3:00 PM to 12:00 AM</span> 
+                            <span class="span_radio item_name">{{'PLACEHOLDERS.TIME_TO'|translate}}</span> 
                         </label>
                     </div>
                 </div>
                 
                 @if(submitted && f?.delivery_time?.errors?.required) { 
                     <div class="errors custom_error">
-                    <p class="text-danger mt-2"> *This field is required</p>
+                    <p class="text-danger mt-2">{{'VALIDATION.REQUIRED_MESSAGE' |translate}}</p>
                     </div>
                 }
             
             </div>
 
-            <h2 class="fw-bold mx-2">Add your message</h2>
+            <h2 class="fw-bold mx-2">{{'CART.ADD_MESAGE'|translate}}</h2>
 
             <div class="form-floating col-12 mb-3">
-                <input autocomplete="off" type="text" class="form-control" id="soft_card_from" placeholder="From: (optional)" formControlName="card_from">
-                <label for="soft_card_from"> From: (optional)</label>
+                <input autocomplete="off" type="text" class="form-control" id="soft_card_from" placeholder="{{'PLACEHOLDERS.FROM_OPTIONAL'|translate}}" formControlName="card_from">
+                <label for="soft_card_from"> {{'PLACEHOLDERS.FROM_OPTIONAL'|translate}}</label>
             </div>
 
             <div class="form-floating col-12 mb-3">
-                <input autocomplete="off" type="text" class="form-control" id="soft_card_to" placeholder="To: (optional)" formControlName="card_to">
-                <label for="soft_card_to"> To: (optional)</label>
+                <input autocomplete="off" type="text" class="form-control" id="soft_card_to" placeholder=" {{'PLACEHOLDERS.TO_OPTIONAL'|translate}}" formControlName="card_to">
+                <label for="soft_card_to"> {{'PLACEHOLDERS.TO_OPTIONAL'|translate}}</label>
             </div>
 
             <div class="form-floating col-12 mb-3">
-                <textarea rows="6" class="form-control" id="soft_card_message" placeholder="Type your message and express your feeling" formControlName="card_message" autocomplete="off"></textarea>
-                <label for="soft_card_message"> Message </label>
+                <textarea rows="6" class="form-control" id="soft_card_message" placeholder="{{'PLACEHOLDERS.COMMENT'|translate}}" formControlName="card_message" autocomplete="off"></textarea>
+                <label for="soft_card_message"> {{'PLACEHOLDERS.MESSAGE'|translate}} </label>
             </div>
         </div>
     </div>

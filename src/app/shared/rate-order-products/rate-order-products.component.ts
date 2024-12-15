@@ -6,10 +6,11 @@ import { NgxStarsModule } from 'ngx-stars';
 import { OrdersService } from '../../services/orders.service';
 import { ToastrService } from 'ngx-toastr';
 import { ActivatedRoute } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 @Component({
   selector: 'rate-order-products',
   standalone: true,
-  imports: [CommonModule,ModalModule,FormsModule,ReactiveFormsModule,NgxStarsModule],
+  imports: [CommonModule,TranslateModule,ModalModule,FormsModule,ReactiveFormsModule,NgxStarsModule],
   templateUrl: './rate-order-products.component.html',
   styleUrl: './rate-order-products.component.scss'
 })

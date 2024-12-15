@@ -14,11 +14,12 @@ import { MapComponent } from '../../../../shared/map/map.component';
 import { CartService } from '../../../../services/cart.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { RefactorCheckoutService } from '../../../../services/refactor-checkout.service';
+import { TranslateModule } from '@ngx-translate/core';
  
 @Component({
   selector: 'hard-checkout-form',
   standalone: true,
-  imports: [CommonModule, FormsModule ,ReactiveFormsModule ,CarouselModule ,NgSelectModule ,MatDatepickerModule , MatFormFieldModule ,MatNativeDateModule ,MatInputModule ,MatSlideToggleModule],
+  imports: [CommonModule,TranslateModule, FormsModule ,ReactiveFormsModule ,CarouselModule ,NgSelectModule ,MatDatepickerModule , MatFormFieldModule ,MatNativeDateModule ,MatInputModule ,MatSlideToggleModule],
   templateUrl: './hard-checkout-form.component.html',
   styleUrl: './hard-checkout-form.component.scss'
 })

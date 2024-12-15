@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { TranslateModule } from '@ngx-translate/core';
 import { CartService } from '../../../../services/cart.service';
  
  
@@ -8,7 +9,7 @@ import { CartService } from '../../../../services/cart.service';
 @Component({
   selector: 'checkout-steps',
   standalone: true,
-  imports: [CommonModule ,FormsModule , ReactiveFormsModule ],
+  imports: [CommonModule ,TranslateModule,FormsModule , ReactiveFormsModule ],
   templateUrl: './checkout-steps.component.html',
   styleUrl: './checkout-steps.component.scss'
 })

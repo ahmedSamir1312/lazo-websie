@@ -1,6 +1,6 @@
  
 <section class="checkout"> 
-<!-- @if(!is_empty){   -->
+ 
     <div class="row"> 
         <div class="col-12 align-self-center mb-4"> 
             <h1 class="fw-bold mb-0">  
@@ -8,11 +8,11 @@
                     @case ('unready_made') { 
                         <a class="lazo_title"  (click)="((stepper?.selectedIndex!=0)? (stepper?.previous()) : ''); counter=0">  
                             <img src="assets/icons/Arrow_Left.svg" [hidden]="stepper?.selectedIndex ==0">  
-                            <span>  {{(stepper?.selectedIndex !=0 ? 'Delivery Details' : 'Cart')}} </span>
+                            <span>  {{((stepper?.selectedIndex !=0) ? ('CART.DELIVEY_DETAILS') : ('CART.TITLE'))|translate}} </span>
                         </a>
                     }
                     @default  {
-                        <a>  Delivery Details </a>  
+                        <a>  {{'CART.DELIVEY_DETAILS'|translate}} </a>  
                     } 
                 }
             </h1>  
@@ -34,7 +34,7 @@
                             <mat-step label="gift" aria-selected="true">
                             @defer { 
                                 <div class="gift_carousel px-3 my-2 pb-3" >  
-                                    <h2 class="fw-bold pt-3 px-1 mb-0"> Wrap your gift </h2>
+                                    <h2 class="fw-bold pt-3 px-1 mb-0"> {{'CART.WRAP_GIFT'|translate}} </h2>
                                 
                                     <owl-carousel-o [options]="giftOptions">
                                         @for(gift of gifts ;track gift.id) {
@@ -44,7 +44,7 @@
                                         }
                                     </owl-carousel-o>
                                 
-                                    <h2 class="fw-bold pt-3 px-1 mb-0 d-inline-block">Choose your gift card </h2> <span class="text-secondary">(Optional)</span> 
+                                    <h2 class="fw-bold pt-3 px-1 mb-0 d-inline-block"> {{'CART.CHOOSE_CARD'|translate}} </h2> <span class="text-secondary"> {{'PLACEHOLDERS.OPTIONAL'|translate}}</span> 
                                     
                                     <owl-carousel-o [options]="giftOptions">
                                         @for(card of cards ;track card) {
@@ -57,7 +57,7 @@
                             }
                             @loading (minimum 700ms){
                                 @for(item  of [].constructor(2) ;track item) { 
-                                    <h2 class="fw-bold pt-3 px-1"> {{$index==0 ?'Wrap your gift':'Choose your gift card (optional)'}} </h2>
+                                    <h2 class="fw-bold pt-3 px-1"> {{(($index==0) ?('CART.WRAP_GIFT') :('CART.CHOOSE_CARD'))|translate}} </h2>
                                     <owl-carousel-o [options]="giftOptions" class="gift_placeholder">
                                         @for(card of [].constructor(5) ;track card) { 
                                             <ng-template carouselSlide> 
@@ -101,7 +101,7 @@
             </div>
         </div>
         <div class="col-xl-4 col-md-5 col-12 cart_details">
-            @if(details) {  <!--(deleteCart)="hideWholePage($event)" -->
+            @if(details) {  
                <refactor-checkout-cart (slide)="slideStepper($event,stepper)" [data]="{type:type ,detail:details } "></refactor-checkout-cart>
             }
             @else{
@@ -109,18 +109,6 @@
             }
        </div>
     </div>
-<!-- }
-@else {
-    <div class="row align-self-center">
-        <div class="col-12"> 
-            <h1 class="fw-bold mb-0">  <a>  Cart </a> </h1>
-        </div>
-        <div class="col-12 text-center">  
-            <img src="assets/shared/empty_cart.svg">
-            <h1 class="fw-bold"> No Items Added </h1>
-            <h3 class="text-secondary"> When you add Items in cart , they will appear here</h3>
-        </div>
-    </div>
-} -->
+ 
 </section>
  
