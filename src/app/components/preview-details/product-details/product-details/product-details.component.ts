@@ -17,6 +17,7 @@ import { FilterService } from '../../../../services/filter.service';
 import { DetailsService } from '../../../../services/details.service';
 import { CartService } from '../../../../services/cart.service';
 import { TranslateModule } from '@ngx-translate/core';
+import { PublicService } from '../../../../services/public.service';
  
 
 @Component({
@@ -36,9 +37,11 @@ export class ProductDetailsComponent implements OnInit {
  public category_ids:any=[];
  public previousUrl:any;
  public currentUrl:any
-  
-  ProductOptions: OwlOptions = {
-  loop: true,
+ public lang:any='en';
+ ProductOptions: OwlOptions = {
+  rtl:false,
+  loop: false,
+  rewind: true,
   center:false,
   mouseDrag: true,
   touchDrag: true,
@@ -70,9 +73,9 @@ export class ProductDetailsComponent implements OnInit {
       items: 6 
     },
   } 
-  }
+ }
   
-  constructor(private route:ActivatedRoute ,private service:DetailsService , private cart:CartService, private router:Router , private filter_service:FilterService,  private urlService:UrlService,private viewPortScroller:ViewportScroller  ){ 
+  constructor(private route:ActivatedRoute  ,private public_service:PublicService,private service:DetailsService , private cart:CartService, private router:Router , private filter_service:FilterService,  private urlService:UrlService,private viewPortScroller:ViewportScroller  ){ 
    
     this.router.events.pipe(filter((event:any) => event instanceof NavigationEnd)).subscribe((event:NavigationEnd) => {
       this.previousUrl = this.currentUrl;
@@ -123,6 +126,13 @@ export class ProductDetailsComponent implements OnInit {
     //     }
     })
    
+    this.public_service.getLanguage().subscribe((lang:any)=>{ 
+      if(lang) {
+        console.log("langlanglanglang",lang)
+      this.lang=lang;
+      this.ProductOptions.rtl = (this.lang=='en') ? false : true  ;
+      }
+   })
   }
  
   isEmptyObject(obj:any) {

@@ -47,8 +47,9 @@ export class RefactorCheckoutComponent implements OnInit {
    @ViewChild('stepper') stepper!: MatStepper;
    
     giftOptions: OwlOptions = {
-      // rtl:false,
-      loop: true,
+      rtl:false,
+      loop: false,
+      rewind: true,
       center:false,
       mouseDrag: true,
       touchDrag: true,

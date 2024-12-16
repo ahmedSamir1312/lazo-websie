@@ -33,16 +33,16 @@
     <div class="row justify-content-between my-4"> 
         <div class="tabs col-lg-4 col-md-6 col-12">
           <mat-tab-group (selectedTabChange)="resetShowItem($event)" [(selectedIndex)]="matTabGroup">  
-            <mat-tab label="Products"></mat-tab>
-            <mat-tab label="Services"></mat-tab>
-            <mat-tab label="Reviews"></mat-tab>
+            <mat-tab label="{{'BUTTONS.PRODUCTS'|translate}}"></mat-tab>
+            <mat-tab label="{{'BUTTONS.SERVICES'|translate}}"></mat-tab>
+            <mat-tab label="{{'BUTTONS.STORES'|translate}}"></mat-tab>
            </mat-tab-group> 
         </div>
 
         <div class="col-lg-4 col-md-6 col-12"> 
             <div class="text-end">
                 @if(categories.length!=0) {  
-                    <button mat-button [matMenuTriggerFor]="menu" class="filter"> <img src="assets/icons/Filter.svg">{{'STORE_DETAILS.FILTER'|translate}}</button>
+                    <button mat-button [matMenuTriggerFor]="menu" class="filter"> <img class="mx-1" src="assets/icons/Filter.svg"> <span> {{'STORE_DETAILS.FILTER'|translate}}</span></button>
                     <mat-menu #menu="matMenu">
                         <button class="btn btn-danger p-3" mat-menu-item (click)="$event.stopPropagation()">  
                             <form [formGroup]="form"> 

@@ -241,4 +241,23 @@ body:lang(ar){
     }
   }
 
+  /////////// cart direction //////////////
+  .notification-nav.hide { 
+    animation-name: fadeInLeft !important;  
+  }
+ 
+  .notification-nav.show { 
+     width: 100%;
+     animation-name: fadeInRight !important;  
+  }
+ 
+  @keyframes fadeInRight {
+     from {
+     opacity: 0;
+     transform: translateX(-300px);
+     }
+     to {
+     opacity: 1;
+     }
+  }
 }

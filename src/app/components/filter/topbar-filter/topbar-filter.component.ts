@@ -29,8 +29,8 @@ export class TopbarFilterComponent implements OnInit {
   public categories:any=[];
   public occasions:any=[]
    
-  // public types:any=['products' ,'services' , 'stores']
-  public types:any= [this.translate.instant('products') , this.translate.instant('services') , this.translate.instant('stores')]
+  public types:any=['products' ,'services' , 'stores']
+  //  public types:any= [this.translate.instant('products') , this.translate.instant('services') , this.translate.instant('stores')]
   public searchSelect:any="products"
   public selectedValue:any;
 
@@ -63,7 +63,7 @@ export class TopbarFilterComponent implements OnInit {
           //   break ;
           // }
           case 'type' : {
-            this.types=['products' ,'services' , 'stores' ];
+            this.types=['products','services','stores'];
             let type=Object.values(params)[0]
             switch(type) {
               case 'top_seller':

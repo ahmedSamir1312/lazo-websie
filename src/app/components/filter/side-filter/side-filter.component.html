@@ -52,12 +52,12 @@
                     <img src="../../assets/icons/down-arrow.svg"> 
                 </span>
                 <div class="checkbox"> 
-                    @for(category of Categories.controls; track category){ 
+                    @for(category of Categories().controls; track category){ 
                         <ng-container formArrayName="categories_ids"> 
                             <input [id]="'category'+$index" type="checkbox" [formControlName]="$index">
                             <label [for]="'category'+$index" class="checkbox col-12">
                                 <span></span>
-                                {{categories[$index].name}}
+                                {{categories[$index]?.name}}
                             </label>
                         </ng-container>
                     }
@@ -71,7 +71,7 @@
                     <img src="../../assets/icons/down-arrow.svg"> 
                 </span>
                 <div class="checkbox"> 
-                    @for(occasion of Occasions.controls; track occasion ){ 
+                    @for(occasion of Occasions().controls; track occasion ){ 
                         <ng-container formArrayName="occasions_ids"> 
                             <input [id]="'occasion'+$index" type="checkbox" [formControlName]="$index">
                             <label [for]="'occasion'+$index" class="col-12 checkbox">
@@ -88,7 +88,7 @@
                     <img src="../../assets/icons/down-arrow.svg"> 
                 </span>
                 <div class="checkbox"> 
-                    @for(rate of Rates.controls; track rate ){ 
+                    @for(rate of Rates().controls; track rate ){ 
                         <ng-container formArrayName="ratings"> 
                             <input [id]="'rate'+$index" type="checkbox" [formControlName]="$index">
                             <label [for]="'rate'+$index" class="col-12 checkbox stars">

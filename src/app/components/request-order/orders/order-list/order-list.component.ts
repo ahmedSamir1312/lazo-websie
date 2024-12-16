@@ -32,12 +32,27 @@ export class OrderListComponent implements OnInit{
       if(Object.keys(step_obj).length!=0) {
         this.toogle_tabs=true;
         this.status=step_obj?.number;
-        this.tab_name=step_obj?.name;
+        // this.tab_name=step_obj?.name;
+        switch(this.status){
+          case 0:  {
+            this.tab_name='new' ;
+            break ;
+          };
+          case 1:  {
+            this.tab_name='current';
+            break ;
+          };
+          case 2:  {
+            this.tab_name='finished';
+            break ;
+          };
+          case 3:  {
+            this.tab_name='cancelled';
+            break ;
+          }
+        }
         this.getOrders(this.tab_name)
-       } 
-       
-        
-       
+      } 
     })
   }
 

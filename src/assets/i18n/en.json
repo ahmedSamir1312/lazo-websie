@@ -57,7 +57,7 @@
         "RESEND":"Resend verification code",
         "SEND":"Send"
     },
-     
+ 
     "BUTTONS": {
       "LOGIN":"Login",
       "SIGN_OUT":"Sign Out",
@@ -67,6 +67,10 @@
       "OCCAIONS":"Occasions",
       "PRODUCTS":"Products",
       "SERVICES":"Services",
+
+      "PRODUCT":"Product",
+      "SERVICE":"Service",
+
       "STORES":"Stores",
       "RATINGS":"Ratings",
       "VIEW_DETAILS":"View Details",

@@ -6,7 +6,7 @@
                 <ng-container  [formGroupName]="parent_index">
                     <div class="list row">
                            <div class="col-8 my-3">
-                                <h2 class="fw-bold text-start mb-2">{{detail_lists[parent_index]?.name_en |titlecase}} {{detail_lists[parent_index]?.id}}</h2> <!--{{detail_lists[parent_index]?.id}}-->
+                                <h2 class="fw-bold mb-2">{{detail_lists[parent_index]?.name_en |titlecase}} {{detail_lists[parent_index]?.id}}</h2> <!--{{detail_lists[parent_index]?.id}}-->
                                 <span class="text-secondary"> {{ ( (detail_lists[parent_index]?.is_multi_selectable=='1') ? ('PRODUCT_DETAILS.CHECK_ITEM') : ('PRODUCT_DETAILS.RADIO_ITEM') )|translate }}  </span>
                            </div>
                          

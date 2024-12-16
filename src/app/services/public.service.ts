@@ -1,12 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable} from 'rxjs';
+import { BehaviorSubject, map, Observable} from 'rxjs';
 import { environment } from '../../environments/environment';
 @Injectable({
   providedIn: 'root'
 })
 export class PublicService {
-
+  
   private homeRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
   public getPublicHomeRefresh(): Observable<any> { return this.homeRefresh.asObservable()}  //recieve
   public setPublicHomeRefresh(value: any):void { this.homeRefresh.next(value)} //send
@@ -16,7 +16,7 @@ export class PublicService {
   public setLanguage(value: any):void { this.lang.next(value)} //send
 
  public homeBanners= new BehaviorSubject<Array<any>>([]);
- public homeCategories= new BehaviorSubject<Array<any>>([]);
+ public homeCategories:BehaviorSubject<any> = new BehaviorSubject([])
  public homeOccasions= new BehaviorSubject<Array<any>>([]);
  
  public homeTopRatedProducts= new BehaviorSubject<Array<any>>([]);
@@ -26,7 +26,7 @@ export class PublicService {
  constructor(private http:HttpClient) {}
  
   Home(){
-    return this.http.get(`${environment.endpoint}/home?from_web=${1}`)
+    return this.http.get(`${environment.endpoint}/home?from_web=${1}`) 
   }
 
   allCategoris() {

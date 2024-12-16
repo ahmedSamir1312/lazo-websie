@@ -20,7 +20,7 @@ import { TranslateModule } from '@ngx-translate/core';
 })
 export class SideFilterComponent implements OnInit {
 
-  public form!:FormGroup;
+  public form:FormGroup;
 
   public categories:any=[];
   public occasions:any=[];
@@ -33,24 +33,26 @@ export class SideFilterComponent implements OnInit {
   public searchInputValue:any;
   public searchSelection:any;
   public tabValue:any ='products';
- 
+  public cats=[]
+  public occa=[]
+  public rate=[]
+
   constructor(private public_service:PublicService ,private filter_service:FilterService ,private top_service:TopService ,private formBuilder:FormBuilder , private route:ActivatedRoute ,private router:Router  ,private viewPortScroller:ViewportScroller) {
-    this.categoryList();
-    this.occasionsList();
-
-    const cats = this.categories.map((control:any) => this.formBuilder.control(false));
-    const occa = this.occasions.map((control:any) => this.formBuilder.control(false));
-    const rate = this.rates.map((control:any) => this.formBuilder.control(false));
- 
-
+    //  this.cats = this.categories.map((control:any) => this.formBuilder.control(false));
+    //  this.occa = this.occasions.map((control:any) => this.formBuilder.control(false));
+    this.rate = this.rates.map((control:any) => this.formBuilder.control(false));
+     
     this.form = this.formBuilder.group({ 
       price_from:[null,Validators.required],
       price_to:[null,Validators.required],
       is_promoted:[null,Validators.required],
-      categories_ids: this.formBuilder.array(cats), 
-      occasions_ids: this.formBuilder.array(occa), 
-      ratings:this.formBuilder.array(rate),
+      categories_ids: this.formBuilder.array(this.cats), 
+      occasions_ids: this.formBuilder.array(this.occa), 
+      ratings:this.formBuilder.array(this.rate),
     })
+
+    this.categoryList();
+    this.occasionsList();
 
     // this.filter_service.getTabRefresh().subscribe((res:any)=>{  // from main filter change tab in occasion case
     //   if(res) {
@@ -152,10 +154,10 @@ export class SideFilterComponent implements OnInit {
             this.form.controls['categories_ids'].reset();
             this.form.controls['ratings'].reset();
             this.rolecategories=[];
-            
+            this.rolerates=[];
             this.searchSelection =null;
             this.type_field='category';
-            // this.rolerates=[];
+            
             this.rolecategories=this.values;
             this.form.patchValue({
               price_from:null,
@@ -171,11 +173,12 @@ export class SideFilterComponent implements OnInit {
             this.form.controls['ratings'].reset();
             this.roleoccasions=[];
             this.rolerates=[];
+            this.type_field='occasion';
+            this.roleoccasions= this.values;
             this.form.patchValue({
               is_promoted:null 
             })
-            this.type_field='occasion';
-            this.roleoccasions= this.values;
+          
             break ;
           };
         
@@ -184,7 +187,7 @@ export class SideFilterComponent implements OnInit {
             if(storedWeb) {
               let storedForm=JSON.parse(storedWeb)  
               this.type_field ='filter_result';
-             this.searchSelection = null; 
+              this.searchSelection = null; 
               this.filter_service.setRefreshTitle({title:'filter_result', value:this.searchInputValue})
               this.form.patchValue({
                 price_from : storedForm?.price_from ,
@@ -220,7 +223,7 @@ export class SideFilterComponent implements OnInit {
           }
         }
 
-        this.patchValue();
+        this.patchValues();
       }
 
       else { 
@@ -279,53 +282,66 @@ export class SideFilterComponent implements OnInit {
   ngOnInit(): void {
   }
  
-  categoryList(){
-    this.public_service.homeCategories.pipe(map((response:any)=>response)).subscribe((categories:any)=>{
-      this.categories=categories;
-     // console.log("Filter Categories",this.categories)
-    })
+  Categories():FormArray {
+    return this.form.get('categories_ids') as FormArray;
   }
 
+  Occasions():FormArray {
+    return this.form.get('occasions_ids') as FormArray;
+  }
+
+  Rates():FormArray {
+    return this.form.get('ratings') as FormArray;
+  }
+  categoryList(){
+    this.public_service.homeCategories.subscribe((categories:any)=>{
+      this.categories=categories;
+      this.categories.map((control:any,i:any) => {
+        if (this.rolecategories.indexOf(control.id) !== -1) {
+          this.Categories().push(this.formBuilder.control(true)) 
+        }
+        else {
+          this.Categories().push(this.formBuilder.control(false))
+        }
+      });
+    })
+  } 
+  
   occasionsList() {
     this.public_service.homeOccasions.pipe(map((response:any)=>response)).subscribe((occasions:any)=>{
     this.occasions=occasions;
+    this.occasions.map((control:any,i:any) => {
+      if (this.roleoccasions.indexOf(control.id) !== -1) {
+        this.Occasions().push(this.formBuilder.control(true)) 
+      }
+      else {
+        this.Occasions().push(this.formBuilder.control(false))
+      }
+    });
     // console.log("Filter Occasions",this.occasions)
     })
   }
   
-  get Categories():any {
-    return this.form.get('categories_ids') as FormArray;
-  }
-
-  get Occasions():any {
-    return this.form.get('occasions_ids') as FormArray;
-  }
-
-  get Rates():any {
-    return this.form.get('ratings') as FormArray;
-  }
-  
-  patchValue() {
- 
+  patchValues() {
     this.categories.map((perm:any, i:any) => {
       if (this.rolecategories.indexOf(perm.id) !== -1) {
-        this.Categories.at(i).patchValue(true)
+        this.Categories().at(i).patchValue(true)
       }
     })
 
     this.occasions.map((perm:any, i:any) => {
       if (this.roleoccasions.indexOf(perm.id) !== -1) {
-        this.Occasions.at(i).patchValue(true)
+        this.Occasions().at(i).patchValue(true)
       }
     })
 
     this.rates.map((perm:any, i:any) => {
       if (this.rolerates.indexOf(perm.id) !== -1) {
         // console.log("enter enter enter ")
-        this.Rates.at(i).patchValue(true)
+        this.Rates().at(i).patchValue(true)
       }
     })
-   
+  
   }
 
   sendForm :any= {}
