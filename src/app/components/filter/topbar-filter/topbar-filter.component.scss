@@ -189,6 +189,12 @@ a{
   }
 
 }
+
+::ng-deep {
+ .mat-ripple {
+    visibility: hidden !important;
+  } 
+}
  
 // @keyframes pulsate {
 //   0% {

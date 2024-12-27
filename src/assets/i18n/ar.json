@@ -1,0 +1,305 @@
+{
+    "products": "منتجات",
+    "services": "خدمات",
+    "stores": "متاجر",
+  
+    "product": "منتج",
+    "service": "خدمة",
+    "store": "متجر",
+  
+    "APP": {
+      "NAME": "لازو",
+      "LOCATION": "الرياض",
+      "LANG": "اللغة",
+      "CONTACT_US": "تواصل معنا",
+      "FAQ": "الأسئلة الشائعة",
+      "TERMS_CONDITIONS": "الشروط والأحكام",
+      "PRIVACY_POLICY": "سياسة الخصوصية",
+      "SAR": "ريال سعودي"
+    },
+  
+    "AUTH_SLIDER": {
+      "TITLE_ONE": "مرحبًا بك في",
+      "DESCRIPTION_ONE": "منصة فريدة تجعل تقديم الهدايا تجربة خاصة وسهلة. اكتشف منتجات وخدمات مختارة بعناية لكل مناسبة.",
+      "TITLE_TWO": "اصنع هديتك المثالية",
+      "DESCRIPTION_TWO": "اختر منتجات من متاجر مختلفة وصمم هديتك الخاصة. سنقوم بتغليفها بأسلوب أنيق يناسب أحبائك.",
+      "TITLE_THREE": "هدايا وخدمات مميزة",
+      "DESCRIPTION_THREE": "اختر من بين الهدايا الجاهزة أو بطاقات الخدمات، تجربة شراء سلسة وتوصيل سريع."
+    },
+  
+    "AUTH_POPUP": {
+      "UNAUTH_TITLE": "تحتاج إلى تسجيل الدخول / إنشاء حساب أولاً",
+      "UNAUTH_DESCRIPTION": "يمكنك رؤية الإشعارات عند تسجيل الدخول."
+    },
+  
+    "LOGIN": {
+      "TITLE": "تسجيل الدخول",
+      "WELCOME_MESSAGE": "مرحبًا بعودتك!",
+      "WELCOME_DESCRIPTION": "مرحبًا! لنبدأ",
+      "DONT_HAVE_ACCOUNT": "ليس لديك حساب؟"
+    },
+  
+    "SIGNUP": {
+      "TITLE": "إنشاء حساب",
+      "WELCOME_MESSAGE": "مرحبًا صديقي!",
+      "HAVE_ACCOUNT": "لديك حساب؟"
+    },
+  
+    "VERIFY": {
+      "TITLE": "رمز التحقق",
+      "DESCRIPTION": "يرجى إدخال رمز التحقق الذي استلمته من",
+      "BACK_LOGIN": "العودة إلى تسجيل الدخول",
+      "BACK_SIGNUP": "العودة إلى إنشاء الحساب",
+      "HINT": "سيتم إرسال رمز التحقق خلال ",
+      "RESEND": "إعادة إرسال رمز التحقق",
+      "SEND": "إرسال"
+    },
+  
+    "BUTTONS": {
+      "LOGIN": "تسجيل الدخول",
+      "SIGN_OUT": "تسجيل الخروج",
+      "ACCOUNT": "الحساب",
+      "SEE_ALL": "عرض الكل",
+      "CATEGORIES": "الأقسام",
+      "OCCAIONS": "المناسبات",
+      "PRODUCTS": "المنتجات",
+      "SERVICES": "الخدمات",
+  
+      "PRODUCT": "منتج",
+      "SERVICE": "خدمة",
+  
+      "STORES": "المتاجر",
+      "RATINGS": "التقييمات",
+      "VIEW_DETAILS": "عرض التفاصيل",
+      "VIEW_STORE": "عرض المتجر",
+  
+      "ORDER_NOW": "اطلب الآن",
+      "ADDED": "تمت الإضافة",
+      "SAVED": "تم الحفظ",
+      "OUT_STOCK": "غير متوفر",
+      "IN_STOCK": "متوفر",
+      "ADD_TO_CART": "أضف إلى السلة",
+      "SAVE_CHANGES": "حفظ التغييرات",
+      "SAVE": "حفظ",
+      "MORE": "المزيد",
+      "LESS": "أقل",
+      "EDIT": "تعديل",
+      "ADD": "إضافة",
+      "DELETE": "حذف",
+      "APPLY": "تطبيق",
+      "RESET": "إعادة تعيين",
+      "FILTER": "تصفية",
+      "PRICE": "السعر",
+      "PROMOTION": "ترويج",
+      "PROMOT": "مروج",
+      "NOT_PROMOT": "غير مروج",
+      "CANCEL_ORDER": "إلغاء الطلب",
+      "NO_ORDERS": "لا توجد طلبات مضافة",
+      "NO_ORDERS_DESCRIPTION": "عند إنشاء طلب، سيظهر هنا",
+  
+      "RATE_ITEMS": "قيم العناصر",
+      "RATED": "تم التقييم",
+      "SAVE_RATING": "حفظ التقييم",
+      "HERE": "هنا",
+      "YES": "نعم",
+      "NO": "لا",
+      "LOCATE_ME": "حدد موقعي",
+      "SET_LOCATION": "تحديد الموقع",
+      "SUBMIT": "إرسال"
+    },
+  
+    "MAP": {
+      "UNKNOWN_LOCATION": "موقع غير معروف",
+      "SEARCH_ERROR": "خطأ في البحث الجغرافي:",
+      "SEARCH": "ابحث عن موقع ...",
+      "GEOCODE_ERROR": "خطأ في الترميز الجغرافي:"
+    },
+  
+    "VALIDATION": {
+      "REQUIRED_MESSAGE": "*هذا الحقل مطلوب",
+      "PHONE_PATTERN": "*يجب أن يتكون هذا الحقل من 9 أرقام ويبدأ بالرقم 5",
+      "IMAGE_SIZE": "يجب أن يكون حجم الصورة أقل من 600 كيلوبايت"
+    },
+  
+    "PLACEHOLDERS": {
+      "FULL_NAME": "الاسم الكامل",
+      "PHONE": "رقم الهاتف",
+      "PHONE_EX": "536******",
+      "REQUIRED_EMAIL": "عنوان البريد الإلكتروني",
+      "EMAIL": "البريد الإلكتروني (اختياري)",
+      "CITY": "المدينة",
+      "SEARCH_BY": "البحث بواسطة",
+      "FROM": "من",
+      "TO": "إلى",
+      "WRITE_MESSAGE": "اكتب رسالتك",
+      "COMMENT": "اكتب رسالتك وعبر عن مشاعرك",
+      "CODE": "أدخل رمز القسيمة",
+      "OPTIONAL": "(اختياري)",
+      "TIME_FROM": "9:00 صباحًا إلى 3:00 مساءً",
+      "TIME_TO": "3:00 مساءً إلى 12:00 صباحًا",
+      "FROM_OPTIONAL": "من: (اختياري)",
+      "TO_OPTIONAL": "إلى: (اختياري)",
+      "MESSAGE": "الرسالة",
+      "ORDER_TYPE": "اختر نوع الطلب",
+      "ADDRESS_DETAILS": "تفاصيل العنوان"
+    },
+  
+    "HOME": {
+      "CATEGORIES": "Explore Categories",
+      "SELLERS": "Top sellers",
+      "OCCAIONS": "Gift by Occasion",
+      "PRODUCTS": "Best products",
+      "SERVICES": "Best Services",
+  
+      "NO_STORES": "No Stores Yet",
+      "NO_PRODUCTS": "No Products Yet",
+      "NO_SERVICES": "No Services Yet"
+    },
+  
+    "PROFILE": {
+      "TITLE": "Profile",
+      "EDIT_PROFILE": "Edit Profile"
+    },
+  
+    "ORDERS": {
+      "TITLE": "Orders",
+      "ORDER": "Order",
+      "DETAILS": "Order details",
+  
+      "NEW": "New",
+      "CURRENT": "Current",
+      "FINISHED": "Finished",
+      "CANCELLED": "Cancelled",
+  
+      "PENDING": "Pending",
+      "PREPARING": "Preparing",
+      "SHIPPED": "Shipped",
+  
+      "ORDER_INFO": "Order Info",
+      "STORE_NAME": "Store Name",
+      "MULTIPLE_STORE": "More than store",
+      "ORDER_ID": "Order ID",
+      "PRICE": "Price",
+      "ITEMS": "Items",
+      "DATE": "Date",
+      "TIME": "Time",
+      "STATUS": "Status",
+  
+      "COMPLETE": "Complete",
+      "CANCEL": "Cancel",
+  
+      "CANCELLED_ON": "Cancelled on",
+      "CANCELLED_BY": "Cancelled By ",
+      "CANCELLED_REASON": "Reason for Cancelation",
+  
+      "RECIPIENT_INFO": "Recipient Info",
+      "RECIPIENT_NAME": "Recipient Name",
+      "RECIPIENT_PHONE": "Recipient Phone",
+      "RECIPIENT_LOCATION": "Location",
+  
+      "PAYMENT_DETAILS": "Payment Details",
+      "PAYMENT_METHOD": "Payment Method",
+  
+      "ORDER_ITEM": "Order item",
+      "ORDER_ITEMS": "Order Items",
+      "CANCEL_MESSAGE": "is cancelled . Keep other items & complete order, or cancel?",
+  
+      "TRACK_ORDER": "Now you can track your order from",
+      "MAKE_ORDER": "Try to make a new order again from",
+  
+      "RATE_PRODUCT": "Rate Products",
+  
+      "CANCEL_ORDER": "Cancel Order?",
+      "CONFIRM_CANCEL_ORDER": "Are you sure you want to cancel order?"
+    },
+  
+    "CART": {
+      "TITLE": "Cart",
+      "ORDER_PRICE": "Order Price",
+      "DISCOUNT": "Discount",
+      "SHIPPING_FEE": "Shipping Fee",
+      "TOTAL_PRICE": "Total Price",
+      "PAYMENT_SUMMARY": "Payment Summary",
+      "CHECKOUT": "CheckOut",
+      "CONTINUE_SHOPPING": "Continue Shopping",
+      "NO_ITEM": "No Items Added",
+      "NO_ITEM_DESCRIPTION": "When you add Items in cart , they will appear here ",
+  
+      "ALL_PRODUCTS": "All Products",
+      "SAVE_ORDER": "Save on your order",
+  
+      "REQUIRED_GIFT": "You have to choose gift box",
+      "DELIVEY_DETAILS": "Delivery Details",
+      "DELIVERY_INFO": "Delivery info",
+      "WRAP_GIFT": "Wrap your gift",
+      "CHOOSE_CARD": "Choose your gift card",
+  
+      "RECIEVER_NAME": "Receiver Name",
+      "ADD_MESAGE": "Add your message",
+  
+      "ASK_ADDRESS": "Ask the recipient for the address",
+      "ASK_DESCRIPTION": "We will collect the address from the recipient. Delivery time may be impacted if recipient is unreachable ",
+      "SELF_ORDER": "Self Order",
+      "RECIEVER_ORDER": "Receiver Order",
+      "SELECT_LOCATION": "Select Location on map",
+      "SECRET_IDENTITY": "Keep my identity secret",
+      "SECRET_IDENTITY_DETAILS": "By checking this box, we will not share any of your personal details with the recipient even if they call to ask."
+    },
+  
+    "WHISHLIST": {
+      "TITLE": "Wishlist",
+      "NO_MATCH": "No items match your filters",
+      "NO_PRODUCT": "No Product Found",
+      "NO_SERVICE": "No Service Found",
+      "ADJUST_FILTER": "Try broadening your search terms or adjusting your filters.",
+      "ADD_PRODUCT": "When you add any product to your Wishlist, it will appear here",
+      "ADD_SERVICE": "When you add any service to your Wishlist, it will appear here" 
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "Notifications"
+    },
+    "PRODUCT_DETAILS": {
+      "DETAILS": "Details",
+      "HINT": "All prices include VAT",
+      "DESCRIPTION": "Description",
+      "ABOUT": "About",
+      "EXPECTED_TIME": "Expected Time for processing :",
+      "CARD_TYPE": "Card Type :",
+      "HARD_PRICE": "Price for hard card :",
+      "CARD_DATE": "Card Expiration :",
+      "ONLINE_STORE": "provide this service out of the store :",
+  
+      "CATEGORIES": "Categories :",
+      "NO_AVAILABLE_CATEGORIES": "No categories available",
+  
+      "OCCASIONS": "Occasions :",
+      "NO_AVAILABLE_OCCASIONS": "No occasions available",
+  
+      "COLOR": "Product Color :",
+  
+      "SIZE": "Product Size :",
+      "NO_AVAILABLE_SIZE": "No sizes available", 
+  
+      "SOLD_BY": "Sold By",
+      "RATING_REVIEWS": "Product Ratings & Reviews",
+      "BASED_ON": "Based on",
+      "RELATED_PRODUCTS": "Related",
+      "RATE": "ratings",
+  
+      "REVIEWS": "reviews",
+      "VIEW": "View",
+  
+      "RADIO_ITEM": "Choose one item only",
+      "CHECK_ITEM": "Choose more than one item"
+    }, 
+  
+    "STORE_DETAILS": {
+      "ABOUT": "About Store",
+      "FILTER": "Filter by Category",
+      "RATING_REVIEWS": "Store Ratings & Reviews",
+      "NO_REVIEWS": "Sorry , No Reviews For This Store",
+      "NO_TYPE": "Sorry , No",
+      "NO_STORE": "For This Store"
+    }
+  }
+  

@@ -14,10 +14,11 @@ import { LazyBackgroundDirective } from '../../../directives/lazy-background.dir
 import Aos from 'aos';
  
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { MobileCategortyOccasionComponent } from '../mobile-categorty-occasion/mobile-categorty-occasion.component';
 @Component({
   selector: 'app-home-page', 
   standalone: true,
-  imports:[HttpClientModule , TranslateModule,  RouterModule ,CommonModule, CarouselModule ,ProductComponent ,LazyBackgroundDirective,EmptyProductComponent,CategoryComponent , OccasionsComponent ],    
+  imports:[HttpClientModule , TranslateModule,  RouterModule ,CommonModule, CarouselModule ,ProductComponent ,LazyBackgroundDirective,EmptyProductComponent,CategoryComponent , OccasionsComponent , MobileCategortyOccasionComponent],    
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.scss',
   encapsulation: ViewEncapsulation.None

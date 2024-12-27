@@ -26,7 +26,10 @@
     </owl-carousel-o>
    }
 </section>
- 
+<section class="mobile"> 
+
+<mobile-categorty-occasion></mobile-categorty-occasion>
+</section>
 <section class="categories"> 
     <div class="row my-5"> 
         <div class="col-md-6 col-9 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.CATEGORIES'|translate}} </h1> </div>
@@ -42,7 +45,7 @@
     <div class="row my-5">
         <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.SELLERS'|translate}} </h1> </div>
         @if(seller_arr.length!=0  && list_show == false ) {  
-            <div class="col-md-6 col-4 text-end align-self-center"> <a class=" text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'top_seller' }">{{'BUTTONS.SEE_ALL'|translate}} </a> </div>
+            <div class="col-md-6 col-4 text-end align-self-center"> <a class=" text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'top_seller' }">{{'BUTTONS.SEE_ALL'|translate}} <span>{{'HOME.SELLERS'|translate}}</span></a> </div>
         }
     </div>
     <div class="seller_carousel">  
