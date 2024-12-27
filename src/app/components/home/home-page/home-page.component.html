@@ -26,10 +26,7 @@
     </owl-carousel-o>
    }
 </section>
-<section class="mobile"> 
 
-<mobile-categorty-occasion></mobile-categorty-occasion>
-</section>
 <section class="categories"> 
     <div class="row my-5"> 
         <div class="col-md-6 col-9 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.CATEGORIES'|translate}} </h1> </div>
@@ -37,15 +34,20 @@
     </div>
   <!-- <h1 class="text-center text-danger"> {{'Categories Coming Soon'}} </h1> -->
   <div> 
-    <app-category data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"></app-category>
-  </div>
+    @if(mob_toggle){
+        <mobile-categorty-occasion [type]="'category'"></mobile-categorty-occasion> 
+    }
+    @else if(!mob_toggle){
+        <app-category data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"></app-category>
+    }
+</div>
 </section>
 
 <section class="sellers"> 
     <div class="row my-5">
         <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.SELLERS'|translate}} </h1> </div>
         @if(seller_arr.length!=0  && list_show == false ) {  
-            <div class="col-md-6 col-4 text-end align-self-center"> <a class=" text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'top_seller' }">{{'BUTTONS.SEE_ALL'|translate}} <span>{{'HOME.SELLERS'|translate}}</span></a> </div>
+            <div class="col-md-6 col-4 text-end align-self-center"> <a class=" text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'top_seller' }">{{'BUTTONS.SEE_ALL'|translate}}</a> </div>
         }
     </div>
     <div class="seller_carousel">  
@@ -72,7 +74,8 @@
         @else if (seller_arr.length == 0 && list_show == false) { {{'HOME.NO_STORES'|translate}} }
     </div>
 </section>
- 
+
+
 <section class="occasions">
     <div class="row my-5"> 
         <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.OCCAIONS'|translate}} </h1> </div>
@@ -80,10 +83,16 @@
     </div>
 
     <div> 
-       <app-occasions data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"></app-occasions> 
+        @if(mob_toggle) {
+            <mobile-categorty-occasion [type]="'occasion'"></mobile-categorty-occasion> 
+        }
+        @else if(!mob_toggle) {
+           <app-occasions data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"></app-occasions> 
+        }
     </div>
     <!-- <h1 class="text-center text-danger"> {{'Occasions Coming Soon'}} </h1> -->
 </section> 
+
 
 <section class="products">  
     <div class="row my-5"> 

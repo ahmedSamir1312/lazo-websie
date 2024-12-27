@@ -1,1 +1,25 @@
-<p>mobile-categorty-occasion works!</p>
+ 
+@if(type=='category') { 
+<owl-carousel-o [options]="ProductOptions">
+    @for(category of categories ; track category) {
+        <ng-template carouselSlide>
+            <div class="mobile_item p-2" (click)="filterCategoryHomePage(category?.name, category?.id)">
+                <img [src]="category?.imagePath" height="60px">
+                <p class="mt-2 mb-0 text-center"> {{category?.name}}</p> 
+            </div>  
+        </ng-template> 
+    } 
+</owl-carousel-o>
+}
+@else if(type=='occasion'){
+    <owl-carousel-o [options]="ProductOptions">
+        @for(occasion of occasions ; track occasion) {
+            <ng-template carouselSlide>
+                <div class="mobile_item p-2" (click)="filterOccaionHomePage(occasion?.name, occasion?.id)">
+                    <img [src]="occasion?.imagePath" height="60px">
+                    <p class="mt-2 mb-0 text-center"> {{occasion?.name}}</p>  
+                </div>  
+            </ng-template> 
+        } 
+    </owl-carousel-o>
+}

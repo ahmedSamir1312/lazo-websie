@@ -15,6 +15,7 @@ import Aos from 'aos';
  
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MobileCategortyOccasionComponent } from '../mobile-categorty-occasion/mobile-categorty-occasion.component';
+import { BreakpointObserver } from '@angular/cdk/layout';
 @Component({
   selector: 'app-home-page', 
   standalone: true,
@@ -24,6 +25,7 @@ import { MobileCategortyOccasionComponent } from '../mobile-categorty-occasion/m
   encapsulation: ViewEncapsulation.None
 })
 export class HomePageComponent implements OnInit{
+  mob_toggle:boolean=false;
   lang:any='en';
   slidesStore:any = [
     {path:'assets/main_banner.svg' ,id:'1' ,alt:'1' ,title:'test'} ,
@@ -138,7 +140,7 @@ export class HomePageComponent implements OnInit{
   public list_show:boolean=false ;
   disablePrev = true; // Initially disable the "Previous" button
   disableNext = false;
-  constructor(private public_service:PublicService  , public element:ElementRef ,private translate:TranslateService) {  
+  constructor(private public_service:PublicService  , public element:ElementRef ,private translate:TranslateService ,private observer: BreakpointObserver) {  
  
     window.scrollTo({
       top:  0,
@@ -162,6 +164,13 @@ export class HomePageComponent implements OnInit{
      }
     })
     
+    this.observer.observe(['(max-width:800px)']).subscribe((screenSizes: any) => {
+      if (screenSizes.matches) {
+       this.mob_toggle=true
+      } else {
+       this.mob_toggle=false
+      }
+    });
   }
 
   ngOnInit(): void {

@@ -1,12 +1,111 @@
-import { Component } from '@angular/core';
-
+import { Component, Input, OnInit } from '@angular/core';
+import { map } from 'rxjs';
+ 
+import { HttpClientModule } from '@angular/common/http';
+import { Router, RouterModule } from '@angular/router';
+import { PublicService } from '../../../services/public.service';
+import { FilterService } from '../../../services/filter.service';
+import { TopService } from '../../../services/top.service';
+import { CommonModule } from '@angular/common';
+import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 @Component({
   selector: 'mobile-categorty-occasion',
   standalone: true,
-  imports: [],
+  imports: [HttpClientModule ,RouterModule ,CarouselModule,CommonModule],
   templateUrl: './mobile-categorty-occasion.component.html',
   styleUrl: './mobile-categorty-occasion.component.scss'
 })
-export class MobileCategortyOccasionComponent {
+export class MobileCategortyOccasionComponent implements OnInit {  
+  categories:any=[];
+  occasions:any=[];
+  searchText:any;
+  @Input('type') type:any ;
+  ProductOptions: OwlOptions = {
+    rtl:false,
+    loop: true,
+    rewind: true,
+    center:false,
+    mouseDrag: true,
+    touchDrag: true,
+    pullDrag: true,
+    margin:12,
+    navSpeed: 700,
+    navText: ['<img src="https://d1ycj7j4cqq4r8.cloudfront.net/20bd4ea61b53e89f4d8c6531d59f19ab.svg" />','<img src="https://d1ycj7j4cqq4r8.cloudfront.net/bbb447994b253bea1bb81b002e3413b2.svg" />'],
+    dots: false,
+    autoHeight: true,
+    autoWidth: true,
+    nav: false ,
+    responsive: {
+      0: {
+        items: 2
+      },
+      400: {
+        items: 2
+      },
+      550: {
+        items: 3
+      },
+      740: {
+        items: 4
+      },
+      940: {
+        items: 4
+      },
+      1200: {  
+        items: 6 
+      },
+    } 
+  }
 
+  constructor(private public_service:PublicService , private filter_service:FilterService ,private top_service:TopService , private router:Router) {}
+  ngOnInit(): void {
+
+   this.categoryList();
+   this.occasionsList();
+   this.top_service.getPublicSearchRefresh().subscribe((res:any)=>{
+    if(res){
+      this.searchText=res
+    }
+   })
+  
+  }
+ 
+  categoryList(){
+    this.public_service.homeCategories.pipe(map((response:any)=>response)).subscribe((categories:any)=>{
+      this.categories=categories;
+      //console.log("homeCategories",this.categories)
+    })
+  }
+ 
+
+  filterCategoryHomePage(category_name:any , category_id:any){
+    this.filter_service.setRefreshTitle({title:'category',value:category_name })
+    // if(this.searchText) {
+    //   this.router.navigate(['/filter'], {queryParams: { 'category': category_id,search:this.searchText} });  
+    // }
+    // else {
+      this.router.navigate(['/filter'], {queryParams: { 'category': category_id}});  
+      this.top_service.setPublicSearchRefresh(null);
+   // }
+  }
+
+  occasionsList() {
+    this.public_service.homeOccasions.pipe(map((response:any)=>response)).subscribe((occasions:any)=>{
+    this.occasions=occasions;
+    //  console.log("homeOccasions",this.occasions)
+    })
+  }
+
+  filterOccaionHomePage(occasion_name:any , occasion_id:any){
+    console.log(this.searchText)
+    this.filter_service.setRefreshTitle({title:'occasion',value:occasion_name })
+  
+    // if(this.searchText) {
+    //   this.router.navigate(['/filter'], {queryParams: { 'occasion': occasion_id ,search:this.searchText} });  
+    // }else {
+      this.router.navigate(['/filter'], {queryParams: { 'occasion': occasion_id } });   
+      this.top_service.setPublicSearchRefresh(null);
+    //}
+  }
+ 
 }
