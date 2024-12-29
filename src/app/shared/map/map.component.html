@@ -1,4 +1,4 @@
-<section class="container add_admin p-4">
+<!-- <section class="container add_admin p-4">
     <div class="row">
         <div class="col-12 form-group"> 
             <input class="form-control" type="text" [(ngModel)]="searchQuery" placeholder="{{'MAP.SEARCH'|translate}}" (keyup.enter)="searchLocation(searchQuery)"/>
@@ -16,4 +16,19 @@
     </div>
 </div>
 </section>
+  -->
+  <section style="height: 500px;">
+    <google-map
+      *ngIf="apiLoaded"
+      [options]="options"
+      (mapClick)="addMarker($event)"
+      style="height: 100%; width: 100%;"
+    >
+      <map-marker
+        *ngFor="let marker of markerPositions"
+        [position]="marker"
+        [options]="markerOptions">
+      </map-marker>
+    </google-map>
+  </section>
  

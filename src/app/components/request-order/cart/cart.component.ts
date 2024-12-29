@@ -38,7 +38,7 @@ export class CartComponent implements OnInit {
     if (segmentGroup) {
       const segments = segmentGroup.segments;
       this.route_id = segments[0]?.path; 
-      console.clear()
+      // console.clear()
       console.log(" this.route_id", this.route_id)
     }
   

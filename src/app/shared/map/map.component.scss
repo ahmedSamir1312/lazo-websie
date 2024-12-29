@@ -3,3 +3,8 @@
 }
  
  
+::ng-deep {
+  .map-container {
+    width: 100% !important;
+  }
+}

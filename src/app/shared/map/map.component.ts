@@ -1,160 +1,79 @@
 import { Component,EventEmitter,OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BsModalRef, ModalModule } from 'ngx-bootstrap/modal';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpClientJsonpModule, HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import * as L from 'leaflet';
-import { timer } from 'rxjs';
+import { catchError, map, Observable, of, timer } from 'rxjs';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-
+import { GoogleMapsModule } from '@angular/google-maps';
+import { BrowserModule } from '@angular/platform-browser';
 //npm install --save-dev @types/leaflet   
 //npm install --save-dev @types/leaflet
 
-const DefaultIcon = L.icon({
-  iconUrl: 'assets/images/marker-icon.png', // Adjust path to match where your images are
-  shadowUrl: 'assets/images/marker-shadow.png', // Adjust path
-  iconSize: [40, 41], // Size of the icon
-  iconAnchor: [12, 41], // Point of the icon which corresponds to marker's location
-  popupAnchor: [1, -34], // Point from which the popup should open relative to the iconAnchor
-  shadowSize: [41, 41] // (Optional) Shadow size
-});
-L.Marker.prototype.options.icon = DefaultIcon;
-
+ 
 @Component({
   selector: 'map',
   standalone: true,
-  imports: [CommonModule ,TranslateModule,ModalModule ,FormsModule , ReactiveFormsModule],
+  imports: [CommonModule ,TranslateModule,ModalModule ,FormsModule , ReactiveFormsModule , 
+     HttpClientModule, HttpClientJsonpModule,  GoogleMapsModule],
   templateUrl: './map.component.html',
   styleUrl: './map.component.scss'
 })
  
-  export class MapComponent  implements OnInit {
-    
-    map!: L.Map;
-    marker!: L.Marker;
-    searchQuery: any;
-    Location_name: any;
-    long:any=46.738586;
-    lat:any=24.774265;
-    public event: EventEmitter<any> = new EventEmitter();
-  constructor(private http: HttpClient ,  public bsModalRef: BsModalRef , private translate:TranslateService){}
+  export class MapComponent    {
+    apiLoaded = false;
+   // إعدادات الخريطة
+    options:google.maps.MapOptions = {
+      center: { lat: 24.7136, lng: 46.6753 }, // إحداثيات الرياض
+      zoom: 8,
+      disableDefaultUI: false, // لإظهار أدوات التحكم
+    };
   
-  ngOnInit(): void {
-  } 
- 
-  ngAfterViewInit(){
-    timer(100).subscribe(()=>{
-      this.initializeMap();
-    })
-  }
-
-  initializeMap() {
-    // إنشاء الخريطة مع موقع مبدئي
-    this.map = L.map('map').setView([this.lat, this.long],9);
-    this.marker = L.marker([this.lat, this.long]).addTo(this.map);
- 
-    this.reverseGeocode(this.lat, this.long);
-    // إضافة طبقة OpenStreetMap
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    }).addTo(this.map);
+    // مواقع العلامات
+    markerPositions:google.maps.LatLngLiteral[] = [];
+    markerOptions: google.maps.MarkerOptions = { draggable: true };
+   
+    constructor() {
+      // تحميل مكتبة Google Maps API
+      this.loadGoogleMapsAPI();
+    }
   
-    // إضافة الحدث عند النقر على الخريطة
-    this.map.on('click', (event) => {
-      this.lat = event.latlng.lat;
-      this.long = event.latlng.lng;
-      this.reverseGeocode(this.lat, this.long);
+    loadGoogleMapsAPI(): void {
+      const script = document.createElement('script');
+      script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyDkp06MnfahObyCPRlGcKB480Pf2FUkPeA`;
+      script.async = true;
+      script.defer = true;
+      script.onload = () => {
+        this.apiLoaded = true;
+      };
+      document.body.appendChild(script);
+    }
   
-      // إزالة العلامة القديمة إذا كانت موجودة
-      if (this.marker) {
-        this.map.removeLayer(this.marker);
+    // إضافة علامة عند النقر على الخريطة
+    addMarker(event: google.maps.MapMouseEvent): void {
+      if (event.latLng) {
+        console.log("latLnglatLng",event )
+        const clickedLocation = event.latLng.toJSON();
+        this.markerPositions.push(event.latLng.toJSON());
+        this.getLocationName(clickedLocation);
       }
-     
-     // إضافة علامة جديدة من غير Popup
-     this.marker = L.marker([this.lat, this.long ]).addTo(this.map);
-    });
-   
-  }
-   
-  reverseGeocode(lat: number, lon: number)  {
-    const url = `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&addressdetails=1`;
+    } 
+    getLocationName(latLng: google.maps.LatLngLiteral): void {
+      const geocoder  = new google.maps.Geocoder();
+      if (!geocoder) {
+        console.log('Geocoder not loaded yet');
+        return;
+      }
   
-    this.http.get(url).subscribe((response: any) => {
-     this.Location_name=response.display_name || this.translate.instant('MAP.UNKNOWN_LOCATION')
-      // alert(`Latitude: ${lat}, Longitude: ${lon}\nLocation Name: ${locationName}`);
-    }, (error:any) => {
-      console.error(this.translate.instant('MAP.GEOCODE_ERROR') , error);
-      //alert('Failed to retrieve location name.');
-    });
-  }
-  
-  searchLocation(query: string) {
-    const url = `https://nominatim.openstreetmap.org/search?q=${query}&format=json&addressdetails=1`;
-    this.http.get(url).subscribe((response: any) => {
-      if (response && response.length > 0) {
-        this.lat = response[0].lat;
-        this.long = response[0].lon;
-        const locationName = response[0].display_name || this.translate.instant('MAP.UNKNOWN_LOCATION');
-        this.Location_name = locationName;
-        // الانتقال إلى الموقع الذي تم العثور عليه
-        this.map.setView([this.lat, this.long], 13);
-        // إضافة Marker
-        if (this.marker) {
-          this.marker.setLatLng([this.lat, this.long]).bindPopup(locationName).openPopup();
+      geocoder.geocode({ location: latLng }).then((response) => {
+        if (response.results[0]) {
+          console.log('Location Name:', response.results[0].formatted_address);
         } else {
-          this.marker = L.marker([this.lat, this.long]).addTo(this.map).bindPopup(locationName).openPopup();
+          console.log('No results found');
         }
-      } else {
-        // alert('No results found for your search.');
-      }
-    }, (error:any) => {    
-      console.error( this.translate.instant('MAP.SEARCH_ERROR'), error);
-      // alert('Failed to search location.');
-    });
-  }
-
-  locateUser() {
-    // الحصول على الموقع الحالي للمستخدم
-    if (navigator.geolocation) {
-         navigator.geolocation.getCurrentPosition((position) => {
-         this.lat = position.coords.latitude;
-         this.long = position.coords.longitude;
-         this.reverseGeocode( this.lat, this.long )
-          // تعيين الموقع على الخريطة
-          this.map.setView([this.lat, this.long], 13);
-  
-          // إضافة Marker للموقع الحالي
-          if (this.marker) {
-            this.marker.setLatLng([this.lat, this.long]);
-          } else {
-            this.marker = L.marker([this.lat, this.long]).addTo(this.map)
-          }
-          let form ={
-            lat:this.lat ,
-            long:this.long,
-            location:this.Location_name
-          }
-          this.event.emit(form)
-          this.bsModalRef.hide();
-        },
-        (error) => {
-          //alert('Unable to retrieve your location');
-        }
-      );
-    } else {
-      //alert('Geolocation is not supported by this browser.');
+      }).catch((error) => {
+        console.error('Geocoder failed due to: ' + error);
+      });
     }
-  }
-  
-  close(){
-    let form ={
-      lat:this.lat ,
-      long:this.long,
-      location:this.Location_name
-    }
-    this.event.emit(form);
-    timer(200).subscribe(()=>{
-      this.bsModalRef.hide()
-    })
-  }
 }
