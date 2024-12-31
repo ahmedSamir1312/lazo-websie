@@ -8,9 +8,9 @@ import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
   standalone: true,
   imports: [RouterModule , CarouselModule , TranslateModule ],
   templateUrl: './auth-layout.component.html',
-  styleUrl: './auth-layout.component.scss',
-  
+  styleUrl: './auth-layout.component.scss',  
 })
+
 export class AuthLayoutComponent implements OnInit {
   lang: any='';
   public start_position:any  ;
@@ -56,10 +56,9 @@ export class AuthLayoutComponent implements OnInit {
     {
       name:'English' , code:'en' , flag:'assets/flags/en.svg'
     },
-  {
-    name:'العربية' , code:'ar' , flag:'assets/flags/su.svg'
-  },
-  
+    {
+      name:'العربية' , code:'ar' , flag:'assets/flags/su.svg'
+    },
   ]
  
   //public translate: TranslateService

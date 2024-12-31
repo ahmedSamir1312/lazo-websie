@@ -37,12 +37,12 @@
           <div class="col-lg-8 col-md-8 col-7 mt-3 mx-auto">
             <h1 class="price mb-0 mt-2"> 
               @if( ( !details?.price_after_discount ) || (details?.price == details?.price_after_discount) ) {
-                <span class="text-danger fw-bold"> {{'APP.SAR'|translate}} {{details?.price}} </span>
+                <span class="text-danger fw-bold">{{details?.price}} {{'APP.SAR'|translate}}</span>
               }
               @else {
-                <span class="text-danger fw-bold"> {{'APP.SAR'|translate}} {{details?.price_after_discount}} </span>
+                <span class="text-danger fw-bold"> {{details?.price_after_discount}} {{'APP.SAR'|translate}} </span>
                 <span class="text-secondary"> 
-                  <del> {{'APP.SAR'|translate}} {{details?.price}} </del> 
+                  <del> {{details?.price}} {{'APP.SAR'|translate}} </del> 
                </span> 
               }
                 
@@ -163,7 +163,7 @@
 
                 <li> 
                   <span>{{'PRODUCT_DETAILS.HARD_PRICE'|translate}}</span>
-                  <span class="text-secondary">  {{'APP.SAR'|translate}} {{ details?.card_price || 0}}</span>
+                  <span class="text-secondary"> {{ details?.card_price || 0}} {{'APP.SAR'|translate}}</span>
                 </li>
     
                 <li> 

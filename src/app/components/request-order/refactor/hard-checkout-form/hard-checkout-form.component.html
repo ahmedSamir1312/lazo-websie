@@ -151,17 +151,16 @@
             <div class="col-12">
                 <div class="recipient p-3 mb-3" style="background-color:#F4F5F7;border:1px solid #E9EAEF ;border-radius: 5px;"> 
                     <div class="row"> 
-                        <div class="col-11 align-self-center">
+                        <div class="col-lg-11 col-md-10 col-10  align-self-center">
                             <h3 class="mb-1"> {{'CART.SECRET_IDENTITY'|translate}}</h3>
                             <p class="text-secondary"> {{'CART.SECRET_IDENTITY_DETAILS'|translate}} </p>
                         </div>
-                        <div class="col-1 text-end align-self-center">
+                        <div class="col-lg-1 col-md-2 col-2 text-end align-self-center">
                             <mat-slide-toggle class="example-margin" formControlName="is_identity_secret" (change)="identityChange($event)"></mat-slide-toggle>
                         </div>
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
 </form>

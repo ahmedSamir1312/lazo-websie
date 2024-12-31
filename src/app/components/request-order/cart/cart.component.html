@@ -13,7 +13,7 @@
                                     <div class="col-lg-8 col-md-8 col-12 align-self-center mb-2">
                                         <div class="items_description">
                                             <div class="row justify-content-between">
-                                                <div class="col-xl-9 col-md-8"> 
+                                                <div class="col-xl-9 col-md-8 col-8"> 
                                                     <h2 class="mb-1">{{item?.product?.name|titlecase}}</h2>
                                                     <p class="text-secondary mb-1">
                                                     @for(list of item?.product?.lists ; track list) { 
@@ -33,14 +33,14 @@
                                                     </h2> -->
                                                     <h2 class="text-danger"> 
                                                         @if(item?.cart_item_total_after_discount && (item?.cart_item_total_after_discount != item?.cart_item_total_before_discount ) ){
-                                                            {{'APP.SAR'|translate}} {{item?.cart_item_total_after_discount}} <span class="text-secondary"> <del> {{'APP.SAR'|translate}} {{item?.cart_item_total_before_discount}}</del> </span> 
+                                                         {{item?.cart_item_total_after_discount}} {{'APP.SAR'|translate}} <span class="text-secondary"> <del> {{item?.cart_item_total_before_discount}} {{'APP.SAR'|translate}}</del> </span> 
                                                         }
                                                         @else {
-                                                            {{'APP.SAR'|translate}} {{item?.cart_item_total_before_discount}} 
+                                                         {{item?.cart_item_total_before_discount}} {{'APP.SAR'|translate}}  
                                                         }
                                                     </h2>
                                                 </div>
-                                                <div class="col-xl-3 col-md-4 text-end"> 
+                                                <div class="col-xl-3 col-md-4 col-4 text-end"> 
                                                     <button class="btn btn-sm btn-soft-danger delete" (click)="deleteItem(item?.id ,item?.product?.id)" 
                                                     style=" 
                                                     border-radius: 20%;
@@ -76,7 +76,7 @@
                                     <div class="col-lg-8 col-md-8 col-12 align-self-center mb-2">
                                         <div class="items_description">
                                             <div class="row justify-content-between">
-                                                <div class="col-xl-9 col-md-8"> 
+                                                <div class="col-xl-9 col-md-8 col-8"> 
                                                     <h2 class="mb-1">{{item?.service?.name|titlecase}}</h2>
                                                     <p class="text-secondary mb-1">
                                                     @for(list of item?.service?.lists ; track list) { 
@@ -95,14 +95,14 @@
                                                     </h2> -->
                                                     <h2 class="text-danger"> 
                                                         @if(item?.cart_item_total_after_discount && (item?.cart_item_total_after_discount != item?.cart_item_total_before_discount ) ){
-                                                            {{'APP.SAR'|translate}} {{item?.cart_item_total_after_discount}} <span class="text-secondary"> <del> {{'APP.SAR'|translate}} {{item?.cart_item_total_before_discount}}</del> </span> 
+                                                         {{item?.cart_item_total_after_discount}} {{'APP.SAR'|translate}}<span class="text-secondary"> <del>{{item?.cart_item_total_before_discount}} {{'APP.SAR'|translate}}</del> </span> 
                                                         }
                                                         @else {
-                                                            {{'APP.SAR'|translate}} {{item?.cart_item_total_before_discount}} 
+                                                         {{item?.cart_item_total_before_discount}} {{'APP.SAR'|translate}} 
                                                         }
                                                     </h2>
                                                 </div>
-                                                <div class="col-xl-3 col-md-4 text-end"> 
+                                                <div class="col-xl-3 col-md-4 col-4 text-end"> 
                                                     <button class="btn btn-sm delete" (click)="deleteItem(item?.id,item?.service?.id)" style="background: #fde9eb;border-radius: 20%; height: 40px; width: 40px; ">
                                                         <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ; margin-bottom: 5px;">  
                                                     </button>
@@ -140,24 +140,24 @@
                                 <ul class="payment mb-0 list-unstyled"> 
                                     <li class="row">
                                         <h3 class="col-md-4 col-6">  {{'CART.ORDER_PRICE'|translate}} </h3>
-                                        <h3 class="col-md-8 col-6 text-end text-secondary"> {{'APP.SAR'|translate}} {{subtotal_price}} </h3>
+                                        <h3 class="col-md-8 col-6 text-end text-secondary"> {{subtotal_price}} {{'APP.SAR'|translate}}</h3>
                                     </li>
 
                                     <li class="row">
                                         <h3 class="col-md-4 col-8"> {{'CART.SHIPPING_FEE'|translate}} </h3>
-                                        <h3 class="col-md-8 col-4 text-end text-secondary"> {{'APP.SAR'|translate}} {{shipping_fee}} </h3>
+                                        <h3 class="col-md-8 col-4 text-end text-secondary"> {{shipping_fee}} {{'APP.SAR'|translate}} </h3>
                                     </li>
 
                                     @if(discount && discount!=0){
                                         <li class="row">
                                             <h3 class="col-md-4 col-6 text-danger"> {{'CART.DISCOUNT'|translate}} </h3>
-                                            <h3 class="col-md-8 col-6 text-end text-danger"> {{'APP.SAR'|translate}} {{discount}} </h3>
+                                            <h3 class="col-md-8 col-6 text-end text-danger"> {{discount}} {{'APP.SAR'|translate}}</h3>
                                         </li>
                                     }
                                     
                                     <li class="row">
                                         <h3 class="col-md-4 col-6 fw-bold"> {{'CART.TOTAL_PRICE'|translate}} </h3>
-                                        <h3 class="col-md-8 col-6 text-end fw-bold"> {{'APP.SAR'|translate}} {{(total_price).toFixed(2)}} </h3>
+                                        <h3 class="col-md-8 col-6 text-end fw-bold"> {{(total_price).toFixed(2)}} {{'APP.SAR'|translate}} </h3>
                                     </li>
                                 </ul>
                             </div>

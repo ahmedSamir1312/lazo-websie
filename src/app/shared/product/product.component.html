@@ -14,11 +14,11 @@
                     
                     <h3 class="text-danger mb-2 price">
                         @if((items?.price && !items?.price_after_discount)|| items?.price == items?.price_after_discount){ 
-                        <span class="fw-bold"> {{'APP.SAR'|translate}}{{items?.price}} </span>
+                        <span class="fw-bold"> {{items?.price}} {{'APP.SAR'|translate}}</span>
                         }
                         @else if(items?.price != items?.price_after_discount){
-                        <span class="fw-bold">  {{'APP.SAR'|translate}}{{items?.price_after_discount}} </span>
-                        <span> <del class="text-secondary" style="font-size :14px"> {{'APP.SAR'|translate}}{{items?.price}} </del></span> 
+                        <span class="fw-bold"> {{items?.price_after_discount}} {{'APP.SAR'|translate}}</span>
+                        <span> <del class="text-secondary" style="font-size :14px">{{items?.price}} {{'APP.SAR'|translate}}</del></span> 
                         }
                     </h3> 
 

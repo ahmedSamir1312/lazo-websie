@@ -83,7 +83,7 @@
                     <li class="col-xl-2 col-md-4 col-12"> 
                         <img src="assets/orders/total_price.svg"> 
                         <h4 class="d-inline"> {{'ORDERS.PRICE'|translate}} </h4>   
-                        <span class="text-secondary mx-1"> {{'APP.SAR'|translate}} {{order?.total_with_shipping_fee}} </span> 
+                        <span class="text-secondary mx-1"> {{order?.total_with_shipping_fee}} {{'APP.SAR'|translate}}  </span> 
                     </li>
 
                     <li class="col-xl-2 col-md-4 col-12"> 
@@ -299,7 +299,7 @@
                                     </div>
 
                                     <div class="col-md-5 col-12 align-self-center price"> 
-                                       <h4 class="text-danger mb-0 fw-bold"> {{'APP.SAR'|translate}} {{(item?.lists_total_price!=null ? ( (item?.lists_total_price+item?.price)*(item.quantity)) : ((item?.price)*(item.quantity))).toFixed(2)}}</h4>
+                                       <h4 class="text-danger mb-0 fw-bold"> {{(item?.lists_total_price!=null ? ( (item?.lists_total_price+item?.price)*(item.quantity)) : ((item?.price)*(item.quantity))).toFixed(2)}} {{'APP.SAR'|translate}}</h4>
                                     </div>
 
                                     <div class="col-md-7 col-12 align-self-center sold_by">  
@@ -342,7 +342,7 @@
                                     </div>
 
                                     <div class="col-md-5 col-12 align-self-center price"> 
-                                       <h4 class="text-danger mb-0 fw-bold"> {{'APP.SAR'|translate}} {{(item?.lists_total_price!=null ? ((item?.lists_total_price+item?.price)*(item?.quantity)) : ((item?.price)*(item?.quantity))).toFixed(2)}}</h4>
+                                       <h4 class="text-danger mb-0 fw-bold"> {{(item?.lists_total_price!=null ? ((item?.lists_total_price+item?.price)*(item?.quantity)) : ((item?.price)*(item?.quantity))).toFixed(2)}} {{'APP.SAR'|translate}} </h4>
                                     </div>
 
                                     <div class="col-md-7 col-12 align-self-center sold_by"> 
@@ -369,24 +369,24 @@
                 <!-- @if(order_type!='instant' && (order?.total != order?.total_before_discount) ) {  -->
                 <li class="col-xl-2 col-12"> 
                     <h4 class="d-inline"> {{'CART.ORDER_PRICE'|translate}} </h4> 
-                    <span class="text-secondary mx-1">{{'APP.SAR'|translate}} {{order?.total}}</span> 
+                    <span class="text-secondary mx-1">{{order?.total}} {{'APP.SAR'|translate}} </span> 
                 </li>
                 <!-- } -->
                 @if(order_type!='instant'){  
                 <li class="col-xl-2 col-12"> 
                     <h4 class="d-inline">{{'CART.SHIPPING_FEE'|translate}} </h4> 
-                    <span class="text-secondary mx-1">{{'APP.SAR'|translate}} {{order?.shipping_fee}} </span> 
+                    <span class="text-secondary mx-1">{{order?.shipping_fee}} {{'APP.SAR'|translate}} </span> 
                 </li>
                 }
                 @if(order?.discount!=0) {  
                 <li class="col-xl-2 col-12">  
                     <h4 class="d-inline text-danger">{{'CART.DISCOUNT'|translate}} </h4> 
-                    <span class="text-danger mx-1"> {{'APP.SAR'|translate}} {{order?.discount}}</span> 
+                    <span class="text-danger mx-1">{{order?.discount}} {{'APP.SAR'|translate}} </span> 
                 </li>
                }
                 <li class="col-xl-2 col-12"> 
                     <h4 class="d-inline">{{'CART.TOTAL_PRICE'|translate}} </h4> 
-                    <span class="text-secondary mx-1"> {{'APP.SAR'|translate}} {{order?.total_with_shipping_fee}} </span> 
+                    <span class="text-secondary mx-1">{{order?.total_with_shipping_fee}} {{'APP.SAR'|translate}} </span> 
                 </li>
             </ul>
         </div>

@@ -145,161 +145,163 @@
     },
   
     "HOME": {
-      "CATEGORIES": "Explore Categories",
-      "SELLERS": "Top sellers",
-      "OCCAIONS": "Gift by Occasion",
-      "PRODUCTS": "Best products",
-      "SERVICES": "Best Services",
+      "CATEGORIES": "استكشاف الفئات",
+      "SELLERS": "أفضل البائعين",
+      "OCCAIONS": "هدية حسب المناسبة",
+      "PRODUCTS": "أفضل المنتجات",
+      "SERVICES": "أفضل الخدمات",
   
-      "NO_STORES": "No Stores Yet",
-      "NO_PRODUCTS": "No Products Yet",
-      "NO_SERVICES": "No Services Yet"
+      "NO_STORES": "لا توجد متاجر بعد",
+      "NO_PRODUCTS": "لا توجد منتجات بعد",
+      "NO_SERVICES": "لا توجد خدمات بعد"
     },
   
     "PROFILE": {
-      "TITLE": "Profile",
-      "EDIT_PROFILE": "Edit Profile"
+      "TITLE": "الملف الشخصي",
+      "EDIT_PROFILE": "تعديل الملف الشخصي"
     },
   
     "ORDERS": {
-      "TITLE": "Orders",
-      "ORDER": "Order",
-      "DETAILS": "Order details",
+      "TITLE": "الطلبات",
+      "ORDER": "طلب",
+      "DETAILS": "تفاصيل الطلب",
   
-      "NEW": "New",
-      "CURRENT": "Current",
-      "FINISHED": "Finished",
-      "CANCELLED": "Cancelled",
+      "NEW": "جديد",
+      "CURRENT": "جاري",
+      "FINISHED": "منتهي",
+      "CANCELLED": "ملغي",
   
-      "PENDING": "Pending",
-      "PREPARING": "Preparing",
-      "SHIPPED": "Shipped",
+      "PENDING": "قيد الانتظار",
+      "PREPARING": "قيد التحضير",
+      "SHIPPED": "تم الشحن",
   
-      "ORDER_INFO": "Order Info",
-      "STORE_NAME": "Store Name",
-      "MULTIPLE_STORE": "More than store",
-      "ORDER_ID": "Order ID",
-      "PRICE": "Price",
-      "ITEMS": "Items",
-      "DATE": "Date",
-      "TIME": "Time",
-      "STATUS": "Status",
+      "ORDER_INFO": "معلومات الطلب",
+      "STORE_NAME": "اسم المتجر",
+      "MULTIPLE_STORE": "أكثر من متجر",
+      "ORDER_ID": "رقم الطلب",
+      "PRICE": "السعر",
+      "ITEMS": "العناصر",
+      "DATE": "التاريخ",
+      "TIME": "الوقت",
+      "STATUS": "الحالة",
   
-      "COMPLETE": "Complete",
-      "CANCEL": "Cancel",
+      "COMPLETE": "إتمام",
+      "CANCEL": "إلغاء",
   
-      "CANCELLED_ON": "Cancelled on",
-      "CANCELLED_BY": "Cancelled By ",
-      "CANCELLED_REASON": "Reason for Cancelation",
+      "CANCELLED_ON": "تم الإلغاء في",
+      "CANCELLED_BY": "تم الإلغاء بواسطة",
+      "CANCELLED_REASON": "سبب الإلغاء",
   
-      "RECIPIENT_INFO": "Recipient Info",
-      "RECIPIENT_NAME": "Recipient Name",
-      "RECIPIENT_PHONE": "Recipient Phone",
-      "RECIPIENT_LOCATION": "Location",
+      "RECIPIENT_INFO": "معلومات المستلم",
+      "RECIPIENT_NAME": "اسم المستلم",
+      "RECIPIENT_PHONE": "هاتف المستلم",
+      "RECIPIENT_LOCATION": "الموقع",
   
-      "PAYMENT_DETAILS": "Payment Details",
-      "PAYMENT_METHOD": "Payment Method",
+      "PAYMENT_DETAILS": "تفاصيل الدفع",
+      "PAYMENT_METHOD": "طريقة الدفع",
   
-      "ORDER_ITEM": "Order item",
-      "ORDER_ITEMS": "Order Items",
-      "CANCEL_MESSAGE": "is cancelled . Keep other items & complete order, or cancel?",
+      "ORDER_ITEM": "عنصر الطلب",
+      "ORDER_ITEMS": "عناصر الطلب",
+      "CANCEL_MESSAGE": "تم إلغاء الطلب. هل ترغب في الاحتفاظ بالعناصر الأخرى وإتمام الطلب، أو الإلغاء؟",
   
-      "TRACK_ORDER": "Now you can track your order from",
-      "MAKE_ORDER": "Try to make a new order again from",
+      "TRACK_ORDER": "يمكنك الآن تتبع طلبك من",
+      "MAKE_ORDER": "حاول إتمام طلب جديد من",
   
-      "RATE_PRODUCT": "Rate Products",
+      "RATE_PRODUCT": "تقييم المنتجات",
   
-      "CANCEL_ORDER": "Cancel Order?",
-      "CONFIRM_CANCEL_ORDER": "Are you sure you want to cancel order?"
+      "CANCEL_ORDER": "إلغاء الطلب؟",
+      "CONFIRM_CANCEL_ORDER": "هل أنت متأكد أنك تريد إلغاء الطلب؟"
     },
   
     "CART": {
-      "TITLE": "Cart",
-      "ORDER_PRICE": "Order Price",
-      "DISCOUNT": "Discount",
-      "SHIPPING_FEE": "Shipping Fee",
-      "TOTAL_PRICE": "Total Price",
-      "PAYMENT_SUMMARY": "Payment Summary",
-      "CHECKOUT": "CheckOut",
-      "CONTINUE_SHOPPING": "Continue Shopping",
-      "NO_ITEM": "No Items Added",
-      "NO_ITEM_DESCRIPTION": "When you add Items in cart , they will appear here ",
+      "TITLE": "السلة",
+      "ORDER_PRICE": "سعر الطلب",
+      "DISCOUNT": "الخصم",
+      "SHIPPING_FEE": "رسوم الشحن",
+      "TOTAL_PRICE": "إجمالي السعر",
+      "PAYMENT_SUMMARY": "ملخص الدفع",
+      "CHECKOUT": "الدفع",
+      "CONTINUE_SHOPPING": "متابعة التسوق",
+      "NO_ITEM": "لا توجد عناصر مضافة",
+      "NO_ITEM_DESCRIPTION": "عندما تضيف العناصر إلى السلة، ستظهر هنا",
   
-      "ALL_PRODUCTS": "All Products",
-      "SAVE_ORDER": "Save on your order",
+      "ALL_PRODUCTS": "جميع المنتجات",
+      "SAVE_ORDER": "وفر في طلبك",
   
-      "REQUIRED_GIFT": "You have to choose gift box",
-      "DELIVEY_DETAILS": "Delivery Details",
-      "DELIVERY_INFO": "Delivery info",
-      "WRAP_GIFT": "Wrap your gift",
-      "CHOOSE_CARD": "Choose your gift card",
+      "REQUIRED_GIFT": "يجب اختيار صندوق هدية",
+      "DELIVEY_DETAILS": "تفاصيل التوصيل",
+      "DELIVERY_INFO": "معلومات التوصيل",
+      "WRAP_GIFT": "تغليف الهدية",
+      "CHOOSE_CARD": "اختر بطاقة الهدية",
   
-      "RECIEVER_NAME": "Receiver Name",
-      "ADD_MESAGE": "Add your message",
+      "RECIEVER_NAME": "اسم المستقبل",
+      "ADD_MESAGE": "أضف رسالتك",
   
-      "ASK_ADDRESS": "Ask the recipient for the address",
-      "ASK_DESCRIPTION": "We will collect the address from the recipient. Delivery time may be impacted if recipient is unreachable ",
-      "SELF_ORDER": "Self Order",
-      "RECIEVER_ORDER": "Receiver Order",
-      "SELECT_LOCATION": "Select Location on map",
-      "SECRET_IDENTITY": "Keep my identity secret",
-      "SECRET_IDENTITY_DETAILS": "By checking this box, we will not share any of your personal details with the recipient even if they call to ask."
+      "ASK_ADDRESS": "اطلب من المستلم العنوان",
+      "ASK_DESCRIPTION": "سنقوم بجمع العنوان من المستلم. قد يتأثر وقت التوصيل إذا كان المستلم غير متاح",
+      "SELF_ORDER": "طلب شخصي",
+      "RECIEVER_ORDER": "طلب من المستقبل",
+      "SELECT_LOCATION": "حدد الموقع على الخريطة",
+      "SECRET_IDENTITY": "إبقاء هويتي سرية",
+      "SECRET_IDENTITY_DETAILS": "من خلال تحديد هذا المربع، لن نشارك أي من تفاصيلك الشخصية مع المستلم حتى إذا اتصلوا للسؤال."
     },
   
     "WHISHLIST": {
-      "TITLE": "Wishlist",
-      "NO_MATCH": "No items match your filters",
-      "NO_PRODUCT": "No Product Found",
-      "NO_SERVICE": "No Service Found",
-      "ADJUST_FILTER": "Try broadening your search terms or adjusting your filters.",
-      "ADD_PRODUCT": "When you add any product to your Wishlist, it will appear here",
-      "ADD_SERVICE": "When you add any service to your Wishlist, it will appear here" 
+      "TITLE": "قائمة الرغبات",
+      "NO_MATCH": "لا توجد عناصر تتطابق مع الفلاتر الخاصة بك",
+      "NO_PRODUCT": "لا توجد منتجات تم العثور عليها",
+      "NO_SERVICE": "لا توجد خدمات تم العثور عليها",
+      "ADJUST_FILTER": "حاول توسيع مصطلحات البحث أو تعديل الفلاتر.",
+      "ADD_PRODUCT": "عندما تضيف أي منتج إلى قائمة الرغبات الخاصة بك، سيظهر هنا",
+      "ADD_SERVICE": "عندما تضيف أي خدمة إلى قائمة الرغبات الخاصة بك، سيظهر هنا"
     },
+  
     "NOTIFICATIONS": {
-      "TITLE": "Notifications"
+      "TITLE": "الإشعارات"
     },
+  
     "PRODUCT_DETAILS": {
-      "DETAILS": "Details",
-      "HINT": "All prices include VAT",
-      "DESCRIPTION": "Description",
-      "ABOUT": "About",
-      "EXPECTED_TIME": "Expected Time for processing :",
-      "CARD_TYPE": "Card Type :",
-      "HARD_PRICE": "Price for hard card :",
-      "CARD_DATE": "Card Expiration :",
-      "ONLINE_STORE": "provide this service out of the store :",
+      "DETAILS": "التفاصيل",
+      "HINT": "جميع الأسعار تشمل ضريبة القيمة المضافة",
+      "DESCRIPTION": "الوصف",
+      "ABOUT": "عن المنتج",
+      "EXPECTED_TIME": "الوقت المتوقع للمعالجة:",
+      "CARD_TYPE": "نوع البطاقة:",
+      "HARD_PRICE": "السعر للبطاقة الصلبة:",
+      "CARD_DATE": "تاريخ انتهاء البطاقة:",
+      "ONLINE_STORE": "توفير هذه الخدمة خارج المتجر:",
   
-      "CATEGORIES": "Categories :",
-      "NO_AVAILABLE_CATEGORIES": "No categories available",
+      "CATEGORIES": "الفئات:",
+      "NO_AVAILABLE_CATEGORIES": "لا توجد فئات متاحة",
   
-      "OCCASIONS": "Occasions :",
-      "NO_AVAILABLE_OCCASIONS": "No occasions available",
+      "OCCASIONS": "المناسبات:",
+      "NO_AVAILABLE_OCCASIONS": "لا توجد مناسبات متاحة",
   
-      "COLOR": "Product Color :",
+      "COLOR": "لون المنتج:",
   
-      "SIZE": "Product Size :",
-      "NO_AVAILABLE_SIZE": "No sizes available", 
+      "SIZE": "حجم المنتج:",
+      "NO_AVAILABLE_SIZE": "لا توجد مقاسات متاحة",
   
-      "SOLD_BY": "Sold By",
-      "RATING_REVIEWS": "Product Ratings & Reviews",
-      "BASED_ON": "Based on",
-      "RELATED_PRODUCTS": "Related",
-      "RATE": "ratings",
+      "SOLD_BY": "مباع بواسطة",
+      "RATING_REVIEWS": "تقييمات ومراجعات المنتج",
+      "BASED_ON": "استنادًا إلى",
+      "RELATED_PRODUCTS": "منتجات مشابهة",
+      "RATE": "التقييمات",
   
-      "REVIEWS": "reviews",
-      "VIEW": "View",
+      "REVIEWS": "المراجعات",
+      "VIEW": "عرض",
   
-      "RADIO_ITEM": "Choose one item only",
-      "CHECK_ITEM": "Choose more than one item"
-    }, 
+      "RADIO_ITEM": "اختر عنصرًا واحدًا فقط",
+      "CHECK_ITEM": "اختر أكثر من عنصر"
+    },
   
     "STORE_DETAILS": {
-      "ABOUT": "About Store",
-      "FILTER": "Filter by Category",
-      "RATING_REVIEWS": "Store Ratings & Reviews",
-      "NO_REVIEWS": "Sorry , No Reviews For This Store",
-      "NO_TYPE": "Sorry , No",
-      "NO_STORE": "For This Store"
+      "ABOUT": "عن المتجر",
+      "FILTER": "تصفية حسب الفئة",
+      "RATING_REVIEWS": "تقييمات ومراجعات المتجر",
+      "NO_REVIEWS": "عذرًا، لا توجد تقييمات لهذا المتجر",
+      "NO_TYPE": "عذرًا، لا توجد",
+      "NO_STORE": "لهذا المتجر"
     }
   }
   
