@@ -3,6 +3,12 @@
         display: block;
         width: 60px;
         margin: auto;
+        &.empty{
+            height:50px ;
+            width:50px ;
+            filter: brightness(0) saturate(100%) invert(72%) sepia(6%) saturate(14%) hue-rotate(8deg) brightness(86%) contrast(89%);
+        }
+        
     }
 }
 

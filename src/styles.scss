@@ -89,7 +89,6 @@ input::-webkit-inner-spin-button {
   }
 }
  
-
 .mat-typography h1  {
   font-weight: 900 !important;
   font-size: 24px !important;
@@ -148,6 +147,8 @@ input::-webkit-inner-spin-button {
 
   button.btn {
     padding: 10px !important;
+    @media (max-width:375px) {  padding: 8px !important; } 
+
   }
    
   .btn.show , .btn:first-child:active { 

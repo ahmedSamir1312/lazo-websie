@@ -26,7 +26,7 @@ export class AppComponent implements OnInit {
 
   
   constructor(private service:PublicService ,private translate: TranslateService) { 
-     this.HomeData();
+    //  this.HomeData();
      this.service.getLanguage().subscribe((lang:any)=>{
      
       if(lang) {
@@ -51,6 +51,8 @@ export class AppComponent implements OnInit {
  
       this.translate.setDefaultLang(this.lang);
       this.translate.use(this.lang);
+
+      this.HomeData();
      })
    
   }

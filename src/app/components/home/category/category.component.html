@@ -5,8 +5,8 @@
                 <div class="col-lg-4 sm-my-4"  [ngStyle]="{'pointer-events':categories[0]?.id ? 'auto' : 'none'}"> 
                     <div class="category h-100 " (click)="filterHomePage(categories[0]?.name_en ,categories[0]?.id)"> 
                         <div class="text-center details">  
-                            <img [src]="categories[0]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
-                            <p class="text-center mb-0 mt-2"> {{categories[0]?.name  || ' soon'}} </p> 1
+                            <img [src]="categories[0]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!categories[0]?.imagePath}">
+                            <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!categories[0]?.name}"> {{categories[0]?.name  || ' soon'}} 0 </p>  
                         </div>
                     </div>
                 </div>
@@ -15,16 +15,16 @@
                         <div class="col-lg-6 col-6"  [ngStyle]="{'pointer-events':categories[1]?.id ? 'auto' : 'none'}">
                             <div class="category " (click)="filterHomePage(categories[1]?.name_en ,categories[1]?.id)">  
                                 <div class="text-center details" >  
-                                    <img [src]="categories[1]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
-                                    <p class="text-center mb-0 mt-2">{{categories[1]?.name  || ' soon'}} </p> 2
+                                    <img [src]="categories[1]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!categories[1]?.imagePath}">
+                                    <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!categories[1]?.name}">{{categories[1]?.name  || ' soon'}} 1 </p>  
                                 </div>
                             </div>
                         </div>
                         <div class="col-lg-6 col-6" [ngStyle]="{'pointer-events':categories[2]?.id ? 'auto' : 'none'}">
                             <div class="category " (click)="filterHomePage(categories[2]?.name_en,categories[2]?.id)"> 
                                 <div class="text-center details" >  
-                                    <img [src]="categories[2]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
-                                    <p class="text-center mb-0 mt-2">{{categories[2]?.name || ' soon'}} </p> 3
+                                    <img [src]="categories[2]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!categories[2]?.imagePath}">
+                                    <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!categories[2]?.name}">{{categories[2]?.name || ' soon'}} 2 </p>  
                                 </div>
                             </div>
                         </div>
@@ -33,16 +33,16 @@
                     <div class="col-lg-4 col-6" [ngStyle]="{'pointer-events':categories[3]?.id ? 'auto' : 'none'}"> 
                         <div class="category " (click)="filterHomePage(categories[3]?.name_en,categories[3]?.id)"> 
                             <div class="text-center details" >  
-                                <img [src]="categories[3]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
-                                <p class="text-center  mb-0 mt-2"> {{categories[3]?.name  || ' soon'}} </p> 4
+                                <img [src]="categories[3]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!categories[3]?.imagePath}">
+                                <p class="text-center  mb-0 mt-2" [ngClass]="{'empty':!categories[3]?.name}"> {{categories[3]?.name  || ' soon'}} 3 </p> 
                             </div>
                         </div>
                     </div>
                     <div class="col-lg-8 col-6" [ngStyle]="{'pointer-events':categories[4]?.id ? 'auto' : 'none'}">
                         <div class="category " (click)="filterHomePage(categories[4]?.name_en,categories[4]?.id)"> 
                             <div class="text-center details" >  
-                                <img [src]="categories[4]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
-                                <p class="text-center mb-0 mt-2">{{categories[4]?.name || ' soon'}}</p> 5
+                                <img [src]="categories[4]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!categories[4]?.imagePath}">
+                                <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!categories[4]?.name}">{{categories[4]?.name || ' soon'}} 4 </p>  
                             </div>
                         </div>
                     </div>
@@ -53,24 +53,24 @@
                 <div class="col-lg-5 col-6" [ngStyle]="{'pointer-events':categories[5]?.id ? 'auto' : 'none'}"> 
                     <div class="category " (click)="filterHomePage(categories[5]?.name_en,categories[5]?.id)"> 
                         <div class="text-center details" >  
-                            <img [src]="categories[5]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
-                            <p class="text-center mb-0 mt-2"> {{categories[5]?.name || ' soon'}} </p> 6
+                            <img [src]="categories[5]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!categories[5]?.imagePath}">
+                            <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!categories[5]?.name}"> {{categories[5]?.name || ' soon'}} 5 </p>  
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-4 col-6" [ngStyle]="{'pointer-events':categories[6]?.id ? 'auto' : 'none'}"> 
                     <div class="category " (click)="filterHomePage(categories[6]?.name_en,categories[6]?.id)"> 
                         <div class="text-center details" >  
-                            <img [src]="categories[6]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
-                            <p class="text-center mb-0 mt-2"> {{categories[6]?.name || ' soon'}} </p> 7
+                            <img [src]="categories[6]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!categories[6]?.imagePath}">
+                            <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!categories[6]?.name}"> {{categories[6]?.name || ' soon'}} 6 </p>  
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-3 col-12 sm-my-4" [ngStyle]="{'pointer-events':categories[7]?.id ? 'auto' : 'none'}"> 
                     <div class="category " (click)="filterHomePage(categories[7]?.name_en,categories[7]?.id)"> 
                         <div class="text-center details" > 
-                            <img [src]="categories[7]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
-                            <p class="text-center mb-0 mt-2"> {{categories[7]?.name  || ' soon'}} </p> 8
+                            <img [src]="categories[7]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!categories[7]?.imagePath}">
+                            <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!categories[7]?.name}"> {{categories[7]?.name  || ' soon'}} 7 </p>  
                         </div>
                     </div>
                 </div>
@@ -82,8 +82,8 @@
                 <div class="col-lg-4 col-12 sm-mt-4"  [ngStyle]="{'pointer-events':categories[8]?.id ? 'auto' : 'none'}"> 
                     <div class="category h-100 " (click)="filterHomePage(categories[8]?.name_en,categories[8]?.id)">  
                         <div class="text-center details">  
-                            <img [src]="categories[8]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
-                            <p class="text-center mb-0 mt-2">{{categories[8]?.name || ' soon'}} </p> 9
+                            <img [src]="categories[8]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!categories[8]?.imagePath}">
+                            <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!categories[8]?.name}">{{categories[8]?.name || ' soon'}} 8 </p>  
                         </div>
                     </div>
                 </div>
@@ -92,16 +92,16 @@
                         <div class="col-lg-4 col-6 sm-mt-4"  [ngStyle]="{'pointer-events':categories[9]?.id ? 'auto' : 'none'}"> 
                             <div class="category " (click)="filterHomePage(categories[9]?.name_en,categories[9]?.id)"> 
                                 <div class="text-center details" >  
-                                    <img [src]="categories[9]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
-                                    <p class="text-center mb-0 mt-2"> {{categories[9]?.name || ' soon'}} </p> 10
+                                    <img [src]="categories[9]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!categories[9]?.imagePath}">
+                                    <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!categories[9]?.name}"> {{categories[9]?.name || ' soon'}} 9 </p>  
                                 </div>
                             </div>
                         </div>
                         <div class="col-lg-8 col-6 sm-mt-4"  [ngStyle]="{'pointer-events':categories[10]?.id ? 'auto' : 'none'}">  
                             <div class="category " (click)="filterHomePage(categories[10]?.name_en,categories[10]?.id)"> 
                                 <div class="text-center details">  
-                                    <img [src]="categories[10]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
-                                    <p class="text-center mb-0 mt-2"> {{categories[10]?.name || ' soon'}} </p> 11
+                                    <img [src]="categories[10]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!categories[10]?.imagePath}">
+                                    <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!categories[10]?.name}"> {{categories[10]?.name || ' soon'}} 10 </p>  
                                 </div>
                             </div>
                         </div>
@@ -113,16 +113,16 @@
                                 <div class="col-lg-12 col-6 mt-4"  [ngStyle]="{'pointer-events':categories[11]?.id ? 'auto' : 'none'}">
                                     <div class="category " (click)="filterHomePage(categories[11]?.name_en,categories[11]?.id)"> 
                                         <div class="text-center details">  
-                                            <img [src]="categories[11]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
-                                            <p class="text-center mb-0 mt-2"> {{categories[11]?.name || ' soon'}} </p> 12
+                                            <img [src]="categories[11]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!categories[11]?.imagePath}">
+                                            <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!categories[11]?.name}"> {{categories[11]?.name || ' soon'}} 11 </p>  
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-lg-12 col-6 mt-4"  [ngStyle]="{'pointer-events':categories[12]?.id ? 'auto' : 'none'}">
                                     <div class="category " (click)="filterHomePage(categories[12]?.name_en,categories[12]?.id)"> 
                                         <div class="text-center details">  
-                                            <img [src]="categories[12]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
-                                            <p class="text-center mb-0 mt-2"> {{categories[12]?.name || ' soon'}} </p>13
+                                            <img [src]="categories[12]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!categories[12]?.imagePath}">
+                                            <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!categories[12]?.name}"> {{categories[12]?.name || ' soon'}} 12 </p> 
                                         </div>
                                     </div>
                                 </div>
@@ -133,16 +133,16 @@
                                 <div class="col-lg-12 col-6 mt-4"  [ngStyle]="{'pointer-events':categories[13]?.id ? 'auto' : 'none'}">
                                     <div class="category " (click)="filterHomePage(categories[13]?.name_en,categories[13]?.id)"> 
                                         <div class="text-center details" >  
-                                            <img [src]="categories[13]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
-                                            <p class="text-center mb-0 mt-2"> {{categories[13]?.name || ' soon'}} </p> 14
+                                            <img [src]="categories[13]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!categories[13]?.imagePath}">
+                                            <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!categories[13]?.name}"> {{categories[13]?.name || ' soon'}} 13 </p>  
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-lg-12 col-6 mt-4"  [ngStyle]="{'pointer-events':categories[14]?.id ? 'auto' : 'none'}">
                                     <div class="category " (click)="filterHomePage(categories[14]?.name_en,categories[14]?.id)"> 
                                         <div class="text-center details" >  
-                                            <img [src]="categories[14]?.imagePath" onerror="this.src='assets/test/category/cat_1.svg'">
-                                            <p class="text-center mb-0 mt-2">{{categories[14]?.name || ' soon'}} </p> 15
+                                            <img [src]="categories[14]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!categories[14]?.imagePath}"> 
+                                            <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!categories[14]?.name}">{{categories[14]?.name || ' soon'}} 14 </p>  
                                         </div>
                                     </div>
                                 </div>

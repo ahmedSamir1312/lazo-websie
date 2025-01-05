@@ -13,7 +13,7 @@
                   @for(category of categories ; track category ){
                     <li class="collection-item col-md-4">
                         <a (click)="filterTopbar('category',category)"> 
-                          <span>{{(category?.name_en || '') | titlecase}}</span> 
+                          <span>{{(category?.name || '') | titlecase}}</span> 
                           <img src="assets/icons/down-arrow.svg" height="16px"> 
                         </a>
                     </li>
@@ -23,7 +23,7 @@
             </div>
           </div>
         </li>
-      <li>
+        <li>
           <a>{{'BUTTONS.OCCAIONS'|translate}} <img src="assets/icons/down-arrow.svg" height="20px"> </a>
           <div class="mega-menu-container">
             <div class="mega-menu-grid">
@@ -32,7 +32,7 @@
                   @for(occasion of occasions ; track occasion ){
                     <li class="collection-item col-md-4"> 
                       <a  (click)="filterTopbar('occasion',occasion)">  
-                        <span>{{(occasion?.name_en || '') | titlecase}}</span> 
+                        <span>{{(occasion?.name || '') | titlecase}}</span> 
                         <img src="assets/icons/down-arrow.svg" height="16px"> 
                       </a>
                     </li>
