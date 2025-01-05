@@ -1,5 +1,6 @@
 import {  HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
+ 
 import { environment } from '../../environments/environment';
 import { PublicService } from '../services/public.service';
 
@@ -8,6 +9,7 @@ export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
     let lang='en';
     const isApiUrl = req.url.startsWith(environment.endpoint);
     const service =inject(PublicService)
+ 
     isLoggedInToken = localStorage.getItem('token')
     isLoggedInSession = localStorage.getItem('session_id')  
 
@@ -16,10 +18,12 @@ export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
        lang=res
       }else if (JSON.stringify(localStorage.getItem('lang')).length!=0) {
        lang=JSON.stringify(localStorage.getItem('lang'))
-      }else {
-        lang="en"
       }
-    })
+      // else {
+      //   lang="en"
+      // }
+  })
+ 
   //console.log("JwtInterceptor" ,isLoggedInToken ,isLoggedInSession)
   // || (isLoggedInSession && isApiUrl)
     req = req.clone({

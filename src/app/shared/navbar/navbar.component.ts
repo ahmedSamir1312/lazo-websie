@@ -46,7 +46,7 @@ export class NavbarComponent implements OnInit {
     //     this.lang=lang
     //  }
     //  else {
-    //     if(sessionStorage.getItem('lang')=='ar') {
+    //     if(localStorage.getItem('lang')=='ar') {
     //       this.lang='ar';
     //     }
     //     else {

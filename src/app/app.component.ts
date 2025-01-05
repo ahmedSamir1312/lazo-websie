@@ -22,9 +22,8 @@ import { CommonModule } from '@angular/common';
 export class AppComponent implements OnInit {
   data:any=[];
   title = 'lazo-website';
-  lang='';
+  lang='en';
 
-  
   constructor(private service:PublicService ,private translate: TranslateService) { 
     //  this.HomeData();
      this.service.getLanguage().subscribe((lang:any)=>{
@@ -53,15 +52,30 @@ export class AppComponent implements OnInit {
       this.translate.use(this.lang);
 
       this.HomeData();
+
+
+    //   if(lang) {
+    //     this.lang=lang;
+      
+    //   }
+    //   else if(localStorage.getItem('lang')) {
+    //     this.lang=JSON.stringify(localStorage.getItem('lang'));
+      
+    //   }
+    //   else {
+    //     this.lang='en';
+    //     localStorage.setItem('lang',this.lang)
+    //   }
+    //   document.body.setAttribute('lang',this.lang)
+    //  this.HomeData();
      })
    
   }
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void { }
   
-  HomeData() {
-    this.service.Home().subscribe((res:any)=>{ 
+  HomeData() { 
+      this.service.Home().subscribe((res:any)=>{ 
       this.data=res['data']
       console.log("Home",this.data)
       this.service.homeBanners.next(res?.data?.banners)
@@ -69,7 +83,6 @@ export class AppComponent implements OnInit {
       this.service.homeOccasions.next(res?.data?.occasions)
     }) 
   }
-
  
   
 }
