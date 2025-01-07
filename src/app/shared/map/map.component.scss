@@ -2,9 +2,17 @@
   min-height:400px;
 }
  
- 
 ::ng-deep {
   .map-container {
     width: 100% !important;
+    .gmnoprint.gm-style-cc { 
+      display: none !important;
+    }
+  }
+
+  .gmnoprint {
+    .gm-style-cc {
+      display: none !important;
+    }
   }
 }

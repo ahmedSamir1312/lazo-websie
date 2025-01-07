@@ -51,8 +51,7 @@ export class AppComponent implements OnInit {
       this.translate.setDefaultLang(this.lang);
       this.translate.use(this.lang);
 
-      this.HomeData();
-
+ 
 
     //   if(lang) {
     //     this.lang=lang;
@@ -69,13 +68,13 @@ export class AppComponent implements OnInit {
     //   document.body.setAttribute('lang',this.lang)
     //  this.HomeData();
      })
-   
+     this.HomeData();
   }
 
   ngOnInit(): void { }
   
   HomeData() { 
-      this.service.Home().subscribe((res:any)=>{ 
+    this.service.Home().subscribe((res:any)=>{ 
       this.data=res['data']
       console.log("Home",this.data)
       this.service.homeBanners.next(res?.data?.banners)

@@ -8,12 +8,12 @@ import { CartComponent } from '../../components/request-order/cart/cart.componen
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { MobileNavbarComponent } from '../../shared/mobile-navbar/mobile-navbar.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { NewMegaMenuComponent } from '../../shared/new-mega-menu/new-mega-menu.component';
  
-
 @Component({
   selector: 'app-app-layout',
   standalone: true,
-  imports: [RouterModule, TranslateModule,NavbarComponent ,TopbarFilterComponent ,CartComponent ,MobileNavbarComponent ,CommonModule],
+  imports: [RouterModule, TranslateModule,NavbarComponent ,TopbarFilterComponent ,NewMegaMenuComponent,CartComponent ,MobileNavbarComponent ,CommonModule],
   templateUrl: './app-layout.component.html',
   styleUrl: './app-layout.component.scss',
 })

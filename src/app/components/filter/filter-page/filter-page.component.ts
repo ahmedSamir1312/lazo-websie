@@ -13,11 +13,12 @@ import { FormsModule } from '@angular/forms';
 import { EmptyProductComponent } from '../../../shared/empty-product/empty-product.component';
  // import { InfiniteScrollModule } from 'ngx-infinite-scroll';
  import Aos from 'aos';
+ 
 
 @Component({
   selector: 'app-filter-page',
   standalone: true, 
-  imports: [CommonModule , RouterModule ,FormsModule ,SideFilterComponent ,ProductComponent , MatPaginatorModule  ,EmptyProductComponent,MatTabsModule , ToastrModule ],   //InfiniteScrollModule
+  imports: [CommonModule , RouterModule ,FormsModule ,SideFilterComponent ,ProductComponent , MatPaginatorModule  ,EmptyProductComponent,MatTabsModule , ToastrModule],   //InfiniteScrollModule
   templateUrl: './filter-page.component.html',
   styleUrl: './filter-page.component.scss',
   encapsulation: ViewEncapsulation.None

@@ -91,12 +91,13 @@ export class HardCheckoutFormComponent implements OnInit {
   
   openMapModel() {
     this.modalRef = this.modalService.show(MapComponent, {class:'modal-lg modal-dialog-centered'}); //,backdrop:'static' ,keyboard:false
-    // this.modalRef.content.event.subscribe((address:any) => {
-    //   this.form.patchValue({
-    //     receiver_address:address?.location,
-    //     lat_lng:address?.lat+','+address?.long
-    //   })
-    //  });
+    this.modalRef.content.event.subscribe((address:any) => {
+      this.form.patchValue({
+        receiver_address:address?.location,
+        lat_lng:address?.lat+','+address?.long
+      })
+      console.log("FORM",this.form.value.receiver_address,this.form.value.lat_lng)
+    });
   }
  
   changeOrderType(event:any){
