@@ -84,7 +84,7 @@ export class HardCheckoutFormComponent implements OnInit {
   ngOnInit(): void {
     this.form.valueChanges.subscribe((value) => {
       this.hard.emit({form:this.form.value,status:this.form.valid})
-      console.log('hard Form value changed:',{form:this.form.value,status:this.form.valid});
+     // console.log('hard Form value changed:',{form:this.form.value,status:this.form.valid});
     });
   }
 

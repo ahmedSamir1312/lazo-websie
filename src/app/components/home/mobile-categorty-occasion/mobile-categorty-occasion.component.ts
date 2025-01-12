@@ -74,7 +74,7 @@ export class MobileCategortyOccasionComponent implements OnInit {
   categoryList(){
     this.public_service.homeCategories.pipe(map((response:any)=>response)).subscribe((categories:any)=>{
       this.categories=categories;
-      //console.log("homeCategories",this.categories)
+      console.log("homeCategories",this.categories)
     })
   }
  
@@ -93,7 +93,7 @@ export class MobileCategortyOccasionComponent implements OnInit {
   occasionsList() {
     this.public_service.homeOccasions.pipe(map((response:any)=>response)).subscribe((occasions:any)=>{
     this.occasions=occasions;
-    //  console.log("homeOccasions",this.occasions)
+     console.log("homeOccasions",this.occasions)
     })
   }
 

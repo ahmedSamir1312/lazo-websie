@@ -182,7 +182,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
           this.slide.emit({type:items?.shipment_type ,delete:true});
         // }
         this.cart_items=items['cart_items'];
-        console.log("cart_items",items?.shipment_type)
+       // console.log("cart_items",items?.shipment_type)
         this.cart_items.forEach((cart:any) => {
         // this.counter++ ;
         // this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity)); 
@@ -208,7 +208,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
       }
      },(err:any)=>{ 
       this.cart_items=[]
-      console.log(" no items" )
+    //  console.log(" no items" )
       localStorage.removeItem('session_id')
       this.toastr.error(err.error.errors[0],'Error')
      }) 
@@ -309,7 +309,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
 
     // let del=this.cart_items.length
     this.cart.cartDelete(id).subscribe((res:any)=>{
-      console.log("deleteItem",res)
+    //  console.log("deleteItem",res)
       this.subtotal_price=0
       this.getCartItems();
       if((res?.items_count==0)) {

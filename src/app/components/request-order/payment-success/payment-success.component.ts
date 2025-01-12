@@ -36,7 +36,7 @@ export class PaymentSuccessComponent implements OnInit{
           this.service_id=params['service_id']
         }
       })
-      console.log("respMessage",this.respMessage)
+     // console.log("respMessage",this.respMessage)
   }
   ngOnInit(): void {
     sessionStorage.setItem('status','0')

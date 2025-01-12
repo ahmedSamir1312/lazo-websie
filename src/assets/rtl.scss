@@ -61,7 +61,16 @@ body:lang(ar){
   }
  
  //////////////Top Filter /////////////////
-  
+ 
+  .hide-on-med-and-down .navy .search {
+    @media (max-width: 500px) {
+      top: 60px;
+      right: 1% !important;
+      left: 0  !important;
+      width: 100%;
+    }
+  }
+
  .mat-mdc-menu-item {
     text-align: right !important;
 

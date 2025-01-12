@@ -461,7 +461,7 @@ export class CheckoutPageComponent implements OnInit {
   // //   }
   // //  else {
   // //     this.counter++;
-  //    console.log("eventeventeventeventeventevent",event)
+ 
   // //   }
     
    
@@ -535,7 +535,7 @@ export class CheckoutPageComponent implements OnInit {
         }
       }
       else { //after delete checkout item 
-        console.log("eventeventeventevent",event)
+       // console.log("eventeventeventevent",event)
         if(event.type=='unready_made') {
           this.counter=0
           this.router.navigate([], {

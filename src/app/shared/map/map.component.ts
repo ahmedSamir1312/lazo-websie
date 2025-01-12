@@ -19,31 +19,26 @@ export class MapComponent implements OnInit{
   public modalRef?: BsModalRef;
   @ViewChild('googleMap', { static: false }) map!: GoogleMap;
   @ViewChild('searchBoxInput', { static: true }) searchBoxInput!: ElementRef;
+  public event: EventEmitter<any> = new EventEmitter();
   public apiLoaded:boolean = false;
   public address:any='';
   public position:any;
   markerPositions:google.maps.LatLngLiteral[]=[] ;
   markerOptions: google.maps.MarkerOptions = { draggable: true };
   options:google.maps.MapOptions = { 
-    center: { lat: 24.7136, lng: 46.6753 }, // إحداثيات الرياض
+    center: { lat: 24.7136, lng: 46.6753 }, // Riyadh Coordinates
     zoom: 8,
-    disableDefaultUI: false, // لإظهار أدوات التحكم
+    disableDefaultUI: false, 
   };
-  public event: EventEmitter<any> = new EventEmitter();
+ 
   constructor(private http:HttpClient ,public modalService: BsModalService ) {
     this.loadGoogleMapsAPI();
   }
 
   ngOnInit(): void {
-    // if (typeof google !== 'undefined' && google.maps && google.maps.places) {
-    //   this.initializeSearchBox();
-    // } else {
-    //   console.error('Google Maps Places library is not loaded.');
-    // }
   }
   
   ngAfterViewInit() {
- 
     if(this.data) {
       this.address=this.data.location;
       const lat=Number(this.data.latlong.split(',')[0]);
@@ -98,7 +93,7 @@ export class MapComponent implements OnInit{
     });
   }
 
-  reverseGeocode(lat: number, lng: number)  {
+  reverseGeocode(lat: number, lng: number) { // get address by lat and lng
     const url = `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json&addressdetails=1`;
     this.http.get(url).subscribe((response: any) => {
     this.markerPositions[0]={ lat, lng } ;  

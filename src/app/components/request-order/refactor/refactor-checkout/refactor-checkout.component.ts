@@ -115,7 +115,7 @@ export class RefactorCheckoutComponent implements OnInit {
 
     constructor(private route:ActivatedRoute,private router:Router ,private refactor_service:RefactorCheckoutService,private public_service:PublicService , private service_details:DetailsService,private order_service:OrdersService,private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService ,private toastr:ToastrService) {
       this.public_service.getLanguage().subscribe((lang:any)=>{ 
-        console.log("langlanglang",lang)
+       // console.log("langlanglang",lang)
         if(lang) {
           this.lang=lang;
           this.giftOptions.rtl = (this.lang=='en') ? false : true  ;
@@ -240,13 +240,13 @@ export class RefactorCheckoutComponent implements OnInit {
     getSoftForm(event:any){
       this.soft_cart_output_form=event.form
       this.form_status=event.status
-      console.log("getSoftForm",event)
+     // console.log("getSoftForm",event)
     }
  
     gethardForm(event:any){
       this.hard_cart_output_form=event.form
       this.form_status=event.status
-      console.log("gethardForm",event)
+      //console.log("gethardForm",event)
     }
    
     ngOnInit(): void {
@@ -405,7 +405,7 @@ export class RefactorCheckoutComponent implements OnInit {
    
     slideStepper(event:any,stepper:MatStepper) {
       let send_form :any;
-      console.log("eventeventeventeventeventevent",event)
+ 
       this.form.patchValue({
         promocode:(event?.code) ? event.code :null, 
       })
@@ -432,12 +432,12 @@ export class RefactorCheckoutComponent implements OnInit {
               payment_method:this.form.value.payment_method,
               ...this.hard_cart_output_form
             }
-            console.log("Here",(this.form_status==false && (Object.keys(this.hard_storage).length==0)))
+            //console.log("Here",(this.form_status==false && (Object.keys(this.hard_storage).length==0)))
             if((this.form_status==false && (Object.keys(this.hard_storage).length==0))) {
               this.refactor_service.setFormValidation(this.form_status)
             }
             else {
-              console.log("type====>ready-made") 
+            //  console.log("type====>ready-made") 
               this.order_service.makeOrder(send_form).subscribe((res:any)=>{
                 localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
                 window.location.href = res?.data?.payment_link;
@@ -454,7 +454,7 @@ export class RefactorCheckoutComponent implements OnInit {
               stepper.next();
             }
             else if(this.counter>1&& stepper.selectedIndex==1){
-              console.log("type====>unready-made",this.form_status)
+             // console.log("type====>unready-made",this.form_status)
               send_form = {
                 promocode:this.form.value.promocode,
                 payment_method:this.form.value.payment_method,
