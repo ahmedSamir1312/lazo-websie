@@ -116,15 +116,12 @@
          flex-direction: revert  !important;
       }
    }
-   
- 
+  
    .navbar-inverse {
       background-color: #fff;
       // transition: background-color 1s ease-in-out;
    }
-
-
-
+ 
    ////////login btn //////
    .wrapper{
       a {
@@ -173,9 +170,11 @@
              top: 0;
          }
        }
-    }
+   }
     
-    
+   .mat-mdc-button {
+      padding: 0px !important;
+   }
 
 
     ////////
@@ -298,4 +297,4 @@
 //      border-bottom: 1px solid #444;
 //    }
 //  }
-    /// 
+ 

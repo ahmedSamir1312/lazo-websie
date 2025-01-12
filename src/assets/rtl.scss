@@ -1,20 +1,23 @@
 body:lang(ar){
 
  direction: rtl;
-
+ 
  /////////////bootstrap//////////////
-  
+  .navbar-nav {
+    padding-right: 0!important;
+  }
+
   .text-start {
-      text-align: left !important;
+    text-align: left !important;
   }
 
   .text-end {
-      text-align: left !important;
+    text-align: left !important;
   }
 
   .me-1 {
-      margin-right: 0 !important;
-      margin-left: 0.25rem !important;
+    margin-right: 0 !important;
+    margin-left: 0.25rem !important;
   }
 
   .ms-1 {
@@ -33,7 +36,7 @@ body:lang(ar){
 
   .float-end {
     float: left !important;
-}
+  }
  /////////////bootstrap//////////////
   
   .owl-carousel .owl-item { 
@@ -236,7 +239,7 @@ body:lang(ar){
   .local-search-icon {
     left: -8px !important;
     transform: rotate(90deg) !important;
-}
+  }
 /////////// App back icons in titles //////////////
   
   a.lazo_title {
@@ -244,7 +247,6 @@ body:lang(ar){
       transform: rotate(180deg);
     }
   }
-
   /////////// cart direction //////////////
   .notification-nav.hide { 
     animation-name: fadeInLeft !important;  

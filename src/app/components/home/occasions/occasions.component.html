@@ -6,7 +6,7 @@
                     <div class="occasion h-100 " (click)="filterHomePage(occasions[0]?.name_en,occasions[0]?.id)">
                         <div class="details text-center">
                             <img [src]="occasions[0]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!occasions[0]?.imagePath}">
-                            <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[0]?.name}"> {{occasions[0]?.name || ' soon'}} </p>
+                            <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[0]?.name}"> {{occasions[0]?.name || ('HOME.SOON'|translate)}} </p>
                         </div>
                     </div> 
                 </div>
@@ -17,7 +17,7 @@
                             <div class="occasion " (click)="filterHomePage(occasions[1]?.name_en,occasions[1]?.id)">
                                 <div class="details text-center">
                                     <img [src]="occasions[1]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!occasions[1]?.imagePath}">
-                                    <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[1]?.name}"> {{occasions[1]?.name  || ' soon'}} </p>
+                                    <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[1]?.name}"> {{occasions[1]?.name  || ('HOME.SOON'|translate)}} </p>
                                 </div>
                             </div> 
                         </div>
@@ -25,7 +25,7 @@
                             <div class="occasion " (click)="filterHomePage(occasions[2]?.name_en,occasions[2]?.id)">
                                 <div class="details text-center">
                                     <img [src]="occasions[2]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!occasions[2]?.imagePath}">
-                                    <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[2]?.name}"> {{occasions[2]?.name || ' soon'}}  </p>
+                                    <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[2]?.name}"> {{occasions[2]?.name || ('HOME.SOON'|translate)}}  </p>
                                 </div>
                             </div> 
                         </div>
@@ -36,7 +36,7 @@
                     <div class="occasion " (click)="filterHomePage(occasions[3]?.name_en,occasions[3]?.id)">
                         <div class="text-center details">
                             <img [src]="occasions[3]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!occasions[3]?.imagePath}">
-                            <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[3]?.name}">{{occasions[3]?.name || ' soon'}}  </p>
+                            <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[3]?.name}">{{occasions[3]?.name || ('HOME.SOON'|translate)}}  </p>
                         </div>
                     </div>
                 </div>
@@ -45,7 +45,7 @@
                     <div class="occasion " (click)="filterHomePage(occasions[4]?.name_en,occasions[4]?.id)">
                         <div class="text-center details">
                             <img [src]="occasions[4]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!occasions[4]?.imagePath}">
-                            <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[4]?.name}">{{occasions[4]?.name || ' soon'}}  </p>
+                            <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[4]?.name}">{{occasions[4]?.name || ('HOME.SOON'|translate)}}  </p>
                         </div>
                     </div>
                 </div>
@@ -60,7 +60,7 @@
                             <div class="occasion " (click)="filterHomePage(occasions[5]?.name_en,occasions[5]?.id)">
                                 <div class="text-center details">
                                     <img [src]="occasions[5]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!occasions[5]?.imagePath}">
-                                    <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[5]?.name}"> {{occasions[5]?.name  || ' soon'}}  </p>
+                                    <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[5]?.name}"> {{occasions[5]?.name  || ('HOME.SOON'|translate)}}  </p>
                                 </div>
                             </div>
                         </div>
@@ -70,7 +70,7 @@
                                     <div class="occasion h-100 " (click)="filterHomePage(occasions[6]?.name_en,occasions[6]?.id)">
                                         <div class="text-center details">
                                             <img [src]="occasions[6]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!occasions[6]?.imagePath}">
-                                            <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[6]?.name}">{{occasions[6]?.name || ' soon'}}  </p>
+                                            <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[6]?.name}">{{occasions[6]?.name || ('HOME.SOON'|translate)}}  </p>
                                         </div>
                                     </div>
                                 </div>
@@ -80,7 +80,7 @@
                                             <div class="occasion  mb-4" (click)="filterHomePage(occasions[7]?.name_en,occasions[7]?.id)">
                                                 <div class="text-center details">
                                                     <img [src]="occasions[7]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!occasions[7]?.imagePath}">
-                                                    <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[7]?.name}"> {{occasions[7]?.name  || ' soon'}} </p>
+                                                    <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[7]?.name}"> {{occasions[7]?.name  || ('HOME.SOON'|translate)}} </p>
                                                 </div>
                                             </div>
                                         </div>
@@ -88,7 +88,7 @@
                                             <div class="occasion " (click)="filterHomePage(occasions[8]?.name_en,occasions[8]?.id)">
                                                 <div class="text-center details">
                                                     <img [src]="occasions[8]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!occasions[8]?.imagePath}">
-                                                    <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[8]?.name}"> {{occasions[8]?.name || ' soon'}}</p>
+                                                    <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[8]?.name}"> {{occasions[8]?.name || ('HOME.SOON'|translate)}}</p>
                                                 </div>
                                             </div>
                                         </div>
@@ -106,7 +106,7 @@
                             <div class="occasion  mb-4" (click)="filterHomePage(occasions[9]?.name_en,occasions[9]?.id)">
                                 <div class="text-center details">
                                     <img [src]="occasions[9]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!occasions[9]?.imagePath}">
-                                    <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[9]?.name}"> {{occasions[9]?.name  || ' soon'}} </p>
+                                    <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[9]?.name}"> {{occasions[9]?.name  || ('HOME.SOON'|translate)}} </p>
                                 </div>
                             </div>
                         </div>
@@ -114,7 +114,7 @@
                             <div class="occasion " (click)="filterHomePage(occasions[10]?.name_en,occasions[10]?.id)">
                                 <div class="text-center details">
                                     <img [src]="occasions[10]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!occasions[10]?.imagePath}">
-                                    <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[10]?.name}"> {{occasions[10]?.name  || ' soon'}} </p>
+                                    <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[10]?.name}"> {{occasions[10]?.name  || ('HOME.SOON'|translate)}} </p>
                                 </div>
                             </div>
                         </div>
@@ -122,7 +122,7 @@
                             <div class="occasion  h-100" (click)="filterHomePage(occasions[11]?.name_en,occasions[11]?.id)">
                                 <div class="text-center details">
                                     <img [src]="occasions[11]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!occasions[11]?.imagePath}">
-                                    <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[11]?.name}"> {{occasions[11]?.name || ' soon'}} </p>
+                                    <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[11]?.name}"> {{occasions[11]?.name || ('HOME.SOON'|translate)}} </p>
                                 </div>
                             </div>
                         </div>
@@ -133,7 +133,7 @@
                                     <div class="occasion mb-4" (click)="filterHomePage(occasions[12]?.name_en,occasions[12]?.id)">
                                         <div class="text-center details">
                                             <img [src]="occasions[12]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!occasions[12]?.imagePath}">
-                                            <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[12]?.name}"> {{occasions[12]?.name || ' soon'}} </p>
+                                            <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[12]?.name}"> {{occasions[12]?.name || ('HOME.SOON'|translate)}} </p>
                                         </div>
                                     </div>
                                 </div>
@@ -141,7 +141,7 @@
                                     <div class="occasion" (click)="filterHomePage(occasions[13]?.name_en,occasions[13]?.id)"> 
                                         <div class="text-center details">
                                             <img [src]="occasions[13]?.imagePath" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!occasions[13]?.imagePath}">
-                                            <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[13]?.name}"> {{occasions[13]?.name  || ' soon'}} </p>
+                                            <p class="text-center mb-0 mt-2" [ngClass]="{'empty':!occasions[13]?.name}"> {{occasions[13]?.name  || ('HOME.SOON'|translate)}} </p>
                                         </div> 
                                     </div>
                                 </div>

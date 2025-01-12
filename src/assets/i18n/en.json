@@ -156,7 +156,9 @@
 
       "NO_STORES":"No Stores Yet",
       "NO_PRODUCTS":"No Products Yet",
-      "NO_SERVICES":"No Services Yet"
+      "NO_SERVICES":"No Services Yet",
+      "SOON":"soon",
+      "SEARCH_LOCATION":"Search for a location..."
     },
     
     "PROFILE": {
@@ -246,7 +248,8 @@
       "RECIEVER_ORDER":"Receiver Order",
       "SELECT_LOCATION":"Select Location on map",
       "SECRET_IDENTITY":"Keep my identity secret",
-      "SECRET_IDENTITY_DETAILS":"By checking this box, we will not share any of your personal details with the recipient even if they call to ask."
+      "SECRET_IDENTITY_DETAILS":"By checking this box, we will not share any of your personal details with the recipient even if they call to ask.",
+      "AVAILABLE_QUANITY":"The available quantity in store is"
     },
 
     "WHISHLIST" : {
@@ -258,9 +261,11 @@
      "ADD_PRODUCT":"When you add any product to your Wishlist, it will appear here",
      "ADD_SERVICE":"When you add any service to your Wishlist, it will appear here" 
     },
+
     "NOTIFICATIONS":{
       "TITLE":"Notifications"
     },
+
     "PRODUCT_DETAILS" : {
       "DETAILS":"Details",
       "HINT":"All prices include VAT",

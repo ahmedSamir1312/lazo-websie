@@ -243,7 +243,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
      }
 
      if((item_quantity>Number(stock_quantity)) && type=='product') {
-      this.toastr.error(`The available quantity in store is ${stock_quantity}`,'Error')
+      this.toastr.error(`${this.translate.instant('CART.AVAILABLE_QUANITY')} ${stock_quantity}`,'Error')
     }
     else {
       this.subtotal_price=0;
@@ -266,14 +266,13 @@ export class RefactorCheckoutCartComponent implements OnInit {
         }
        })
     }
-   
   }
  
  
   goNextStep(){
 
    if(!this.isEmptyObject(this.gift_item) && (this.refactor_type=='unready_made') ){
-    this.toastr.error(this.translate.instant("REQUIRED_GIFT"),'Error')
+    this.toastr.error(this.translate.instant("CART.REQUIRED_GIFT"),'Error')
    }
    else {
      if(this.code && this.submitted && !this.codeError) {

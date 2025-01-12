@@ -51,7 +51,7 @@ export class HardCheckoutFormComponent implements OnInit {
     })
     
     this.refactor_service.getFormValidation().subscribe((res:any)=>{
-      console.log("dasasdsd form hard",res)
+    
       if(res==false) {
         this.submitted=true;
       } 
@@ -90,13 +90,17 @@ export class HardCheckoutFormComponent implements OnInit {
 
   
   openMapModel() {
-    this.modalRef = this.modalService.show(MapComponent, {class:'modal-lg modal-dialog-centered'}); //,backdrop:'static' ,keyboard:false
+    const initialState :any= {
+      data:{location:this.form.value.receiver_address, latlong:this.form.value.lat_lng}
+    };
+    this.modalRef = this.modalService.show(MapComponent, {initialState,class:'modal-lg modal-dialog-centered'}); //,backdrop:'static' ,keyboard:false
     this.modalRef.content.event.subscribe((address:any) => {
+      
       this.form.patchValue({
         receiver_address:address?.location,
         lat_lng:address?.lat+','+address?.long
       })
-      console.log("FORM",this.form.value.receiver_address,this.form.value.lat_lng)
+     
     });
   }
  
@@ -121,7 +125,7 @@ export class HardCheckoutFormComponent implements OnInit {
   }
 
   changeRecipientStatus(event:any) {
-    //console.log("event",  this.form.value?.hard_cart?.order_type)
+    
     if(((this.form.value?.order_type == 'receiver_order') && (this.showMap == false))) {  
       this.f['receiver_address'].setValidators([Validators.required]);
       this.f['receiver_address'].updateValueAndValidity();

@@ -7,11 +7,12 @@ import { PublicService } from '../../../services/public.service';
 import { FilterService } from '../../../services/filter.service';
 import { TopService } from '../../../services/top.service';
 import { CommonModule } from '@angular/common';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-occasions',
   standalone: true,
-  imports: [HttpClientModule  ,RouterModule ,CommonModule],
+  imports: [HttpClientModule  ,RouterModule ,CommonModule ,TranslateModule],
   templateUrl: './occasions.component.html',
   styleUrl: './occasions.component.scss'
 })

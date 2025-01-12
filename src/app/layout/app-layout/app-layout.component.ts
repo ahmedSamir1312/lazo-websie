@@ -13,7 +13,7 @@ import { NewMegaMenuComponent } from '../../shared/new-mega-menu/new-mega-menu.c
 @Component({
   selector: 'app-app-layout',
   standalone: true,
-  imports: [RouterModule, TranslateModule,NavbarComponent ,TopbarFilterComponent ,NewMegaMenuComponent,CartComponent ,MobileNavbarComponent ,CommonModule],
+  imports: [RouterModule, TranslateModule,NavbarComponent ,TopbarFilterComponent,CartComponent ,MobileNavbarComponent ,CommonModule],
   templateUrl: './app-layout.component.html',
   styleUrl: './app-layout.component.scss',
 })

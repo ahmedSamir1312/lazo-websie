@@ -8,10 +8,11 @@ import { FilterService } from '../../../services/filter.service';
 import { TopService } from '../../../services/top.service';
 import { CommonModule } from '@angular/common';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
+import { TranslateModule } from '@ngx-translate/core';
 @Component({
   selector: 'mobile-categorty-occasion',
   standalone: true,
-  imports: [HttpClientModule ,RouterModule ,CarouselModule,CommonModule],
+  imports: [HttpClientModule ,RouterModule ,CarouselModule,CommonModule ,TranslateModule],
   templateUrl: './mobile-categorty-occasion.component.html',
   styleUrl: './mobile-categorty-occasion.component.scss'
 })

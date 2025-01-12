@@ -7,12 +7,13 @@ import { PublicService } from '../../../services/public.service';
 import { FilterService } from '../../../services/filter.service';
 import { TopService } from '../../../services/top.service';
 import { CommonModule } from '@angular/common';
+import { TranslateModule } from '@ngx-translate/core';
  
 @Component({
   selector: 'app-category',
   standalone: true,
-  imports: [HttpClientModule ,RouterModule ,CommonModule],
-  templateUrl: './category.component.html',
+  imports: [HttpClientModule ,RouterModule ,CommonModule,TranslateModule],
+  templateUrl: './category.component.html', 
   styleUrl: './category.component.scss',
  
 })

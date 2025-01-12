@@ -1,10 +1,30 @@
 
 <section>
-  @if(apiLoaded){  
-  <google-map [options]="options" (mapClick)="addMarker($event)" >
-    @for( marker of markerPositions ; track marker) { 
-      <map-marker [position]="marker" [options]="markerOptions"></map-marker>
-    }
-  </google-map>
-}
+  <div class="form-group">
+    <input #searchBoxInput class="form-control" type="text" placeholder="{{'HOME.SEARCH_LOCATION'|translate}}" (keyup)="initializeSearchBox()"/>
+  </div>
+   
+  @if(apiLoaded) {  
+    <google-map [options]="options" (mapClick)="addMarker($event)" #googleMap>
+      @for( marker of markerPositions ; track marker) { 
+        <map-marker [position]="marker" [options]="markerOptions"></map-marker>
+      }
+    </google-map>
+  }
+  <div class="container-fluid">  
+    <div class="row">
+      <div class="col-12 form-group my-3 p-2">
+        <input class="form-control" type="text" [value]="address" placeholder="{{'HOME.SEARCH_LOCATION'|translate}}" readonly/>  
+      </div>
+
+      <div class="col-6 p-3">
+        <button class="w-100 btn btn-dark" (click)="locateUser()">Locate Me</button>  
+      </div>
+
+      <div class="col-6 p-3 mb-2">
+        <button class="w-100 btn btn-outline-dark" (click)="modalService.hide()"> Set Location </button>  
+      </div>
+
+    </div>
+  </div>
 </section>

@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
  
 import { ActivatedRoute, Router, RouterModule  } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
  
 import { ToastrService } from 'ngx-toastr';
 import { CartService } from '../../../services/cart.service';
@@ -31,7 +31,7 @@ export class CartComponent implements OnInit {
   public route_id:any;
   public cart_type:any; 
  
-  constructor(private cart:CartService , private router:Router ,private route :ActivatedRoute, private service:OrdersService , private toastr:ToastrService){
+  constructor(private cart:CartService , private router:Router ,private route :ActivatedRoute, private translate:TranslateService,private service:OrdersService , private toastr:ToastrService){
     console.log("Finish orders")
     const urlTree = this.router.parseUrl(this.router.url);
     const segmentGroup = urlTree.root.children['primary'];  
@@ -180,7 +180,7 @@ export class CartComponent implements OnInit {
     //console.log(this.quantity ,stock_quantity)
     // timer(300).subscribe(()=>{
       if((this.quantity>Number(stock_quantity)) && type=='product') {
-        this.toastr.error(`The available quantity in store is ${stock_quantity}`,'Error')
+        this.toastr.error(`${this.translate.instant('CART.AVAILABLE_QUANITY')} ${stock_quantity}`,'Error')
       }
       else {
         this.subtotal_price=0;

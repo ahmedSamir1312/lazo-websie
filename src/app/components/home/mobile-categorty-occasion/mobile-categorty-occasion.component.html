@@ -5,7 +5,7 @@
         <ng-template carouselSlide>
             <div class="mobile_item p-2" (click)="filterCategoryHomePage(category?.name, category?.id)">
                 <img [src]="category?.imagePath" height="60px" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!category?.imagePath}">
-                <p class="mt-2 mb-0 text-center" [ngClass]="{'text-muted':!category?.name}"> {{category?.name}}</p> 
+                <p class="mt-2 mb-0 text-center" [ngClass]="{'text-muted':!category?.name}"> {{category?.name || ('HOME.SOON'|translate)}}</p> 
             </div>  
         </ng-template> 
     } 
@@ -17,7 +17,7 @@
             <ng-template carouselSlide>
                 <div class="mobile_item p-2" (click)="filterOccaionHomePage(occasion?.name, occasion?.id)">
                     <img [src]="occasion?.imagePath" height="60px" onerror="this.src='assets/logo.svg'" [ngClass]="{'empty':!occasion?.imagePath}">
-                    <p class="mt-2 mb-0 text-center" [ngClass]="{'text-muted':!occasion?.name}"> {{occasion?.name}}</p>  
+                    <p class="mt-2 mb-0 text-center" [ngClass]="{'text-muted':!occasion?.name}"> {{occasion?.name || ('HOME.SOON'|translate)}}</p>  
                 </div>  
             </ng-template> 
         } 
