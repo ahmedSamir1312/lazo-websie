@@ -61,8 +61,8 @@
 
               <ng-container *ngSwitchCase="false">
                 <ng-container [ngSwitch]="addedToCart">
-                   <ng-container *ngSwitchCase="0">
-                      <button class="btn btn-danger w-100" (click)="prepareCartItem() ; addedToCart=1" [disabled]="type=='product'&&product_amout==0"> {{( (type=='product'&&product_amout==0) ? ('BUTTONS.OUT_STOCK') : ('BUTTONS.ADD_TO_CART') ) |translate}} </button>
+                   <ng-container *ngSwitchCase="0"><!-- ; addedToCart=1-->
+                      <button class="btn btn-danger w-100" (click)="prepareCartItem() " [disabled]="type=='product'&&product_amout==0"> {{( (type=='product'&&product_amout==0) ? ('BUTTONS.OUT_STOCK') : ('BUTTONS.ADD_TO_CART') ) |translate}} </button>
                     </ng-container>
                     <ng-container *ngSwitchCase="1"> 
                       <button class="btn btn-danger w-100"> {{'BUTTONS.ADDED'|translate}} </button>

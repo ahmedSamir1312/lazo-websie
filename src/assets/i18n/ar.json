@@ -105,7 +105,11 @@
       "NO": "لا",
       "LOCATE_ME": "حدد موقعي",
       "SET_LOCATION": "تحديد الموقع",
-      "SUBMIT": "إرسال"
+      "SUBMIT": "إرسال",
+
+      "READY_MADE":"Ready made gifts",
+      "VARIOUS_MADE":"Various gifts"
+
     },
   
     "MAP": {

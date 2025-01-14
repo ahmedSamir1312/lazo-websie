@@ -74,9 +74,12 @@ export class ProductDetailsComponent implements OnInit {
     },
   } 
  }
-  
+ quantityParam:any;
   constructor(private route:ActivatedRoute  ,private public_service:PublicService,private service:DetailsService , private cart:CartService, private router:Router , private filter_service:FilterService,  private urlService:UrlService,private viewPortScroller:ViewportScroller  ){ 
-   
+    this.route.queryParams.subscribe(params => {
+      this.quantityParam = params['quantity']; // Replace 'myParam' with your parameter name
+      console.log('Query param:', this.quantityParam);
+    });
     this.router.events.pipe(filter((event:any) => event instanceof NavigationEnd)).subscribe((event:NavigationEnd) => {
       this.previousUrl = this.currentUrl;
       this.currentUrl = event.url;
@@ -87,6 +90,7 @@ export class ProductDetailsComponent implements OnInit {
       case 'product' : {
         this.service.productDetails(this.id).subscribe((res:any)=>{
           this.details= res?.data  ;
+          this.details.in_cart= this.quantityParam ?true:false;
           this.cart.setRefreshSelectedList({list:{} , in_cart:this.details?.in_cart , id:this.details?.id}) // to confirm empty lists 
         //  console.log("details",res?.data)
           if(this.details?.categories) {  
@@ -101,6 +105,7 @@ export class ProductDetailsComponent implements OnInit {
       case 'service' : {
         this.service.serviceDetails(this.id).subscribe((res:any)=>{
           this.details= res?.data  ;
+          this.details.in_cart= this.quantityParam ?true:false;
           this.cart.setRefreshSelectedList({list:{} , in_cart:this.details?.in_cart , id:this.details?.id}) // to confirm empty lists 
          // console.log("details",res?.data)
           if(this.details?.categories) {  

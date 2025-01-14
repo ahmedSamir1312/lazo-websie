@@ -23,6 +23,15 @@
        }
       </div> 
       
+     @if( (filterType=='best_products') || (filterType=='products') || (filterType=='search_results' && tabValue=='products')){ 
+      <div class="tabs col-12 mb-5"> 
+        <mat-tab-group (selectedTabChange)="resetShowItem($event)" [(selectedIndex)]="matTabGroup">  
+          <mat-tab label="{{'BUTTONS.READY_MADE'|translate}}"></mat-tab>
+          <mat-tab label="{{'BUTTONS.VARIOUS_MADE'|translate}}"></mat-tab>
+        </mat-tab-group>
+      </div>
+    }
+     
       <div class="col-lg-3 col-md-4 col-12" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">  
          <app-side-filter></app-side-filter>  
       </div>

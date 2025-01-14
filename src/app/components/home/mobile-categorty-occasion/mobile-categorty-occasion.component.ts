@@ -22,7 +22,7 @@ export class MobileCategortyOccasionComponent implements OnInit {
   searchText:any;
   @Input('type') type:any ;
   ProductOptions: OwlOptions = {
-    rtl:false,
+    // rtl:false,
     loop: true,
     rewind: true,
     center:false,

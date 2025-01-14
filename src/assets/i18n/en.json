@@ -108,7 +108,10 @@
       "NO":"No",
       "LOCATE_ME":"Locate Me",
       "SET_LOCATION":"Set Location",
-      "SUBMIT":"Submit"
+      "SUBMIT":"Submit",
+
+      "READY_MADE":"Ready made gifts",
+      "VARIOUS_MADE":"Various gifts"
     },
      
     "MAP":{

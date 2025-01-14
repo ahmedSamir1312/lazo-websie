@@ -13,18 +13,24 @@ import { FormsModule } from '@angular/forms';
 import { EmptyProductComponent } from '../../../shared/empty-product/empty-product.component';
  // import { InfiniteScrollModule } from 'ngx-infinite-scroll';
  import Aos from 'aos';
+import { TranslateModule } from '@ngx-translate/core';
  
 
 @Component({
   selector: 'app-filter-page',
   standalone: true, 
-  imports: [CommonModule , RouterModule ,FormsModule ,SideFilterComponent ,ProductComponent , MatPaginatorModule  ,EmptyProductComponent,MatTabsModule , ToastrModule],   //InfiniteScrollModule
+  imports: [CommonModule , RouterModule ,FormsModule ,TranslateModule,SideFilterComponent ,ProductComponent , MatPaginatorModule  ,EmptyProductComponent,MatTabsModule , ToastrModule],   //InfiniteScrollModule
   templateUrl: './filter-page.component.html',
   styleUrl: './filter-page.component.scss',
   encapsulation: ViewEncapsulation.None
 })
 
 export class FilterPageComponent  implements OnInit {
+
+  statusLabel:any;
+  statusIndex:any =0;
+  matTabGroup!: any;
+
   @ViewChild('paginator') paginator!:MatPaginator;
   @Input() pageIndex:number =1;
   public total:any=16;
@@ -43,6 +49,8 @@ export class FilterPageComponent  implements OnInit {
   managePagination:boolean=true;
   refreshSideBarTitle:boolean=false
   occasionTobBarTitle:boolean=false
+
+  public shipment_type=''
   constructor(private filter_service:FilterService  ,private top_service:TopService , private router:Router ,private route:ActivatedRoute , private toastr: ToastrService ,private viewPortScroller:ViewportScroller){ //, private toastr: ToastrService
     this.viewPortScroller.scrollToPosition([0, 0]);
     this.filter_service.getRefreshTitle().subscribe((data:any)=>{
@@ -68,7 +76,29 @@ export class FilterPageComponent  implements OnInit {
       }
      
     })
- 
+  
+
+    /////////////start tabs////////////////
+    if(sessionStorage.getItem('tab')) {
+      this.matTabGroup=sessionStorage.getItem('tab')?.toString()
+      switch(this.matTabGroup){
+        case '0' : {
+          this.shipment_type='ready_made_gifts' ;
+          break ;
+        }
+        case '1' : {
+          this.shipment_type='various_gifts' ;
+          break ;
+        }
+      }
+    }
+    else {
+      this.matTabGroup=0
+      sessionStorage.setItem('tab','0')
+      this.shipment_type='ready_made_gifts'
+    }
+    /////////////end tabs/////////////////
+
     // this.filter_service.getTabRefresh().subscribe((res:any)=>{  // from main filter change tab in occasion case
     //   if(res) {
     //     this.tabValue=res
@@ -144,9 +174,9 @@ export class FilterPageComponent  implements OnInit {
         }
 
       
-        if(Object.keys(params)[0]!='type'){ 
+        if(Object.keys(params)[0]!='type') { 
 
-          switch(Object.keys(params)[0]){ 
+          switch(Object.keys(params)[0]) { 
 
             case 'category': {
               this.occasionTobBarTitle=false;
@@ -215,7 +245,7 @@ export class FilterPageComponent  implements OnInit {
               this.occasionTobBarTitle=false;
               this.refreshSideBarTitle=false;
               this.tabValue='products';
-              this.scroll_form ={type:'products',from_web:1  ,search_by_name: this.searchInputValue? this.searchInputValue:null}
+              this.scroll_form ={type:'products',from_web:1 ,shipment_type:this.shipment_type ,search_by_name: this.searchInputValue? this.searchInputValue:null}
               this.filterProductService(this.scroll_form)
               break ;
             };
@@ -235,16 +265,30 @@ export class FilterPageComponent  implements OnInit {
     });
 
   } 
- 
-  // ngAfterViewInit() : void {
-    // this.paginator.pageIndex = 1;
-    // this.paginator.firstPage()
-  // }
- 
+  
+  
   ngOnInit(): void {
     Aos.init();  
   } 
- 
+  ///////////// tabs////////////////
+  resetShowItem(event:any) {
+    this.statusLabel =(event.tab.textLabel).toLowerCase() 
+    this.statusIndex =event.index
+    let product_filter_form:any = {type:'products', from_web:1  ,search_by_name: this.searchInputValue? this.searchInputValue:null}
+    sessionStorage.setItem('tab',this.statusIndex)
+    switch(this.statusIndex){
+      case 0 : {
+        product_filter_form.shipment_type='ready_made_gifts' ;
+        break ;
+      }
+      case 1 : {
+        product_filter_form.shipment_type='various_gifts' ;
+        break ;
+      }
+    }
+    this.filterProductService(product_filter_form)
+ }
+
   filterSellers(form:any) {
     this.managePagination =false ;
     this.filterType='seller'

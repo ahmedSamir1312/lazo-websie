@@ -52,10 +52,13 @@ export class VerticalGalleryComponent  implements OnInit{
   cart_data:any;
   public cart_item_id:any;
   public cart_item_quantity:any=0;
+
+ 
  constructor(private route:ActivatedRoute ,private router:Router , private cart:CartService , private toastr:ToastrService ,private service:DetailsService ,public modalService: BsModalService ) {
   this.cart.getRefreshSelectedList().subscribe((res:any)=>{
-    this.cart_status=res?.in_cart
+    // this.cart_status=res?.in_cart
    //this.cart_item_id=res?.cart_item_id
+   console.log("gallery gallery gallery",res)
     if(Object.keys(res?.list).length!=0) {
       this.list_form=res?.list;
     }
@@ -65,6 +68,8 @@ export class VerticalGalleryComponent  implements OnInit{
 
     if(res?.id==this.id) {
       if(res?.quantity) {
+        console.log("done done done ")
+        this.cart_status=true
         this.cart_item_quantity=res?.quantity
       }
        

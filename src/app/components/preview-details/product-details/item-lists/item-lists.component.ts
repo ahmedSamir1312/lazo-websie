@@ -36,10 +36,9 @@ export class ItemListsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-   
     this.detail_lists=this.data?.data ;
     this.item_in_cart=this.data?.in_cart ;
-    // console.log("SSASADSAD",this.item_in_cart)
+    console.log("item item item ",this.data)
     if( this.detail_lists && this.detail_lists.length != 0 ) {    
       for(let i=0 ; i<this.detail_lists.length ; i++) {
         this.addList();
@@ -59,7 +58,8 @@ export class ItemListsComponent implements OnInit {
 
    //empty list   
     this.cart.getRefreshSelectedList().subscribe((res:any)=>{  
-      this.item_in_cart=res?.in_cart;
+      // this.item_in_cart=res?.in_cart;
+      console.log("item-lists item-lists item-lists ",this.data)
       if(Object.keys(res?.list).length==0) {
         // this.data.in_cart=false ;
         this.form.reset()
@@ -185,7 +185,7 @@ export class ItemListsComponent implements OnInit {
         let lists = this.storedLists.map((x:any) =>  x.list ); //get list ids
         let simpleArray:any = lists.filter((element:any, i:any) => i === lists.indexOf(element)); // remove redundant from list ids
         this.selected_list_ids = simpleArray.join(','); // send to api 
-
+        this.item_in_cart=false ;
        // console.log("SSASADSAD",this.item_in_cart)
         switch(this.type) {
           case 'product': {

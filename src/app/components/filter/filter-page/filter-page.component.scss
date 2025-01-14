@@ -30,3 +30,13 @@
     bottom:36px; 
     left:5px;
   }
+
+  ::ng-deep {
+    .mat-mdc-tab.mdc-tab {
+      max-width: 150px !important; 
+    }
+
+    .mat-ripple {
+      visibility: visible !important;  
+    }
+  }

@@ -7,7 +7,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { CartService } from '../../../services/cart.service';
 import { OrdersService } from '../../../services/orders.service';
- 
+import { Location } from '@angular/common';
 @Component({
   selector: 'cart',
   standalone: true,
@@ -31,7 +31,7 @@ export class CartComponent implements OnInit {
   public route_id:any;
   public cart_type:any; 
  
-  constructor(private cart:CartService , private router:Router ,private route :ActivatedRoute, private translate:TranslateService,private service:OrdersService , private toastr:ToastrService){
+  constructor(private cart:CartService ,private location: Location, private router:Router ,private route :ActivatedRoute, private translate:TranslateService,private service:OrdersService , private toastr:ToastrService){
     console.log("Finish orders")
     const urlTree = this.router.parseUrl(this.router.url);
     const segmentGroup = urlTree.root.children['primary'];  
@@ -144,9 +144,13 @@ export class CartComponent implements OnInit {
     
   }
 
-  editItem(item_id:any ,quantity:any,type:any) {
+  editItem(item:any ,quantity:any,type:any) {
     this.quantity=quantity
-    this.router.navigate([`/${type}`,item_id], {queryParams: { 'quantity': this.quantity} }).then(()=>{
+    this.router.navigate([`/${type}`,item?.id], {queryParams: { 'quantity': this.quantity} }).then(()=>{
+    //   const client = item.lists.filter((res:any)=>{
+
+    //   })
+    //  this.cart.setRefreshSelectedList({list:item.lists , in_cart:true , id:item}) 
       document.body.style.overflowY = 'auto';
     }).then(()=>{
       this.cartMenuToggle(false)
@@ -218,11 +222,32 @@ export class CartComponent implements OnInit {
       this.getCartItems(); 
       if((res?.items_count==0)) {
        sessionStorage.removeItem('promo_code')
+       this.removeQueryParam('quantity')
       }
-      this.cart.setRefreshSelectedList({list:{} , in_cart:false  , id:id , quantity:0})
+    
+      this.cart.setRefreshSelectedList({list:{} , id:id , quantity:0}) // in_cart:false  ,
     },(err:any)=>{
 
     })
+  }
+
+
+  removeQueryParam(paramKey: string) {
+    const currentUrl = this.location.path(); // Get the current URL with query params
+    const urlParts = currentUrl.split('?');
+
+    if (urlParts.length > 1) {
+      const baseUrl = urlParts[0];
+      const queryParams = new URLSearchParams(urlParts[1]);
+
+      queryParams.delete(paramKey); // Remove the specific query param
+
+      const newUrl = queryParams.toString() 
+        ? `${baseUrl}?${queryParams.toString()}`
+        : baseUrl;
+
+      this.location.replaceState(newUrl); // Update the URL without navigating
+    }
   }
 
 }
