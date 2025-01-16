@@ -12,6 +12,12 @@ export class CartService {
     public getRefreshSelectedList(): Observable<any> { return this.itemListRefresh.asObservable()}  //recieve
     public setRefreshSelectedList(value: any):void { this.itemListRefresh.next(value)} //send
 
+
+    private editedListRefresh:BehaviorSubject<any> = new BehaviorSubject<any>([]);
+    public getRefreshEditedList(): Observable<any> { return this.editedListRefresh.asObservable()}  //recieve
+    public setRefreshEditedList(value: any):void { this.editedListRefresh.next(value)} //send
+
+
     private giftsRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
     public getRefreshGift(): Observable<any> { return this.giftsRefresh.asObservable()}  //recieve
     public setRefreshGift(value: any):void { this.giftsRefresh.next(value)} //send

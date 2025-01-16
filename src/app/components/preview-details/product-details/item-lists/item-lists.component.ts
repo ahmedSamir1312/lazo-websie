@@ -34,10 +34,10 @@ export class ItemListsComponent implements OnInit {
       lists: new FormArray([]) 
     })
   }
-
+  observable_lists:any=[]
   ngOnInit(): void {
-    this.detail_lists=this.data?.data ;
-    this.item_in_cart=this.data?.in_cart ;
+     this.detail_lists=this.data?.data ;
+    // this.item_in_cart=this.data?.in_cart ;
     console.log("item item item ",this.data)
     if( this.detail_lists && this.detail_lists.length != 0 ) {    
       for(let i=0 ; i<this.detail_lists.length ; i++) {
@@ -58,26 +58,50 @@ export class ItemListsComponent implements OnInit {
 
    //empty list   
     this.cart.getRefreshSelectedList().subscribe((res:any)=>{  
-      // this.item_in_cart=res?.in_cart;
-      console.log("item-lists item-lists item-lists ",this.data)
+      this.item_in_cart=res?.in_cart;
+      // this.observable_lists=res   ;
+      //  console.log("REssss",res)
+      // if(res.case=='edit') {
+      //   this.detail_lists=res?.list ;
+      //   this.detail_lists[0].case='edit';
+      //   console.log("observable_lists observable_lists",this.detail_lists)
+      // }
+      
       if(Object.keys(res?.list).length==0) {
         // this.data.in_cart=false ;
         this.form.reset()
       }
     })
+
+    this.cart.getRefreshEditedList().subscribe((res:any)=>{
+       this.observable_lists=res
+       if(res.length!=0) {
+
+       }
+       else {
+        const localList:any=JSON.parse(sessionStorage.getItem('list')||'{}')
+         if(Object.keys(localList).length!=0) {
+          this.observable_lists=localList
+         }
+       }
+    })
+
+    
   }
   
 
   ngAfterViewInit(){
+  
+    console.log("abbas" , this.detail_lists)
     timer(500).subscribe((res:any)=>{
       if(this.item_in_cart==true){
         if( this.detail_lists && this.detail_lists.length != 0 ) {    
           for(let i=0 ; i<this.detail_lists.length ; i++) {
             if(this.detail_lists[i]?.is_multi_selectable=='1') { 
-              if(this.detail_lists[i]?.client_selected_items_in_cart?.length!=0 && this.detail_lists[i]?.items?.length!=0) {
+              if(this.observable_lists[i]?.client_selected_items_in_cart?.length!=0 && this.detail_lists[i]?.items?.length!=0) {
               for (let t = 0; t < this.detail_lists[i]?.items?.length; t++) {
-                for (let j = 0; j < this.detail_lists[i]?.client_selected_items_in_cart?.length; j++) {
-                  if ( this.detail_lists[i]?.items[t]?.id == this.detail_lists[i]?.client_selected_items_in_cart[j]?.id) {
+                for (let j = 0; j < this.observable_lists[i]?.client_selected_items_in_cart?.length; j++) {
+                  if ( this.detail_lists[i]?.items[t]?.id == this.observable_lists[i]?.client_selected_items_in_cart[j]?.id) {
                     this.f['lists']['controls'][i]['controls']['items']['controls'][t].value=true 
                     this.form.value.lists[i].items[t]=true;
                     } 
@@ -86,10 +110,10 @@ export class ItemListsComponent implements OnInit {
               }
             }
             else { 
-              if(this.detail_lists[i]?.client_selected_items_in_cart?.length!=0 && this.detail_lists[i]?.items?.length!=0) {
+              if(this.observable_lists[i]?.client_selected_items_in_cart?.length!=0 && this.detail_lists[i]?.items?.length!=0) {
                 for (let t = 0; t < this.detail_lists[i]?.items?.length; t++) {
-                  for (let j = 0; j < this.detail_lists[i]?.client_selected_items_in_cart?.length; j++) {
-                    if ( this.detail_lists[i]?.items[t]?.id == this.detail_lists[i]?.client_selected_items_in_cart[j]?.id) {
+                  for (let j = 0; j < this.observable_lists[i]?.client_selected_items_in_cart?.length; j++) {
+                    if ( this.detail_lists[i]?.items[t]?.id == this.observable_lists[i]?.client_selected_items_in_cart[j]?.id) {
                       this.f['lists']['controls'][i]['controls']['radios']['controls'][t].value=true;
                       this.form.value.lists[i].radios[t]=true;
                     }

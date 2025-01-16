@@ -29,7 +29,7 @@ import { PublicService } from '../../../../services/public.service';
   encapsulation: ViewEncapsulation.None
 })
 export class ProductDetailsComponent implements OnInit {
- public details:any;
+ public details!:any ;
  public feedBack:any ;
  public id:any= this.route.snapshot.params['id']
  public type:any= this.route.snapshot.params['type']
@@ -38,6 +38,8 @@ export class ProductDetailsComponent implements OnInit {
  public previousUrl:any;
  public currentUrl:any
  public lang:any='en';
+
+ selected_data:any=null
  ProductOptions: OwlOptions = {
   rtl:false,
   loop: false,
@@ -79,6 +81,8 @@ export class ProductDetailsComponent implements OnInit {
     this.route.queryParams.subscribe(params => {
       this.quantityParam = params['quantity']; // Replace 'myParam' with your parameter name
       console.log('Query param:', this.quantityParam);
+
+      
     });
     this.router.events.pipe(filter((event:any) => event instanceof NavigationEnd)).subscribe((event:NavigationEnd) => {
       this.previousUrl = this.currentUrl;
@@ -138,6 +142,22 @@ export class ProductDetailsComponent implements OnInit {
       this.ProductOptions.rtl = (this.lang=='en') ? false : true  ;
       }
    })
+
+  //  this.cart.getRefreshEditedList().subscribe((res:any)=>{ 
+  //   if(res.length!=0){
+  //     this.selected_data=res
+  //   }else {
+  //     this.selected_data=[]
+  //   }
+    
+    // console.log("ddddddddd", this.selected_data)
+
+    // if(this.quantityParam) {
+    //  this.selected_data=res.list
+    // }else {
+    //   this.selected_data=[]
+    // }
+  //  }) 
   }
  
   isEmptyObject(obj:any) {

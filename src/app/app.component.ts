@@ -23,9 +23,10 @@ export class AppComponent implements OnInit {
   data:any=[];
   title = 'lazo-website';
   lang='en';
-
-  constructor(private service:PublicService ,private translate: TranslateService) { 
+ 
+  constructor(private service:PublicService ,private translate: TranslateService  ) { 
     //  this.HomeData();
+    
      this.service.getLanguage().subscribe((lang:any)=>{
      
       if(lang) {

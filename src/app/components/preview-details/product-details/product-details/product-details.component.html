@@ -201,8 +201,8 @@
           <div class="col-12"> 
          
           @if(isEmptyObject(details)) { 
-           
-            <item-lists [data]="{data:details?.lists , in_cart:details?.in_cart , item_id:details?.id  }"></item-lists>   
+            <!-- ,selected :selected_data-->
+            <item-lists [data]="{data:details?.lists  , in_cart:details?.in_cart , item_id:details?.id}"></item-lists>   
           }  
           </div>
          

@@ -68,7 +68,7 @@ export class VerticalGalleryComponent  implements OnInit{
 
     if(res?.id==this.id) {
       if(res?.quantity) {
-        console.log("done done done ")
+        //console.log("done done done ")
         this.cart_status=true
         this.cart_item_quantity=res?.quantity
       }

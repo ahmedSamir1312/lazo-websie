@@ -30,16 +30,18 @@ export class CartComponent implements OnInit {
   public quantity:number=0
   public route_id:any;
   public cart_type:any; 
- 
+  public list:any
+
   constructor(private cart:CartService ,private location: Location, private router:Router ,private route :ActivatedRoute, private translate:TranslateService,private service:OrdersService , private toastr:ToastrService){
-    console.log("Finish orders")
+  
     const urlTree = this.router.parseUrl(this.router.url);
     const segmentGroup = urlTree.root.children['primary'];  
     if (segmentGroup) {
       const segments = segmentGroup.segments;
       this.route_id = segments[0]?.path; 
       // console.clear()
-      console.log(" this.route_id", this.route_id)
+      // console.log(" this.route_id", this.route_id)
+      
     }
   
     if(localStorage.getItem('session_id')){
@@ -49,8 +51,13 @@ export class CartComponent implements OnInit {
     if(sessionStorage.getItem('promo_code')){
       this.code=sessionStorage.getItem('promo_code')  
     }
-  }
 
+    // this.cart.getRefreshSelectedList().subscribe((res:any)=>{ 
+    //   this.list=res.list
+    //   console.log("list",this.list)
+    // })
+  }
+  
   ngOnInit(): void {
    this.getCartItems();
  }
@@ -146,12 +153,10 @@ export class CartComponent implements OnInit {
 
   editItem(item:any ,quantity:any,type:any) {
     this.quantity=quantity
-    this.router.navigate([`/${type}`,item?.id], {queryParams: { 'quantity': this.quantity} }).then(()=>{
-    //   const client = item.lists.filter((res:any)=>{
-
-    //   })
-    //  this.cart.setRefreshSelectedList({list:item.lists , in_cart:true , id:item}) 
-      document.body.style.overflowY = 'auto';
+    this.router.navigate([`/${type}`,item?.id], {queryParams: { 'quantity': this.quantity , case:'edit'+(10*Math.random()).toFixed() } }).then(()=>{
+    sessionStorage.setItem('list',JSON.stringify(item.lists))
+    this.cart.setRefreshEditedList( item.lists ) 
+    document.body.style.overflowY = 'auto';
     }).then(()=>{
       this.cartMenuToggle(false)
     }) 
@@ -180,6 +185,7 @@ export class CartComponent implements OnInit {
       quantity:item_quantity,
       //session_id:this.session_id||null
      }
+     console.log("formformformform",form)
     this.quantity=item_quantity;
     //console.log(this.quantity ,stock_quantity)
     // timer(300).subscribe(()=>{
@@ -207,7 +213,7 @@ export class CartComponent implements OnInit {
             this.total_price=this.subtotal_price + this.shipping_fee -this.discount ;
             this.cartMenuToggle(true) // to prevent closing cart in case of update quantity in url.
     
-            this.cart.setRefreshSelectedList({list:lists , in_cart:true  , id:id , quantity:this.quantity})
+             this.cart.setRefreshSelectedList({list:lists , in_cart:true  , id:id , quantity:this.quantity}) // to change details button from add to cart to save change in case of change cart item quantity
             
             });
           }
@@ -223,6 +229,7 @@ export class CartComponent implements OnInit {
       if((res?.items_count==0)) {
        sessionStorage.removeItem('promo_code')
        this.removeQueryParam('quantity')
+       this.removeQueryParam('case')
       }
     
       this.cart.setRefreshSelectedList({list:{} , id:id , quantity:0}) // in_cart:false  ,
