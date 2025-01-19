@@ -31,7 +31,7 @@ export class CartComponent implements OnInit {
   public route_id:any;
   public cart_type:any; 
   public list:any
-
+ public item_id:any;
   constructor(private cart:CartService ,private location: Location, private router:Router ,private route :ActivatedRoute, private translate:TranslateService,private service:OrdersService , private toastr:ToastrService){
   
     const urlTree = this.router.parseUrl(this.router.url);
@@ -39,6 +39,7 @@ export class CartComponent implements OnInit {
     if (segmentGroup) {
       const segments = segmentGroup.segments;
       this.route_id = segments[0]?.path; 
+      this.item_id = segments[1]?.path; 
       // console.clear()
       // console.log(" this.route_id", this.route_id)
       
@@ -151,14 +152,16 @@ export class CartComponent implements OnInit {
     
   }
 
-  editItem(item:any ,quantity:any,type:any) {
+  editItem(item:any ,quantity:any,type:any,cart_item_id:any) {
     this.quantity=quantity
-    this.router.navigate([`/${type}`,item?.id], {queryParams: { 'quantity': this.quantity , case:'edit'+(10*Math.random()).toFixed() } }).then(()=>{
+    this.router.navigate([`/${type}`,item?.id], {queryParams: { 'quantity': this.quantity , cart_item_id:cart_item_id  } }).then(()=>{ //case:'edit'+(10*Math.random()).toFixed()
     sessionStorage.setItem('list',JSON.stringify(item.lists))
     this.cart.setRefreshEditedList( item.lists ) 
     document.body.style.overflowY = 'auto';
+     
     }).then(()=>{
       this.cartMenuToggle(false)
+      this.cart.setRefreshSelectedList({list:item.lists ,in_cart:true , cart_item_id:cart_item_id  , quantity:this.quantity})
     }) 
     this.router.routeReuseStrategy.shouldReuseRoute = function () {
       return false;
@@ -166,7 +169,7 @@ export class CartComponent implements OnInit {
   
   }
 
-  updateItem(item_id:any,type:any ,id:any,item_quantity:any,btn_type:any , lists:any,stock_quantity:any) {
+  updateItem(item_id:any,type:any ,id:any,item_quantity:any,btn_type:any ,cart_item_id:any, lists:any,stock_quantity:any) {
     
     // this.subtotal_price=0;
     item_quantity = +item_quantity
@@ -213,7 +216,7 @@ export class CartComponent implements OnInit {
             this.total_price=this.subtotal_price + this.shipping_fee -this.discount ;
             this.cartMenuToggle(true) // to prevent closing cart in case of update quantity in url.
     
-             this.cart.setRefreshSelectedList({list:lists , in_cart:true  , id:id , quantity:this.quantity}) // to change details button from add to cart to save change in case of change cart item quantity
+             this.cart.setRefreshSelectedList({list:lists ,in_cart:true, id:id , cart_item_id:cart_item_id, quantity:this.quantity}) // to change details button from add to cart to save change in case of change cart item quantity
             
             });
           }
@@ -222,17 +225,21 @@ export class CartComponent implements OnInit {
     // })
   }
   
-  deleteItem(cart_item_id:any , id:any){
+  deleteItem(cart_item_id:any , id:any ,type:any){
     this.cart.cartDelete(cart_item_id).subscribe((res:any)=>{
       this.subtotal_price=0
       this.getCartItems(); 
       if((res?.items_count==0)) {
        sessionStorage.removeItem('promo_code')
-       this.removeQueryParam('quantity')
-       this.removeQueryParam('case')
+      
       }
     
-      this.cart.setRefreshSelectedList({list:{} , id:id , quantity:0}) // in_cart:false  ,
+      if(this.item_id==id) {
+        this.removeQueryParam('quantity')
+        this.removeQueryParam('case')
+        this.cart.setRefreshSelectedList({list:{}  , cart_item_id:cart_item_id ,id:id , quantity:0}) // in_cart:false  ,
+      }
+     
     },(err:any)=>{
 
     })

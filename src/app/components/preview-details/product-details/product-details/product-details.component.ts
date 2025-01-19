@@ -95,8 +95,8 @@ export class ProductDetailsComponent implements OnInit {
         this.service.productDetails(this.id).subscribe((res:any)=>{
           this.details= res?.data  ;
           this.details.in_cart= this.quantityParam ?true:false;
-          this.cart.setRefreshSelectedList({list:{} , in_cart:this.details?.in_cart , id:this.details?.id}) // to confirm empty lists 
-        //  console.log("details",res?.data)
+          this.cart.setRefreshSelectedList({list:{} , in_cart:this.details?.in_cart , id:this.details?.id  }) // to confirm empty lists 
+         console.log("details",res?.data)
           if(this.details?.categories) {  
             this.category_ids =this.details?.categories.map((category:any)=>{
                 return category?.id
@@ -110,7 +110,7 @@ export class ProductDetailsComponent implements OnInit {
         this.service.serviceDetails(this.id).subscribe((res:any)=>{
           this.details= res?.data  ;
           this.details.in_cart= this.quantityParam ?true:false;
-          this.cart.setRefreshSelectedList({list:{} , in_cart:this.details?.in_cart , id:this.details?.id}) // to confirm empty lists 
+          this.cart.setRefreshSelectedList({list:{} , in_cart:this.details?.in_cart , id:this.details?.id  }) // to confirm empty lists 
          // console.log("details",res?.data)
           if(this.details?.categories) {  
             this.category_ids =this.details?.categories.map((category:any)=>{

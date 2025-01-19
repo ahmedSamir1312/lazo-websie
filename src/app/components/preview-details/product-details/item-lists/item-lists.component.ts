@@ -20,7 +20,7 @@ export class ItemListsComponent implements OnInit {
   public bool_arr:any=[]
   public form:FormGroup;
   public type:any= this.route.snapshot.params['type']
-  @Input('data') data:any;
+  @Input('data') public data:any;
   @ViewChild('elem',{static:false}) elem!: ElementRef;
  
   public choices:any = [] 
@@ -38,7 +38,8 @@ export class ItemListsComponent implements OnInit {
   ngOnInit(): void {
      this.detail_lists=this.data?.data ;
     // this.item_in_cart=this.data?.in_cart ;
-    console.log("item item item ",this.data)
+    console.log("item item item ",this.data ,this.data.cart_item_id ,this.detail_lists)
+    
     if( this.detail_lists && this.detail_lists.length != 0 ) {    
       for(let i=0 ; i<this.detail_lists.length ; i++) {
         this.addList();
@@ -57,21 +58,29 @@ export class ItemListsComponent implements OnInit {
     }
 
    //empty list   
-    this.cart.getRefreshSelectedList().subscribe((res:any)=>{  
-      this.item_in_cart=res?.in_cart;
-      // this.observable_lists=res   ;
-      //  console.log("REssss",res)
-      // if(res.case=='edit') {
-      //   this.detail_lists=res?.list ;
-      //   this.detail_lists[0].case='edit';
-      //   console.log("observable_lists observable_lists",this.detail_lists)
-      // }
+    // this.cart.getRefreshSelectedList().subscribe((res:any)=>{  
+    //   this.item_in_cart=res?.in_cart;
+    //   // this.observable_lists=res   ;
+    //   //  console.log("REssss",res)
+    //   // if(res.case=='edit') {
+    //   //   this.detail_lists=res?.list ;
+    //   //   this.detail_lists[0].case='edit';
+    //   //   console.log("observable_lists observable_lists",this.detail_lists)
+    //   // }
       
-      if(Object.keys(res?.list).length==0) {
-        // this.data.in_cart=false ;
-        this.form.reset()
-      }
-    })
+    //   if(Object.keys(res?.list).length==0 ) {
+    //     // this.data.in_cart=false ;
+        
+    //       console.log("condition111",  this.data.cart_item_id , "condition2222",  res.cart_item_id  )
+    //       if(res.type=='product')
+    //       if( this.data.cart_item_id ==res.cart_item_id) {
+           
+    //         this.form.reset()
+    //       }
+          
+       
+    //   }
+    // })
 
     this.cart.getRefreshEditedList().subscribe((res:any)=>{
        this.observable_lists=res
@@ -91,7 +100,18 @@ export class ItemListsComponent implements OnInit {
   
 
   ngAfterViewInit(){
-  
+    this.cart.getRefreshSelectedList().subscribe((res:any)=>{  
+      this.item_in_cart=res?.in_cart;
+      
+      if(Object.keys(res?.list).length==0 ) {
+        // this.data.in_cart=false ;
+        if(this.data.item_id==res.id){
+          this.form.reset()
+        }
+        
+      }
+    })
+
     console.log("abbas" , this.detail_lists)
     timer(500).subscribe((res:any)=>{
       if(this.item_in_cart==true){

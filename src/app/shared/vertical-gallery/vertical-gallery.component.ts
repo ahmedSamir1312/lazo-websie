@@ -55,6 +55,8 @@ export class VerticalGalleryComponent  implements OnInit{
 
  
  constructor(private route:ActivatedRoute ,private router:Router , private cart:CartService , private toastr:ToastrService ,private service:DetailsService ,public modalService: BsModalService ) {
+ 
+   
   this.cart.getRefreshSelectedList().subscribe((res:any)=>{
     // this.cart_status=res?.in_cart
    //this.cart_item_id=res?.cart_item_id
@@ -72,20 +74,39 @@ export class VerticalGalleryComponent  implements OnInit{
         this.cart_status=true
         this.cart_item_quantity=res?.quantity
       }
-       
+      else if (res?.cart_item_id){
+        this.cart_status=false
+        this.addedToCart =0
+      }
+     
       if(res?.btn_status){
         this.addedToCart =1
       }
       else {
         this.addedToCart = (this.cart_status) ? 2 : 0
-         
       }
+
+     
     }
    // console.log("cart_status cart_status",res)
   })  
+ 
+  
 }
  product_amout :number =0
   ngOnInit(): void {
+
+    this.route.queryParams.subscribe((params:any) => { 
+      if( Object.keys(params).length!=0){
+       this.cart_item_quantity =params['quantity']  
+       this.cart_item_id =params['cart_item_id']  
+        
+      }
+      else {
+        this.cart_item_quantity=this.data?.cart_item_quantity;
+      }
+    })
+
     this.productImages=this.data?.images;
     this.addedWishlist=this.data?.wishlist;
     this.cart_status =this.data?.in_cart ;
@@ -93,15 +114,7 @@ export class VerticalGalleryComponent  implements OnInit{
     this.cart_item_id=this.data?.cart_item_id ;
     this.service_type=this.data?.service_type ;
     this.product_amout =this.data?.amount ; 
-
-    this.route.queryParams.subscribe((params:any) => { 
-      if( Object.keys(params).length!=0){
-       this.cart_item_quantity =params['quantity']  
-      }
-      else {
-        this.cart_item_quantity=this.data?.cart_item_quantity;
-      }
-    })
+    
   }
   
   changeimage(image: any){
