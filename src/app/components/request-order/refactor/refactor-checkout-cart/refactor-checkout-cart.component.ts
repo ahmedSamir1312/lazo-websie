@@ -216,8 +216,9 @@ export class RefactorCheckoutCartComponent implements OnInit {
     
   }
 
-  editItem(item_id:any,cart_item_id:any ,quantity:any ,type:any) {
-    this.router.navigate([`/${type}`,item_id],{queryParams: {quantity:quantity}})  
+  editItem(item :any,cart_item_id:any ,quantity:any ,type:any) {
+    this.router.navigate([`/${type}`,item?.id],{queryParams: {quantity:quantity , cart_item_id:cart_item_id}})  
+    this.cart.setRefreshSelectedList({list:item.lists ,in_cart:true , cart_item_id:cart_item_id  , quantity:quantity})
     this.router.routeReuseStrategy.shouldReuseRoute = function () {
       return false;
     };
