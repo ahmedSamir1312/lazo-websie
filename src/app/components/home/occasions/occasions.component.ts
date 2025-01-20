@@ -40,7 +40,7 @@ export class OccasionsComponent implements OnInit {
   }
 
   filterHomePage(occasion_name:any , occasion_id:any){
-    console.log(this.searchText)
+   // console.log(this.searchText)
     this.filter_service.setRefreshTitle({title:'occasion',value:occasion_name })
   
     // if(this.searchText) {

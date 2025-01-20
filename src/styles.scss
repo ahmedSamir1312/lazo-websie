@@ -638,10 +638,12 @@ input::-webkit-inner-spin-button {
   // .mat-mdc-menu-item:not([disabled]):hover {
   //   color:$dark !important ;
   // }
-
-  // .mat-ripple {
-  //   visibility: hidden !important;
-  // } 
+  .nav-item {
+    .mat-ripple {
+      visibility: hidden !important;
+    }
+  }
+   
   
   .mat-elevation-z8, .mat-mdc-elevation-specific.mat-elevation-z8 {
     // box-shadow: none !important;
@@ -908,3 +910,7 @@ input::-webkit-inner-spin-button {
   z-index:9999 !important;
   box-shadow: none !important;
 }
+
+
+ 
+ 

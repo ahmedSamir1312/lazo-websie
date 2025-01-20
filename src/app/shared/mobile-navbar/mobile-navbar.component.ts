@@ -32,6 +32,7 @@ export class MobileNavbarComponent implements OnInit {
   user:any ={};
   showCart:boolean=true;
   showMenu:boolean=false
+  lang:any='en';
   constructor(private auth:AuthService ,private cart:CartService , public service:PublicService,private router:Router) { 
     this.auth.currentUser.subscribe((currentUserSubject:any) => {
       this.user = currentUserSubject ; 
@@ -40,7 +41,17 @@ export class MobileNavbarComponent implements OnInit {
  
   ngOnInit() {}
 
- 
+  changeLanguage(lang:any){
+    if(lang=='ar') {
+      this.lang='en';
+    }
+    else {
+      this.lang='ar';
+    }
+    this.service.setLanguage(this.lang)
+    sessionStorage.setItem('lang',this.lang)
+  }
+  
   onClick(event:any) {
     timer(100).subscribe((res:any)=>{
       this.showMenu=false; 

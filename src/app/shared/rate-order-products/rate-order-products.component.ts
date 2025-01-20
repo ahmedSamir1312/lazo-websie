@@ -27,7 +27,7 @@ export class RateOrderProductsComponent implements OnInit{
       lists: this.formBuilder.array([]),
     }) 
     this.is_rated=this.data.is_rated
-    console.log("datadata",this.data.items,this.data.is_rated)
+    //console.log("datadata",this.data.items,this.data.is_rated)
       
     for(let i=0 ; i<this.data.items.length ; i++) {
       this.addList();

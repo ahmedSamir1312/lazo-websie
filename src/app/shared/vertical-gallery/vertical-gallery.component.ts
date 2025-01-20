@@ -60,7 +60,7 @@ export class VerticalGalleryComponent  implements OnInit{
   this.cart.getRefreshSelectedList().subscribe((res:any)=>{
     // this.cart_status=res?.in_cart
    //this.cart_item_id=res?.cart_item_id
-   console.log("gallery gallery gallery",res)
+  // console.log("gallery gallery gallery",res)
     if(Object.keys(res?.list).length!=0) {
       this.list_form=res?.list;
     }

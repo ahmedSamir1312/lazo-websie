@@ -172,7 +172,7 @@ export class CheckoutCartComponent implements OnInit {
     
       if(items.length!=0){
         this.service.setdeleteRefresh(null)
-        console.log("items ++ ",items)
+        //console.log("items ++ ",items)
         // if(deleted==false) {
         //   this.slide.emit(items?.shipment_type);
         // }else {
@@ -208,7 +208,7 @@ export class CheckoutCartComponent implements OnInit {
       }
      },(err:any)=>{ 
       this.cart_items=[]
-      console.log(" no items" )
+     // console.log(" no items" )
       localStorage.removeItem('session_id')
       this.toastr.error(err.error.errors[0],'Error')
      }) 
@@ -300,7 +300,7 @@ export class CheckoutCartComponent implements OnInit {
 
     // let del=this.cart_items.length
     this.cart.cartDelete(id).subscribe((res:any)=>{
-      console.log("deleteItem",res)
+     // console.log("deleteItem",res)
       this.subtotal_price=0
       this.getCartItems();
       if((res?.items_count==0)) {

@@ -188,7 +188,7 @@ export class CartComponent implements OnInit {
       quantity:item_quantity,
       //session_id:this.session_id||null
      }
-     console.log("formformformform",form)
+    // console.log("formformformform",form)
     this.quantity=item_quantity;
     //console.log(this.quantity ,stock_quantity)
     // timer(300).subscribe(()=>{

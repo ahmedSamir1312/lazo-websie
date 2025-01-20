@@ -40,6 +40,8 @@ export class SideFilterComponent implements OnInit {
   constructor(private public_service:PublicService ,private filter_service:FilterService ,private top_service:TopService ,private formBuilder:FormBuilder , private route:ActivatedRoute ,private router:Router  ,private viewPortScroller:ViewportScroller) {
     //  this.cats = this.categories.map((control:any) => this.formBuilder.control(false));
     //  this.occa = this.occasions.map((control:any) => this.formBuilder.control(false));
+    
+   
     this.rate = this.rates.map((control:any) => this.formBuilder.control(false));
      
     this.form = this.formBuilder.group({ 
@@ -51,8 +53,16 @@ export class SideFilterComponent implements OnInit {
       ratings:this.formBuilder.array(this.rate),
     })
 
+    this.public_service.getLanguage().subscribe((lang:any)=>{ 
+      if(lang) {
+         this.Categories().clear();
+         this.Occasions().clear();
+      }
+    })
+
     this.categoryList();
     this.occasionsList();
+
 
     // this.filter_service.getTabRefresh().subscribe((res:any)=>{  // from main filter change tab in occasion case
     //   if(res) {
@@ -81,9 +91,6 @@ export class SideFilterComponent implements OnInit {
       if(res) {
         this.searchInputValue=res;
       }
-      // else {
-      //   this.searchInputValue=null
-      // }
     }) 
 
     this.top_service.getLocalSearchRefresh().subscribe((res)=>{
@@ -97,7 +104,6 @@ export class SideFilterComponent implements OnInit {
           sessionStorage.setItem('web',updatedForm)
          
         }
-        
       }
       else { 
         this.searchInputValue=null;
@@ -117,9 +123,6 @@ export class SideFilterComponent implements OnInit {
           this.rolecategories=res?.value;
           this.roleoccasions=[]
           this.form.controls['occasions_ids'].reset();
-          // this.form.patchValue({
-          //   is_promoted:null
-          // })
           break; 
         };
 
@@ -277,8 +280,7 @@ export class SideFilterComponent implements OnInit {
     });
   
   } 
- 
- 
+  
   ngOnInit(): void {
   }
  
@@ -293,6 +295,7 @@ export class SideFilterComponent implements OnInit {
   Rates():FormArray {
     return this.form.get('ratings') as FormArray;
   }
+
   categoryList(){
     this.public_service.homeCategories.subscribe((categories:any)=>{
       this.categories=categories;
@@ -318,7 +321,6 @@ export class SideFilterComponent implements OnInit {
         this.Occasions().push(this.formBuilder.control(false))
       }
     });
-    // console.log("Filter Occasions",this.occasions)
     })
   }
   
@@ -499,9 +501,7 @@ export class SideFilterComponent implements OnInit {
         sessionStorage.removeItem('web');
        }
     }
-
-    
-    // this.viewPortScroller.scrollToPosition([0, 0]);
+   // this.viewPortScroller.scrollToPosition([0, 0]);
     window.scrollTo({
       top:  0,
       behavior: 'smooth',

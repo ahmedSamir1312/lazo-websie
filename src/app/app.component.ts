@@ -22,7 +22,7 @@ import { CommonModule } from '@angular/common';
 export class AppComponent implements OnInit {
   data:any=[];
   title = 'lazo-website';
-  lang='en';
+  lang='';
  
   constructor(private service:PublicService ,private translate: TranslateService  ) { 
     //  this.HomeData();
@@ -30,7 +30,8 @@ export class AppComponent implements OnInit {
      this.service.getLanguage().subscribe((lang:any)=>{
      
       if(lang) {
-        this.lang=lang
+        this.lang=lang;
+        this.HomeData();
       }
       else {
         if(sessionStorage.getItem('lang')=='ar') {
@@ -51,30 +52,30 @@ export class AppComponent implements OnInit {
  
       this.translate.setDefaultLang(this.lang);
       this.translate.use(this.lang);
-
  
+      if(lang) {
+        this.lang=lang;
+      }
+      else if(localStorage.getItem('lang')) {
+        this.lang=JSON.stringify(localStorage.getItem('lang'));
+      }
+      else {
+        this.lang='en';
+        localStorage.setItem('lang',this.lang)
+      }
 
-    //   if(lang) {
-    //     this.lang=lang;
-      
-    //   }
-    //   else if(localStorage.getItem('lang')) {
-    //     this.lang=JSON.stringify(localStorage.getItem('lang'));
-      
-    //   }
-    //   else {
-    //     this.lang='en';
-    //     localStorage.setItem('lang',this.lang)
-    //   }
-    //   document.body.setAttribute('lang',this.lang)
-    //  this.HomeData();
-     })
-     this.HomeData();
+      document.body.setAttribute('lang',this.lang)
+  
+       
+    })
+
+   // this.HomeData();
   }
 
-  ngOnInit(): void { }
+  ngOnInit(): void { this.HomeData(); }
   
   HomeData() { 
+   
     this.service.Home().subscribe((res:any)=>{ 
       this.data=res['data']
       console.log("Home",this.data)

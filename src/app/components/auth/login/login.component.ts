@@ -38,7 +38,7 @@ export class LoginComponent implements OnInit {
   // afterNextRender(() => {
       // this.session_id =  localStorage.getItem("session_id")  
    // })
-  console.log("LOGIN",this.translate.instant('LOGIN.WELCOME_MESSAGE'))
+  // console.log("LOGIN",this.translate.instant('LOGIN.WELCOME_MESSAGE'))
   }
   
   ngOnInit() {

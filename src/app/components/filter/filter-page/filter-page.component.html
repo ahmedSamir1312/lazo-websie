@@ -22,8 +22,8 @@
         </div>  
        }
       </div> 
-      
-     @if( (filterType=='best_products') || (filterType=='products') || (filterType=='search_results' && tabValue=='products')){ 
+ 
+     @if( (filterType=='best_products') || (filterType=='products') || (filterType=='search_results' && tabValue=='products' ) || (filterType=='filter_result' && tabValue=='products' )){ 
       <div class="tabs col-12 mb-5"> 
         <mat-tab-group (selectedTabChange)="resetShowItem($event)" [(selectedIndex)]="matTabGroup">  
           <mat-tab label="{{'BUTTONS.READY_MADE'|translate}}"></mat-tab>

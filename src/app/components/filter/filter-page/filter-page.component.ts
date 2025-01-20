@@ -191,28 +191,33 @@ export class FilterPageComponent  implements OnInit {
               this.occasionTobBarTitle=true;
               this.refreshSideBarTitle=false;
               this.showLocalSearch=false;
-              this.scroll_form={occasions_ids:this.values , type:this.tabValue,from_web:1  , search_by_name:(this.searchInputValue?this.searchInputValue:null)}
+              this.scroll_form={occasions_ids:this.values , type:this.tabValue,from_web:1 , search_by_name:(this.searchInputValue?this.searchInputValue:null)}
+             
               this.filterProductService(this.scroll_form)
               break ;
             };
-          
+            // ,shipment_type:this.shipment_type
             case 'web': { 
               this.showLocalSearch=true;
               this.refreshSideBarTitle=true;
               this.occasionTobBarTitle=false;
               this.filter_service.setRefreshTitle({title:'filter_result', value:this.searchInputValue})
               let storedWeb:any = sessionStorage.getItem('web');
-
+              
+              
               if(storedWeb) {
               
-                let storedForm=JSON.parse(storedWeb)  
-            
+                let storedForm:any=JSON.parse(storedWeb)  
+              
                 if( storedForm.type) { 
                   this.scroll_form= storedForm
+                  if(storedForm.type=='products'){ this.scroll_form.shipment_type=this.shipment_type} 
+                  
                   this.filterProductService(this.scroll_form)
                 }
                 else {
                   this.scroll_form=storedForm
+               
                   this.filterSellers(storedForm) 
                 }
 

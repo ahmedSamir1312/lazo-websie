@@ -4,9 +4,9 @@ body:lang(ar){
  
  /////////////bootstrap//////////////
   .navbar-nav {
-    padding-right: 0!important;
+    padding-right: 0 !important;
   }
-
+ 
   .text-start {
     text-align: left !important;
   }
@@ -85,6 +85,18 @@ body:lang(ar){
         img {
           order:2 !important ;
         }
+    }
+
+
+    .lang_direction {
+      a {
+        &:first-of-type {
+          order:2 !important;
+        }
+        &:last-of-type {
+          order:1 !important;
+        }
+      }
     }
  }
 

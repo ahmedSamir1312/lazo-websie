@@ -80,10 +80,9 @@ export class ProductDetailsComponent implements OnInit {
   constructor(private route:ActivatedRoute  ,private public_service:PublicService,private service:DetailsService , private cart:CartService, private router:Router , private filter_service:FilterService,  private urlService:UrlService,private viewPortScroller:ViewportScroller  ){ 
     this.route.queryParams.subscribe(params => {
       this.quantityParam = params['quantity']; // Replace 'myParam' with your parameter name
-      console.log('Query param:', this.quantityParam);
+     // console.log('Query param:', this.quantityParam);
 
-      
-    });
+   });
     this.router.events.pipe(filter((event:any) => event instanceof NavigationEnd)).subscribe((event:NavigationEnd) => {
       this.previousUrl = this.currentUrl;
       this.currentUrl = event.url;
@@ -96,7 +95,7 @@ export class ProductDetailsComponent implements OnInit {
           this.details= res?.data  ;
           this.details.in_cart= this.quantityParam ?true:false;
           this.cart.setRefreshSelectedList({list:{} , in_cart:this.details?.in_cart , id:this.details?.id  }) // to confirm empty lists 
-         console.log("details",res?.data)
+        //console.log("details",res?.data)
           if(this.details?.categories) {  
             this.category_ids =this.details?.categories.map((category:any)=>{
                 return category?.id
@@ -137,7 +136,7 @@ export class ProductDetailsComponent implements OnInit {
    
     this.public_service.getLanguage().subscribe((lang:any)=>{ 
       if(lang) {
-        console.log("langlanglanglang",lang)
+       // console.log("langlanglanglang",lang)
       this.lang=lang;
       this.ProductOptions.rtl = (this.lang=='en') ? false : true  ;
       }

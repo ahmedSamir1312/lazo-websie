@@ -13,7 +13,7 @@
       
         <ul class="menu" (click)="onClick($event)">
             @if(!isEmptyObject(user)) {
-                <li class=" row">
+                <li class="row">
                     <div class="col-6">
                         <button class="btn btn-danger btn-sm w-100" [routerLink]="['auth']">{{'LOGIN.TITLE' |translate}}</button>
                     </div>
@@ -50,18 +50,22 @@
                 </li> 
 
                 <li> 
-                <a (click)="notificationMenuToggle(bellsToggle) ; bellsToggle=!bellsToggle">  
-                    <img class="ms-2 me-1 icon" src="assets/icons/bell.svg" alt="bell" height="18px" width="18px"> {{'NOTIFICATIONS.TITLE'|translate}}
-                </a>
+                    <a (click)="notificationMenuToggle(bellsToggle) ; bellsToggle=!bellsToggle">  
+                        <img class="ms-2 me-1 icon" src="assets/icons/bell.svg" alt="bell" height="18px" width="18px"> {{'NOTIFICATIONS.TITLE'|translate}}
+                    </a>
                 </li>   
             }
 
-            <li> 
-                <a> 
-                    <img class="ms-2 me-1" src="../../../assets/menu/lang.svg"> {{'APP.LANG'|translate}}   
+            <li class="row justify-content-between  p-0" (click)="changeLanguage(lang)"> 
+                <a class="col-6 align-self-center"> 
+                    <img class="me-2 me-1" src="../../../assets/menu/lang.svg">   
+                    <span> {{'APP.LANG'|translate}} </span>
                 </a> 
-                <span class="lang text-danger float-end mx-1"> English</span>
-            </li>  
+                <a class="col-6 text-end align-self-center"> 
+                    <span class="text-danger mx-1" [ngClass]="{'fs-6':lang == 'ar'}" > {{ lang == 'en' ? 'English' : 'عربي' }}</span> 
+                </a>
+                
+            </li>   
 
             <li> 
                 <a> 
