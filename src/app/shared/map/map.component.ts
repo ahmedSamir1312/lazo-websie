@@ -1,4 +1,4 @@
-import { Component ,ElementRef,EventEmitter,NgZone,OnInit, ViewChild } from '@angular/core';
+import { Component ,ElementRef,EventEmitter,NgZone,OnInit, Output, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BsModalRef, BsModalService, ModalModule } from 'ngx-bootstrap/modal';
 import { HttpClient, HttpClientJsonpModule, HttpClientModule } from '@angular/common/http';
@@ -16,13 +16,15 @@ import { GoogleMap, GoogleMapsModule } from '@angular/google-maps';
  
 export class MapComponent implements OnInit{
   data:any;
-  public modalRef?: BsModalRef;
+  @Output() dataReturned = new EventEmitter<string>(); 
+
   @ViewChild('googleMap', { static: false }) map!: GoogleMap;
   @ViewChild('searchBoxInput', { static: true }) searchBoxInput!: ElementRef;
   public event: EventEmitter<any> = new EventEmitter();
   public apiLoaded:boolean = false;
   public address:any='';
   public position:any;
+ 
   markerPositions:google.maps.LatLngLiteral[]=[] ;
   markerOptions: google.maps.MarkerOptions = { draggable: true };
   options:google.maps.MapOptions = { 
@@ -31,7 +33,7 @@ export class MapComponent implements OnInit{
     disableDefaultUI: false, 
   };
  
-  constructor(private http:HttpClient ,public modalService: BsModalService ) {
+  constructor(private http:HttpClient , public modalRef: BsModalRef) {
     this.loadGoogleMapsAPI();
   }
 
@@ -39,11 +41,13 @@ export class MapComponent implements OnInit{
   }
   
   ngAfterViewInit() {
-    if(this.data) {
+   
+    
+    if(this.data?.location) {
       this.address=this.data.location;
       const lat=Number(this.data.latlong.split(',')[0]);
       const lng=Number(this.data.latlong.split(',')[1]);
-     
+  this.position={lat:lat,lng:lng}
       this.markerPositions[0]={lat:lat,lng:lng} ;  
       this.options.center={lat ,lng };
       this.options.zoom = 4;
@@ -100,12 +104,16 @@ export class MapComponent implements OnInit{
     this.map.panTo({ lat, lng });
     this.map.zoom = 4;
     this.address=response.display_name
+    this.position={lat:lat,lng:lng}
+    console.log(this.position);
     
     let form ={
       lat: lat ,
       long: lng,
       location:this.address
     }
+    this.modalRef.content = form
+    
     this.event.emit(form) ;
  
     }, (error:any) => {
@@ -145,5 +153,26 @@ export class MapComponent implements OnInit{
       }
     });
   }
- 
+  sendAddress() {
+    let form = {
+      lat: this.position.lat,
+      long: this.position.lng,
+      location: this.address
+    };
+  
+   
+    
+    this.modalRef.content = form;
+   // حفظ البيانات داخل المودالlog
+   console.log(this.modalRef.content);
+  
+   setTimeout(() => {
+    if (this.modalRef) {
+      console.log(this.modalRef);
+      
+      this.modalRef.hide();  // إغلاق المودال
+    }
+  }, 1000);
+  }
+  
 }

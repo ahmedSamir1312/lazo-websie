@@ -115,7 +115,7 @@ export class CheckoutPageComponent implements OnInit {
         receiver_phone:[null,[Validators.required , Validators.pattern("^(5)([0-9]){8,10}$") ]],
         card_to:[null], 
         card_from:[null], //name
-        card_message :[null, Validators.required], 
+        card_message :[null], 
         receiver_address:[null], //from map required incase of self_order 
         lat_lng:[null],
         receiver_address_details:[null], //, Validators.required 
@@ -295,13 +295,28 @@ export class CheckoutPageComponent implements OnInit {
   }
 
   openMapModel() {
-    this.modalRef = this.modalService.show(MapComponent, {class:'modal-lg modal-dialog-centered'}); //,backdrop:'static' ,keyboard:false
+    // ✅ تجهيز البيانات المراد تمريرها إلى المودالv
+     var  initialState :any = {
+        location: this.f['hard_cart'].value.receiver_address,
+        latlong: this.f['hard_cart'].value.lat_lng
+    };
+
+    // ✅ فتح المودال وتمرير البيانات
+    this.modalRef = this.modalService.show(MapComponent, {
+        class: 'modal-lg modal-dialog-centered',
+        initialState // ✅ تمرير البيانات هنا
+    });
     this.modalRef.content.event.subscribe((address:any) => {
+      console.log("address",address);
+      
       this.f['hard_cart'].patchValue({
         receiver_address:address?.location,
         lat_lng:address?.lat+','+address?.long
       })
      });
+     this.modalRef.onHide?.subscribe(() => {
+      console.log("Modal closed. Form data:", this.f['hard_cart'].value);
+    });
   }
 
   giftBoxs() {

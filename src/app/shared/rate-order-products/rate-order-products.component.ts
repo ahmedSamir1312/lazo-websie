@@ -55,7 +55,7 @@ export class RateOrderProductsComponent implements OnInit{
     return  this.formBuilder.group({
       order_items_ids:[null,Validators.required],
       ratings:[0,Validators.required],
-      comments:[null,Validators.required],
+      comments:['',Validators.required],
     });
  
   }

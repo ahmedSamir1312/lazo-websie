@@ -20,6 +20,8 @@ public feeds :any = [];
   constructor() {}
 
   ngOnInit(): void {
+    console.log("data",this.data);
+    
     this.feed_details=this.data ; 
     this.feeds=this.data?.ratings
   }

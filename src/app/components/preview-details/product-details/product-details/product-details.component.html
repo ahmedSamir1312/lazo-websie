@@ -54,9 +54,9 @@
             <p class="text-end mb-0 mt-2"> 
              
               <img class="" src="assets/icons/Star.svg">  
-              <span class="mx-1">{{ details?.overall_rating || 0}}</span>  
+              <span class="mx-1">{{ details?.ratings_count|| 0}}</span>  
               
-              <span class="text-secondary"> ({{details?.ratings_count}}) </span> 
+              <span class="text-secondary"> ({{details?.overall_rating }}) </span> 
             </p>
           </div>
 
@@ -247,8 +247,8 @@
             <div class="col-12">
               <span class="text-end"> 
                 <img class="me-1" src="assets/icons/Star.svg">
-                <span class="mx-1">{{details?.provider?.ratings_count}}</span> 
-                <span class="text-secondary"> ({{details?.provider?.overall_rating}}) </span> 
+                <span class="mx-1">{{details?.provider?.overall_rating}}</span> 
+                <span class="text-secondary"> ({{details?.provider?.ratings_count}}) </span> 
               </span>
             </div>
 

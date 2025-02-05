@@ -23,6 +23,7 @@ import { RefactorCheckoutService } from './services/refactor-checkout.service';
 import { NgxSpinnerModule } from '@hardpool/ngx-spinner';
 import { TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
  
  
 const icons = {
@@ -58,7 +59,7 @@ export const appConfig: ApplicationConfig = {
      OrdersService,
      ProfileService,
      RefactorCheckoutService,
-     
+     MatDialogModule,
    importProvidersFrom(TranslateModule.forRoot({
     defaultLanguage: 'en',
         loader: {

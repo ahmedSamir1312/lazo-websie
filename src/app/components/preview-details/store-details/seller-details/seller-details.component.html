@@ -68,16 +68,16 @@
             <store-categories-products [data]="{reciever:reciever ,categories: categories , type:type , titles:[]}"> </store-categories-products>
          }
          @else if(reciever && checked_categories.length!=0 && type!='reviews') {
+          
             <store-categories-products [data]="{reciever:reciever ,categories: checked_categories , type:type}"> </store-categories-products>
          }
          @else if(type=='reviews') { 
             <div>  
-                
                 @if(details?.overall_rating) {
                    <h2 class="fw-bold text-start my-4">{{'STORE_DETAILS.RATING_REVIEWS'|translate}} </h2>
                 }
 
-                @if(isEmptyObject(feedBack)) {
+                @if(this.details?.ratings?.length==0) {
                     <div class="text-center">
                         <img src="../../../../../assets/shared/no-reviews.svg" height="300px">
                         <h3 class="text-secondary fw-bold"> {{'STORE_DETAILS.NO_REVIEWS'|translate}}</h3>

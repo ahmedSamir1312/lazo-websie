@@ -13,13 +13,13 @@
         <button class="btn btn-danger" style="padding: 10px 40px !important" (click)="saveProfile()"> {{'BUTTONS.SAVE'|translate}}  </button> 
     </div>
 </div>
- 
 <form [formGroup]="form" class="profile">    
     <div class="row">
         <div class="col-12  my-4">  
             <div class="m-auto" id="photo_parent">
                 @if(images.length!=0) {
                     <img [src]="images[images.length-1]" height="100%" width="100%"/> 
+                  
                 }
                 @else {
                     <img src="assets/client_profile.svg" height="100%" width="100%"/> 

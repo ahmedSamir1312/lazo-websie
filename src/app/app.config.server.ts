@@ -26,6 +26,7 @@ import { NgxSpinnerModule } from '@hardpool/ngx-spinner';
 import { TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
  
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { MatDialogModule } from '@angular/material/dialog';
  
 const icons = {
   ChevronRight,
@@ -60,12 +61,13 @@ const serverConfig: ApplicationConfig = {
         OrdersService,
         ProfileService,
         RefactorCheckoutService,
+        MatDialogModule,
         importProvidersFrom(TranslateModule.forRoot({
           defaultLanguage: 'en',
               loader: {
                   provide: TranslateLoader,
                   useFactory: (HttpLoaderFactory),
-                  deps: [HttpClient]
+                  deps: [HttpClient] 
               },
        }))
   ] 

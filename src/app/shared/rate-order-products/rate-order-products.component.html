@@ -114,7 +114,7 @@
 
                 @if(is_rated==null){
                     <div class="col-12 my-3 text-center">
-                        <button class="btn btn-danger w-100" style="padding:12px" (click)="saveRating()">{{'BUTTONS.SAVE_RATING'|translate}} </button>   
+                        <button class="btn btn-danger w-100" style="padding:12px" (click)="saveRating()" [disabled]="!form.valid">{{'BUTTONS.SAVE_RATING'|translate}} </button>   
                     </div>
                 }
             </div>

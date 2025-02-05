@@ -22,7 +22,7 @@
       </div>
 
       <div class="col-6 p-3 mb-2">
-        <button class="w-100 btn btn-outline-dark" (click)="modalService.hide()"> Set Location </button>  
+        <button class="w-100 btn btn-outline-dark" [disabled]="!this.address" (click)="sendAddress()"> Set Location </button>  
       </div>
 
     </div>
