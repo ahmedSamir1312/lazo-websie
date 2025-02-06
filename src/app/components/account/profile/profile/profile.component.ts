@@ -96,26 +96,26 @@ export class ProfileComponent implements OnInit{
 
   updateProfilePhone(stepper:MatStepper) {
     let form = {phone:this.form.value.edit_phone}
-    this.service.editProfile(form).subscribe((res:any)=>{
-      if(res?.status) {
-        if(!this.is_confirmed) {
-          this.SendOtp();
-          this.form.patchValue({
-            phone:res?.data?.client?.phone ,
-            edit_phone:res?.data?.client?.phone ,
-          })  
-        }
+    // this.service.editProfile(form).subscribe((res:any)=>{
+    //   if(res?.status) {
+      //   if(!this.is_confirmed) {
+          this.SendOtp(stepper);
+      //     this.form.patchValue({
+      //       phone:res?.data?.client?.phone ,
+      //       edit_phone:res?.data?.client?.phone ,
+      //     })  
+      //   }
       
-       // this.toastr.success(res?.message ,'Success');
-        stepper.next();
-        // this.router.navigate(['/profile'])
-      }
-      else {
-        this.toastr.error(res?.errors[0],'Error');
-      }
-    },(err:any)=>{
-      this.toastr.error(err?.error?.errors[0],'Error'); 
-    })
+      //  // this.toastr.success(res?.message ,'Success');
+      //   stepper.next();
+      //   // this.router.navigate(['/profile'])
+      // }
+      // else {
+      //   this.toastr.error(res?.errors[0],'Error');
+      // }
+    // },(err:any)=>{
+    //   this.toastr.error(err?.error?.errors[0],'Error'); 
+    // })
   }
  
   get f():any {return this.form.controls}  
@@ -138,7 +138,7 @@ export class ProfileComponent implements OnInit{
   }
 
  
-  SendOtp() {
+  SendOtp(stepper:MatStepper) {
     let send_form:any ={
       phone: this.form.value.edit_phone,
       account_type:'client'
@@ -148,6 +148,7 @@ export class ProfileComponent implements OnInit{
       //console.log("success" ,res)
       if(res.status&&res?.is_exist){
         // this.updateProfilePhone();
+        stepper.next();
        this.toastr.success(res.message ,'Success');
       }
       else {
