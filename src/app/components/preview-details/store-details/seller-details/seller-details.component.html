@@ -46,7 +46,7 @@
                     <mat-menu #menu="matMenu">
                         <button class="btn btn-danger p-3" mat-menu-item (click)="$event.stopPropagation()">  
                             <form [formGroup]="form"> 
-                                <div class="checkbox"> 
+                                <div class="checkbox category"> 
                                     @for(category of Categories.controls ;track category){  
                                         <ng-container formArrayName="categories_ids"> 
                                             <input [id]="'category'+$index" type="checkbox" [formControlName]="$index" (change)="getCheckedValues($event)">

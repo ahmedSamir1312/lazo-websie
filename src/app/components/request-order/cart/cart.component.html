@@ -35,10 +35,10 @@
                                                     </h2> -->
                                                     <h2 class="text-danger"> 
                                                         @if(item?.cart_item_total_after_discount && (item?.cart_item_total_after_discount != item?.cart_item_total_before_discount ) ){
-                                                         {{item?.cart_item_total_after_discount}} {{'APP.SAR'|translate}} <span class="text-secondary"> <del> {{item?.cart_item_total_before_discount}} {{'APP.SAR'|translate}}</del> </span> 
+                                                         {{item?.cart_item_total_after_discount}} {{'APP.SHORT_SAR'|translate}} <span class="text-secondary"> <del> {{item?.cart_item_total_before_discount}} {{'APP.SHORT_SAR'|translate}}</del> </span> 
                                                         }
                                                         @else {
-                                                         {{item?.cart_item_total_before_discount}} {{'APP.SAR'|translate}}  
+                                                         {{item?.cart_item_total_before_discount}} {{'APP.SHORT_SAR'|translate}}  
                                                         }
                                                     </h2>
                                                 </div>
@@ -98,10 +98,10 @@
                                                     </h2> -->
                                                     <h2 class="text-danger"> 
                                                         @if(item?.cart_item_total_after_discount && (item?.cart_item_total_after_discount != item?.cart_item_total_before_discount ) ){
-                                                         {{item?.cart_item_total_after_discount}} {{'APP.SAR'|translate}}<span class="text-secondary"> <del>{{item?.cart_item_total_before_discount}} {{'APP.SAR'|translate}}</del> </span> 
+                                                         {{item?.cart_item_total_after_discount}} {{'APP.SHORT_SAR'|translate}}<span class="text-secondary"> <del>{{item?.cart_item_total_before_discount}} {{'APP.SHORT_SAR'|translate}}</del> </span> 
                                                         }
                                                         @else {
-                                                         {{item?.cart_item_total_before_discount}} {{'APP.SAR'|translate}} 
+                                                         {{item?.cart_item_total_before_discount}} {{'APP.SHORT_SAR'|translate}} 
                                                         }
                                                     </h2>
                                                 </div>

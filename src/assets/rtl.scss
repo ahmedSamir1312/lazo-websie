@@ -143,24 +143,30 @@ body:lang(ar){
 
  //////////////Side Filter Pages/////////////////
  
- .checkbox:not(.stars) label > span  {
+  .checkbox:not(.stars) label > span  {
     margin-right: 0 !important;
     margin-left: 15px !important;
- }
+  } 
 
- .checkbox:has(.stars) label > span  {
-   margin-left: 0px !important;
- }
+  .checkbox.category label > span  {
+    margin-right: 0 !important;
+    margin-left: -3px !important;
+  }
+ 
 
- .radio label input.input-radio {
-  margin-right: 0 !important;
-  margin-left: 12px !important;
- }
+  .checkbox:has(.stars) label > span  {
+     margin-left: 0px !important;
+  }
 
- .checkbox input:checked + label > span::before {
-  left: 0px !important;
-  right: 10px !important;
- }
+  .radio label input.input-radio {
+    margin-right: 0 !important;
+    margin-left: 12px !important;
+  }
+
+  .checkbox input:checked + label > span::before {
+    left: 0px !important;
+    right: 10px !important;
+  }
   
 //////////////Product Pages/////////////////
   

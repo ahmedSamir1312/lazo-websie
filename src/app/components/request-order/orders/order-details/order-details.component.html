@@ -95,7 +95,6 @@
                     <li class="col-xl-2 col-md-4 col-12"> 
                         <img src="assets/orders/date.svg"> 
                         <h4 class="d-inline"> {{'ORDERS.DATE'|translate}} </h4>  
-                         
                         <span class="text-secondary mx-1"> {{(order?.created_at|moment:'YYYY-MM-DD')}}  </span>
                         <!-- <span class="text-secondary mx-1"> {{order?.delivery_date}}</span>  -->
                     </li> 
@@ -297,13 +296,23 @@
                                         </p>
                                     }  
                                     </div>
-
                                     <div class="col-md-5 col-12 align-self-center price"> 
-                                       <h4 class="text-danger mb-0 fw-bold"> {{(item?.lists_total_price!=null ? ( (item?.lists_total_price+item?.price)*(item.quantity)) : ((item?.price)*(item.quantity))).toFixed(2)}} {{'APP.SAR'|translate}}</h4>
+                                        @if(item?.total_price_before_discount == item?.total_price_after_discount){
+                                            <h4 class="text-danger mb-0 fw-bold"> {{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} {{'APP.SAR'|translate}}</h4>
+                                        }
+                                        @else {
+                                            <h4 class="text-danger mb-0 fw-bold">
+                                                {{((item?.total_price_after_discount)*(item.quantity)).toFixed(2)}} {{'APP.SAR'|translate}}
+                                                <del class="text-secondary">{{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} {{'APP.SAR'|translate}} </del>
+                                            </h4>   
+                                        }
                                     </div>
 
                                     <div class="col-md-7 col-12 align-self-center sold_by">  
-                                       <h3 class="mb-0"> <span class="text-secondary"> {{'PRODUCT_DETAILS.SOLD_BY'|translate}}: </span> <p class="mb-0 d-inline-block fw-bold"> {{item?.provider?.name|titlecase}} </p> </h3>
+                                        <h3 class="mb-0"> 
+                                            <span class="text-secondary"> {{'PRODUCT_DETAILS.SOLD_BY'|translate}}: </span> 
+                                            <p class="mb-0 d-inline-block fw-bold"> {{item?.provider?.name|titlecase}} </p> 
+                                        </h3>
                                     </div>
                                 </div>
                             </div>
@@ -341,13 +350,28 @@
                                     }  
                                     </div>
 
-                                    <div class="col-md-5 col-12 align-self-center price"> 
+                                    <!-- <div class="col-md-5 col-12 align-self-center price"> 
                                        <h4 class="text-danger mb-0 fw-bold"> {{(item?.lists_total_price!=null ? ((item?.lists_total_price+item?.price)*(item?.quantity)) : ((item?.price)*(item?.quantity))).toFixed(2)}} {{'APP.SAR'|translate}} </h4>
+                                    </div> -->
+
+                                    <div class="col-md-5 col-12 align-self-center price"> 
+                                        @if(item?.total_price_before_discount == item?.total_price_after_discount){
+                                            <h4 class="text-danger mb-0 fw-bold"> {{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} {{'APP.SAR'|translate}}</h4>
+                                        }
+                                        @else {
+                                            <h4 class="text-danger mb-0 fw-bold">
+                                                {{((item?.total_price_after_discount)*(item.quantity)).toFixed(2)}} {{'APP.SAR'|translate}}
+                                                <del class="text-secondary ">{{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} {{'APP.SAR'|translate}} </del>
+                                            </h4>   
+                                        }
                                     </div>
 
                                     <div class="col-md-7 col-12 align-self-center sold_by"> 
-                                      <h3 class="mb-0"> <span class="text-secondary"> {{'PRODUCT_DETAILS.SOLD_BY'|translate}}: </span> <p class="mb-0 d-inline-block fw-bold"> {{item?.provider?.name|titlecase}} </p> </h3>
-                                     </div>
+                                        <h3 class="mb-0"> 
+                                           <span class="text-secondary"> {{'PRODUCT_DETAILS.SOLD_BY'|translate}}: </span>
+                                           <p class="mb-0 d-inline-block fw-bold"> {{item?.provider?.name|titlecase}} </p> 
+                                        </h3>
+                                    </div>
                                 </div>
                             </div>
                             
@@ -384,7 +408,7 @@
                     <span class="text-danger mx-1">{{order?.discount}} {{'APP.SAR'|translate}} </span> 
                 </li>
                }
-                <li class="col-xl-2 col-12"> 
+                <li class="col-xl-3 col-12"> 
                     <h4 class="d-inline">{{'CART.TOTAL_PRICE'|translate}} </h4> 
                     <span class="text-secondary mx-1">{{order?.total_with_shipping_fee}} {{'APP.SAR'|translate}} </span> 
                 </li>

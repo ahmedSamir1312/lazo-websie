@@ -25,9 +25,9 @@
                     <img src="assets/client_profile.svg" height="100%" width="100%"/> 
                 }
                 
-                <label id="photo_child"  for="profile_photo">  
+                <label id="photo_child" for="profile_photo">  
                     <img src="assets/shared/layout.svg"/> 
-                    <input id="profile_photo" type="file" class="custom-file-upload" multiple="" (change)="onProfileChange($event)"> 
+                    <input id="profile_photo" type="file" accept="image/*" class="custom-file-upload" multiple="" (change)="onProfileChange($event)"> 
                 </label>
             </div> 
         </div>

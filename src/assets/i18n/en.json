@@ -15,7 +15,8 @@
       "FAQ":"FAQ",
       "TERMS_CONDITIONS":"Terms & Conditions",
       "PRIVACY_POLICY":"Privacy Policy",
-      "SAR":"SAR"      
+      "SAR":"SAR",
+      "SHORT_SAR":"SAR"   
     },
   
     "AUTH_SLIDER": {
@@ -147,7 +148,8 @@
       "TO_OPTIONAL":"To: (optional)",
       "MESSAGE":"Message",
       "ORDER_TYPE":"Choose Order Type",
-      "ADDRESS_DETAILS":"Address Details"
+      "ADDRESS_DETAILS":"Address Details",
+      "SEARCH_IN_RESULT":"Search in filter result"
      },
 
     "HOME": {

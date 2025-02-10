@@ -109,13 +109,14 @@
                     <input matInput [matDatepicker]="picker" formControlName="delivery_date" (dateChange)="changeDeliveryDate($event)">
                     <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
                     <mat-datepicker #picker></mat-datepicker>
-                </mat-form-field>
-
+               </mat-form-field>
+                
                 @if(submitted && f?.delivery_date?.errors?.required) { 
                     <div class="errors custom_error" >
-                    <p class="text-danger mt-2"> {{'VALIDATION.REQUIRED_MESSAGE' |translate}}</p>
-                    </div>
-                }
+                        <p class="text-danger mt-2"> {{'VALIDATION.REQUIRED_MESSAGE' |translate}}</p> 
+                        </div>
+                }  
+              
             </div>
 
             <div class="col-12">  
@@ -143,7 +144,7 @@
                 @if(submitted && f?.delivery_time?.errors?.required) { 
                     <div class="errors custom_error">
                     <p class="text-danger mt-2"> {{'VALIDATION.REQUIRED_MESSAGE' |translate}}</p>
-                    </div>
+                    </div> 
                 }
             
             </div>

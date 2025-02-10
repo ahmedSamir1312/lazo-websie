@@ -4,7 +4,7 @@
             <ul class="nav navbar-nav">
                 <li class="nav-item active">
                     <a class="nav-link">
-                        <img src="assets/icons/location.svg" alt="logo"> <span class="text-danger mx-1">{{'APP.LOCATION'|translate}} v1.44</span>
+                        <img src="assets/icons/location.svg" alt="logo"> <span class="text-danger mx-1">{{'APP.LOCATION'|translate}} v1.45</span>
                     </a>
                 </li>
             </ul>
@@ -24,7 +24,7 @@
 
         <div class="justify-content-end navbar-collapse collapse nav-content order-3 order-md-3" [ngClass]="{'show':navbarOpen}">
             <ul class="icons_menu ml-auto nav navbar-nav align-self-center">
-                @if(isEmptyObject(user)) {  
+                <!-- @if(isEmptyObject(user)) {  
                     <li class="nav-item"> 
                         <a class="nav-link"  (click)="notificationMenuToggle(bellsToggle) ; bellsToggle=!bellsToggle ; cartToggle=true ; pofileToggle=true ">  
                             <div class="icons"  [ngClass]="{'default':bellsToggle , 'active':!bellsToggle}">  
@@ -32,7 +32,7 @@
                             </div>
                         </a>
                     </li>
-                }
+                } -->
                 
                 @if(showCart){
                     <li class="nav-item">

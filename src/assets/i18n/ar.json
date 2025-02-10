@@ -15,7 +15,8 @@
       "FAQ": "الأسئلة الشائعة",
       "TERMS_CONDITIONS": "الشروط والأحكام",
       "PRIVACY_POLICY": "سياسة الخصوصية",
-      "SAR": "ريال سعودي"
+      "SAR":"ر.س" ,
+      "SHORT_SAR": "ر.س" 
     },
   
     "AUTH_SLIDER": {
@@ -124,7 +125,7 @@
       "PHONE_PATTERN": "*يجب أن يتكون هذا الحقل من 9 أرقام ويبدأ بالرقم 5",
       "IMAGE_SIZE": "يجب أن يكون حجم الصورة أقل من 600 كيلوبايت"
     },
-  
+     
     "PLACEHOLDERS": {
       "FULL_NAME": "الاسم الكامل",
       "PHONE": "رقم الهاتف",
@@ -145,7 +146,8 @@
       "TO_OPTIONAL": "إلى: (اختياري)",
       "MESSAGE": "الرسالة",
       "ORDER_TYPE": "اختر نوع الطلب",
-      "ADDRESS_DETAILS": "تفاصيل العنوان"
+      "ADDRESS_DETAILS": "تفاصيل العنوان",
+      "SEARCH_IN_RESULT":"البحث في نتيجة الفلتر"
     },
      
     "HOME": {

@@ -1,4 +1,4 @@
-<div class="container-fluid">  
+<!-- <div class="container-fluid">   -->
     <div class="row justify-content-between">
         <div class="col-md-4 col-12">
            <h1 class="fw-bold mb-0"> {{'WHISHLIST.TITLE'|translate}} </h1>
@@ -16,7 +16,7 @@
         <div class="tabs col-12" >
             <mat-tab-group (selectedTabChange)="resetShowItem($event)" [(selectedIndex)]="matTabGroup">  
                 <mat-tab label="{{'BUTTONS.PRODUCTS'|translate}}">
-                    <div class="container mb-5"> 
+                    <div class="container-fluid mb-5"> 
                         <div class="row"> 
                             @if(products.length!=0 && show_products == false ) {     
                                 @for(product of products ; track product){
@@ -84,7 +84,7 @@
             </mat-tab-group>
         </div>
     </div>   
-</div>
+<!-- </div> -->
 
 
  

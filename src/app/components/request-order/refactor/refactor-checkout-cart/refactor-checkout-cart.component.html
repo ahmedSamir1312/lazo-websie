@@ -37,10 +37,10 @@
                                                
                                                 <h2 class="text-danger"> 
                                                     @if(item?.cart_item_total_after_discount && (item?.cart_item_total_after_discount != item?.cart_item_total_before_discount ) ){
-                                                    {{item?.cart_item_total_after_discount}} {{'APP.SAR'|translate}}  <span class="text-secondary"> <del>{{item?.cart_item_total_before_discount}} {{'APP.SAR'|translate}} </del> </span> 
+                                                    {{item?.cart_item_total_after_discount}} {{'APP.SHORT_SAR'|translate}}  <span class="text-secondary"> <del>{{item?.cart_item_total_before_discount}} {{'APP.SHORT_SAR'|translate}} </del> </span> 
                                                     }
                                                     @else {
-                                                    {{item?.cart_item_total_before_discount}} {{'APP.SAR'|translate}}  
+                                                    {{item?.cart_item_total_before_discount}} {{'APP.SHORT_SAR'|translate}}  
                                                     }
                                                 </h2>
                                             </div>
@@ -95,10 +95,10 @@
                                                 
                                                 <h2 class="text-danger"> 
                                                     @if(item?.cart_item_total_after_discount && (item?.cart_item_total_after_discount != item?.cart_item_total_before_discount ) ){
-                                                    {{item?.cart_item_total_after_discount}} {{'APP.SAR'|translate}} <span class="text-secondary"> <del>{{item?.cart_item_total_before_discount}} {{'APP.SAR'|translate}} </del> </span> 
+                                                    {{item?.cart_item_total_after_discount}} {{'APP.SHORT_SAR'|translate}} <span class="text-secondary"> <del>{{item?.cart_item_total_before_discount}} {{'APP.SHORT_SAR'|translate}} </del> </span> 
                                                     }
                                                     @else {
-                                                    {{item?.cart_item_total_before_discount}} {{'APP.SAR'|translate}} 
+                                                    {{item?.cart_item_total_before_discount}} {{'APP.SHORT_SAR'|translate}} 
                                                     }
                                                 </h2>
                                         </div>
@@ -128,10 +128,10 @@
                 @if(isEmptyObject(gift_item)) {
                     <div class="card mb-3 p-3">
                         <div class="row"> 
-                            <div class="col-lg-5 col-md-12 col-12 align-self-center mb-2">
+                            <div class="col-lg-4 col-md-12 col-12 align-self-center mb-2">
                                 <div class="items_image" [style.background-image]="'url('+gift_item?.imagePath+')'"> </div>  
                             </div>
-                            <div class="col-lg-7 col-md-12 col-12 align-self-baseline mb-2">
+                            <div class="col-lg-8 col-md-12 col-12 align-self-baseline mb-2">
                                 <div class="items_description">
                                     <div class="row">
                                         <div class="col-12 align-self-center">
@@ -139,13 +139,13 @@
                                         </div>
                                         <div class="col-12 align-self-center">
                                             <div class="row"> 
-                                                <div class="col-6 align-self-center"> 
-                                                    <h3 class="text-danger mb-0"> {{gift_item?.price}} {{'APP.SAR'|translate}} </h3>
+                                                <div class="col-xl-6 col-8 align-self-center"> 
+                                                    <h2 class="text-danger mb-0"> {{gift_item?.price}} {{'APP.SHORT_SAR'|translate}} </h2>
                                                 </div>
-                                                <div class="col-6 align-self-start">  
+                                                <div class="col-xl-6 col-4 align-self-center text-end">  
                                                     <button class="btn btn-soft-danger btn-sm" type="button" (click)="deleteItem('gift')"> 
-                                                        <img src="assets/icons/delete.svg" height="20px">
-                                                        <span> {{'BUTTONS.DELETE'|translate}}  </span>
+                                                        <img  src="assets/icons/delete.svg" height="20px">
+                                                        <span class="delete_icon"> {{'BUTTONS.DELETE'|translate}}  </span>
                                                     </button> 
                                                 </div>
                                             </div>
@@ -159,10 +159,10 @@
                 @if(isEmptyObject(card_item)) {
                     <div class="card mb-3 p-3">
                         <div class="row"> 
-                            <div class="col-lg-5 col-md-12 col-12 align-self-center mb-2">
+                            <div class="col-lg-4 col-md-12 col-12 align-self-center mb-2">
                                 <div class="items_image" [style.background-image]="'url('+card_item?.imagePath+')'"> </div>  
                             </div>
-                            <div class="col-lg-7 col-md-12 col-12 align-self-center mb-2">
+                            <div class="col-lg-8 col-md-12 col-12 align-self-center mb-2">
                                 <div class="items_description">
                                     <div class="row">
                                         <div class="col-12 align-self-center">
@@ -170,13 +170,13 @@
                                         </div>
                                         <div class="col-12 align-self-center">
                                             <div class="row"> 
-                                                <div class="col-6 align-self-center">  
-                                                    <h3 class="text-danger mb-0"> {{card_item?.price}} {{'APP.SAR'|translate}} </h3> 
+                                                <div class="col-xl-6 col-8 align-self-center">  
+                                                    <h2 class="text-danger mb-0"> {{card_item?.price}} {{'APP.SHORT_SAR'|translate}} </h2>
                                                 </div>
-                                                <div class="col-6 align-self-start">   
+                                                <div class="col-xl-6 col-4 align-self-center text-end">   
                                                     <button class="btn btn-soft-danger btn-sm" type="button" (click)="deleteItem('card')"> 
                                                         <img src="assets/icons/delete.svg" height="20px">
-                                                        <span> {{'BUTTONS.DELETE'|translate}} </span>
+                                                        <span class="delete_icon"> {{'BUTTONS.DELETE'|translate}} </span>
                                                     </button> 
                                                 </div>
                                             </div>
@@ -264,8 +264,8 @@
                                 </li>
                             }
                             <li class="row">
-                                <h3 class="col-md-4 col-6 fw-bold mb-0">{{'CART.TOTAL_PRICE'|translate}} </h3>
-                                <h3 class="col-md-8 col-6 text-end fw-bold mb-0"> {{(((subtotal_price+ this.gift_price + this.card_price +shipping_fee) - discount)).toFixed(2)}} {{'APP.SAR'|translate}} </h3>
+                                <h3 class="col-md-6 col-6 fw-bold mb-0">{{'CART.TOTAL_PRICE'|translate}} </h3>
+                                <h3 class="col-md-6 col-6 text-end fw-bold mb-0"> {{(((subtotal_price+ this.gift_price + this.card_price +shipping_fee) - discount)).toFixed(2)}} {{'APP.SAR'|translate}} </h3>
                             </li>
                         </ul>
                     </div>

@@ -21,7 +21,7 @@ html, body {
   height: 100vh;  
   background-color:$grey;
   scroll-behavior: smooth;
-  font-family: myFirstFont !important;
+ // font-family: myFirstFont !important;
 }
 
 body { 
@@ -633,6 +633,10 @@ input::-webkit-inner-spin-button {
     .mat-mdc-button-persistent-ripple::before { 
       background-color: transparent !important;
     }
+  }
+
+  .mdc-button .mdc-button__label {
+    padding: 8px;
   }
 
   // .mat-mdc-menu-item:not([disabled]):hover {
