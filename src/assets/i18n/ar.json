@@ -15,7 +15,7 @@
       "FAQ": "الأسئلة الشائعة",
       "TERMS_CONDITIONS": "الشروط والأحكام",
       "PRIVACY_POLICY": "سياسة الخصوصية",
-      "SAR":"ر.س" ,
+      "SAR":"ريال سعودي" ,
       "SHORT_SAR": "ر.س" 
     },
   
@@ -107,7 +107,7 @@
       "LOCATE_ME": "حدد موقعي",
       "SET_LOCATION": "تحديد الموقع",
       "SUBMIT": "إرسال",
-
+      "REVIEW":"المراجعات",
       "READY_MADE":"Ready made gifts",
       "VARIOUS_MADE":"Various gifts"
 
