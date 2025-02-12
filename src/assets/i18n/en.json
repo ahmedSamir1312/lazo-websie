@@ -58,7 +58,7 @@
         "RESEND":"Resend verification code",
         "SEND":"Send"
     },
- 
+     
     "BUTTONS": {
       "LOGIN":"Login",
       "SIGN_OUT":"Sign Out",

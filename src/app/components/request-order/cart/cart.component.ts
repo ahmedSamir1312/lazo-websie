@@ -264,4 +264,11 @@ export class CartComponent implements OnInit {
     }
   }
 
+  goDetails(id:any,type:any){
+    this.router.navigate([`/${type}`,id]);
+    this.router.routeReuseStrategy.shouldReuseRoute = function () {
+        return false;
+    };
+    this.cartMenuToggle(false);
+  }
 }

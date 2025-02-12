@@ -81,15 +81,15 @@ export class ProductDetailsComponent implements OnInit {
     this.route.queryParams.subscribe(params => {
       this.quantityParam = params['quantity']; // Replace 'myParam' with your parameter name
      // console.log('Query param:', this.quantityParam);
+    });
 
-   });
     this.router.events.pipe(filter((event:any) => event instanceof NavigationEnd)).subscribe((event:NavigationEnd) => {
       this.previousUrl = this.currentUrl;
       this.currentUrl = event.url;
       this.urlService.setPreviousUrl(this.previousUrl);
     });
     
-     switch(this.type) {
+    switch(this.type) {
       case 'product' : {
         this.service.productDetails(this.id).subscribe((res:any)=>{
           this.details= res?.data  ;
@@ -120,7 +120,7 @@ export class ProductDetailsComponent implements OnInit {
         })
         break ;
       };
-     }
+    }
    
     this.route.data.subscribe((res:any)=>{ 
     //     this.details= res?.data?.a?.data;
@@ -136,11 +136,11 @@ export class ProductDetailsComponent implements OnInit {
    
     this.public_service.getLanguage().subscribe((lang:any)=>{ 
       if(lang) {
-       // console.log("langlanglanglang",lang)
-      this.lang=lang;
-      this.ProductOptions.rtl = (this.lang=='en') ? false : true  ;
+        // console.log("langlanglanglang",lang)
+        this.lang=lang;
+        this.ProductOptions.rtl = (this.lang=='en') ? false : true  ;
       }
-   })
+    })
 
   //  this.cart.getRefreshEditedList().subscribe((res:any)=>{ 
   //   if(res.length!=0){
@@ -189,5 +189,15 @@ export class ProductDetailsComponent implements OnInit {
   getAllRelatedProducts() {
     this.router.navigate(['/filter'], {queryParams: { 'category': this.category_ids[0]}});  
     this.filter_service.setRefreshTitle({title:'category',value:this.details?.categories[0]?.name })
+  }
+
+  goStore(type:any,provider_id:any){
+    this.router.navigate(['/store',(type=='product'? 0 : 1) ,provider_id]).then(()=>{
+      window.scrollTo({
+        top:  0,
+        behavior: 'smooth',
+      }) ;
+    })
+    
   }
 }

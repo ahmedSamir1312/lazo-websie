@@ -213,7 +213,7 @@
  
   <h2 class="fw-bold my-4">  {{'PRODUCT_DETAILS.SOLD_BY'|translate}} </h2>
 
-  <div class="row sold_by"> 
+  <div class="row sold_by" (click)="goStore(type,details?.provider?.id)"> <!--[routerLink]="['/store',(type=='product'? 0 : 1) ,details?.provider?.id]"--> 
 
     <div class="col-10"> 
 
@@ -261,7 +261,7 @@
 
     <div class="col-2 text-end align-self-center">  
       
-      <span class="go" [routerLink]="['/store',(type=='product'? 0 : 1) ,details?.provider?.id]"> 
+      <span class="go" (click)="goStore(type,details?.provider?.id)"> <!--[routerLink]="['/store',(type=='product'? 0 : 1) ,details?.provider?.id]"--> 
         <img src="assets/icons/Arrow-Up.svg" alt="go">
       </span>
 

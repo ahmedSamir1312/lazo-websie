@@ -1,14 +1,15 @@
-@if(items && type!='seller') {  
-    <section class="product"> 
+@if(items && type!='seller') {
+    
+    <section class="product" (click)="((((type=='products' || type=='product') && items?.amount!=0)||(type=='services'||type=='service')) ? viewItemsDetails(items?.id):'')">  
         <div>  
             <div class="coverPhoto" [lazyBackground]="items?.imagePath"> </div> <!--[style.background-image]="'url('+items?.imagePath+')'"-->
             <div class="overlay"> 
-              <div (click)="addToWishList()"> <img src="assets/shared/{{items?.in_wishlist?'in_wishlist':'not_in_wishlist'}}.svg" height="32px" [ngClass]="{'img_puls':items?.in_wishlist}"> </div>   
+               <div (click)="addToWishList(); $event.stopPropagation()"> <img src="assets/shared/{{items?.in_wishlist?'in_wishlist':'not_in_wishlist'}}.svg" height="32px" [ngClass]="{'img_puls':items?.in_wishlist}"> </div>   
             </div>
             
-            <div [ngClass]="{'px-2 pb-2':isMobile,'pb-3 px-3':!isMobile}" (click)="viewItemsDetails(items?.id)">  
+            <div [ngClass]="{'px-2 pb-2':isMobile,'pb-3 px-3':!isMobile}">  
             
-                <div class="details mt-2"> <!-- (click)="viewItemsDetails(items?.id)"--> 
+                <div class="details mt-2"> 
                 
                     <h2 class="mb-2 name"> {{items?.name |titlecase}}</h2>
                     
@@ -33,7 +34,7 @@
         </div>
         <div [ngClass]="{'px-2 pb-2':isMobile ,'pb-3 px-3':!isMobile}"> 
             <!-- @if((type=="services") && (items?.card_type== "soft_card")) { -->
-                <button class="btn btn-danger w-100"  (click)="viewItemsDetails(items?.id)">{{'BUTTONS.VIEW_DETAILS'|translate}}</button> 
+                <button class="btn btn-danger w-100"  (click)="viewItemsDetails(items?.id)" [disabled]="((type=='products' || type=='product') && items?.amount==0)">{{(items.amount==0?'BUTTONS.OUT_STOCK':'BUTTONS.VIEW_DETAILS')|translate}}</button> 
             <!-- }
             @else {
               <button class="btn btn-danger w-100" (click)="prepareCartItem(items?.id)" [disabled]="items?.in_cart"> {{(items?.in_cart)? 'Added' : 'Add to cart' }} </button> 
@@ -44,10 +45,10 @@
 }
 
 @else if(items && type == 'seller') {   
-    <section class="seller"> 
+    <section class="seller" (click)="viewStoreDetails(0,items?.id)"> 
         <div class="coverPhoto seller_photo" [lazyBackground]="items?.coverImagePath"> </div> 
         <div [ngClass]="{'py-2 px-2':isMobile ,'py-3 px-3':!isMobile}"> 
-            <div class="d-flex" (click)="viewStoreDetails(0,items?.id)">   
+            <div class="d-flex">   
                 <div class="seller_img align-self-center" [lazyBackground]="items?.imagePath"></div> <!--[style.background-image]="'url('+items?.imagePath+')'"-->
                 @if(items?.is_promoted=='1'){ 
                     <div class="overlay"> 

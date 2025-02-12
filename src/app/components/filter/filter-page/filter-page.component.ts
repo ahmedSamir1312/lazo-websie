@@ -50,7 +50,7 @@ export class FilterPageComponent  implements OnInit {
   refreshSideBarTitle:boolean=false
   occasionTobBarTitle:boolean=false
 
-  public shipment_type=''
+  public shipment_type:any;
   constructor(private filter_service:FilterService  ,private top_service:TopService , private router:Router ,private route:ActivatedRoute , private toastr: ToastrService ,private viewPortScroller:ViewportScroller){ //, private toastr: ToastrService
     this.viewPortScroller.scrollToPosition([0, 0]);
     this.filter_service.getRefreshTitle().subscribe((data:any)=>{
@@ -83,10 +83,14 @@ export class FilterPageComponent  implements OnInit {
       this.matTabGroup=sessionStorage.getItem('tab')?.toString()
       switch(this.matTabGroup){
         case '0' : {
-          this.shipment_type='ready_made_gifts' ;
+          this.shipment_type=null ;
           break ;
         }
         case '1' : {
+          this.shipment_type='ready_made_gifts' ;
+          break ;
+        }
+        case '2' : {
           this.shipment_type='various_gifts' ;
           break ;
         }
@@ -95,7 +99,7 @@ export class FilterPageComponent  implements OnInit {
     else {
       this.matTabGroup=0
       sessionStorage.setItem('tab','0')
-      this.shipment_type='ready_made_gifts'
+      this.shipment_type=null
     }
     /////////////end tabs/////////////////
 
@@ -283,10 +287,14 @@ export class FilterPageComponent  implements OnInit {
     sessionStorage.setItem('tab',this.statusIndex)
     switch(this.statusIndex){
       case 0 : {
-        product_filter_form.shipment_type='ready_made_gifts' ;
+        product_filter_form.shipment_type=null ;
         break ;
       }
       case 1 : {
+        product_filter_form.shipment_type='ready_made_gifts' ;
+        break ;
+      }
+      case 2 : {
         product_filter_form.shipment_type='various_gifts' ;
         break ;
       }

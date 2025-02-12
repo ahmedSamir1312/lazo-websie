@@ -6,7 +6,7 @@
                     @for(item of cart_items; track item) {  
                         <div class="card m-3 p-3">  
                            @if(item?.product) {  
-                                <div class="row"> 
+                                <div class="row" (click)="goDetails(item?.product?.id,'product')"> 
                                     <div class="col-lg-4 col-md-4 col-12 align-self-center mb-2">
                                         <div class="items_image" [style.background-image]="'url('+item?.product?.imagePath+')'"> </div>
                                     </div>
@@ -43,7 +43,7 @@
                                                     </h2>
                                                 </div>
                                                 <div class="col-xl-3 col-md-4 col-4 text-end"> 
-                                                    <button class="btn btn-sm btn-soft-danger delete" (click)="deleteItem(item?.id ,item?.product?.id ,'product')" 
+                                                    <button class="btn btn-sm btn-soft-danger delete" (click)=" $event.stopPropagation() ; deleteItem(item?.id ,item?.product?.id ,'product')" 
                                                     style=" 
                                                     border-radius: 20%;
                                                     height: 40px;
@@ -59,19 +59,19 @@
                                 <div class="row justify-content-between"> 
                                     <div class="col-md-7 col-9 align-self-center">
                                         <div class="qty-container">
-                                            <button class="qty-btn-minus  btn btn-danger btn-rounded mr-1" type="button" (click)="updateItem(item?.id,'product', item?.product_id, item?.quantity,false ,item.id,{product_selected_list_ids:item?.product_selected_list_ids ,product_selected_list_items_ids:item?.product_selected_list_items_ids},item?.product?.amount)" [disabled]="item?.quantity==1"> <img src="assets/icons/minus.svg"> </button>
+                                            <button class="qty-btn-minus  btn btn-danger btn-rounded mr-1" type="button" (click)="$event.stopPropagation() ; updateItem(item?.id,'product', item?.product_id, item?.quantity,false ,item.id,{product_selected_list_ids:item?.product_selected_list_ids ,product_selected_list_items_ids:item?.product_selected_list_items_ids},item?.product?.amount)" [disabled]="item?.quantity==1"> <img src="assets/icons/minus.svg"> </button>
                                             <input type="text" name="qty" [value]="item?.quantity" class="input-qty" disabled/>
-                                            <button class="qty-btn-plus btn btn-danger btn-rounded ml-1" type="button"  (click)="updateItem(item?.id, 'product',item?.product_id, item?.quantity,true ,item.id ,{product_selected_list_ids:item?.product_selected_list_ids ,product_selected_list_items_ids:item?.product_selected_list_items_ids},item?.product?.amount)"> <img src="assets/icons/plus.svg"> </button>
+                                            <button class="qty-btn-plus btn btn-danger btn-rounded ml-1" type="button"  (click)="$event.stopPropagation() ; updateItem(item?.id, 'product',item?.product_id, item?.quantity,true ,item.id ,{product_selected_list_ids:item?.product_selected_list_ids ,product_selected_list_items_ids:item?.product_selected_list_items_ids},item?.product?.amount)"> <img src="assets/icons/plus.svg"> </button>
                                         </div>
                                     </div>
                                     <div class="col-md-5 col-3 align-self-center text-end edit"> 
                                         <!--[disabled]="item?.product?.lists.length==0"  -->
-                                        <button class="btn btn-soft-danger btn-sm" (click)="editItem(item?.product ,item?.quantity, 'product',item.id)"> <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px"><span> {{'BUTTONS.EDIT'|translate}}</span></button>
+                                        <button class="btn btn-soft-danger btn-sm" (click)="$event.stopPropagation() ; editItem(item?.product ,item?.quantity, 'product',item.id)"> <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px"><span> {{'BUTTONS.EDIT'|translate}}</span></button>
                                     </div>
                                 </div>
                             } 
                             @else { 
-                                <div class="row"> 
+                                <div class="row" (click)="goDetails(item?.product?.id,'service')"> 
                                     <div class="col-lg-4 col-md-4 col-12 align-self-center mb-2">
                                         <div class="items_image" [style.background-image]="'url('+item?.service?.imagePath+')'"> </div>
                                     </div>
@@ -106,7 +106,7 @@
                                                     </h2>
                                                 </div>
                                                 <div class="col-xl-3 col-md-4 col-4 text-end"> 
-                                                    <button class="btn btn-sm delete" (click)="deleteItem(item?.id,item?.service?.id ,'service')" style="background: #fde9eb;border-radius: 20%; height: 40px; width: 40px; ">
+                                                    <button class="btn btn-sm delete" (click)="$event.stopPropagation() ;deleteItem(item?.id,item?.service?.id ,'service')" style="background: #fde9eb;border-radius: 20%; height: 40px; width: 40px; ">
                                                         <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ; margin-bottom: 5px;">  
                                                     </button>
                                                 </div>
@@ -119,14 +119,14 @@
                                 <div class="row justify-content-between"> 
                                     <div class="col-md-7 col-9 align-self-center">
                                         <div class="qty-container"> 
-                                            <button class="qty-btn-minus  btn btn-danger btn-rounded mr-1" type="button" (click)="updateItem(item?.id,'service', item?.service_id,item?.quantity,false ,item.id , {service_selected_list_ids:item?.service_selected_list_ids , service_selected_list_items_ids:item?.service_selected_list_items_ids} ,'')" [disabled]="item?.quantity==1"> <img src="assets/icons/minus.svg"> </button>
+                                            <button class="qty-btn-minus  btn btn-danger btn-rounded mr-1" type="button" (click)="$event.stopPropagation() ;updateItem(item?.id,'service', item?.service_id,item?.quantity,false ,item.id , {service_selected_list_ids:item?.service_selected_list_ids , service_selected_list_items_ids:item?.service_selected_list_items_ids} ,'')" [disabled]="item?.quantity==1"> <img src="assets/icons/minus.svg"> </button>
                                             <input type="text" name="qty" [value]="item?.quantity" class="input-qty" disabled/>
-                                            <button class="qty-btn-plus btn btn-danger btn-rounded ml-1" type="button"  (click)="updateItem(item?.id ,'service',item?.service_id,item?.quantity,true ,item.id,{service_selected_list_ids:item?.service_selected_list_ids , service_selected_list_items_ids:item?.service_selected_list_items_ids},'')"> <img src="assets/icons/plus.svg"> </button>
+                                            <button class="qty-btn-plus btn btn-danger btn-rounded ml-1" type="button"  (click)="$event.stopPropagation() ; updateItem(item?.id ,'service',item?.service_id,item?.quantity,true ,item.id,{service_selected_list_ids:item?.service_selected_list_ids , service_selected_list_items_ids:item?.service_selected_list_items_ids},'')"> <img src="assets/icons/plus.svg"> </button>
                                         </div>
                                     </div>
                                     
                                     <div class="col-md-5 col-3 align-self-center text-end edit">
-                                        <button class="btn btn-soft-danger btn-sm" (click)="editItem(item?.service ,item?.quantity ,'service',item.id)">
+                                        <button class="btn btn-soft-danger btn-sm" (click)="$event.stopPropagation() ;editItem(item?.service ,item?.quantity ,'service',item.id)">
                                             <img src="assets/icons/edit_profile.svg" class="cart_edit" height="20px" width="20px"> <span> {{'BUTTONS.EDIT'|translate}}  </span> 
                                         </button>
                                     </div>
