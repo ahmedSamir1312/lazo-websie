@@ -49,7 +49,7 @@ export class FilterPageComponent  implements OnInit {
   managePagination:boolean=true;
   refreshSideBarTitle:boolean=false
   occasionTobBarTitle:boolean=false
-
+  occaion_value:any;
   public shipment_type:any;
   constructor(private filter_service:FilterService  ,private top_service:TopService , private router:Router ,private route:ActivatedRoute , private toastr: ToastrService ,private viewPortScroller:ViewportScroller){ //, private toastr: ToastrService
     this.viewPortScroller.scrollToPosition([0, 0]);
@@ -195,8 +195,9 @@ export class FilterPageComponent  implements OnInit {
               this.occasionTobBarTitle=true;
               this.refreshSideBarTitle=false;
               this.showLocalSearch=false;
-              this.scroll_form={occasions_ids:this.values , type:this.tabValue,from_web:1 , search_by_name:(this.searchInputValue?this.searchInputValue:null)}
-             
+              this.occaion_value=this.values
+              this.scroll_form={occasions_ids:this.values ,  shipment_type: this.shipment_type,type:this.tabValue,from_web:1 , search_by_name:(this.searchInputValue?this.searchInputValue:null)}
+              
               this.filterProductService(this.scroll_form)
               break ;
             };
@@ -210,7 +211,7 @@ export class FilterPageComponent  implements OnInit {
               
               
               if(storedWeb) {
-              
+                
                 let storedForm:any=JSON.parse(storedWeb)  
               
                 if( storedForm.type) { 
@@ -283,7 +284,7 @@ export class FilterPageComponent  implements OnInit {
   resetShowItem(event:any) {
     this.statusLabel =(event.tab.textLabel).toLowerCase() 
     this.statusIndex =event.index
-    let product_filter_form:any = {type:'products', from_web:1  ,search_by_name: this.searchInputValue? this.searchInputValue:null}
+    let product_filter_form:any = {type:'products',  occasions_ids: this.occaion_value ? this.occaion_value :null, from_web:1  ,search_by_name: this.searchInputValue? this.searchInputValue:null}
     sessionStorage.setItem('tab',this.statusIndex)
     switch(this.statusIndex){
       case 0 : {

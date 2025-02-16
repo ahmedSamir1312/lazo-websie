@@ -54,9 +54,9 @@
             <p class="text-end mb-0 mt-2"> 
              
               <img class="" src="assets/icons/Star.svg">  
-              <span class="mx-1">{{ details?.ratings_count|| 0}}</span>  
+              <span class="mx-1">{{details?.overall_rating }}</span>  
               
-              <span class="text-secondary"> ({{details?.overall_rating }}) </span> 
+              <span class="text-secondary"> ({{ details?.ratings_count|| 0}}) </span> 
             </p>
           </div>
 
@@ -74,35 +74,39 @@
             @if(type=='product') {  <!-- Product Details-->
 
               <ul class="list-unstyled">
-
+                
+                @if(details?.colors.length!=0) {
                 <li> 
                   <span> {{'PRODUCT_DETAILS.COLOR'|translate}} </span> 
-                  @if(details?.colors.length!=0) {
+                 
                     @for(color of details?.colors ; track color) {  
                       <span class="text-secondary multi">  <span class="d-inline-block color" [style.backgroundColor]="color?.hexcode"></span> {{color?.name|titlecase}} </span>
                     } 
-                  }
                 </li>
+                }
 
                 <li> 
-                  <span>{{'PRODUCT_DETAILS.SIZE'|translate}} </span>
+                  <span> Product Type : </span>
+                  <span class="text-secondary multi"> {{(details?.type=='Various_gifts') ? 'Various Gift' : 'Ready Made Gift'}} </span>
+                </li>
 
-                  @if(details?.sizes.length!=0) {
-
+                @if(details?.sizes.length!=0) {
+                <li> 
+                    <span>{{'PRODUCT_DETAILS.SIZE'|translate}} </span>
                     @for(size of details?.sizes ; track size) {  
                       <span class="text-secondary multi"> {{size?.name|titlecase}} </span>
                     }
-
-                  }
-
-                  @else { 
-                    <span class="text-secondary">{{'PRODUCT_DETAILS.NO_AVAILABLE_SIZE'|translate}} </span>
-                  }
                 </li>
+                }
+                @else {
+                  <li>
+                    <span class="text-secondary">{{'PRODUCT_DETAILS.NO_AVAILABLE_SIZE'|translate}} </span>
+                  </li> 
+                }
 
                 <li> 
 
-                  <span> {{'PRODUCT_DETAILS.CATEGORIES'|translate}} </span> 
+                <span> {{'PRODUCT_DETAILS.CATEGORIES'|translate}} </span> 
 
                   @if(details?.categories.length!=0) {
 
@@ -114,7 +118,6 @@
                   @else { 
                     <span class="text-secondary"> {{'PRODUCT_DETAILS.NO_AVAILABLE_CATEGORIES'|translate}} </span>
                   }
-
                 </li>
 
                 <li> 

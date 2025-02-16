@@ -20,10 +20,10 @@
           <input class="form-control result_search"  autocomplete="off" name="local_search" placeholder="{{'PLACEHOLDERS.SEARCH_IN_RESULT'|translate}}" [(ngModel)]="searchInputValue" (keyup.enter)="localSearchValue(searchInputValue)">
           <img class="local-search-icon" src="assets/icons/Search.svg" alt="search"> 
         </div>  
-       }
+        }
       </div> 
      
-     @if(  (filterType=='occasion') || (filterType=='best_products') || (filterType=='products') || (filterType=='search_results' && tabValue=='products' ) || (filterType=='filter_result' && tabValue=='products' )){ 
+     @if((address=='occasion') || (filterType=='best_products') || (filterType=='products') || (filterType=='search_results' && tabValue=='products' ) || (filterType=='filter_result' && tabValue=='products')) { 
       <div class="tabs col-12 mb-5"> 
         <mat-tab-group (selectedTabChange)="resetShowItem($event)" [(selectedIndex)]="matTabGroup">
           <mat-tab label="ALL"></mat-tab>  
