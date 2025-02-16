@@ -279,7 +279,8 @@
       "EXPECTED_TIME":"Expected Time for processing :",
       "CARD_TYPE":"Card Type :",
       "HARD_PRICE":"Price for hard card :",
-      "CARD_DATE":"Card Expiration :",
+      "CARD_DATE":"Card Duration :",
+      "CARD_DATE_HINT":"Card will be valid since",
       "ONLINE_STORE":"provide this service out of the store :",
 
       "CATEGORIES":"Categories :",

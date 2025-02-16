@@ -277,9 +277,9 @@
       "EXPECTED_TIME": "الوقت المتوقع للمعالجة:",
       "CARD_TYPE": "نوع البطاقة:",
       "HARD_PRICE": "السعر للبطاقة الصلبة:",
-      "CARD_DATE": "تاريخ انتهاء البطاقة:",
+      "CARD_DATE": "مدة البطاقة : ",
       "ONLINE_STORE": "توفير هذه الخدمة خارج المتجر:",
-  
+      "CARD_DATE_HINT":"هذه البطاقة سارية من ",
       "CATEGORIES": "الفئات:",
       "NO_AVAILABLE_CATEGORIES": "لا توجد فئات متاحة",
   

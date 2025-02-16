@@ -43,7 +43,7 @@ export const appConfig: ApplicationConfig = {
      provideAnimationsAsync() ,
      importProvidersFrom(FeatherModule.pick(icons)) ,
      provideAnimations(),
-     provideToastr({timeOut: 5000, positionClass: 'toast-bottom-left',  preventDuplicates: true, closeButton: true,  progressBar: true}),
+     provideToastr({timeOut: 10000, positionClass: 'toast-bottom-left',  preventDuplicates: true, closeButton: true,  progressBar: true}),
      provideHttpClient(withInterceptors([jwtInterceptor ,errorInterceptor])  ) ,
      provideRouter(routes, withComponentInputBinding()),
      NgxSpinnerModule  ,
