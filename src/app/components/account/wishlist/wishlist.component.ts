@@ -18,7 +18,7 @@ import Aos from 'aos';
 
 export class WishlistComponent implements OnInit {
   statusLabel:any='products';
-  // statusIndex:any;
+  statusIndex:any=0;
   matTabGroup!: any;
   products:any=[];
   services:any=[];
@@ -52,7 +52,7 @@ export class WishlistComponent implements OnInit {
 
   resetShowItem(event:any) {
     this.statusLabel =(event.tab.textLabel).toLowerCase() 
-    // this.statusIndex =event.index
+    this.statusIndex =event.index
     this.wishlistShow(this.searchInputValue)
   }
 
@@ -65,19 +65,24 @@ export class WishlistComponent implements OnInit {
     this.show_products=true ;
     this.show_service=true ;
     this.service.wishlistShow(search).subscribe((res:any)=>{
-      switch(this.statusLabel){
-        case 'products':{
+     
+      switch(this.statusIndex){
+        case 0:{
+          this.statusLabel='products';
           this.show_products=false ;
-          this.products=res['data']?.products
+          this.products=res['data']?.products;
           break ; 
         }
        
-        case 'services':{
+        case 1:{
+          this.statusLabel='services'
           this.show_service=false ;
-          this.services=res['data']?.services
+          this.services=res['data']?.services;
           break ; 
         }
       }
+
+      // console.log("Abbas",res ,res['data']?.products ,res['data']?.services ,this.show_products ,this.show_service)
      // console.log("wishlist",this.products , this.services)
     })
   }

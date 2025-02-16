@@ -90,7 +90,6 @@ export class CartComponent implements OnInit {
   }
 
   getCartItems(){
-   
     this.cart.cartShow(this.session_id).subscribe((res:any) => { //.pipe(map((res:any)=>res['data']))
       if(res?.data.length!=0){
           this.cart_type=res?.data?.shipment_type ;

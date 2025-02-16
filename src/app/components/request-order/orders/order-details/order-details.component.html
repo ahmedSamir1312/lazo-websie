@@ -277,7 +277,7 @@
                                 <div class="row">
                                     <div class="col-md-8 col-12 align-self-center"> 
                                         <div class="store_name">
-                                            <h2 class="fw-bold mb-2"> {{item?.product?.name|titlecase}}  </h2>
+                                            <h2 class="fw-bold mb-2"> {{item?.product?.name|titlecase}}  <small class="text-secondary"> ({{ (item?.product?.type == 'ready_made_gifts') ? 'Ready made' : 'Unready made' }}) </small> </h2>
                                         </div>
                                     </div>
 

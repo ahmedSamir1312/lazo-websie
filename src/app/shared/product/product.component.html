@@ -1,20 +1,20 @@
 @if(items && type!='seller') {
-    
-    <section class="product" (click)="((((type=='products' || type=='product') && items?.amount!=0)||(type=='services'||type=='service')) ? viewItemsDetails(items?.id):'')">  
+    <!-- (click)="((((type == 'products' || type == 'product') && items?.amount != 0)||(type == 'services'||type == 'service')) ? viewItemsDetails(items?.id):'')" -->
+    <section class="product" (click)="viewItemsDetails(items?.id)">  
         <div>  
             <div class="coverPhoto" [lazyBackground]="items?.imagePath"> </div> <!--[style.background-image]="'url('+items?.imagePath+')'"-->
             <div class="overlay"> 
                <div (click)="addToWishList(); $event.stopPropagation()"> <img src="assets/shared/{{items?.in_wishlist?'in_wishlist':'not_in_wishlist'}}.svg" height="32px" [ngClass]="{'img_puls':items?.in_wishlist}"> </div>   
             </div>
             
-            <div [ngClass]="{'px-2 pb-2':isMobile,'pb-3 px-3':!isMobile}">  
+            <div [ngClass]="{'px-2 pb-2' : isMobile ,'pb-3 px-3' : !isMobile }">  
             
                 <div class="details mt-2"> 
                 
                     <h2 class="mb-2 name"> {{items?.name |titlecase}}</h2>
                     
                     <h3 class="text-danger mb-2 price">
-                        @if((items?.price && !items?.price_after_discount)|| items?.price == items?.price_after_discount){ 
+                        @if((items?.price && !items?.price_after_discount) || items?.price == items?.price_after_discount){ 
                         <span class="fw-bold"> {{items?.price}} {{'APP.SHORT_SAR'|translate}}</span>
                         }
                         @else if(items?.price != items?.price_after_discount){
@@ -26,18 +26,18 @@
                 </div>
 
                 <div class="d-flex justify-content-between mb-0 rate" > 
-                    <div class="text-left align-self-center"> <img class="mb-1 me-1" src="assets/icons/Star.svg" height="15px" width="15px" title="product">  <span>{{items?.overall_rating ?(items?.overall_rating):0 }} </span> </div>
-                    <div class="text-secondary text-right align-self-center"> <span>({{items?.ratings_count ?(items?.ratings_count):0}})</span></div>
+                    <div class="text-left align-self-center"> <img class="mb-1 me-1" src="assets/icons/Star.svg" height="15px" width="15px" title="product">  <span>{{items?.overall_rating ?(items?.overall_rating) : 0 }} </span> </div>
+                    <div class="text-secondary text-right align-self-center"> <span>({{items?.ratings_count ? (items?.ratings_count) : 0}})</span></div>
                 </div>
             
             </div>
         </div>
-        <div [ngClass]="{'px-2 pb-2':isMobile ,'pb-3 px-3':!isMobile}"> 
-            <!-- @if((type=="services") && (items?.card_type== "soft_card")) { -->
-                <button class="btn btn-danger w-100"  (click)="viewItemsDetails(items?.id)" [disabled]="((type=='products' || type=='product') && items?.amount==0)">{{(items.amount==0?'BUTTONS.OUT_STOCK':'BUTTONS.VIEW_DETAILS')|translate}}</button> 
+        <div [ngClass]="{ 'px-2 pb-2' : isMobile ,'pb-3 px-3' : !isMobile}"> 
+            <!-- @if((type == "services") && (items?.card_type == "soft_card")) { -->
+                <button class="btn btn-danger w-100"  (click)="viewItemsDetails(items?.id)" [disabled]="((type == 'products' || type == 'product') && items?.amount == 0)"> {{(items.amount == 0 ? 'BUTTONS.OUT_STOCK' : 'BUTTONS.VIEW_DETAILS') |translate}}</button> 
             <!-- }
             @else {
-              <button class="btn btn-danger w-100" (click)="prepareCartItem(items?.id)" [disabled]="items?.in_cart"> {{(items?.in_cart)? 'Added' : 'Add to cart' }} </button> 
+              <button class="btn btn-danger w-100" (click)="prepareCartItem(items?.id)" [disabled]="items?.in_cart"> {{(items?.in_cart) ? 'Added' : 'Add to cart' }} </button> 
             } -->
             
         </div>
@@ -49,10 +49,12 @@
         <div class="coverPhoto seller_photo" [lazyBackground]="items?.coverImagePath"> </div> 
         <div [ngClass]="{'py-2 px-2':isMobile ,'py-3 px-3':!isMobile}"> 
             <div class="d-flex">   
-                <div class="seller_img align-self-center" [lazyBackground]="items?.imagePath"></div> <!--[style.background-image]="'url('+items?.imagePath+')'"-->
-                @if(items?.is_promoted=='1'){ 
+                <div class="seller_img align-self-center" [lazyBackground]="items?.imagePath"></div> 
+                <!--[style.background-image]="'url('+items?.imagePath+')'"-->
+                @if(items?.is_promoted == '1'){ 
                     <div class="overlay"> 
-                        <img src="assets/icons/promoted.svg"  title="product">  
+                        <!-- <img src="assets/icons/promoted.svg"  title="product">  --> 
+                        <img src="../../../assets/shared/new_promoted.svg"  title="product">   
                     </div> 
                 }
                 <div class="align-self-center ms-2 card_name">
