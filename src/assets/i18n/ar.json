@@ -279,7 +279,7 @@
       "HARD_PRICE": "السعر للبطاقة الصلبة:",
       "CARD_DATE": "مدة البطاقة : ",
       "ONLINE_STORE": "توفير هذه الخدمة خارج المتجر:",
-      "CARD_DATE_HINT":"هذه البطاقة سارية من ",
+      "CARD_DATE_HINT":"هذه البطاقة سارية من تاريخ الشراء",
       "CATEGORIES": "الفئات:",
       "NO_AVAILABLE_CATEGORIES": "لا توجد فئات متاحة",
   
