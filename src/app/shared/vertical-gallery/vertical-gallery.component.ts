@@ -10,6 +10,7 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { UnauthWishlistComponent } from '../unauth-wishlist/unauth-wishlist.component';
 import { ShowForMsPipe } from '../../pipes/show-for-ms.pipe';
 import { TranslateModule } from '@ngx-translate/core';
+import { PublicService } from '../../services/public.service';
 @Component({
   selector: 'vertical-gallery',
   standalone: true,
@@ -53,8 +54,8 @@ export class VerticalGalleryComponent  implements OnInit{
   public cart_item_id:any;
   public cart_item_quantity:any=0;
 
- 
- constructor(private route:ActivatedRoute ,private router:Router , private cart:CartService , private toastr:ToastrService ,private service:DetailsService ,public modalService: BsModalService ) {
+ count:any=0;
+ constructor(private route:ActivatedRoute ,private router:Router , private cart:CartService , private toastr:ToastrService ,private public_service:PublicService,private service:DetailsService ,public modalService: BsModalService ) {
  
    
   this.cart.getRefreshSelectedList().subscribe((res:any)=>{
@@ -91,6 +92,16 @@ export class VerticalGalleryComponent  implements OnInit{
    // console.log("cart_status cart_status",res)
   })  
  
+
+  this.public_service.getCartNotificationRefresh().subscribe((res:any)=>{
+    console.log("CCCCCCCCCC",res)
+    if(res) {
+      this.count=res
+    }
+    else {
+      this.count=0
+    }
+  })
   
 }
  product_amout :number =0
@@ -184,6 +195,9 @@ export class VerticalGalleryComponent  implements OnInit{
   addItem(form:any) {
     this.cart.addItemToCart(form).subscribe((res:any)=>{
       if(res?.status) {
+        this.count=Number(this.count)+1;
+        sessionStorage.setItem('cart_count',this.count)
+        this.public_service.setCartNotificationRefresh(this.count)
         this.addedToCart =1
         this.cart.setRefreshSelectedList({list:{ product_selected_list_ids :form?.product_selected_list_ids , product_selected_list_items_ids : form?.product_selected_list_items_ids} , in_cart:true , btn_status:1 ,id:this.id})
      
@@ -222,8 +236,7 @@ export class VerticalGalleryComponent  implements OnInit{
   }
 
   updateItem(form:any) {
-   console.log("SSSS", this.cart_item_id)
-   console.log("update",form)
+  
     this.cart.cartUpdate(form).subscribe((res:any)=>{
     if(res?.status) {
       this.addedToCart =3

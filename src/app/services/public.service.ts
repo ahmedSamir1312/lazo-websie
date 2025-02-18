@@ -6,7 +6,10 @@ import { environment } from '../../environments/environment';
   providedIn: 'root'
 })
 export class PublicService {
-  
+  private cartRefresh:BehaviorSubject<any> = new BehaviorSubject<any>(sessionStorage.getItem('cart_count')||0);
+  public getCartNotificationRefresh(): Observable<any> { return this.cartRefresh.asObservable()}  //recieve
+  public setCartNotificationRefresh(value: any):void { this.cartRefresh.next(value)} //send
+ 
   private homeRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
   public getPublicHomeRefresh(): Observable<any> { return this.homeRefresh.asObservable()}  //recieve
   public setPublicHomeRefresh(value: any):void { this.homeRefresh.next(value)} //send

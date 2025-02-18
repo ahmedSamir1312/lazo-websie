@@ -106,15 +106,15 @@
             <div class="col-12">   
                 <mat-form-field>
                     <mat-label>{{'ORDERS.DATE'|translate}}</mat-label>
-                    <input matInput [matDatepicker]="picker" formControlName="delivery_date" (dateChange)="changeDeliveryDate($event)">
+                    <input matInput [matDatepicker]="picker" formControlName="delivery_date" (dateChange)="changeDeliveryDate($event)" [matDatepickerFilter]="dateRangeFilter">
                     <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-                    <mat-datepicker #picker></mat-datepicker>
+                    <mat-datepicker #picker [startAt]="minDate"></mat-datepicker>
                </mat-form-field>
                 
                 @if(submitted && f?.delivery_date?.errors?.required) { 
                     <div class="errors custom_error" >
                         <p class="text-danger mt-2"> {{'VALIDATION.REQUIRED_MESSAGE' |translate}}</p> 
-                        </div>
+                    </div>
                 }  
               
             </div>

@@ -7,7 +7,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { TranslateModule } from '@ngx-translate/core';
 import { RefactorCheckoutService } from '../../../../services/refactor-checkout.service';
-
+import moment from 'moment';
 @Component({
   selector: 'soft-checkout-form',
   standalone: true,
@@ -20,6 +20,10 @@ export class SoftCheckoutFormComponent implements OnInit {
   show_time_range:boolean=false ;
   @Output()soft = new EventEmitter<any>();
   submitted:boolean=false;
+
+  minDate = moment().toDate();  
+  maxDate = moment("2025-02-25", "YYYY-MM-DD").toDate();  
+
   constructor(private formBuilder:FormBuilder ,private refactor_service:RefactorCheckoutService) {
     this.form = this.formBuilder.group({
       delivery_time:[null, Validators.required],
@@ -58,6 +62,11 @@ export class SoftCheckoutFormComponent implements OnInit {
       // console.log('soft Form value changed:', this.form.value);
     });
   }
+
+  dateRangeFilter = (date: Date | null): boolean => {
+    if (!date) return false;  
+    return date >= this.minDate && date <= this.maxDate;
+  };
 
   get f():any {return this.form.controls}
 }

@@ -26,6 +26,7 @@ export class ProductComponent implements OnInit {
   items:any=[];
   type:any=''; 
   sent_type:any ;
+  
   constructor(private observer:BreakpointObserver , public router:Router , private cart:CartService  ,public modalService: BsModalService, public service:PublicService, private toastr:ToastrService) {
     this.observer.observe(['(max-width:500px)']).subscribe((screenSizes: any) => {  
       if (screenSizes.matches) {

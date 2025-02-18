@@ -125,6 +125,8 @@ export class VerifyComponent implements OnInit  {
 
     this.service.login(form).subscribe((res:any)=>{
       if(res?.status) {
+        sessionStorage.setItem('cart_count',res?.data?.client?.cart_items_count)
+      //  console.log("cart_items_countcart_items_countcart_items_countcart_items_count",res?.data?.client?.cart_items_count)
         localStorage.removeItem('checkout_hard_form')
         localStorage.removeItem('checkout_soft_form')
       //  this.toastr.success(res?.message ,'Success');

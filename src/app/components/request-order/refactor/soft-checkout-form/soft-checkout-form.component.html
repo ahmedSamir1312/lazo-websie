@@ -37,7 +37,7 @@
                     <mat-label>{{'ORDERS.DATE'|translate}}</mat-label> 
                     <input matInput [matDatepicker]="soft_picker" formControlName="delivery_date">
                     <mat-datepicker-toggle matIconSuffix [for]="soft_picker"></mat-datepicker-toggle>
-                    <mat-datepicker #soft_picker></mat-datepicker>
+                    <mat-datepicker #soft_picker [startAt]="minDate"></mat-datepicker>
                 </mat-form-field>
 
                 @if(submitted && f?.delivery_date?.errors?.required) { 

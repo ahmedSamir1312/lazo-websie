@@ -38,9 +38,26 @@
                     <li class="nav-item">
                         <a class="nav-link" (click)="cartMenuToggle(cartToggle) ;cartToggle=!cartToggle ; bellsToggle=true ; pofileToggle=true ">  
                             <div class="icons"  [ngClass]="{'default':cartToggle  , 'active':!cartToggle}">  
-                            <img src="assets/icons/cart.svg" alt="cart" height="22px"  width="22px">  
+                                <img src="assets/icons/cart.svg" alt="cart" height="22px"  width="22px">    
+                               <span style="z-index: 99;
+                               position: absolute;
+                               top: 18px;
+                               padding: 6px;
+                               font-size: 11px;
+                               height: 15px;
+                               width: 15px;
+                               background: #ea4a5d;
+                               color:#fff;
+                               border-radius: 50%;"> 
+                               <span style="position: relative;
+                               bottom: 8px;
+                               right: 1px;
+                           ">{{count}}</span>   
+                            </span> 
                             </div>
+                            
                         </a>
+                       
                     </li>
                 }
                 

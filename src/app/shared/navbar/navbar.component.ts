@@ -34,12 +34,16 @@ export class NavbarComponent implements OnInit {
   user:any ={};
   showCart:boolean=true;
   lang:any='en';
+  count:number=0
   constructor(private auth:AuthService ,private cart:CartService , public service:PublicService,private router:Router ,private translate:TranslateService) { 
     this.auth.currentUser.subscribe((currentUserSubject:any) => {
       this.user = currentUserSubject ; 
      // console.log("userrrr",this.user)
     })
     
+    this.service.getCartNotificationRefresh().subscribe((res:any)=>{
+     this.count=res
+    })
     // this.service.getLanguage().subscribe((lang:any)=>{
      
     //  if(lang) {
@@ -118,9 +122,11 @@ export class NavbarComponent implements OnInit {
 
   Logout() {
     this.user={}
-    localStorage.removeItem("current_admin") ;
+    sessionStorage.removeItem('cart_count');
+    localStorage.removeItem("current_admin");
     localStorage.removeItem("token") ;
     sessionStorage.removeItem('list')
+    this.service.setCartNotificationRefresh(0) 
     this.cart.setRefreshSelectedList({list:{} , in_cart:false})
     this.auth.logout();
     // this.auth.currentUserSubject.next(null);

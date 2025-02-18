@@ -8,6 +8,7 @@ import { ToastrService } from 'ngx-toastr';
 import { CartService } from '../../../services/cart.service';
 import { OrdersService } from '../../../services/orders.service';
 import { Location } from '@angular/common';
+import { PublicService } from '../../../services/public.service';
 @Component({
   selector: 'cart',
   standalone: true,
@@ -32,8 +33,8 @@ export class CartComponent implements OnInit {
   public cart_type:any; 
   public list:any
  public item_id:any;
-  constructor(private cart:CartService ,private location: Location, private router:Router ,private route :ActivatedRoute, private translate:TranslateService,private service:OrdersService , private toastr:ToastrService){
-  
+  constructor(private cart:CartService ,private location: Location, private router:Router ,private route :ActivatedRoute, private translate:TranslateService ,private public_service:PublicService,private service:OrdersService , private toastr:ToastrService){
+    // sessionStorage.removeItem('cart_count')
     const urlTree = this.router.parseUrl(this.router.url);
     const segmentGroup = urlTree.root.children['primary'];  
     if (segmentGroup) {
@@ -57,13 +58,13 @@ export class CartComponent implements OnInit {
     //   this.list=res.list
     //   console.log("list",this.list)
     // })
+
   }
   
   ngOnInit(): void {
    this.getCartItems();
  }
-  
-  
+   
   cartMenuToggle(status:any) {
     this.hide=status
     this.cartEvent.emit(status);
@@ -94,6 +95,8 @@ export class CartComponent implements OnInit {
       if(res?.data.length!=0){
           this.cart_type=res?.data?.shipment_type ;
           this.cart_items=res['data']['cart_items']
+          sessionStorage.setItem('cart_count',this.cart_items.length)
+          this.public_service.setCartNotificationRefresh(this.cart_items.length)
           // console.log("cart_items",this.cart_items)
           this.cart_items.forEach((cart:any) => {
           this.quantity=cart?.quantity

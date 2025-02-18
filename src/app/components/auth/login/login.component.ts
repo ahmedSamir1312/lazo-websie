@@ -36,9 +36,10 @@ export class LoginComponent implements OnInit {
     });
     
   // afterNextRender(() => {
-      // this.session_id =  localStorage.getItem("session_id")  
-   // })
+  // this.session_id =  localStorage.getItem("session_id")  
+  // })
   // console.log("LOGIN",this.translate.instant('LOGIN.WELCOME_MESSAGE'))
+  
   }
   
   ngOnInit() {
@@ -47,7 +48,6 @@ export class LoginComponent implements OnInit {
       phone:[(this.phone),[ Validators.required , Validators.pattern("^(5)([0-9]){8}$") ] ], // 9 numbers start with 5    // || '589898989'
       // session_id:[this.session_id ? this.session_id : null ] 
     })
- 
   }
   
   getPhoneNumber(event:any){

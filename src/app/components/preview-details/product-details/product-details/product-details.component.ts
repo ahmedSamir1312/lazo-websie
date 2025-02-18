@@ -77,6 +77,8 @@ export class ProductDetailsComponent implements OnInit {
   } 
  }
  quantityParam:any;
+
+ 
   constructor(private route:ActivatedRoute  ,private public_service:PublicService,private service:DetailsService , private cart:CartService, private router:Router , private filter_service:FilterService,  private urlService:UrlService,private viewPortScroller:ViewportScroller  ){ 
     this.route.queryParams.subscribe(params => {
       this.quantityParam = params['quantity']; // Replace 'myParam' with your parameter name

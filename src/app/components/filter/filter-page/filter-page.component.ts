@@ -376,7 +376,7 @@ export class FilterPageComponent  implements OnInit {
     },
     (err:any)=>{
       this.showList=false;
-      this.toastr.error(err.error.errors[0] , 'Error', { timeOut: 2000,positionClass: 'toast-bottom-right'});
+      this.toastr.error(err?.error?.errors[0] , 'Error', { timeOut: 2000,positionClass: 'toast-bottom-right'}); 
     })
   }
  

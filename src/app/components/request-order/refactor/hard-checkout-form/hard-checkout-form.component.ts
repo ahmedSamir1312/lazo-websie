@@ -15,6 +15,7 @@ import { CartService } from '../../../../services/cart.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { RefactorCheckoutService } from '../../../../services/refactor-checkout.service';
 import { TranslateModule } from '@ngx-translate/core';
+import moment from 'moment';
  
 @Component({
   selector: 'hard-checkout-form',
@@ -31,6 +32,11 @@ export class HardCheckoutFormComponent implements OnInit {
   show_time_range:boolean=false ; 
   public modalRef?: BsModalRef;
   @Output()hard = new EventEmitter<any>();
+  minDate :any= moment().toDate();  
+  maxDate:any;
+  // maxDate = moment("2025-02-25", "YYYY-MM-DD").toDate();  
+ 
+   
   constructor(private refactor_service:RefactorCheckoutService ,private route:ActivatedRoute,private router:Router,private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService ) {
     
     this.form = this.formBuilder.group({
@@ -88,7 +94,49 @@ export class HardCheckoutFormComponent implements OnInit {
     });
   }
 
+  getDateAfterDays(daysString: string): any {
+    // Extract the number of days from the string (assuming format "2 days")
+    const days = parseInt(daysString.split(' ')[0], 10);
+
+    // Get the date after the extracted number of days
+    const futureDate = moment().add(days, 'days');
+    futureDate.format('YYYY-MM-DD'); // Example: "2025-02-20"
+    
+    // Format the date as needed
+    return   moment(futureDate, "YYYY-MM-DD").toDate();
+  }
+
+  // dateRangeFilter = (date: Date | null): boolean => {
+  //   if (!date) return false;  
+  //   this.maxDate=this.getDateAfterDays('2 days')
+  //   return date >= this.minDate && date <= this.maxDate;
+  // };
+
+  // dateRangeFilter = (d: Date | null): boolean => {
+  //   if (!d) return false; // Ensure d is not null
+
+  //   const date = new Date(d);
+  //   this.maxDate=this.getDateAfterDays('2 days')
+  //   // Disable dates within the range (10 Feb - 20 Feb 2024)
+  //   if (date >= this.minDate && date <= this.maxDate) {
+  //     return false;
+  //   }
+
+  //   return true; // Enable dates before and after the range
+  // };
+  dateRangeFilter = (date: Date | null): boolean => {
+    if (!date) return false; // التأكد أن التاريخ موجود
+
+    const time = date.getTime();
+    this.maxDate=this.getDateAfterDays('2 days')
   
+    const disabledStartTime = new Date(this.minDate).setHours(0, 0, 0, 0);
+    const disabledEndTime = new Date(this.maxDate).setHours(23, 59, 59, 999);
+
+    // السماح فقط إذا كان التاريخ بعد `minDate` وليس داخل النطاق المعطل
+    return time >= this.minDate && !(time >= disabledStartTime && time <= disabledEndTime);
+  };
+
   openMapModel() {
     const initialState :any= {
       data:{location:this.form.value.receiver_address, latlong:this.form.value.lat_lng}
