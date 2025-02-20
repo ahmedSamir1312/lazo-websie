@@ -284,22 +284,28 @@ export class FilterPageComponent  implements OnInit {
   resetShowItem(event:any) {
     this.statusLabel =(event.tab.textLabel).toLowerCase() 
     this.statusIndex =event.index
+    let shipment_type = null
     let product_filter_form:any = {type:'products',  occasions_ids: this.occaion_value ? this.occaion_value :null, from_web:1  ,search_by_name: this.searchInputValue? this.searchInputValue:null}
     sessionStorage.setItem('tab',this.statusIndex)
     switch(this.statusIndex){
       case 0 : {
-        product_filter_form.shipment_type=null ;
+        shipment_type=null
+        product_filter_form.shipment_type=shipment_type ;
         break ;
       }
       case 1 : {
-        product_filter_form.shipment_type='ready_made_gifts' ;
+        shipment_type='ready_made_gifts'
+        product_filter_form.shipment_type=shipment_type  ;
         break ;
       }
       case 2 : {
-        product_filter_form.shipment_type='various_gifts' ;
+        shipment_type='various_gifts'
+        product_filter_form.shipment_type=shipment_type  ;
         break ;
       }
     }
+
+    this.top_service.setTabRefresh(shipment_type)
     this.filterProductService(product_filter_form)
  }
 

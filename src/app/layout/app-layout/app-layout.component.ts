@@ -1,19 +1,19 @@
 import { Component , OnInit } from '@angular/core';
-import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { RouterModule } from '@angular/router';
 import { NavbarComponent } from '../../shared/navbar/navbar.component';
 import { CommonModule } from '@angular/common';
-import { CartService } from '../../services/cart.service';
 import { TopbarFilterComponent } from '../../components/filter/topbar-filter/topbar-filter.component';
 import { CartComponent } from '../../components/request-order/cart/cart.component';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { MobileNavbarComponent } from '../../shared/mobile-navbar/mobile-navbar.component';
 import { TranslateModule } from '@ngx-translate/core';
-import { NewMegaMenuComponent } from '../../shared/new-mega-menu/new-mega-menu.component';
+import { HideCartDirective } from '../../directives/hide-cart.directive';
+// import { NewMegaMenuComponent } from '../../shared/new-mega-menu/new-mega-menu.component';
  
 @Component({
   selector: 'app-app-layout',
   standalone: true,
-  imports: [RouterModule, TranslateModule,NavbarComponent ,TopbarFilterComponent,CartComponent ,MobileNavbarComponent ,CommonModule],
+  imports: [RouterModule, TranslateModule,NavbarComponent ,TopbarFilterComponent,CartComponent ,MobileNavbarComponent ,CommonModule ,HideCartDirective],
   templateUrl: './app-layout.component.html',
   styleUrl: './app-layout.component.scss',
 })
@@ -23,7 +23,8 @@ export class AppLayoutComponent implements OnInit{
   cartHide:boolean=false ;
   bellHide:boolean=false ;
   mob_toggle:boolean=false;
-  constructor( private router:Router , private route:ActivatedRoute ,private observer: BreakpointObserver,private cart:CartService) {
+ 
+  constructor(private observer: BreakpointObserver ) {
     window.scrollTo({
       top:  0,
       behavior: 'smooth',
@@ -41,9 +42,8 @@ export class AppLayoutComponent implements OnInit{
   ngOnInit(): void {
   
   }
-  
+ 
   cartMenuToggle(event:any){
-   
     if(event) {
       document.body.style.overflowY = 'hidden';
       this.cartHide=true;

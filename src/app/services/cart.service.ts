@@ -50,10 +50,7 @@ export class CartService {
   }
  
   cartUpdate(form:any) {
- 
-    // formData.append('cart_item_id',form?.cart_item_id)
-    // formData.append('quantity',form?.quantity)
-    const formData:any = new FormData()
+   const formData:any = new FormData()
     for (const [key, value] of Object.entries(form)) {
       if(value!=null) {
         formData.append(key,`${value}`)
@@ -67,6 +64,17 @@ export class CartService {
     formData.append('cart_item_id',cart_item_id)
     return this.http.post(`${environment.endpoint}/cart-item/delete`,formData)
   }
+
+  cartCalculate(form:any) {
+    const formData:any = new FormData()
+    for (const [key, value] of Object.entries(form)) {
+      if(value!=null) {
+        formData.append(key,`${value}`)
+      }
+   }
+   return this.http.post(`${environment.endpoint}/cart/calculate`,formData)
+     
+  }
   
   wishlistShow(search:any){
     if(search!='') {
@@ -77,6 +85,7 @@ export class CartService {
     } 
    
   }
+
   addToWishList(type:any,id:any){
     const formData:any = new FormData()
     switch (type) {

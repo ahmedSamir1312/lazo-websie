@@ -36,12 +36,14 @@ export class SideFilterComponent implements OnInit {
   public cats=[]
   public occa=[]
   public rate=[]
-
+  public shipment_type:any;
+  public tab:any;
   constructor(private public_service:PublicService ,private filter_service:FilterService ,private top_service:TopService ,private formBuilder:FormBuilder , private route:ActivatedRoute ,private router:Router  ,private viewPortScroller:ViewportScroller) {
     //  this.cats = this.categories.map((control:any) => this.formBuilder.control(false));
     //  this.occa = this.occasions.map((control:any) => this.formBuilder.control(false));
     
-   
+     
+
     this.rate = this.rates.map((control:any) => this.formBuilder.control(false));
      
     this.form = this.formBuilder.group({ 
@@ -93,13 +95,53 @@ export class SideFilterComponent implements OnInit {
       }
     }) 
 
+    this.top_service.getTabRefresh().subscribe((res:any)=>{
+      if(res) {
+         
+        this.shipment_type=res
+      }else {
+        this.tab = sessionStorage.getItem('tab')
+        switch(this.tab) {
+          case '0' : {
+            this.shipment_type=null
+            break;
+          }
+          case '1' : {
+            this.shipment_type='ready_made_gifts'
+            break;
+          }
+          case '2' : {
+            this.shipment_type='various_gifts'
+            break;
+          }
+        }
+      }
+      console.log("shipment_type",this.shipment_type)
+    })
+
     this.top_service.getLocalSearchRefresh().subscribe((res)=>{
       let storedWeb:any = sessionStorage.getItem('web');
+   
+      // switch(this.tab) {
+      //   case 0 : {
+      //     this.shipment_type=null
+      //     break;
+      //   }
+      //   case 1 : {
+      //     this.shipment_type='ready_made_gifts'
+      //     break;
+      //   }
+      //   case 2 : {
+      //     this.shipment_type='various_gifts'
+      //     break;
+      //   }
+      // }
       if(res) {
         this.searchInputValue=res;
         if(storedWeb) {
           let storedForm=JSON.parse(storedWeb)  
           storedForm.search_by_name=this.searchInputValue ;
+          storedForm.shipment_type=this.shipment_type
           let updatedForm = JSON.stringify(storedForm)
           sessionStorage.setItem('web',updatedForm)
          
@@ -110,6 +152,7 @@ export class SideFilterComponent implements OnInit {
         if(storedWeb) {
           let storedForm=JSON.parse(storedWeb)  
           storedForm.search_by_name=null ;
+          storedForm.shipment_type=this.shipment_type
           let updatedForm = JSON.stringify(storedForm)
           sessionStorage.setItem('web',updatedForm)
         }
@@ -187,6 +230,21 @@ export class SideFilterComponent implements OnInit {
         
           case 'web': { 
             let storedWeb:any = sessionStorage.getItem('web');
+           
+            // switch(this.tab) {
+            //   case 0 : {
+            //     this.shipment_type=null
+            //     break;
+            //   }
+            //   case 1 : {
+            //     this.shipment_type='ready_made_gifts'
+            //     break;
+            //   }
+            //   case 2 : {
+            //     this.shipment_type='various_gifts'
+            //     break;
+            //   }
+            // }     
             if(storedWeb) {
               let storedForm=JSON.parse(storedWeb)  
               this.type_field ='filter_result';
@@ -350,7 +408,6 @@ export class SideFilterComponent implements OnInit {
   applyForm() {
     
     this.filter_service.setRefreshTitle({title:'filter_result', value:this.searchInputValue})
-
     const selectedCategories= this.form.value.categories_ids.map((checked:any, i:any) => checked ? this.categories[i].id : null).filter((value:any) => value !== null);
     const selectedOccasions= this.form.value.occasions_ids.map((checked:any, i:any) => checked ? this.occasions[i].id : null).filter((value:any) => value !== null);
     const selectedRatings= this.form.value.ratings.map((checked:any, i:any) => checked ? this.rates[i].id: null).filter((value:any) => value !== null);
@@ -363,7 +420,8 @@ export class SideFilterComponent implements OnInit {
       price_to : this.form.value.price_to ,
       type:null,
       from_web:1,
-      search_by_name:this.searchInputValue?this.searchInputValue:null
+      search_by_name:this.searchInputValue?this.searchInputValue:null,
+      shipment_type:this.shipment_type || null
     }
     
     for (const [key, value] of Object.entries(this.sendForm)) {
@@ -473,7 +531,7 @@ export class SideFilterComponent implements OnInit {
     this.form.patchValue({
       is_promoted:null
     })
-
+    
     let storedWeb:any = sessionStorage.getItem('web');
     if(storedWeb) {
       

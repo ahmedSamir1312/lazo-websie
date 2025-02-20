@@ -38,7 +38,7 @@ export class ProductDetailsComponent implements OnInit {
  public previousUrl:any;
  public currentUrl:any
  public lang:any='en';
-
+ show_hint:boolean=false
  selected_data:any=null
  ProductOptions: OwlOptions = {
   rtl:false,

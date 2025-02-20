@@ -171,8 +171,16 @@
     
                 <li> 
                   <span>{{'PRODUCT_DETAILS.CARD_DATE'|translate}}</span> 
-                  <span class="text-secondary"> {{details?.card_expiration}} ({{'PRODUCT_DETAILS.CARD_DATE_HINT'|translate}}) </span> 
+                  <span class="text-secondary"> {{details?.card_expiration}}</span> 
                    
+                  <a class="mx-1 float-end" (click)="show_hint=!show_hint"> 
+                    <img class="mb-2" src="assets/shared/note.svg">   
+                    @if(show_hint) {
+                      <span class="mb-2 text-secondary fw-normal"> {{'PRODUCT_DETAILS.CARD_DATE_HINT'|translate}} </span>
+                    }
+                  </a>
+                   
+                  
                 </li>
 
                 <li> 

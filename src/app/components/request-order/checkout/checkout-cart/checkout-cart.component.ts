@@ -171,6 +171,7 @@ export class CheckoutCartComponent implements OnInit {
     this.cart.cartShow(this.session_id).pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
     
       if(items.length!=0){
+        sessionStorage.setItem('expected_processing_time',items?.expected_processing_time)
         this.service.setdeleteRefresh(null)
         //console.log("items ++ ",items)
         // if(deleted==false) {

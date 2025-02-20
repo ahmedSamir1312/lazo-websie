@@ -226,6 +226,7 @@
       "ORDER_PRICE": "سعر الطلب",
       "DISCOUNT": "الخصم",
       "SHIPPING_FEE": "رسوم الشحن",
+      "PACKAGE_FEE":"رسوم التغلييف",
       "TOTAL_PRICE": "إجمالي السعر",
       "PAYMENT_SUMMARY": "ملخص الدفع",
       "CHECKOUT": "الدفع",

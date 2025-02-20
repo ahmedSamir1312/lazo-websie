@@ -248,8 +248,14 @@
                             @if(( refactor_type!='instant') || (refactor_type=='instant' && discount != 0)){  <!-- hide order price in case no discount because order_price==total_price -->
                             <li class="row">
                                 <h3 class="col-lg-4 col-md-6 col-6"> {{'CART.ORDER_PRICE'|translate}} </h3>
-                                <h3 class="col-lg-8 col-md-6 col-6 text-end text-secondary">{{((+subtotal_price) + this.gift_price + this.card_price ).toFixed(2)}} {{'APP.SAR'|translate}} </h3>
+                                <h3 class="col-lg-8 col-md-6 col-6 text-end text-secondary">{{ subtotal_price }} {{'APP.SAR'|translate}} </h3>
                             </li>
+                            @if(packaging_fee!=0) {  
+                            <li class="row">
+                                <h3 class="col-md-8 col-8"> {{'CART.PACKAGE_FEE'|translate}} </h3>
+                                <h3 class="col-md-4 col-4 text-end text-secondary"> {{packaging_fee}} {{'APP.SAR'|translate}} </h3>
+                            </li>
+                            }
                            } 
                             @if(shipping_fee!=0){ <!-- no shipping fee for instant order-->
                             <li class="row">
@@ -265,7 +271,7 @@
                             }
                             <li class="row">
                                 <h3 class="col-md-6 col-6 fw-bold mb-0">{{'CART.TOTAL_PRICE'|translate}} </h3>
-                                <h3 class="col-md-6 col-6 text-end fw-bold mb-0"> {{(((subtotal_price+ this.gift_price + this.card_price +shipping_fee) - discount)).toFixed(2)}} {{'APP.SAR'|translate}} </h3>
+                                <h3 class="col-md-6 col-6 text-end fw-bold mb-0"> {{total_price }} {{'APP.SAR'|translate}} </h3>
                             </li>
                         </ul>
                     </div>

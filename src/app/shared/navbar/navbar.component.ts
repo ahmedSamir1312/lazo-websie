@@ -35,7 +35,7 @@ export class NavbarComponent implements OnInit {
   showCart:boolean=true;
   lang:any='en';
   count:number=0
-  constructor(private auth:AuthService ,private cart:CartService , public service:PublicService,private router:Router ,private translate:TranslateService) { 
+  constructor(private auth:AuthService ,private cart:CartService , public service:PublicService,private router:Router) { 
     this.auth.currentUser.subscribe((currentUserSubject:any) => {
       this.user = currentUserSubject ; 
      // console.log("userrrr",this.user)
@@ -44,6 +44,7 @@ export class NavbarComponent implements OnInit {
     this.service.getCartNotificationRefresh().subscribe((res:any)=>{
      this.count=res
     })
+
     // this.service.getLanguage().subscribe((lang:any)=>{
      
     //  if(lang) {
@@ -87,6 +88,7 @@ export class NavbarComponent implements OnInit {
   }
  
   ngOnInit() {}
+
   changeLanguage(lang:any){
     if(lang=='ar') {
       this.lang='en';

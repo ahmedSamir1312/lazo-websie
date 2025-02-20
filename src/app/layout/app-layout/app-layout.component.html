@@ -1,4 +1,4 @@
-<section class="layout" >
+<section class="layout">
   @if(!mob_toggle) { 
     <app-navbar (cartEvent)="cartMenuToggle($event)" (notificationEvent)="bellMenuToggle($event)"></app-navbar> 
   }
@@ -16,7 +16,7 @@
 <!--[@slideInOut]="menuState" -->
  
 @if(cartHide) {  
-  <cart class="notification-nav" (cartEvent)="cartMenuToggle($event)" [ngClass]="{'show':cartHide ,'hide':!cartHide }"></cart> 
+  <cart class="notification-nav" (cartEvent)="cartMenuToggle($event)" [ngClass]="{'show':cartHide ,'hide':!cartHide }" appHideCart></cart> 
 } 
 <!-- @if(bellHide) { 
   <notification class="notification-nav"  (notificationEvent)="bellMenuToggle($event)" [ngClass]="{'show':bellHide ,'hide':!bellHide }"></notification>   

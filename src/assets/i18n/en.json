@@ -228,6 +228,7 @@
       "ORDER_PRICE":"Order Price",
       "DISCOUNT":"Discount",
       "SHIPPING_FEE":"Shipping Fee",
+      "PACKAGE_FEE":"Packaging Fee",
       "TOTAL_PRICE":"Total Price",
       "PAYMENT_SUMMARY":"Payment Summary",
       "CHECKOUT":"CheckOut",
@@ -248,7 +249,7 @@
       "ADD_MESAGE":"Add your message",
 
       "ASK_ADDRESS":"Ask the recipient for the address",
-      "ASK_DESCRIPTION":"We will collect the address from the recipient. Delivery time may be impacted if recipient is unreachable ",
+      "ASK_DESCRIPTION":"We will collect the address from the recipient. Delivery time may be impacted if recipient is unreachable",
       "SELF_ORDER":"Self Order",
       "RECIEVER_ORDER":"Receiver Order",
       "SELECT_LOCATION":"Select Location on map",

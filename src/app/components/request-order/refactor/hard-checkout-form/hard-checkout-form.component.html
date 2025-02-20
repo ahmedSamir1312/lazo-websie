@@ -7,10 +7,10 @@
                     <ng-option [value]="type"> {{((type=='self_order')?('CART.SELF_ORDER') : ('CART.RECIEVER_ORDER'))|translate}} </ng-option>
                 }
                 </ng-select>  
-
+                      
                 @if(submitted && f.order_type?.errors?.required) { 
                     <div class="errors">
-                    <p class="text-danger mt-2"> {{'VALIDATION.REQUIRED_MESSAGE' |translate}}</p>
+                       <p class="text-danger mt-2"> {{'VALIDATION.REQUIRED_MESSAGE' |translate}}</p>
                     </div>
                 }
             </div>
@@ -22,7 +22,7 @@
                             <div class="row"> 
                                 <div class="col-11 align-self-center">
                                     <h3 class="mb-1">{{'CART.ASK_ADDRESS'|translate}}</h3>
-                                    <p class="text-secondary">{{'CART.ASK_DESCRIPTION'}} </p>
+                                    <p class="text-secondary">{{'CART.ASK_DESCRIPTION'|translate}} </p>
                                 </div>
                                 <div class="col-1 text-end align-self-center">
                                     <mat-slide-toggle class="example-margin" [checked]="showMap" (change)="showMap=!showMap ;changeRecipientStatus($event)"></mat-slide-toggle>
@@ -34,6 +34,8 @@
             
             <h2 class="fw-bold mx-2">{{'ORDERS.RECIPIENT_LOCATION'|translate}}</h2>
 
+            @if(form.value.order_type!='self_order'){ 
+
             <div class="form-floating col-12 mb-3">
                 <input autocomplete="off" type="text" class="form-control" id="name" placeholder="{{'CART.RECIEVER_NAME'|translate}}" formControlName="receiver_name">
                 <label for="name">{{'CART.RECIEVER_NAME'|translate}}</label>
@@ -44,6 +46,8 @@
                     </div>
                 }
             </div>
+            
+            }
 
             <div class="form-floating col-12 mb-3">
                 <input autocomplete="off" type="number" [min]="0" class="form-control" id="phone" placeholder="{{'ORDERS.RECIPIENT_PHONE'|translate}}" formControlName="receiver_phone">
@@ -78,7 +82,8 @@
                 <input autocomplete="off" type="text" class="form-control" id="address_details" placeholder="{{'PLACEHOLDERS.ADDRESS_DETAILS'|translate}}" formControlName="receiver_address_details"> <!--Address Details (optional)-->
                 <label for="address_details">{{'PLACEHOLDERS.ADDRESS_DETAILS'|translate}} {{'PLACEHOLDERS.OPTIONAL'|translate}} </label>
             </div>
-            
+
+            @if(form.value.order_type!='self_order'){ 
             <h2 class="fw-bold mx-2">{{'CART.ADD_MESAGE'|translate}}</h2>
 
             <div class="form-floating col-12 mb-3">
@@ -100,6 +105,7 @@
                     </div>
                 }
             </div>
+            }
 
             <h2 class="fw-bold mx-2">{{'CART.DELIVERY_INFO'|translate}}</h2>
             
@@ -149,6 +155,7 @@
             
             </div>
 
+            @if(form.value.order_type!='self_order'){ 
             <div class="col-12">
                 <div class="recipient p-3 mb-3" style="background-color:#F4F5F7;border:1px solid #E9EAEF ;border-radius: 5px;"> 
                     <div class="row"> 
@@ -162,6 +169,7 @@
                     </div>
                 </div>
             </div>
+            }
         </div>
     </div>
 </form>

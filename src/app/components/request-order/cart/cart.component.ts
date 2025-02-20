@@ -32,7 +32,8 @@ export class CartComponent implements OnInit {
   public route_id:any;
   public cart_type:any; 
   public list:any
- public item_id:any;
+  public item_id:any;
+  public packaging_fee:any ;
   constructor(private cart:CartService ,private location: Location, private router:Router ,private route :ActivatedRoute, private translate:TranslateService ,private public_service:PublicService,private service:OrdersService , private toastr:ToastrService){
     // sessionStorage.removeItem('cart_count')
     const urlTree = this.router.parseUrl(this.router.url);
@@ -94,33 +95,39 @@ export class CartComponent implements OnInit {
     this.cart.cartShow(this.session_id).subscribe((res:any) => { //.pipe(map((res:any)=>res['data']))
       if(res?.data.length!=0){
           this.cart_type=res?.data?.shipment_type ;
+          sessionStorage.setItem('expected_processing_time',res?.data?.expected_processing_time)
           this.cart_items=res['data']['cart_items']
           sessionStorage.setItem('cart_count',this.cart_items.length)
           this.public_service.setCartNotificationRefresh(this.cart_items.length)
           // console.log("cart_items",this.cart_items)
-          this.cart_items.forEach((cart:any) => {
-          this.quantity=cart?.quantity
-          // this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity))  ; 
-          this.subtotal_price += (Number(cart?.cart_item_total_after_discount)* Number(cart?.quantity))  ; 
-          this.subtotal_price=Number((this.subtotal_price).toFixed(2))
-
-          if(this.subtotal_price>500){
-            this.shipping_fee=0 ;
-          }
-          else {
-            this.shipping_fee=30 ;
-          }
-          this.total_price=this.subtotal_price + this.shipping_fee-this.discount  ;
-         
-        });
+          //   this.cart_items.forEach((cart:any) => {
+          //   this.quantity=cart?.quantity
+          //   this.subtotal_price += (Number(cart?.cart_item_total_after_discount)* Number(cart?.quantity))  ; 
+          //   this.subtotal_price=Number((this.subtotal_price).toFixed(2))
+          //   if(this.subtotal_price>500){
+          //     this.shipping_fee=0 ;
+          //   }
+          //   else {
+          //     this.shipping_fee=30 ;
+          //   }
+          //   this.total_price=this.subtotal_price + this.shipping_fee-this.discount  ;
+         // });
+      
+        let form :any = {
+          cart_id : res?.data?.id ,
+          promocode: this.code || null ,
+          gift_box_id: null ,
+          gift_card_id : null
+        }
+        this.cartCalculations(form)
       }
       else {
         this.cart_items=[]
       }
 
-      if(this.code){
-        this.getDiscountValue(this.code)
-      }
+      // if(this.code){
+      //   this.getDiscountValue(this.code)
+      // }
       
      },(err:any)=>{
         this.cart_items=[]
@@ -137,22 +144,22 @@ export class CartComponent implements OnInit {
      })
   }
 
-  getDiscountValue(code:any){
-    this.service.promoCode(code).subscribe((res:any)=>{
-      if(res?.data?.type=="percent") {
-        this.discount=(this.subtotal_price*(res?.data?.value))/100 ;
-        this.discount=Number((this.discount).toFixed(2)) 
-      }
-      else {
-        this.discount=res?.data?.value;
-      }
-      this.total_price=this.subtotal_price + this.shipping_fee- this.discount ;
-    },(err:any)=>{
-      this.discount=0;
-      // this.toastr.error('Error',err?.error?.errors[0])
-    })
+  // getDiscountValue(code:any){
+  //   this.service.promoCode(code).subscribe((res:any)=>{
+  //     if(res?.data?.type=="percent") {
+  //       this.discount=(this.subtotal_price*(res?.data?.value))/100 ;
+  //       this.discount=Number((this.discount).toFixed(2)) 
+  //     }
+  //     else {
+  //       this.discount=res?.data?.value;
+  //     }
+  //     this.total_price=this.subtotal_price + this.shipping_fee- this.discount ;
+  //   },(err:any)=>{
+  //     this.discount=0;
+  //     // this.toastr.error('Error',err?.error?.errors[0])
+  //   })
     
-  }
+  // }
 
   editItem(item:any ,quantity:any,type:any,cart_item_id:any) {
     this.quantity=quantity
@@ -188,12 +195,10 @@ export class CartComponent implements OnInit {
      let form:any = {
       cart_item_id:item_id,
       quantity:item_quantity,
-      //session_id:this.session_id||null
      }
-    // console.log("formformformform",form)
+  
     this.quantity=item_quantity;
-    //console.log(this.quantity ,stock_quantity)
-    // timer(300).subscribe(()=>{
+    
       if((this.quantity>Number(stock_quantity)) && type=='product') {
         this.toastr.error(`${this.translate.instant('CART.AVAILABLE_QUANITY')} ${stock_quantity}`,'Error')
       }
@@ -203,28 +208,34 @@ export class CartComponent implements OnInit {
           this.cart_items=res?.data['cart_items'];
           if (res?.status) {
             this.cart_items.forEach((cart:any) => {
-            
-              // this.subtotal_price += (Number(cart?.price)* Number(cart?.quantity))  ; 
-              this.subtotal_price += (Number(cart?.cart_item_total_after_discount)* Number(cart?.quantity))  ; 
+            //   this.subtotal_price += (Number(cart?.cart_item_total_after_discount)* Number(cart?.quantity))  ; 
                
-              this.subtotal_price=Number((this.subtotal_price).toFixed(2))
+            //   this.subtotal_price=Number((this.subtotal_price).toFixed(2))
     
-              if(this.subtotal_price>500){
-                this.shipping_fee=0 ;
-              }
-              else {
-                this.shipping_fee=30 ;
-              }
-            this.total_price=this.subtotal_price + this.shipping_fee -this.discount ;
+            //   if(this.subtotal_price>500){
+            //     this.shipping_fee=0 ;
+            //   }
+            //   else {
+            //     this.shipping_fee=30 ;
+            //   }
+            // this.total_price=this.subtotal_price + this.shipping_fee -this.discount ;
             this.cartMenuToggle(true) // to prevent closing cart in case of update quantity in url.
     
              this.cart.setRefreshSelectedList({list:lists ,in_cart:true, id:id , cart_item_id:cart_item_id, quantity:this.quantity}) // to change details button from add to cart to save change in case of change cart item quantity
             
             });
+
+            let form :any = {
+              cart_id : res?.data?.id ,
+              promocode: this.code || null ,
+              gift_box_id: null ,
+              gift_card_id : null
+            }
+            this.cartCalculations(form)
           }
         }) 
       }
-    // })
+    
   }
   
   deleteItem(cart_item_id:any , id:any ,type:any){
@@ -247,6 +258,16 @@ export class CartComponent implements OnInit {
     })
   }
 
+  cartCalculations(form:any) {
+    this.cart.cartCalculate(form).subscribe((res:any)=>{
+       console.log("form 00 ",res)
+      this.subtotal_price = res?.data?.total_before
+      this.discount= res?.data?.discount_total
+      this.total_price= res?.data?.total_after
+      this.shipping_fee=res?.data?.shipping_fee
+      this.packaging_fee = res?.data?.packaging_fee
+    })
+  }
 
   removeQueryParam(paramKey: string) {
     const currentUrl = this.location.path(); // Get the current URL with query params

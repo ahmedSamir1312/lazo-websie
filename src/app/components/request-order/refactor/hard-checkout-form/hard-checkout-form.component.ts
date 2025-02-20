@@ -16,6 +16,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { RefactorCheckoutService } from '../../../../services/refactor-checkout.service';
 import { TranslateModule } from '@ngx-translate/core';
 import moment from 'moment';
+import { AuthService } from '../../../../services/auth.service';
  
 @Component({
   selector: 'hard-checkout-form',
@@ -32,13 +33,16 @@ export class HardCheckoutFormComponent implements OnInit {
   show_time_range:boolean=false ; 
   public modalRef?: BsModalRef;
   @Output()hard = new EventEmitter<any>();
-  minDate :any= moment().toDate();  
-  maxDate:any;
-  // maxDate = moment("2025-02-25", "YYYY-MM-DD").toDate();  
- 
-   
-  constructor(private refactor_service:RefactorCheckoutService ,private route:ActivatedRoute,private router:Router,private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService ) {
+  public minDate :any ; 
+  public maxDate:any;
+  user:any
+  constructor(private refactor_service:RefactorCheckoutService , private auth:AuthService  ,private formBuilder:FormBuilder ,public modalService: BsModalService ) {
     
+    this.auth.currentUser.subscribe((currentUserSubject:any) => {
+      this.user = currentUserSubject ; 
+      //console.log("userrrr",this.user)
+    })
+
     this.form = this.formBuilder.group({
       // payment_method:['Credit Card'],
       // promocode:[null], 
@@ -85,6 +89,12 @@ export class HardCheckoutFormComponent implements OnInit {
       }
     //  this.hard.emit({form:hard,status:true})
     }
+
+    let expected_processing_time = sessionStorage.getItem('expected_processing_time') 
+    if(expected_processing_time) {
+      this.minDate = moment().toDate();
+      this.maxDate=this.getDateAfterDays(expected_processing_time)
+    }
   }
    
   ngOnInit(): void {
@@ -128,7 +138,7 @@ export class HardCheckoutFormComponent implements OnInit {
     if (!date) return false; // التأكد أن التاريخ موجود
 
     const time = date.getTime();
-    this.maxDate=this.getDateAfterDays('2 days')
+    // this.maxDate=this.getDateAfterDays('2 days')
   
     const disabledStartTime = new Date(this.minDate).setHours(0, 0, 0, 0);
     const disabledEndTime = new Date(this.maxDate).setHours(23, 59, 59, 999);
@@ -164,10 +174,23 @@ export class HardCheckoutFormComponent implements OnInit {
       this.f['card_message'].setValidators([]);
       this.f['card_message'].updateValueAndValidity();
 
+      this.f['receiver_name'].setValidators([]);
+      this.f['receiver_name'].updateValueAndValidity();
+
+      this.form.patchValue({
+        receiver_phone: this.user?.client?.phone || null
+      })
     }
     else {
       this.f['card_message'].setValidators([Validators.required]);
       this.f['card_message'].updateValueAndValidity();
+
+      this.f['receiver_name'].setValidators([Validators.required]);
+      this.f['receiver_name'].updateValueAndValidity();
+
+      this.form.patchValue({
+        receiver_phone:null
+      })
     }
     
   }
