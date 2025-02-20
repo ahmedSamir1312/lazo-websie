@@ -42,7 +42,12 @@ export class NavbarComponent implements OnInit {
     })
     
     this.service.getCartNotificationRefresh().subscribe((res:any)=>{
-     this.count=res
+    if(res) {
+      this.count=res
+    }else {
+      this.count=0
+    }
+     
     })
 
     // this.service.getLanguage().subscribe((lang:any)=>{

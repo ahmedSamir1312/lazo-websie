@@ -243,11 +243,13 @@ export class CartComponent implements OnInit {
       this.subtotal_price=0
       this.getCartItems(); 
       if((res?.items_count==0)) {
+       sessionStorage.setItem('cart_count','0') 
        sessionStorage.removeItem('promo_code')
+       this.public_service.setCartNotificationRefresh(0)
       
       }
     
-      if(this.item_id==id) {
+      if(this.item_id==id) { 
         this.removeQueryParam('quantity')
         this.removeQueryParam('case')
         this.cart.setRefreshSelectedList({list:{}  , cart_item_id:cart_item_id ,id:id , quantity:0}) // in_cart:false  ,
@@ -260,7 +262,6 @@ export class CartComponent implements OnInit {
 
   cartCalculations(form:any) {
     this.cart.cartCalculate(form).subscribe((res:any)=>{
-       console.log("form 00 ",res)
       this.subtotal_price = res?.data?.total_before
       this.discount= res?.data?.discount_total
       this.total_price= res?.data?.total_after
