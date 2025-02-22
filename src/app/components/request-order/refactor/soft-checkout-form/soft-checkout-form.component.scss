@@ -253,3 +253,13 @@
     transform: translateY(1.5rem);
 }
 }
+ 
+.disable_time {
+    pointer-events: none;
+    text-decoration: line-through;
+}
+
+.enable_time {
+    pointer-events: all ;
+    text-decoration:none;
+}

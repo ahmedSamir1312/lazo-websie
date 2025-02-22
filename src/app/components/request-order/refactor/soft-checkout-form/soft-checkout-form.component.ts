@@ -20,11 +20,8 @@ export class SoftCheckoutFormComponent implements OnInit {
   show_time_range:boolean=false ;
   @Output()soft = new EventEmitter<any>();
   submitted:boolean=false;
-  // minDate = moment().toDate();  
-  // maxDate = moment("2025-02-25", "YYYY-MM-DD").toDate();  
-
-  public minDate :any ; 
-  public maxDate:any;
+  public today:any;
+  public currentTimePeriod:any;
 
   constructor(private formBuilder:FormBuilder ,private refactor_service:RefactorCheckoutService) {
     this.form = this.formBuilder.group({
@@ -55,13 +52,12 @@ export class SoftCheckoutFormComponent implements OnInit {
         this.submitted=true;
       } 
     })
-
-    let expected_processing_time = sessionStorage.getItem('expected_processing_time') 
-    if(expected_processing_time) {
-      this.minDate = moment().toDate();
-      this.maxDate=this.getDateAfterDays(expected_processing_time)
-    }
-
+ 
+    this.today = moment().toDate();
+    this.dateRangeFilter(this.today)
+  
+    this.currentTimePeriod =(this.getTimePeriod()).toLowerCase()
+    console.log("currentTimePeriod",(this.currentTimePeriod).toLowerCase())
   }
   
   ngOnInit(): void {
@@ -71,27 +67,15 @@ export class SoftCheckoutFormComponent implements OnInit {
       // console.log('soft Form value changed:', this.form.value);
     });
   }
-
-   getDateAfterDays(daysString: string): any {
-     // Extract the number of days from the string (assuming format "2 days")
-     const days = parseInt(daysString.split(' ')[0], 10);
-     // Get the date after the extracted number of days
-     const futureDate = moment().add(days, 'days');
-     futureDate.format('YYYY-MM-DD'); // Example: "2025-02-20"
-     // Format the date as needed
-     return   moment(futureDate, "YYYY-MM-DD").toDate();
-   }
-  
-   dateRangeFilter = (date: Date | null): boolean => {
-     if (!date) return false; // التأكد أن التاريخ موجود
-     const time = date.getTime();
-     // this.maxDate=this.getDateAfterDays('2 days')
-     const disabledStartTime = new Date(this.minDate).setHours(0, 0, 0, 0);
-     const disabledEndTime = new Date(this.maxDate).setHours(23, 59, 59, 999);
-     // السماح فقط إذا كان التاريخ بعد `minDate` وليس داخل النطاق المعطل
-     return time >= this.minDate && !(time >= disabledStartTime && time <= disabledEndTime);
-   };
  
+  dateRangeFilter = (d: Date | null): boolean => {
+    if (!d) return false;
+    return d > this.today; // Only allow future dates
+  };
+
+  getTimePeriod(): string {
+    return moment().format('A'); // 'AM' or 'PM'
+  }
 
   get f():any {return this.form.controls}
 }
