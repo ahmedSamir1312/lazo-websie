@@ -245,6 +245,7 @@ export class ItemListsComponent implements OnInit {
                service_selected_list_ids :this.selected_list_ids ,
                service_selected_list_items_ids :this.selected_list_items_ids ,
              }
+            sessionStorage.setItem("soft_service_id",this.data?.data[0]?.service_id)
             sessionStorage.setItem("soft_list_names",JSON.stringify(this.list_name))
             sessionStorage.setItem("soft_list_prices",JSON.stringify(this.soft_prices))
             sessionStorage.setItem("soft_list_ids",JSON.stringify(form))

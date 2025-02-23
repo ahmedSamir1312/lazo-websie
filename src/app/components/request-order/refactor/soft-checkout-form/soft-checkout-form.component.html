@@ -35,7 +35,7 @@
             <div class="col-12">   
                 <mat-form-field>
                     <mat-label>{{'ORDERS.DATE'|translate}}</mat-label> 
-                    <input matInput [matDatepicker]="soft_picker" formControlName="delivery_date" [matDatepickerFilter]="dateRangeFilter">
+                    <input matInput [matDatepicker]="soft_picker" formControlName="delivery_date" [matDatepickerFilter]="dateRangeFilter" (dateChange)="dateChange($event)">
                     <mat-datepicker-toggle matIconSuffix [for]="soft_picker"></mat-datepicker-toggle>
                     <mat-datepicker #soft_picker [startAt]="today"></mat-datepicker>
                 </mat-form-field>
@@ -56,13 +56,13 @@
             
                 <div class="time_range mb-4" [ngClass]="{'hide':!show_time_range , 'show':show_time_range}"> 
                     <div class="radio">
-                        <label for="item1"  [ngClass]="{'disable_time': currentTimePeriod=='am' , 'enable_time':currentTimePeriod!='am'}">  
+                        <label for="item1"  [ngClass]="{'disable_time':am_time , 'enable_time':!am_time}">  
                             <input type="radio" class="input-radio" id="item1" value="9:00 AM to 3:00 PM" name="delivery_time" formControlName="delivery_time" (change)="show_time_range=false">
                             <span class="span_radio item_name">{{'PLACEHOLDERS.TIME_FROM'|translate}}</span> 
                         </label>
                     </div> 
                     <div class="radio">
-                        <label for="item2" [ngClass]="{'disable_time':currentTimePeriod=='pm' , 'enable_time':currentTimePeriod!='pm'}">  
+                        <label for="item2" [ngClass]="{'disable_time':pm_time , 'enable_time':!pm_time}">  
                             <input type="radio" class="input-radio" id="item2" value="3:00 PM to 12:00 AM" name="delivery_time" formControlName="delivery_time" (change)="show_time_range=false">
                             <span class="span_radio item_name">{{'PLACEHOLDERS.TIME_TO'|translate}}</span> 
                         </label>

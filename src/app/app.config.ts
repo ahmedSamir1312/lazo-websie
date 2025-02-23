@@ -23,8 +23,7 @@ import { RefactorCheckoutService } from './services/refactor-checkout.service';
 import { NgxSpinnerModule } from '@hardpool/ngx-spinner';
 import { TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
- 
+import { MatDialogModule } from '@angular/material/dialog';
  
 const icons = {
   ChevronRight,
@@ -46,13 +45,14 @@ export const appConfig: ApplicationConfig = {
      provideToastr({timeOut: 10000, positionClass: 'toast-bottom-left',  preventDuplicates: true, closeButton: true,  progressBar: true}),
      provideHttpClient(withInterceptors([jwtInterceptor ,errorInterceptor])  ) ,
      provideRouter(routes, withComponentInputBinding()),
+ 
      NgxSpinnerModule  ,
      BrowserAnimationsModule,
      BsModalService,
      TranslateService,
      UrlService ,
      PublicService ,
-     FilterService ,
+     FilterService , 
      DetailsService ,
      AuthService ,
      CartService ,

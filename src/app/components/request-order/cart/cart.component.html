@@ -72,7 +72,7 @@
                                 </div>
                             } 
                             @else { 
-                                <div class="row" (click)="goDetails(item?.product?.id,'service')"> 
+                                <div class="row" (click)="goDetails(item?.service?.id,'service')"> 
                                     <div class="col-lg-4 col-md-4 col-12 align-self-center mb-2">
                                         <div class="items_image" [style.background-image]="'url('+item?.service?.imagePath+')'"> </div>
                                     </div>
@@ -87,7 +87,7 @@
                                                             <span>{{selected_item?.name |titlecase}}</span>  
                                                         }
                                                     } -->
-                                                    <span> {{item.product_selected_list_items_names|titlecase}}</span>
+                                                    <span> {{item.service_selected_list_items_names|titlecase}}</span>
                                                     </p>    
                                                     <!-- <h2 class="text-danger"> 
                                                         @if(item?.service?.price_after_discount && (item?.service?.price_after_discount != item?.service?.price)){

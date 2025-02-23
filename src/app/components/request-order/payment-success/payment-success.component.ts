@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { PublicService } from '../../../services/public.service';
 import { UnauthWishlistComponent } from '../../../shared/unauth-wishlist/unauth-wishlist.component';
 
 @Component({
@@ -19,7 +20,7 @@ export class PaymentSuccessComponent implements OnInit{
   service_id:any;
   shipment_type:any;
   public modalRef?: BsModalRef;
-  constructor(public modalService: BsModalService ,public route:ActivatedRoute , public router:Router ) {
+  constructor(public modalService: BsModalService ,public route:ActivatedRoute , public router:Router , private public_service:PublicService) {
     this.route.queryParams.subscribe((params:any) => {
       // console.log("params",params)
         if(params['respMessage']) {
@@ -53,6 +54,8 @@ export class PaymentSuccessComponent implements OnInit{
         sessionStorage.removeItem("soft_list_names")
         sessionStorage.removeItem("soft_list_ids")
         sessionStorage.removeItem("soft_list_prices")
+
+        this.public_service.setCartNotificationRefresh(0)
         
         break ;
       };

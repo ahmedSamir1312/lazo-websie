@@ -75,6 +75,18 @@ export class CartService {
    return this.http.post(`${environment.endpoint}/cart/calculate`,formData)
      
   }
+
+  cartInstantCalculate(form:any) {
+    const formData:any = new FormData()
+    for (const [key, value] of Object.entries(form)) {
+      if(value!=null) {
+        formData.append(key,`${value}`)
+      }
+   }
+   return this.http.post(`${environment.endpoint}/client/instant-order/calculate`,formData)
+     
+  }
+
   
   wishlistShow(search:any){
     if(search!='') {

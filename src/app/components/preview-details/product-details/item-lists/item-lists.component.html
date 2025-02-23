@@ -31,7 +31,7 @@
                                                 <input [id]="'rate'+parent_index+child_index" type="checkbox" [formControlName]="child_index" (change)="checkValue()"  [checked]="f['lists']['controls'][parent_index]['controls']['items']['controls'][child_index].value==true" > 
                                                 <label [for]="'rate'+parent_index+child_index" class="col-12 checkbox" >
                                                     <span></span>
-                                                    <p class="item_name mb-1"> {{detail_lists[parent_index].items[child_index]?.name_en}}</p> <!--{{detail_lists[parent_index].items[child_index]?.id}}-->
+                                                    <p class="item_name mb-1"> {{detail_lists[parent_index].items[child_index]?.name_en}} {{detail_lists[parent_index].items[child_index]?.id}}</p> <!--{{detail_lists[parent_index].items[child_index]?.id}}-->
                                                 </label>
                                             </div> 
                                         </div>
@@ -58,11 +58,11 @@
                                             <div class="radio">
                                                 <label > <!--[for]="'radio-'+parent_index+'-'+radio_child_index"   [id]="'radio-'+parent_index+'-'+radio_child_index" [value]="detail_lists[parent_index].items[radio_child_index]?.id"-->
                                                     <input type="radio" class="input-radio" [checked]="f['lists']['controls'][parent_index]['controls']['radios']['controls'][radio_child_index].value==true" [name]="$any(radio_child_index)" [formControlName]="$any(radio_child_index)" (change)="radioValue(parent_index , radio_child_index)">
-                                                    <span class="span_radio item_name"> {{detail_lists[parent_index].items[radio_child_index]?.name_en}} </span> 
+                                                    <span class="span_radio item_name"> {{detail_lists[parent_index].items[radio_child_index]?.name_en}} {{detail_lists[parent_index].items[radio_child_index]?.id}}</span> 
                                                 </label>
                                             </div> 
                                         </div>
-                                    
+                                     
                                         <div class="col-lg-2 col-md-3 col-12 item_price px-0 my-auto">  
                                             <span class="text-secondary">{{detail_lists[parent_index].items[radio_child_index]?.price}} {{'APP.SAR'|translate}}</span>
                                         </div> 

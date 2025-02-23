@@ -21,8 +21,11 @@ export class SoftCheckoutFormComponent implements OnInit {
   @Output()soft = new EventEmitter<any>();
   submitted:boolean=false;
   public today:any;
-  public currentTimePeriod:any;
-
+  public currentTimePeriod:any=  moment()
+  public startTime=moment("09:00 AM", "hh:mm A");
+  public endTime=moment("03:00 PM", "hh:mm A");
+  am_time:boolean=false;
+  pm_time:boolean=false
   constructor(private formBuilder:FormBuilder ,private refactor_service:RefactorCheckoutService) {
     this.form = this.formBuilder.group({
       delivery_time:[null, Validators.required],
@@ -56,8 +59,9 @@ export class SoftCheckoutFormComponent implements OnInit {
     this.today = moment().toDate();
     this.dateRangeFilter(this.today)
   
-    this.currentTimePeriod =(this.getTimePeriod()).toLowerCase()
-    console.log("currentTimePeriod",(this.currentTimePeriod).toLowerCase())
+ 
+    // this.currentTimePeriod =  moment() 
+     
   }
   
   ngOnInit(): void {
@@ -69,13 +73,52 @@ export class SoftCheckoutFormComponent implements OnInit {
   }
  
   dateRangeFilter = (d: Date | null): boolean => {
-    if (!d) return false;
-    return d > this.today; // Only allow future dates
+    // this.currentTimePeriod =  moment() 
+    if(this.currentTimePeriod.isBetween(moment("15:00 PM", "hh:mm A"), moment("24:00 AM", "hh:mm A"))){
+      if (!d) return false;
+      this.am_time=true
+      this.pm_time=true
+      return d > this.today; // Only allow future dates
+     
+    }else {
+      if (!d) return false; // If no date is selected, return false
+      const today = new Date(); // Get today's date
+      today.setHours(0, 0, 0, 0); // Normalize to 00:00:00 to ignore time comparison
+      return d >= today; 
+    }
   };
 
-  getTimePeriod(): string {
-    return moment().format('A'); // 'AM' or 'PM'
+  dateChange(event:any){
+    // console.log("event",moment(event.value).format('YYYY-MM-DD') ,moment(this.today).format('YYYY-MM-DD'))
+    if(moment(event.value).format('YYYY-MM-DD')==moment(this.today).format('YYYY-MM-DD')) {
+      // this.currentTimePeriod =  moment() 
+      // console.log("currentTimePeriod",this.currentTimePeriod)
+      if (this.currentTimePeriod.isBetween(moment("09:00 AM", "hh:mm A"), moment("15:00 PM", "hh:mm A"))) {
+        this.am_time=true;
+        // console.log("first Current time is between start and end time.",this.am_time);
+      
+      } else if(this.currentTimePeriod.isBetween(moment("15:00 PM", "hh:mm A"), moment("24:00 AM", "hh:mm A"))){
+        this.pm_time=true;
+        // console.log("second Current time is between start and end time.",this.pm_time);
+      } else {
+        this.am_time=false;
+        this.pm_time=false;
+        // console.log("third Current time is between start and end time." );
+      }
+    } else {
+      this.am_time=false;
+      this.pm_time=false;
+      // console.log("third Current time is between start and end time." );
+    }
   }
+   
+  // isTimeInRange(currentTime: string, startTime: string, endTime: string): boolean {
+  //   const current = moment(currentTime, "hh:A");
+  //   const start = moment(startTime, "hh:A");
+  //   const end = moment(endTime, "hh:A");
+
+  //   return current.isBetween(start, end, null, '[]');
+  // }
 
   get f():any {return this.form.controls}
 }

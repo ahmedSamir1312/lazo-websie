@@ -45,7 +45,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
   public refactor_type:any = this.route.snapshot.params['type'];
   public cart_id:number=0
   constructor(private refactor_service:RefactorCheckoutService ,private cart:CartService , private service:OrdersService  ,private translate:TranslateService,private toastr: ToastrService ,private router:Router , private route:ActivatedRoute){
-   
+    console.log("refactor_type",this.refactor_type !='instant')
     if(localStorage.getItem('session_id')){
       this.session_id=localStorage.getItem('session_id')
     }
@@ -104,14 +104,17 @@ export class RefactorCheckoutCartComponent implements OnInit {
            }
         })
       }
-
-      let form :any = {
-        cart_id :  this.cart_id ,
-        promocode: this.code || null ,
-        gift_box_id:this.gift_box_id ||  null,
-        gift_card_id : this.gift_card_id ||  null  
+     
+      if(this.refactor_type !='instant') {
+        let form :any = {
+          cart_id :  this.cart_id ,
+          promocode: this.code || null ,
+          gift_box_id:this.gift_box_id ||  null,
+          gift_card_id : this.gift_card_id ||  null  
+        }
+        this.cartCalculations(form)
       }
-      this.cartCalculations(form)
+     
     })
     
     // this.service.getRefreshDiscount().subscribe((res:any)=>{
@@ -126,6 +129,20 @@ export class RefactorCheckoutCartComponent implements OnInit {
     //   }
     // })
  
+    this.cart.getRefreshSelectedList().subscribe((res:any)=>{ //soft service lists
+      if(res){
+        // this.service_lists_ids=res?.list 
+        console.log("dsfdsfsdfsdfsdfsdf",res,this.data )
+        if(Object.keys(res?.list).length==0) {
+          sessionStorage.removeItem('soft_list_ids')
+          sessionStorage.removeItem('soft_list_names')
+          sessionStorage.removeItem('soft_list_prices')
+          sessionStorage.removeItem('soft_service_id')
+        
+        }
+      }
+    })
+
     /////////refactor/////////
     switch(this.refactor_type) {
       case 'ready_made' :{
@@ -303,7 +320,16 @@ export class RefactorCheckoutCartComponent implements OnInit {
     })
   }
 
-
+  cartCalculationInstant(form:any) {
+    this.cart.cartInstantCalculate(form).subscribe((res:any)=>{
+      console.log("form instant checkout ",res)
+      this.subtotal_price = res?.data?.total_before_discount
+      this.discount= res?.data?.discount
+      this.total_price= res?.data?.total
+      this.shipping_fee= 0
+      this.packaging_fee = 0
+    })
+  }
  
   goNextStep(){
 
@@ -388,7 +414,8 @@ export class RefactorCheckoutCartComponent implements OnInit {
         // else {
         //   this.discount=res?.data?.value;
         // }
-        // this.total_price=this.subtotal_price + this.shipping_fee- this.discount ;
+        // this.total_price=this.subtotal_price  - this.discount ;
+      if(this.refactor_type !='instant') {
         let form :any = {
           cart_id : this.cart_id  ,
           promocode: this.code || null ,
@@ -396,7 +423,20 @@ export class RefactorCheckoutCartComponent implements OnInit {
           gift_card_id : this.gift_card_id ||  null   
         }
         this.cartCalculations(form)
-      
+      }
+      else { 
+        console.log("data",this.data)
+        let soft  = JSON.parse(sessionStorage.getItem('soft_list_ids')||'{}')
+        let soft_form :any = {
+        service_id : this.data?.detail?.id  ,
+        service_quantity:1,
+        service_selected_list_ids: soft.service_selected_list_ids || null ,
+        service_selected_list_items_ids:  soft.service_selected_list_items_ids||  null,
+        promocode: this.code || null ,
+      }
+      this.cartCalculationInstant(soft_form)
+
+      }
       },(err:any)=>{
         this.codeError=true;
         this.toastr.error(err?.error?.errors[0],'Error')

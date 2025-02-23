@@ -197,6 +197,7 @@ export class RefactorCheckoutComponent implements OnInit {
       this.cart.getRefreshSelectedList().subscribe((res:any)=>{ //soft service lists
         if(res){
           this.service_lists_ids=res?.list 
+        
         }
       })
  
@@ -439,6 +440,7 @@ export class RefactorCheckoutComponent implements OnInit {
             else {
             //  console.log("type====>ready-made") 
               this.order_service.makeOrder(send_form).subscribe((res:any)=>{
+               
                 localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
                 window.location.href = res?.data?.payment_link;
               },(err:any)=>{
@@ -467,6 +469,7 @@ export class RefactorCheckoutComponent implements OnInit {
               }
               else {
                 this.order_service.makeOrder(send_form).subscribe((res:any)=>{
+                 
                   localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
                   window.location.href = res?.data?.payment_link;
                 },(err:any)=>{
