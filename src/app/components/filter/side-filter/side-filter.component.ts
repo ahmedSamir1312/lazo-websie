@@ -310,7 +310,7 @@ export class SideFilterComponent implements OnInit {
             
             this.type_field = this.searchInputValue ? 'search_results': Object.values(params)[0] ;
             this.searchSelection ='products';
-
+            this.tabValue='products'; //here
             this.form.patchValue({
               is_promoted:null
             })
@@ -322,7 +322,7 @@ export class SideFilterComponent implements OnInit {
           case 'services' :  {
             this.type_field = this.searchInputValue  ? 'search_results': Object.values(params)[0] ;
             this.searchSelection ='services'
-
+            this.tabValue='services'; //here
             this.roleoccasions=[];
             this.form.controls['occasions_ids'].reset();
 

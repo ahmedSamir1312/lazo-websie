@@ -145,6 +145,7 @@ export class ProductComponent implements OnInit {
       top:  0,
       behavior: 'smooth',
     }) ; 
+    console.log("sent_type",this.sent_type)
 
     this.router.navigate(['/'+`${this.sent_type}`,item_id])
     this.router.routeReuseStrategy.shouldReuseRoute = function () {
