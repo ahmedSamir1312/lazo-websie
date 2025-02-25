@@ -217,12 +217,12 @@ export class FilterPageComponent  implements OnInit {
                 if( storedForm.type) { 
                   this.scroll_form= storedForm
                   if(storedForm.type=='products'){ this.scroll_form.shipment_type=this.shipment_type} 
-                  
+                  // this.tabValue='products'; //here
                   this.filterProductService(this.scroll_form)
                 }
                 else {
                   this.scroll_form=storedForm
-               
+                  // this.tabValue='services'; //here
                   this.filterSellers(storedForm) 
                 }
 

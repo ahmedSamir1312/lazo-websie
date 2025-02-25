@@ -32,7 +32,7 @@
         </mat-tab-group>
       </div>
     }
-     
+    
       <div class="col-lg-3 col-md-4 col-12" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">  
          <app-side-filter></app-side-filter>  
       </div>
@@ -57,8 +57,8 @@
         <div class="row" [hidden]="!(filter_result.length!=0 && !showList)">  
           @for(item of filter_result ; track item) {
             <div class="col-xl-3 col-lg-4 col-md-6 col-6" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"> 
-                <div class="card mb-4">
-                  <app-product [data]="{type: (filterType == 'seller' ? 'seller' : tabValue), values:item } "> </app-product>  <!--type: tabValue filterType-->
+                <div class="card mb-4"> <!-- tabValue-->
+                  <app-product [data]="{type: (filterType == 'seller' ? 'seller' : scroll_form?.type), values:item } "> </app-product>  <!--type: tabValue filterType-->
                 </div>
             </div>
           }
