@@ -133,6 +133,7 @@ export class NavbarComponent implements OnInit {
     localStorage.removeItem("current_admin");
     localStorage.removeItem("token") ;
     sessionStorage.removeItem('list')
+    sessionStorage.removeItem('web')
     this.service.setCartNotificationRefresh(0) 
     this.cart.setRefreshSelectedList({list:{} , in_cart:false})
     this.auth.logout();
