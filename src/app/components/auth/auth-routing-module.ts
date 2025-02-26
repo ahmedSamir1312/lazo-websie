@@ -8,8 +8,7 @@ const routes: Routes = [
   // { path: '', redirectTo: 'login',pathMatch: 'full'},
   {path:'', component: LoginComponent},
   {path:'signup',component: SignupComponent},
-  { path:':from/:phone',component: VerifyComponent},
-  
+  {path:':from/:phone',component: VerifyComponent},
 ];
  
 @NgModule({
