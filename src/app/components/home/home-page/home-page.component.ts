@@ -1,9 +1,9 @@
 import { Component, ElementRef, OnInit,  ViewChild,  ViewEncapsulation } from '@angular/core';
 import {  RouterModule } from '@angular/router';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
-import { CategoryComponent } from '../category/category.component';
+ 
 import { ProductComponent } from '../../../shared/product/product.component';
-import { OccasionsComponent } from '../occasions/occasions.component';
+ 
 import { map } from 'rxjs';
 import { PublicService } from '../../../services/public.service';
 import { HttpClientModule } from '@angular/common/http';
@@ -19,7 +19,7 @@ import { BreakpointObserver } from '@angular/cdk/layout';
 @Component({
   selector: 'app-home-page', 
   standalone: true,
-  imports:[HttpClientModule , TranslateModule,  RouterModule ,CommonModule, CarouselModule ,ProductComponent ,LazyBackgroundDirective,EmptyProductComponent,CategoryComponent , OccasionsComponent , MobileCategortyOccasionComponent],    
+  imports:[HttpClientModule , TranslateModule,  RouterModule ,CommonModule, CarouselModule ,ProductComponent ,LazyBackgroundDirective,EmptyProductComponent , MobileCategortyOccasionComponent],    
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.scss',
   encapsulation: ViewEncapsulation.None
@@ -73,7 +73,7 @@ export class HomePageComponent implements OnInit{
     dots: false,
     autoHeight: true,
     autoWidth: true,
-    nav: false ,
+    nav: true ,
     responsive: {
       0: {
         items: 2
@@ -110,7 +110,7 @@ export class HomePageComponent implements OnInit{
     navText: [' ',' '],
     dots: false,
     autoHeight: true,
-    nav: false ,
+    nav: true ,
     responsive: {
       0: {
         items: 2

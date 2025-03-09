@@ -215,28 +215,31 @@ input::-webkit-inner-spin-button {
     }
  
   button.owl-prev , button.owl-next { 
-    background: $soft-danger;
-    border : 1px solid $soft-danger;
+    background: $white;
+    border:none ;
     border-radius: 50%;
     position: relative;
     z-index: 99;
-    top: 166px;
-    height: 22px;
-    width: 22px;
+    top: 175px;
+    height: 35px;
+    width: 35px;
+    box-shadow: 0px 5px 15px 0px rgba(212, 201, 201, 0.75);
 
     img {
-        margin-bottom: 5px;
-        filter: brightness(0) saturate(100%) invert(27%) sepia(29%) saturate(3572%) hue-rotate(334deg) brightness(106%) contrast(120%);
+      margin-bottom: 1px;
+      padding-left: 1px;
+      filter: brightness(0) saturate(100%) invert(12%) sepia(66%) saturate(5424%) hue-rotate(14deg) brightness(93%) contrast(123%);
     }
 
-    @media (max-width:600px) { 
+    @media (max-width:768px) { 
         display: none;
     }
   
   }
   
   button.owl-prev {
-    left: -25px;
+    // left: -25px;
+    left: -36px;
     img {
       margin-left: -1px;
     } 
@@ -244,15 +247,18 @@ input::-webkit-inner-spin-button {
   
   button.owl-next {
     top: -182px;
-    right: -7px;
+    // right: -7px;
+    right: -20px; 
     float: right;
 
     @media (max-width:1024px) { 
         top: -182px;
-        right: -25px; 
+        // right: -25px; 
+        right: -40px; 
     } 
 
     @media (max-width:768px) { 
+        // right: -26px;
         right: -26px;
     }
 
@@ -277,7 +283,45 @@ input::-webkit-inner-spin-button {
       display:none !important;
     }
   }
- 
+
+
+////////////////////new carousel//////////////////
+// ::ng-deep {
+//   .owl-theme .owl-nav {
+//       position: relative;
+//       bottom: 180px;
+//       @media (max-width:800px) { 
+//         display: none;
+//       }
+//   }
+//   .owl-carousel .owl-nav .owl-prev {
+//       position: relative;
+//       right: 50%;
+//       height: 38px;
+//       width: 38px;
+//       border-radius: 50%;
+//       background-color: #fff !important;
+//       box-shadow: 0px 5px 15px 0px rgba(212, 201, 201, 0.75);
+//       img {
+//           filter: brightness(0) saturate(100%) invert(12%) sepia(66%) saturate(5424%) hue-rotate(14deg) brightness(93%) contrast(123%);
+//           margin-top: 8px;
+//       }
+//   }
+//   .owl-carousel .owl-nav .owl-next {
+//       position: relative;
+//       left: 50%;
+//       height: 38px;
+//       width: 38px;
+//       border-radius: 50%;
+//       background-color: #fff !important;
+//       box-shadow: 0px 5px 15px 0px rgba(212, 201, 201, 0.75);
+//       img {
+//           filter: brightness(0) saturate(100%) invert(12%) sepia(66%) saturate(5424%) hue-rotate(14deg) brightness(93%) contrast(123%);
+//           margin-top: 8px;
+//           margin-left: 4px;
+//       }
+//   }
+// }
  ///////////// Accordion - Side Filter Page /////////////
  
   .main_filter {

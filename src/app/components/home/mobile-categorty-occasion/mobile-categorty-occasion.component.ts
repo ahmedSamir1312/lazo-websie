@@ -18,6 +18,7 @@ import { TranslateModule } from '@ngx-translate/core';
 })
 export class MobileCategortyOccasionComponent implements OnInit {  
   categories:any=[];
+  smallCategories:any=[]
   occasions:any=[];
   searchText:any;
   @Input('type') type:any ;
@@ -26,16 +27,17 @@ export class MobileCategortyOccasionComponent implements OnInit {
     loop: true,
     rewind: true,
     center:false,
-    mouseDrag: true,
-    touchDrag: true,
-    pullDrag: true,
+    mouseDrag: false,
+    touchDrag: false,
+    pullDrag: false,
     margin:12,
     navSpeed: 700,
     navText: ['<img src="https://d1ycj7j4cqq4r8.cloudfront.net/20bd4ea61b53e89f4d8c6531d59f19ab.svg" />','<img src="https://d1ycj7j4cqq4r8.cloudfront.net/bbb447994b253bea1bb81b002e3413b2.svg" />'],
     dots: false,
     autoHeight: true,
     autoWidth: true,
-    nav: false ,
+    nav: true ,
+    items:2,
     responsive: {
       0: {
         items: 2
@@ -58,11 +60,33 @@ export class MobileCategortyOccasionComponent implements OnInit {
     } 
   }
 
+  customOptions = {
+    loop: true,
+    margin: 10,
+    nav: true,
+    items: 2,  // This would show two items side by side per slide
+    responsive: {
+      0: {
+        items: 1
+      },
+      600: {
+        items: 1
+      },
+      1000: {
+        items: 2  // Increase the number of items shown per slide on larger screens
+      }
+    }
+  };
+  
+
   constructor(private public_service:PublicService , private filter_service:FilterService ,private top_service:TopService , private router:Router) {}
   ngOnInit(): void {
 
    this.categoryList();
    this.occasionsList();
+
+    
+   console.log("SSSS",this.smallCategories)
    this.top_service.getPublicSearchRefresh().subscribe((res:any)=>{
     if(res){
       this.searchText=res
@@ -74,7 +98,8 @@ export class MobileCategortyOccasionComponent implements OnInit {
   categoryList(){
     this.public_service.homeCategories.pipe(map((response:any)=>response)).subscribe((categories:any)=>{
       this.categories=categories;
-      console.log("homeCategories",this.categories)
+      this.smallCategories = this.convertTo2DArray(this.categories, 2);
+      console.log("smallCategories",this.smallCategories)
     })
   }
  
@@ -109,4 +134,12 @@ export class MobileCategortyOccasionComponent implements OnInit {
     //}
   }
  
+  convertTo2DArray(arr:any, size:any) {
+    const result = [];
+    for (let i = 0; i < arr.length; i += size) {
+      result.push(arr.slice(i, i + size));  // Slice the array to get smaller arrays
+    }
+    return result;
+  }
+
 }

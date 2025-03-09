@@ -54,9 +54,11 @@ h2 {
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-  border-top-right-radius: 5px;
-  border-top-left-radius: 5px;
-  height:150px ;
+  border-radius: 5px;
+  // border-top-right-radius: 5px;
+  // border-top-left-radius: 5px;
+  // height:150px ;
+  height:180px ;
   position: relative;
   @media (max-width: 425px) {  height:120px;} 
 }

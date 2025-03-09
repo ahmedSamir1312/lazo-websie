@@ -1,19 +1,119 @@
 ::ng-deep {
-    .owl-carousel .owl-item img {
-        display: block;
-        width: 60px;
-        margin: auto;
-        &.empty{
-            height:50px ;
-            width:50px ;
-            filter: brightness(0) saturate(100%) invert(72%) sepia(6%) saturate(14%) hue-rotate(8deg) brightness(86%) contrast(89%);
-        }
+    // .owl-carousel .owl-item img {
+    //     display: block;
+    //     width: 60px;
+    //     margin: auto;
+    //     &.empty{
+    //         height:50px ;
+    //         width:50px ;
+    //         filter: brightness(0) saturate(100%) invert(72%) sepia(6%) saturate(14%) hue-rotate(8deg) brightness(86%) contrast(89%);
+    //     }
         
-    }
+    // }
+
+    .carousel-item {
+        display: flex;
+        flex-direction: column; /* Stack items vertically */
+        justify-content: space-between;
+        height: 100%; /* Ensure the container takes full height */
+      }
+      
+      .carousel-item-top, .carousel-item-bottom {
+        width: 100%;
+        text-align: center;
+        padding: 10px;
+        background-color: #f0f0f0; /* Example background */
+        border: 1px solid #ddd; /* Example border */
+      }
+      
+      /* Optionally, add some spacing between the two items */
+      .carousel-item-top {
+        margin-bottom: 5px;
+      }
+      
 }
 
 .mobile_item{
    background-color:#F4F5F7;
    border:1px solid #E9EAEF ;
-   border-radius: 5px;
+   border-radius: 12px;
+   background-image: url('../../../../assets/test_1/cat_1.png');
+   min-height: 135px;
+   position: relative;
+
+   .overlay {
+    position: absolute; /* Position the overlay absolutely */
+    top: 0; /* Align to the top of the container */
+    left: 0; /* Align to the left of the container */
+    width: 100%; /* Cover the full width */
+    height: 100%; /* Cover the full height */
+    background-color: rgba(0, 0, 0, 0.3); /* Semi-transparent overlay */
+    z-index: 1; /* Ensure the overlay is above the background */
+    border-radius: 12px;
+  }
+  
+
+  .content {
+    position: absolute; /* Position content above the overlay */
+    z-index: 2; /* Ensure content is above the overlay */
+    color: white; /* White text for contrast */
+    bottom: 8%;
+    width: 100%;
+  }
+}
+
+
+
+::ng-deep {
+    .owl-theme .owl-nav {
+        position: relative;
+     
+        bottom: 240px;
+        @media (max-width:800px) { 
+          display: none;
+        }
+    }
+
+    .owl-carousel .owl-nav .owl-prev {
+        position: relative;
+        right: 50%;
+        height: 38px;
+        width: 38px;
+        border-radius: 50%;
+        background-color: #fff !important;
+        box-shadow: 0px 5px 15px 0px rgba(212, 201, 201, 0.75);
+        img {
+            filter: brightness(0) saturate(100%) invert(12%) sepia(66%) saturate(5424%) hue-rotate(14deg) brightness(93%) contrast(123%);
+            margin-top: 8px;
+        }
+    }
+
+    .owl-carousel .owl-nav .owl-next {
+        position: relative;
+        left: 50%;
+        height: 38px;
+        width: 38px;
+        border-radius: 50%;
+        background-color: #fff !important;
+        box-shadow: 0px 5px 15px 0px rgba(212, 201, 201, 0.75);
+        img {
+            filter: brightness(0) saturate(100%) invert(12%) sepia(66%) saturate(5424%) hue-rotate(14deg) brightness(93%) contrast(123%);
+            margin-top: 8px;
+            margin-left: 4px;
+        }
+    }
+
+    .categories {
+        .owl-theme .owl-nav { 
+            position: relative;
+            bottom: 180px;
+        }
+    }
+
+    .occasions {
+        .owl-theme .owl-nav { 
+            position: relative;
+            bottom:100px;
+        }
+    }
 }

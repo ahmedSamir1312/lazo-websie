@@ -27,21 +27,17 @@
    }
 </section>
 
-<section class="categories"> 
+<section class="occasions">
     <div class="row my-5"> 
-        <div class="col-md-6 col-12 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.CATEGORIES'|translate}} </h1> </div>
-        <!-- <div class="col-md-6 col-3 text-end text-danger fw-bold align-self-center"> <a> See All </a> </div> -->
+        <div class="col-md-6 col-12 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.OCCAIONS'|translate}} </h1> </div>
     </div>
-  <!-- <h1 class="text-center text-danger"> {{'Categories Coming Soon'}} </h1> -->
-  <div> 
-    @if(mob_toggle){
-        <mobile-categorty-occasion [type]="'category'"></mobile-categorty-occasion> 
-    }
-    @else if(!mob_toggle){
-        <app-category data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"></app-category>
-    }
-</div>
-</section>
+
+    <div  class="product_carousel"> 
+        <mobile-categorty-occasion [type]="'occasion'"></mobile-categorty-occasion>  
+    </div>
+ 
+</section> 
+
 
 <section class="sellers"> 
     <div class="row my-5">
@@ -74,25 +70,16 @@
         @else if (seller_arr.length == 0 && list_show == false) { {{'HOME.NO_STORES'|translate}} }
     </div>
 </section>
-
-
-<section class="occasions">
+ 
+<section class="categories"> 
     <div class="row my-5"> 
-        <div class="col-md-6 col-12 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.OCCAIONS'|translate}} </h1> </div>
-        <!-- <div class="col-md-6 col-4 text-end text-danger fw-bold align-self-center"> <a> See All </a> </div> -->
+        <div class="col-md-6 col-12 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.CATEGORIES'|translate}} </h1> </div>
     </div>
-
-    <div> 
-        @if(mob_toggle) {
-            <mobile-categorty-occasion [type]="'occasion'"></mobile-categorty-occasion> 
-        }
-        @else if(!mob_toggle) {
-           <app-occasions data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"></app-occasions> 
-        }
+ 
+    <div class="product_carousel"> 
+       <mobile-categorty-occasion [type]="'category'"></mobile-categorty-occasion> 
     </div>
-    <!-- <h1 class="text-center text-danger"> {{'Occasions Coming Soon'}} </h1> -->
-</section> 
-
+</section>
 
 <section class="products">  
     <div class="row my-5"> 
@@ -103,9 +90,9 @@
     </div>
     <div class="product_carousel"> 
         @if(product_arr.length!=0 && list_show == false) { 
-            <button class="owl-prev" [class.disabled]="disablePrev" (click)="triggerPrev()">
+            <!-- <button class="owl-prev" [class.disabled]="disablePrev" (click)="triggerPrev()">
                 <img src="https://d1ycj7j4cqq4r8.cloudfront.net/20bd4ea61b53e89f4d8c6531d59f19ab.svg"/>    
-                </button>
+             </button> -->
             <owl-carousel-o [options]="ProductOptions" #owlElement (translated)="checkCarousel($event)">
                 @for(product of product_arr ; track product) {
                     <ng-template carouselSlide>
@@ -115,9 +102,9 @@
                     </ng-template> 
                 }
             </owl-carousel-o>
-            <button class="owl-next" [class.disabled]="disableNext" (click)="triggerNext()"> 
+            <!-- <button class="owl-next" [class.disabled]="disableNext" (click)="triggerNext()"> 
                 <img src="https://d1ycj7j4cqq4r8.cloudfront.net/bbb447994b253bea1bb81b002e3413b2.svg"/> 
-            </button>
+            </button> -->
         }
         @else if (product_arr.length==0 && list_show == true) {
             <owl-carousel-o [options]="ProductOptions">  
