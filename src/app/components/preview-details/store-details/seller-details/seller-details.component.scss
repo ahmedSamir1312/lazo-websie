@@ -52,9 +52,9 @@
     opacity: 0;
 
     &:checked + label  {
-      color: #E21B33;
+      color:$danger;
       & > span {
-          border: 10px solid #E21B33;
+          border: 10px solid  $danger;
           animation: bounce 250ms;
           &::before {
             content: '';
@@ -122,7 +122,8 @@ input {
   margin-top:10px; 
   @media (max-width: 425px) {margin-top:15px; width:100% } 
   img {
-    filter: brightness(0) saturate(100%) invert(26%) sepia(88%) saturate(5859%) hue-rotate(343deg) brightness(90%) contrast(97%)  ;
+    filter: brightness(0) saturate(100%) invert(7%) sepia(90%) saturate(5958%) hue-rotate(4deg) brightness(105%) contrast(105%);
+    // filter: brightness(0) saturate(100%) invert(26%) sepia(88%) saturate(5859%) hue-rotate(343deg) brightness(90%) contrast(97%)  ;
   }  
 }
 

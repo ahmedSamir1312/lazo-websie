@@ -61,4 +61,18 @@ export class PublicService {
    getLocationName(long: any,lat: any , accessToken:any){
     return this.http.get(`https://api.mapbox.com/geocoding/v5/mapbox.places/${long},${lat}.json?types=poi&access_token=${accessToken}`)
   }
+
+
+
+  // generateIconFromDescription(description: string): Observable<any> {
+  //   return this.http.post<any>('https://api.openai.com/v1/images/generations', {
+  //     prompt: description,
+  //     n: 1,
+  //     size: '512x512',
+  //   }, {
+  //     headers: {
+  //       'Authorization': 'Bearer YOUR_OPENAI_API_KEY' // Replace with your OpenAI API key
+  //     }
+  //   });
+  // }
 }

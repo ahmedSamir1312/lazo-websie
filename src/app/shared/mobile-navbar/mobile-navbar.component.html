@@ -33,19 +33,19 @@
                 
                 <li [routerLink]="['/profile']">  
                     <a> 
-                    <img class="ms-2 me-1" src="../../../assets/menu/profile.svg"> {{'PROFILE.TITLE'|translate}} 
+                    <img class="ms-2 me-1" src="assets/menu/profile.svg"> {{'PROFILE.TITLE'|translate}} 
                     </a> 
                 </li>
     
                 <li [routerLink]="['/orders']" (click)="setOrderTab()"> 
                     <a> 
-                    <img class="ms-2 me-1" src="../../../assets/menu/orders.svg"> {{'ORDERS.TITLE'|translate}} 
+                    <img class="ms-2 me-1" src="assets/menu/orders.svg"> {{'ORDERS.TITLE'|translate}} 
                     </a>
                 </li> 
 
                 <li [routerLink]="['/wishlist']">   
                 <a> 
-                    <img class="ms-2 me-1" src="../../../assets/menu/heart.svg"> {{'WHISHLIST.TITLE'|translate}}  
+                    <img class="ms-2 me-1" src="assets/menu/heart.svg"> {{'WHISHLIST.TITLE'|translate}}  
                 </a>
                 </li> 
 
@@ -58,7 +58,7 @@
 
             <li class="row justify-content-between  p-0" (click)="changeLanguage(lang)"> 
                 <a class="col-6 align-self-center"> 
-                    <img class="me-2 me-1" src="../../../assets/menu/lang.svg">   
+                    <img class="me-2 me-1" src="assets/menu/lang.svg">   
                     <span> {{'APP.LANG'|translate}} </span>
                 </a> 
                 <a class="col-6 text-end align-self-center"> 
@@ -69,31 +69,31 @@
 
             <li> 
                 <a> 
-                    <img class="ms-2 me-1" src="../../../assets/menu/contact.svg"> {{'APP.CONTACT_US'|translate}}
+                    <img class="ms-2 me-1" src="assets/menu/contact.svg"> {{'APP.CONTACT_US'|translate}}
                 </a>
             </li>   
 
             <li>  
                 <a> 
-                    <img class="ms-2 me-1" src="../../../assets/menu/faq.svg"> {{'APP.FAQ'|translate}}
+                    <img class="ms-2 me-1" src="assets/menu/faq.svg"> {{'APP.FAQ'|translate}}
                 </a>
             </li>     
 
             <li> 
                 <a> 
-                    <img class="ms-2 me-1" src="../../../assets/menu/terms.svg"> {{'APP.TERMS_CONDITIONS'|translate}}
+                    <img class="ms-2 me-1" src="assets/menu/terms.svg"> {{'APP.TERMS_CONDITIONS'|translate}}
                 </a>
             </li> 
 
             <li>  
                 <a> 
-                    <img class="ms-2 me-1" src="../../../assets/menu/privacy.svg">  {{'APP.PRIVACY_POLICY'|translate}} 
+                    <img class="ms-2 me-1" src="assets/menu/privacy.svg">  {{'APP.PRIVACY_POLICY'|translate}} 
                 </a>
             </li>     
             
             @if(isEmptyObject(user)) {
                 <li (click)="Logout()">  
-                    <a class="text-danger"> <img class="ms-2 me-1" src="../../../assets/menu/signup.svg"> {{'BUTTONS.SIGN_OUT'|translate}}  </a> 
+                    <a class="text-danger signup"> <img class="ms-2 me-1" src="assets/menu/signup.svg"> {{'BUTTONS.SIGN_OUT'|translate}}  </a> 
                 </li>  
             }
         </ul>

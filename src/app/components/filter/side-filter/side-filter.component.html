@@ -5,26 +5,6 @@
             <span accordion-heading>
                 <img class="ms-1" src="assets/icons/Filter.svg"> 
             </span>
-    
-            @if( type_field=='occasion' || type_field=='best_products' || type_field=='best_services'  || type_field=='products' || type_field=='services' || (type_field=='search_results' && searchSelection) || (type_field=='filter_result' && searchSelection)   ) {
-            <accordion-group [heading]="'BUTTONS.PRICE'|translate" class="accordion-child" [isOpen]="true"  accordionRotateImage>
-                <span accordion-heading>
-                    <img src="../../assets/icons/down-arrow.svg"> 
-                </span>
-                <div class="row">
-                    <div class="col-lg-6 col-12 my-1">
-                        <div class="form-group">
-                            <input type="number" class="form-control" formControlName="price_from" placeholder="{{'PLACEHOLDERS.FROM'|translate}}">  
-                        </div>
-                    </div> 
-                    <div class="col-lg-6 col-12 my-1">
-                        <div class="form-group">
-                            <input type="number" class="form-control " formControlName="price_to" placeholder="{{'PLACEHOLDERS.TO'|translate}}">  
-                        </div>
-                    </div> 
-                </div>
-            </accordion-group>
-            }
      
             <!-- @if( type_field=='category' || type_field=='top_seller' || type_field=='stores' || (type_field=='search_results' && !searchSelection)   || (type_field=='filter_result' && !searchSelection) ) {
             <accordion-group [heading]="'BUTTONS.PROMOTION'|translate" class="accordion-child" [isOpen]="true" accordionRotateImage>
@@ -52,38 +32,70 @@
                     <img src="../../assets/icons/down-arrow.svg"> 
                 </span>
                 <div class="checkbox"> 
-                    @for(category of Categories().controls; track category){ 
+                    <!-- @for(category of Categories().controls; track category){  -->
+                     @for(category of (toggleShowCategory ? Categories().controls.slice(0, 8) : Categories().controls ) ; track category) {  
                         <ng-container formArrayName="categories_ids"> 
                             <input [id]="'category'+$index" type="checkbox" [formControlName]="$index">
-                            <label [for]="'category'+$index" class="checkbox col-12">
+                            <label [for]="'category'+$index" class="fs-6 checkbox col-12">
                                 <span></span>
-                                {{categories[$index]?.name}}
+                                <span>{{categories[$index]?.name|titlecase}}</span>
+                                <span class="text-secondary"> ({{(categories[$index]?.products_count) + (categories[$index]?.services_count)}})</span>
                             </label>
+                            
                         </ng-container>
                     }
+                    <label>
+                        <a class="my-3 text-secondary text-decoration-underline" (click)="toggleShowCategory=!toggleShowCategory"> {{toggleShowCategory ? 'View More': 'View Less'}} </a>
+                     </label>
                 </div>
             </accordion-group>
             <!-- } -->
     
             @if (searchSelection!='services') { 
-            <accordion-group [heading]="'BUTTONS.OCCAIONS'|translate"  class="accordion-child" [isOpen]="false" accordionRotateImage>
-                <span accordion-heading >
+            <accordion-group [heading]="'BUTTONS.OCCAIONS'|translate"  class="accordion-child" [isOpen]="true" accordionRotateImage>
+                <span accordion-heading>
                     <img src="../../assets/icons/down-arrow.svg"> 
                 </span>
                 <div class="checkbox"> 
-                    @for(occasion of Occasions().controls; track occasion ){ 
+                    <!-- @for(occasion of Occasions().controls; track occasion ){  -->
+                   @for(occasion of (toggleShowOccasion ? Occasions().controls.slice(0, 5) : Occasions().controls ) ; track occasion) {  
                         <ng-container formArrayName="occasions_ids"> 
                             <input [id]="'occasion'+$index" type="checkbox" [formControlName]="$index">
-                            <label [for]="'occasion'+$index" class="col-12 checkbox">
+                            <label [for]="'occasion'+$index" class="fs-6 col-12 checkbox">
                                 <span></span>
-                                {{occasions[$index].name}}
+                                {{occasions[$index].name|titlecase}}
                             </label>
                         </ng-container>
                     }
+                   <label>
+                      <a class="my-3 text-secondary text-decoration-underline" (click)="toggleShowOccasion=!toggleShowOccasion"> {{toggleShowOccasion ? 'View More': 'View Less'}} </a>
+                   </label>
                 </div>
+                
             </accordion-group>
             }
-            <accordion-group [heading]="'BUTTONS.RATINGS'|translate" class="accordion-child" [isOpen]="false" accordionRotateImage>
+
+            @if( type_field=='occasion' || type_field=='best_products' || type_field=='best_services'  || type_field=='products' || type_field=='services' || (type_field=='search_results' && searchSelection) || (type_field=='filter_result' && searchSelection)   ) {
+                <accordion-group [heading]="'BUTTONS.PRICE'|translate" class="accordion-child" [isOpen]="true"  accordionRotateImage>
+                    <span accordion-heading>
+                        <img src="../../assets/icons/down-arrow.svg"> 
+                    </span>
+                    <div class="row">
+                        <div class="col-lg-6 col-12 my-1">
+                            <div class="form-group">
+                                <input type="number" class="form-control" formControlName="price_from" placeholder="{{'PLACEHOLDERS.FROM'|translate}}">  
+                            </div>
+                        </div> 
+                        <div class="col-lg-6 col-12 my-1">
+                            <div class="form-group">
+                                <input type="number" class="form-control " formControlName="price_to" placeholder="{{'PLACEHOLDERS.TO'|translate}}">  
+                            </div>
+                        </div> 
+                    </div>
+                </accordion-group>
+                }
+
+            <accordion-group [heading]="'BUTTONS.RATINGS'|translate" class="accordion-child" [isOpen]="true" accordionRotateImage>
                 <span accordion-heading >
                     <img src="../../assets/icons/down-arrow.svg"> 
                 </span>
@@ -93,7 +105,10 @@
                             <input [id]="'rate'+$index" type="checkbox" [formControlName]="$index">
                             <label [for]="'rate'+$index" class="col-12 checkbox stars">
                                 <span></span>
-                                <img class="me-2" src="assets/icons/Star.svg" height="16px" width="16px">  {{rates[$index].value}}
+                                @for(star of [].constructor(rates[$index].rate) ; track star) { 
+                                    <img class="me-2" src="assets/icons/Star.svg" height="18px" width="18px"> 
+                                }
+                                {{rates[$index].value}}
                             </label>
                         </ng-container> 
                     }

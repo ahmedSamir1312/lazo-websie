@@ -66,9 +66,12 @@
 
 ::ng-deep {
     .owl-theme .owl-nav {
-        position: relative;
-     
-        bottom: 240px;
+        // position: relative;
+        // bottom: 240px;
+        // width: auto;
+        position: absolute;
+        bottom: 175px;
+        width: 100%;
         @media (max-width:800px) { 
           display: none;
         }
@@ -104,16 +107,18 @@
     }
 
     .categories {
-        .owl-theme .owl-nav { 
-            position: relative;
-            bottom: 180px;
-        }
+      .owl-theme .owl-nav { 
+        position: relative;
+        bottom: 180px;
+      }
     }
 
     .occasions {
-        .owl-theme .owl-nav { 
-            position: relative;
-            bottom:100px;
-        }
+      .owl-theme .owl-nav { 
+        // bottom:100px;
+        bottom: 30%;
+        width: 100%;
+        position: absolute;
+      }
     }
 }

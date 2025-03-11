@@ -63,9 +63,13 @@
     }
 
     img.cart_edit {
-        filter: brightness(0) saturate(100%) invert(18%) sepia(95%) saturate(5230%) hue-rotate(351deg) brightness(93%) contrast(92%);
+        filter: brightness(0) saturate(100%) invert(12%) sepia(77%) saturate(4380%) hue-rotate(3deg) brightness(90%) contrast(115%);
         margin-bottom: 2px;
     }
+    
+    // .delete {
+    //     filter: brightness(0) saturate(100%) invert(12%) sepia(77%) saturate(4380%) hue-rotate(3deg) brightness(90%) contrast(115%);
+    // }
 
     .edit {
         button {
@@ -93,7 +97,7 @@
         &:focus{ 
             border:none;
             outline:none;
-            caret-color: #E21B33;
+            caret-color: $danger;
         }
 
         @media (max-width:1440px) {  
@@ -122,7 +126,7 @@
 
     .qty-container .qty-btn-minus,
     .qty-container .qty-btn-plus{
-        border: 1px solid #E21B33;
+        border: 1px solid $danger;
         padding: 10px 13px;
         font-size: 10px;
         height: 38px;
@@ -151,12 +155,12 @@
     }
 
     &::-webkit-scrollbar-thumb {
-        background:#E21B33;
+        background: $danger;
         border-radius: 30px;
     }
 
     &::-webkit-scrollbar-thumb:hover {
-        background: #E21B33;
+        background: $danger;
     }
 
     .payment {

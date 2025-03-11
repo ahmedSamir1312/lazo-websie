@@ -6,7 +6,7 @@
     top: -40px;
     right: 10px;
     img {
-        filter: brightness(0) saturate(100%) invert(30%) sepia(97%) saturate(5457%) hue-rotate(342deg) brightness(88%) contrast(100%);
+      filter: brightness(0) saturate(100%) invert(7%) sepia(90%) saturate(5958%) hue-rotate(4deg) brightness(105%) contrast(105%);
     }
   }
   
@@ -28,5 +28,11 @@
      height: 70px;
     }
   }
-   
+  
 }
+
+// .edit {
+//   img {
+//     filter: brightness(0) saturate(100%) invert(7%) sepia(90%) saturate(5958%) hue-rotate(4deg) brightness(105%) contrast(105%);
+//   }
+// }

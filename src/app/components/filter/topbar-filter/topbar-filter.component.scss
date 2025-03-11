@@ -69,7 +69,8 @@ a{
           img {
             transform: rotate(180deg);
             transition: transform 3 ease-in-out ;
-            filter: brightness(0) saturate(100%) invert(17%) sepia(75%) saturate(4658%) hue-rotate(344deg) brightness(92%) contrast(93%);
+            // filter: brightness(0) saturate(100%) invert(17%) sepia(75%) saturate(4658%) hue-rotate(344deg) brightness(92%) contrast(93%);
+            filter: brightness(0) saturate(100%) invert(7%) sepia(90%) saturate(5958%) hue-rotate(4deg) brightness(105%) contrast(105%);
           }
         }
 
@@ -118,7 +119,8 @@ a{
             color:$danger;
             img {
               // animation: pulsate 2s infinite;
-              filter: brightness(0) saturate(100%) invert(17%) sepia(75%) saturate(4658%) hue-rotate(344deg) brightness(92%) contrast(93%);
+              // filter: brightness(0) saturate(100%) invert(17%) sepia(75%) saturate(4658%) hue-rotate(344deg) brightness(92%) contrast(93%);
+              filter: brightness(0) saturate(100%) invert(7%) sepia(90%) saturate(5958%) hue-rotate(4deg) brightness(105%) contrast(105%);
             }
           }
         }
@@ -228,8 +230,38 @@ a{
     border: 1px solid #E9EAEF;
     border-radius: 10px;
     position: absolute;
-    bottom: 10px;
-    height: 53px;
+    // bottom: 10px;
+    // height: 53px;
+    bottom: 1px;
+    height: 40px;
+}
+
+.mdc-text-field--no-label .mat-mdc-form-field-infix {
+  padding-top: 8px !important;
+}
+
+.mat-mdc-form-field {
+  width: 78% !important;
+
+  @media (max-width:1024px) {   
+    width: 70% !important;
+  }
+
+  @media (max-width:768px) {   
+    width: 65% !important;
+  }
+
+  @media (max-width:320px) {   
+    width: 60% !important;
+  }
+}
+
+.ng-select.ng-select-single .ng-select-container {
+  height: 38px;
+  border-radius: 8px;
+  background: #fff !important;
+  border: 1px solid #e9eaef !important;
+  color: #000 !important;
 }
  
 }

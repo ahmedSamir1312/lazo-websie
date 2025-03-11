@@ -16,6 +16,10 @@ import Aos from 'aos';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MobileCategortyOccasionComponent } from '../mobile-categorty-occasion/mobile-categorty-occasion.component';
 import { BreakpointObserver } from '@angular/cdk/layout';
+
+import OpenAI from "openai";
+ ;
+
 @Component({
   selector: 'app-home-page', 
   standalone: true,
@@ -67,13 +71,12 @@ export class HomePageComponent implements OnInit{
     mouseDrag: true,
     touchDrag: true,
     pullDrag: true,
-    margin:12,
+    margin:10,
     navSpeed: 700,
-    navText: ['<img src="https://d1ycj7j4cqq4r8.cloudfront.net/20bd4ea61b53e89f4d8c6531d59f19ab.svg" />','<img src="https://d1ycj7j4cqq4r8.cloudfront.net/bbb447994b253bea1bb81b002e3413b2.svg" />'],
     dots: false,
     autoHeight: true,
     autoWidth: true,
-    nav: true ,
+    navText: ['<img src="https://d1ycj7j4cqq4r8.cloudfront.net/20bd4ea61b53e89f4d8c6531d59f19ab.svg" />','<img src="https://d1ycj7j4cqq4r8.cloudfront.net/bbb447994b253bea1bb81b002e3413b2.svg" />'],
     responsive: {
       0: {
         items: 2
@@ -93,7 +96,8 @@ export class HomePageComponent implements OnInit{
       1200: {  
         items: 6 
       },
-    } 
+    } ,
+    nav: true  
   }
 
   SellerOptions: OwlOptions = {
@@ -107,10 +111,9 @@ export class HomePageComponent implements OnInit{
     pullDrag: true,
     margin:12,
     navSpeed: 700,
-    navText: [' ',' '],
+    navText: ['<img src="https://d1ycj7j4cqq4r8.cloudfront.net/20bd4ea61b53e89f4d8c6531d59f19ab.svg" />','<img src="https://d1ycj7j4cqq4r8.cloudfront.net/bbb447994b253bea1bb81b002e3413b2.svg" />'],
     dots: false,
     autoHeight: true,
-    nav: true ,
     responsive: {
       0: {
         items: 2
@@ -130,7 +133,8 @@ export class HomePageComponent implements OnInit{
       1200: {  
         items: 5 
       },
-    } 
+    },
+    nav: true ,
   }
  
   banners_arr:any=[];
@@ -171,6 +175,12 @@ export class HomePageComponent implements OnInit{
        this.mob_toggle=false
       }
     });
+
+//     const openai = new OpenAI();
+
+// const image =   openai.images.generate({ prompt: "A cute baby sea otter" });
+
+// console.log("imageimageimage",image )
   }
 
   ngOnInit(): void {
@@ -223,31 +233,28 @@ export class HomePageComponent implements OnInit{
 
   @ViewChild('owlElement', { static: false }) owlElement:any;
   checkCarousel(event: any) {
-    const currentIndex = event.startPosition;
-    const totalItems = event.slides.length;
-
-    this.disablePrev = currentIndex === 0;
- 
-    this.disableNext = currentIndex > totalItems - event.slides.length;
-   
+    // const currentIndex = event.startPosition;
+    // const totalItems = event.slides.length;
 
     // this.disablePrev = currentIndex === 0;
-    // this.disableNext = currentIndex >= totalItems - event.slides.length;
+ 
+    // this.disableNext = currentIndex > totalItems - event.slides.length;
+ 
    
   }
   // Method to trigger Previous slide
    // This method will trigger the "next" navigation
    triggerNext() {
-    if (this.owlElement) {
-      this.owlElement.next(); // Programmatically go to next slide
-    }
+    // if (this.owlElement) {
+    //   this.owlElement.next(); // Programmatically go to next slide
+    // }
   }
 
   // This method will trigger the "previous" navigation
   triggerPrev() {
-    if (this.owlElement) {
-      this.owlElement.prev(); // Programmatically go to previous slide
-    }
+    // if (this.owlElement) {
+    //   this.owlElement.prev(); // Programmatically go to previous slide
+    // }
   }
  
 }

@@ -32,7 +32,7 @@ export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
         'Pragma': 'no-cache',
         Accept: "application/json",
         "Access-Control-Allow-Origin": "*",
-        lang:'lang',
+        lang:'en',
       },
      headers: isLoggedInSession ? req.headers.set('session_id', `${isLoggedInSession}`) : req.headers.set('Authorization', `Bearer ${isLoggedInToken}`)
      

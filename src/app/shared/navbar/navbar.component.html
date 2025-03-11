@@ -4,7 +4,7 @@
             <ul class="nav navbar-nav">
                 <li class="nav-item active">
                     <a class="nav-link">
-                        <img src="assets/icons/location.svg" alt="logo"> <span class="text-danger mx-1">{{'APP.LOCATION'|translate}} v1.59</span>
+                        <img src="assets/icons/location.svg" alt="logo"> <span class="text-dark mx-1">{{'APP.LOCATION'|translate}} v1.59</span>
                     </a>
                 </li>
             </ul>
@@ -51,8 +51,7 @@
                                border-radius: 50%;"> 
                                <span style="position: relative;
                                bottom: 8px;
-                               right: 2px;
-                           ">{{count}}</span>   
+                               right: 2px;">{{count}}</span>   
                             </span> 
                             </div>
                             
@@ -89,17 +88,17 @@
                                     </li> -->
 
                                     <li [routerLink]="['/profile']">  
-                                    <a> <img class="ms-2 me-1" src="../../../assets/menu/profile.svg"> <span> {{'PROFILE.TITLE'|translate}} </span> </a> 
+                                    <a> <img class="ms-2 me-1" src="assets/menu/profile.svg"> <span> {{'PROFILE.TITLE'|translate}} </span> </a> 
                                     </li>
                                     <li [routerLink]="['/orders']" (click)="setOrderTab()"> 
-                                    <a> <img class="ms-2 me-1" src="../../../assets/menu/orders.svg"> <span> {{'ORDERS.TITLE'|translate}} </span> </a>
+                                    <a> <img class="ms-2 me-1" src="assets/menu/orders.svg"> <span> {{'ORDERS.TITLE'|translate}} </span> </a>
                                     </li> 
                                     <li [routerLink]="['/wishlist']">   
-                                        <a> <img class="ms-2 me-1" src="../../../assets/menu/heart.svg"> <span> {{'WHISHLIST.TITLE'|translate}} </span> </a>
+                                        <a> <img class="ms-2 me-1" src="assets/menu/heart.svg"> <span> {{'WHISHLIST.TITLE'|translate}} </span> </a>
                                     </li>    
                                     <li class="lang_direction d-flex justify-content-between" (click)="changeLanguage(lang)"> 
                                         <a> 
-                                            <img class="ms-2 me-1" src="../../../assets/menu/lang.svg">   
+                                            <img class="ms-2 me-1" src="assets/menu/lang.svg">   
                                             <span> {{'APP.LANG'|translate}} </span>
                                         </a> 
                                         <a>
@@ -108,19 +107,19 @@
                                         
                                     </li>   
                                     <li> 
-                                        <a> <img class="ms-2 me-1" src="../../../assets/menu/contact.svg"> <span> {{'APP.CONTACT_US'|translate}} </span> </a>
+                                        <a> <img class="ms-2 me-1" src="assets/menu/contact.svg"> <span> {{'APP.CONTACT_US'|translate}} </span> </a>
                                     </li>   
                                     <li>  
-                                        <a> <img class="ms-2 me-1" src="../../../assets/menu/faq.svg"> <span> {{'APP.FAQ'|translate}} </span> </a>
+                                        <a> <img class="ms-2 me-1" src="assets/menu/faq.svg"> <span> {{'APP.FAQ'|translate}} </span> </a>
                                     </li>     
                                     <li> 
-                                        <a> <img class="ms-2 me-1" src="../../../assets/menu/terms.svg"> <span> {{'APP.TERMS_CONDITIONS'|translate}} </span> </a>
+                                        <a> <img class="ms-2 me-1" src="assets/menu/terms.svg"> <span> {{'APP.TERMS_CONDITIONS'|translate}} </span> </a>
                                     </li>     
                                     <li>  
-                                        <a> <img class="ms-2 me-1" src="../../../assets/menu/privacy.svg"> <span> {{'APP.PRIVACY_POLICY'|translate}} </span> </a>
+                                        <a> <img class="ms-2 me-1" src="assets/menu/privacy.svg"> <span> {{'APP.PRIVACY_POLICY'|translate}} </span> </a>
                                     </li>     
                                     <li (click)="Logout()">  
-                                        <a class="text-danger"> <img class="ms-2 me-1" src="../../../assets/menu/signup.svg"> <span> {{'BUTTONS.SIGN_OUT'|translate}} </span> </a> 
+                                        <a class="text-danger signup"> <img class="ms-2 me-1" src="assets/menu/signup.svg"> <span> {{'BUTTONS.SIGN_OUT'|translate}} </span> </a> 
                                     </li>     
                                 </ul> 
                             </button>

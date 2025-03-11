@@ -19,12 +19,13 @@ import { TranslateModule } from '@ngx-translate/core';
   styleUrl: './side-filter.component.scss'
 })
 export class SideFilterComponent implements OnInit {
-
+  toggleShowOccasion:boolean=true;
+  toggleShowCategory:boolean=true;
   public form:FormGroup;
 
   public categories:any=[];
   public occasions:any=[];
-  public rates:any=[{id:1,value:'1/5'},{id:2,value:'2/5'},{id:3,value:'3/5'},{id:4,value:'4/5'},{id:5,value:'5/5'}]
+  public rates:any=[{id:1,value:'1/5',rate:1},{id:2,value:'2/5',rate:2},{id:3,value:'3/5',rate:3},{id:4,value:'4/5',rate:4},{id:5,value:'5/5',rate:5}]
   public rolecategories:any = [];
   public roleoccasions:any= [];
   public rolerates:any=[]
@@ -39,11 +40,7 @@ export class SideFilterComponent implements OnInit {
   public shipment_type:any;
   public tab:any;
   constructor(private public_service:PublicService ,private filter_service:FilterService ,private top_service:TopService ,private formBuilder:FormBuilder , private route:ActivatedRoute ,private router:Router  ,private viewPortScroller:ViewportScroller) {
-    //  this.cats = this.categories.map((control:any) => this.formBuilder.control(false));
-    //  this.occa = this.occasions.map((control:any) => this.formBuilder.control(false));
-    
-     
-
+  
     this.rate = this.rates.map((control:any) => this.formBuilder.control(false));
      
     this.form = this.formBuilder.group({ 
@@ -65,30 +62,6 @@ export class SideFilterComponent implements OnInit {
     this.categoryList();
     this.occasionsList();
 
-
-    // this.filter_service.getTabRefresh().subscribe((res:any)=>{  // from main filter change tab in occasion case
-    //   if(res) {
-    //     this.tabValue=res
-    //   }
-    //  else {
-    //   if(sessionStorage.getItem("tab") !=null) {
-    //     switch (sessionStorage.getItem("tab")) {
-    //       case '0' : {
-    //         this.tabValue='products';
-    //         break ;
-    //       } ;
-    //       case '1' : {
-    //         this.tabValue='services';
-    //         break ;
-    //       } ;
-    //     }
-    //   }
-    //   else {
-    //     this.tabValue='products'
-    //   }
-    //  }  
-    // });
-
     this.top_service.getPublicSearchRefresh().subscribe((res)=>{
       if(res) {
         this.searchInputValue=res;
@@ -97,9 +70,9 @@ export class SideFilterComponent implements OnInit {
 
     this.top_service.getTabRefresh().subscribe((res:any)=>{
       if(res) {
-         
         this.shipment_type=res
-      }else {
+      }
+      else {
         this.tab = sessionStorage.getItem('tab')
         switch(this.tab) {
           case '0' : {
@@ -122,20 +95,6 @@ export class SideFilterComponent implements OnInit {
     this.top_service.getLocalSearchRefresh().subscribe((res)=>{
       let storedWeb:any = sessionStorage.getItem('web');
    
-      // switch(this.tab) {
-      //   case 0 : {
-      //     this.shipment_type=null
-      //     break;
-      //   }
-      //   case 1 : {
-      //     this.shipment_type='ready_made_gifts'
-      //     break;
-      //   }
-      //   case 2 : {
-      //     this.shipment_type='various_gifts'
-      //     break;
-      //   }
-      // }
       if(res) {
         this.searchInputValue=res;
         if(storedWeb) {

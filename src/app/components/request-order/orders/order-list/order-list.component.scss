@@ -56,7 +56,7 @@
         .order_items {
             height:100px;
             width:auto;
-            background-color: red;
+            background-color:$danger;
             margin: auto ; 
             border-radius: 5px;
             background-position: center center ;
@@ -90,7 +90,7 @@
 .self_made_img {
     height:70px;
     width:70px;
-    background-color: #E21B33;
+    background-color:$danger;
     margin: auto;
     border-radius: 50% ;
     background-position: center center ; 
@@ -104,7 +104,7 @@
     height: 70px;
     width: 70px;
     border-radius: 50%;
-    background-color: #E21B33;
+    background-color:$danger;
     margin: auto;
     padding: 8px 5px 0px 5px;
     img {
@@ -147,29 +147,15 @@
             display: none;
         }
     }
-
-    // div:has(button) {
-    //     text-align: right;
-    //     @media (max-width:500px) { 
-    //         text-align: center;
-    //     }
-    // }
-
-    // div:has(p) {
-    //     text-align: left;
-    // }
-
-    // button {
-    //     @media (max-width:500px) { 
-    //        width: 45%;
-    //        margin-right:5 !important;
-    //        margin-left: 5 !important;
-    //     } 
-    // }
+ 
 }
 
 li {
     align-self: center;
+}
+
+.details_img {
+    filter: brightness(0) saturate(100%) invert(7%) sepia(90%) saturate(5958%) hue-rotate(4deg) brightness(105%) contrast(105%);
 }
 
 ::ng-deep {

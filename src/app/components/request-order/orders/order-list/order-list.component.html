@@ -43,7 +43,7 @@
                                         <h2 class="mb-0 fw-bold">{{'ORDERS.MULTIPLE_STORE'|translate}}</h2>  
                                     </div>
                                 </div>
-
+                              
                                 <div class="col-md-6 order_details_link align-self-center" [routerLink]="['/',tab_name,'collective',order?.id]"> <!--[queryParams]="{id:order?.id ,collective:true}"--> 
                                    <img src="assets/icons/Arrow-Up.svg"> 
                                 </div>
@@ -56,26 +56,26 @@
                         <!-- <h2 class="fw-bold mb-1 px-2"> Order Info </h2> -->
                         <ul class="row list-unstyled mb-0 px-2 ">
                             <li class="col-xl-2 col-md-4 col-12"> 
-                                <img src="assets/orders/order_id.svg">  
+                                <img class="details_img" src="assets/orders/order_id.svg">  
                                 <h4 class="d-inline"> {{'ORDERS.ORDER_ID'|translate}} </h4>   
                                 <span class="text-secondary mx-1"> {{order?.id}} </span> 
                             </li>
 
                             <li class="col-xl-2 col-md-4 col-12"> 
-                                <img src="assets/orders/total_price.svg"> 
+                                <img class="details_img" src="assets/orders/total_price.svg"> 
                                 <h4 class="d-inline"> {{'ORDERS.PRICE'|translate}} </h4>   
                                 <span class="text-secondary mx-1"> {{order?.total_with_shipping_fee}} {{'APP.SAR'|translate}} </span> 
                             </li>
 
                            <li class="col-xl-2 col-md-4 col-12"> 
-                                <img src="assets/orders/items_num.svg">    
+                                <img class="details_img" src="assets/orders/items_num.svg">    
                                 <h4 class="d-inline"> {{'ORDERS.ITEMS'|translate}} </h4>   
                                 <span class="text-secondary mx-1"> {{order?.order_items.length}} {{'ORDERS.ITEMS'|translate}} </span> 
                             </li>
 
                             <!-- @if(order?.delivery_date) {  -->
                             <li class="col-xl-2 col-md-4 col-12"> 
-                                <img src="assets/orders/date.svg"> 
+                                <img class="details_img" src="assets/orders/date.svg"> 
                                 <h4 class="d-inline"> {{'ORDERS.DATE'|translate}} </h4>   
                                 <span class="text-secondary mx-1"> {{(order?.created_at|moment:'YYYY-MM-DD')}}</span> 
                             </li> 
@@ -83,14 +83,14 @@
 
                             <!-- @if(order?.delivery_time) {   -->
                             <li class="col-xl-2 col-md-4 col-12"> 
-                                <img src="assets/orders/time.svg"> 
+                                <img class="details_img" src="assets/orders/time.svg"> 
                                 <h4 class="d-inline"> {{'ORDERS.TIME'|translate}} </h4>  
                                 <span class="text-secondary"> {{order?.delivery_time}} </span> <!-- mx-1-->
                             </li> 
                             <!-- } -->
 
                             <li class="col-xl-2 col-md-4 col-12"> 
-                                <img src="assets/orders/order_status.svg"> 
+                                <img class="details_img" src="assets/orders/order_status.svg"> 
                                 <h4 class="d-inline"> {{'ORDERS.STATUS'|translate}} </h4>
                                 <span class=" mx-1"> 
 

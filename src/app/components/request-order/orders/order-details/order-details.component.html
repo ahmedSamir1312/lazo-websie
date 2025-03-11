@@ -75,38 +75,38 @@
                 <h2 class="fw-bold mb-1 px-2"> {{'ORDERS.ORDER_INFO'|translate}} </h2>
                 <ul class="row list-unstyled mb-0 px-2 pt-3">
                     <li class="col-xl-2 col-md-4 col-12"> 
-                        <img src="assets/orders/order_id.svg">  
+                        <img class="details_img" src="assets/orders/order_id.svg">  
                         <h4 class="d-inline"> {{'ORDERS.ORDER_ID'|translate}} </h4>   
                         <span class="text-secondary mx-1"> {{order?.id}} </span> 
                     </li>
 
                     <li class="col-xl-2 col-md-4 col-12"> 
-                        <img src="assets/orders/total_price.svg"> 
+                        <img class="details_img" src="assets/orders/total_price.svg"> 
                         <h4 class="d-inline"> {{'ORDERS.PRICE'|translate}} </h4>   
                         <span class="text-secondary mx-1"> {{order?.total_with_shipping_fee}} {{'APP.SAR'|translate}}  </span> 
                     </li>
 
                     <li class="col-xl-2 col-md-4 col-12"> 
-                        <img src="assets/orders/items_num.svg">    
+                        <img class="details_img" src="assets/orders/items_num.svg">    
                         <h4 class="d-inline"> {{'ORDERS.ITEMS'|translate}}</h4>   
                         <span class="text-secondary mx-1"> {{order?.order_items.length}}  {{'ORDERS.ITEMS'|translate}} </span> 
                     </li>
 
                     <li class="col-xl-2 col-md-4 col-12"> 
-                        <img src="assets/orders/date.svg"> 
+                        <img class="details_img" src="assets/orders/date.svg"> 
                         <h4 class="d-inline"> {{'ORDERS.DATE'|translate}} </h4>  
                         <span class="text-secondary mx-1"> {{(order?.created_at|moment:'YYYY-MM-DD')}}  </span>
                         <!-- <span class="text-secondary mx-1"> {{order?.delivery_date}}</span>  -->
                     </li> 
                   
                     <li class="col-xl-2 col-md-4 col-12"> 
-                        <img src="assets/orders/time.svg"> 
+                        <img class="details_img" src="assets/orders/time.svg"> 
                         <h4 class="d-inline"> {{'ORDERS.TIME'|translate}} </h4>  
                         <span class="text-secondary"> {{order?.delivery_time}} </span> <!-- mx-1-->
                     </li> 
                    
                     <li class="col-xl-2 col-md-4 col-12"> 
-                        <img src="assets/orders/order_status.svg"> 
+                        <img class="details_img" src="assets/orders/order_status.svg"> 
                         <h4 class="d-inline"> {{'ORDERS.STATUS'|translate}} </h4>
                         <span class=" mx-1"> 
                             @switch(order?.status_id) {
@@ -206,27 +206,27 @@
                 <h2 class="fw-bold px-2">{{'ORDERS.CANCELLED_ON'|translate}}</h2>
                 <ul class="row  cancelled list-unstyled recipient px-2 py-3 m-2">
                     <li class="col-xl-2 col-md-6 col-12"> 
-                        <img src="assets/orders/date.svg"> 
+                        <img class="details_img" src="assets/orders/date.svg"> 
                         <h4 class="d-inline"> {{'ORDERS.DATE'|translate}} </h4>   
                         <span class="text-secondary mx-1"> {{order?.delivery_date}}</span> 
                     </li> 
                   
                     <li class="col-xl-3 col-md-6 col-12"> 
-                        <img src="assets/orders/time.svg"> 
+                        <img class="details_img" src="assets/orders/time.svg"> 
                         <h4 class="d-inline"> {{'ORDERS.TIME'|translate}} </h4>  
                         <span class="text-secondary mx-1"> {{order?.delivery_time}} </span> <!-- mx-1-->
                     </li> 
                     
                     @if(order?.cancelled_by) { 
                     <li class="col-xl-2 col-md-6 col-12"> 
-                        <img src="assets/orders/cancelled_by.svg" class="mb-1">    
+                        <img class="details_img" src="assets/orders/cancelled_by.svg" class="mb-1">    
                         <h4 class="d-inline"> {{'ORDERS.CANCELLED_BY'|translate}}</h4> 
                         <span class="text-secondary mx-1"> {{order?.cancelled_by}}</span> 
                     </li>
                     } 
                     @if(order?.cancelled_by=='admin') { 
                     <li class="col-xl-5 col-md-6 col-12"> 
-                        <img src="assets/orders/cancelled_by.svg"  class="mb-1">       
+                        <img class="details_img" src="assets/orders/cancelled_by.svg"  class="mb-1">       
                         <h4 class="d-inline">{{'ORDERS.CANCELLED_REASON'|translate}}  </h4>
                         <span class="text-secondary mx-1"> {{order?.cancellation_reason}}</span> 
                     </li>
@@ -241,18 +241,18 @@
             <h2 class="fw-bold px-2">{{'ORDERS.RECIPIENT_INFO'|translate}} </h2>
             <ul class="row list-unstyled recipient px-2 py-3 m-2">
                 <li class="col-xl-4 col-12 px-0"> 
-                    <img src="assets/orders/order_id.svg">  
+                    <img class="details_img" src="assets/orders/order_id.svg">  
                     <h4 class="d-inline"> {{'ORDERS.RECIPIENT_NAME'|translate}} </h4>   
                     <span class="text-secondary mx-1">{{order?.receiver_name}} </span> 
                 </li>
                 <li class="col-xl-3 col-12 px-0"> 
-                    <img src="assets/orders/total_price.svg">  
+                    <img class="details_img" src="assets/orders/total_price.svg">  
                     <h4 class="d-inline"> {{'ORDERS.RECIPIENT_PHONE'|translate}} </h4>
                     <span class="text-secondary mx-1"> {{order?.receiver_phone_number}} </span> 
                 </li>
                 @if(order_type!='instant' && order?.receiver_address_details) { 
                 <li class="col-xl-5 col-12 px-0"> 
-                    <img src="assets/orders/items_num.svg">    
+                    <img class="details_img" src="assets/orders/items_num.svg">    
                     <h4 class="d-inline"> {{'ORDERS.RECIPIENT_LOCATION'|translate}} </h4>
                     <span class="text-secondary mx-1"> {{order?.receiver_address_details}}</span> 
                 </li>

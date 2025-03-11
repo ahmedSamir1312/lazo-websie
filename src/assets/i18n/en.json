@@ -9,7 +9,7 @@
      
     "APP": {
       "NAME":"LAZO",
-      "LOCATION":"Riyadh",
+      "LOCATION":"Delivery To Riyadh",
       "LANG":"Language",
       "CONTACT_US":"Contact Us",
       "FAQ":"FAQ",
@@ -63,7 +63,7 @@
       "LOGIN":"Login",
       "SIGN_OUT":"Sign Out",
       "ACCOUNT":"Account",
-      "SEE_ALL":"See All",
+      "SEE_ALL":"Show All",
       "CATEGORIES":"Categories",
       "OCCAIONS":"Occasions",
       "PRODUCTS":"Products",
@@ -111,8 +111,8 @@
       "SET_LOCATION":"Set Location",
       "SUBMIT":"Submit",
       "REVIEW":"Reviews",
-      "READY_MADE":"Ready made gifts",
-      "VARIOUS_MADE":"Various gifts"
+      "READY_MADE":"Ready Gifts",
+      "VARIOUS_MADE":"Various Gifts"
     },
      
     "MAP":{
