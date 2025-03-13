@@ -7,6 +7,7 @@ import { map, Subject, takeUntil, takeWhile, timer } from 'rxjs';
 import { AuthService } from '../../../services/auth.service';
 import Aos from 'aos';
 import { TranslateModule } from '@ngx-translate/core';
+import { PublicService } from '../../../services/public.service';
 //import { interval, map, Subscription, take, timer } from 'rxjs';
  
 
@@ -30,7 +31,7 @@ export class VerifyComponent implements OnInit  {
   public path:any='';
   verify_profile:boolean=false;
    
-  constructor(private zone:NgZone ,private service: AuthService, private router:Router,private route:ActivatedRoute  ,private toastr: ToastrService  ) {  
+  constructor(private zone:NgZone ,private service: AuthService, private router:Router,private route:ActivatedRoute  ,private toastr: ToastrService , private public_service:PublicService ) {  
     this.session_id =  localStorage.getItem("session_id")  || null
     this.zone.run(() => { this.timeRemaining  =timer(0, 500).pipe(map((n )=> (150 - n) * 500 ) ,takeUntil(this.onDestroy), takeWhile((n: number) =>n>= 0)) })  
  
@@ -126,6 +127,7 @@ export class VerifyComponent implements OnInit  {
     this.service.login(form).subscribe((res:any)=>{
       if(res?.status) {
         sessionStorage.setItem('cart_count',res?.data?.client?.cart_items_count)
+        this.public_service.setCartNotificationRefresh(res?.data?.client?.cart_items_count)
       //  console.log("cart_items_countcart_items_countcart_items_countcart_items_count",res?.data?.client?.cart_items_count)
         localStorage.removeItem('checkout_hard_form')
         localStorage.removeItem('checkout_soft_form')

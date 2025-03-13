@@ -206,6 +206,7 @@ export class SideFilterComponent implements OnInit {
             // }     
             if(storedWeb) {
               let storedForm=JSON.parse(storedWeb)  
+              this.shipment_type=storedForm.shipment_type ? storedForm.shipment_type : null
               this.type_field ='filter_result';
               this.searchSelection = null; 
               this.filter_service.setRefreshTitle({title:'filter_result', value:this.searchInputValue})

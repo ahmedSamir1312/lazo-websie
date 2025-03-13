@@ -50,9 +50,12 @@ export class FilterPageComponent  implements OnInit {
   refreshSideBarTitle:boolean=false
   occasionTobBarTitle:boolean=false
   occaion_value:any;
+  category_value:any;
   public shipment_type:any;
+
   constructor(private filter_service:FilterService  ,private top_service:TopService , private router:Router ,private route:ActivatedRoute , private toastr: ToastrService ,private viewPortScroller:ViewportScroller){ //, private toastr: ToastrService
     this.viewPortScroller.scrollToPosition([0, 0]);
+    // sessionStorage.setItem('tab','0')
     this.filter_service.getRefreshTitle().subscribe((data:any)=>{
       this.address_result=data?.title ;
       if(this.address_result=='top_seller' || this.address_result=='best_products'|| this.address_result=='best_services' || this.address_result=='stores' || this.address_result=='products' ||  this.address_result=='services') { //|| this.address_result=='search_results' || this.address_result=='filter_result'
@@ -186,7 +189,8 @@ export class FilterPageComponent  implements OnInit {
               this.occasionTobBarTitle=false;
               this.refreshSideBarTitle=false;
               this.showLocalSearch=false;
-              this.scroll_form = {categories_ids:this.values ,from_web:1 ,search_by_name:(this.searchInputValue?this.searchInputValue:null)}
+              this.category_value =this.values ;
+              this.scroll_form = {categories_ids:this.category_value ,from_web:1 ,search_by_name:(this.searchInputValue?this.searchInputValue:null)}
               this.filterSellers(this.scroll_form)
               break ;
             };
@@ -216,8 +220,13 @@ export class FilterPageComponent  implements OnInit {
               
                 if( storedForm.type) { 
                   this.scroll_form= storedForm
-                  if(storedForm.type=='products'){ this.scroll_form.shipment_type=this.shipment_type} 
+                  if(storedForm.type!='products'){
+                    this.scroll_form.shipment_type=null
+                   } 
                   // this.tabValue='products'; //here
+                  this.category_value = this.scroll_form.categories_ids || null ;
+                  this.occaion_value = this.scroll_form.occasions_ids || null ; 
+                  console.log("scroll_form",this.scroll_form)
                   this.filterProductService(this.scroll_form)
                 }
                 else {
@@ -281,11 +290,12 @@ export class FilterPageComponent  implements OnInit {
     Aos.init();  
   } 
   ///////////// tabs////////////////
-  resetShowItem(event:any) {
+  changeTabs(event:any) {
     this.statusLabel =(event.tab.textLabel).toLowerCase() 
     this.statusIndex =event.index
     let shipment_type = null
-    let product_filter_form:any = {type:'products',  occasions_ids: this.occaion_value ? this.occaion_value :null, from_web:1  ,search_by_name: this.searchInputValue? this.searchInputValue:null}
+ 
+    let product_filter_form:any = {type:'products',  occasions_ids:( this.occaion_value ? this.occaion_value :null), categories_ids: (this.category_value ?  this.category_value : null),from_web:1  ,search_by_name: this.searchInputValue? this.searchInputValue:null}
     sessionStorage.setItem('tab',this.statusIndex)
     switch(this.statusIndex){
       case 0 : {
@@ -304,8 +314,17 @@ export class FilterPageComponent  implements OnInit {
         break ;
       }
     }
-
+    let web_form:any= JSON.parse(sessionStorage.getItem('web')||'{}')
+    if(Object.keys(web_form).length!=0) {
+      if(web_form.type=="products") {
+        web_form.shipment_type == shipment_type 
+        let updated_web_form =JSON.stringify(web_form)
+        sessionStorage.setItem('web',updated_web_form )
+      }
+      
+    }
     this.top_service.setTabRefresh(shipment_type)
+    console.log("product_filter_form",product_filter_form)
     this.filterProductService(product_filter_form)
  }
 
@@ -347,6 +366,7 @@ export class FilterPageComponent  implements OnInit {
     this.managePagination =false ;
     this.filterType=this.address_result
     this.showList=true;
+    console.log("ffffffff",form)
     this.filter_service.filterTopProductService(form).subscribe((res:any)=>{
     this.showList=false;
       if(res?.status) { 

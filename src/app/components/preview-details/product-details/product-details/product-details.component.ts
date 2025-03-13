@@ -50,7 +50,7 @@ export class ProductDetailsComponent implements OnInit {
   pullDrag: true,
   margin:12,
   navSpeed: 700,
-  navText: ['<img src="https://d1ycj7j4cqq4r8.cloudfront.net/20bd4ea61b53e89f4d8c6531d59f19ab.svg" />','<img src="https://d1ycj7j4cqq4r8.cloudfront.net/bbb447994b253bea1bb81b002e3413b2.svg" />'],
+  navText: ['',''],//['<img src="https://d1ycj7j4cqq4r8.cloudfront.net/20bd4ea61b53e89f4d8c6531d59f19ab.svg" />','<img src="https://d1ycj7j4cqq4r8.cloudfront.net/bbb447994b253bea1bb81b002e3413b2.svg" />'],
   dots: false,
   autoHeight: true,
   autoWidth: true,

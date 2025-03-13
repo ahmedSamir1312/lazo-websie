@@ -25,7 +25,7 @@
      
      @if((address=='occasion') || (filterType=='best_products') || (filterType=='products') || (filterType=='search_results' && tabValue=='products' ) || (filterType=='filter_result' && tabValue=='products')) { 
       <div class="tabs col-12 mb-5"> 
-        <mat-tab-group (selectedTabChange)="resetShowItem($event)" [(selectedIndex)]="matTabGroup">
+        <mat-tab-group (selectedTabChange)="changeTabs($event)" [(selectedIndex)]="matTabGroup">
           <mat-tab label="ALL"></mat-tab>  
           <mat-tab label="{{'BUTTONS.READY_MADE'|translate}}"></mat-tab>
           <mat-tab label="{{'BUTTONS.VARIOUS_MADE'|translate}}"></mat-tab>
@@ -76,9 +76,9 @@
         <div class="row" [hidden]="!(filter_result.length==0 && !showList)">  
           <div class="col-12 my-5">
               <div class="text-center m-auto h-100">
-                  <img src="assets/shared/no-search-image.png"> 
+                  <img src="assets/shared/no-search-image.svg"> 
                   <h2 class="fw-bold"> No Data Found </h2>
-                  <h4 class="text-secondary"> Please refine your search using common words to <br> get accurate results. </h4>
+                  <h4 class="text-secondary"> Oops! Use different keywords to <br/>see more results. </h4>
               </div>
           </div>
         </div> 

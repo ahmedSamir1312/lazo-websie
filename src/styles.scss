@@ -302,7 +302,7 @@ input::-webkit-inner-spin-button {
   }
  
  
-  .card {
+  .main_filter .card  , .product_carousel .card , .seller_carousel .card {
     background: transparent !important;
     border-color: transparent !important;
     border-radius: 10px !important;
@@ -791,7 +791,7 @@ input::-webkit-inner-spin-button {
   }
   
 ////////////////////mat slide///////////////////
-// true case
+   // true case
   .mdc-switch.mdc-switch--selected:enabled .mdc-switch__handle  {
     &::after {
       background:$white !important;

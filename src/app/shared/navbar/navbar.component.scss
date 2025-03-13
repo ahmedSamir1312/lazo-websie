@@ -22,6 +22,34 @@
 
    .nav-link {
       border-radius: 50%;
+      display: inline-block;
+
+      img {
+         vertical-align: bottom;
+      }
+      .cart {
+         bottom :0px;
+         .cart_badge {
+            z-index: 99;
+            position: absolute;
+            top: -5px;
+            left: 15px;
+            padding: 5px 5.8px;
+            font-size: 9px;
+            height: 13px;
+            width: 13px;
+            background: $danger;
+            color: #fff;
+            border-radius: 50%;
+   
+            span {
+               position: relative;
+               bottom: 8px;
+               right: 2px;
+            }
+         } 
+      }
+       
    }
 
    .nav-link  {
