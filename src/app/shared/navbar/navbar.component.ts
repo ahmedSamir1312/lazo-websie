@@ -10,6 +10,7 @@ import { TranslateModule, TranslateService } from "@ngx-translate/core";
 import { AuthService } from "../../services/auth.service";
 import { CartService } from "../../services/cart.service";
 import { PublicService } from "../../services/public.service";
+import { TopService } from "../../services/top.service";
   
 @Component({
   selector: 'app-navbar',
@@ -33,9 +34,10 @@ export class NavbarComponent implements OnInit {
   _el: any;
   user:any ={};
   showCart:boolean=true;
+  showNotification:boolean=true;
   lang:any='en';
   count:number=0
-  constructor(private auth:AuthService ,private cart:CartService , public service:PublicService,private router:Router) { 
+  constructor(private auth:AuthService ,private cart:CartService , private top_service:TopService, public service:PublicService,private router:Router) { 
     this.auth.currentUser.subscribe((currentUserSubject:any) => {
       this.user = currentUserSubject ; 
      // console.log("userrrr",this.user)
@@ -116,6 +118,7 @@ export class NavbarComponent implements OnInit {
   }
 
   goHome() {
+    this.top_service.setPublicSearchRefresh(null)
     if(this.router.url!='/') {
        this.router.navigate(['/'])
     } 

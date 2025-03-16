@@ -6,10 +6,15 @@ import { Directive, ElementRef, EventEmitter, Output, Renderer2 } from '@angular
 })
 export class HideCartDirective {
   @Output() cartEvent = new EventEmitter<boolean>();
+  @Output() notificationEvent = new EventEmitter<boolean>();
   constructor(private renderer: Renderer2, private el:ElementRef) { }
   ngAfterViewInit() {
    this.renderer.listen(this.el.nativeElement, 'click', () => {
      this.cartEvent.emit(false);
     });
+
+    this.renderer.listen(this.el.nativeElement, 'click', () => {
+      this.notificationEvent.emit(false);
+     });
   }
 }

@@ -301,7 +301,6 @@ input::-webkit-inner-spin-button {
     }
   }
  
- 
   .main_filter .card  , .product_carousel .card , .seller_carousel .card {
     background: transparent !important;
     border-color: transparent !important;
@@ -348,8 +347,9 @@ input::-webkit-inner-spin-button {
         // background-color:#F4F5F7 !important;
         background-color: #FFF5F6 !important;
         @media (max-width:425px) {  pointer-events: auto; } 
-        .accordion-toggle {
+         .accordion-toggle {
           display: flex;
+          justify-content: center;
           button {
             order:2; 
           }
@@ -366,12 +366,8 @@ input::-webkit-inner-spin-button {
         }
       }
     }
-
-    // accordion-group:not(accordion-group[heading="Filter"]) {
-      accordion-group:not(accordion-group[name="Filter"]) {
+    accordion-group:not(accordion-group[name="Filter"]) {
       .card {
-      //  margin-top: 10px; 
-
         .card-body {
           padding : 0px 20px !important;
         }
@@ -381,27 +377,26 @@ input::-webkit-inner-spin-button {
         pointer-events: auto;
         padding:5px !important;
         background-color: transparent !important;
-        // background-color: yellow !important;
         margin-top:5px;
-      }
-
-      .accordion-toggle {
-        display: flex;
-        justify-content: space-between;
-        button {
-          order:1 !important; 
-        }
-
-        span {
-          margin-right: 12px;
-          order:1 !important; 
-          align-self:center;
-          img {
-            // filter: brightness(0) saturate(100%) invert(14%) sepia(88%) saturate(5453%) hue-rotate(347deg) brightness(94%) contrast(87%);
-            filter: brightness(0) saturate(100%) invert(7%) sepia(90%) saturate(5958%) hue-rotate(4deg) brightness(105%) contrast(105%);
+        .accordion-toggle {
+          display: flex;
+          justify-content: start;
+          button {
+            order:1 !important; 
+          }
+  
+          span {
+            margin-right: 12px;
+            order:1 !important; 
+            align-self:center;
+            img {
+              filter: brightness(0) saturate(100%) invert(7%) sepia(90%) saturate(5958%) hue-rotate(4deg) brightness(105%) contrast(105%);
+            }
           }
         }
       }
+
+     
     }
    
     .panel-body {

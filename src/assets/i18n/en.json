@@ -63,7 +63,7 @@
       "LOGIN":"Login",
       "SIGN_OUT":"Sign Out",
       "ACCOUNT":"Account",
-      "SEE_ALL":"Show All",
+      "SEE_ALL":"View All",
       "CATEGORIES":"Categories",
       "OCCAIONS":"Occasions",
       "PRODUCTS":"Products",
@@ -153,9 +153,9 @@
      },
 
     "HOME": {
-      "CATEGORIES":"Explore Categories",
+      "CATEGORIES":"Categories",
       "SELLERS":"Top Sellers",
-      "OCCAIONS":"Gift by Occasion",
+      "OCCAIONS":"Occasions' Gifts",
       "PRODUCTS":"Best products",
       "SERVICES":"Best Services",
 

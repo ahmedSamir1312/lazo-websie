@@ -4,7 +4,7 @@
     height: 100%;
     width: 40%;
     position: absolute;
-    background-color:$grey;
+    background-color:$white;
     top: 0px;
     right: 0px;
     bottom: 0px;
@@ -25,6 +25,14 @@
         width:80%;
     }
  
+    .notifications {
+        box-shadow: 0px 5px 15px 0px #f2eeeebf;
+        
+        .time {
+            color:#667085;
+        }
+    }
+    
 }
 
 .dashboard.show {

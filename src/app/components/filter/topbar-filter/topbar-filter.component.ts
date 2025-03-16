@@ -114,7 +114,7 @@ export class TopbarFilterComponent implements OnInit {
       if(res) {
         this.searchText=res;
       }else {
-        this.searchText='';
+        this.searchText=null;
       }
     })
 
@@ -129,6 +129,12 @@ export class TopbarFilterComponent implements OnInit {
         }
       } 
     });
+ 
+    // this.public_service.generateIconFromDescription('flower').subscribe((res:any)=>{
+    //   console.clear()
+    //   console.log('flower',res)
+    // })
+     
   }
    
   ngOnInit(): void {

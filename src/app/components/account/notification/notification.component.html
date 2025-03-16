@@ -1,8 +1,44 @@
  
-<section class="dashboard" [ngClass]="{'show':hide ,'hide':!hide }"> 
-    <button class="btn btn-danger" (click)="notificationMenuToggle(false) ; hide==true"> Close </button>
-    <div> 
-        Notification Page Is Opened
+
+<div class="container-fluid" [ngClass]="{'show':hide ,'hide':!hide }">
+
+<section class="dashboard">  <!--[ngClass]="{'show':hide ,'hide':!hide }"-->
+    <!-- <button class="btn btn-danger" (click)="notificationMenuToggle(false) ; hide==true"> Close </button> -->
+     
+        <div class="row justify-content-center">
+            <h2 class="fw-bold col-12 text-center py-3"> 
+                <a class="lazo_title my-4" (click)="notificationMenuToggle(false) ">  
+                    <span>Notifications</span>
+                </a>
+            </h2> 
+        </div>
+        @for(notify of notifications ; track notify) { 
+        <div class="notifications  mb-3 p-2" [ngStyle]="{'backgroundColor' : (notify?.is_read==0 ? '#fff' : '#E7E7E7') }" (click)="$event.stopPropagation(); changeNotificationStatus(notify?.id)">
+            <div class="row">
+                <div class="col-10 align-self-center"> 
+                    <div class="row">
+                        <div class="col-1 align-self-center">
+                            <img src="assets/shared/notification_logo.svg"/>
+                        </div>
+                        <div class="col-11 text-start align-self-center">
+                            <div class="m-2">
+                                <span class="fs-6 fw-normal lh-base"> {{notify?.notification}}</span>
+                            </div>
+                            
+                        </div>
+                    </div>
+                   <!-- <p style="background-color: yellow;">  {{notify?.title}}</p> -->
+                </div>
+                <div class="col-2 text-end align-self-center"> 
+                    <span class="time mx-2">{{(notify?.created_at|moment:'YYYY-MM-DD')}}</span>
+                </div>
+            </div>
+        </div>
+        
+        }
+    </section>
+            
+         
     </div>
-</section>
-    
+   
+ 

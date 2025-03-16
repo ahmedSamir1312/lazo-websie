@@ -130,6 +130,7 @@ export class FilterPageComponent  implements OnInit {
     // });
   
     this.top_service.getPublicSearchRefresh().subscribe((res)=>{
+      console.log("MAIN FILTER",res)
       if(res) {
         this.searchInputValue=res;
       }
@@ -190,7 +191,7 @@ export class FilterPageComponent  implements OnInit {
               this.refreshSideBarTitle=false;
               this.showLocalSearch=false;
               this.category_value =this.values ;
-              this.scroll_form = {categories_ids:this.category_value ,from_web:1 ,search_by_name:(this.searchInputValue?this.searchInputValue:null)}
+              this.scroll_form = {categories_ids:this.category_value ,from_web:1 ,search_by_name:null} //(this.searchInputValue?this.searchInputValue:null)
               this.filterSellers(this.scroll_form)
               break ;
             };
@@ -200,7 +201,7 @@ export class FilterPageComponent  implements OnInit {
               this.refreshSideBarTitle=false;
               this.showLocalSearch=false;
               this.occaion_value=this.values
-              this.scroll_form={occasions_ids:this.values ,  shipment_type: this.shipment_type,type:this.tabValue,from_web:1 , search_by_name:(this.searchInputValue?this.searchInputValue:null)}
+              this.scroll_form={occasions_ids:this.values ,  shipment_type: this.shipment_type,type:this.tabValue,from_web:1 , search_by_name: null} //(this.searchInputValue?this.searchInputValue:null)
               
               this.filterProductService(this.scroll_form)
               break ;
@@ -295,7 +296,7 @@ export class FilterPageComponent  implements OnInit {
     this.statusIndex =event.index
     let shipment_type = null
  
-    let product_filter_form:any = {type:'products',  occasions_ids:( this.occaion_value ? this.occaion_value :null), categories_ids: (this.category_value ?  this.category_value : null),from_web:1  ,search_by_name: this.searchInputValue? this.searchInputValue:null}
+    let product_filter_form:any = {type:'products',  occasions_ids:( this.occaion_value ? this.occaion_value :null), categories_ids: (this.category_value ?  this.category_value : null),from_web:1  ,search_by_name: (this.searchInputValue? this.searchInputValue:null)}
     sessionStorage.setItem('tab',this.statusIndex)
     switch(this.statusIndex){
       case 0 : {
@@ -405,58 +406,7 @@ export class FilterPageComponent  implements OnInit {
       this.toastr.error(err?.error?.errors[0] , 'Error', { timeOut: 2000,positionClass: 'toast-bottom-right'}); 
     })
   }
- 
-  ////////////////////////////////////////////////////////////////////////
- 
-  // onScrollDown(event:any) {
-  //   this.scrollIndex+=1
-  //   this.arrIndx+=16
-  //   console.log("scrolled down!", this.scrollIndex)
-  //   //this.newFunc(this.scrollIndex)
- 
-  //   if(this.address_result=='top_seller' || this.address_result=='occasion' || this.address_result=='best_products'|| this.address_result=='best_services' || this.address_result=='search_results' || this.address_result=='filter_result' || this.address_result=='stores' || this.address_result=='products' ||  this.address_result=='services') {
-  //    this.scroll_form.page= this.scrollIndex
-  //    console.log("filterProductService" , this.scroll_form)
-  //     this.filter_service.filterTopProductService(this.scroll_form).subscribe((res:any)=>{
-  //       switch(this.scroll_form?.type) {
-  //         case 'products': {
-  //           this.filter_result.push(...res?.data?.products['data']) ;
-  //           break ;
-  //         };
-  //         case 'services': {
-  //           this.filter_result.push(...res?.data?.services['data']) ;
-  //           break ;
-  //         }
-  //       }
   
-  //       if(!this.refreshSideBarTitle && this.occasionTobBarTitle) {
-  //         this.filter_service.setRefreshTitle({title:'occasion',value:res?.data?.occasion_name}) // to show title after refresh  , this is not good way to get title backend should make separate api get name by id 
-  //       }
-  //       else if (this.refreshSideBarTitle && !this.occasionTobBarTitle) {
-  //         this.filter_service.setRefreshTitle({title:'filter_result', value:this.searchInputValue})
-  //       }
-       
-  //     })
-  //   }
-  //   else {
-  //     this.filter_service.filterTopSeller(this.scroll_form).subscribe((res:any)=>{
-  //       if(res?.data?.providers) {
-  //         this.filter_result.push(...res?.data?.providers['data']) 
-  
-  //         if(!this.refreshSideBarTitle) {
-  //           this.filter_service.setRefreshTitle({title:'category', value:res?.data?.category_name}) // to show title after refresh  , this is not good way to get title backend should make separate api get name by id 
-  //         }else {
-  //           this.filter_service.setRefreshTitle({title:'filter_result', value:this.searchInputValue})
-  //         }
-        
-  //       }
-  //       else {
-  //         this.filter_result.push(...res?.data['data'])
-  //       }
-  //    }) 
-  //   }
-  // }
-
   onPaginateChange(event:any){
      
     this.pageIndex=event.pageIndex+1

@@ -36,12 +36,12 @@ a {
 
  
 .bannerPhoto {
-    background-position: center;
+    background-position: 50% 25%;
     background-repeat: no-repeat;
     background-size: cover;
     border-top-right-radius: 5px;
     border-top-left-radius: 5px;
-    height:400px;
+    height: 320px;
     @media (max-width:768px) { 
         height: 160px; 
         // height:300px;

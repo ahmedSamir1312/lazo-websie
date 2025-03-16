@@ -62,17 +62,25 @@ export class PublicService {
     return this.http.get(`https://api.mapbox.com/geocoding/v5/mapbox.places/${long},${lat}.json?types=poi&access_token=${accessToken}`)
   }
 
+   allNotification(){
+    return this.http.get(`${environment.endpoint}/client/notifications?page=${1}&from_web=${1}`)
+   }
 
+   readNotification(notification_id:any) {
+    const formData=new FormData()
+    formData.append('notification_id',notification_id)
+    return this.http.post(`${environment.endpoint}/client/notification/read`,formData)
+  }
 
-  // generateIconFromDescription(description: string): Observable<any> {
-  //   return this.http.post<any>('https://api.openai.com/v1/images/generations', {
-  //     prompt: description,
-  //     n: 1,
-  //     size: '512x512',
-  //   }, {
-  //     headers: {
-  //       'Authorization': 'Bearer YOUR_OPENAI_API_KEY' // Replace with your OpenAI API key
-  //     }
-  //   });
-  // }
+  generateIconFromDescription(description: string): Observable<any> {
+    return this.http.post<any>('https://api.openai.com/v1/images/generations', {
+      prompt: description,
+      n: 1,
+      size: '512x512',
+    }, {
+      headers: {
+        'Authorization': 'Bearer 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' // Replace with your OpenAI API key
+      }
+    });
+  }
 }

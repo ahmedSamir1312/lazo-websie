@@ -27,9 +27,24 @@
 
         <div class="justify-content-end navbar-collapse collapse nav-content order-3 order-md-3" [ngClass]="{'show':navbarOpen}">
             <ul class="icons_menu ml-auto nav navbar-nav align-self-center">
+                <li class="nav-item">
+                    <a class="nav-link" (click)="notificationMenuToggle(bellsToggle) ;bellsToggle=!bellsToggle ; cartToggle=true">  
+                        <div class="position-relative cart"  [ngClass]="{'default':bellsToggle  , 'active':!bellsToggle}">  <!--class="icons" -->
+                          <img src="assets/menu/notification.svg" alt="cart" height="22px"  width="22px"> 
+                           <!-- @if(!isEmptyObject(user)) {
+                            <p class="text-dark d-inline mb-0 mx-1">Cart</p> 
+                           }
+                           @else {
+                            <span class="cart_badge"> 
+                                <span>{{count}}</span>   
+                            </span> 
+                           } -->
+                        </div>
+                    </a>
+                </li>
                 @if(showCart){
                     <li class="nav-item">
-                        <a class="nav-link" (click)="cartMenuToggle(cartToggle) ;cartToggle=!cartToggle ; bellsToggle=true ; pofileToggle=true ">  
+                        <a class="nav-link" (click)="cartMenuToggle(cartToggle) ;cartToggle=!cartToggle ; bellsToggle=true  ">  
                             <div class="position-relative cart"  [ngClass]="{'default':cartToggle  , 'active':!cartToggle}">  <!--class="icons" -->
                               <img src="assets/menu/cart.svg" alt="cart" height="22px"  width="22px"> 
                                @if(!isEmptyObject(user)) {
@@ -38,15 +53,13 @@
                                @else {
                                 <span class="cart_badge"> 
                                     <span>{{count}}</span>   
-                                 </span> 
+                                </span> 
                                }
                             </div>
-                            
                         </a>
-                       
                     </li>
                 }
-                
+              
                 <!-- @if(isEmptyObject(user)) {
                     <li class="nav-item"  [routerLink]="['/profile']">
                        <a class="nav-link"  (click)="pofileToggle=!pofileToggle ; bellsToggle=true ; cartToggle=true ">  
@@ -60,7 +73,7 @@
                
                 @if(isEmptyObject(user)) {
                     <li class="nav-item my-auto">  
-                        <button mat-button [matMenuTriggerFor]="accountMenu" class="account" (click)="accountTogggle=!accountTogggle ;pofileToggle=true ; bellsToggle=true ; cartToggle=true">
+                        <button mat-button [matMenuTriggerFor]="accountMenu" class="account" (click)="accountTogggle=!accountTogggle  ; bellsToggle=true ; cartToggle=true">
                          <img src="assets/menu/user.svg"/>
                          {{'BUTTONS.ACCOUNT'|translate}} 
                          <img src="assets/menu/down_arrow.svg"> 

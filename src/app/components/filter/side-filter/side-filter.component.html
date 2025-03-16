@@ -1,10 +1,10 @@
  
 <form [formGroup]="form" class="mb-3">  
     <accordion>
-        <accordion-group [heading]="'BUTTONS.FILTER'|translate" [isOpen]="true" class="filter_title" [attr.name]="'Filter'"> <!--'BUTTONS.FILTER'|translate-->
-            <span accordion-heading>
+        <accordion-group [heading]="'BUTTONS.FILTER'|translate" [isOpen]="true" class="filter_title" [attr.name]="'Filter'" > <!--'BUTTONS.FILTER'|translate-->
+            <!-- <span accordion-heading>
                 <img class="ms-1" src="assets/icons/Filter.svg"> 
-            </span>
+            </span> -->
      
             <!-- @if( type_field=='category' || type_field=='top_seller' || type_field=='stores' || (type_field=='search_results' && !searchSelection)   || (type_field=='filter_result' && !searchSelection) ) {
             <accordion-group [heading]="'BUTTONS.PROMOTION'|translate" class="accordion-child" [isOpen]="true" accordionRotateImage>
@@ -63,7 +63,8 @@
                             <input [id]="'occasion'+$index" type="checkbox" [formControlName]="$index">
                             <label [for]="'occasion'+$index" class="fs-6 col-12 checkbox">
                                 <span></span>
-                                {{occasions[$index].name|titlecase}}
+                               <span> {{occasions[$index].name|titlecase}}</span>
+                                <span class="text-secondary"> ({{(occasions[$index]?.products_count || 0) + (occasions[$index]?.services_count || 0)}})</span>
                             </label>
                         </ng-container>
                     }

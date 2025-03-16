@@ -178,9 +178,9 @@ export class HomePageComponent implements OnInit{
 
 //     const openai = new OpenAI();
 
-// const image =   openai.images.generate({ prompt: "A cute baby sea otter" });
+//  const image =   openai.images.generate({ prompt: "A cute baby sea otter" });
 
-// console.log("imageimageimage",image )
+//  console.log("imageimageimage",image )
   }
 
   ngOnInit(): void {

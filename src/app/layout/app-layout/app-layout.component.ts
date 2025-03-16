@@ -8,12 +8,13 @@ import { BreakpointObserver } from '@angular/cdk/layout';
 import { MobileNavbarComponent } from '../../shared/mobile-navbar/mobile-navbar.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { HideCartDirective } from '../../directives/hide-cart.directive';
+import { NotificationComponent } from '../../components/account/notification/notification.component';
 // import { NewMegaMenuComponent } from '../../shared/new-mega-menu/new-mega-menu.component';
  
 @Component({
   selector: 'app-app-layout',
   standalone: true,
-  imports: [RouterModule, TranslateModule,NavbarComponent ,TopbarFilterComponent,CartComponent ,MobileNavbarComponent ,CommonModule ,HideCartDirective],
+  imports: [RouterModule, TranslateModule,NavbarComponent ,TopbarFilterComponent,CartComponent ,NotificationComponent,MobileNavbarComponent ,CommonModule ,HideCartDirective],
   templateUrl: './app-layout.component.html',
   styleUrl: './app-layout.component.scss',
 })
@@ -57,11 +58,11 @@ export class AppLayoutComponent implements OnInit{
 
   bellMenuToggle(event:any){
     if(event) {
-      this.bellHide=true;
       document.body.style.overflowY = 'hidden';
+      this.bellHide=true;
     }else {
-      this.bellHide=false;
       document.body.style.overflowY = 'auto';
+      this.bellHide=false;
     }
   } 
  

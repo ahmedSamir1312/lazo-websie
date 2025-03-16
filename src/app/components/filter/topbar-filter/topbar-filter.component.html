@@ -2,7 +2,26 @@
 <div id="mega-menu" class="hide-on-med-and-down ">  
   <div class="container"> 
     <div class="navy w-100">   
-      <ul class="sub-nav mb-0">  
+      <ul class="sub-nav mb-0"> 
+        <li>
+          <a>{{'BUTTONS.OCCAIONS'|translate}} <img src="assets/icons/down-arrow.svg" height="20px"> </a>
+          <div class="mega-menu-container">
+            <div class="mega-menu-grid">
+              <div class="sub-nav-column container">
+                <ul class="collection row">
+                  @for(occasion of occasions ; track occasion ){
+                    <li class="collection-item col-md-4"> 
+                      <a  (click)="filterTopbar('occasion',occasion)">  
+                        <span>{{(occasion?.name || '') | titlecase}}</span> 
+                        <img src="assets/icons/down-arrow.svg" height="16px"> 
+                      </a>
+                    </li>
+                  } 
+                </ul>
+              </div>
+            </div>
+          </div>
+        </li> 
         <li>
           <a>{{'BUTTONS.CATEGORIES'|translate}} <img src="assets/icons/down-arrow.svg" height="20px"> </a>
           <div class="mega-menu-container">
@@ -22,25 +41,7 @@
             </div>
           </div>
         </li>
-        <li>
-          <a>{{'BUTTONS.OCCAIONS'|translate}} <img src="assets/icons/down-arrow.svg" height="20px"> </a>
-          <div class="mega-menu-container">
-            <div class="mega-menu-grid">
-              <div class="sub-nav-column container">
-                <ul class="collection row">
-                  @for(occasion of occasions ; track occasion ){
-                    <li class="collection-item col-md-4"> 
-                      <a  (click)="filterTopbar('occasion',occasion)">  
-                        <span>{{(occasion?.name || '') | titlecase}}</span> 
-                        <img src="assets/icons/down-arrow.svg" height="16px"> 
-                      </a>
-                    </li>
-                  } 
-                </ul>
-              </div>
-            </div>
-          </div>
-        </li>
+        
       </ul>
  
       <div class="search">  
