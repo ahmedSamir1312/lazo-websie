@@ -10,7 +10,7 @@
     bottom: 0px;
     overflow-y: scroll !important; 
     overflow-x: hidden;
-    @media (max-width:1024px) {  
+    @media (max-width:1440px) {  
         width:50%;
     }
 
@@ -23,7 +23,7 @@
     }
 
     @media (max-width:375px) { 
-        width:80%;
+        width:85%;
     }
  
     .notifications {

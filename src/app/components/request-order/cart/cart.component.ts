@@ -34,6 +34,7 @@ export class CartComponent implements OnInit {
   public list:any
   public item_id:any;
   public packaging_fee:any ;
+  toggle:boolean=false;
   constructor(private cart:CartService ,private location: Location, private router:Router ,private route :ActivatedRoute, private translate:TranslateService ,private public_service:PublicService,private service:OrdersService , private toastr:ToastrService){
     // sessionStorage.removeItem('cart_count')
     const urlTree = this.router.parseUrl(this.router.url);
@@ -92,7 +93,9 @@ export class CartComponent implements OnInit {
   }
 
   getCartItems(){
+    this.toggle=true;
     this.cart.cartShow(this.session_id).subscribe((res:any) => { //.pipe(map((res:any)=>res['data']))
+      this.toggle=false;
       if(res?.data.length!=0){
           this.cart_type=res?.data?.shipment_type ;
           sessionStorage.setItem('expected_processing_time',res?.data?.expected_processing_time)
@@ -130,7 +133,8 @@ export class CartComponent implements OnInit {
       // }
       
      },(err:any)=>{
-        this.cart_items=[]
+        this.cart_items=[];
+        this.toggle=false;
         localStorage.removeItem('session_id')
         if(err?.error?.errors) {
           if(!(localStorage.getItem('token'))&& !(localStorage.getItem('session_id'))) {

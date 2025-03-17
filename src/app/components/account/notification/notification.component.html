@@ -10,17 +10,17 @@
                 </a> 
             </h2> 
         
-            @defer  { 
-                @if(notifications.length!=0) {
+            <!-- @defer  {  -->
+                @if(notifications.length!=0 && !toggle) {
                     @for(notify of notifications ; track notify) { 
-                        <div class="notifications  mb-3 p-2" [ngStyle]="{'backgroundColor' : (notify?.is_read==0 ? '#fff' : '#E7E7E7') }" (click)="$event.stopPropagation(); changeNotificationStatus(notify?.id)">
+                        <div class="notifications mb-3 p-2" [ngStyle]="{'backgroundColor' : (notify?.is_read==0 ? '#fff' : '#E7E7E7') }" (click)="$event.stopPropagation(); changeNotificationStatus(notify?.id)">
                             <div class="row">
-                                <div class="col-10 align-self-center"> 
+                                <div class="col-xl-10 col-lg-9 col-md-9 align-self-center"> 
                                     <div class="row">
-                                        <div class="col-1 align-self-center">
+                                        <div class="col-xl-1 col-lg-2 col-2 align-self-center">
                                             <img src="assets/shared/notification_logo.svg"/>
                                         </div>
-                                        <div class="col-11 text-start align-self-center">
+                                        <div class="col-xl-11 col-lg-10 col-10 text-start align-self-center">
                                             <div class="m-2">
                                                 <span class="fs-6 fw-normal lh-base"> {{notify?.notification}}</span>
                                             </div>
@@ -28,14 +28,15 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-2 text-end align-self-center"> 
+                                <div class="col-xl-2 col-lg-3 col-md-3 text-end align-self-center"> 
                                     <span class="time mx-2">{{(notify?.created_at|moment:'YYYY-MM-DD')}}</span>
                                 </div>
                             </div>
                         </div>
                     }
+                <!-- } -->
                 }
-                @else{
+                @else if(notifications.length==0 && !toggle) {
                     <div class="row justify-content-center empty">
                         <div class="col-12 align-self-center">
                             <div class="text-center mx-2">  
@@ -45,27 +46,28 @@
                         </div>
                     </div>
                 }
-            }
-            @placeholder(minimum 1000ms){ 
-                @for(item of [].constructor(16); track item) {  
-                    <div class="ph-item mb-3 mx-2">
-                    
-                        <div class="ph-col-2 mb-0"> 
-                            <div class="ph-avatar"></div>
-                        </div>
-                        <div class="ph-col-10 mb-0 align-self-center"> 
-                            <div class="ph-row">
-                                <div class="ph-col-8 big"></div>
-                                <div class="ph-col-2 empty"></div>
-                                <div class="ph-col-2 big"></div>
-                                <div class="ph-col-8 big"></div>
-                                <div class="ph-col-2 empty"></div>
-                                <div class="ph-col-2 big"></div>
+            
+                @else if(notifications.length==0 && toggle) {
+                    @for(item of [].constructor(16); track item) {  
+                        <div class="ph-item mb-3 mx-2">
+                        
+                            <div class="ph-col-2 mb-0"> 
+                                <div class="ph-avatar"></div>
+                            </div>
+                            <div class="ph-col-10 mb-0 align-self-center"> 
+                                <div class="ph-row">
+                                    <div class="ph-col-8 big"></div>
+                                    <div class="ph-col-2 empty"></div>
+                                    <div class="ph-col-2 big"></div>
+                                    <div class="ph-col-8 big"></div>
+                                    <div class="ph-col-2 empty"></div>
+                                    <div class="ph-col-2 big"></div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                }
-            }
+                    } 
+                } 
+                
         </div>
     </div>
 </section>

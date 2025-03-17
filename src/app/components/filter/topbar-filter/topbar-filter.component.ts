@@ -114,7 +114,7 @@ export class TopbarFilterComponent implements OnInit {
       if(res) {
         this.searchText=res;
       }else {
-        this.searchText=null;
+        this.searchText=' ';
       }
     })
 

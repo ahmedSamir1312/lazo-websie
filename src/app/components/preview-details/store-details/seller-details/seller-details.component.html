@@ -79,7 +79,7 @@
 
                 @if(this.details?.ratings?.length==0) {
                     <div class="text-center">
-                        <img src="../../../../../assets/shared/no-reviews.svg" height="300px">
+                        <img src="assets/shared/no-reviews.svg" height="300px">
                         <h3 class="text-secondary fw-bold"> {{'STORE_DETAILS.NO_REVIEWS'|translate}}</h3>
                     </div>
                 }
@@ -90,7 +90,7 @@
          }
          @else { 
             <div class="text-center">
-                <img src="../../../../../assets/shared/{{type=='services'?'no-service':'no-products'}}.svg" height="300px">
+                <img src="assets/shared/{{type=='services'?'no-service':'no-products'}}.svg" height="300px">
                 <h3 class="text-secondary fw-bold"> {{'STORE_DETAILS.NO_TYPE'|translate}} {{type|translate}} {{'STORE_DETAILS.NO_STORE'|translate}}  </h3>
             </div>
         }

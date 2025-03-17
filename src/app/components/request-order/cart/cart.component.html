@@ -1,11 +1,11 @@
 <section class="cart"> 
     <div class="container-fluid">  
         <h2 class="fw-bold p-3"> <a class="lazo_title my-4" (click)="cartMenuToggle(false) ">  <img src="assets/icons/Arrow_Left.svg">  <span>{{'CART.TITLE'|translate}}</span></a> </h2> 
-            @defer  { 
-                @if(cart_items.length!=0) {
+            <!-- @defer  { }  -->
+                @if(cart_items.length!=0 && !toggle) {
                     @for(item of cart_items; track item) {  
                         <div class="card m-3 p-3">  
-                           @if(item?.product) {  
+                            @if(item?.product) {  
                                 <div class="row" (click)="goDetails(item?.product?.id,'product')"> 
                                     <div class="col-lg-4 col-md-4 col-12 align-self-center mb-2">
                                         <div class="items_image" [style.background-image]="'url('+item?.product?.imagePath+')'"> </div>
@@ -49,7 +49,7 @@
                                                     border-radius: 20%;
                                                     height: 40px;
                                                     width: 40px;"
-                                                 > <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ; margin-bottom: 5px;"> </button>
+                                                 > <img src="assets/icons/delete.svg" height="20px" style="vertical-align:middle ; margin-bottom: 5px;"> </button>
                                                 </div>
                                             </div>
                                             
@@ -108,7 +108,7 @@
                                                 </div>
                                                 <div class="col-xl-3 col-md-4 col-4 text-end"> 
                                                     <button class="btn btn-sm delete" (click)="$event.stopPropagation() ;deleteItem(item?.id,item?.service?.id ,'service')" style="background: #fde9eb;border-radius: 20%; height: 40px; width: 40px; ">
-                                                        <img src="../../../assets/icons/delete.svg" height="20px" style="vertical-align:middle ; margin-bottom: 5px;">  
+                                                        <img src="assets/icons/delete.svg" height="20px" style="vertical-align:middle ; margin-bottom: 5px;">  
                                                     </button>
                                                 </div>
                                             </div>
@@ -190,7 +190,7 @@
                         </div>
                     </div>
                 }
-                @else{
+                @else if(cart_items.length==0 && !toggle) {
                     <div class="row justify-content-center empty">
                         <div class="col-12 align-self-center">
                             <div class="text-center">  
@@ -201,50 +201,51 @@
                         </div>
                     </div>
                 }
-            } 
-            @placeholder(minimum 1000ms){ 
-                @for(item of [].constructor(4); track item) {  
-                    <div class="ph-item">
-                    
-                        <div class="ph-col-4"> 
-                            <div class="ph-picture"></div>
-                        </div>
-                        <div class="ph-col-8"> 
-                            <div class="ph-row">
-                                <div class="ph-col-6 big"></div>
-                                <div class="ph-col-2 empty"></div>
-                                <div class="ph-col-4 big"></div>
-                                <div class="ph-col-6"></div>
-                                <div class="ph-col-2 empty"></div>
-                                <div class="ph-col-4"></div>
-                            </div>
-                        </div>
-                
-                        <div class="ph-col-4"> 
-                            <div class="ph-row">
-                                <div class="ph-col-4 big"></div>
-                                <div class="ph-col-4 empty"></div>
-                                <div class="ph-col-4 big"></div>
-                                <div class="ph-col-4"></div>
-                                <div class="ph-col-4 empty"></div>
-                                <div class="ph-col-4"></div>
-                            </div>
-                        </div>
-                
-                        <div class="ph-col-8"> 
-                            <div class="ph-row">
-                                <div class="ph-col-4 big"></div>
-                                <div class="ph-col-4 empty"></div>
-                                <div class="ph-col-4 big"></div>
-                                <div class="ph-col-4"></div>
-                                <div class="ph-col-4 empty"></div>
-                                <div class="ph-col-4"></div>
-                            </div>
-                        </div>
+             
+                @else if(cart_items.length==0 &&  toggle) { 
+                    @for(item of [].constructor(4); track item) {  
+                        <div class="ph-item">
                         
-                    </div>
+                            <div class="ph-col-4"> 
+                                <div class="ph-picture"></div>
+                            </div>
+                            <div class="ph-col-8"> 
+                                <div class="ph-row">
+                                    <div class="ph-col-6 big"></div>
+                                    <div class="ph-col-2 empty"></div>
+                                    <div class="ph-col-4 big"></div>
+                                    <div class="ph-col-6"></div>
+                                    <div class="ph-col-2 empty"></div>
+                                    <div class="ph-col-4"></div>
+                                </div>
+                            </div>
+                    
+                            <div class="ph-col-4"> 
+                                <div class="ph-row">
+                                    <div class="ph-col-4 big"></div>
+                                    <div class="ph-col-4 empty"></div>
+                                    <div class="ph-col-4 big"></div>
+                                    <div class="ph-col-4"></div>
+                                    <div class="ph-col-4 empty"></div>
+                                    <div class="ph-col-4"></div>
+                                </div>
+                            </div>
+                    
+                            <div class="ph-col-8"> 
+                                <div class="ph-row">
+                                    <div class="ph-col-4 big"></div>
+                                    <div class="ph-col-4 empty"></div>
+                                    <div class="ph-col-4 big"></div>
+                                    <div class="ph-col-4"></div>
+                                    <div class="ph-col-4 empty"></div>
+                                    <div class="ph-col-4"></div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    }
                 }
-            }
+            <!-- @placeholder(minimum 1000ms){  -->
     </div>
 </section>
 

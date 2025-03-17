@@ -14,7 +14,8 @@ import { environment } from '../../../../environments/environment';
 export class NotificationComponent  implements OnInit {
   hide:boolean=false ;
   @Output() notificationEvent = new EventEmitter<boolean>();
-  notifications:any=[]
+  notifications:any=[];
+  toggle:boolean=false;
   constructor(private public_service:PublicService){}
 
   ngOnInit(): void {
@@ -22,9 +23,13 @@ export class NotificationComponent  implements OnInit {
   }
   
   notificationList(){
+    this.toggle=true;
     this.public_service.allNotification().subscribe((res:any)=>{
-      this.notifications=res?.data?.data;
+      this.toggle=false;
+      this.notifications= res?.data?.data;
       console.log("res",this.notifications)
+    },(err:any)=>{
+      this.toggle=false;
     })
   }
   notificationMenuToggle(status:any) {

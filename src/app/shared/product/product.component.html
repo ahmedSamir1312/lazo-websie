@@ -20,7 +20,7 @@
         </div>   
         <div class="details mt-2"> 
             <h2 class="mb-1 name"> {{items?.name |titlecase}}</h2>
-            <h3 class="text-secondary name mb-1">  {{items?.provider_name|titlecase}} </h3>
+            <h3 class="text-secondary name mb-1"> By {{items?.provider_name|titlecase}} </h3>
             <h3 class="text-danger mb-1 price">
                 @if((items?.price && !items?.price_after_discount) || items?.price == items?.price_after_discount){ 
                     <span class="fw-bold"> {{items?.price}} {{'APP.SHORT_SAR'|translate}}</span>

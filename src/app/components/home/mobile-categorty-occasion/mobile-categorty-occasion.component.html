@@ -36,7 +36,7 @@
                 <div class="mobile_item p-2 my-1 carousel-item-top" (click)="filterCategoryHomePage(cat?.name, cat?.id)" [style.backgroundImage]="'url(' + cat?.imagePath + ')'">
                     <div class="overlay"></div>
                     <div class="content">
-                        <p class="mt-2 mb-0 text-center" [ngClass]="{'text-muted':!cat?.name}"> {{cat?.name}}</p> 
+                        <p class="mt-2 mb-0 fs-6 text-center" [ngClass]="{'text-muted':!cat?.name}"> {{cat?.name |titlecase}}</p> 
                     </div>
                 </div>
             }
@@ -44,7 +44,7 @@
                 <div class="mobile_item p-2 my-2 carousel-item-bottom" (click)="filterCategoryHomePage(cat?.name, cat?.id)" [style.backgroundImage]="'url(' + cat?.imagePath + ')'">
                     <div class="overlay"></div>
                     <div class="content">
-                        <p class="mt-2 mb-0 text-center" [ngClass]="{'text-muted':!cat?.name}"> {{cat?.name}}</p> 
+                        <p class="mt-2 mb-0 fs-6 text-center" [ngClass]="{'text-muted':!cat?.name}"> {{cat?.name|titlecase}}</p> 
                     </div>
                 </div>
             }
@@ -62,7 +62,7 @@
                 <div class="mobile_item" (click)="filterOccaionHomePage(occasion?.name, occasion?.id)" [style.backgroundImage]="'url(' + occasion?.imagePath + ')'"> 
                     <div class="overlay"></div>
                     <div class=" content p-2">
-                      <p class="mt-2 mb-0 text-center" [ngClass]="{'text-muted':!occasion?.name}"> {{occasion?.name}}</p>  
+                      <p class="mt-2 mb-0 fs-6  text-center" [ngClass]="{'text-muted':!occasion?.name}"> {{occasion?.name|titlecase}}</p>  
                     </div>  
                 </div> 
             </ng-template> 

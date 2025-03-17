@@ -14,7 +14,6 @@ export class AccordionRotateImageDirective implements OnInit {
  }
 
   ngOnInit():void {}
- 
   @HostListener('click') changeStatus(){      
     //  this.count++ ;
     //  if(this.count%2==0) {
@@ -27,9 +26,7 @@ export class AccordionRotateImageDirective implements OnInit {
     //     this.img.style.transition='transform 0.2s ease-in-out' ;
     //     console.log("up" )
     //   }
-
-  //  timer(200).subscribe((res:any)=>{
-
+   //  timer(200).subscribe((res:any)=>{
     // let expanded_element = this.element.nativeElement.getElementsByClassName('accordion-toggle')[0].getAttribute("aria-expanded") ;
     //   if(expanded_element == 'true') {
     //    this.img.style.transform='rotate(180deg)' ;
@@ -38,8 +35,7 @@ export class AccordionRotateImageDirective implements OnInit {
     //   else if(expanded_element == 'false') {
     //     this.img.style.transform='rotate(0deg)' ;
     //     this.img.style.transition='transform 0.2s ease-in-out' ;
-    //   }
-
+    //   
   //  })
   }
 }
