@@ -1,44 +1,74 @@
  
-
-<div class="container-fluid" [ngClass]="{'show':hide ,'hide':!hide }">
-
-<section class="dashboard">  <!--[ngClass]="{'show':hide ,'hide':!hide }"-->
-    <!-- <button class="btn btn-danger" (click)="notificationMenuToggle(false) ; hide==true"> Close </button> -->
-     
-        <div class="row justify-content-center">
-            <h2 class="fw-bold col-12 text-center py-3"> 
-                <a class="lazo_title my-4" (click)="notificationMenuToggle(false) ">  
-                    <span>Notifications</span>
-                </a>
+<section class="note">
+    <div class="container-fluid" [ngClass]="{'show':hide ,'hide':!hide }">
+        <div class="row justify-content-center dashboard">  
+            
+            <h2 class="fw-bold my-3 col-12"> 
+                <a class="lazo_title" (click)="notificationMenuToggle(false) ">  
+                    <img src="assets/icons/Arrow_Left.svg">  
+                    <span> Notifications</span>
+                </a> 
             </h2> 
-        </div>
-        @for(notify of notifications ; track notify) { 
-        <div class="notifications  mb-3 p-2" [ngStyle]="{'backgroundColor' : (notify?.is_read==0 ? '#fff' : '#E7E7E7') }" (click)="$event.stopPropagation(); changeNotificationStatus(notify?.id)">
-            <div class="row">
-                <div class="col-10 align-self-center"> 
-                    <div class="row">
-                        <div class="col-1 align-self-center">
-                            <img src="assets/shared/notification_logo.svg"/>
-                        </div>
-                        <div class="col-11 text-start align-self-center">
-                            <div class="m-2">
-                                <span class="fs-6 fw-normal lh-base"> {{notify?.notification}}</span>
+        
+            @defer  { 
+                @if(notifications.length!=0) {
+                    @for(notify of notifications ; track notify) { 
+                        <div class="notifications  mb-3 p-2" [ngStyle]="{'backgroundColor' : (notify?.is_read==0 ? '#fff' : '#E7E7E7') }" (click)="$event.stopPropagation(); changeNotificationStatus(notify?.id)">
+                            <div class="row">
+                                <div class="col-10 align-self-center"> 
+                                    <div class="row">
+                                        <div class="col-1 align-self-center">
+                                            <img src="assets/shared/notification_logo.svg"/>
+                                        </div>
+                                        <div class="col-11 text-start align-self-center">
+                                            <div class="m-2">
+                                                <span class="fs-6 fw-normal lh-base"> {{notify?.notification}}</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-2 text-end align-self-center"> 
+                                    <span class="time mx-2">{{(notify?.created_at|moment:'YYYY-MM-DD')}}</span>
+                                </div>
                             </div>
-                            
+                        </div>
+                    }
+                }
+                @else{
+                    <div class="row justify-content-center empty">
+                        <div class="col-12 align-self-center">
+                            <div class="text-center mx-2">  
+                                <img src="assets/shared/no-notification.svg">
+                                <h3 class="text-secondary mt-3"> You're all caught up! No notifications <br/> for now. </h3>
+                            </div>
                         </div>
                     </div>
-                   <!-- <p style="background-color: yellow;">  {{notify?.title}}</p> -->
-                </div>
-                <div class="col-2 text-end align-self-center"> 
-                    <span class="time mx-2">{{(notify?.created_at|moment:'YYYY-MM-DD')}}</span>
-                </div>
-            </div>
+                }
+            }
+            @placeholder(minimum 1000ms){ 
+                @for(item of [].constructor(16); track item) {  
+                    <div class="ph-item mb-3 mx-2">
+                    
+                        <div class="ph-col-2 mb-0"> 
+                            <div class="ph-avatar"></div>
+                        </div>
+                        <div class="ph-col-10 mb-0 align-self-center"> 
+                            <div class="ph-row">
+                                <div class="ph-col-8 big"></div>
+                                <div class="ph-col-2 empty"></div>
+                                <div class="ph-col-2 big"></div>
+                                <div class="ph-col-8 big"></div>
+                                <div class="ph-col-2 empty"></div>
+                                <div class="ph-col-2 big"></div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
         </div>
-        
-        }
-    </section>
-            
-         
     </div>
-   
+</section>
+ 
+    
  

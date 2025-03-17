@@ -255,37 +255,42 @@ export class VerticalGalleryComponent  implements OnInit{
   }
 
   addToWishList() {
-    this.cart.addToWishList(this.type,this.id).subscribe((res:any)=>{
-      if(res?.status) {
-      //  this.toastr.success(res?.message ,'Success');
-         switch (this.type) {
-          case 'product' : {
-            this.service.productDetails(this.id).subscribe((res:any)=>{
-               this.addedWishlist=res?.data?.in_wishlist
-            }) 
-            break; 
-          }
-          case 'service' : {
-             this.service.serviceDetails(this.id).subscribe((res:any)=>{
-              this.addedWishlist=res?.data?.in_wishlist
-            }) 
-            break; 
+    if( localStorage.getItem('token')) {
+      this.cart.addToWishList(this.type,this.id).subscribe((res:any)=>{
+        if(res?.status) {
+          switch (this.type) {
+            case 'product' : {
+              this.service.productDetails(this.id).subscribe((res:any)=>{
+                 this.addedWishlist=res?.data?.in_wishlist
+              }) 
+              break; 
+            }
+            case 'service' : {
+               this.service.serviceDetails(this.id).subscribe((res:any)=>{
+                this.addedWishlist=res?.data?.in_wishlist
+              }) 
+              break; 
+            }
           }
         }
-      }
-      else {
-        this.toastr.error(res?.errors[0],'Error');
-      }
-    },(err:any)=>{
-      if(err?.error?.errors) {
-        this.toastr.error(err?.error?.errors[0],'Error'); 
-      }
-      else {
-        if(err?.error?.message=="Unauthenticated.") {
-          this.modalRef = this.modalService.show(UnauthWishlistComponent, {class:'modal-md modal-dialog-centered'});
-        } 
-      }
-    })
+        else {
+          this.toastr.error(res?.errors[0],'Error');
+        }
+      },(err:any)=>{
+        //if(err?.error?.errors) {
+          this.toastr.error(err?.error?.errors[0],'Error'); 
+        // }
+        // else {
+        //   if(err?.error?.message=="Unauthenticated.") {
+        //     this.modalRef = this.modalService.show(UnauthWishlistComponent, {class:'modal-md modal-dialog-centered'});
+        //   } 
+        // }
+      })
+    }
+    else {
+      this.modalRef = this.modalService.show(UnauthWishlistComponent, {class:'modal-md modal-dialog-centered'});
+    }
+    
   }
   
   softServiceInstantOrder(){

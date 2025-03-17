@@ -203,7 +203,7 @@ export class HomePageComponent implements OnInit{
    this.list_show=true;
     this.public_service.Home().subscribe((res:any)=>{
       this.list_show=false;
-    // console.log("Home Home Home Home" ,res?.data['top_rated_products'] ,res?.data['top_rated_services']  )
+      // console.log("Home Home Home Home" ,res?.data['top_rated_products'] ,res?.data['top_rated_services']  )
       this.product_arr=res?.data['top_rated_products']
       this.service_arr=res?.data['top_rated_services']
       this.seller_arr=res?.data['top_rated_providers']
@@ -242,8 +242,9 @@ export class HomePageComponent implements OnInit{
  
    
   }
+
   // Method to trigger Previous slide
-   // This method will trigger the "next" navigation
+  // This method will trigger the "next" navigation
    triggerNext() {
     // if (this.owlElement) {
     //   this.owlElement.next(); // Programmatically go to next slide

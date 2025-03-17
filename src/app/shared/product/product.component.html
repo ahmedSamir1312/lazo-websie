@@ -23,11 +23,11 @@
             <h3 class="text-secondary name mb-1">  {{items?.provider_name|titlecase}} </h3>
             <h3 class="text-danger mb-1 price">
                 @if((items?.price && !items?.price_after_discount) || items?.price == items?.price_after_discount){ 
-                <span class="fw-bold"> {{items?.price}} {{'APP.SHORT_SAR'|translate}}</span>
+                    <span class="fw-bold"> {{items?.price}} {{'APP.SHORT_SAR'|translate}}</span>
                 }
                 @else if(items?.price != items?.price_after_discount){
-                <span class="fw-bold"> {{items?.price_after_discount}} {{'APP.SHORT_SAR'|translate}}</span>
-                <span class="mx-1"> <del class="text-secondary" style="font-size :14px">{{items?.price}} {{'APP.SHORT_SAR'|translate}}</del></span> 
+                    <span class="fw-bold"> {{items?.price_after_discount}} {{'APP.SHORT_SAR'|translate}}</span>
+                    <span class="mx-1"> <del class="text-secondary" style="font-size :14px">{{items?.price}} {{'APP.SHORT_SAR'|translate}}</del></span> 
                 }
             </h3> 
         </div>

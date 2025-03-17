@@ -26,8 +26,7 @@
 } -->
 
 
-@if(type=='category') { 
- 
+@if(type=='category' && smallCategories.length!=0) { 
 <owl-carousel-o [options]="ProductOptions">
    @for(category of smallCategories ; track category) { 
      <ng-template carouselSlide>
@@ -54,9 +53,9 @@
       </div>
     </ng-template>
    }
-  </owl-carousel-o>
+</owl-carousel-o>
 }
-@else if(type=='occasion'){
+@else if(type=='occasion' && occasions.length!=0){
     <owl-carousel-o [options]="ProductOptions">
         @for(occasion of occasions ; track occasion) {
             <ng-template carouselSlide>

@@ -11,7 +11,11 @@
       z-index: 99999;   
      /////////////////Here///////////////////
    }
-
+    
+   .navbar-brand{
+      cursor: pointer;
+   }
+   
    .navbar-nav {
       @media (max-width:425px) { 
          justify-content: space-between !important;
@@ -19,11 +23,11 @@
          margin-bottom: 10px;
       } 
    }
-
-   .nav-link {
+  
+   .nav-link { 
       border-radius: 50%;
       display: inline-block;
-
+      
       img {
          vertical-align: bottom;
       }
@@ -49,10 +53,7 @@
             }
          } 
       }
-       
-   }
 
-   .nav-link  {
       .icons {
          border-radius: 50%;
          height: 40px;
@@ -74,8 +75,9 @@
             filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(5107%) hue-rotate(130deg) brightness(133%) contrast(120%);
          }
       }
+       
    }
-  
+ 
    ul.account_list {
       li {
          line-height: 45px;
@@ -190,10 +192,9 @@
         filter: brightness(0) saturate(100%) invert(7%) sepia(90%) saturate(5958%) hue-rotate(4deg) brightness(105%) contrast(105%);
       }
     }    
-  
-
-    ::ng-deep {
+   
+   ::ng-deep {
       .mat-ripple.mat-mdc-menu-ripple {
         visibility: hidden !important;
       }
-    }
+   }

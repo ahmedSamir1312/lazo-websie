@@ -19,7 +19,10 @@
     @media (max-width:400px) { 
         width:90%;
     }
- 
+    .card {
+      cursor: pointer;
+    }
+
     .items_image {
         background-image: url('../../../../assets/shared/cart_test.svg'); 
         background-size: cover;
@@ -48,18 +51,7 @@
                 }
             }
         }
-
-        // p {
-        //     span {
-        //         &:not(:last-of-type) {
-        //             &::after {
-        //                 content:'ــ' ;
-        //                 margin-left: 4px;
-        //                 margin-right: 4px;
-        //             }
-        //         }
-        //     }
-        // }
+    
     }
 
     img.cart_edit {
@@ -67,10 +59,7 @@
         margin-bottom: 2px;
     }
     
-    // .delete {
-    //     filter: brightness(0) saturate(100%) invert(12%) sepia(77%) saturate(4380%) hue-rotate(3deg) brightness(90%) contrast(115%);
-    // }
-
+   
     .edit {
         button {
             @media (max-width:500px) { 
