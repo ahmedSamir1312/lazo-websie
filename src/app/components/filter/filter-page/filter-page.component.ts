@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component,  EventEmitter,  Input, OnInit, Output, ViewChild, ViewEncapsulation } from '@angular/core';
 import { SideFilterComponent } from '../side-filter/side-filter.component';
 import { FilterService } from '../../../services/filter.service';
 import { CommonModule, ViewportScroller } from '@angular/common';
@@ -26,7 +26,7 @@ import { TranslateModule } from '@ngx-translate/core';
 })
 
 export class FilterPageComponent  implements OnInit {
-
+  @Output() filterEvent = new EventEmitter<boolean>();
   statusLabel:any;
   statusIndex:any =0;
   matTabGroup!: any;
@@ -52,7 +52,7 @@ export class FilterPageComponent  implements OnInit {
   occaion_value:any;
   category_value:any;
   public shipment_type:any;
-
+  toggle:boolean=false
   constructor(private filter_service:FilterService  ,private top_service:TopService , private router:Router ,private route:ActivatedRoute , private toastr: ToastrService ,private viewPortScroller:ViewportScroller){ //, private toastr: ToastrService
     this.viewPortScroller.scrollToPosition([0, 0]);
     // sessionStorage.setItem('tab','0')
@@ -130,7 +130,7 @@ export class FilterPageComponent  implements OnInit {
     // });
   
     this.top_service.getPublicSearchRefresh().subscribe((res)=>{
-      console.log("MAIN FILTER",res)
+     // console.log("MAIN FILTER",res)
       if(res) {
         this.searchInputValue=res;
       }
@@ -227,7 +227,7 @@ export class FilterPageComponent  implements OnInit {
                   // this.tabValue='products'; //here
                   this.category_value = this.scroll_form.categories_ids || null ;
                   this.occaion_value = this.scroll_form.occasions_ids || null ; 
-                  console.log("scroll_form",this.scroll_form)
+                 // console.log("scroll_form",this.scroll_form)
                   this.filterProductService(this.scroll_form)
                 }
                 else {
@@ -325,7 +325,7 @@ export class FilterPageComponent  implements OnInit {
       
     }
     this.top_service.setTabRefresh(shipment_type)
-    console.log("product_filter_form",product_filter_form)
+    //console.log("product_filter_form",product_filter_form)
     this.filterProductService(product_filter_form)
  }
 
@@ -367,7 +367,7 @@ export class FilterPageComponent  implements OnInit {
     this.managePagination =false ;
     this.filterType=this.address_result
     this.showList=true;
-    console.log("ffffffff",form)
+    //console.log("ffffffff",form)
     this.filter_service.filterTopProductService(form).subscribe((res:any)=>{
     this.showList=false;
       if(res?.status) { 
@@ -430,4 +430,10 @@ export class FilterPageComponent  implements OnInit {
     }
     
   }
-}  
+ 
+  filterMenuToggle(event:any){
+    this.toggle=event
+    console.log("filterMenuToggle",event)
+    this.filterEvent.emit(this.toggle)
+  }
+}   

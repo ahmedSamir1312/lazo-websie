@@ -307,7 +307,7 @@ export class CheckoutPageComponent implements OnInit {
         initialState // ✅ تمرير البيانات هنا
     });
     this.modalRef.content.event.subscribe((address:any) => {
-      console.log("address",address);
+      //console.log("address",address);
       
       this.f['hard_cart'].patchValue({
         receiver_address:address?.location,
@@ -315,7 +315,7 @@ export class CheckoutPageComponent implements OnInit {
       })
      });
      this.modalRef.onHide?.subscribe(() => {
-      console.log("Modal closed. Form data:", this.f['hard_cart'].value);
+     // console.log("Modal closed. Form data:", this.f['hard_cart'].value);
     });
   }
 

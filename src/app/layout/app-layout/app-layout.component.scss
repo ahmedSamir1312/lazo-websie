@@ -1,13 +1,9 @@
 .layout {
     position: relative;
     z-index: 1;
-  
-    .content {
-        position: relative;
-        top:215px;
-        @media (max-width: 500px) {  top:240px;} 
-    }
-
+    // top:215px;
+    top:175px;
+    @media (max-width: 500px) {  top:240px;} 
 }
 
 .btn-menu-custom {

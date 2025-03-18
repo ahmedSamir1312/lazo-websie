@@ -105,7 +105,7 @@ export class MapComponent implements OnInit{
     this.map.zoom = 4;
     this.address=response.display_name
     this.position={lat:lat,lng:lng}
-    console.log(this.position);
+    //console.log(this.position);
     
     let form ={
       lat: lat ,
@@ -117,7 +117,7 @@ export class MapComponent implements OnInit{
     this.event.emit(form) ;
  
     }, (error:any) => {
-      console.error('Error in geocoding:', error);
+     // console.error('Error in geocoding:', error);
     });
   }
   
@@ -164,11 +164,11 @@ export class MapComponent implements OnInit{
     
     this.modalRef.content = form;
    // حفظ البيانات داخل المودالlog
-   console.log(this.modalRef.content);
+  // console.log(this.modalRef.content);
   
    setTimeout(() => {
     if (this.modalRef) {
-      console.log(this.modalRef);
+     // console.log(this.modalRef);
       
       this.modalRef.hide();  // إغلاق المودال
     }

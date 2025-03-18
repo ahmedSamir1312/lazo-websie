@@ -94,7 +94,6 @@ export class VerticalGalleryComponent  implements OnInit{
  
 
   this.public_service.getCartNotificationRefresh().subscribe((res:any)=>{
-    console.log("CCCCCCCCCC",res)
     if(res) {
       this.count=res
     }

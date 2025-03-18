@@ -166,7 +166,8 @@ export class NavbarComponent implements OnInit {
     this.cartToggle=!this.cartToggle
     this.cartEvent.emit(status)
   }
-  
+
+ 
   notificationMenuToggle(status:any) {
     this.bellsToggle=!this.bellsToggle
     this.notificationEvent.emit(status)

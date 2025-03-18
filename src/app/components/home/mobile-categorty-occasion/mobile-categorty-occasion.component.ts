@@ -86,7 +86,7 @@ export class MobileCategortyOccasionComponent implements OnInit {
    this.occasionsList();
  
    this.top_service.getPublicSearchRefresh().subscribe((res:any)=>{
-    console.log("toppp",res)
+   // console.log("toppp",res)
     if(res){
       this.searchText=res
     }else {
@@ -100,7 +100,7 @@ export class MobileCategortyOccasionComponent implements OnInit {
     this.public_service.homeCategories.pipe(map((response:any)=>response)).subscribe((categories:any)=>{
       this.categories=categories;
       this.smallCategories = this.convertTo2DArray(this.categories, 2);
-      console.log("smallCategories",this.smallCategories)
+     // console.log("smallCategories",this.smallCategories)
     })
   }
   
@@ -119,19 +119,17 @@ export class MobileCategortyOccasionComponent implements OnInit {
   occasionsList() {
     this.public_service.homeOccasions.pipe(map((response:any)=>response)).subscribe((occasions:any)=>{
     this.occasions=occasions;
-     console.log("homeOccasions",this.occasions)
+    // console.log("homeOccasions",this.occasions)
     })
   }
 
   filterOccaionHomePage(occasion_name:any , occasion_id:any){
     this.top_service.setPublicSearchRefresh(null);
     this.filter_service.setRefreshTitle({title:'occasion',value:occasion_name })
-  
     // if(this.searchText) {
     //   this.router.navigate(['/filter'], {queryParams: { 'occasion': occasion_id ,search:this.searchText} });  
     // }else {
       this.router.navigate(['/filter'], {queryParams: { 'occasion': occasion_id } });   
-      
     //}
   }
  

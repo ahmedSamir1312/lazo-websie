@@ -105,22 +105,7 @@
 h2 {
   line-height: 25px; 
 }
-  
-// .name , .price{
-//   line-height: 1.25em;
-//   text-overflow: ellipsis;
-//   cursor: pointer;
-//   word-break:keep-all;
-//   overflow: hidden;
-//   transition: all 5s ease-in-out;
-//   white-space: nowrap;
-//   &:hover{
-//     overflow: visible; 
-//     white-space: normal;
-//     transition: all 5s ease-in-out;
-//   }
-// }
-
+ 
 .name, .price {
   line-height: 1.25em;
   cursor: pointer;
@@ -135,8 +120,7 @@ h2 {
   white-space: normal;
   line-height: 1.35em;  
 }
-
-
+ 
 .coverPhoto {
   background-position: center;
   background-repeat: no-repeat;
@@ -173,4 +157,4 @@ h2 {
   }
 }
 
- 
+// @media (max-width: 425px) {top:55% !important; }

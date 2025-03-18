@@ -9,12 +9,15 @@ import { MobileNavbarComponent } from '../../shared/mobile-navbar/mobile-navbar.
 import { TranslateModule } from '@ngx-translate/core';
 import { HideCartDirective } from '../../directives/hide-cart.directive';
 import { NotificationComponent } from '../../components/account/notification/notification.component';
+import { SideFilterComponent } from '../../components/filter/side-filter/side-filter.component';
+import { MobileSideFilterComponent } from '../../shared/mobile-side-filter/mobile-side-filter.component';
+import { FilterPageComponent } from '../../components/filter/filter-page/filter-page.component';
 // import { NewMegaMenuComponent } from '../../shared/new-mega-menu/new-mega-menu.component';
  
 @Component({
   selector: 'app-app-layout',
   standalone: true,
-  imports: [RouterModule, TranslateModule,NavbarComponent ,TopbarFilterComponent,CartComponent ,NotificationComponent,MobileNavbarComponent ,CommonModule ,HideCartDirective],
+  imports: [RouterModule, TranslateModule,NavbarComponent,FilterPageComponent,MobileSideFilterComponent,SideFilterComponent,TopbarFilterComponent,CartComponent ,NotificationComponent,MobileNavbarComponent ,CommonModule ,HideCartDirective],
   templateUrl: './app-layout.component.html',
   styleUrl: './app-layout.component.scss',
 })
@@ -23,6 +26,7 @@ export class AppLayoutComponent implements OnInit{
   menuState:any = 'out';
   cartHide:boolean=false ;
   bellHide:boolean=false ;
+  filterHide:boolean=false;
   mob_toggle:boolean=false;
  
   constructor(private observer: BreakpointObserver ) {
@@ -65,6 +69,18 @@ export class AppLayoutComponent implements OnInit{
       this.bellHide=false;
     }
   } 
- 
+
+  filterMenuToggle(event:any){
+    console.log(this.filterHide)
+    console.log("filter",event)
+    if(event) {
+      document.body.style.overflowY = 'hidden';
+      this.filterHide=true;
+    }else {
+      document.body.style.overflowY = 'auto';
+      this.filterHide=false;
+    }
+  } 
+   
 }
 

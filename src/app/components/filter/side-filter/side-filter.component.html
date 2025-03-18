@@ -1,10 +1,11 @@
  
-<form [formGroup]="form" class="mb-3">  
-    <accordion>
-        <accordion-group [heading]="'BUTTONS.FILTER'|translate" [isOpen]="true" class="filter_title" [attr.name]="'Filter'" > <!--'BUTTONS.FILTER'|translate-->
+<!-- <button (click)="filterMenuToggle(false)"> close </button> -->
+<form [formGroup]="form" class="mb-3" style="border:1px solid#D9D9D9; border-radius: 5px;">  
+    <accordion> <!-- border:1px solid #ccc ;  'BUTTONS.FILTER'|translate-->
+        <accordion-group [heading]="'BUTTONS.FILTER'|translate" [isOpen]="true" class="filter_title" [attr.name]="'Filter'" > 
             <!-- <span accordion-heading>
                 <img class="ms-1" src="assets/icons/Filter.svg"> 
-            </span> -->
+            </span> --> 
      
             <!-- @if( type_field=='category' || type_field=='top_seller' || type_field=='stores' || (type_field=='search_results' && !searchSelection)   || (type_field=='filter_result' && !searchSelection) ) {
             <accordion-group [heading]="'BUTTONS.PROMOTION'|translate" class="accordion-child" [isOpen]="true" accordionRotateImage>
@@ -29,7 +30,7 @@
             <!-- @if(type_field!='category') {   -->
             <accordion-group [heading]="'BUTTONS.CATEGORIES'|translate" class="accordion-child" [isOpen]="true" accordionRotateImage>
                 <span accordion-heading >
-                    <img src="../../assets/icons/down-arrow.svg"> 
+                    <img src="assets/icons/down-arrow.svg"> 
                 </span>
                 <div class="checkbox"> 
                     <!-- @for(category of Categories().controls; track category){  -->
@@ -94,7 +95,7 @@
                         </div> 
                     </div>
                 </accordion-group>
-                }
+            }
 
             <accordion-group [heading]="'BUTTONS.RATINGS'|translate" class="accordion-child" [isOpen]="true" accordionRotateImage>
                 <span accordion-heading >
@@ -116,12 +117,13 @@
                 </div>
             </accordion-group>
             
-            <div class="col-12 text-center">
-                <div class="my-4 mx-3">
-                    <button class="btn btn-danger w-100 mb-2" (click)="applyForm()"> {{'BUTTONS.APPLY'|translate}} </button>
-                    <button class="btn btn-outline-danger w-100 mt-2" (click)="resetForm()"> {{'BUTTONS.RESET'|translate}} </button>
-                </div>
-            </div>
         </accordion-group>
     </accordion>
+
+    <div class="text-center">
+        <div class="my-4 mx-3">
+            <button class="btn btn-danger w-100 mb-2" (click)="applyForm()"> {{'BUTTONS.APPLY'|translate}} </button>
+            <button class="btn btn-outline-danger w-100 mt-2" (click)="resetForm()"> {{'BUTTONS.RESET'|translate}} </button>
+        </div>
+    </div>
 </form>

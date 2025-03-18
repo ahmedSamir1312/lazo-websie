@@ -25,6 +25,7 @@
 
         <div class="justify-content-end navbar-collapse collapse nav-content order-3 order-md-3" [ngClass]="{'show':navbarOpen}">
             <ul class="icons_menu ml-auto nav navbar-nav align-self-center">
+                @if(isEmptyObject(user)) {
                 <li class="nav-item">
                     <a class="nav-link" (click)="notificationMenuToggle(bellsToggle) ;bellsToggle=!bellsToggle ; cartToggle=true">  
                         <div class="position-relative cart"  [ngClass]="{'default':bellsToggle  , 'active':!bellsToggle}">  
@@ -35,6 +36,7 @@
                         </div>
                     </a>
                 </li>
+                }
                 @if(showCart){
                     <li class="nav-item">
                         <a class="nav-link" (click)="cartMenuToggle(cartToggle) ;cartToggle=!cartToggle ; bellsToggle=true  ">  
@@ -88,7 +90,7 @@
                                     </li>   
                                     
                                     <li> 
-                                       <a class="text-secondary"> version 1.61</a>
+                                       <a class="text-secondary"> version 1.63</a>
                                     </li>
                                 </ul> 
                             </button>

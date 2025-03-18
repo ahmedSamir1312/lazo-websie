@@ -78,7 +78,7 @@ export class AppComponent implements OnInit {
    
     this.service.Home().subscribe((res:any)=>{ 
       this.data=res['data']
-      console.log("Home",this.data)
+      //console.log("Home",this.data)
       this.service.homeBanners.next(res?.data?.banners)
       this.service.homeCategories.next(res?.data?.categories);
       this.service.homeOccasions.next(res?.data?.occasions)

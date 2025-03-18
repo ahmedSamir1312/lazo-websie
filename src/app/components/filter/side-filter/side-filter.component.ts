@@ -1,7 +1,7 @@
-import { Component , ElementRef, OnInit, ViewChild, ViewChildren } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AccordionModule } from 'ngx-bootstrap/accordion';
-import {  fromEvent, map, timer } from 'rxjs';
+import { map } from 'rxjs';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { AccordionRotateImageDirective } from '../../../directives/accordion-rotate-image';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
@@ -12,7 +12,7 @@ import { TopService } from '../../../services/top.service';
 import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
-  selector: 'app-side-filter',
+  selector: 'side-filter',
   standalone: true,
   imports: [ CommonModule ,MatCheckboxModule,AccordionModule ,TranslateModule, FormsModule , ReactiveFormsModule ,AccordionRotateImageDirective , RouterModule],
   templateUrl: './side-filter.component.html',
@@ -89,7 +89,7 @@ export class SideFilterComponent implements OnInit {
           }
         }
       }
-      console.log("shipment_type",this.shipment_type)
+     // console.log("shipment_type",this.shipment_type)
     })
 
     this.top_service.getLocalSearchRefresh().subscribe((res)=>{
@@ -525,4 +525,8 @@ export class SideFilterComponent implements OnInit {
       behavior: 'smooth',
     }) ;
   }
+  // @Output() filterEvent = new EventEmitter<boolean>();
+  //  filterMenuToggle(status:any){
+  //   this.filterEvent.emit(false)
+  //  }
 } 

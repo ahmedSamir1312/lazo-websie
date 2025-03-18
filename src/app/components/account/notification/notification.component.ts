@@ -27,14 +27,14 @@ export class NotificationComponent  implements OnInit {
     this.public_service.allNotification().subscribe((res:any)=>{
       this.toggle=false;
       this.notifications= res?.data?.data;
-      console.log("res",this.notifications)
+      //console.log("res",this.notifications)
     },(err:any)=>{
       this.toggle=false;
     })
   }
   notificationMenuToggle(status:any) {
     this.notificationEvent.emit(status);
-    console.log("notification",status)
+    //console.log("notification",status)
   }
 
   changeNotificationStatus(notification_id:number) {
