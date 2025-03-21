@@ -9,20 +9,7 @@
  
     <div class="container">
         <div class="content">
-          <!-- <div style="
-            position: absolute;
-            top: 15px;
-            right: 5%;
-            width: 22%;
-            
-          " >
-            <button type="button" class="btn btn-outline-danger btn-sm w-100" (click)="filterMenuToggle(true)" style="padding: 8px 10px;"> 
-            <img src="assets/icons/Filter.svg">
-            Filter
-           </button>
-          </div> -->
-           
-          <router-outlet></router-outlet> 
+           <router-outlet></router-outlet> 
         </div>
     </div>
 </section>
@@ -34,9 +21,8 @@
 @if(bellHide) { 
   <notification class="notification-nav" (notificationEvent)="bellMenuToggle($event)" [ngClass]="{'show':bellHide ,'hide':!bellHide }" appHideCart></notification>   
 } 
-<!-- @if(filterHide) {  
-  <side-filter class="notification-nav" (filterEvent)="filterMenuToggle($event)" [ngClass]="{'show':filterHide ,'hide':!filterHide }" ></side-filter> 
-} -->
-@if(filterHide) {   
-  <filter class="notification-nav" (filterEvent)="filterMenuToggle($event)" [ngClass]="{'show':filterHide ,'hide':!filterHide }"   ></filter> 
+ 
+ <!--(filterEvent)="filterMenuToggle($event)"-->
+@if(filterHide  && mob_toggle_filter ) {   <!-- (click)="eventEmitterService.emitEvent(false)" --> 
+  <filter class="notification-nav" (click)="closeFilter($event)" [ngClass]="{'show':filterHide ,'hide':!filterHide }"   ></filter> 
 }

@@ -24,6 +24,7 @@ import { NgxSpinnerModule } from '@hardpool/ngx-spinner';
 import { TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { MatDialogModule } from '@angular/material/dialog';
+import { EventEmitterService } from './services/event-emitter.service';
  
 const icons = {
   ChevronRight,
@@ -59,6 +60,7 @@ export const appConfig: ApplicationConfig = {
      OrdersService,
      ProfileService,
      RefactorCheckoutService,
+     EventEmitterService,
      MatDialogModule,
    importProvidersFrom(TranslateModule.forRoot({
     defaultLanguage: 'en',

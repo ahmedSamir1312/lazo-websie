@@ -1,7 +1,7 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewEncapsulation } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AccordionModule } from 'ngx-bootstrap/accordion';
-import { map } from 'rxjs';
+import { map, timer } from 'rxjs';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { AccordionRotateImageDirective } from '../../../directives/accordion-rotate-image';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
@@ -10,13 +10,15 @@ import { PublicService } from '../../../services/public.service';
 import { FilterService } from '../../../services/filter.service';
 import { TopService } from '../../../services/top.service';
 import { TranslateModule } from '@ngx-translate/core';
+import { EventEmitterService } from '../../../services/event-emitter.service';
 
 @Component({
   selector: 'side-filter',
   standalone: true,
   imports: [ CommonModule ,MatCheckboxModule,AccordionModule ,TranslateModule, FormsModule , ReactiveFormsModule ,AccordionRotateImageDirective , RouterModule],
   templateUrl: './side-filter.component.html',
-  styleUrl: './side-filter.component.scss'
+  styleUrl: './side-filter.component.scss',
+  encapsulation: ViewEncapsulation.None
 })
 export class SideFilterComponent implements OnInit {
   toggleShowOccasion:boolean=true;
@@ -39,7 +41,7 @@ export class SideFilterComponent implements OnInit {
   public rate=[]
   public shipment_type:any;
   public tab:any;
-  constructor(private public_service:PublicService ,private filter_service:FilterService ,private top_service:TopService ,private formBuilder:FormBuilder , private route:ActivatedRoute ,private router:Router  ,private viewPortScroller:ViewportScroller) {
+  constructor(private eventEmitterService: EventEmitterService ,private public_service:PublicService ,private filter_service:FilterService ,private top_service:TopService ,private formBuilder:FormBuilder , private route:ActivatedRoute ,private router:Router  ,private viewPortScroller:ViewportScroller) {
   
     this.rate = this.rates.map((control:any) => this.formBuilder.control(false));
      
@@ -363,6 +365,13 @@ export class SideFilterComponent implements OnInit {
     })
   
   }
+  
+  changeFilter() {
+    // this.eventEmitterService.emitEvent(true) 
+    timer(2000).subscribe((res:any)=>{
+      this.applyForm();
+    })
+  }
 
   sendForm :any= {}
   applyForm() {
@@ -525,8 +534,15 @@ export class SideFilterComponent implements OnInit {
       behavior: 'smooth',
     }) ;
   }
+
   // @Output() filterEvent = new EventEmitter<boolean>();
   //  filterMenuToggle(status:any){
   //   this.filterEvent.emit(false)
   //  }
+
+  // stopPropagation(event: MouseEvent): void {
+  //   event.stopImmediatePropagation();
+  //   console.log('Click event stopped');
+  // }
+  
 } 

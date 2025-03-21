@@ -160,7 +160,7 @@ input::-webkit-inner-spin-button {
     color:$dark ;
   }
 //////////////////////Owl-Carousel///////////////////////////
-  .banners  , .seller_carousel ,.gift_carousel { 
+  .banners , .seller_carousel ,.gift_carousel { 
 
     .owl-carousel .owl-stage-outer { 
       z-index: 2;
@@ -315,13 +315,10 @@ input::-webkit-inner-spin-button {
 
   }
  
-   .gift_carousel{ //    .seller_carousel ,
+  .gift_carousel{ // .seller_carousel ,
     .owl-nav {
       display:none !important;
     }
-    //.owl-carousel.owl-drag .owl-item {  
-      // max-width: 240px !important;
-    // }
   }
 
   .seller_carousel {
@@ -337,9 +334,8 @@ input::-webkit-inner-spin-button {
     border-color: transparent !important;
     border-radius: 10px !important;
   }
-
-
-  @media (max-width:800px) { 
+ 
+  @media (max-width:800px) { //stagePadding
     .owl-carousel {
       width: 100% !important;
       max-width: 100% !important;  /* Ensure no max width conflict */
@@ -351,7 +347,6 @@ input::-webkit-inner-spin-button {
  
   .main_filter {
     .panel-group {
-      // border:1px solid $light ;
       border-radius: 5px;
       .panel {  
         .card {
@@ -372,8 +367,7 @@ input::-webkit-inner-spin-button {
             }
           }
           .card-body {
-            // padding : 2px 8px;
-            padding: 0px;
+           padding: 0px;
           }
         }
       } 
@@ -382,18 +376,27 @@ input::-webkit-inner-spin-button {
 
     // accordion-group[heading="Filter"] {
     accordion-group[name="Filter"]{ 
+      .card {
+        .card-header {
+          padding : 0px 12px !important;
+        }
+      }
      .panel-heading:first-of-type {
         pointer-events: none;
-        // background-color:#F4F5F7 !important;
         background-color: #FFF5F6 !important;
-        @media (max-width:425px) {  pointer-events: auto; } 
+        // @media (max-width:425px) {  pointer-events: auto; } 
          .accordion-toggle {
           display: flex;
-          justify-content: center;
+          // justify-content: center;  // filter title
           button {
-            order:2; 
+            // order:2; 
+            // padding:0px !important;
+            // pointer-events: none !important;
+            // background-color: yellow;
+            // width: calc(100% - 20px);
+            // text-align: left;
+            
           }
-
           span {
             order:1; 
             align-self:center;
@@ -401,13 +404,15 @@ input::-webkit-inner-spin-button {
               height: 22px;
               width: 22px;
             }
-
           }
         }
       }
     }
     accordion-group:not(accordion-group[name="Filter"]) {
       .card {
+        .card-header {
+          padding : 0px 12px !important;
+        }
         .card-body {
           padding : 0px 20px !important;
         }
@@ -415,19 +420,21 @@ input::-webkit-inner-spin-button {
 
       .panel-heading:first-of-type {
         pointer-events: auto;
-        padding:5px !important;
+        padding:0px 5px !important;
         background-color: transparent !important;
-        margin-top:5px;
+        // margin-top:5px;
         .accordion-toggle {
           display: flex;
           justify-content: start;
           button {
+           
             order:1 !important; 
+            // padding:0px !important;
           }
   
           span {
             margin-right: 12px;
-            order:1 !important; 
+            // order:1 !important; 
             align-self:center;
             img {
               filter: brightness(0) saturate(100%) invert(7%) sepia(90%) saturate(5958%) hue-rotate(4deg) brightness(105%) contrast(105%);
@@ -435,9 +442,8 @@ input::-webkit-inner-spin-button {
           }
         }
       }
-
-     
     }
+
    
     .panel-body {
       input.form-control {
@@ -452,10 +458,10 @@ input::-webkit-inner-spin-button {
     border-bottom: 1px solid #e9eaef !important;
   }
  /////////////////////////mat Tabs//////////////////////////
-
+ 
   .mat-mdc-tab.mdc-tab {
     // max-width: 120px;
-    max-width: 320px;
+    max-width: 320px ;
     @media (max-width:768px) { max-width:50% } 
     .mdc-tab__text-label { 
       color:$secondary !important;
@@ -700,11 +706,7 @@ input::-webkit-inner-spin-button {
   .mat-mdc-button.account { 
     color:$dark  !important;  
     background: transparent !important;  
-    // &:active , &:hover {
-    //   // background-color: $soft-danger !important;
-    //   //color:$danger !important;
-    // }
-
+   
     .mat-mdc-button-persistent-ripple::before { 
       background-color: transparent !important;
     }
@@ -974,8 +976,7 @@ input::-webkit-inner-spin-button {
     z-index:9999 !important;
     box-shadow: none !important;
   }
- 
-
+   
   .btn-check:checked + .btn, :not(.btn-check) + .btn:active, .btn:first-child:active, .btn.active, .btn.show { //remove background in case account menu is active
     background-color: transparent !important;
- }
+  }

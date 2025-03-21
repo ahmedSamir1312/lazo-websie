@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit,  ViewChild,  ViewEncapsulation } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
 import {  RouterModule } from '@angular/router';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
  
@@ -18,8 +18,7 @@ import { MobileCategortyOccasionComponent } from '../mobile-categorty-occasion/m
 import { BreakpointObserver } from '@angular/cdk/layout';
 
 // import OpenAI from "openai";
- 
-
+  
 @Component({
   selector: 'app-home-page', 
   standalone: true,
@@ -136,7 +135,7 @@ export class HomePageComponent implements OnInit{
     },
     nav: true ,
   }
- 
+   
   banners_arr:any=[];
   public seller_arr:any=[];
   public product_arr:any=[];
@@ -182,7 +181,7 @@ export class HomePageComponent implements OnInit{
 
 //  console.log("imageimageimage",image )
   }
-
+  
   ngOnInit(): void {
    Aos.init();  
    this.topHomeData() ;

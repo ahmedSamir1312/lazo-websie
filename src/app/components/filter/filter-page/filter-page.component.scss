@@ -40,13 +40,36 @@
       color: #b3b8c9 !important;
     }
   }
-
-  ::ng-deep {
-    .mat-mdc-tab.mdc-tab {
-      max-width: 150px !important; 
+  
+  .filter.btn-outline-danger {
+    &:hover {
+      background-color: $white;
+      border:1px solid $danger;
+      color:$danger;
     }
+    img {
+      height: 20px;
+      transform: rotate(90deg);
+      filter: brightness(0) saturate(100%) invert(8%) sepia(69%) saturate(6759%) hue-rotate(1deg) brightness(103%) contrast(102%);
+    }
+   
+  }
+
+  .tabs  {
+    .mat-mdc-tab.mdc-tab {
+      max-width: fit-content !important;
+    }
+  }
+  
+  ::ng-deep {
+    // .mat-mdc-tab.mdc-tab {
+    //   max-width: 150px !important; 
+    // }
 
     .mat-ripple {
       visibility: visible !important;  
     }
+    
+    
+    
   }

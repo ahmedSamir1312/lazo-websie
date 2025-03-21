@@ -3,12 +3,14 @@ import { RouterModule } from '@angular/router';
 import { NavbarComponent } from '../../shared/navbar/navbar.component';
 import { CommonModule } from '@angular/common';
 import { CartComponent } from '../../components/request-order/cart/cart.component';
-import { BreakpointObserver } from '@angular/cdk/layout';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { MobileNavbarComponent } from '../../shared/mobile-navbar/mobile-navbar.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { HideCartDirective } from '../../directives/hide-cart.directive';
 import { NotificationComponent } from '../../components/account/notification/notification.component';
+
 import { MobileSideFilterComponent } from '../../shared/mobile-side-filter/mobile-side-filter.component';
+import { EventEmitterService } from '../../services/event-emitter.service';
 // import { TopbarFilterComponent } from '../../components/filter/topbar-filter/topbar-filter.component';
  
 @Component({
@@ -25,24 +27,55 @@ export class AppLayoutComponent implements OnInit{
   bellHide:boolean=false ;
   filterHide:boolean=false;
   mob_toggle:boolean=false;
- 
-  constructor(private observer: BreakpointObserver ) {
+  mob_toggle_filter:boolean=false;
+  constructor(private observer: BreakpointObserver ,public eventEmitterService: EventEmitterService ) {
     window.scrollTo({
       top:  0,
       behavior: 'smooth',
     }) ;
 
-    this.observer.observe(['(max-width: 500px)']).subscribe((screenSizes: any) => {
-      if (screenSizes.matches) {
-       this.mob_toggle=true
-      } else {
-       this.mob_toggle=false
-      }
+    // this.observer.observe(['(max-width:500px)']).subscribe((screenSizes: any) => {
+    //   if (screenSizes.matches) {
+    //    this.mob_toggle=true
+    //   } else {
+    //    this.mob_toggle=false
+    //   //  document.body.style.overflowY = 'auto';
+    //   }
+    //   });
+      this.observer.observe([ Breakpoints.XSmall, Breakpoints.Small , Breakpoints.Medium , Breakpoints.Large ,Breakpoints.XLarge ] ).subscribe((screenSizes: any) => { //['(max-width:800px)']
+        if (screenSizes.matches) { 
+          if (screenSizes.breakpoints[Breakpoints.XSmall] ) { // mobile and tablet
+            this.mob_toggle_filter=true
+            this.mob_toggle=true
+          } 
+          else if( screenSizes.breakpoints[Breakpoints.Small]) {
+            this.mob_toggle_filter=true
+            this.mob_toggle=false
+            // document.body.style.overflowY = 'auto';
+          }
+          else if( screenSizes.breakpoints[Breakpoints.Medium] ||  screenSizes.breakpoints[Breakpoints.Large]  || screenSizes.breakpoints[Breakpoints.XLarge]  ) {
+            this.mob_toggle_filter=false
+            this.mob_toggle=false
+            this.filterHide=false;
+          }
+        }
     });
   }
 
   ngOnInit(): void {
-  
+    this.eventEmitterService.setEmitterCallback((value: boolean) => {
+      this.filterHide = value;
+    
+      console.log("filterHide",this.filterHide ,value)
+    
+    if(this.filterHide) {
+      document.body.style.overflowY = 'hidden';
+      this.filterHide=true;
+    }else {
+      document.body.style.overflowY = 'auto';
+      this.filterHide=false;
+    }
+    });
   }
  
   cartMenuToggle(event:any){
@@ -67,17 +100,26 @@ export class AppLayoutComponent implements OnInit{
     }
   } 
 
-  filterMenuToggle(event:any){
-    console.log(this.filterHide)
-    console.log("filter",event)
-    if(event) {
-      document.body.style.overflowY = 'hidden';
-      this.filterHide=true;
-    }else {
-      document.body.style.overflowY = 'auto';
-      this.filterHide=false;
-    }
-  } 
+  // filterMenuToggle(event:any) {
+  //   console.log(this.filterHide)
+  //   console.log("filter",event)
+  //   if(event) {
+  //     document.body.style.overflowY = 'hidden';
+  //     this.filterHide=true;
+  //   }else {
+  //     document.body.style.overflowY = 'auto';
+  //     this.filterHide=false;
+  //   }
+  // } 
    
+  closeFilter(event:MouseEvent) {
+    const targetElement = event.target as HTMLElement;
+    if (targetElement.closest('side-filter')) {
+      // console.log('Click inside side-filter, nothing happens');
+      return;   
+    }
+    this.eventEmitterService.emitEvent(false)
+    
+  }
 }
 

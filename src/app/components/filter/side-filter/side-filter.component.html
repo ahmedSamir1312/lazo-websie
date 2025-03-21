@@ -1,8 +1,12 @@
  
 <!-- <button (click)="filterMenuToggle(false)"> close </button> -->
-<form [formGroup]="form" class="mb-3" style="border:1px solid#D9D9D9; border-radius: 5px;">  
-    <accordion> <!-- border:1px solid #ccc ;  'BUTTONS.FILTER'|translate-->
-        <accordion-group [heading]="'BUTTONS.FILTER'|translate" [isOpen]="true" class="filter_title" [attr.name]="'Filter'" > 
+<form [formGroup]="form" class="mb-3 position-relative" style="border:1px solid#D9D9D9; border-radius: 5px;" >  
+    <accordion>  
+        <p class="reset">
+            <a class="text-danger text-decoration-underline w-100 mt-2" (click)="resetForm()"> {{'BUTTONS.RESET'|translate}} </a>
+        </p> 
+        <accordion-group [heading]="'BUTTONS.FILTER'|translate" [isOpen]="true" class="filter_title" [attr.name]="'Filter'" >  
+            
             <!-- <span accordion-heading>
                 <img class="ms-1" src="assets/icons/Filter.svg"> 
             </span> --> 
@@ -36,7 +40,7 @@
                     <!-- @for(category of Categories().controls; track category){  -->
                      @for(category of (toggleShowCategory ? Categories().controls.slice(0, 8) : Categories().controls ) ; track category) {  
                         <ng-container formArrayName="categories_ids"> 
-                            <input [id]="'category'+$index" type="checkbox" [formControlName]="$index">
+                            <input [id]="'category'+$index" type="checkbox" [formControlName]="$index" (change)="changeFilter()">
                             <label [for]="'category'+$index" class="fs-6 checkbox col-12">
                                 <span></span>
                                 <span>{{categories[$index]?.name|titlecase}}</span>
@@ -46,7 +50,7 @@
                         </ng-container>
                     }
                     <label>
-                        <a class="my-3 text-secondary text-decoration-underline" (click)="toggleShowCategory=!toggleShowCategory"> {{toggleShowCategory ? 'View More': 'View Less'}} </a>
+                        <a class="mt-3 text-secondary text-decoration-underline" (click)="toggleShowCategory=!toggleShowCategory"> {{toggleShowCategory ? 'View More': 'View Less'}} </a>
                      </label>
                 </div>
             </accordion-group>
@@ -61,7 +65,7 @@
                     <!-- @for(occasion of Occasions().controls; track occasion ){  -->
                    @for(occasion of (toggleShowOccasion ? Occasions().controls.slice(0, 5) : Occasions().controls ) ; track occasion) {  
                         <ng-container formArrayName="occasions_ids"> 
-                            <input [id]="'occasion'+$index" type="checkbox" [formControlName]="$index">
+                            <input [id]="'occasion'+$index" type="checkbox" [formControlName]="$index" (change)="changeFilter()">
                             <label [for]="'occasion'+$index" class="fs-6 col-12 checkbox">
                                 <span></span>
                                <span> {{occasions[$index].name|titlecase}}</span>
@@ -70,10 +74,9 @@
                         </ng-container>
                     }
                    <label>
-                      <a class="my-3 text-secondary text-decoration-underline" (click)="toggleShowOccasion=!toggleShowOccasion"> {{toggleShowOccasion ? 'View More': 'View Less'}} </a>
+                      <a class="mt-3 text-secondary text-decoration-underline" (click)="toggleShowOccasion=!toggleShowOccasion"> {{toggleShowOccasion ? 'View More': 'View Less'}} </a>
                    </label>
                 </div>
-                
             </accordion-group>
             }
 
@@ -83,12 +86,12 @@
                         <img src="../../assets/icons/down-arrow.svg"> 
                     </span>
                     <div class="row">
-                        <div class="col-lg-6 col-12 my-1">
+                        <div class="col-lg-6 col-6">
                             <div class="form-group">
                                 <input type="number" class="form-control" formControlName="price_from" placeholder="{{'PLACEHOLDERS.FROM'|translate}}">  
                             </div>
                         </div> 
-                        <div class="col-lg-6 col-12 my-1">
+                        <div class="col-lg-6 col-6">
                             <div class="form-group">
                                 <input type="number" class="form-control " formControlName="price_to" placeholder="{{'PLACEHOLDERS.TO'|translate}}">  
                             </div>
@@ -104,7 +107,7 @@
                 <div class="checkbox"> 
                     @for(rate of Rates().controls; track rate ){ 
                         <ng-container formArrayName="ratings"> 
-                            <input [id]="'rate'+$index" type="checkbox" [formControlName]="$index">
+                            <input [id]="'rate'+$index" type="checkbox" [formControlName]="$index" (change)="changeFilter()">
                             <label [for]="'rate'+$index" class="col-12 checkbox stars">
                                 <span></span>
                                 @for(star of [].constructor(rates[$index].rate) ; track star) { 
@@ -120,10 +123,10 @@
         </accordion-group>
     </accordion>
 
-    <div class="text-center">
+    <!-- <div class="text-center">
         <div class="my-4 mx-3">
             <button class="btn btn-danger w-100 mb-2" (click)="applyForm()"> {{'BUTTONS.APPLY'|translate}} </button>
             <button class="btn btn-outline-danger w-100 mt-2" (click)="resetForm()"> {{'BUTTONS.RESET'|translate}} </button>
         </div>
-    </div>
+    </div> -->
 </form>

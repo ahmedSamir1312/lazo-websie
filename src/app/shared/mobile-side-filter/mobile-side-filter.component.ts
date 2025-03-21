@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { SideFilterComponent } from '../../components/filter/side-filter/side-filter.component';
+import { EventEmitterService } from '../../services/event-emitter.service';
 
 @Component({
   selector: 'filter',
@@ -10,11 +11,12 @@ import { SideFilterComponent } from '../../components/filter/side-filter/side-fi
   styleUrl: './mobile-side-filter.component.scss'
 })
 export class MobileSideFilterComponent implements OnInit{
-  @Output() filterEvent = new EventEmitter<boolean>();
-  ngOnInit(): void {
   
+  constructor( private eventEmitterService: EventEmitterService) {}
+  ngOnInit(): void {
   }
-  // filterMenuToggle(event:any){
-  //   this.filterEvent.emit(false)
-  // } 
+
+  filterMenuToggle(){ 
+    document.body.style.overflowY = 'auto';
+  } 
 }

@@ -1,7 +1,7 @@
 <!-- <button type="button" class="btn btn-secondary w-100" (click)="filterMenuToggle(true)" style="position:fixed"> filter</button> -->
 <section class="main_filter"> 
   <div class="row"> 
-      <div class="col-md-8 col-12 align-self-center mt-3 mb-4"> 
+      <div class="col-md-8 col-12 align-self-center"> 
         <h1 class="fw-bold mb-0">   
           @if(address){ 
             <a class="lazo_title" [routerLink]="['/']">   
@@ -15,7 +15,7 @@
         </h1>
       </div>
 
-      <div class="col-md-4 col-12 align-self-center mt-3 mb-4"> 
+      <div class="col-md-4 col-12 align-self-center mt-3"> 
         @if(showLocalSearch) {  
         <div class="form-group">
           <input class="form-control result_search"  autocomplete="off" name="local_search" placeholder="{{'PLACEHOLDERS.SEARCH_IN_RESULT'|translate}}" [(ngModel)]="searchInputValue" (keyup.enter)="localSearchValue(searchInputValue)">
@@ -24,25 +24,35 @@
         }
       </div> 
      
-     @if((address=='occasion') || (filterType=='best_products') || (filterType=='products') || (filterType=='search_results' && tabValue=='products' ) || (filterType=='filter_result' && tabValue=='products')) { 
-      <div class="tabs col-12 mb-5"> 
-        <mat-tab-group (selectedTabChange)="changeTabs($event)" [(selectedIndex)]="matTabGroup">
-          <mat-tab label="ALL"></mat-tab>  
-          <mat-tab label="{{'BUTTONS.READY_MADE'|translate}}"></mat-tab>
-          <mat-tab label="{{'BUTTONS.VARIOUS_MADE'|translate}}"></mat-tab>
-        </mat-tab-group>
-      </div>
-    }
+      @if((address=='occasion') || (filterType=='best_products') || (filterType=='products') || (filterType=='search_results' && tabValue=='products' ) || (filterType=='filter_result' && tabValue=='products')) { 
+        <div class="tabs col-12 mb-3"> 
+          <mat-tab-group (selectedTabChange)="changeTabs($event)" [(selectedIndex)]="matTabGroup">
+            <mat-tab label="ALL"></mat-tab>  
+            <mat-tab label="{{'BUTTONS.READY_MADE'|translate}}"></mat-tab>
+            <mat-tab label="{{'BUTTONS.VARIOUS_MADE'|translate}}"></mat-tab>
+          </mat-tab-group>
+        </div>
+        
+      }
+     
+       @if(mob_toggle_filter) {
+        <div class="col-12">
+          <button class="btn btn-outline-danger filter mb-3 w-100 d-block d-lg-none" (click)="filterMenuToggle($event)"> <img src="assets/menu/filter.svg"/> Filter </button>
+        </div>
+      }
       
-      <div class="col-xl-3 col-lg-4 col-md-5 d-xl-block d-lg-block d-md-block d-none" data-aos-once="true" data-aos="zoom-in"> <!--data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"-->  
-         <side-filter></side-filter>  
-      </div>
+      
+      @if(!mob_toggle_filter) {
+      <div class="col-xl-3 col-lg-4 col-md-5 d-lg-block d-none" > <!--  data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"-->  
+          <side-filter></side-filter>  
+       </div>
+      } 
 
-      <div class="col-xl-9 col-lg-8 col-md-7 col-12">
+      <div class="col-xl-9 col-lg-8  col-12"  [ngClass]="{'col-md-12':mob_toggle_filter ,'col-md-7':!mob_toggle_filter }">
         
         <div class="row" [hidden]="!(filter_result.length==0 && showList)"> 
           @for (item of [].constructor(8); track $index) {
-            <div class="col-xl-3 col-lg-4 col-md-6 col-12" data-aos="zoom-in" > <!--data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"-->  
+            <div class="col-xl-3 col-lg-4 col-12" [ngClass]="{'col-md-4':mob_toggle_filter ,'col-md-6':!mob_toggle_filter }"> <!-- data-aos="zoom-in"  data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"-->  
               <empty-product></empty-product>
             </div>
           }
@@ -57,7 +67,7 @@
         --> 
         <div class="row" [hidden]="!(filter_result.length!=0 && !showList)">  
           @for(item of filter_result ; track item) {
-            <div class="col-xl-3 col-lg-4 col-md-6 col-6"> <!--data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out "-->
+            <div class="col-xl-3 col-lg-4 col-6" [ngClass]="{'col-md-4':mob_toggle_filter ,'col-md-6':!mob_toggle_filter }"> <!--data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out "-->
                 <div class="card mb-4"> <!-- tabValue-->
                   <app-product [data]="{type: (filterType == 'seller' ? 'seller' : scroll_form?.type), values:item } "> </app-product>  <!--type: tabValue filterType-->
                 </div>

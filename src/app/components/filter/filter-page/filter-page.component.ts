@@ -14,6 +14,8 @@ import { EmptyProductComponent } from '../../../shared/empty-product/empty-produ
  // import { InfiniteScrollModule } from 'ngx-infinite-scroll';
  import Aos from 'aos';
 import { TranslateModule } from '@ngx-translate/core';
+import { EventEmitterService } from '../../../services/event-emitter.service';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
  
 
 @Component({
@@ -26,7 +28,8 @@ import { TranslateModule } from '@ngx-translate/core';
 })
 
 export class FilterPageComponent  implements OnInit {
-  @Output() filterEvent = new EventEmitter<boolean>();
+  // @Output() filterEvent = new EventEmitter<boolean>();
+ 
   statusLabel:any;
   statusIndex:any =0;
   matTabGroup!: any;
@@ -52,9 +55,24 @@ export class FilterPageComponent  implements OnInit {
   occaion_value:any;
   category_value:any;
   public shipment_type:any;
-  toggle:boolean=false
-  constructor(private filter_service:FilterService  ,private top_service:TopService , private router:Router ,private route:ActivatedRoute , private toastr: ToastrService ,private viewPortScroller:ViewportScroller){ //, private toastr: ToastrService
-    this.viewPortScroller.scrollToPosition([0, 0]);
+  toggle:boolean=false;
+  mob_toggle_filter:boolean=false ;
+  constructor(private observer: BreakpointObserver , private eventEmitterService: EventEmitterService ,private filter_service:FilterService  ,private top_service:TopService , private router:Router ,private route:ActivatedRoute , private toastr: ToastrService ,private viewPortScroller:ViewportScroller){ //, private toastr: ToastrService
+    this.observer.observe([ Breakpoints.XSmall, Breakpoints.Small , Breakpoints.Medium  , Breakpoints.Medium , Breakpoints.Large ,Breakpoints.XLarge ] ).subscribe((screenSizes: any) => { // ['(max-width:800px)']
+      if (screenSizes.matches) {
+       
+        if (screenSizes.breakpoints[Breakpoints.Small] || screenSizes.breakpoints[Breakpoints.XSmall]) { // mobile and tablet
+          this.mob_toggle_filter=true
+        }
+        else if (screenSizes.breakpoints[Breakpoints.Medium] ||  screenSizes.breakpoints[Breakpoints.Large]  || screenSizes.breakpoints[Breakpoints.XLarge]  ) { 
+          this.viewPortScroller.scrollToPosition([0, 0]);
+          this.eventEmitterService.emitEvent(false);
+         this.mob_toggle_filter=false
+        }
+      }  
+      
+    });
+    // this.viewPortScroller.scrollToPosition([0, 0]);
     // sessionStorage.setItem('tab','0')
     this.filter_service.getRefreshTitle().subscribe((data:any)=>{
       this.address_result=data?.title ;
@@ -286,7 +304,6 @@ export class FilterPageComponent  implements OnInit {
 
   } 
   
-  
   ngOnInit(): void {
     Aos.init();  
   } 
@@ -432,8 +449,7 @@ export class FilterPageComponent  implements OnInit {
   }
  
   filterMenuToggle(event:any){
-    this.toggle=event
-    console.log("filterMenuToggle",event)
-    this.filterEvent.emit(this.toggle)
+    this.toggle=true
+    this.eventEmitterService.emitEvent(true);
   }
 }   

@@ -16,16 +16,16 @@
     }
 
     @media (max-width:768px) {  
-        width:60%;
-    }
-
-    @media (max-width:425px) { 
-        width:70%;
-    }
-
-    @media (max-width:375px) { 
         width:85%;
     }
+
+    // @media (max-width:425px) { 
+    //     width:70%;
+    // }
+
+    // @media (max-width:375px) { 
+    //     width:85%;
+    // }
  
     .notifications {
         box-shadow: 0px 5px 15px 0px #f2eeeebf;
