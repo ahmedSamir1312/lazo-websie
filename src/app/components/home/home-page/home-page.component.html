@@ -1,3 +1,20 @@
+<!-- <section class="logo">  -->
+    <!-- <div class="waviy">
+        <span style="--i:1">L</span>
+        <span style="--i:2">a</span>
+        <span style="--i:3">z</span>
+        <span style="--i:4">o</span>
+      
+       </div> -->
+ 
+       <!-- <div class="container">
+        <div class="row">
+          <div class="col-md-12 text-center">
+            <h3 class="animate-charcter"> LAZO</h3>
+          </div>
+        </div>
+      </div> -->
+<!-- </section> -->
 <section class="banners"> 
  
     @if(banners_arr.length!=0) {
@@ -28,7 +45,7 @@
 </section>
 
 <section class="occasions">
-    <div class="row my-5"> 
+    <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
         <div class="col-md-6 col-12 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.OCCAIONS'|translate}} </h1> </div>
     </div>
 
@@ -39,7 +56,7 @@
 
 
 <section class="sellers"> 
-    <div class="row my-5">
+    <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
         <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.SELLERS'|translate}} </h1> </div>
         @if(seller_arr.length!=0  && list_show == false ) {  
             <div class="col-md-6 col-4 text-end align-self-center"> <a class=" text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'top_seller' }">{{'BUTTONS.SEE_ALL'|translate}}</a> </div>
@@ -72,7 +89,7 @@
 </section>
  
 <section class="categories"> 
-    <div class="row my-5"> 
+    <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
         <div class="col-md-6 col-12 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.CATEGORIES'|translate}} </h1> </div>
     </div>
  
@@ -82,7 +99,7 @@
 </section>
 
 <section class="products">  
-    <div class="row my-5"> 
+    <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
         <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.PRODUCTS'|translate}} </h1> </div>
         @if(product_arr.length!=0  && list_show == false ) {  
            <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'best_products' }"> {{'BUTTONS.SEE_ALL'|translate}} </a> </div>
@@ -121,7 +138,7 @@
  
 <section class="services pb-5">  
 
-    <div class="row my-5"> 
+    <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
         <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0">{{'HOME.SERVICES'|translate}} </h1> </div>
         @if(service_arr.length!=0 && list_show == false) { 
            <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'best_services' }"> {{'BUTTONS.SEE_ALL'|translate}} </a> </div>

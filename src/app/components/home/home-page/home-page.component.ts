@@ -17,13 +17,13 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MobileCategortyOccasionComponent } from '../mobile-categorty-occasion/mobile-categorty-occasion.component';
 import { BreakpointObserver } from '@angular/cdk/layout';
 
-import OpenAI from "openai";
- ;
+// import OpenAI from "openai";
+ 
 
 @Component({
   selector: 'app-home-page', 
   standalone: true,
-  imports:[HttpClientModule , TranslateModule,  RouterModule ,CommonModule, CarouselModule ,ProductComponent ,LazyBackgroundDirective,EmptyProductComponent , MobileCategortyOccasionComponent],    
+  imports:[HttpClientModule , TranslateModule,  RouterModule ,CommonModule, CarouselModule ,ProductComponent ,LazyBackgroundDirective,EmptyProductComponent , MobileCategortyOccasionComponent  ],    
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.scss',
   encapsulation: ViewEncapsulation.None
@@ -40,7 +40,7 @@ export class HomePageComponent implements OnInit{
   customOptions: OwlOptions = {
     rtl:false,
     loop: false,
-    rewind: true,
+    rewind: false,
     mouseDrag: true,
     touchDrag: true,
     pullDrag: true,
@@ -66,7 +66,7 @@ export class HomePageComponent implements OnInit{
   ProductOptions: OwlOptions = {
     rtl:false,
     loop: false,
-    rewind: true,
+    rewind: false,
     center:false,
     mouseDrag: true,
     touchDrag: true,
@@ -103,7 +103,7 @@ export class HomePageComponent implements OnInit{
   SellerOptions: OwlOptions = {
     rtl:false,
     loop: false,
-    rewind: true,
+    rewind: false,
     center:false,
     autoWidth: true,
     mouseDrag: true,

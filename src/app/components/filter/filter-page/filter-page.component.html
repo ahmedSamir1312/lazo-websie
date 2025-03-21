@@ -34,7 +34,7 @@
       </div>
     }
       
-      <div class="col-xl-3 col-lg-4 col-md-5 d-xl-block d-lg-block d-md-block d-none" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">  
+      <div class="col-xl-3 col-lg-4 col-md-5 d-xl-block d-lg-block d-md-block d-none" data-aos-once="true" data-aos="zoom-in"> <!--data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"-->  
          <side-filter></side-filter>  
       </div>
 
@@ -42,7 +42,7 @@
         
         <div class="row" [hidden]="!(filter_result.length==0 && showList)"> 
           @for (item of [].constructor(8); track $index) {
-            <div class="col-xl-3 col-lg-4 col-md-6 col-12" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">  
+            <div class="col-xl-3 col-lg-4 col-md-6 col-12" data-aos="zoom-in" > <!--data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"-->  
               <empty-product></empty-product>
             </div>
           }
@@ -57,7 +57,7 @@
         --> 
         <div class="row" [hidden]="!(filter_result.length!=0 && !showList)">  
           @for(item of filter_result ; track item) {
-            <div class="col-xl-3 col-lg-4 col-md-6 col-6" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"> 
+            <div class="col-xl-3 col-lg-4 col-md-6 col-6"> <!--data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out "-->
                 <div class="card mb-4"> <!-- tabValue-->
                   <app-product [data]="{type: (filterType == 'seller' ? 'seller' : scroll_form?.type), values:item } "> </app-product>  <!--type: tabValue filterType-->
                 </div>

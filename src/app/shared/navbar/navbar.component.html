@@ -15,7 +15,7 @@
         
         <ul class="nav navbar-nav text-nowrap flex-row mx-md-auto order-1 order-md-2">
             <li class="nav-item navbar-brand" (click)="goHome(); accountTogggle=true ;pofileToggle=true ; bellsToggle=true ; cartToggle=true">  
-                <img src="assets/shared/logo.svg" alt="logo" height="50px"> 
+                <img src="assets/shared/logo.svg" alt="logo"  height="42px"> 
             </li>
 
             <li class="nav-item d-flex">
@@ -25,11 +25,19 @@
 
         <div class="justify-content-end navbar-collapse collapse nav-content order-3 order-md-3" [ngClass]="{'show':navbarOpen}">
             <ul class="icons_menu ml-auto nav navbar-nav align-self-center">
+                <li class="nav-item">
+                    <a class="nav-link" (click)="openSearch()" > <!-- -->  
+                        <div class="position-relative ">  
+                          <img src="assets/icons/public_search.svg" alt="search" height="22px"  width="22px"> 
+                          <p class="text-dark d-inline mb-0 mx-1">Search</p> 
+                        </div>
+                    </a>
+                </li>
                 @if(isEmptyObject(user)) {
                 <li class="nav-item">
                     <a class="nav-link" (click)="notificationMenuToggle(bellsToggle) ;bellsToggle=!bellsToggle ; cartToggle=true">  
                         <div class="position-relative cart"  [ngClass]="{'default':bellsToggle  , 'active':!bellsToggle}">  
-                          <img src="assets/menu/notification.svg" alt="cart" height="22px"  width="22px"> 
+                          <img src="assets/menu/notification.svg" alt="notification" height="22px"  width="22px"> 
                           <!-- <span class="cart_badge"> 
                             <span>{{count}}</span>   
                            </span>   -->

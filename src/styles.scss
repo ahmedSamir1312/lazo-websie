@@ -170,9 +170,32 @@ input::-webkit-inner-spin-button {
     .owl-theme .owl-dots  {
       margin-top: 0 !important; 
       z-index: 3;
-      position: relative;
-      bottom:45px;
-      @media (max-width: 768px) {  display:none !important;  } 
+      // position: relative;
+      // bottom:45px;
+      // @media (max-width: 768px) {  display:none !important;  } 
+      position: absolute;
+      // bottom: 22px;
+      bottom: 12px; 
+      left: 40%;
+      @media (max-width: 1024px) {  
+        left: 36%;
+      } 
+     @media (max-width: 768px) {  
+      left: 32%; 
+     // bottom: 12px;  
+     } 
+     @media (max-width: 500px) {  
+      left: 25%; 
+     // bottom: 12px; 
+     } 
+     @media (max-width: 400px) {  
+      left: 20%;  
+     // bottom: 12px;
+    } 
+     @media (max-width: 350px) {  
+      left: 17%;  
+     // bottom: 12px;
+     } 
       .owl-dot {
         span {
           width: 35px;
@@ -186,6 +209,10 @@ input::-webkit-inner-spin-button {
           &:hover {
             background: $light;
           }
+
+          @media (max-width: 500px) {  
+            width:25px;
+          } 
         }
 
         &.active {
@@ -288,7 +315,7 @@ input::-webkit-inner-spin-button {
 
   }
  
-  .seller_carousel , .gift_carousel{ //   
+   .gift_carousel{ //    .seller_carousel ,
     .owl-nav {
       display:none !important;
     }
@@ -300,7 +327,7 @@ input::-webkit-inner-spin-button {
   .seller_carousel {
     .owl-theme .owl-nav { 
       position: absolute;
-      bottom: 145px !important;
+      bottom: 115px !important;
       width: 100%;
     }
   }
@@ -309,6 +336,15 @@ input::-webkit-inner-spin-button {
     background: transparent !important;
     border-color: transparent !important;
     border-radius: 10px !important;
+  }
+
+
+  @media (max-width:800px) { 
+    .owl-carousel {
+      width: 100% !important;
+      max-width: 100% !important;  /* Ensure no max width conflict */
+      padding: 0 5px !important; /* Optional: You can add some padding to the container if needed */
+    }  
   }
 
  ///////////// Accordion - Side Filter Page /////////////

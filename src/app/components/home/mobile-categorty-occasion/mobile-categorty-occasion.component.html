@@ -27,7 +27,7 @@
 
 
 @if(type=='category' && smallCategories.length!=0) { 
-<owl-carousel-o [options]="ProductOptions">
+<owl-carousel-o [options]="ProductOptions" [owlCarousel]="owlCarouselInstance"  (initialized)="onOwlInit(owlCarousel)" owlButtons>
    @for(category of smallCategories ; track category) { 
      <ng-template carouselSlide>
       <div class="carousel-item">
@@ -56,7 +56,7 @@
 </owl-carousel-o>
 }
 @else if(type=='occasion' && occasions.length!=0){
-    <owl-carousel-o [options]="ProductOptions">
+    <owl-carousel-o [options]="ProductOptions" [owlCarousel]="owlCarouselInstance" (initialized)="onOwlInit(owlCarousel)" owlButtons> 
         @for(occasion of occasions ; track occasion) {
             <ng-template carouselSlide>
                 <div class="mobile_item" (click)="filterOccaionHomePage(occasion?.name, occasion?.id)" [style.backgroundImage]="'url(' + occasion?.imagePath + ')'"> 

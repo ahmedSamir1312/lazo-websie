@@ -5,22 +5,22 @@
   @else {
     <mobile-navbar (cartEvent)="cartMenuToggle($event)" (notificationEvent)="bellMenuToggle($event)"></mobile-navbar>
   }
-    <app-topbar-filter></app-topbar-filter> 
-    <!-- <mega-menu></mega-menu> -->
+    <!-- <app-topbar-filter></app-topbar-filter>  -->
+ 
     <div class="container">
         <div class="content">
-          <div style="
+          <!-- <div style="
             position: absolute;
             top: 15px;
             right: 5%;
             width: 22%;
-            /* z-index: 999; */
+            
           " >
             <button type="button" class="btn btn-outline-danger btn-sm w-100" (click)="filterMenuToggle(true)" style="padding: 8px 10px;"> 
             <img src="assets/icons/Filter.svg">
             Filter
            </button>
-          </div>
+          </div> -->
            
           <router-outlet></router-outlet> 
         </div>

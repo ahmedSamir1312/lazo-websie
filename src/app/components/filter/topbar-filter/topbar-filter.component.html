@@ -1,4 +1,4 @@
- 
+<!--  
 <div id="mega-menu" class="hide-on-med-and-down ">  
   <div class="container"> 
     <div class="navy w-100">   
@@ -42,7 +42,7 @@
           </div>
         </li>
       </ul>
- 
+  
       <div class="search">  
         <div class="filter text-end">   
           <ng-select [(ngModel)]="searchSelect" #ngSelect (change)="searchInputFilterValue($event) ;onChangeSearch(searchText)">  
@@ -56,8 +56,7 @@
           <img class="icon" src="assets/icons/Search.svg" alt="search"> 
          
           <div (mouseleave)="showHistoryList=false" (mouseenter)="showHistoryList=true && results.length!=0">  
-
-            <!-- <input type="text" class="form-control" aria-label="Search" name="searchText" placeholder="Search" [(ngModel)]="searchText" (keyup.enter)="onChangeSearch(searchText)" [ngStyle]="{'border-bottom-left-radius': showResults== true ? '0px' : '5px' , 'border-bottom-right-radius': showResults== true ? '0px' : '5px' , 'border-bottom ': showResults== true ? '1px solid transparent' : '1px solid #E6E9EC'}" (focus)="showResults=true"  (blur)="(searchText==' ' || showHistoryList==false) ? showResults=false : showResults=true">  -->
+  
             <mat-form-field class="example-form-field"> 
               <input matInput type="text" aria-label="Search" autocomplete="off"  name="searchText" placeholder="{{'PLACEHOLDERS.SEARCH_BY'|translate}} {{searchSelect|translate}}"  
               [(ngModel)]="searchText"
@@ -67,15 +66,9 @@
               (focus)="getHistory(searchText) "
               (blur)="(searchText==' ' || showHistoryList==false) ? showResults=false : showResults=true" 
               > 
-            
-              <!-- 
-              (keyup)="getHistory() ; setHistory(searchText) ; (searchText==' ' || showHistoryList==false || (results.length==0)) ? showResults=false : showResults=true"
-              (focus)="setHistory(searchText) ; (results.length!=0) ? showResults=true : showResults=false " 
-              (blur)="setHistory(searchText) ; (searchText==' ' || showHistoryList==false) ? showResults=false : showResults=true" 
-              -->
-           
+             
             </mat-form-field> 
-            <!-- [ngStyle]="{'visibility': (showResults== true) ? 'visible' : 'hidden' , 'z-index': (showResults== true) ? '1005' : '1000'}" -->
+            
             <ul class="results_list"  [ngStyle]="{'display': (showResults== true) ? 'block' : 'none'}" > 
               <li> <span> {{'Your recent searches'|titlecase}}</span> <a class="text-danger" (click)="clearHistory()" class="text-danger float-end"> Clear all </a> </li>
               @for(result of results|search:searchText ;track result) {
@@ -91,4 +84,48 @@
     </div>    
   </div>
 </div>
- 
+  -->
+
+  <div class="container">  
+    <div class="row search">  
+  
+      <div class="form-group input_list ">
+  
+        <img class="icon" src="assets/icons/Search.svg" alt="search"> 
+        
+        <div (mouseleave)="showHistoryList=false" (mouseenter)="showHistoryList=true && results.length!=0">  
+  
+          <mat-form-field class="example-form-field"> 
+            <input matInput type="text" aria-label="Search" autocomplete="off"  name="searchText" placeholder="{{'PLACEHOLDERS.SEARCH_BY'|translate}} {{searchSelect|translate}}"  
+            [(ngModel)]="searchText"
+            (keyup.enter)="onChangeSearch(searchText)" 
+            (keyup)="searchText==' ' ? onChangeSearch(searchText) :' '" 
+            (keyup)="getHistory(searchText)"
+            (focus)="getHistory(searchText) "
+            (blur)="(searchText==' ' || showHistoryList==false) ? showResults=false : showResults=true" 
+            > 
+            
+          </mat-form-field>  
+          
+          <ul class="results_list" > <!--[ngStyle]="{'display': (showResults== true) ? 'block' : 'none'}"-->
+            <li> <span> {{'Your recent searches'|titlecase}}</span> <a class="text-danger" (click)="clearHistory()" class="text-danger float-end"> Clear all </a> </li>
+            @for(result of results|search:searchText ;track result) {
+              <li (click)=" showResults=false; showHistoryList=false; searchText=result ; onChangeSearch(searchText) " 
+                  [ngStyle]="{'pointer-events': result== 'no result found' ? 'none' : 'auto' , 'color': result== 'no result found' ? '#8088A4' : '#000' }"> 
+                <a> {{result |titlecase}} </a> 
+              </li>
+            }
+          </ul>
+        </div>
+  
+        
+      </div>
+      <div class="filter ">   
+        <ng-select [(ngModel)]="searchSelect" #ngSelect (change)="searchInputFilterValue($event) ;onChangeSearch(searchText)">  
+          <ng-option [value]="'products'"> {{'BUTTONS.PRODUCTS'|translate}} </ng-option>   
+          <ng-option [value]="'services'">{{'BUTTONS.SERVICES'|translate}} </ng-option>   
+          <ng-option [value]="'stores'"> {{'BUTTONS.STORES'|translate}} </ng-option>   
+        </ng-select>
+      </div>
+    </div>
+</div>

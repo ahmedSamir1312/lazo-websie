@@ -2,22 +2,19 @@ import { Component , OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { NavbarComponent } from '../../shared/navbar/navbar.component';
 import { CommonModule } from '@angular/common';
-import { TopbarFilterComponent } from '../../components/filter/topbar-filter/topbar-filter.component';
 import { CartComponent } from '../../components/request-order/cart/cart.component';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { MobileNavbarComponent } from '../../shared/mobile-navbar/mobile-navbar.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { HideCartDirective } from '../../directives/hide-cart.directive';
 import { NotificationComponent } from '../../components/account/notification/notification.component';
-import { SideFilterComponent } from '../../components/filter/side-filter/side-filter.component';
 import { MobileSideFilterComponent } from '../../shared/mobile-side-filter/mobile-side-filter.component';
-import { FilterPageComponent } from '../../components/filter/filter-page/filter-page.component';
-// import { NewMegaMenuComponent } from '../../shared/new-mega-menu/new-mega-menu.component';
+// import { TopbarFilterComponent } from '../../components/filter/topbar-filter/topbar-filter.component';
  
 @Component({
   selector: 'app-app-layout',
   standalone: true,
-  imports: [RouterModule, TranslateModule,NavbarComponent,FilterPageComponent,MobileSideFilterComponent,SideFilterComponent,TopbarFilterComponent,CartComponent ,NotificationComponent,MobileNavbarComponent ,CommonModule ,HideCartDirective],
+  imports: [RouterModule, TranslateModule,NavbarComponent, MobileSideFilterComponent  ,CartComponent ,NotificationComponent,MobileNavbarComponent ,CommonModule ,HideCartDirective],
   templateUrl: './app-layout.component.html',
   styleUrl: './app-layout.component.scss',
 })

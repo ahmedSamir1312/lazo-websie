@@ -1,6 +1,5 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { map } from 'rxjs';
- 
 import { HttpClientModule } from '@angular/common/http';
 import { Router, RouterModule } from '@angular/router';
 import { PublicService } from '../../../services/public.service';
@@ -9,14 +8,17 @@ import { TopService } from '../../../services/top.service';
 import { CommonModule } from '@angular/common';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { TranslateModule } from '@ngx-translate/core';
+import { OwlButtonsDirective } from '../../../directives/owl-buttons.directive';
 @Component({
   selector: 'mobile-categorty-occasion',
   standalone: true,
-  imports: [HttpClientModule ,RouterModule ,CarouselModule,CommonModule ,TranslateModule],
+  imports: [HttpClientModule ,RouterModule ,CarouselModule,CommonModule ,TranslateModule ,OwlButtonsDirective],
   templateUrl: './mobile-categorty-occasion.component.html',
   styleUrl: './mobile-categorty-occasion.component.scss'
 })
-export class MobileCategortyOccasionComponent implements OnInit {  
+export class MobileCategortyOccasionComponent implements OnInit { 
+  @ViewChild('owlCarousel') owlCarousel: any;
+  owlCarouselInstance :any;
   categories:any=[];
   smallCategories:any=[]
   occasions:any=[];
@@ -24,8 +26,8 @@ export class MobileCategortyOccasionComponent implements OnInit {
   @Input('type') type:any ;
   ProductOptions: OwlOptions = {
     // rtl:false,
-    loop: true,
-    rewind: true,
+    loop: false,
+    rewind: false,
     center:false,
     mouseDrag: true,
     touchDrag: true,
@@ -38,18 +40,25 @@ export class MobileCategortyOccasionComponent implements OnInit {
     autoWidth: true,
     nav: true ,
     items:2,
+    // stagePadding: 50,
     responsive: {
       0: {
-        items: 2
+        items:2,
+      
       },
       400: {
-        items: 2
+        items:2,
+        
       },
       550: {
-        items: 3
+        items: 3,
+     
+      
       },
       740: {
-        items: 4
+        items: 4,
+        stagePadding: 50 
+     
       },
       940: {
         items: 4
@@ -59,26 +68,7 @@ export class MobileCategortyOccasionComponent implements OnInit {
       },
     } 
   }
-
-  customOptions = {
-    loop: true,
-    margin: 10,
-    nav: true,
-    items: 2,  // This would show two items side by side per slide
-    responsive: {
-      0: {
-        items: 1
-      },
-      600: {
-        items: 1
-      },
-      1000: {
-        items: 2  // Increase the number of items shown per slide on larger screens
-      }
-    }
-  };
-  
-
+ 
   constructor(private public_service:PublicService , private filter_service:FilterService ,private top_service:TopService , private router:Router) {}
   ngOnInit(): void {
 
@@ -139,6 +129,10 @@ export class MobileCategortyOccasionComponent implements OnInit {
       result.push(arr.slice(i, i + size));  // Slice the array to get smaller arrays
     }
     return result;
+  }
+ 
+  onOwlInit(owl: any) {
+     this.owlCarouselInstance = owl;
   }
 
 }

@@ -11,6 +11,8 @@ import { AuthService } from "../../services/auth.service";
 import { CartService } from "../../services/cart.service";
 import { PublicService } from "../../services/public.service";
 import { TopService } from "../../services/top.service";
+import { BsModalService } from "ngx-bootstrap/modal";
+import { TopbarFilterComponent } from "../../components/filter/topbar-filter/topbar-filter.component";
   
 @Component({
   selector: 'app-navbar',
@@ -37,7 +39,7 @@ export class NavbarComponent implements OnInit {
   showNotification:boolean=true;
   lang:any='en';
   count:number=0
-  constructor(private auth:AuthService ,private cart:CartService , private top_service:TopService, public service:PublicService,private router:Router) { 
+  constructor(private auth:AuthService ,private cart:CartService , private top_service:TopService, public service:PublicService,private router:Router ,public modalService: BsModalService) { 
     this.auth.currentUser.subscribe((currentUserSubject:any) => {
       this.user = currentUserSubject ; 
      // console.log("userrrr",this.user)
@@ -177,5 +179,9 @@ export class NavbarComponent implements OnInit {
   
   setOrderTab() {
     sessionStorage.setItem('status','0')
+  }
+
+  openSearch() {
+    this.modalService.show(TopbarFilterComponent, {class:'modal-lg'}); // modal-dialog-centered
   }
 }
