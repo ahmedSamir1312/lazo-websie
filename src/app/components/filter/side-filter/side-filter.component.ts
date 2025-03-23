@@ -302,9 +302,9 @@ export class SideFilterComponent implements OnInit {
   } 
   
   ngOnInit(): void {
-    this.form.valueChanges.subscribe((value) => {
-      this.changeFilter()
-    });
+    // this.form.valueChanges.subscribe((value) => {
+    //   this.changeFilter()
+    // });
   }
  
   Categories():FormArray {
