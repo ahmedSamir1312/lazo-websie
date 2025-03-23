@@ -102,12 +102,10 @@
             (keyup)="searchText==' ' ? onChangeSearch(searchText) :' '" 
             (keyup)="getHistory(searchText)"
             (focus)="getHistory(searchText) "
-            (blur)="(searchText==' ' || showHistoryList==false) ? showResults=false : showResults=true" 
-            > 
-            
+            (blur)="(searchText==' ' || showHistoryList==false) ? showResults=false : showResults=true"> 
           </mat-form-field>  
           
-          <ul class="results_list" > <!--[ngStyle]="{'display': (showResults== true) ? 'block' : 'none'}"-->
+          <ul class="results_list" [ngStyle]="{'display': (showResults== true) ? 'block' : 'none'}"> <!--[ngStyle]="{'display': (showResults== true) ? 'block' : 'none'}"-->
             <li> <span> {{'Your recent searches'|titlecase}}</span> <a class="text-danger" (click)="clearHistory()" class="text-danger float-end"> Clear all </a> </li>
             @for(result of results|search:searchText ;track result) {
               <li (click)=" showResults=false; showHistoryList=false; searchText=result ; onChangeSearch(searchText) " 

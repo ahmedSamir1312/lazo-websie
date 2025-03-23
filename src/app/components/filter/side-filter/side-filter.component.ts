@@ -302,6 +302,9 @@ export class SideFilterComponent implements OnInit {
   } 
   
   ngOnInit(): void {
+    this.form.valueChanges.subscribe((value) => {
+      this.changeFilter()
+    });
   }
  
   Categories():FormArray {
@@ -370,6 +373,8 @@ export class SideFilterComponent implements OnInit {
     // this.eventEmitterService.emitEvent(true) 
     timer(2000).subscribe((res:any)=>{
       this.applyForm();
+      // console.clear()
+      // console.log("DDD","ddd")
     })
   }
 

@@ -2,7 +2,7 @@
 <section class="main_filter"> 
   <div class="row"> 
       <div class="col-md-8 col-12 align-self-center"> 
-        <h1 class="fw-bold mb-0">   
+        <h1 class="fw-bold mb-0 title">   
           @if(address){ 
             <a class="lazo_title" [routerLink]="['/']">   
               <img src="assets/icons/Arrow_Left.svg">  
@@ -14,12 +14,12 @@
           }
         </h1>
       </div>
-
-      <div class="col-md-4 col-12 align-self-center mt-3"> 
+      
+      <div class="col-md-4 col-12 align-self-center"> 
         @if(showLocalSearch) {  
-        <div class="form-group">
+        <div class="form-group  position-relative">
           <input class="form-control result_search"  autocomplete="off" name="local_search" placeholder="{{'PLACEHOLDERS.SEARCH_IN_RESULT'|translate}}" [(ngModel)]="searchInputValue" (keyup.enter)="localSearchValue(searchInputValue)">
-          <img class="local-search-icon" src="assets/icons/Search.svg" alt="search"> 
+          <img class="local-search-icon " src="assets/icons/Search.svg" alt="search"> 
         </div>  
         }
       </div> 
@@ -32,16 +32,14 @@
             <mat-tab label="{{'BUTTONS.VARIOUS_MADE'|translate}}"></mat-tab>
           </mat-tab-group>
         </div>
-        
       }
      
-       @if(mob_toggle_filter) {
+      @if(mob_toggle_filter) {
         <div class="col-12">
           <button class="btn btn-outline-danger filter mb-3 w-100 d-block d-lg-none" (click)="filterMenuToggle($event)"> <img src="assets/menu/filter.svg"/> Filter </button>
         </div>
       }
-      
-      
+       
       @if(!mob_toggle_filter) {
       <div class="col-xl-3 col-lg-4 col-md-5 d-lg-block d-none" > <!--  data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"-->  
           <side-filter></side-filter>  
@@ -49,7 +47,10 @@
       } 
 
       <div class="col-xl-9 col-lg-8  col-12"  [ngClass]="{'col-md-12':mob_toggle_filter ,'col-md-7':!mob_toggle_filter }">
-        
+        <div style="border:1px solid #d9d9d9"> 
+          <img src="assets/images/marker-icon-2.png" height="30px" width="30px">
+           <span>  {{'test'}}</span>
+        </div>
         <div class="row" [hidden]="!(filter_result.length==0 && showList)"> 
           @for (item of [].constructor(8); track $index) {
             <div class="col-xl-3 col-lg-4 col-12" [ngClass]="{'col-md-4':mob_toggle_filter ,'col-md-6':!mob_toggle_filter }"> <!-- data-aos="zoom-in"  data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"-->  

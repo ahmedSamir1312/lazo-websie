@@ -41,7 +41,7 @@ export class AppLayoutComponent implements OnInit{
     //    this.mob_toggle=false
     //   //  document.body.style.overflowY = 'auto';
     //   }
-    //   });
+    // });
       this.observer.observe([ Breakpoints.XSmall, Breakpoints.Small , Breakpoints.Medium , Breakpoints.Large ,Breakpoints.XLarge ] ).subscribe((screenSizes: any) => { //['(max-width:800px)']
         if (screenSizes.matches) { 
           if (screenSizes.breakpoints[Breakpoints.XSmall] ) { // mobile and tablet
@@ -50,7 +50,7 @@ export class AppLayoutComponent implements OnInit{
           } 
           else if( screenSizes.breakpoints[Breakpoints.Small]) {
             this.mob_toggle_filter=true
-            this.mob_toggle=false
+            this.mob_toggle=true //here
             // document.body.style.overflowY = 'auto';
           }
           else if( screenSizes.breakpoints[Breakpoints.Medium] ||  screenSizes.breakpoints[Breakpoints.Large]  || screenSizes.breakpoints[Breakpoints.XLarge]  ) {

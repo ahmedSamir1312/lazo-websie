@@ -1,7 +1,12 @@
 @import '../../../../assets/variables.scss';
 
 .title {
-    background-color: $light ;
+    // background-color: $light ;
+   
+    @media (min-width:992px) {  
+      margin-bottom: 10px !important;
+      margin-top: 10px !important;
+    } 
   }
   
   a {
@@ -24,12 +29,17 @@
      
      }
   }
- 
-  .local-search-icon {
-    position: relative;
-    bottom:36px; 
-    left:5px;
+  
+  .form-group {
+    top: 10px;
+    @media (max-width:500px) { top: 5px;} 
+    .local-search-icon {
+      position: absolute;
+      bottom:14px; 
+      left:5px;
+    }
   }
+   
 
   input.result_search {
     text-indent: 20px;    
@@ -42,6 +52,7 @@
   }
   
   .filter.btn-outline-danger {
+     @media (min-width: 768px) { margin-top: 10px;} 
     &:hover {
       background-color: $white;
       border:1px solid $danger;
@@ -69,7 +80,5 @@
     .mat-ripple {
       visibility: visible !important;  
     }
-    
-    
-    
+   
   }

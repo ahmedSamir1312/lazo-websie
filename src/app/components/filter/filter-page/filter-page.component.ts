@@ -97,8 +97,7 @@ export class FilterPageComponent  implements OnInit {
       }
      
     })
-  
-
+   
     /////////////start tabs////////////////
     if(sessionStorage.getItem('tab')) {
       this.matTabGroup=sessionStorage.getItem('tab')?.toString()
@@ -236,7 +235,6 @@ export class FilterPageComponent  implements OnInit {
               if(storedWeb) {
                 
                 let storedForm:any=JSON.parse(storedWeb)  
-              
                 if( storedForm.type) { 
                   this.scroll_form= storedForm
                   if(storedForm.type!='products'){
@@ -385,12 +383,11 @@ export class FilterPageComponent  implements OnInit {
     this.filterType=this.address_result
     this.showList=true;
     //console.log("ffffffff",form)
+   
     this.filter_service.filterTopProductService(form).subscribe((res:any)=>{
     this.showList=false;
       if(res?.status) { 
-
-       // this.toastr.success( res?.message , 'Sucess', { timeOut: 2000,positionClass: 'toast-bottom-right'});
-
+      // this.toastr.success( res?.message , 'Sucess', { timeOut: 2000,positionClass: 'toast-bottom-right'});
         switch(form?.type) {
           case 'products': {
             this.total=res?.data?.products?.total
@@ -422,6 +419,7 @@ export class FilterPageComponent  implements OnInit {
       this.showList=false;
       this.toastr.error(err?.error?.errors[0] , 'Error', { timeOut: 2000,positionClass: 'toast-bottom-right'}); 
     })
+    
   }
   
   onPaginateChange(event:any){

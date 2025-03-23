@@ -7,7 +7,9 @@ import { MatButtonModule } from "@angular/material/button";
 import { MatMenuModule } from "@angular/material/menu";
 import { NavigationEnd, Router, RouterModule } from "@angular/router";
 import { TranslateModule } from "@ngx-translate/core";
+import { BsModalService } from "ngx-bootstrap/modal";
 import { timer } from "rxjs";
+import { TopbarFilterComponent } from "../../components/filter/topbar-filter/topbar-filter.component";
 import { AuthService } from "../../services/auth.service";
 import { CartService } from "../../services/cart.service";
 import { PublicService } from "../../services/public.service";
@@ -33,7 +35,7 @@ export class MobileNavbarComponent implements OnInit {
   showCart:boolean=true;
   showMenu:boolean=false
   lang:any='en';
-  constructor(private auth:AuthService ,private cart:CartService , public service:PublicService,private router:Router) { 
+  constructor(private auth:AuthService ,private cart:CartService , public service:PublicService,private router:Router ,public modalService: BsModalService) { 
     this.auth.currentUser.subscribe((currentUserSubject:any) => {
       this.user = currentUserSubject ; 
     })
@@ -117,5 +119,9 @@ export class MobileNavbarComponent implements OnInit {
   
   setOrderTab() {
     sessionStorage.setItem('status','0')
+  }
+
+  openSearch() {
+    this.modalService.show(TopbarFilterComponent, {class:'modal-lg'});  
   }
 }

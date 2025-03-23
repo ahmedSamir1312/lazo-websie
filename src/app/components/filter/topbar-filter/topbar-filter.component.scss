@@ -224,7 +224,8 @@ a{
     height: 35px;
     z-index: 99;
     position: relative;
-    width: 98%;
+    // width: 98%;
+    @media (max-width: 350px) {top:40px;}  
   }
 
   .mdc-text-field--filled:not(.mdc-text-field--disabled) {
@@ -235,48 +236,57 @@ a{
     // height: 53px;
     bottom: 1px;
     height: 40px;
-}
+  }
 
-.mdc-text-field--no-label .mat-mdc-form-field-infix {
-  padding-top: 8px !important;
-}
+  .mdc-text-field--no-label .mat-mdc-form-field-infix {
+    padding-top: 8px !important;
+  }
 
-// .mat-mdc-form-field {
-//   width: 78% !important;
+  // .mat-mdc-form-field {
+  //   width: 78% !important;
 
-//   @media (max-width:1024px) {   
-//     width: 70% !important;
-//   }
-//   @media (max-width: 992px) {
-//     width: 60% !important;
-//   }
-//   @media (max-width:768px) {   
-//     width: 65% !important;
-//   }
+  //   @media (max-width:1024px) {   
+  //     width: 70% !important;
+  //   }
+  //   @media (max-width: 992px) {
+  //     width: 60% !important;
+  //   }
+  //   @media (max-width:768px) {   
+  //     width: 65% !important;
+  //   }
 
-//   @media (max-width:320px) {   
-//     width: 60% !important;
-//   }
-// }
-
+  //   @media (max-width:320px) {   
+  //     width: 60% !important;
+  //   }
+  // }
  
-// .ng-select {
-//   top: 9%
-// }
-.ng-select.ng-select-single .ng-select-container {
-  height: 38px;
-  border-radius: 8px;
-  background: #fff !important;
-  border: 1px solid #e9eaef !important;
-  color: #000 !important;
-}
- 
-.modal-content {
-  background-color: #fff;
-  position: absolute;
-  border: none;
-  min-height:100px;
-}
+  // .ng-select {
+  //   top: 9%
+  // }
+
+  .ng-select.ng-select-single .ng-select-container {
+    height:40px;
+    border-radius: 8px;
+    background: #fff !important;
+    border: 1px solid #e9eaef !important;
+    color: #000 !important;
+  }
+  
+  .ng-dropdown-panel.ng-select-bottom {
+    @media (max-width:320px) {   
+      min-width: 295px !important;
+    } 
+  }
+
+  .modal-content {
+    background-color: #fff;
+    position: absolute;
+    border: none;
+    min-height:75px;
+      @media (max-width:320px) {   
+        min-height:100px;
+    }
+  }
 }
 
 
@@ -301,11 +311,17 @@ a{
     top: 23px;
     left: 7px;
     z-index: 1006;
+
+    @media (max-width: 350px) {top:65px;} 
   }
 
-   .input_list {
-    width: calc(100% - 150px);
-   }
+  .input_list {
+    width: calc(100% - 165px);
+    @media (max-width:800px) { width: calc(100% - 110px);}
+    @media (max-width:350px) { width: 100% ;}
+
+  }
+
   .filter {
     // position: relative;
     // z-index: 1006;
@@ -315,7 +331,10 @@ a{
     position: absolute;
      right: 0px;
      top: 14px;
-     width: 180px;
+     width: 165px;
+
+    @media (max-width:800px) { width: 130px;} 
+    @media (max-width:350px) { width: 100% ;  top: 6px;} 
     .mat-icon {
       vertical-align: middle;
       height: 25px;

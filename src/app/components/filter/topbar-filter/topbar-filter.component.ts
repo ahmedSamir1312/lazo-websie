@@ -14,6 +14,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { MatInputModule } from '@angular/material/input';
 import { TopService } from '../../../services/top.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 
 @Component({
   selector: 'app-topbar-filter',
@@ -41,7 +42,7 @@ export class TopbarFilterComponent implements OnInit {
   public showResults:boolean=false;
   public results:any= [] //['result one' , 'result two' , 'result three']
 
-  constructor( private public_service:PublicService , private filter_service:FilterService , private top_service:TopService  , private route:ActivatedRoute , private router:Router ,private location: LocationStrategy , private translate:TranslateService) {
+  constructor( private public_service:PublicService , private filter_service:FilterService , private top_service:TopService  ,public modalService: BsModalService, private route:ActivatedRoute , private router:Router ,private location: LocationStrategy , private translate:TranslateService) {
    
     this.route.queryParams.subscribe((params:any) => { 
       if( Object.keys(params).length==0 ) {  // if change filter page close history 
@@ -185,6 +186,8 @@ export class TopbarFilterComponent implements OnInit {
     
   }
 
+  public modalRef?: BsModalRef;
+
   onChangeSearch(value:any){
   // console.log("vvvvvv", this.searchSelect)
     this.setHistory(this.searchText);
@@ -205,6 +208,7 @@ export class TopbarFilterComponent implements OnInit {
       this.searchText=value
       this.top_service.setPublicSearchRefresh(value)
       this.top_service.setLocalSearchRefresh(value)
+      this.modalService.hide()
     }
 
     switch(this.searchSelect) {
