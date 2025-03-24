@@ -450,4 +450,53 @@ export class FilterPageComponent  implements OnInit {
     this.toggle=true
     this.eventEmitterService.emitEvent(true);
   }
+
+  public selected_values:any =[]
+  public send_object:any = {}
+  showSubFilter(event:any) {
+    this.send_object = event
+    this.selected_values = Object.values(event).flat();
+    console.log("allItems",this.selected_values)
+  }
+
+  removeItems(item:any) {
+    // this.selected_values.filter((res:any , index:any)=>{
+    //   if(item==res) {
+    //     this.selected_values.splice(index,1)
+    //   }
+    //   return this.selected_values 
+     
+    // })
+
+    // const updatedData = Object.fromEntries(
+    //    Object.entries( this.send_object).map(([key, values]) => [ key,  Array.isArray(values) ? values.filter(value => value !== item) : values])
+    // );
+
+    const updatedData = Object.fromEntries(
+      Object.entries(this.send_object)
+        .map(([key, values]) => [
+          key,
+          Array.isArray(values) ? values.filter(value => value !== item) : values
+        ])
+    );
+    this.send_object = updatedData
+    this.selected_values = Object.values(this.send_object).flat();
+    this.filter_service.setSideFilterRefresh(this.send_object)
+    console.log("selected_values", this.send_object)
+    sessionStorage.setItem('SubSelectedForm', JSON.stringify(this.send_object))
+    let form:any =JSON.parse(sessionStorage.getItem('web')||'{}')
+    if(Object.keys(form).length!=0) {
+      if(form.type!=null){
+        this.filterProductService(form)
+      }
+      else {
+        this.filterSellers(form)
+      }
+    }
+    
+  }
+
+  ngOnDestroy() { 
+    this.filter_service.setSideFilterRefresh(null)
+   }
 }   

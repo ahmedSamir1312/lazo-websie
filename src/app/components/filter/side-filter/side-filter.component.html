@@ -40,7 +40,7 @@
                     <!-- @for(category of Categories().controls; track category){  -->
                      @for(category of (toggleShowCategory ? Categories().controls.slice(0, 8) : Categories().controls ) ; track category) {  
                         <ng-container formArrayName="categories_ids"> 
-                            <input [id]="'category'+$index" type="checkbox" [formControlName]="$index" > <!-- (change)="changeFilter()"-->
+                            <input [id]="'category'+$index" type="checkbox" [formControlName]="$index" (change)="changeFilter()">
                             <label [for]="'category'+$index" class="fs-6 checkbox col-12">
                                 <span></span>
                                 <span>{{categories[$index]?.name|titlecase}}</span>
@@ -65,7 +65,7 @@
                     <!-- @for(occasion of Occasions().controls; track occasion ){  -->
                    @for(occasion of (toggleShowOccasion ? Occasions().controls.slice(0, 5) : Occasions().controls ) ; track occasion) {  
                         <ng-container formArrayName="occasions_ids"> 
-                            <input [id]="'occasion'+$index" type="checkbox" [formControlName]="$index"  > <!-- (change)="changeFilter()"-->
+                            <input [id]="'occasion'+$index" type="checkbox" [formControlName]="$index" (change)="changeFilter()">
                             <label [for]="'occasion'+$index" class="fs-6 col-12 checkbox">
                                 <span></span>
                                <span> {{occasions[$index].name|titlecase}}</span>
@@ -88,12 +88,12 @@
                     <div class="row">
                         <div class="col-lg-6 col-6">
                             <div class="form-group">
-                                <input type="number" class="form-control" formControlName="price_from" placeholder="{{'PLACEHOLDERS.FROM'|translate}}" >  <!-- (keyup)="changeFilter()"-->
+                                <input type="number" class="form-control" formControlName="price_from" placeholder="{{'PLACEHOLDERS.FROM'|translate}}" (keyup)="changeFilter()">  
                             </div>
                         </div> 
                         <div class="col-lg-6 col-6">
                             <div class="form-group">
-                                <input type="number" class="form-control " formControlName="price_to" placeholder="{{'PLACEHOLDERS.TO'|translate}}"  >  <!-- (keyup)="changeFilter()"-->
+                                <input type="number" class="form-control " formControlName="price_to" placeholder="{{'PLACEHOLDERS.TO'|translate}}" (keyup)="changeFilter()">  
                             </div>
                         </div> 
                     </div>
@@ -107,7 +107,7 @@
                 <div class="checkbox"> 
                     @for(rate of Rates().controls; track rate ){ 
                         <ng-container formArrayName="ratings"> 
-                            <input [id]="'rate'+$index" type="checkbox" [formControlName]="$index" > <!-- (change)="changeFilter()"-->
+                            <input [id]="'rate'+$index" type="checkbox" [formControlName]="$index" (change)="changeFilter()">
                             <label [for]="'rate'+$index" class="col-12 checkbox stars">
                                 <span></span>
                                 @for(star of [].constructor(rates[$index].rate) ; track star) { 

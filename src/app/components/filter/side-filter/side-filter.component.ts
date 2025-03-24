@@ -1,7 +1,7 @@
-import { Component, EventEmitter, OnInit, Output, ViewEncapsulation } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges, ViewEncapsulation } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AccordionModule } from 'ngx-bootstrap/accordion';
-import { map, timer } from 'rxjs';
+import { debounceTime, fromEvent, map, Subject, timer } from 'rxjs';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { AccordionRotateImageDirective } from '../../../directives/accordion-rotate-image';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
@@ -21,10 +21,11 @@ import { EventEmitterService } from '../../../services/event-emitter.service';
   encapsulation: ViewEncapsulation.None
 })
 export class SideFilterComponent implements OnInit {
+  @Output() filterDateEvent = new EventEmitter<any>();
   toggleShowOccasion:boolean=true;
   toggleShowCategory:boolean=true;
   public form:FormGroup;
-
+ 
   public categories:any=[];
   public occasions:any=[];
   public rates:any=[{id:1,value:'1/5',rate:1},{id:2,value:'2/5',rate:2},{id:3,value:'3/5',rate:3},{id:4,value:'4/5',rate:4},{id:5,value:'5/5',rate:5}]
@@ -42,7 +43,7 @@ export class SideFilterComponent implements OnInit {
   public shipment_type:any;
   public tab:any;
   constructor(private eventEmitterService: EventEmitterService ,private public_service:PublicService ,private filter_service:FilterService ,private top_service:TopService ,private formBuilder:FormBuilder , private route:ActivatedRoute ,private router:Router  ,private viewPortScroller:ViewportScroller) {
-  
+     
     this.rate = this.rates.map((control:any) => this.formBuilder.control(false));
      
     this.form = this.formBuilder.group({ 
@@ -147,7 +148,7 @@ export class SideFilterComponent implements OnInit {
         }
       }
     })
-   
+    
     this.route.queryParams.subscribe((params:any) => {  
      
       this.values=Object.values(params)  
@@ -191,7 +192,7 @@ export class SideFilterComponent implements OnInit {
         
           case 'web': { 
             let storedWeb:any = sessionStorage.getItem('web');
-           
+          
             // switch(this.tab) {
             //   case 0 : {
             //     this.shipment_type=null
@@ -206,6 +207,7 @@ export class SideFilterComponent implements OnInit {
             //     break;
             //   }
             // }     
+
             if(storedWeb) {
               let storedForm=JSON.parse(storedWeb)  
               this.shipment_type=storedForm.shipment_type ? storedForm.shipment_type : null
@@ -225,10 +227,12 @@ export class SideFilterComponent implements OnInit {
                 switch( key ) {
                   case 'categories_ids' : {
                     this.rolecategories= value ;
+                    
                     break ;
                   }
                   case 'occasions_ids' : {
                     this.roleoccasions = value ;
+                   
                     break ;
                   }
                   case 'ratings' : { 
@@ -242,6 +246,7 @@ export class SideFilterComponent implements OnInit {
                 }
               }
             }
+         
             break ;
           }
         }
@@ -256,7 +261,7 @@ export class SideFilterComponent implements OnInit {
         
           case 'top_seller' :
           case 'stores' : {
-            this.searchSelection =null
+            this.searchSelection ='stores';
             this.type_field = this.searchInputValue ? 'search_results': Object.values(params)[0] ;
              
             this.form.patchValue({
@@ -299,13 +304,85 @@ export class SideFilterComponent implements OnInit {
  
     });
   
+
+    this.filter_service.getSideFilterRefresh().subscribe((res:any)=>{
+      
+      if(res){
+        Object.entries(res).forEach(([key, value] :any) => {
+          console.log(`Key: ${key}, Value:`, value );
+          // let arr:any =value
+          switch(key) {
+            case 'categories_ids' :{
+              this.form.controls['categories_ids'].reset();
+              this.rolecategories= value.map((res:any)=>{return res.id})
+              break ;
+            }
+            case 'occasions_ids' :{
+              this.form.controls['occasions_ids'].reset();
+              this.roleoccasions= value.map((res:any)=>{return res.id})
+              break ;
+            }
+            case 'ratings' :{
+              this.form.controls['ratings'].reset();
+              this.rolerates= value.map((res:any)=>{return res.value})
+              break ;
+            }
+           
+          }
+          if(sessionStorage.getItem('web')) {
+            let new_web_form = JSON.parse(sessionStorage.getItem('web') || '{}')
+            if(Object.keys(new_web_form).length!=0) {
+              for (const [key, value] of Object.entries(new_web_form)) {
+                switch( key ) {
+                  case 'categories_ids' : {
+                    new_web_form['categories_ids'] = this.rolecategories  ;
+                    break ;
+                  }
+                  case 'occasions_ids' : {
+                    new_web_form['occasions_ids'] = this.roleoccasions  ;
+                    break ;
+                  }
+                  case 'ratings' : { 
+                    console.log(" this.rolerates", this.rolerates)
+                    new_web_form['ratings'] = this.rolerates  ;
+                   
+                    break ;
+                  }
+                  
+                }
+              }
+            }
+            sessionStorage.setItem('web',JSON.stringify(new_web_form))
+            console.log("new_web_form",new_web_form)
+          }
+        });
+        this.patchValues(); 
+      }
+      
+    })
+ 
   } 
   
   ngOnInit(): void {
-    // this.form.valueChanges.subscribe((value) => {
-    //   this.changeFilter()
-    // });
+ 
+    this.changeSubject.pipe(debounceTime(2000)).subscribe(value => {
+      this.applyForm() 
+   
+    })
   }
+
+  ngAfterViewInit() {
+
+    // this.form.valueChanges.subscribe((value) => {
+    //   this.getFormDate()
+    // })
+    let SubSelectedForm:any =JSON.parse(sessionStorage.getItem('SubSelectedForm')|| '{}');
+    if(SubSelectedForm.length!=0) {
+      console.log("SubSelectedForm",SubSelectedForm)
+      this.filterDateEvent.emit(SubSelectedForm)
+    }
+  }
+  
  
   Categories():FormArray {
     return this.form.get('categories_ids') as FormArray;
@@ -366,29 +443,26 @@ export class SideFilterComponent implements OnInit {
         this.Rates().at(i).patchValue(true)
       }
     })
-  
+   
   }
-  
-  changeFilter() {
-    // this.eventEmitterService.emitEvent(true) 
-    timer(2000).subscribe((res:any)=>{
-      this.applyForm();
-      // console.clear()
-      // console.log("DDD","ddd")
-    })
-  }
-
-  sendForm :any= {}
-  applyForm() {
+  private changeSubject = new Subject<boolean>();
+  subSelectedForm:any=[]
+   
     
+  sendForm :any= {}
+  selectedCategoriesId:any = []//this.rolecategories 
+  selectedOccasionsId:any = []//this.roleoccasions 
+  selectedRatingsId:any = []// this.rolerates
+  applyForm() {
+    console.log()
     this.filter_service.setRefreshTitle({title:'filter_result', value:this.searchInputValue})
-    const selectedCategories= this.form.value.categories_ids.map((checked:any, i:any) => checked ? this.categories[i].id : null).filter((value:any) => value !== null);
-    const selectedOccasions= this.form.value.occasions_ids.map((checked:any, i:any) => checked ? this.occasions[i].id : null).filter((value:any) => value !== null);
-    const selectedRatings= this.form.value.ratings.map((checked:any, i:any) => checked ? this.rates[i].id: null).filter((value:any) => value !== null);
+    this.selectedCategoriesId= this.form.value.categories_ids.map((checked:any, i:any) => checked ? this.categories[i].id : null).filter((value:any) => value !== null);
+    this.selectedOccasionsId= this.form.value.occasions_ids.map((checked:any, i:any) => checked ? this.occasions[i].id : null).filter((value:any) => value !== null);
+    this.selectedRatingsId= this.form.value.ratings.map((checked:any, i:any) => checked ? this.rates[i].id: null).filter((value:any) => value !== null);
     this.sendForm = {
-      categories_ids:selectedCategories, // don't change sendForm arrange we will send categories_ids first if it exists
-      occasions_ids:selectedOccasions,
-      ratings:selectedRatings,
+      categories_ids: this.selectedCategoriesId, // don't change sendForm arrange we will send categories_ids first if it exists
+      occasions_ids: this.selectedOccasionsId,
+      ratings: this.selectedRatingsId,
       is_promoted:this.form.value.is_promoted ,
       price_from : this.form.value.price_from ,
       price_to : this.form.value.price_to ,
@@ -397,7 +471,7 @@ export class SideFilterComponent implements OnInit {
       search_by_name:this.searchInputValue?this.searchInputValue:null,
       shipment_type:this.shipment_type || null
     }
-    
+ 
     for (const [key, value] of Object.entries(this.sendForm)) {
       if(value==null && !Array.isArray(value)) {
        delete this.sendForm[key]
@@ -458,20 +532,21 @@ export class SideFilterComponent implements OnInit {
       };
 
       case 'filter_result' :{
-         if(this.sendForm.is_promoted) { //store so no type
-          this.searchSelection =null;
-         }
-         if(!this.sendForm.is_promoted) { // type
+        //  if(this.sendForm.is_promoted) { //store so no type
+        //   this.searchSelection =null;
+        //  }
+        //  if(!this.sendForm.is_promoted) { // type
       
           this.type_field=='filter_result' 
         //  if(this.sendForm?.search_by_name) { // search type
-            this.sendForm.type=this.searchSelection  
+           this.sendForm.type=this.searchSelection  
+           
         //  }
        //   else { // occasion type
          //    this.sendForm.type=this.tabValue  
         //  }
         
-        }
+        // }
         break ;
       };
     }
@@ -482,8 +557,10 @@ export class SideFilterComponent implements OnInit {
       this.top_service.setPublicSearchRefresh(null)
     }
     else {
+      timer(2000).subscribe((res:any)=>{
        this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() } }) 
       // this.top_service.setPublicSearchRefresh(null)
+      })
     }
     // this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() } })   
     sessionStorage.setItem('web',JSON.stringify(this.sendForm))
@@ -505,13 +582,12 @@ export class SideFilterComponent implements OnInit {
     this.form.patchValue({
       is_promoted:null
     })
-    
+    this.filterDateEvent.emit([])
+    sessionStorage.removeItem('SubSelectedForm')
     let storedWeb:any = sessionStorage.getItem('web');
     if(storedWeb) {
-      
       let storedForm=JSON.parse(storedWeb)  
-
-      // , 'search':this.searchInputValue   
+     // , 'search':this.searchInputValue   
       if(storedForm?.type) { 
         if(this.searchInputValue) {
           this.router.navigate(['/filter'], {queryParams: { type : storedForm?.type , 'search':this.searchInputValue} }) 
@@ -531,8 +607,9 @@ export class SideFilterComponent implements OnInit {
         }
         
         sessionStorage.removeItem('web');
-       }
+      }
     }
+   
    // this.viewPortScroller.scrollToPosition([0, 0]);
     window.scrollTo({
       top:  0,
@@ -549,5 +626,28 @@ export class SideFilterComponent implements OnInit {
   //   event.stopImmediatePropagation();
   //   console.log('Click event stopped');
   // }
-  
+  changeFilter() {
+    console.log("entered")
+    this.changeSubject.next(true); 
+    this.getFormDate()
+    
+     
+    // timer(2000).subscribe((res:any)=>{
+    //   console.log("ROLE", this.rolecategories , this.roleoccasions ,this.rolerates)
+    //   console.log("Selected", this.selectedCategoriesId , this.selectedOccasionsId ,this.selectedRatingsId)
+    // })
+ 
+  }
+
+  getFormDate(){   
+    const selectedCategoriesObj= this.form.value.categories_ids.map((checked:any, i:any) => checked ? this.categories[i] : null).filter((value:any) => value !== null);
+    const selectedOccasionsObj= this.form.value.occasions_ids.map((checked:any, i:any) => checked ? this.occasions[i] : null).filter((value:any) => value !== null);
+    const selectedRatingsObj= this.form.value.ratings.map((checked:any, i:any) => checked ? this.rates[i] : null).filter((value:any) => value !== null); 
+    this.filterDateEvent.emit({categories_ids:selectedCategoriesObj,occasions_ids:selectedOccasionsObj,ratings:selectedRatingsObj})
+    sessionStorage.setItem('SubSelectedForm',JSON.stringify({categories_ids:selectedCategoriesObj,occasions_ids:selectedOccasionsObj,ratings:selectedRatingsObj})||'{}')
+  }
+  ngOnDestroy() { 
+    sessionStorage.removeItem('web')
+    sessionStorage.removeItem('SubSelectedForm')
+  }
 } 
