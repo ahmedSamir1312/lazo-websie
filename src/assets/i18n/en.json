@@ -91,7 +91,7 @@
       "ADD":"Add",
       "DELETE":"Delete",
       "APPLY":"Apply",
-      "RESET":"Reset",
+      "RESET":"Reset Filter",
       "FILTER":"Filter",
       "PRICE":"Price",
       "PROMOTION":"Promotion",

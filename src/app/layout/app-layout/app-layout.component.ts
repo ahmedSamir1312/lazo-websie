@@ -66,7 +66,7 @@ export class AppLayoutComponent implements OnInit{
     this.eventEmitterService.setEmitterCallback((value: boolean) => {
       this.filterHide = value;
     
-      console.log("filterHide",this.filterHide ,value)
+      // console.log("filterHide",this.filterHide ,value)
     
     if(this.filterHide) {
       document.body.style.overflowY = 'hidden';

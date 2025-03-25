@@ -8,7 +8,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { map } from 'rxjs';
 import { PublicService } from '../../../services/public.service';
 import { FilterService } from '../../../services/filter.service';
-import { LocalSearchPipe } from '../../../pipes/local-search.pipe';
+// import { LocalSearchPipe } from '../../../pipes/local-search.pipe';
 import { FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { MatInputModule } from '@angular/material/input';
@@ -19,7 +19,7 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 @Component({
   selector: 'app-topbar-filter',
   standalone: true,
-  imports: [ CommonModule ,FormsModule, TranslateModule, HttpClientModule ,RouterModule,CollapseModule , MatMenuModule , MatIconModule ,NgSelectModule, MatInputModule, LocalSearchPipe],
+  imports: [ CommonModule ,FormsModule, TranslateModule, HttpClientModule ,RouterModule,CollapseModule , MatMenuModule , MatIconModule ,NgSelectModule, MatInputModule ], //, LocalSearchPipe
   templateUrl: './topbar-filter.component.html',
   styleUrl: './topbar-filter.component.scss',
   

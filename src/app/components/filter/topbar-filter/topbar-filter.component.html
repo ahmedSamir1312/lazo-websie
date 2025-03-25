@@ -98,16 +98,17 @@
           <mat-form-field class="example-form-field"> 
             <input matInput type="text" aria-label="Search" autocomplete="off"  name="searchText" placeholder="{{'PLACEHOLDERS.SEARCH_BY'|translate}} {{searchSelect|translate}}"  
             [(ngModel)]="searchText"
+           
             (keyup.enter)="onChangeSearch(searchText)" 
             (keyup)="searchText==' ' ? onChangeSearch(searchText) :' '" 
             (keyup)="getHistory(searchText)"
-            (focus)="getHistory(searchText) "
+            (focus)="getHistory(searchText);showHistoryList=true "
             (blur)="(searchText==' ' || showHistoryList==false) ? showResults=false : showResults=true"> 
           </mat-form-field>  
           
-          <ul class="results_list" [ngStyle]="{'display': (showResults== true) ? 'block' : 'none'}"> <!--[ngStyle]="{'display': (showResults== true) ? 'block' : 'none'}"-->
+          <ul class="results_list"  [hidden]="!showHistoryList" > <!--[ngStyle]="{'display': (showResults== true) ? 'block' : 'none'}"-->
             <li> <span> {{'Your recent searches'|titlecase}}</span> <a class="text-danger" (click)="clearHistory()" class="text-danger float-end"> Clear all </a> </li>
-            @for(result of results|search:searchText ;track result) {
+            @for(result of results  ;track result) { <!--|search:searchText-->
               <li (click)=" showResults=false; showHistoryList=false; searchText=result ; onChangeSearch(searchText) " 
                   [ngStyle]="{'pointer-events': result== 'no result found' ? 'none' : 'auto' , 'color': result== 'no result found' ? '#8088A4' : '#000' }"> 
                 <a> {{result |titlecase}} </a> 

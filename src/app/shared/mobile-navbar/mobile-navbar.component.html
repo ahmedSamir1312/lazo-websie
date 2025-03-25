@@ -1,13 +1,26 @@
 <section class="mobile-nav" [ngStyle]="{'height': showMenu==true ? '100vh' : 'auto' ,'overflowY': showMenu==true ? 'scroll' : 'hidden' }">
     <div class="top-nav"  >
 
-        <div (click)="goHome(); accountTogggle=true ;pofileToggle=true ; bellsToggle=true ; cartToggle=true"> 
-          <img src="assets/shared/logo.svg" alt="logo" height="35px"> 
+        <div  class="d-flex w-100 text-dark"> <!-- accountTogggle=true ;pofileToggle=true ; bellsToggle=true ; cartToggle=true"-->
+          <img src="assets/shared/logo.svg" alt="logo" height="35px" (click)="goHome()"> 
+
+         <a  (click)="openSearch()"
+         style="width: calc(100% - 100px);
+         text-align: end;
+         margin-right: 10px;
+         align-self: center;">
+          
+            <img class="ms-2 me-1 icon" src="assets/icons/public_search.svg" alt="search" height="20px"  width="20px">  
+        
+     </a>
+           
         </div>
       
         <input id="menu-toggle" type="checkbox" (change)="toggleNavbar($event)"/>
       
         <label class='menu-button-container' for="menu-toggle">
+          
+
           <div class='menu-button'></div>
         </label>
       
@@ -23,11 +36,11 @@
                 </li>
             }
        
-            <li (click)="openSearch()"> 
+            <!-- <li (click)="openSearch()"> 
                 <a>  
                     <img class="ms-2 me-1 icon" src="assets/icons/public_search.svg" alt="search" height="18px"  width="18px"> Search
                 </a>
-            </li>
+            </li> -->
 
             <li (click)="cartMenuToggle(cartToggle)"> 
                 <a>  

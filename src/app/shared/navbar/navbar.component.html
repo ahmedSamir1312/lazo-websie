@@ -17,10 +17,11 @@
             <li class="nav-item navbar-brand" (click)="goHome(); accountTogggle=true ;pofileToggle=true ; bellsToggle=true ; cartToggle=true">  
                 <img src="assets/shared/logo.svg" alt="logo"  height="42px"> 
             </li>
-
             <li class="nav-item d-flex">
+             
                 <button class="navbar-toggler my-auto"  (click)="toggleNavbar()" type="button" data-toggle="collapse" data-target=".nav-content" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon" style="filter: brightness(0) saturate(100%) invert(28%) sepia(32%) saturate(7136%) hue-rotate(338deg) brightness(85%) contrast(109%);"></span></button>
             </li>
+ 
         </ul>
 
         <div class="justify-content-end navbar-collapse collapse nav-content order-3 order-md-3" [ngClass]="{'show':navbarOpen}">
@@ -69,7 +70,7 @@
                          {{'BUTTONS.ACCOUNT'|translate}} 
                          <img src="assets/menu/down_arrow.svg"> 
                         </button>  
-                        <mat-menu #accountMenu="matMenu"  >
+                        <mat-menu #accountMenu="matMenu">
                         <button class="btn btn-danger p-3" mat-menu-item>   
                                 <ul class="list-unstyled account_list"> 
                                     <li [routerLink]="['/profile']">  
@@ -98,7 +99,7 @@
                                     </li>   
                                     
                                     <li> 
-                                       <a class="text-secondary"> version 1.66</a>
+                                       <a class="text-secondary"> version 1.67</a>
                                     </li>
                                 </ul> 
                             </button>

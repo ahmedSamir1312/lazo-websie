@@ -57,6 +57,7 @@ export class FilterPageComponent  implements OnInit {
   public shipment_type:any;
   toggle:boolean=false;
   mob_toggle_filter:boolean=false ;
+  hide_clear_btn:boolean = false 
   constructor(private observer: BreakpointObserver , private eventEmitterService: EventEmitterService ,private filter_service:FilterService  ,private top_service:TopService , private router:Router ,private route:ActivatedRoute , private toastr: ToastrService ,private viewPortScroller:ViewportScroller){ //, private toastr: ToastrService
     this.observer.observe([ Breakpoints.XSmall, Breakpoints.Small , Breakpoints.Medium  , Breakpoints.Medium , Breakpoints.Large ,Breakpoints.XLarge ] ).subscribe((screenSizes: any) => { // ['(max-width:800px)']
       if (screenSizes.matches) {
@@ -99,28 +100,28 @@ export class FilterPageComponent  implements OnInit {
     })
    
     /////////////start tabs////////////////
-    if(sessionStorage.getItem('tab')) {
-      this.matTabGroup=sessionStorage.getItem('tab')?.toString()
-      switch(this.matTabGroup){
-        case '0' : {
-          this.shipment_type=null ;
-          break ;
-        }
-        case '1' : {
-          this.shipment_type='ready_made_gifts' ;
-          break ;
-        }
-        case '2' : {
-          this.shipment_type='various_gifts' ;
-          break ;
-        }
-      }
-    }
-    else {
-      this.matTabGroup=0
-      sessionStorage.setItem('tab','0')
-      this.shipment_type=null
-    }
+    // if(sessionStorage.getItem('tab')) {
+    //   this.matTabGroup=sessionStorage.getItem('tab')?.toString()
+    //   switch(this.matTabGroup){
+    //     case '0' : {
+    //       this.shipment_type=null ;
+    //       break ;
+    //     }
+    //     case '1' : {
+    //       this.shipment_type='ready_made_gifts' ;
+    //       break ;
+    //     }
+    //     case '2' : {
+    //       this.shipment_type='various_gifts' ;
+    //       break ;
+    //     }
+    //   }
+    // }
+    // else {
+    //   this.matTabGroup=0
+    //   sessionStorage.setItem('tab','0')
+    //   this.shipment_type=null
+    // }
     /////////////end tabs/////////////////
 
     // this.filter_service.getTabRefresh().subscribe((res:any)=>{  // from main filter change tab in occasion case
@@ -306,43 +307,43 @@ export class FilterPageComponent  implements OnInit {
     Aos.init();  
   } 
   ///////////// tabs////////////////
-  changeTabs(event:any) {
-    this.statusLabel =(event.tab.textLabel).toLowerCase() 
-    this.statusIndex =event.index
-    let shipment_type = null
+//   changeTabs(event:any) {
+//     this.statusLabel =(event.tab.textLabel).toLowerCase() 
+//     this.statusIndex =event.index
+//     let shipment_type = null
  
-    let product_filter_form:any = {type:'products',  occasions_ids:( this.occaion_value ? this.occaion_value :null), categories_ids: (this.category_value ?  this.category_value : null),from_web:1  ,search_by_name: (this.searchInputValue? this.searchInputValue:null)}
-    sessionStorage.setItem('tab',this.statusIndex)
-    switch(this.statusIndex){
-      case 0 : {
-        shipment_type=null
-        product_filter_form.shipment_type=shipment_type ;
-        break ;
-      }
-      case 1 : {
-        shipment_type='ready_made_gifts'
-        product_filter_form.shipment_type=shipment_type  ;
-        break ;
-      }
-      case 2 : {
-        shipment_type='various_gifts'
-        product_filter_form.shipment_type=shipment_type  ;
-        break ;
-      }
-    }
-    let web_form:any= JSON.parse(sessionStorage.getItem('web')||'{}')
-    if(Object.keys(web_form).length!=0) {
-      if(web_form.type=="products") {
-        web_form.shipment_type == shipment_type 
-        let updated_web_form =JSON.stringify(web_form)
-        sessionStorage.setItem('web',updated_web_form )
-      }
+//     let product_filter_form:any = {type:'products',  occasions_ids:( this.occaion_value ? this.occaion_value :null), categories_ids: (this.category_value ?  this.category_value : null),from_web:1  ,search_by_name: (this.searchInputValue? this.searchInputValue:null)}
+//     sessionStorage.setItem('tab',this.statusIndex)
+//     switch(this.statusIndex){
+//       case 0 : {
+//         shipment_type=null
+//         product_filter_form.shipment_type=shipment_type ;
+//         break ;
+//       }
+//       case 1 : {
+//         shipment_type='ready_made_gifts'
+//         product_filter_form.shipment_type=shipment_type  ;
+//         break ;
+//       }
+//       case 2 : {
+//         shipment_type='various_gifts'
+//         product_filter_form.shipment_type=shipment_type  ;
+//         break ;
+//       }
+//     }
+//     let web_form:any= JSON.parse(sessionStorage.getItem('web')||'{}')
+//     if(Object.keys(web_form).length!=0) {
+//       if(web_form.type=="products") {
+//         web_form.shipment_type == shipment_type 
+//         let updated_web_form =JSON.stringify(web_form)
+//         sessionStorage.setItem('web',updated_web_form )
+//       }
       
-    }
-    this.top_service.setTabRefresh(shipment_type)
-    //console.log("product_filter_form",product_filter_form)
-    this.filterProductService(product_filter_form)
- }
+//     }
+//     this.top_service.setTabRefresh(shipment_type)
+//     //console.log("product_filter_form",product_filter_form)
+//     this.filterProductService(product_filter_form)
+//  }
 
   filterSellers(form:any) {
     this.managePagination =false ;
@@ -382,8 +383,9 @@ export class FilterPageComponent  implements OnInit {
     this.managePagination =false ;
     this.filterType=this.address_result
     this.showList=true;
-    //console.log("ffffffff",form)
-   
+    if(form.shipment_type == 'all') {
+     delete form['shipment_type'] 
+    }  
     this.filter_service.filterTopProductService(form).subscribe((res:any)=>{
     this.showList=false;
       if(res?.status) { 
@@ -456,34 +458,34 @@ export class FilterPageComponent  implements OnInit {
   showSubFilter(event:any) {
     this.send_object = event
     this.selected_values = Object.values(event).flat();
-    console.log("allItems",this.selected_values)
+    
+    if( this.selected_values.length!=0&& this.selected_values[0]!='all') {
+      this.hide_clear_btn = true 
+    }else  {
+      this.resetForm()
+    }
+   
   }
 
   removeItems(item:any) {
-    // this.selected_values.filter((res:any , index:any)=>{
-    //   if(item==res) {
-    //     this.selected_values.splice(index,1)
-    //   }
-    //   return this.selected_values 
-     
-    // })
-
-    // const updatedData = Object.fromEntries(
-    //    Object.entries( this.send_object).map(([key, values]) => [ key,  Array.isArray(values) ? values.filter(value => value !== item) : values])
-    // );
-
-    const updatedData = Object.fromEntries(
-      Object.entries(this.send_object)
-        .map(([key, values]) => [
+  
+    const updatedData = Object.fromEntries(Object.entries(this.send_object).map(([key, values]) => [
           key,
           Array.isArray(values) ? values.filter(value => value !== item) : values
         ])
+        // .filter(([_, values]) => !(Array.isArray(values) && values.length === 0))
     );
     this.send_object = updatedData
     this.selected_values = Object.values(this.send_object).flat();
-    this.filter_service.setSideFilterRefresh(this.send_object)
-    console.log("selected_values", this.send_object)
+    
+    if(this.selected_values.length==0 || this.selected_values[0]=='all') {
+      this.hide_clear_btn = false 
+    }
+   
+   this.filter_service.setSideFilterRefresh(this.send_object)
+  
     sessionStorage.setItem('SubSelectedForm', JSON.stringify(this.send_object))
+   // console.log("selected_values", this.send_object)
     let form:any =JSON.parse(sessionStorage.getItem('web')||'{}')
     if(Object.keys(form).length!=0) {
       if(form.type!=null){
@@ -496,7 +498,21 @@ export class FilterPageComponent  implements OnInit {
     
   }
 
+  resetForm() {
+  //  this.router.navigate(['/filter'], {queryParams: { type:'products'} }) 
+    sessionStorage.removeItem('web')
+    sessionStorage.removeItem('SubSelectedForm')
+    this.hide_clear_btn = false 
+    // this.selected_values =[]
+     
+   // this.filter_service.setSideFilterRefresh('reset')
+  }
   ngOnDestroy() { 
     this.filter_service.setSideFilterRefresh(null)
-   }
+    sessionStorage.removeItem('web')
+    sessionStorage.removeItem('SubSelectedForm')
+    this.top_service.setPublicSearchRefresh('') 
+  }
+
+   
 }   
