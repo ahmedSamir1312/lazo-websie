@@ -1,4 +1,4 @@
-import { Component, ElementRef,  NgZone,  OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef,  OnInit, ViewChild } from '@angular/core';
 import { CommonModule, LocationStrategy } from '@angular/common';
 import { ActivatedRoute, NavigationEnd, Router, RouterModule } from '@angular/router';
 import { HttpClientModule } from '@angular/common/http';
@@ -187,10 +187,10 @@ export class TopbarFilterComponent implements OnInit {
   }
 
   public modalRef?: BsModalRef;
-
+ 
   onChangeSearch(value:any){
   // console.log("vvvvvv", this.searchSelect)
-    this.setHistory(this.searchText);
+   this.setHistory(this.searchText);
  
     this.searchArr = this.results.filter((val:any) => {
       val.toLowerCase().includes(value)

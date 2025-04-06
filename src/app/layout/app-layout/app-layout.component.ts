@@ -1,4 +1,4 @@
-import { Component , OnInit } from '@angular/core';
+import { Component , EventEmitter, OnInit, Output } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { NavbarComponent } from '../../shared/navbar/navbar.component';
 import { CommonModule } from '@angular/common';
@@ -11,6 +11,7 @@ import { NotificationComponent } from '../../components/account/notification/not
 
 import { MobileSideFilterComponent } from '../../shared/mobile-side-filter/mobile-side-filter.component';
 import { EventEmitterService } from '../../services/event-emitter.service';
+import { FilterService } from '../../services/filter.service';
 // import { TopbarFilterComponent } from '../../components/filter/topbar-filter/topbar-filter.component';
  
 @Component({
@@ -28,7 +29,7 @@ export class AppLayoutComponent implements OnInit{
   filterHide:boolean=false;
   mob_toggle:boolean=false;
   mob_toggle_filter:boolean=false;
-  constructor(private observer: BreakpointObserver ,public eventEmitterService: EventEmitterService ) {
+  constructor(private observer: BreakpointObserver ,public eventEmitterService: EventEmitterService ,private filter_service:FilterService) {
     window.scrollTo({
       top:  0,
       behavior: 'smooth',
@@ -60,22 +61,37 @@ export class AppLayoutComponent implements OnInit{
           }
         }
     });
+
+    this.filter_service.getRefreshSideFilter().subscribe((value:any)=>{
+      // console.log("SSSSSSSS",typeof(value))
+      if(typeof(value)=='boolean') {  
+        this.filterHide = value;
+        if(this.filterHide) {
+          document.body.style.overflowY = 'hidden';
+          this.filterHide=true;
+        }
+        else {
+          document.body.style.overflowY = 'auto';
+          this.filterHide=false;
+        }
+      }
+    })
   }
 
   ngOnInit(): void {
-    this.eventEmitterService.setEmitterCallback((value: boolean) => {
-      this.filterHide = value;
+    // this.eventEmitterService.setEmitterCallback((value: boolean) => {
+    //   this.filterHide = value;
     
-      // console.log("filterHide",this.filterHide ,value)
+    //   // console.log("filterHide",this.filterHide ,value)
     
-    if(this.filterHide) {
-      document.body.style.overflowY = 'hidden';
-      this.filterHide=true;
-    }else {
-      document.body.style.overflowY = 'auto';
-      this.filterHide=false;
-    }
-    });
+    // if(this.filterHide) {
+    //   document.body.style.overflowY = 'hidden';
+    //   this.filterHide=true;
+    // }else {
+    //   document.body.style.overflowY = 'auto';
+    //   this.filterHide=false;
+    // }
+    // });
   }
  
   cartMenuToggle(event:any){
@@ -118,8 +134,10 @@ export class AppLayoutComponent implements OnInit{
       // console.log('Click inside side-filter, nothing happens');
       return;   
     }
-    this.eventEmitterService.emitEvent(false)
-    
+    this.filter_service.setRefreshSideFilter(false)
+    // this.eventEmitterService.emitEvent(false)
+     
   }
+    
 }
 

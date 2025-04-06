@@ -180,7 +180,10 @@ export class NavbarComponent implements OnInit {
     sessionStorage.setItem('status','0')
   }
 
+  @Output() filterDateEvent = new EventEmitter<any>();
   openSearch() {
+    this.filterDateEvent.emit([])
+    sessionStorage.removeItem('SubSelectedForm')
     this.modalService.show(TopbarFilterComponent, {class:'modal-lg'}); // modal-dialog-centered
   }
 }

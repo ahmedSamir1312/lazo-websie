@@ -94,15 +94,16 @@ export class MobileCategortyOccasionComponent implements OnInit {
     })
   }
   
-  filterCategoryHomePage(category_name:any , category_id:any){
+  filterCategoryHomePage(category :any  ){
     this.top_service.setPublicSearchRefresh(null);
-    this.filter_service.setRefreshTitle({title:'category',value:category_name })
+    this.filter_service.setRefreshTitle({title:'category',value:category?.name_en })
     // if(this.searchText) {
     //   this.router.navigate(['/filter'], {queryParams: { 'category': category_id,search:this.searchText} });  
     // }
     // else {
-      this.router.navigate(['/filter'], {queryParams: { 'category': category_id}});  
      
+      this.router.navigate(['/filter'], {queryParams: { 'category': category?.id}}); 
+      sessionStorage.setItem('SubSelectedForm',JSON.stringify({ categories_ids:[category] })||'{}')
    // }
   }
 
@@ -113,13 +114,18 @@ export class MobileCategortyOccasionComponent implements OnInit {
     })
   }
 
-  filterOccaionHomePage(occasion_name:any , occasion_id:any){
+  filterOccaionHomePage(occasion :any  ){
     this.top_service.setPublicSearchRefresh(null);
-    this.filter_service.setRefreshTitle({title:'occasion',value:occasion_name })
+    this.filter_service.setRefreshTitle({title:'occasion',value:occasion?.name_en })
     // if(this.searchText) {
     //   this.router.navigate(['/filter'], {queryParams: { 'occasion': occasion_id ,search:this.searchText} });  
     // }else {
-      this.router.navigate(['/filter'], {queryParams: { 'occasion': occasion_id } });   
+      
+      this.router.navigate(['/filter'], {queryParams: { 'occasion': occasion?.id } }) 
+      sessionStorage.setItem('SubSelectedForm',JSON.stringify({ occasions_ids:[occasion] })||'{}')
+        // this.filter_service.setRefreshSideFilter({categories_ids:[],occasions_ids:[occasion],ratings:[] })
+       
+      
     //}
   }
  

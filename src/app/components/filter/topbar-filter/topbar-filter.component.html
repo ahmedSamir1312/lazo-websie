@@ -96,9 +96,8 @@
         <div (mouseleave)="showHistoryList=false" (mouseenter)="showHistoryList=true && results.length!=0">  
   
           <mat-form-field class="example-form-field"> 
-            <input matInput type="text" aria-label="Search" autocomplete="off"  name="searchText" placeholder="{{'PLACEHOLDERS.SEARCH_BY'|translate}} {{searchSelect|translate}}"  
+            <input matInput type="search" aria-label="Search" autocomplete="off"  name="searchText" placeholder="{{'PLACEHOLDERS.SEARCH_BY'|translate}} {{searchSelect|translate}}"  
             [(ngModel)]="searchText"
-           
             (keyup.enter)="onChangeSearch(searchText)" 
             (keyup)="searchText==' ' ? onChangeSearch(searchText) :' '" 
             (keyup)="getHistory(searchText)"

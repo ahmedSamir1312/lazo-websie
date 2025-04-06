@@ -12,9 +12,10 @@ export class FilterService {
   public getRefreshTitle(): Observable<any> { return this.titleRefresh.asObservable()}  //recieve
   public setRefreshTitle(value: any):void { this.titleRefresh.next(value)} //send
 
-  // private filterResultRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
-  // public getRefreshResult(): Observable<any> { return this.filterResultRefresh.asObservable()}  //recieve
-  // public setRefreshResult(value: any):void { this.filterResultRefresh.next(value)} //send
+  //close side filter and send data to parent
+  private sideFilterResultRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
+  public getRefreshSideFilter(): Observable<any> { return this.sideFilterResultRefresh.asObservable()}  //recieve
+  public setRefreshSideFilter(value: any):void { this.sideFilterResultRefresh.next(value)} //send
  
   private sideFilterRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
   public getSideFilterRefresh(): Observable<any> { return this.sideFilterRefresh.asObservable()}  //recieve
@@ -24,12 +25,9 @@ export class FilterService {
   public getTabRefresh(): Observable<any> { return this.tabRefresh.asObservable()}  //recieve
   public setTabRefresh(value: any):void { this.tabRefresh.next(value)} //send
 
-  
   constructor(private http:HttpClient) {}
 
-
   filterTopSeller(form:any){
-   
     const formData:any = new FormData()
     for (const [key, value] of Object.entries(form)) {
       if(value!=null&& !Array.isArray(value)) {

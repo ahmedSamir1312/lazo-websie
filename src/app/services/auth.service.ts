@@ -26,12 +26,12 @@ export class AuthService {
       }
     }
     return this.http.post(`${environment.endpoint}/client/login`,formData).pipe(map((user: any) => {
-      if ((user && user.data?.access_token )) {
-          localStorage.setItem(`${environment.currentUserKey}`, JSON.stringify(user.data));
-          this.currentUserSubject.next(user.data);
-        }  
-        return user;
-      }));
+    if ((user && user.data?.access_token )) {
+        localStorage.setItem(`${environment.currentUserKey}`, JSON.stringify(user.data));
+        this.currentUserSubject.next(user.data);
+      }  
+      return user;
+    }));
   }
 
   signup(form:any){
@@ -49,16 +49,14 @@ export class AuthService {
         return user;
       }));
   }
- 
-
+  
   sendOtp(form:any){
     const formData:any = new FormData() 
     formData.append('email_or_phone',form.phone)   
     formData.append('account_type',form.account_type)   
     return this.http.post(`${environment.endpoint}/code/send`,formData)
   }
-
-
+ 
   confirmOtp(form:any){
     const formData:any = new FormData() 
     formData.append('email_or_phone',form.phone)  
@@ -71,7 +69,7 @@ export class AuthService {
     localStorage.removeItem(`${environment.currentUserKey}`);
     this.currentUserSubject.next(null);
     // this.router.navigate(['/'])
-}
+  }
 
 }
  

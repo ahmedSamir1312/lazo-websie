@@ -1,17 +1,16 @@
-import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges, ViewEncapsulation } from '@angular/core';
+import { Component, EventEmitter , OnInit, Output, ViewEncapsulation } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AccordionModule } from 'ngx-bootstrap/accordion';
-import { debounceTime, fromEvent, map, Subject, timer } from 'rxjs';
+import { debounceTime, map, Subject, timer } from 'rxjs';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { AccordionRotateImageDirective } from '../../../directives/accordion-rotate-image';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { CommonModule, ViewportScroller } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { PublicService } from '../../../services/public.service';
 import { FilterService } from '../../../services/filter.service';
 import { TopService } from '../../../services/top.service';
 import { TranslateModule } from '@ngx-translate/core';
-import { EventEmitterService } from '../../../services/event-emitter.service';
-
+ 
 @Component({
   selector: 'side-filter',
   standalone: true,
@@ -22,6 +21,7 @@ import { EventEmitterService } from '../../../services/event-emitter.service';
 })
 export class SideFilterComponent implements OnInit {
   @Output() filterDateEvent = new EventEmitter<any>();
+  
   toggleShowOccasion:boolean=true;
   toggleShowCategory:boolean=true;
   public form:FormGroup;
@@ -251,7 +251,7 @@ export class SideFilterComponent implements OnInit {
                 }
               }
             }
-            else {
+            else {  
               this.resetForm()
             }
          
@@ -313,6 +313,20 @@ export class SideFilterComponent implements OnInit {
  
     });
     
+//     this.filter_service.getRefreshSideFilter().subscribe((res:any)=>{ 
+     
+//       if(res==null) { 
+//         // this.form.reset();
+//         // this.rolecategories  = [];
+//         // this.roleoccasions = [];
+//         // this.rolerates =[]
+       
+//         // this.form.patchValue({
+//         //   is_promoted:null,
+//         //   shipment_type:'all'
+//         // })
+//        }
+// })
     this.filter_service.getSideFilterRefresh().subscribe((res:any)=>{
       if(res) {  
          Object.entries(res).forEach(([key, value] :any) => {
@@ -385,20 +399,30 @@ export class SideFilterComponent implements OnInit {
         });
         this.patchValues(); 
       }
+      
     })
   } 
   
   ngOnInit(): void {
+    // window.addEventListener('storage', this.handleStorageChange.bind(this));
+
     this.changeSubject.pipe(debounceTime(1500)).subscribe(value => {
       this.applyForm() 
     })
   }
+
+  // handleStorageChange(event: StorageEvent) {
+  //   if (event.key === 'SubSelectedForm') {
+  //     this.getFormDate()
+  //   }
+  // }
 
   ngAfterViewInit() {
    let SubSelectedForm:any =JSON.parse(sessionStorage.getItem('SubSelectedForm')|| '{}');
     if(SubSelectedForm.length!=0) {
      // console.log("SubSelectedForm",SubSelectedForm)
       this.filterDateEvent.emit(SubSelectedForm)
+      // this.filter_service.setRefreshSideFilter(SubSelectedForm) //here
     }
   }
    
@@ -591,18 +615,18 @@ export class SideFilterComponent implements OnInit {
     
   }
  
-
   resetForm(){
     this.form.reset();
     this.rolecategories  = [];
     this.roleoccasions = [];
     this.rolerates =[]
-    // this.top_service.setPublicSearchRefresh(null)
+   
     this.form.patchValue({
       is_promoted:null,
       shipment_type:'all'
     })
     this.filterDateEvent.emit([])
+     
     sessionStorage.removeItem('SubSelectedForm')
     let storedWeb:any = sessionStorage.getItem('web');
     if(storedWeb) {
@@ -630,24 +654,14 @@ export class SideFilterComponent implements OnInit {
       }
     }
    
-   // this.viewPortScroller.scrollToPosition([0, 0]);
+ 
     window.scrollTo({
       top:  0,
       behavior: 'smooth',
     }) ;
   }
-
-  // @Output() filterEvent = new EventEmitter<boolean>();
-  //  filterMenuToggle(status:any){
-  //   this.filterEvent.emit(false)
-  //  }
-
-  // stopPropagation(event: MouseEvent): void {
-  //   event.stopImmediatePropagation();
-  //   console.log('Click event stopped');
-  // }
+ 
   changeFilter() {
-   
     this.changeSubject.next(true); 
     this.getFormDate()
     // timer(1500).subscribe((res:any)=>{
@@ -661,7 +675,8 @@ export class SideFilterComponent implements OnInit {
     const selectedOccasionsObj= this.form.value.occasions_ids.map((checked:any, i:any) => checked ? this.occasions[i] : null).filter((value:any) => value !== null);
     const selectedRatingsObj= this.form.value.ratings.map((checked:any, i:any) => checked ? this.rates[i] : null).filter((value:any) => value !== null); 
     this.filterDateEvent.emit({categories_ids:selectedCategoriesObj,occasions_ids:selectedOccasionsObj,ratings:selectedRatingsObj,shipment_type:[this.form.value.shipment_type]})
-    sessionStorage.setItem('SubSelectedForm',JSON.stringify({categories_ids:selectedCategoriesObj,occasions_ids:selectedOccasionsObj,ratings:selectedRatingsObj,shipment_type:[this.form.value.shipment_type]})||'{}')
+    sessionStorage.setItem('SubSelectedForm',JSON.stringify({categories_ids:selectedCategoriesObj,occasions_ids:selectedOccasionsObj,ratings:selectedRatingsObj,shipment_type:this.form.value.shipment_type})||'{}')
+    this.filter_service.setRefreshSideFilter({categories_ids:selectedCategoriesObj,occasions_ids:selectedOccasionsObj,ratings:selectedRatingsObj,shipment_type:[this.form.value.shipment_type]})
   }
   
 } 

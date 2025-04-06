@@ -36,7 +36,7 @@ export class FilterPageComponent  implements OnInit {
 
   @ViewChild('paginator') paginator!:MatPaginator;
   @Input() pageIndex:number =1;
-  public total:any=16;
+  public total:any=0;
   public address:any='';
   public sub_address:any='';
   public address_result:any ;
@@ -67,7 +67,8 @@ export class FilterPageComponent  implements OnInit {
         }
         else if (screenSizes.breakpoints[Breakpoints.Medium] ||  screenSizes.breakpoints[Breakpoints.Large]  || screenSizes.breakpoints[Breakpoints.XLarge]  ) { 
           this.viewPortScroller.scrollToPosition([0, 0]);
-          this.eventEmitterService.emitEvent(false);
+          // this.eventEmitterService.emitEvent(false);
+         this.filter_service.setRefreshSideFilter(false)
          this.mob_toggle_filter=false
         }
       }  
@@ -219,7 +220,7 @@ export class FilterPageComponent  implements OnInit {
               this.refreshSideBarTitle=false;
               this.showLocalSearch=false;
               this.occaion_value=this.values
-              this.scroll_form={occasions_ids:this.values ,  shipment_type: this.shipment_type,type:this.tabValue,from_web:1 , search_by_name: null} //(this.searchInputValue?this.searchInputValue:null)
+              this.scroll_form={occasions_ids:this.occaion_value ,  shipment_type: this.shipment_type,type:this.tabValue,from_web:1 , search_by_name: null} //(this.searchInputValue?this.searchInputValue:null)
               
               this.filterProductService(this.scroll_form)
               break ;
@@ -299,13 +300,30 @@ export class FilterPageComponent  implements OnInit {
           }
         }
       }
+   
+      let SubSelectedForm:any =JSON.parse(sessionStorage.getItem('SubSelectedForm')|| '{}');
+      if(SubSelectedForm.length!=0) { 
+        this.showSubFilter(SubSelectedForm)
+      }
+ 
     });
+ 
+  
 
   } 
   
   ngOnInit(): void {
     Aos.init();  
   } 
+
+  // ngAfterViewInit() {
+  //   this.filter_service.getRefreshSideFilter().subscribe((value:any)=>{
+  //     console.log("VVVV",value)
+  //     if(value && typeof(value)!='boolean') { 
+  //      this.showSubFilter(value)
+  //     }
+  //   })
+  // }
   ///////////// tabs////////////////
 //   changeTabs(event:any) {
 //     this.statusLabel =(event.tab.textLabel).toLowerCase() 
@@ -450,21 +468,24 @@ export class FilterPageComponent  implements OnInit {
  
   filterMenuToggle(event:any){
     this.toggle=true
-    this.eventEmitterService.emitEvent(true);
+    // this.eventEmitterService.emitEvent(true);
+    this.filter_service.setRefreshSideFilter(true)
   }
 
   public selected_values:any =[]
   public send_object:any = {}
   showSubFilter(event:any) {
     this.send_object = event
+ 
     this.selected_values = Object.values(event).flat();
-    
-    if( this.selected_values.length!=0&& this.selected_values[0]!='all') {
+   
+    if( this.selected_values.length!=0&& this.selected_values[0]!='all'&& this.selected_values[0]!=null) {
       this.hide_clear_btn = true 
-    }else  {
+      console.log("SASSADSADAAASFDSDF",this.selected_values)
+    }
+    else if(this.selected_values.length==0) {
       this.resetForm()
     }
-   
   }
 
   removeItems(item:any) {
@@ -478,7 +499,7 @@ export class FilterPageComponent  implements OnInit {
     this.send_object = updatedData
     this.selected_values = Object.values(this.send_object).flat();
     
-    if(this.selected_values.length==0 || this.selected_values[0]=='all') {
+    if(this.selected_values.length==0 || this.selected_values[0]=='all' || this.selected_values[0]==null) { 
       this.hide_clear_btn = false 
     }
    
@@ -499,16 +520,51 @@ export class FilterPageComponent  implements OnInit {
   }
 
   resetForm() {
-  //  this.router.navigate(['/filter'], {queryParams: { type:'products'} }) 
-    sessionStorage.removeItem('web')
-    sessionStorage.removeItem('SubSelectedForm')
-    this.hide_clear_btn = false 
-    // this.selected_values =[]
-     
-   // this.filter_service.setSideFilterRefresh('reset')
+    // this.router.navigate(['/filter'], {queryParams: { type:'products'} }) 
+    // sessionStorage.removeItem('SubSelectedForm')
+    
+  //   this.hide_clear_btn = false 
+  //   this.selected_values =[]
+  //   // this.filter_service.setSideFilterRefresh('reset')
+
+  //   sessionStorage.removeItem('SubSelectedForm')
+  //   let storedWeb:any = sessionStorage.getItem('web');
+  //   if(storedWeb) {
+  //     let storedForm=JSON.parse(storedWeb)  
+  //    // , 'search':this.searchInputValue   
+  //     if(storedForm?.type) { 
+  //       if(this.searchInputValue) {
+  //         this.router.navigate(['/filter'], {queryParams: { type : storedForm?.type , 'search':this.searchInputValue} }) 
+  //       }
+  //       else {
+  //         this.router.navigate(['/filter'], {queryParams: { type : storedForm?.type}}) 
+  //       }
+       
+  //       sessionStorage.removeItem('web');
+  //     }
+  //     else { 
+  //       if(this.searchInputValue) { 
+  //         this.router.navigate(['/filter'], {queryParams: { type:'stores' , 'search':this.searchInputValue} }) 
+  //       }
+  //       else {
+  //         this.router.navigate(['/filter'], {queryParams: { type:'stores' } }) 
+  //       }
+        
+  //       sessionStorage.removeItem('web');
+  //     }
+  //   }
+   
+  //  // this.viewPortScroller.scrollToPosition([0, 0]);
+  //   window.scrollTo({
+  //     top:  0,
+  //     behavior: 'smooth',
+  //   }) ;
+
+    this.filter_service.setRefreshSideFilter(null) //here
   }
+
   ngOnDestroy() { 
-    this.filter_service.setSideFilterRefresh(null)
+    // this.filter_service.setSideFilterRefresh(null) //here
     sessionStorage.removeItem('web')
     sessionStorage.removeItem('SubSelectedForm')
     this.top_service.setPublicSearchRefresh('') 

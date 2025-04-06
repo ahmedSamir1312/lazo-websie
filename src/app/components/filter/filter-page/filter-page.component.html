@@ -1,6 +1,7 @@
 <!-- <button type="button" class="btn btn-secondary w-100" (click)="filterMenuToggle(true)" style="position:fixed"> filter</button> -->
 <section class="main_filter"> 
   <div class="row"> 
+    <!-- {{selected_values|json}} -->
       <div class="col-12 align-self-center"  [ngClass]="{'col-md-9':mob_toggle_filter ,'col-md-12':!mob_toggle_filter }"> 
         <h1 class="fw-bold mb-0 title">   
           @if(address){ 
@@ -10,11 +11,23 @@
               @if(sub_address) {
                 <span class="text-danger">{{sub_address|titlecase}}</span>  
               }
-            </a>
+            </a> 
+            @if(total !=0) {
+              <small class="text-secondary fs-6 fw-normal">
+                / {{total}} 
+                @if(total ==1 ) {
+                  Item
+                }
+                @else {
+                  Items
+                }
+              </small>
+            }
+         
           }
         </h1>
       </div>
-      
+     
       <!-- <div class="col-md-4 col-12 align-self-center"> 
         @if(showLocalSearch) {  
         <div class="form-group  position-relative">
@@ -46,49 +59,54 @@
           <side-filter (filterDateEvent)="showSubFilter($event)" ></side-filter>  
        </div>
       } 
+      
 
       <div class="col-xl-9 col-lg-8 col-12" [ngClass]="{'col-md-12':mob_toggle_filter ,'col-md-7':!mob_toggle_filter }">
-      @if(!mob_toggle_filter) {
-      <div class="row">
-        <div class="col-12 align-self-center">
-          
-          <div class="scroll-container mb-2">
-            <!-- @if(hide_clear_btn) {
-              <div class="item clear align-self-center" (click)="resetForm()"> 
-                <p class="d-inline mx-1"> Clear All </p>
-              </div>
-            } -->
-            @for(item of selected_values ; track item) { 
-              @if(item !='all') {  
-                <div class="item align-self-center"  (click)="removeItems(item)">
-                  <p class="d-inline mx-1 text-danger"> 
-                    @if (item?.name) {
-                      {{item.name|titlecase}}
-                    }
-                    @else if(item?.value) {
-                      {{item.value|titlecase}}
-                    }
-                    @else {
-                    
-                      @if (item =='ready_made_gifts') { 
-                        {{'Ready Gifts'|titlecase}}
-                      }
-                      @else if (item =='various_gifts') {
-                        {{'Various Gifts'|titlecase}}
-                      }
-                      <!-- @else if( !item){
-                        {{'All Gifts'|titlecase}}
-                      } -->
-                    }
-                  </p>
-                  <img src="assets/icons/wrong.svg" height="18px"/>
+        <!-- @if(!mob_toggle_filter) { -->
+        <div class="row">
+          <div class="col-12 align-self-center">
+            
+            <div class="scroll-container mb-2">
+              @if(hide_clear_btn) {
+                <div class="item clear align-self-center" (click)="resetForm()"> 
+                  <p class="d-inline mx-1"> Clear All </p>
                 </div>
               }
-            }
+              <!-- {{selected_values |json}} -->
+              @for(item of selected_values ; track item) { 
+              
+                @if(item !='all' && item) {  
+                  <div class="item align-self-center"  (click)="removeItems(item)">
+                    <p class="d-inline mx-1 text-danger"> 
+                      @if (item?.name) {
+                        {{item.name|titlecase}}
+                      }
+                      @else if(item?.value) {
+                        {{item.value|titlecase}}
+                      }
+                      @else {
+                      
+                        @if (item =='ready_made_gifts') { 
+                          {{'Ready Gifts'|titlecase}}
+                        }
+                        @else if (item =='various_gifts') {
+                          {{'Various Gifts'|titlecase}}
+                        }
+                        <!-- @else if( !item){
+                          {{'All Gifts'|titlecase}}
+                        } -->
+                      }
+                    </p>
+                    <img src="assets/icons/wrong.svg" height="18px"/>
+                  </div>
+                }
+                <!-- {{item|json}} -->
+                
+              }
+            </div>
           </div>
         </div>
-        </div>
-          } 
+        <!-- }  -->
 
         <div class="row" [hidden]="!(filter_result.length==0 && showList)"> 
           @for (item of [].constructor(8); track $index) {

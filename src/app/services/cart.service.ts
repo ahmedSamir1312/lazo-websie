@@ -8,6 +8,7 @@ import { environment } from '../../environments/environment';
 export class CartService {
   
   constructor(private http:HttpClient) {}
+
     private itemListRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
     public getRefreshSelectedList(): Observable<any> { return this.itemListRefresh.asObservable()}  //recieve
     public setRefreshSelectedList(value: any):void { this.itemListRefresh.next(value)} //send
@@ -42,11 +43,10 @@ export class CartService {
       const formData:any = new FormData()
       formData.append('session_id',session_id)
       return this.http.post(`${environment.endpoint}/cart/show`,formData )
-    }else {
+    }
+    else {
       return this.http.post(`${environment.endpoint}/cart/show`,null )
     }
-     
-    
   }
  
   cartUpdate(form:any) {
@@ -86,8 +86,7 @@ export class CartService {
    return this.http.post(`${environment.endpoint}/client/instant-order/calculate`,formData)
      
   }
-
-  
+ 
   wishlistShow(search:any){
     if(search!='') {
       return this.http.get(`${environment.endpoint}/client/wishlist/show?search_by_name=${search}`)
@@ -95,7 +94,6 @@ export class CartService {
     else {
       return this.http.get(`${environment.endpoint}/client/wishlist/show`)
     } 
-   
   }
 
   addToWishList(type:any,id:any){
