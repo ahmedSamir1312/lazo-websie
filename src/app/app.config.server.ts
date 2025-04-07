@@ -22,7 +22,7 @@ import { UrlService } from './services/url.service';
 import { OrdersService } from './services/orders.service';
 import { errorInterceptor } from './helpers/error.interceptor';
 import { RefactorCheckoutService } from './services/refactor-checkout.service';
-import { NgxSpinnerModule } from '@hardpool/ngx-spinner';
+// import { NgxSpinnerModule } from '@hardpool/ngx-spinner';
 import { TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
  
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
@@ -49,7 +49,7 @@ const serverConfig: ApplicationConfig = {
         provideToastr({timeOut: 10000, positionClass: 'toast-bottom-left',  preventDuplicates: true, closeButton: true,  progressBar: true}),
         provideHttpClient(withInterceptors([jwtInterceptor ,errorInterceptor])) ,
         provideRouter(routes, withComponentInputBinding()),
-        NgxSpinnerModule  ,
+        // NgxSpinnerModule  ,
         BrowserAnimationsModule,
         BsModalService,
         TranslateService,

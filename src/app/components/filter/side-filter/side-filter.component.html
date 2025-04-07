@@ -2,9 +2,11 @@
 <!-- <button (click)="filterMenuToggle(false)"> close </button> -->
 <form [formGroup]="form" class="mb-3 position-relative" style="border:1px solid#D9D9D9; border-radius: 5px;" >  
     <accordion>  
+        @if(mob_toggle_filter) {  
         <p class=" reset">  
             <a class="text-danger w-100 mt-2" (click)="resetForm()"> {{'BUTTONS.RESET'|translate}} </a>
         </p> 
+    }
         <accordion-group [heading]="'BUTTONS.FILTER'|translate" [isOpen]="true" class="filter_title" [attr.name]="'Filter'" >  
             
             <!-- <span accordion-heading>

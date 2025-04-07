@@ -20,7 +20,7 @@ import { UrlService } from './services/url.service';
 import { OrdersService } from './services/orders.service';
 import { errorInterceptor } from './helpers/error.interceptor';
 import { RefactorCheckoutService } from './services/refactor-checkout.service';
-import { NgxSpinnerModule } from '@hardpool/ngx-spinner';
+// import { NgxSpinnerModule } from '@hardpool/ngx-spinner';
 import { TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { MatDialogModule } from '@angular/material/dialog';
@@ -47,7 +47,7 @@ export const appConfig: ApplicationConfig = {
      provideHttpClient(withInterceptors([jwtInterceptor ,errorInterceptor])  ) ,
      provideRouter(routes, withComponentInputBinding()),
  
-     NgxSpinnerModule  ,
+    //  NgxSpinnerModule  ,
      BrowserAnimationsModule,
      BsModalService,
      TranslateService,

@@ -26,7 +26,7 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 })
 export class TopbarFilterComponent implements OnInit {
   @ViewChild('search',{static:false}) search!:ElementRef;
-
+  public modalRef?: BsModalRef;
   public categories:any=[];
   public occasions:any=[]
    
@@ -115,7 +115,7 @@ export class TopbarFilterComponent implements OnInit {
       if(res) {
         this.searchText=res;
       }else {
-        this.searchText=' ';
+        this.searchText='';
       }
     })
 
@@ -181,23 +181,14 @@ export class TopbarFilterComponent implements OnInit {
     this.searchSelect=event
     this.top_service.setTopFilterRefresh({title:this.searchSelect,value:null})
   }
- 
-  ngAfterViewInit() {
-    
-  }
-
-  public modalRef?: BsModalRef;
- 
+  
   onChangeSearch(value:any){
-  // console.log("vvvvvv", this.searchSelect)
-   this.setHistory(this.searchText);
- 
+    this.setHistory(this.searchText);
     this.searchArr = this.results.filter((val:any) => {
       val.toLowerCase().includes(value)
     })
    
-    // console.log("valuevaluevaluevaluevaluevalue",value.length)
-    if(value==" ") {
+    if(value=="") {
       // this.showResults=false;
       this.searchText=''
       this.top_service.setPublicSearchRefresh(null)
@@ -210,7 +201,7 @@ export class TopbarFilterComponent implements OnInit {
       this.top_service.setLocalSearchRefresh(value)
       this.modalService.hide()
     }
-
+   
     switch(this.searchSelect) {
 
       case 'products' : {

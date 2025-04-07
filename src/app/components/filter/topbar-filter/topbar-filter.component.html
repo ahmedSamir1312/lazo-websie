@@ -93,18 +93,17 @@
   
         <img class="icon" src="assets/icons/Search.svg" alt="search"> 
         
-        <div (mouseleave)="showHistoryList=false" (mouseenter)="showHistoryList=true && results.length!=0">  
+        <div (mouseleave)="showHistoryList=false" (mouseenter)="showHistoryList=true && results.length!=0"> <!--(mouseenter)="showHistoryList=true && results.length!=0"-->  
   
           <mat-form-field class="example-form-field"> 
             <input matInput type="search" aria-label="Search" autocomplete="off"  name="searchText" placeholder="{{'PLACEHOLDERS.SEARCH_BY'|translate}} {{searchSelect|translate}}"  
             [(ngModel)]="searchText"
-            (keyup.enter)="onChangeSearch(searchText)" 
-            (keyup)="searchText==' ' ? onChangeSearch(searchText) :' '" 
-            (keyup)="getHistory(searchText)"
-            (focus)="getHistory(searchText);showHistoryList=true "
-            (blur)="(searchText==' ' || showHistoryList==false) ? showResults=false : showResults=true"> 
+            (keyup.enter)="onChangeSearch(searchText)  ; modalService.hide()" 
+            (keyup)="showHistoryList=true ;getHistory(searchText); showHistoryList=true"   
+            (focus)="getHistory(searchText)"  
+            (blur)="(searchText=='' || showHistoryList==false) ? showResults=false : showResults=true"> 
           </mat-form-field>  
-          
+          <!--searchText!=' ' ? onChangeSearch(searchText) :' ' ;-->
           <ul class="results_list"  [hidden]="!showHistoryList" > <!--[ngStyle]="{'display': (showResults== true) ? 'block' : 'none'}"-->
             <li> <span> {{'Your recent searches'|titlecase}}</span> <a class="text-danger" (click)="clearHistory()" class="text-danger float-end"> Clear all </a> </li>
             @for(result of results  ;track result) { <!--|search:searchText-->
@@ -119,7 +118,7 @@
         
       </div>
       <div class="filter ">   
-        <ng-select [(ngModel)]="searchSelect" #ngSelect (change)="searchInputFilterValue($event) ;onChangeSearch(searchText)">  
+        <ng-select [(ngModel)]="searchSelect" #ngSelect (change)="searchInputFilterValue($event)"> <!--;onChangeSearch(searchText)-->  
           <ng-option [value]="'products'"> {{'BUTTONS.PRODUCTS'|translate}} </ng-option>   
           <ng-option [value]="'services'">{{'BUTTONS.SERVICES'|translate}} </ng-option>   
           <ng-option [value]="'stores'"> {{'BUTTONS.STORES'|translate}} </ng-option>   

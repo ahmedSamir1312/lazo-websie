@@ -10,6 +10,7 @@ import { PublicService } from '../../../services/public.service';
 import { FilterService } from '../../../services/filter.service';
 import { TopService } from '../../../services/top.service';
 import { TranslateModule } from '@ngx-translate/core';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
  
 @Component({
   selector: 'side-filter',
@@ -42,8 +43,19 @@ export class SideFilterComponent implements OnInit {
   public rate=[]
   public shipment_type:any;
   public tab:any;
-  constructor(private public_service:PublicService ,private filter_service:FilterService ,private top_service:TopService ,private formBuilder:FormBuilder , private route:ActivatedRoute ,private router:Router) {
-     
+  mob_toggle_filter:boolean=false
+  constructor(private observer: BreakpointObserver ,private public_service:PublicService ,private filter_service:FilterService ,private top_service:TopService ,private formBuilder:FormBuilder , private route:ActivatedRoute ,private router:Router) {
+    this.observer.observe([ Breakpoints.XSmall, Breakpoints.Small   ] ).subscribe((screenSizes: any) => { // ['(max-width:800px)']
+      if (screenSizes.matches) {
+       
+        if (screenSizes.breakpoints[Breakpoints.Small] || screenSizes.breakpoints[Breakpoints.XSmall]) { // mobile and tablet
+          this.mob_toggle_filter=true
+        }
+        else {
+          this.mob_toggle_filter=false
+        }
+      }
+    })
     this.rate = this.rates.map((control:any) => this.formBuilder.control(false));
      
     this.form = this.formBuilder.group({ 
@@ -73,57 +85,7 @@ export class SideFilterComponent implements OnInit {
         this.searchInputValue='';
       }
     }) 
-
-    // this.top_service.getTabRefresh().subscribe((res:any)=>{
-    //   if(res) {
-    //     this.shipment_type=res
-    //   }
-    //   else {
-    //     this.tab = sessionStorage.getItem('tab')
-    //     switch(this.tab) {
-    //       case '0' : {
-    //         this.shipment_type=null
-    //         break;
-    //       }
-    //       case '1' : {
-    //         this.shipment_type='ready_made_gifts'
-    //         break;
-    //       }
-    //       case '2' : {
-    //         this.shipment_type='various_gifts'
-    //         break;
-    //       }
-    //     }
-    //   }
-    //  // console.log("shipment_type",this.shipment_type)
-    // })
-
-    // this.top_service.getLocalSearchRefresh().subscribe((res)=>{
-    //   let storedWeb:any = sessionStorage.getItem('web');
-   
-    //   if(res) {
-    //     this.searchInputValue=res;
-    //     if(storedWeb) {
-    //       let storedForm=JSON.parse(storedWeb)  
-    //       storedForm.search_by_name=this.searchInputValue ;
-    //       // storedForm.shipment_type=this.shipment_type
-    //       let updatedForm = JSON.stringify(storedForm)
-    //       sessionStorage.setItem('web',updatedForm)
-         
-    //     }
-    //   }
-    //   else { 
-    //     this.searchInputValue=null;
-    //     if(storedWeb) {
-    //       let storedForm=JSON.parse(storedWeb)  
-    //       storedForm.search_by_name=null ;
-    //       // storedForm.shipment_type=this.shipment_type
-    //       let updatedForm = JSON.stringify(storedForm)
-    //       sessionStorage.setItem('web',updatedForm)
-    //     }
-    //   }
-    // }) 
-
+ 
     this.top_service.getTopFilterRefresh().subscribe((res:any)=>{ // refresh sidebar on topbar [cat - occ] change
       switch(res?.title) {
         
@@ -190,7 +152,6 @@ export class SideFilterComponent implements OnInit {
               is_promoted:null ,
               shipment_type:'all'
             })
-          
             break ;
           };
         
@@ -312,26 +273,12 @@ export class SideFilterComponent implements OnInit {
       }
  
     });
-    
-//     this.filter_service.getRefreshSideFilter().subscribe((res:any)=>{ 
-     
-//       if(res==null) { 
-//         // this.form.reset();
-//         // this.rolecategories  = [];
-//         // this.roleoccasions = [];
-//         // this.rolerates =[]
-       
-//         // this.form.patchValue({
-//         //   is_promoted:null,
-//         //   shipment_type:'all'
-//         // })
-//        }
-// })
+   
     this.filter_service.getSideFilterRefresh().subscribe((res:any)=>{
+      let new_web_form = JSON.parse(sessionStorage.getItem('web') || '{}')
       if(res) {  
+        this.filterDateEvent.emit(res)
          Object.entries(res).forEach(([key, value] :any) => {
-        //  console.log(`Key: ${key}, Value:`, value );
-          // let arr:any =value
           switch(key) {
             case 'categories_ids' :{
               this.form.controls['categories_ids'].reset();
@@ -349,21 +296,23 @@ export class SideFilterComponent implements OnInit {
               break ;
             }
             case 'shipment_type' :{
+             // console.log("res.shipment_type[0]",res.shipment_type )
               if(res.shipment_type.length!=0 && res.shipment_type[0]!='all') {
                 this.form.patchValue({
-                  shipment_type:res.shipment_type[0]
+                  shipment_type:res.shipment_type 
                 })
-              }else{
+              }
+              else {
                 this.form.patchValue({
                   shipment_type:'all'
                 })
               }
-           
+              new_web_form.shipment_type=this.form.value.shipment_type
             }
-           
           }
-          if(sessionStorage.getItem('web')) {
-            let new_web_form = JSON.parse(sessionStorage.getItem('web') || '{}')
+
+          if(Object.keys(sessionStorage.getItem('web')||'{}').length!=0) {
+            // let new_web_form = JSON.parse(sessionStorage.getItem('web') || '{}')
             if(Object.keys(new_web_form).length!=0) {
               for (const [key, value] of Object.entries(new_web_form)) {
                 switch( key ) {
@@ -376,16 +325,18 @@ export class SideFilterComponent implements OnInit {
                     break ;
                   }
                   case 'ratings' : { 
-                   // console.log(" this.rolerates", this.rolerates)
+                 
                     new_web_form['ratings'] = this.rolerates  ;
                     break ;
                   }
                   case 'shipment_type' :{
-                    if(res.shipment_type.length!=0 && res.shipment_type[0]!='all') {
+                   
+                    if((res.shipment_type.length!=0 ) ) { //  && res.shipment_type!='all' && res.shipment_type[0]!='all'
                       this.form.patchValue({
                         shipment_type:new_web_form.shipment_type
                       })
-                    }else {
+                    }
+                    else {
                       this.form.patchValue({
                         shipment_type:'all'
                       })
@@ -394,36 +345,44 @@ export class SideFilterComponent implements OnInit {
                 }
               }
             }
+             
             sessionStorage.setItem('web',JSON.stringify(new_web_form))
           }
         });
         this.patchValues(); 
       }
-      
     })
+
+    this.filter_service.getRefreshSideFilter().subscribe((res:any)=>{
+     if(res==null) {
+      this.form.reset();
+      this.rolecategories  = [];
+      this.roleoccasions = [];
+      this.rolerates =[]
+     
+      this.form.patchValue({
+        is_promoted:null,
+        shipment_type:'all'
+      })
+      this.filterDateEvent.emit([])
+     }
+    })
+ 
   } 
   
   ngOnInit(): void {
-    // window.addEventListener('storage', this.handleStorageChange.bind(this));
-
-    this.changeSubject.pipe(debounceTime(1500)).subscribe(value => {
+    this.changeSubject.pipe(debounceTime(1000)).subscribe(value => {
       this.applyForm() 
     })
   }
-
-  // handleStorageChange(event: StorageEvent) {
-  //   if (event.key === 'SubSelectedForm') {
-  //     this.getFormDate()
-  //   }
-  // }
-
+ 
   ngAfterViewInit() {
-   let SubSelectedForm:any =JSON.parse(sessionStorage.getItem('SubSelectedForm')|| '{}');
-    if(SubSelectedForm.length!=0) {
-     // console.log("SubSelectedForm",SubSelectedForm)
-      this.filterDateEvent.emit(SubSelectedForm)
-      // this.filter_service.setRefreshSideFilter(SubSelectedForm) //here
-    }
+    timer(100).subscribe(()=>{
+      let SubSelectedForm:any =JSON.parse(sessionStorage.getItem('SubSelectedForm')|| '{}');
+      if(SubSelectedForm.length!=0) {
+        this.filterDateEvent.emit(SubSelectedForm)
+      }
+    })
   }
    
   Categories():FormArray {
@@ -481,7 +440,7 @@ export class SideFilterComponent implements OnInit {
 
     this.rates.map((perm:any, i:any) => {
       if (this.rolerates.indexOf(perm.id) !== -1) {
-        // console.log("enter enter enter ")
+       
         this.Rates().at(i).patchValue(true)
       }
     })
@@ -591,14 +550,14 @@ export class SideFilterComponent implements OnInit {
         break ;
       };
     }
-    // console.log("searchInputValue searchInputValue",this.searchInputValue)
+   
     if(this.searchInputValue) {
       this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() , 'key':this.searchInputValue } }) 
       this.top_service.setLocalSearchRefresh(this.searchInputValue)
       // this.top_service.setPublicSearchRefresh(null)
     }
     else {
-      timer(1500).subscribe((res:any)=>{
+      timer(1000).subscribe((res:any)=>{
        this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() } }) 
       // this.top_service.setPublicSearchRefresh(null)
       })
@@ -629,9 +588,8 @@ export class SideFilterComponent implements OnInit {
      
     sessionStorage.removeItem('SubSelectedForm')
     let storedWeb:any = sessionStorage.getItem('web');
-    if(storedWeb) {
+    if(storedWeb) { 
       let storedForm=JSON.parse(storedWeb)  
-     // , 'search':this.searchInputValue   
       if(storedForm?.type) { 
         if(this.searchInputValue) {
           this.router.navigate(['/filter'], {queryParams: { type : storedForm?.type , 'search':this.searchInputValue} }) 
@@ -653,7 +611,7 @@ export class SideFilterComponent implements OnInit {
         sessionStorage.removeItem('web');
       }
     }
-   
+  
  
     window.scrollTo({
       top:  0,
@@ -664,10 +622,7 @@ export class SideFilterComponent implements OnInit {
   changeFilter() {
     this.changeSubject.next(true); 
     this.getFormDate()
-    // timer(1500).subscribe((res:any)=>{
-    //   console.log("ROLE", this.rolecategories , this.roleoccasions ,this.rolerates)
-    //   console.log("Selected", this.selectedCategoriesId , this.selectedOccasionsId ,this.selectedRatingsId)
-    // })
+    
   }
 
   getFormDate(){   
