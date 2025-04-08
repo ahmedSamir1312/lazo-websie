@@ -93,7 +93,7 @@
   
         <img class="icon" src="assets/icons/Search.svg" alt="search"> 
         
-        <div (mouseleave)="showHistoryList=false" (mouseenter)="showHistoryList=true && results.length!=0"> <!--(mouseenter)="showHistoryList=true && results.length!=0"-->  
+        <div  (mouseenter)="showHistoryList=true && results.length!=0"> <!--(mouseleave)="showHistoryList=false"  (mouseenter)="showHistoryList=true && results.length!=0"-->  
   
           <mat-form-field class="example-form-field"> 
             <input matInput type="search" aria-label="Search" autocomplete="off"  name="searchText" placeholder="{{'PLACEHOLDERS.SEARCH_BY'|translate}} {{searchSelect|translate}}"  

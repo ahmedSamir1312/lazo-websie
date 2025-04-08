@@ -1,12 +1,11 @@
-<!-- <button type="button" class="btn btn-secondary w-100" (click)="filterMenuToggle(true)" style="position:fixed"> filter</button> -->
 <section class="main_filter"> 
   <div class="row"> 
    <!-- {{selected_values|json}} -->
       <div class="col-12 align-self-center"  [ngClass]="{'col-md-9':mob_toggle_filter ,'col-md-12':!mob_toggle_filter }"> 
         <h1 class="fw-bold mb-0 title">   
           @if(address){ 
-            <a class="lazo_title" [routerLink]="['/']">   
-              <img src="assets/icons/Arrow_Left.svg">  
+            <a class="lazo_title">   
+              <img src="assets/icons/Arrow_Left.svg" [routerLink]="['/']">  
               <span>  {{address|titlecase}}  </span>
               @if(sub_address) {
                 <span class="text-danger">{{sub_address|titlecase}}</span>  
@@ -28,26 +27,6 @@
         </h1>
       </div>
      
-      <!-- <div class="col-md-4 col-12 align-self-center"> 
-        @if(showLocalSearch) {  
-        <div class="form-group  position-relative">
-          <input class="form-control result_search"  autocomplete="off" name="local_search" placeholder="{{'PLACEHOLDERS.SEARCH_IN_RESULT'|translate}}" [(ngModel)]="searchInputValue" (keyup.enter)="localSearchValue(searchInputValue)">
-          <img class="local-search-icon " src="assets/icons/Search.svg" alt="search"> 
-        </div>  
-        }
-      </div>  -->
-     
-      <!-- @if((address=='occasion') || (filterType=='best_products') || (filterType=='products') || (filterType=='search_results' && tabValue=='products' ) || (filterType=='filter_result' && tabValue=='products')) { 
-        <div class="tabs col-12 mb-3"> 
-          <mat-tab-group (selectedTabChange)="changeTabs($event)" [(selectedIndex)]="matTabGroup">
-            <mat-tab label="ALL"></mat-tab>  
-            <mat-tab label="{{'BUTTONS.READY_MADE'|translate}}"></mat-tab>
-            <mat-tab label="{{'BUTTONS.VARIOUS_MADE'|translate}}"></mat-tab>
-          </mat-tab-group>
-        </div>
-      }
-      -->
-
       @if(mob_toggle_filter) {
         <div class="col-md-3 col-12">
           <button class="btn btn-outline-danger filter my-2 w-100 d-block d-lg-none" (click)="filterMenuToggle($event)"> <img src="assets/menu/filter.svg"/> Filter </button>
@@ -62,20 +41,18 @@
       
 
       <div class="col-xl-9 col-lg-8 col-12" [ngClass]="{'col-md-12':mob_toggle_filter ,'col-md-7':!mob_toggle_filter }">
-        <!-- @if(!mob_toggle_filter) { -->
-        <div class="row">
+         <div class="row">
           <div class="col-12 align-self-center">
             
             <div class="scroll-container mb-2">
-              @if(hide_clear_btn ) {
+              @if(hide_clear_btn) { 
                 <div class="item clear align-self-center" (click)="resetForm()"> 
                   <p class="d-inline mx-1"> Clear All </p>
                 </div>
               }
-              <!-- {{selected_values |json}} -->
+          
               @for(item of selected_values ; track item) { 
-              
-                @if(item !='all' && item) {  
+                 @if(item !='all' && item) {  
                   <div class="item align-self-center"  (click)="removeItems(item)">
                     <p class="d-inline mx-1 text-danger"> 
                       @if (item?.name) {
@@ -100,13 +77,11 @@
                     <img src="assets/icons/wrong.svg" height="18px"/>
                   </div>
                 }
-                <!-- {{item|json}} -->
-                
               }
             </div>
           </div>
         </div>
-        <!-- }  -->
+    
         <div class="row" [hidden]="!(filter_result.length==0 && showList)"> 
           @for (item of [].constructor(8); track $index) {
             <div class="col-xl-3 col-lg-4 col-12" [ngClass]="{'col-md-4':mob_toggle_filter ,'col-md-6':!mob_toggle_filter }"> <!-- data-aos="zoom-in"  data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"-->  

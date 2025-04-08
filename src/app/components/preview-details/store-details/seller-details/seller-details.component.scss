@@ -1,14 +1,68 @@
 @import '../../../../../assets/variables.scss';
 
-.coverPhoto {
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    border-radius: 5px;
-    height:250px ;
-    // @media (max-width: 425px) {  height:120px;} 
+// .coverPhoto {
+//     background-position: center;
+//     background-repeat: no-repeat;
+//     background-size: cover;
+//     border-radius: 5px;
+//     // height:250px ;
+//     height: 380px;
+//     position: relative;
+//     // @media (max-width: 425px) {  height:120px;} 
+// }
+// .overlay {
+//   position: absolute;  
+//   // top: 0; 
+//   // left: 0;  
+//   // width: 100%;  
+//   background-color: rgba(0, 0, 0, 0.1); 
+//   z-index: 1;  
+//   border-radius:5px;
+//   height:380px;
+ 
+//   // @media (max-width: 425px) {  height:120px;} 
+// }
+
+.bg-box {
+  width: 100%;
+  // height: 380px;
+  height: fit-content;
+  // background-image: url('your-image.jpg');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  color: white;
+  // @media (max-width: 425px) { height:200px; } 
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgb(0 0 0 / 40%);
+    z-index: 0;
+  }
 }
 
+.content {
+  margin: 40px auto !important;
+  position: relative;
+  z-index: 1;
+  padding: 2rem;
+  height: fit-content;
+  // width: fit-content;
+  text-align: center;
+  margin: auto;
+  background: rgb(17 9 9 / 55%);
+  top:0%;
+  border-radius: 8px;
+  @media (max-width: 425px) {  margin: 20px auto !important;} 
+  img.store_logo {
+    border-radius: 8px;
+  }
+}
+ 
 .seller_carousel {
     .card {
         margin:2px;

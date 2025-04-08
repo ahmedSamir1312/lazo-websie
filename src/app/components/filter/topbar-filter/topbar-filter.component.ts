@@ -161,13 +161,13 @@ export class TopbarFilterComponent implements OnInit {
     switch(type){
       case 'category' : {
         this.top_service.setPublicSearchRefresh(null)
-        this.top_service.setLocalSearchRefresh(null)
+        // this.top_service.setLocalSearchRefresh(null)
         this.router.navigate(['/filter'], {queryParams: { category:obj?.id} });  
         break ;
       }
       case 'occasion' : {
         this.top_service.setPublicSearchRefresh(null)
-        this.top_service.setLocalSearchRefresh(null)
+        // this.top_service.setLocalSearchRefresh(null)
         this.router.navigate(['/filter'], {queryParams: { occasion: obj?.id} });  
         break ;
       }
@@ -198,7 +198,7 @@ export class TopbarFilterComponent implements OnInit {
     else {
       this.searchText=value
       this.top_service.setPublicSearchRefresh(value)
-      this.top_service.setLocalSearchRefresh(value)
+      // this.top_service.setLocalSearchRefresh(value)
       this.modalService.hide()
     }
    

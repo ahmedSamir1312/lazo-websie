@@ -120,9 +120,10 @@ export class NavbarComponent implements OnInit {
   }
 
   goHome() {
-    this.top_service.setPublicSearchRefresh(null)
+    this.top_service.setPublicSearchRefresh(null) 
     if(this.router.url!='/') {
        this.router.navigate(['/'])
+ 
     } 
     else {
       // this.service.Home().subscribe((res:any)=>{
@@ -184,6 +185,7 @@ export class NavbarComponent implements OnInit {
   openSearch() {
     this.filterDateEvent.emit([])
     sessionStorage.removeItem('SubSelectedForm')
+    this.top_service.setPublicSearchRefresh(null) 
     this.modalService.show(TopbarFilterComponent, {class:'modal-lg'}); // modal-dialog-centered
   }
 }

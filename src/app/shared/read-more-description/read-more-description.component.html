@@ -1,10 +1,10 @@
  
 <div style="width: 95%;" #descParent>  
-    <p class="desc text-secondary mt-2" #description style="z-index: 8; position: relative">   
+    <p class="desc mt-2" #description style="z-index: 8; position: relative">   <!-- text-secondary-->
       {{this.data|titlecase}} 
     </p>     
 </div> 
 @if(showMore){  
-   <a style="position: relative; z-index: 9;background-color:#fff ; padding: 0 0 0 2px;" class="float-end" [ngClass]="{'text-success less':!toogleShowText , 'text-danger more':toogleShowText}"  (click)="readMore()"> {{ ((toogleShowText)? ('BUTTONS.LESS') : ('BUTTONS.MORE'))|translate}}</a>
+   <a style="position: relative; z-index: 9;  padding: 0 0 0 2px;" class="float-end" [ngClass]="{'text-success less':!toogleShowText , 'text-danger more':toogleShowText}"  (click)="readMore()"> {{ ((toogleShowText)? ('BUTTONS.LESS') : ('BUTTONS.MORE'))|translate}}</a>
 }
   

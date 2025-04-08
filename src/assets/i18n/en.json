@@ -311,7 +311,7 @@
     "STORE_DETAILS": {
       "ABOUT":"About Store",
       "FILTER":"Filter by Category",
-      "RATING_REVIEWS":"Store Ratings & Reviews",
+      "RATING_REVIEWS":"Ratings & Reviews",
       "NO_REVIEWS":"Sorry , No Reviews For This Store",
       "NO_TYPE":"Sorry , No",
       "NO_STORE":"For This Store"

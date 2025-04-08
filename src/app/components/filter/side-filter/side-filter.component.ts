@@ -296,8 +296,8 @@ export class SideFilterComponent implements OnInit {
               break ;
             }
             case 'shipment_type' :{
-             // console.log("res.shipment_type[0]",res.shipment_type )
-              if(res.shipment_type.length!=0 && res.shipment_type[0]!='all') {
+             console.log("res.shipment_type[0]",res.shipment_type )
+              if(res.shipment_type.length!=0 && res.shipment_type!='all') { //res.shipment_type[0]
                 this.form.patchValue({
                   shipment_type:res.shipment_type 
                 })
@@ -320,15 +320,17 @@ export class SideFilterComponent implements OnInit {
                     new_web_form['categories_ids'] = this.rolecategories  ;
                     break ;
                   }
+
                   case 'occasions_ids' : {
                     new_web_form['occasions_ids'] = this.roleoccasions  ;
                     break ;
                   }
+
                   case 'ratings' : { 
-                 
                     new_web_form['ratings'] = this.rolerates  ;
                     break ;
                   }
+
                   case 'shipment_type' :{
                    
                     if((res.shipment_type.length!=0 ) ) { //  && res.shipment_type!='all' && res.shipment_type[0]!='all'
@@ -440,11 +442,9 @@ export class SideFilterComponent implements OnInit {
 
     this.rates.map((perm:any, i:any) => {
       if (this.rolerates.indexOf(perm.id) !== -1) {
-       
         this.Rates().at(i).patchValue(true)
       }
     })
-   
   }
 
   private changeSubject = new Subject<boolean>();
@@ -553,14 +553,14 @@ export class SideFilterComponent implements OnInit {
    
     if(this.searchInputValue) {
       this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() , 'key':this.searchInputValue } }) 
-      this.top_service.setLocalSearchRefresh(this.searchInputValue)
+      // this.top_service.setLocalSearchRefresh(this.searchInputValue)
       // this.top_service.setPublicSearchRefresh(null)
     }
     else {
-      timer(1000).subscribe((res:any)=>{
+      // timer(1000).subscribe((res:any)=>{
        this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() } }) 
       // this.top_service.setPublicSearchRefresh(null)
-      })
+      // })
     }
     // this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() } }) |
   
@@ -611,8 +611,7 @@ export class SideFilterComponent implements OnInit {
         sessionStorage.removeItem('web');
       }
     }
-  
- 
+   
     window.scrollTo({
       top:  0,
       behavior: 'smooth',
@@ -621,8 +620,7 @@ export class SideFilterComponent implements OnInit {
  
   changeFilter() {
     this.changeSubject.next(true); 
-    this.getFormDate()
-    
+    this.getFormDate()  
   }
 
   getFormDate(){   

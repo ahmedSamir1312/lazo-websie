@@ -1,7 +1,9 @@
 @if(items && type!='seller') {
     <section class="product" (click)="viewItemsDetails(items?.id)">  
-        <div class="coverPhoto" [lazyBackground]="items?.imagePath"></div> 
-        <div class="overlay"></div> 
+        <div class="coverPhoto" [lazyBackground]="items?.imagePath">
+            <div class="overlay"></div>
+        </div> 
+         
         <div class="content"> 
             <div class="wish_heart" (click)="addToWishList(); $event.stopPropagation()">
                 <img src="assets/shared/{{items?.in_wishlist?'wishlist_icon':'not_wishlist_icon'}}.svg" height="38px" [ngClass]="{'img_puls':items?.in_wishlist}">

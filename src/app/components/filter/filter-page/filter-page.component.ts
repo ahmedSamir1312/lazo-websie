@@ -8,7 +8,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { TopService } from '../../../services/top.service';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { ToastrModule, ToastrService } from 'ngx-toastr';
-import { timer } from 'rxjs';
+import { debounceTime, Subject, timer } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import { EmptyProductComponent } from '../../../shared/empty-product/empty-product.component';
  // import { InfiniteScrollModule } from 'ngx-infinite-scroll';
@@ -59,7 +59,7 @@ export class FilterPageComponent  implements OnInit {
   toggle:boolean=false;
   mob_toggle_filter:boolean=false ;
   hide_clear_btn:boolean = false;
- 
+  // private changeSubject = new Subject<any>();
   constructor(private observer: BreakpointObserver  , private eventEmitterService: EventEmitterService ,private filter_service:FilterService  ,private top_service:TopService , private router:Router ,private route:ActivatedRoute , private toastr: ToastrService ,private viewPortScroller:ViewportScroller){ //, private toastr: ToastrService
     this.observer.observe([ Breakpoints.XSmall, Breakpoints.Small , Breakpoints.Medium  , Breakpoints.Medium , Breakpoints.Large ,Breakpoints.XLarge ] ).subscribe((screenSizes: any) => { // ['(max-width:800px)']
       if (screenSizes.matches) {
@@ -151,7 +151,7 @@ export class FilterPageComponent  implements OnInit {
     // });
   
     this.top_service.getPublicSearchRefresh().subscribe((res)=>{
-    
+    //console.log("REEEESASDASDSADASDASDSA",res)
       if(res) {
         this.searchInputValue=res;
       }
@@ -160,14 +160,14 @@ export class FilterPageComponent  implements OnInit {
       }
     })  
    
-    this.top_service.getLocalSearchRefresh().subscribe((res:any)=>{
-      if(res) {
-        this.searchInputValue=res;
-      }
-      else {
-        this.searchInputValue=null
-      }
-    })
+    // this.top_service.getLocalSearchRefresh().subscribe((res:any)=>{
+    //   if(res) {
+    //     this.searchInputValue=res;
+    //   }
+    //   else {
+    //     this.searchInputValue=null
+    //   }
+    // })
 
     this.route.queryParams.subscribe((params:any) => {  
       this.managePagination =true ;
@@ -183,7 +183,6 @@ export class FilterPageComponent  implements OnInit {
         // this.filterProductService(this.scroll_form)
         this.router.navigate((['/']))
       }
-
       else {
         this.values=Object.values(params)  
         this.values=[Number(...this.values)]
@@ -198,7 +197,7 @@ export class FilterPageComponent  implements OnInit {
 
         if( Object.keys(params)[1] == 'key' && Object.values(params)[1]) {  // to get search input from params in case of reload
           this.searchInputValue=Object.values(params)[1]
-          this.top_service.setLocalSearchRefresh(this.searchInputValue)
+          // this.top_service.setLocalSearchRefresh(this.searchInputValue)
           this.filter_service.setRefreshTitle({title:'filter_result' ,value:this.searchInputValue})
         }
 
@@ -241,9 +240,9 @@ export class FilterPageComponent  implements OnInit {
                 // let storedForm:any=JSON.parse(storedWeb)  
                 if( storedForm.type) { 
                   this.scroll_form= storedForm
-                  if(storedForm.type!='products'){
+                  if(storedForm.type!='products') {
                     this.scroll_form.shipment_type=null
-                   } 
+                  } 
                   // this.tabValue='products'; //here
                   this.category_value = this.scroll_form.categories_ids || null ;
                   this.occaion_value = this.scroll_form.occasions_ids || null ; 
@@ -314,6 +313,7 @@ export class FilterPageComponent  implements OnInit {
   
   ngOnInit(): void {
     Aos.init();  
+   
   } 
  
   filterSellers(form:any) {
@@ -412,10 +412,10 @@ export class FilterPageComponent  implements OnInit {
 
   localSearchValue(value:any) {
     if(value) {
-      this.top_service.setLocalSearchRefresh(value)
+      // this.top_service.setLocalSearchRefresh(value)
       this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() , 'key':value} }) 
     }else {
-      this.top_service.setLocalSearchRefresh(null)
+      // this.top_service.setLocalSearchRefresh(null)
       this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() } }) 
     }
     
@@ -437,11 +437,11 @@ export class FilterPageComponent  implements OnInit {
     if( this.selected_values.length!=0&& this.selected_values[0]!='all'&& this.selected_values[0]!=null) {
       this.hide_clear_btn = true 
     }
-    else if(this.selected_values.length==0) {
-      this.resetForm()
-    }
+    // else if(this.selected_values.length==0) {
+    //   this.resetForm()
+    // }
   }
-
+  
   removeItems(item:any) {
     let form:any =JSON.parse(sessionStorage.getItem('web')||'{}')
     const updatedData = Object.fromEntries(Object.entries(this.send_object).map(([key, values]) => [
@@ -458,27 +458,27 @@ export class FilterPageComponent  implements OnInit {
     }
 
     if(item=='various_gifts' || item=='ready_made_gifts') {
-      this.send_object.shipment_type =['all']
+      this.send_object.shipment_type = 'all' 
       form.shipment_type='all'
      }
- 
+     
     sessionStorage.setItem('SubSelectedForm', JSON.stringify(this.send_object))
       // this.send_object['shipment_type'] ="all";
       this.filter_service.setSideFilterRefresh(this.send_object)
       form.categories_ids=this.send_object?.categories_ids.map((item:any) => item.id);
       form.occasions_ids=this.send_object?.occasions_ids.map((item:any) => item.id);
       form.ratings=this.send_object?.ratings.map((item:any) => item.value);
-      form.shipment_type=this.send_object?.shipment_type[0]; 
+      form.shipment_type=this.send_object?.shipment_type;//[0]; 
       sessionStorage.setItem('web',JSON.stringify(form))
     if(Object.keys(form).length!=0) {
       if(Object.keys(form).length!=0) {
-        if(form.type!=null){
-       
-          this.filterProductService(form)
-        }
-        else {
-          this.filterSellers(form)
-        }
+        
+      if(form.type!=null){
+        this.filterProductService(form)
+      }
+      else {
+        this.filterSellers(form)
+      }
       }
       
     }
@@ -486,16 +486,13 @@ export class FilterPageComponent  implements OnInit {
   }
 
   resetForm() {
-    // this.router.navigate(['/filter'], {queryParams: { type:'products'} }) 
-    // this.filter_service.setSideFilterRefresh('reset')
-    // this.viewPortScroller.scrollToPosition([0, 0]);
-    // sessionStorage.removeItem('SubSelectedForm')
     
     this.hide_clear_btn = false 
     this.selected_values =[]
     sessionStorage.removeItem('SubSelectedForm')
     let storedWeb:any = sessionStorage.getItem('web');
     if(storedWeb) {  // incase of using sidebar 
+     //console.log("AAAAAAAAAAAAA")
       let storedForm=JSON.parse(storedWeb)  
        if(storedForm?.type) { 
         if(this.searchInputValue) {
@@ -519,7 +516,7 @@ export class FilterPageComponent  implements OnInit {
       }
     }
     else { // incase of don't using sidebar (filter with category , occasions , products , services , stores )
-     
+     // console.log("BBBBBBBBBBB" ,this.address_result)
       switch(this.address_result){
         case 'category': { 
           this.router.navigate(['/filter'], {queryParams: { 'type':'stores'}}); 
@@ -542,11 +539,12 @@ export class FilterPageComponent  implements OnInit {
   }
 
   ngOnDestroy() { 
-   this.filter_service.setSideFilterRefresh(null) //here
-    //sessionStorage.removeItem('web')
+  
+    sessionStorage.removeItem('web')
     sessionStorage.removeItem('SubSelectedForm')
-    this.top_service.setPublicSearchRefresh('') 
-    this.filter_service.setRefreshSideFilter(null)
+    this.top_service.setPublicSearchRefresh(null) 
+    //this.filter_service.setRefreshSideFilter(null)
+    this.filter_service.setSideFilterRefresh(null) //here
   }
 
    
