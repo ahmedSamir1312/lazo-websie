@@ -23,38 +23,32 @@
 
                 @for(feed of (!toggleShow ? feeds.slice(0, 3) :feeds ) ; track feed) {  
             
-                    <div class="row sold_by my-3"> 
+                    <div class="row sold_by mb-3 mx-1 py-3 px-2" style="background-color: #f3f3f3;"> 
                         @if(feed?.rating_comment) {  
-                            <div class="col-12 mt-3 prevent-column-overflow">  
+                            <div class="col-12 prevent-column-overflow">  
                                 <read-more-description [data]="feed?.rating_comment"></read-more-description>
                             </div>
                         }
-                        <div class="col-md-6"> 
-            
+                        <div class="col-md-12"> 
                             <div class="d-flex m-auto"> 
                                 <div class="rating_img me-2 align-self-center"> 
-                                    <img [src]="feed?.imagePath" alt="centerImg" onerror="this.src='assets/no-user.svg'" height="100%" width="100%"> 
+                                     <h2 class="mb-0 fw-normal  text-center">{{ (feed?.user_name|titlecase)|slice:0:1}}</h2>  
+                                    <!-- <img [src]="feed?.imagePath" alt="centerImg" onerror="this.src='assets/no-user.svg'" height="100%" width="100%">  -->
                                 </div>
-                                <div  class="ms-2 align-self-center"> 
-                                    <h3 class="mb-1 text-secondary rating_user_name">{{feed?.user_name |titlecase}}</h3>
+                                <div  class="align-self-center"> 
+                                    <p class="mb-1 text-secondary rating_user_name">{{feed?.user_name |titlecase}} on {{feed?.date}}</p>
                                     <span class="text-end"> 
-                                        <img class="me-1" src="assets/icons/Star.svg">
-                                        <span class="mx-1">{{feed?.rating}}</span> 
+                                        @for(item of [].constructor((feed?.rating|ceil)) ;track item) {
+                                          <img class="me-1" src="assets/icons/Star.svg" height="15px">
+                                        }
+                                        @for(eitem of [].constructor(5-(feed?.rating|ceil)) ;track eitem) {
+                                            <img class="me-1" src="assets/icons/empty_star.svg" height="15px">
+                                          }
                                     </span>
                                 </div>
                             </div> 
                         
                         </div>
-            
-                        <div class="col-md-6">  
-            
-                            <span class="text-secondary"> 
-                                {{feed?.date}}
-                            </span>
-            
-                        </div>  
-            
-                        
                     </div>
                 }
             

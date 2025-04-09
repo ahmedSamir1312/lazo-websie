@@ -27,13 +27,13 @@
 
 
 @if(type=='category' && smallCategories.length!=0) { 
-<owl-carousel-o [options]="ProductOptions" [owlCarousel]="owlCarouselInstance"  (initialized)="onOwlInit(owlCarousel)" owlButtons>
+<owl-carousel-o [options]="ProductOptions" [owlCarousel]="owlCarouselInstance" (drag)="$event.preventDefault() ; $event.stopPropagation()"  (initialized)="onOwlInit(owlCarousel)" owlButtons>
    @for(category of smallCategories ; track category) { 
      <ng-template carouselSlide>
       <div class="carousel-item">
         @for(cat of category ; track cat ; let cat_index=$index) { 
             @if(cat_index==0) {
-                <div class="mobile_item p-2 my-1 carousel-item-top" (click)="filterCategoryHomePage(cat)" [style.backgroundImage]="'url(' + cat?.imagePath + ')'">
+                <div class="mobile_item p-2 my-1 carousel-item-top" (click)="filterCategoryHomePage($event,cat)" [style.backgroundImage]="'url(' + cat?.imagePath + ')'">
                     <div class="overlay"></div>
                     <div class="content">
                         <p class="mt-2 mb-0 fs-6 text-center" [ngClass]="{'text-muted':!cat?.name}"> {{cat?.name |titlecase}}</p> 
@@ -41,7 +41,7 @@
                 </div>
             }
             @else {
-                <div class="mobile_item p-2 my-2 carousel-item-bottom" (click)="filterCategoryHomePage(cat)" [style.backgroundImage]="'url(' + cat?.imagePath + ')'">
+                <div class="mobile_item p-2 my-2 carousel-item-bottom" (click)="filterCategoryHomePage($event,cat)" [style.backgroundImage]="'url(' + cat?.imagePath + ')'">
                     <div class="overlay"></div>
                     <div class="content">
                         <p class="mt-2 mb-0 fs-6 text-center" [ngClass]="{'text-muted':!cat?.name}"> {{cat?.name|titlecase}}</p> 
@@ -56,10 +56,10 @@
 </owl-carousel-o>
 }
 @else if(type=='occasion' && occasions.length!=0){
-    <owl-carousel-o [options]="ProductOptions" [owlCarousel]="owlCarouselInstance" (initialized)="onOwlInit(owlCarousel)" owlButtons> 
+    <owl-carousel-o [options]="ProductOptions" [owlCarousel]="owlCarouselInstance"   (initialized)="onOwlInit(owlCarousel)" owlButtons> 
         @for(occasion of occasions ; track occasion) {
             <ng-template carouselSlide>
-                <div class="mobile_item" (click)="filterOccaionHomePage(occasion)" [style.backgroundImage]="'url(' + occasion?.imagePath + ')'"> 
+                <div class="mobile_item"   (mousedown)="onMouseDown($event)" (mouseup)="onMouseMove($event)" (click)="filterOccaionHomePage($event,occasion)" [style.backgroundImage]="'url(' + occasion?.imagePath + ')'"> 
                     <div class="overlay"></div>
                     <div class=" content p-2">
                       <p class="mt-2 mb-0 fs-6  text-center" [ngClass]="{'text-muted':!occasion?.name}"> {{occasion?.name|titlecase}}</p>  

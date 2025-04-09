@@ -2,12 +2,13 @@ import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { ReadMoreDescriptionComponent } from '../../../../shared/read-more-description/read-more-description.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { CeilPipe } from '../../../../pipes/ceil.pipe';
  
 
 @Component({
   selector: 'rating-review',
   standalone: true,
-  imports: [CommonModule ,TranslateModule, ReadMoreDescriptionComponent],
+  imports: [CommonModule ,TranslateModule, ReadMoreDescriptionComponent,CeilPipe],
   templateUrl: './rating-review.component.html',
   styleUrl: './rating-review.component.scss'
 })
@@ -24,6 +25,7 @@ public feeds :any = [];
     
     this.feed_details=this.data ; 
     this.feeds=this.data?.ratings
+    console.log(this.data?.ratings)
   }
 
 }

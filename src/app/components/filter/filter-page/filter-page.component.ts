@@ -1,4 +1,4 @@
-import { Component,  EventEmitter,  Input, OnInit, Output, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component,  EventEmitter,  HostListener,  Input, OnInit, Output, ViewChild, ViewEncapsulation } from '@angular/core';
 import { SideFilterComponent } from '../side-filter/side-filter.component';
 import { FilterService } from '../../../services/filter.service';
 import { CommonModule, ViewportScroller } from '@angular/common';
@@ -311,6 +311,14 @@ export class FilterPageComponent  implements OnInit {
  
   } 
   
+  @HostListener('window:popstate', ['$event'])
+  onPopState(event: Event) {
+   timer(50).subscribe(()=>{
+      this.router.navigate(['/'], { replaceUrl: true }); 
+    })
+   
+  }
+  
   ngOnInit(): void {
     Aos.init();  
    
@@ -495,22 +503,22 @@ export class FilterPageComponent  implements OnInit {
      //console.log("AAAAAAAAAAAAA")
       let storedForm=JSON.parse(storedWeb)  
        if(storedForm?.type) { 
-        if(this.searchInputValue) {
-          this.router.navigate(['/filter'], {queryParams: { type : storedForm?.type , 'search':this.searchInputValue} }) 
-        }
-        else {
+        // if(this.searchInputValue) {
+        //   this.router.navigate(['/filter'], {queryParams: { type : storedForm?.type , 'search':this.searchInputValue} }) 
+        // }
+        // else {
           this.router.navigate(['/filter'], {queryParams: { type : storedForm?.type}}) 
-        }
+        // }
        
         sessionStorage.removeItem('web');
       }
       else { 
-        if(this.searchInputValue) { 
-          this.router.navigate(['/filter'], {queryParams: { type:'stores' , 'search':this.searchInputValue} }) 
-        }
-        else {
+        // if(this.searchInputValue) { 
+        //   this.router.navigate(['/filter'], {queryParams: { type:'stores' , 'search':this.searchInputValue} }) 
+        // }
+        // else {
           this.router.navigate(['/filter'], {queryParams: { type:'stores' } }) 
-        }
+        // }
         
         sessionStorage.removeItem('web');
       }
@@ -530,7 +538,8 @@ export class FilterPageComponent  implements OnInit {
       } 
     
     }
-    this.filter_service.setRefreshSideFilter(null)
+ 
+    this.top_service.setPublicSearchRefresh(null) 
     window.scrollTo({
       top:  0,
       behavior: 'smooth',
@@ -540,8 +549,8 @@ export class FilterPageComponent  implements OnInit {
 
   ngOnDestroy() { 
   
-    sessionStorage.removeItem('web')
-    sessionStorage.removeItem('SubSelectedForm')
+    // sessionStorage.removeItem('web')
+    // sessionStorage.removeItem('SubSelectedForm')
     this.top_service.setPublicSearchRefresh(null) 
     //this.filter_service.setRefreshSideFilter(null)
     this.filter_service.setSideFilterRefresh(null) //here

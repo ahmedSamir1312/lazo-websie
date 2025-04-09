@@ -9,6 +9,7 @@ import { CommonModule } from '@angular/common';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { TranslateModule } from '@ngx-translate/core';
 import { OwlButtonsDirective } from '../../../directives/owl-buttons.directive';
+
 @Component({
   selector: 'mobile-categorty-occasion',
   standalone: true,
@@ -25,7 +26,7 @@ export class MobileCategortyOccasionComponent implements OnInit {
   searchText:any;
   @Input('type') type:any ;
   ProductOptions: OwlOptions = {
-    // rtl:false,
+    rtl:false,
     loop: false,
     rewind: false,
     center:false,
@@ -94,17 +95,18 @@ export class MobileCategortyOccasionComponent implements OnInit {
     })
   }
   
-  filterCategoryHomePage(category :any  ){
+  filterCategoryHomePage(event:any , category:any) {
+       
+    if (this.isDragging ) {
+      event.preventDefault(); 
+    }
+    else {
     this.top_service.setPublicSearchRefresh(null);
     this.filter_service.setRefreshTitle({title:'category',value:category?.name_en })
-    // if(this.searchText) {
-    //   this.router.navigate(['/filter'], {queryParams: { 'category': category_id,search:this.searchText} });  
-    // }
-    // else {
-     
-      this.router.navigate(['/filter'], {queryParams: { 'category': category?.id}}); 
-      sessionStorage.setItem('SubSelectedForm',JSON.stringify({ categories_ids:[category] })||'{}')
-   // }
+    this.router.navigate(['/filter'], {queryParams: { 'category': category?.id}}); 
+    sessionStorage.setItem('SubSelectedForm',JSON.stringify({ categories_ids:[category] })||'{}')
+    }
+    this.isDragging = false; 
   }
 
   occasionsList() {
@@ -114,21 +116,21 @@ export class MobileCategortyOccasionComponent implements OnInit {
     })
   }
 
-  filterOccaionHomePage(occasion :any  ){
-    this.top_service.setPublicSearchRefresh(null);
-    this.filter_service.setRefreshTitle({title:'occasion',value:occasion?.name_en })
-    // if(this.searchText) {
-    //   this.router.navigate(['/filter'], {queryParams: { 'occasion': occasion_id ,search:this.searchText} });  
-    // }else {
-      
+  filterOccaionHomePage(event:MouseEvent , occasion :any  ){
+    
+    if (this.isDragging ) {
+      event.preventDefault(); 
+    }
+    else {
+      this.top_service.setPublicSearchRefresh(null);
+      this.filter_service.setRefreshTitle({title:'occasion',value:occasion?.name_en })
       this.router.navigate(['/filter'], {queryParams: { 'occasion': occasion?.id } }) 
       sessionStorage.setItem('SubSelectedForm',JSON.stringify({ occasions_ids:[occasion] })||'{}')
-        // this.filter_service.setRefreshSideFilter({categories_ids:[],occasions_ids:[occasion],ratings:[] })
-       
-      
-    //}
+    }
+    this.isDragging = false; 
   }
- 
+
+  
   convertTo2DArray(arr:any, size:any) {
     const result = [];
     for (let i = 0; i < arr.length; i += size) {
@@ -139,6 +141,29 @@ export class MobileCategortyOccasionComponent implements OnInit {
  
   onOwlInit(owl: any) {
      this.owlCarouselInstance = owl;
+  }
+
+  //////////to handel not click incase of dargging///////////
+  private isDragging = false; 
+  private startX = 0;  
+  private startY = 0; 
+  private threshold = 10; 
+
+ 
+  onMouseDown(event: MouseEvent) {
+    this.startX = event.clientX;
+    this.startY = event.clientY;
+    this.isDragging = false; 
+  }
+
+ 
+  onMouseMove(event: MouseEvent) {
+    const diffX = Math.abs(event.clientX - this.startX);
+    const diffY = Math.abs(event.clientY - this.startY);
+
+    if (diffX > this.threshold || diffY > this.threshold) {
+      this.isDragging = true;  
+    }
   }
 
 }
