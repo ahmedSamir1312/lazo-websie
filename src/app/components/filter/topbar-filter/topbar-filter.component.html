@@ -91,18 +91,19 @@
   
       <div class="form-group input_list ">
   
-        <img class="icon" src="assets/icons/Search.svg" alt="search"> 
-        <!-- (keyup)="showHistoryList=true ;getHistory(searchText); showHistoryList=true "   
-          -->
+        <img class="icon" src="assets/icons/Search.svg" alt="search" (click)="onChangeSearch(searchText) ; modalService.hide()"> 
+        
         <div  (mouseenter)="showHistoryList=true && results.length!=0"> <!--(mouseleave)="showHistoryList=false"  (mouseenter)="showHistoryList=true && results.length!=0"-->  
-  <!-- (keyup.enter)="onChangeSearch(searchText)  ; modalService.hide()" -->
+        <form> 
           <mat-form-field class="example-form-field"> 
-            <input matInput type="search" aria-label="Search" autocomplete="off"  name="searchText" placeholder="{{'PLACEHOLDERS.SEARCH_BY'|translate}} {{searchSelect|translate}}"  
+            <input matInput type="search" enterkeyhint="search" inputmode="search" aria-label="Search" autocomplete="off"  name="searchText" placeholder="{{'PLACEHOLDERS.SEARCH_BY'|translate}} {{searchSelect|translate}}"  
             [(ngModel)]="searchText"
-            (focus)=" onChangeSearch(searchText)  ; getHistory(searchText) ;showHistoryList=true ;getHistory(searchText); showHistoryList=true"
-            (keyup.enter)=" onChangeSearch(searchText)  "
+            (keyup.enter)="onChangeSearch(searchText)  ; modalService.hide()" 
+            (keyup)="showHistoryList=true ;getHistory(searchText); showHistoryList=true"   
+            (focus)="getHistory(searchText)"  
             (blur)="(searchText=='' || showHistoryList==false) ? showResults=false : showResults=true"> 
           </mat-form-field>  
+        </form>
           <!--searchText!=' ' ? onChangeSearch(searchText) :' ' ;-->
           <ul class="results_list"  [hidden]="!showHistoryList" > <!--[ngStyle]="{'display': (showResults== true) ? 'block' : 'none'}"-->
             <li> <span> {{'Your recent searches'|titlecase}}</span> <a class="text-danger" (click)="clearHistory()" class="text-danger float-end"> Clear all </a> </li>
