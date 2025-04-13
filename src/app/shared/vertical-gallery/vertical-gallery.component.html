@@ -26,7 +26,7 @@
     
     <div class="col-12 mt-3 order_item"> 
       <div class="row"> 
-        <div class="col-10 ps-1 pe-2">
+        <div class="col-12"> <!--col-10 ps-1 pe-2-->
          
           @if(service_type == "soft_card"){
               <button class="btn btn-danger w-100"   (click)="softServiceInstantOrder()">{{'BUTTONS.ORDER_NOW'|translate}} </button> 
@@ -73,11 +73,11 @@
           }
          
         </div>
-        <div class="col-2 px-0">
+        <!-- <div class="col-2 px-0">
             <button class="btn btn-soft-danger w-100" style="background-color:#FDE9EB" (click)="addToWishList()">
               <img  src="assets/icons/{{addedWishlist?'full_heart':'empty_heart'}}.svg" height="25px"> 
             </button>
-        </div>
+        </div> -->
       </div>
     </div>
 

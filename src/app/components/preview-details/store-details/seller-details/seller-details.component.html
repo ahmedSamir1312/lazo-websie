@@ -26,7 +26,7 @@
    
 
     <div class="row justify-content-between mb-5"> 
-        <div class="tabs col-lg-4 col-md-6 col-12">
+        <div class="tabs col-xl-4 col-md-6 col-12">
           <mat-tab-group (selectedTabChange)="resetShowItem($event)" [(selectedIndex)]="matTabGroup">  
             <mat-tab label="{{'BUTTONS.PRODUCTS'|translate}}"></mat-tab>
             <mat-tab label="{{'BUTTONS.SERVICES'|translate}}"></mat-tab>
@@ -34,24 +34,26 @@
            </mat-tab-group> 
         </div>
 
-        <div class="col-lg-4 col-md-6 col-12"> 
+        <div class="col-xl-8 col-md-6 col-12"> 
             <div class="text-end">
                 @if(categories.length!=0) {  
-                    <button mat-button [matMenuTriggerFor]="menu" class="filter"> <img class="mx-1" src="assets/icons/Filter.svg"> <span> {{'STORE_DETAILS.FILTER'|translate}}</span></button>
+                    <button mat-button [matMenuTriggerFor]="menu" class="filter"> <img class="mx-1" src="assets/icons/Filter_icon.svg"> <span> {{'STORE_DETAILS.FILTER'|translate}}</span></button>
                     <mat-menu #menu="matMenu">
-                        <button class="btn btn-danger p-3" mat-menu-item (click)="$event.stopPropagation()">  
+                        <button class="btn btn-danger w-100" mat-menu-item (click)="$event.stopPropagation()" style="padding: 5px 5px 0px 8px !important;">  
                             <form [formGroup]="form"> 
-                                <div class="checkbox category"> 
-                                    @for(category of Categories.controls ;track category){  
+                                @for(category of Categories.controls ;track category){  
+                                <div class="checkbox category mb-2" style="position: relative;  min-height: 40px;"> 
                                         <ng-container formArrayName="categories_ids"> 
                                             <input [id]="'category'+$index" type="checkbox" [formControlName]="$index" (change)="getCheckedValues($event)">
                                             <label [for]="'category'+$index" class="checkbox col-12">
                                                 <span></span>
                                                 <p class="d-inline mx-2 mb-0">{{categories[$index]?.name}}</p>
+                                                <span> ({{categories[$index]?.products_count + categories[$index]?.services_count}}) </span>
                                             </label>
                                         </ng-container>
-                                    }
-                                </div>
+                                    </div>
+                                }
+                                
                             </form> 
                         </button>
                     </mat-menu>
@@ -63,29 +65,27 @@
             <store-categories-products [data]="{reciever:reciever ,categories: categories , type:type , titles:[]}"> </store-categories-products>
          }
          @else if(reciever && checked_categories.length!=0 && type!='reviews') {
-          
             <store-categories-products [data]="{reciever:reciever ,categories: checked_categories , type:type}"> </store-categories-products>
          }
          @else if(type=='reviews') { 
             <div>  
-                @if(details?.overall_rating) {
-                   <h2 class="fw-bold text-start my-4">{{'STORE_DETAILS.RATING_REVIEWS'|translate}} </h2>
-                }
-
                 @if(this.details?.ratings?.length==0) {
                     <div class="text-center">
-                        <img src="assets/shared/no-reviews.svg" height="300px">
+                        <img src="assets/shared/no-reviews.svg"> <!-- height="300px"-->
                         <h3 class="text-secondary fw-bold"> {{'STORE_DETAILS.NO_REVIEWS'|translate}}</h3>
                     </div>
                 }
                 @else {
+                   <!-- @if(details?.overall_rating) { -->
+                      <h2 class="fw-bold text-start my-4">{{'STORE_DETAILS.RATING_REVIEWS'|translate}} </h2>
+                   <!-- } -->
                    <rating-review [data]="feedBack"> </rating-review>
                 }
             </div>
          }
          @else { 
             <div class="text-center">
-                <img src="assets/shared/{{type=='services'?'no-service':'no-products'}}.svg" height="300px">
+                <img src="assets/shared/no-item.svg"> <!--{{type=='services'?'no-service':'no-products'}}-->
                 <h3 class="text-secondary fw-bold"> {{'STORE_DETAILS.NO_TYPE'|translate}} {{type|translate}} {{'STORE_DETAILS.NO_STORE'|translate}}  </h3>
             </div>
         }

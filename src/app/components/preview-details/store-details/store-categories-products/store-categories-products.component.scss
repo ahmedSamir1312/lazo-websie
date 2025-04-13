@@ -6,4 +6,27 @@
     }
 }
  
+::ng-deep {
+    .owl-item {
+      width: 244.8px !important; 
+      @media (max-width:1024px) {  width:219px !important; } 
+      @media (max-width:425px) {  width:150px  !important; } 
+    }
+
+    .owl-carousel .owl-stage-outer {
+      overflow: hidden;
+    }
+      
+    .owl-carousel .owl-stage {
+      display: flex !important;
+    }
+    
+    .owl-carousel .owl-item {
+      flex: 0 0 auto;
+    }
+
+    .product_carousel .owl-carousel .owl-nav.disabled {
+       @media (max-width:768px) { display: none !important; } 
+    }
  
+}

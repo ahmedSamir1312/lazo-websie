@@ -25,7 +25,7 @@ public feeds :any = [];
     
     this.feed_details=this.data ; 
     this.feeds=this.data?.ratings
-    console.log(this.data?.ratings)
+    console.log("ratingsratingsratingsratingsratings",this.feed_details)
   }
 
 }

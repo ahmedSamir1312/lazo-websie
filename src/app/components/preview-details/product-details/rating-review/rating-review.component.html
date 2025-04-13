@@ -23,7 +23,7 @@
 
                 @for(feed of (!toggleShow ? feeds.slice(0, 3) :feeds ) ; track feed) {  
             
-                    <div class="row sold_by mb-3 mx-1 py-3 px-2" style="background-color: #f3f3f3;"> 
+                    <div class="row sold_by mb-3 mx-1 py-3 px-2" style="background-color:#f8f8f8;"> 
                         @if(feed?.rating_comment) {  
                             <div class="col-12 prevent-column-overflow">  
                                 <read-more-description [data]="feed?.rating_comment"></read-more-description>

@@ -21,7 +21,7 @@ export class ReadMoreDescriptionComponent implements OnInit {
 
   ngOnInit(): void {
     timer(50).subscribe(()=>{
-      this.renderer.setStyle(this.descParent.nativeElement,'max-height', '50px' );
+      this.renderer.setStyle(this.descParent.nativeElement,'max-height', '40px' );
       this.renderer.setStyle(this.descParent.nativeElement,'overflow', 'hidden' );
    
      if(this.description.nativeElement.clientHeight > this.descParent.nativeElement.clientHeight ) {
@@ -41,7 +41,7 @@ export class ReadMoreDescriptionComponent implements OnInit {
     //  this.renderer.removeClass(this.descParent.nativeElement,'vertical_overflow')
     }
     else {
-      this.renderer.setStyle(this.descParent.nativeElement,'max-height', '50px' );
+      this.renderer.setStyle(this.descParent.nativeElement,'max-height', '40px' );
       this.renderer.setStyle(this.descParent.nativeElement,'overflow', 'hidden' ); 
     //  this.renderer.addClass(this.descParent.nativeElement,'vertical_overflow')
     }

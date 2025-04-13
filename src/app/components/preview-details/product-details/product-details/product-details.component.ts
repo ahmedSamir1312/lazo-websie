@@ -50,11 +50,11 @@ export class ProductDetailsComponent implements OnInit {
   pullDrag: true,
   margin:12,
   navSpeed: 700,
-  navText: ['',''],//['<img src="https://d1ycj7j4cqq4r8.cloudfront.net/20bd4ea61b53e89f4d8c6531d59f19ab.svg" />','<img src="https://d1ycj7j4cqq4r8.cloudfront.net/bbb447994b253bea1bb81b002e3413b2.svg" />'],
+  navText: ['<img src="https://d1ycj7j4cqq4r8.cloudfront.net/20bd4ea61b53e89f4d8c6531d59f19ab.svg" />','<img src="https://d1ycj7j4cqq4r8.cloudfront.net/bbb447994b253bea1bb81b002e3413b2.svg" />'],
   dots: false,
   autoHeight: true,
   autoWidth: true,
-  nav: false ,
+  nav: true ,
   responsive: {
     0: {
       items: 2
@@ -95,6 +95,7 @@ export class ProductDetailsComponent implements OnInit {
       case 'product' : {
         this.service.productDetails(this.id).subscribe((res:any)=>{
           this.details= res?.data  ;
+          console.log("DSDSFSDFSDFSDFSDFSDFF11111111111",this.details)
           this.details.in_cart= this.quantityParam ?true:false;
           this.cart.setRefreshSelectedList({list:{} , in_cart:this.details?.in_cart , id:this.details?.id  }) // to confirm empty lists 
         //console.log("details",res?.data)
@@ -110,6 +111,7 @@ export class ProductDetailsComponent implements OnInit {
       case 'service' : {
         this.service.serviceDetails(this.id).subscribe((res:any)=>{
           this.details= res?.data  ;
+          console.log("DSDSFSDFSDFSDFSDFSDFF11111111111",this.details)
           this.details.in_cart= this.quantityParam ?true:false;
           this.cart.setRefreshSelectedList({list:{} , in_cart:this.details?.in_cart , id:this.details?.id  }) // to confirm empty lists 
          // console.log("details",res?.data)
@@ -127,6 +129,7 @@ export class ProductDetailsComponent implements OnInit {
     this.route.data.subscribe((res:any)=>{ 
     //     this.details= res?.data?.a?.data;
        this.feedBack=res?.data?.data;
+       console.log("DSDSFSDFSDFSDFSDFSDFF222222222",this.feedBack)
     // console.log("routerouteroute",res?.data)
     //     if(this.details?.categories) {  
     //       this.category_ids =this.details?.categories.map((category:any)=>{

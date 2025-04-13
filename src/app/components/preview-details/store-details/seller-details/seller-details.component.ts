@@ -63,6 +63,7 @@ export class SellerDetailsComponent implements OnInit {
       
       if (this.type=='reviews'){
         this.feedBack=this.details
+        console.log("DSDSFSDFSDFSDFSDFSDFF33333333333",this.feedBack)
       }
     })
  

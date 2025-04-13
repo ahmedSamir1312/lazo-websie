@@ -33,16 +33,16 @@ body {
   }
 
   &::-webkit-scrollbar-track {
-      background: $light;
+    background: $light;
   }
 
   &::-webkit-scrollbar-thumb {
-      background:$danger ;
-      border-radius: 30px;
+    background:$danger ;
+    border-radius: 30px;
   }
 
   &::-webkit-scrollbar-thumb:hover {
-      background:$danger ;
+    background:$danger ;
   }
 }
 
@@ -56,8 +56,7 @@ body {
   border:1px solid $soft-danger !important;
   background-color:$soft-danger !important;
 }
-
-
+ 
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
   -webkit-appearance: none;
@@ -76,16 +75,16 @@ input::-webkit-inner-spin-button {
   }
 
   &::-webkit-scrollbar-track {
-      background:$light;
+    background:$light;
   }
 
   &::-webkit-scrollbar-thumb {
-      background:$light;
-      border-radius: 30px;
+    background:$light;
+    border-radius: 30px;
   }
 
   &::-webkit-scrollbar-thumb:hover {
-      background:$danger ; 
+    background:$danger ; 
   }
 }
  
@@ -342,7 +341,64 @@ input::-webkit-inner-spin-button {
       padding: 0 5px !important; /* Optional: You can add some padding to the container if needed */
     }  
   }
+////////////////////////Here carousel style /////////////////////////
+.carousel-item {
+  display: flex;
+  flex-direction: column; 
+  justify-content: space-between;
+  height: 100%; 
+}
+  
+.carousel-item-top, .carousel-item-bottom {
+  width: 100%;
+  text-align: center;
+  padding: 10px;
+  background-color: #f0f0f0;  
+  border: 1px solid #ddd; 
+}
 
+/* Optionally, add some spacing between the two items */
+.carousel-item-top {
+  margin-bottom: 5px;
+}
+
+.owl-theme .owl-nav {
+  position: absolute;
+  bottom: 175px;
+  width: 100%;
+  @media (max-width:800px) { 
+    display: none;
+  }
+}
+
+.owl-carousel .owl-nav .owl-prev {
+  position: relative;
+  right: 50%;
+  height: 38px;
+  width: 38px;
+  border-radius: 50%;
+  background-color: #fff !important;
+  box-shadow: 0px 5px 15px 0px rgba(212, 201, 201, 0.75);
+  img {
+    filter: brightness(0) saturate(100%) invert(12%) sepia(66%) saturate(5424%) hue-rotate(14deg) brightness(93%) contrast(123%);
+    margin-top: 8px;
+  }
+}
+
+.owl-carousel .owl-nav .owl-next {
+  position: relative;
+  left: 50%;
+  height: 38px;
+  width: 38px;
+  border-radius: 50%;
+  background-color: #fff !important;
+  box-shadow: 0px 5px 15px 0px rgba(212, 201, 201, 0.75);
+  img {
+    filter: brightness(0) saturate(100%) invert(12%) sepia(66%) saturate(5424%) hue-rotate(14deg) brightness(93%) contrast(123%);
+    margin-top: 8px;
+    margin-left: 4px;
+  }
+}
  ///////////// Accordion - Side Filter Page /////////////
  
   .main_filter {
@@ -388,15 +444,14 @@ input::-webkit-inner-spin-button {
          .accordion-toggle {
           display: flex;
           // justify-content: center;  // filter title
-          button {
+          //button {
             // order:2; 
             // padding:0px !important;
             // pointer-events: none !important;
             // background-color: yellow;
             // width: calc(100% - 20px);
             // text-align: left;
-            
-          }
+          //}
           span {
             order:1; 
             align-self:center;
@@ -461,8 +516,8 @@ input::-webkit-inner-spin-button {
  
   .mat-mdc-tab.mdc-tab {
     // max-width: 120px;
-    max-width: 320px ;
-    @media (max-width:768px) { max-width:50% } 
+    max-width:fit-content ;
+    // @media (max-width:768px) { max-width:50% } 
     .mdc-tab__text-label { 
       color:$secondary !important;
     }

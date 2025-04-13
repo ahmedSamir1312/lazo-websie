@@ -14,28 +14,28 @@
       @media (max-width:768px) { text-align: start; } 
     }
  
-    .price {
-      small {
-        font-size: 15px;
-      }
+    // .price {
+    //   // small {
+    //   //   font-size: 15px;
+    //   // }
      
-      del {
-        font-size: 18px;
-        @media (max-width:320px) {font-size: 16px;} 
-      }
+    //   // del {
+    //   //   font-size: 18px;
+    //   //   @media (max-width:320px) {font-size: 16px;} 
+    //   // }
     
-    }
+    // }
 
     ul {
 
       li {
 
-        line-height: 40px;
+        line-height:30px;
 
-        @media (max-width:768px) { line-height:35px; } 
+        // @media (max-width:768px) { line-height:35px; } 
 
         &:first-of-type {
-          margin-top: 10px;
+          margin-top:5px;
         }
         
         span:first-of-type {
@@ -62,10 +62,10 @@
 
   .sold_by , .total_rates {
   
-    background-color: #fff;
-    padding: 15px ;
-    border-radius: 5px ;
-    border: 1px solid #E9EAEF;
+    // background-color: #fff;
+    // padding: 15px ;
+     border-radius: 5px ;
+    // border: 1px solid #E9EAEF;
      .parent {
       width: 100%;
       
@@ -96,3 +96,90 @@
 }
  
  
+
+.item_border {
+  &::after {
+    content: '';
+    position: relative;
+    top:10px ;
+    background-color:#D9D9D9;
+    height: 1px;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}
+
+// .tool777tip {
+//   background-color: #cbc4c58a;
+//     position: absolute;
+//     left: 0;
+//     height:200px;
+//     width: 200px;
+//     top: -16px;
+//     color: #000;
+//     z-index: 999999999;
+// }
+ 
+::ng-deep {
+  .product_carousel .owl-carousel .owl-nav.disabled {
+    @media (max-width:768px) { display: none !important; } 
+ }
+}
+
+
+.tooltipp  { 
+a   {
+  position: absolute;
+  z-index: 9;
+  left: 140px;
+  top: 20px;
+  display: block;
+  min-height: 40px;
+  width: 20px;
+  text-align: center;
+  color: #424141;
+  transform: translate3d(-50%, -50%, 30px);
+  &:before,
+  &:after {
+    content: "";
+    position: absolute;
+  }
+ 
+  &:hover {
+    overflow: visible;
+    &:after {
+      width: 20px;
+      height: 20px;
+      top: -23px;
+      left: 50%;
+      background:rgb(225 225 225);
+      opacity: 1;
+      box-shadow: 3px 3px 3px #919191;
+      transform: translateX(-50%) rotate(0deg) rotate(44deg) translateY(0px);
+      transition: width 0.8s ease-in-out, height 0.8s ease-in-out,
+    }
+    &:before {
+    content: attr(data-bubble);
+    background:  rgb(220 220 220 / 85%);  
+    width: 200px;
+    height: 85px;
+    top: -115px;
+    left: 50%;
+    opacity: 1;
+    display: flex;
+    box-shadow: 3px 3px 3px #847a7a;
+    flex-direction: column;
+    justify-content: center;
+    align-content: center;
+    border-radius: 10px;
+    transform: translateX(-50%) scale(1) translateY(21%);
+    }
+  } 
+
+  img {
+    vertical-align: sub; 
+    filter: brightness(0) saturate(100%) invert(57%) sepia(0%) saturate(1087%) hue-rotate(149deg) brightness(101%) contrast(77%);
+  }
+
+  }
+}

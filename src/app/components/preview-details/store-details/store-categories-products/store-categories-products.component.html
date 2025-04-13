@@ -1,12 +1,12 @@
-<div class="row my-4"> 
+<div class="row mb-2"> 
     @for(category of data?.categories ; track category ; let index=$index) {  
      
-        <div class="row my-4">
+        <div class="row my-3">
         
             <h2 class="col-auto mx-1 fw-bold"> {{category?.name | titlecase}}</h2> 
             
-            <div class="seller_carousel">   
-                <owl-carousel-o [options]="relativeProducts"> 
+            <div class="product_carousel">   
+                <owl-carousel-o [options]="relativeProducts" [owlCarousel]="owlCarouselInstance" (drag)="$event.preventDefault() ; $event.stopPropagation()"  (initialized)="onOwlInit(owlCarousel)" owlButtons> 
                     @if(data?.type=='products') {  
                         @for(item of category?.products ; track item ) {
                             <ng-template carouselSlide> <!-- [id]="item?.id"-->
