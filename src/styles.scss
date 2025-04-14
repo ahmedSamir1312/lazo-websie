@@ -159,7 +159,7 @@ input::-webkit-inner-spin-button {
     color:$dark ;
   }
 //////////////////////Owl-Carousel///////////////////////////
-  .banners , .seller_carousel ,.gift_carousel { 
+  .banners ,.product_banner , .seller_carousel ,.gift_carousel { 
 
     .owl-carousel .owl-stage-outer { 
       z-index: 2;
@@ -169,32 +169,32 @@ input::-webkit-inner-spin-button {
     .owl-theme .owl-dots  {
       margin-top: 0 !important; 
       z-index: 3;
-      // position: relative;
-      // bottom:45px;
-      // @media (max-width: 768px) {  display:none !important;  } 
       position: absolute;
-      // bottom: 22px;
       bottom: 12px; 
-      left: 40%;
-      @media (max-width: 1024px) {  
-        left: 36%;
-      } 
-     @media (max-width: 768px) {  
-      left: 32%; 
-     // bottom: 12px;  
-     } 
-     @media (max-width: 500px) {  
-      left: 25%; 
-     // bottom: 12px; 
-     } 
-     @media (max-width: 400px) {  
-      left: 20%;  
-     // bottom: 12px;
-    } 
-     @media (max-width: 350px) {  
-      left: 17%;  
-     // bottom: 12px;
-     } 
+      left: 0px;
+      width: 100%;
+      margin: auto;
+    //   left: 40%;
+    //   @media (max-width: 1024px) {  
+    //     left: 36%;
+    //   } 
+    //  @media (max-width: 768px) {  
+    //   left: 32%; 
+    //  // bottom: 12px;  
+    //  } 
+    //  @media (max-width: 500px) {  
+    //   left: 25%; 
+    //  // bottom: 12px; 
+    //  } 
+    //  @media (max-width: 400px) {  
+    //   left: 20%;  
+    //  // bottom: 12px;
+    // } 
+    //  @media (max-width: 350px) {  
+    //   left: 17%;  
+    //  // bottom: 12px;
+    //  } 
+
       .owl-dot {
         span {
           width: 35px;
@@ -341,6 +341,30 @@ input::-webkit-inner-spin-button {
       padding: 0 5px !important; /* Optional: You can add some padding to the container if needed */
     }  
   }
+
+  .product_banner { // product details 
+    .owl-carousel .owl-dots.disabled {
+      display: block !important;
+    }
+
+    .owl-theme .owl-nav.disabled + .owl-dots {
+      margin-top: -19px;
+      z-index: 99;
+      position: absolute;
+      left: 0px;
+      width: 100%;
+      margin: auto;
+  }
+
+  .owl-dot {
+    span {
+      width: 8px !important;
+      height: 8px !important;
+      border-radius: 50% !important;
+    }
+   }
+  }
+
 ////////////////////////Here carousel style /////////////////////////
 .carousel-item {
   display: flex;
@@ -918,7 +942,7 @@ input::-webkit-inner-spin-button {
   }
 
 ////////////Map////////////
-  .mapboxgl-marker{
+  .mapboxgl-marker {
     svg{
     path {
         fill:$danger!important

@@ -1,7 +1,7 @@
-<section class="product_details"> 
+<section class="product_details" [ngClass]="{'p-0': isMobile }"> 
 
   <div class="row"> 
-      <div class="col-12 align-self-center mt-3 mb-4"> 
+      <div class="col-12 align-self-center " [ngClass]="{'my-2': isMobile , ' mt-3 mb-4':!isMobile}"> 
         <h1 class="fw-bold mb-0">   
           <a class="lazo_title" (click)="back()"> <!--[routerLink]="['/']"   [routerLink]="['/filter']" [queryParams]="{ type:type+'s' }"-->    
             <img src="assets/icons/Arrow_Left.svg">  
@@ -11,12 +11,52 @@
       </div>
   </div>
 
-  <div class="row info">
+  <div class="row info" [ngClass]="{'p-0 m-0': isMobile }">
  
-    <div class="col-xl-4 col-lg-5 col-md-6 col-12 pb-0 mt-3">   
+    <div class="col-xl-4 col-lg-5 col-md-6 col-12 pb-0 mt-3" [ngClass]="{'p-0': isMobile }">   
+      @if(isMobile) {  
+        @if(details?.images.length!=0 ) {
+          <owl-carousel-o [options]="customOptions" class="product_banner">
+              @for( image of details?.images ; track image ) {
+                  <ng-template carouselSlide>
+                      <div class="banner">  
+                          <div class="bannerPhoto" [lazyBackground]="image?.imagePath" style="   
+                           background-position: center;
+                          background-repeat: no-repeat;
+                          background-size: cover;
+                          min-height: 250px;"> </div>  
+                      </div>
+                  </ng-template> 
+              }
+          </owl-carousel-o>
+          }
+          @else {
+          <owl-carousel-o  [options]="customOptions" >
+              @for(banner of [].constructor(2); track banner ) {
+                  <ng-template carouselSlide >
+                      <div class="banner ph-item col-12" style="height:400px ;margin-bottom:0px; ">
+                          <div class="ph-col-12">
+                              <div class="ph-picture" style="height: 100%;"></div>
+                          </div>
+                      </div>
+                  </ng-template> 
+              }
+          </owl-carousel-o>
+          }
+    }
+
       @if(isEmptyObject(details)){
         <vertical-gallery [data]="{images:details?.images , wishlist:details?.in_wishlist , in_cart:details?.in_cart  , cart_item_id:details?.cart_item_id , cart_item_quantity:details?.cart_item_quantity , service_type:(type=='product'?null :details?.card_type ) , amount:(type=='product'?details?.amount :null)}"></vertical-gallery> 
       }
+ <!------------Here------------>
+     
+ 
+       
+ 
+      
+    
+
+      <!------------Here------------>
     </div> 
      
     <div class="col-xl-8 col-lg-7 col-md-6 col-12 mt-3">  
@@ -92,19 +132,15 @@
               <h2 class="fw-bold mb-0">{{'PRODUCT_DETAILS.ABOUT'|translate}} {{type|translate}}</h2>
 
               @if(type=='product') {  <!-- Product Details-->
-                <ul class="list-unstyled">
+                <ul class="list-unstyled mb-0">
                   <li  class="position-relative"> 
                     <span> Type : </span>
-                    <span class="text-secondary multi text-decoration-underline tooltipp"> {{(details?.type=='various_gifts') ? 'Unready Gift' : 'Ready Gift'}} 
-                      <a class="fw-semibold" data-bubble="These gift will be delivered with no packaging.">     
-                        <img  src="assets/shared/gift.svg" alt="tooltipp"/> 
+                    <span class="text-secondary multi text-decoration-underline cutsome_tooltip"> {{(details?.type=='various_gifts') ? 'Unready Gift' : 'Ready Gift'}} 
+                      <a class="fw-semibold" attr.data-bubble="{{'These gift will be delivered with no packaging.'}}">      
+                        <img src="assets/shared/gift.svg" alt="cutsome_tooltip"/> 
                       </a>
                     </span>
-                 
-                    <!-- <div class="tool777tip"> 
-                      <p> sdsdsdds </p>
-                    </div> -->
-                  </li>
+                   </li>
 
                   @if(details?.colors.length!=0) {
                   <li> 
@@ -118,9 +154,7 @@
                       } 
                   </li>
                   }
-
-                
-
+ 
                   @if(details?.sizes.length!=0) {
                   <li> 
                       <span>{{'PRODUCT_DETAILS.SIZE'|translate}} </span>
@@ -174,12 +208,10 @@
                   </li>
 
                 </ul>
-
-                
               }
 
               @else { <!-- Service Details--> 
-                <ul class="list-unstyled">
+                <ul class="list-unstyled  mb-0">
 
                   <li> 
                     <span> {{'PRODUCT_DETAILS.EXPECTED_TIME'|translate}} </span>
@@ -302,14 +334,14 @@
   <!--here-->
 
   @if( details?.overall_rating) {   
-    <h2 class="fw-bold my-4"> {{'PRODUCT_DETAILS.RATING_REVIEWS'|translate}}</h2>
+    <h2 class="fw-bold my-3"> {{'PRODUCT_DETAILS.RATING_REVIEWS'|translate}}</h2>
   } 
 
   <rating-review [data]="feedBack" id="review"> </rating-review> 
  
   @if(related_data.length!=0) {  
     <div class="products">  
-      <div class="row my-4"> 
+      <div class="row my-3"> 
           <div class="col-12 align-self-center"> <h2 class="fw-bold mb-0"> {{'PRODUCT_DETAILS.RELATED_PRODUCTS'|translate}} {{type|translate}} </h2> </div> 
           <!-- <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" (click)="getAllRelatedProducts()"> See All </a> </div> [routerLink]= "['/filter']" [queryParams]=" { 'type' : type == 'service' ? 'services' : 'products' } " -->
       </div>

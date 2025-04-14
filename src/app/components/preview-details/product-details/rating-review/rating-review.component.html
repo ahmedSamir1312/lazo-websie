@@ -2,7 +2,7 @@
     <div class="row total_rates">
        <div class="col-xl-2 col-md-3 col-12" style="border-right: 1px solid #D9D9D9;"> 
         @if(feed_details?.overall_rating) {   
-            <p class="fw-normal fs-6 mb-4">Overall rating</p>
+            <p class="fw-normal fs-6 mb-3">Overall rating</p>
             <p class="fw-bold fs-3">{{ feed_details?.overall_rating || 0 }}</p> 
             <div class="mb-2">
                 @for(item of [].constructor(feed_details?.overall_rating) ;track item) {
@@ -12,7 +12,7 @@
                     <img class="me-1" src="assets/icons/empty_star.svg" height="25px" >
                 }
             </div>
-            <p class="text-secondary fs-6"> 
+            <p class="text-secondary fs-6 mb-0"> 
                 {{'PRODUCT_DETAILS.BASED_ON'|translate}} {{feed_details?.ratings_count || 0 }} {{'PRODUCT_DETAILS.RATE'|translate}}
             </p>
         }
@@ -23,7 +23,7 @@
 
                 @for(feed of (!toggleShow ? feeds.slice(0, 3) :feeds ) ; track feed) {  
             
-                    <div class="row sold_by mb-3 mx-1 py-3 px-2" style="background-color:#f8f8f8;"> 
+                    <div class="row sold_by mb-3 py-3 px-2" style="background-color:#f8f8f8;">  <!-- mx-1 -->
                         @if(feed?.rating_comment) {  
                             <div class="col-12 prevent-column-overflow">  
                                 <read-more-description [data]="feed?.rating_comment"></read-more-description>
@@ -32,7 +32,7 @@
                         <div class="col-md-12"> 
                             <div class="d-flex m-auto"> 
                                 <div class="rating_img me-2 align-self-center"> 
-                                     <h2 class="mb-0 fw-normal  text-center">{{ (feed?.user_name|titlecase)|slice:0:1}}</h2>  
+                                     <h2 class="mb-0 fw-normal text-center">{{ (feed?.user_name|titlecase)|slice:0:1}}</h2>  
                                     <!-- <img [src]="feed?.imagePath" alt="centerImg" onerror="this.src='assets/no-user.svg'" height="100%" width="100%">  -->
                                 </div>
                                 <div  class="align-self-center"> 
@@ -54,7 +54,7 @@
             
                 @if(feeds.length>3) {  
                     <div class="row justify-content-end my-3" > 
-                        <div class="col-md-4 col-12 text-end px-0">
+                        <div class="col-md-4 col-12 px-0 " [ngClass]="{' text-center': isMobile , ' text-end':!isMobile}">
                             <button class="btn btn-outline-danger" (click)="toggleShow=!toggleShow"> {{'PRODUCT_DETAILS.VIEW'|translate}} {{( (toggleShow) ? ('BUTTONS.LESS') : ('BUTTONS.MORE') ) |translate}}  {{'PRODUCT_DETAILS.REVIEWS'|translate}}   </button>
                         </div> 
                     </div>

@@ -1,7 +1,8 @@
 @if(productImages&&productImages.length!=0) { 
-
-  <div class="sticky row pb-0 justify-content-center">
-
+<section class="h-100" [ngClass]="{'position-relative':!isMobile}">  
+ 
+  <div class="row justify-content-center" [ngClass]="{'sticky_col pb-0': !isMobile , 'fixed_col': isMobile}">
+  @if(!isMobile) { 
     <div class="small_gallery col-lg-2 col-md-3 col-3 px-1 text-start">  <!-- m-auto align-self-center-->
       @for( small_image of productImages  ; track small_image; let index=$index) { 
       <div class="image-preview" (click)="slider.to(small_image.imagePath); changeimage(index)" [ngClass]="{'active': startPosition == index}">
@@ -23,67 +24,66 @@
           }
         </owl-carousel-o>  
     </div>
-    
-    <div class="col-12 mt-3 order_item"> 
-      <div class="row"> 
-        <div class="col-12"> <!--col-10 ps-1 pe-2-->
-         
-          @if(service_type == "soft_card"){
-              <button class="btn btn-danger w-100"   (click)="softServiceInstantOrder()">{{'BUTTONS.ORDER_NOW'|translate}} </button> 
-              <!-- <a href="#" class="a_animated">
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                Button
-              </a> -->
-          }
-          @else {
-            <ng-container [ngSwitch]="cart_status">
-              <ng-container *ngSwitchCase="true">
-                  <ng-container [ngSwitch]="addedToCart">
-                    <ng-container *ngSwitchCase="1"> 
-                      <button class="btn btn-danger w-100"> {{'BUTTONS.ADDED'|translate}} </button>
-                    </ng-container>
-                    <ng-container *ngSwitchCase="2">  
-                       <button class="btn btn-danger w-100" (click)="prepareCartItem()" [disabled]="type=='product'&&product_amout==0"> {{( (type=='product'&&product_amout==0) ? ('BUTTONS.OUT_STOCK') : ('BUTTONS.SAVE_CHANGES') ) |translate}}    </button>
-                    </ng-container>
-                    <ng-container *ngSwitchCase="3">
-                       <button class="btn btn-danger w-100"> 
-                        @if((cart_status | showForMs:100 | async)) {
-                          <span class="spinner-border spinner-border-sm mx-1" role="status" aria-hidden="true"></span>
-                        }
-                        {{'BUTTONS.SAVED'|translate}}
-                      </button>
-                    </ng-container>
+  }
+  <div class="col-12 order_item" [ngClass]="{'mt-3': !isMobile}"> 
+    <div class="row"> 
+      <div class="col-12"> 
+        @if(service_type == "soft_card"){
+          <button class="btn btn-danger w-100"   (click)="softServiceInstantOrder()">{{'BUTTONS.ORDER_NOW'|translate}} </button> 
+        }
+        @else {
+          <ng-container [ngSwitch]="cart_status">
+            <ng-container *ngSwitchCase="true">
+                <ng-container [ngSwitch]="addedToCart">
+                  <ng-container *ngSwitchCase="1"> 
+                    <button class="btn btn-danger w-100"> {{'BUTTONS.ADDED'|translate}} </button>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="2">  
+                      <button class="btn btn-danger w-100" (click)="prepareCartItem()" [disabled]="type=='product'&&product_amout==0"> {{( (type=='product'&&product_amout==0) ? ('BUTTONS.OUT_STOCK') : ('BUTTONS.SAVE_CHANGES') ) |translate}}    </button>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="3">
+                      <button class="btn btn-danger w-100"> 
+                      @if((cart_status | showForMs:100 | async)) {
+                        <span class="spinner-border spinner-border-sm mx-1" role="status" aria-hidden="true"></span>
+                      }
+                      {{'BUTTONS.SAVED'|translate}}
+                    </button>
+                  </ng-container>
+                </ng-container>
+            </ng-container>
+
+            <ng-container *ngSwitchCase="false">
+              <ng-container [ngSwitch]="addedToCart">
+                  <ng-container *ngSwitchCase="0"> 
+                    <button class="btn btn-danger w-100" (click)="prepareCartItem() " [disabled]="type=='product'&&product_amout==0"> {{( (type=='product'&&product_amout==0) ? ('BUTTONS.OUT_STOCK') : ('BUTTONS.ADD_TO_CART') ) |translate}} </button>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="1"> 
+                    <button class="btn btn-danger w-100"> {{'BUTTONS.ADDED'|translate}} </button>
                   </ng-container>
               </ng-container>
-
-              <ng-container *ngSwitchCase="false">
-                <ng-container [ngSwitch]="addedToCart">
-                   <ng-container *ngSwitchCase="0"><!-- ; addedToCart=1-->
-                      <button class="btn btn-danger w-100" (click)="prepareCartItem() " [disabled]="type=='product'&&product_amout==0"> {{( (type=='product'&&product_amout==0) ? ('BUTTONS.OUT_STOCK') : ('BUTTONS.ADD_TO_CART') ) |translate}} </button>
-                    </ng-container>
-                    <ng-container *ngSwitchCase="1"> 
-                      <button class="btn btn-danger w-100"> {{'BUTTONS.ADDED'|translate}} </button>
-                    </ng-container>
-                </ng-container>
-              </ng-container>
             </ng-container>
-          }
-         
-        </div>
-        <!-- <div class="col-2 px-0">
-            <button class="btn btn-soft-danger w-100" style="background-color:#FDE9EB" (click)="addToWishList()">
-              <img  src="assets/icons/{{addedWishlist?'full_heart':'empty_heart'}}.svg" height="25px"> 
-            </button>
-        </div> -->
+          </ng-container>
+        }
       </div>
     </div>
-
   </div>
 
+
+ 
+  </div>
+
+ 
+ 
+    <a class=" "  (click)="addToWishList()"   
+    [ngClass]="{'web_whishlist': !isMobile , 'mobile_whislist': isMobile}"
+  >
+      <img  src="assets/icons/{{addedWishlist?'full_heart':'empty_heart'}}.svg"> 
+    </a>
+ 
+</section>
 } 
+ 
+
  
  
  

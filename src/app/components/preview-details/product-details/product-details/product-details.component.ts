@@ -18,12 +18,14 @@ import { DetailsService } from '../../../../services/details.service';
 import { CartService } from '../../../../services/cart.service';
 import { TranslateModule } from '@ngx-translate/core';
 import { PublicService } from '../../../../services/public.service';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { LazyBackgroundDirective } from '../../../../directives/lazy-background.directive';
  
 
 @Component({
   selector: 'app-product-details',
   standalone: true,
-  imports: [ CommonModule,RouterModule ,TranslateModule ,CarouselModule,FormsModule ,VerticalGalleryComponent ,RatingReviewComponent ,ReadMoreDescriptionComponent ,ProductComponent ,ItemListsComponent], 
+  imports: [ CommonModule,RouterModule ,TranslateModule ,CarouselModule,FormsModule ,VerticalGalleryComponent ,RatingReviewComponent ,LazyBackgroundDirective,ReadMoreDescriptionComponent ,ProductComponent ,ItemListsComponent], 
   templateUrl: './product-details.component.html',
   styleUrl: './product-details.component.scss',
   encapsulation: ViewEncapsulation.None
@@ -43,7 +45,7 @@ export class ProductDetailsComponent implements OnInit {
  ProductOptions: OwlOptions = {
   rtl:false,
   loop: false,
-  rewind: true,
+  rewind: false,
   center:false,
   mouseDrag: true,
   touchDrag: true,
@@ -77,9 +79,44 @@ export class ProductDetailsComponent implements OnInit {
   } 
  }
  quantityParam:any;
-
- 
-  constructor(private route:ActivatedRoute  ,private public_service:PublicService,private service:DetailsService , private cart:CartService, private router:Router , private filter_service:FilterService,  private urlService:UrlService,private viewPortScroller:ViewportScroller  ){ 
+ isMobile:boolean=false;
+ customOptions: OwlOptions = {
+  rtl:false,
+  loop: false,
+  rewind: true,
+  mouseDrag: true,
+  touchDrag: true,
+  pullDrag: true,
+  navSpeed: 700,
+  navText: ['',''],
+  dots: true,
+  autoHeight: true,
+  autoWidth: true,
+  responsive: {
+    0: {
+      items: 1,
+    },
+    600: {
+      items: 1,
+    },
+    1000: {
+      items: 1,
+    }
+  },
+  nav: false
+}
+  constructor(private route:ActivatedRoute , private observer:BreakpointObserver ,private public_service:PublicService,private service:DetailsService , private cart:CartService, private router:Router , private filter_service:FilterService,  private urlService:UrlService,private viewPortScroller:ViewportScroller  ){ 
+    this.observer.observe([Breakpoints.XSmall] ).subscribe((screenSizes: any) => { //['(max-width:800px)'] // , Breakpoints.Small , Breakpoints.Medium , Breakpoints.Large ,Breakpoints.XLarge 
+      if (screenSizes.matches) { 
+        if (screenSizes.breakpoints[Breakpoints.XSmall] ) {  //  mobile and tablet 
+          this.isMobile=true;
+        } 
+      }
+      else {
+        this.isMobile=false;
+      }
+    })
+    
     this.route.queryParams.subscribe(params => {
       this.quantityParam = params['quantity']; // Replace 'myParam' with your parameter name
      // console.log('Query param:', this.quantityParam);

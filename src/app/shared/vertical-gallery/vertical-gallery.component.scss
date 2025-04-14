@@ -20,12 +20,24 @@
     }
 }
   
-.sticky {
+.sticky_col {
     position: sticky;
     top: 0;
     background-color:transparent;
     padding: 10px;
     z-index: 1;
+}
+
+.fixed_col {
+  position: fixed;
+  bottom:0px;
+  left: 0px;
+  background-color: #fff;
+  border-top: 1px solid #eee;
+  padding: 10px;
+  margin: auto;
+  width: 100%;
+  z-index: 99;
 }
  
 .sidePhoto {
@@ -159,3 +171,22 @@
 // }
 
  
+ 
+.web_whishlist { 
+  position: absolute;
+  top: 15px;
+  right: 4px;
+  z-index: 99;
+  width: 50px;
+  text-align: center;
+}
+
+ .mobile_whislist { 
+  position: absolute;
+  top: 72px;
+  right: 20px;
+  z-index: 99;
+  width: 50px;
+  text-align: center;
+ 
+}

@@ -274,7 +274,7 @@
 
     "PRODUCT_DETAILS" : {
       "DETAILS":"Details",
-      "HINT":"All prices include VAT",
+      "HINT":"price include vat.",
       "DESCRIPTION":"Description",
       "ABOUT":"About",
       "EXPECTED_TIME":"Expected Time for processing :",
@@ -296,7 +296,7 @@
       "NO_AVAILABLE_SIZE":"No sizes available", 
 
       "SOLD_BY":"Sold By",
-      "RATING_REVIEWS":"Product Ratings & Reviews",
+      "RATING_REVIEWS":"Ratings & Reviews",
       "BASED_ON":"Based on",
       "RELATED_PRODUCTS":"Related",
       "RATE":"ratings",

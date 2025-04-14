@@ -11,6 +11,7 @@ import { UnauthWishlistComponent } from '../unauth-wishlist/unauth-wishlist.comp
 import { ShowForMsPipe } from '../../pipes/show-for-ms.pipe';
 import { TranslateModule } from '@ngx-translate/core';
 import { PublicService } from '../../services/public.service';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 @Component({
   selector: 'vertical-gallery',
   standalone: true,
@@ -53,15 +54,21 @@ export class VerticalGalleryComponent  implements OnInit{
   cart_data:any;
   public cart_item_id:any;
   public cart_item_quantity:any=0;
-
- count:any=0;
- constructor(private route:ActivatedRoute ,private router:Router , private cart:CartService , private toastr:ToastrService ,private public_service:PublicService,private service:DetailsService ,public modalService: BsModalService ) {
- 
+  isMobile:boolean=false ;
+  count:any=0;
+ constructor(private route:ActivatedRoute ,private router:Router ,private observer: BreakpointObserver , private cart:CartService , private toastr:ToastrService ,private public_service:PublicService,private service:DetailsService ,public modalService: BsModalService ) {
+  this.observer.observe([ Breakpoints.XSmall] ).subscribe((screenSizes: any) => { //['(max-width:800px)'] // , Breakpoints.Small , Breakpoints.Medium , Breakpoints.Large ,Breakpoints.XLarge 
+    if (screenSizes.matches) { 
+      if (screenSizes.breakpoints[Breakpoints.XSmall] ) { // mobile and tablet
+        this.isMobile=true;
+      } 
+    }
+    else {
+      this.isMobile=false;
+    }
+  })
    
   this.cart.getRefreshSelectedList().subscribe((res:any)=>{
-    // this.cart_status=res?.in_cart
-   //this.cart_item_id=res?.cart_item_id
-  // console.log("gallery gallery gallery",res)
     if(Object.keys(res?.list).length!=0) {
       this.list_form=res?.list;
     }
@@ -89,7 +96,7 @@ export class VerticalGalleryComponent  implements OnInit{
 
      
     }
-   // console.log("cart_status cart_status",res)
+   
   })  
  
 
@@ -254,7 +261,7 @@ export class VerticalGalleryComponent  implements OnInit{
   }
 
   addToWishList() {
-    if( localStorage.getItem('token')) {
+    if(localStorage.getItem('token')) {
       this.cart.addToWishList(this.type,this.id).subscribe((res:any)=>{
         if(res?.status) {
           switch (this.type) {
@@ -276,14 +283,7 @@ export class VerticalGalleryComponent  implements OnInit{
           this.toastr.error(res?.errors[0],'Error');
         }
       },(err:any)=>{
-        //if(err?.error?.errors) {
-          this.toastr.error(err?.error?.errors[0],'Error'); 
-        // }
-        // else {
-        //   if(err?.error?.message=="Unauthenticated.") {
-        //     this.modalRef = this.modalService.show(UnauthWishlistComponent, {class:'modal-md modal-dialog-centered'});
-        //   } 
-        // }
+        this.toastr.error(err?.error?.errors[0],'Error'); 
       })
     }
     else {

@@ -1,5 +1,5 @@
 import { Component , EventEmitter, OnInit, Output } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { NavbarComponent } from '../../shared/navbar/navbar.component';
 import { CommonModule } from '@angular/common';
 import { CartComponent } from '../../components/request-order/cart/cart.component';
@@ -29,12 +29,18 @@ export class AppLayoutComponent implements OnInit{
   filterHide:boolean=false;
   mob_toggle:boolean=false;
   mob_toggle_filter:boolean=false;
-  constructor(private observer: BreakpointObserver ,public eventEmitterService: EventEmitterService ,private filter_service:FilterService) {
+  isDetailsPage:boolean=false
+  constructor( private router:Router ,private observer: BreakpointObserver ,public eventEmitterService: EventEmitterService ,private filter_service:FilterService) {
     window.scrollTo({
       top:  0,
       behavior: 'smooth',
     }) ;
-
+    
+    if((this.router.url.split('/')[1] == 'product') || this.router.url.split('/')[1] == 'service') {
+      this.isDetailsPage=true
+    }else {
+      this.isDetailsPage=false
+    }
     // this.observer.observe(['(max-width:500px)']).subscribe((screenSizes: any) => {
     //   if (screenSizes.matches) {
     //    this.mob_toggle=true
@@ -43,7 +49,7 @@ export class AppLayoutComponent implements OnInit{
     //   //  document.body.style.overflowY = 'auto';
     //   }
     // });
-      this.observer.observe([ Breakpoints.XSmall, Breakpoints.Small , Breakpoints.Medium , Breakpoints.Large ,Breakpoints.XLarge ] ).subscribe((screenSizes: any) => { //['(max-width:800px)']
+    this.observer.observe([ Breakpoints.XSmall, Breakpoints.Small , Breakpoints.Medium , Breakpoints.Large ,Breakpoints.XLarge ] ).subscribe((screenSizes: any) => { //['(max-width:800px)']
         if (screenSizes.matches) { 
           if (screenSizes.breakpoints[Breakpoints.XSmall] ) { // mobile and tablet
             this.mob_toggle_filter=true
