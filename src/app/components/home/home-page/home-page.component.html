@@ -111,11 +111,11 @@
             <!-- <button class="owl-prev" [class.disabled]="disablePrev" (click)="triggerPrev()">
                 <img src="https://d1ycj7j4cqq4r8.cloudfront.net/20bd4ea61b53e89f4d8c6531d59f19ab.svg"/>    
              </button> -->
-            <owl-carousel-o [options]="ProductOptions" #owlElement (translated)="checkCarousel($event)">
+            <owl-carousel-o [options]="ProductOptions"  #owlElement (translated)="checkCarousel($event)"> 
                 @for(product of product_arr ; track product) {
                     <ng-template carouselSlide>
                         <div class="card" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
-                            <app-product [data]="{type:'products',values:product}"> </app-product>
+                            <app-product  (disableParentSlide)="handleParentSlide($event)" [data]="{type:'products',values:product}"> </app-product>
                         </div>
                     </ng-template> 
                 }
@@ -152,7 +152,7 @@
             @for(service of service_arr ; track service ) {
                 <ng-template carouselSlide>
                     <div class="card" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
-                        <app-product [data]="{type:'services',values:service}" > </app-product>
+                        <app-product (disableParentSlide)="handleParentSlide($event)" [data]="{type:'services',values:service}" > </app-product>
                     </div>
                 </ng-template> 
             }

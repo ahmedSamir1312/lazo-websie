@@ -1,26 +1,39 @@
 @if(items && type!='seller') {
-    <section class="product" (click)="viewItemsDetails(items?.id)">  
-        <div class="coverPhoto" [lazyBackground]="items?.imagePath">
-            <div class="overlay"></div>
-        </div> 
-         
-        <div class="content"> 
-            <div class="wish_heart" (click)="addToWishList(); $event.stopPropagation()">
-                <img src="assets/shared/{{items?.in_wishlist?'wishlist_icon':'not_wishlist_icon'}}.svg" height="38px" [ngClass]="{'img_puls':items?.in_wishlist}">
-            </div>
+   
+    <section class="product"  >  
+        <!-- <ng-container  (click)="viewItemsDetails($event,items?.id)">  -->
+        <div class="product_banner"  stopParentOndrag   (dragDetected)="onDragDetected($event)" > 
+            <owl-carousel-o [options]="customOptions" >
+                @for(banner of items?.images ; track banner ) {
+                    <ng-template carouselSlide>
+                        <div (click)="viewItemsDetails($event,items?.id)" (dragStarted)="!isMobile ? pauseParentCarousel() : ''" (dragEnded)="!isMobile ? resumeParentCarousel() :'' "> 
+                        <div class="overlay"></div>  
+                        <div class="content"> 
+                            <div class="wish_heart" (click)="addToWishList(); $event.stopPropagation()">
+                                <img src="assets/shared/{{items?.in_wishlist?'wishlist_icon':'not_wishlist_icon'}}.svg" title="product"  [ngClass]="{'img_puls':items?.in_wishlist}">
+                            </div>
+                            
+                            <div class="type" [hidden]="items?.type != 'ready_made_gifts'" >
+                                <img src="assets/shared/gift.svg"  height="20px" width="20px" title="product"> 
+                                <span class="mx-1 mb-1">Ready Gifts</span>
+                            </div>
+                          
+                            <div  [ngClass]="{'rating':(items?.type == 'ready_made_gifts') ,'mobile_rating':(items?.type != 'ready_made_gifts')}" >
+                                <span>{{items?.overall_rating ?(items?.overall_rating) : 0 }}.0 </span> 
+                                <img class="mb-1 me-1" src="assets/icons/Star.svg" height="15px" width="15px" title="product">  
+                                <span class="text-light">({{items?.ratings_count ? (items?.ratings_count) : 0}})</span>
+                            </div>
+                        </div>  
+                        <div class="coverPhoto"  [lazyBackground]="banner?.imagePath"></div>
+                       </div>
+                    </ng-template> 
+                }
+            </owl-carousel-o>
             
-            <div class="type" [hidden]="items?.type != 'ready_made_gifts'" >
-                <img src="assets/shared/gift.svg" alt="" title="product"> 
-                <span class="mx-1 mb-1">Ready Gifts</span>
-            </div>
-          
-            <div  [ngClass]="{'rating':(items?.type == 'ready_made_gifts') ,'mobile_rating':(items?.type != 'ready_made_gifts')}" >
-                <span>{{items?.overall_rating ?(items?.overall_rating) : 0 }}.0 </span> 
-                <img class="mb-1 me-1" src="assets/icons/Star.svg" height="15px" width="15px" title="product">  
-                <span class="text-light">({{items?.ratings_count ? (items?.ratings_count) : 0}})</span>
-            </div>
-        </div>   
-        <div class="details mt-2"> 
+        </div> 
+       
+       
+        <div class="details mt-2"  (click)="viewItemsDetails($event,items?.id)"> 
             <h2 class="mb-1 name"> {{items?.name |titlecase}}</h2>
             <h3 class="text-secondary name mb-1"> By {{items?.provider_name|titlecase}} </h3>
             <h3 class="text-danger mb-1 price">
@@ -33,20 +46,21 @@
                 }
             </h3> 
         </div>
+       <!-- </ng-container> -->
     </section> 
 }
 
 @else if(items && type == 'seller') {   
-    <section class="seller" (click)="viewStoreDetails(0,items?.id)"> 
+    <section class="seller position-relative" (click)="viewStoreDetails(0,items?.id)"> 
         <div class="coverPhoto seller_photo" [lazyBackground]="items?.coverImagePath"> </div> 
         <div class="overlay"></div> 
         <div class="content"> 
             @if(items?.is_promoted == '1'){ 
                 <div class="promoted"> 
-                    <img src="assets/shared/promoted.png"  title="product" height="60px">   
+                    <img src="assets/shared/promoted.png" title="product" height="60px">    <!--height="60px"-->
                 </div> 
             } 
-            <div class="rating" [ngStyle]="{'top':items?.is_promoted == '1' ? '57%' : '83%' }">
+            <div class="rating" > <!-- [ngStyle]="{'top':items?.is_promoted == '1' ? '57%' : '83%' }"-->
                 <span>{{items?.overall_rating ?(items?.overall_rating) : 0 }}.0 </span> 
                 <img class="mb-1 me-1" src="assets/icons/Star.svg" height="15px" width="15px" title="product">  
                 <span class="text-light">({{items?.ratings_count ? (items?.ratings_count) : 0}})</span>
@@ -61,4 +75,27 @@
         <p class="col-12 text-danger"> Sorry , No Data Found</p>
     </section>     
 }
+ 
+ 
+<!--      
+      <div class="card-item">
+  
+      
+        <div class="inner-carousel-wrapper">
+          <div class="image-overlay">Overlay ثابت</div>
+  
+          <owl-carousel-o [options]="customOptions">
+            <ng-template carouselSlide *ngFor="let img of items.images">
+              <img [src]="img" alt="img" />
+            </ng-template>
+          </owl-carousel-o>
+        </div>
+  
+     
+        <div class="card-content">
+          <h4>{{' card.title' }}</h4>
+        </div>
+  
+      </div>
+   -->
  

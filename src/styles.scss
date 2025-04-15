@@ -174,27 +174,7 @@ input::-webkit-inner-spin-button {
       left: 0px;
       width: 100%;
       margin: auto;
-    //   left: 40%;
-    //   @media (max-width: 1024px) {  
-    //     left: 36%;
-    //   } 
-    //  @media (max-width: 768px) {  
-    //   left: 32%; 
-    //  // bottom: 12px;  
-    //  } 
-    //  @media (max-width: 500px) {  
-    //   left: 25%; 
-    //  // bottom: 12px; 
-    //  } 
-    //  @media (max-width: 400px) {  
-    //   left: 20%;  
-    //  // bottom: 12px;
-    // } 
-    //  @media (max-width: 350px) {  
-    //   left: 17%;  
-    //  // bottom: 12px;
-    //  } 
-
+     
       .owl-dot {
         span {
           width: 35px;
@@ -224,7 +204,7 @@ input::-webkit-inner-spin-button {
 
   }
  
-  .product_carousel , .seller_carousel ,.gift_carousel{ 
+  .product_carousel ,.seller_carousel ,.gift_carousel{ 
 
     .owl-carousel.owl-drag .owl-item {
        height: auto !important;
@@ -363,6 +343,9 @@ input::-webkit-inner-spin-button {
       border-radius: 50% !important;
     }
    }
+
+ 
+ 
   }
 
 ////////////////////////Here carousel style /////////////////////////

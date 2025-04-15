@@ -1,5 +1,5 @@
-import { Component, Input,  OnInit } from '@angular/core';
-import { BreakpointObserver } from '@angular/cdk/layout';
+import { Component, EventEmitter, Input,  OnInit, Output } from '@angular/core';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { CommonModule } from '@angular/common';
 import {  Router, RouterModule } from '@angular/router';
 import { HttpClientModule } from '@angular/common/http';
@@ -10,11 +10,14 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { UnauthWishlistComponent } from '../unauth-wishlist/unauth-wishlist.component';
 import { LazyBackgroundDirective } from '../../directives/lazy-background.directive';
 import { TranslateModule } from '@ngx-translate/core';
+import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
+import { StopParentOndragDirective } from '../../directives/stop-parent-ondrag.directive';
+ 
 // import Aos from 'aos';
 @Component({
   selector: 'app-product',
   standalone: true,
-  imports: [CommonModule ,HttpClientModule , RouterModule ,TranslateModule ,LazyBackgroundDirective ] ,  
+  imports: [CommonModule ,HttpClientModule , RouterModule ,TranslateModule ,CarouselModule ,LazyBackgroundDirective ,StopParentOndragDirective] ,  
   templateUrl: './product.component.html',
   styleUrl: './product.component.scss'
 })
@@ -26,15 +29,45 @@ export class ProductComponent implements OnInit {
   items:any=[];
   type:any=''; 
   sent_type:any ;
-  
+  customOptions : OwlOptions ;
+  isDragging:boolean=false
   constructor(private observer:BreakpointObserver , public router:Router , private cart:CartService  ,public modalService: BsModalService, public service:PublicService, private toastr:ToastrService) {
-    this.observer.observe(['(max-width:500px)']).subscribe((screenSizes: any) => {  
+    this.observer.observe([ Breakpoints.XSmall, Breakpoints.Small , Breakpoints.Medium  ]).subscribe((screenSizes: any) => {  //['(max-width:500px)']
       if (screenSizes.matches) {
+        this.isDragging =true;
         this.isMobile = true;
       } else {
         this.isMobile = false;
       }
+
+      console.log(" Breakpoints.Medium ", Breakpoints.Medium )
     })
+
+    this.customOptions  = {
+      rtl:false,
+      loop: false,
+      rewind: false,
+      mouseDrag: (this.isMobile ? false: true),
+      touchDrag: (this.isMobile ? false: true),
+      pullDrag: (this.isMobile ? false: true),
+      navSpeed: 700,
+      navText: ['',''],
+      dots: true,
+      autoHeight: true,
+      autoWidth: true,
+      responsive: {
+        0: {
+          items: 1,
+        },
+        600: {
+          items: 1,
+        },
+        1000: {
+          items: 1,
+        }
+      },
+      nav: false
+    }
   } 
   ngOnInit(): void {
     // Aos.init();  
@@ -140,7 +173,11 @@ export class ProductComponent implements OnInit {
       }) ;
     })
   }
-  viewItemsDetails(item_id:any) {
+  viewItemsDetails(event:MouseEvent ,item_id:any) {
+     if (!this.isDragging ) {
+       event.preventDefault(); 
+     }
+     else { 
     window.scrollTo({
       top:  0,
       behavior: 'smooth',
@@ -150,7 +187,40 @@ export class ProductComponent implements OnInit {
     this.router.navigate(['/'+`${this.sent_type}`,item_id])
     this.router.routeReuseStrategy.shouldReuseRoute = function () {
       return false;
-    };
+     };
+    }
+   this.isDragging=false
+ } 
+
+ 
+ @Output() disableParentSlide = new EventEmitter<boolean>();
+
+ pauseParentCarousel() {
+  if(!this.isMobile) {
+    this.disableParentSlide.emit(true);
+  } 
+  else {
+    this.isDragging=true ;
+    this.disableParentSlide.emit(true);
   }
+ 
+ }
+
+ resumeParentCarousel() {
+  if(!this.isMobile) {
+   this.disableParentSlide.emit(false);
+  }
+  else {
+    this.isDragging=true ;
+    this.disableParentSlide.emit(true);
+  }
+ }
+
+ 
+
+ onDragDetected(isDragging: boolean) {
+  // console.log("isDragging",isDragging)
+  this.isDragging=isDragging
+}
  
 }

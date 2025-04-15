@@ -28,7 +28,7 @@
   z-index: 1;  
   border-radius:5px;
   height: 222px;
- 
+  // background-color: rgb(138 9 9 / 59%);
   // @media (max-width: 425px) {  height:120px;} 
 }
  
@@ -43,62 +43,63 @@
   cursor: pointer;
   
   .wish_heart {
-    position: relative;
+  
     width: fit-content;
-    top: 4%;
-    left: 80%;
-    @media (max-width: 425px) { left: 81%;  img { height: 30px;}} 
-    @media (max-width: 375px) { left: 80%;} 
-    @media (max-width: 320px) { left: 76%;} 
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    @media (max-width:768px) { right: 18px;} 
+    img {
+      height: 38px !important;
+      @media (max-width:768px) { height: 30px !important;} 
+    }
   }
 
   .rating {
-    position: relative;
-    left: 5%;
     background: rgb(17 17 17 / 30%);
     width: fit-content;
     padding: 6px;
     border-radius: 14px;
-    top:50% ;
-    @media (max-width: 425px) {top:55% !important; }
+    position: absolute;
+    left: 10px;
+    bottom: 8px;
+    @media (max-width: 425px) {font-size:12px; padding: 4px;} 
   }
 
   .type {
-    position: relative;
-    bottom: 12%;
-    left: 5%;
+    position: absolute;
+    top: 8px;
+    left: 10px;
     background: rgb(17 17 17 / 30%);
     width: fit-content;
     padding: 6px;
     border-radius: 14px;
-    @media (max-width: 425px) { bottom: 10%;} 
+    @media (max-width: 425px) { padding: 4px;} 
     img {
       vertical-align: sub !important;
       @media (max-width: 425px) { height:17px;} 
     }
     span {
-      @media (max-width: 425px) { font-size:10px;} 
+      @media (max-width: 425px) { font-size:12px;} 
     }
   }
 
   .mobile_rating {
-    position: relative;
-    left: 5%;
+    
     background: rgb(17 17 17 / 30%);
     width: fit-content;
     padding: 6px;
     border-radius: 14px;
-    top:64% !important;
-    @media (max-width: 425px) { top:70% !important; }
+    position: absolute;
+    left: 10px;
+    bottom: 8px;
   }
 
   .promoted {
     width: fit-content;
-    position: relative;
-    top: 0%;
-    left: 75%;
-    @media (max-width:375px) {  left: 70%;} 
-    @media (max-width:320px) {  left: 65%;}
+    position: absolute;
+    right: 0px;
+    top: 0px;
   }
 }
  
@@ -157,4 +158,33 @@ h2 {
   }
 }
 
-// @media (max-width: 425px) {top:55% !important; }
+
+::ng-deep {
+  // .product_banner {
+  //   .owl-carousel .owl-nav.disabled { 
+  //     display: none !important;
+  //   }
+  // }
+   
+  
+
+  .owl-carousel .owl-item img[title="product"] { // for star rating image 
+    width:auto !important ;
+    display: inline !important ;
+  }
+  
+  .product {
+    .product_banner {
+      .owl-carousel .owl-nav.disabled { 
+         display: none !important;
+      }
+      .owl-theme .owl-dots .owl-dot span {
+        @media (max-width:1024px) {  display: none  !important; }
+     }
+    }
+  }
+ 
+ 
+ 
+}
+ 

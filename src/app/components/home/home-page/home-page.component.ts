@@ -1,10 +1,10 @@
-import { Component, ElementRef, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, OnInit, SimpleChanges, ViewChild, ViewEncapsulation } from '@angular/core';
 import {  RouterModule } from '@angular/router';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
  
 import { ProductComponent } from '../../../shared/product/product.component';
  
-import { map } from 'rxjs';
+import { map, timer } from 'rxjs';
 import { PublicService } from '../../../services/public.service';
 import { HttpClientModule } from '@angular/common/http';
  
@@ -61,15 +61,16 @@ export class HomePageComponent implements OnInit{
     },
     nav: false
   }
- 
-  ProductOptions: OwlOptions = {
+
+  parentSlideDisabled = false;
+  ProductOptions: any = {
     rtl:false,
     loop: false,
     rewind: false,
     center:false,
-    mouseDrag: true,
-    touchDrag: true,
-    pullDrag: true,
+    mouseDrag:false, 
+    touchDrag: true, 
+    pullDrag:false, 
     margin:10,
     navSpeed: 700,
     dots: false,
@@ -143,7 +144,7 @@ export class HomePageComponent implements OnInit{
   public list_show:boolean=false ;
   disablePrev = true; // Initially disable the "Previous" button
   disableNext = false;
-  constructor(private public_service:PublicService  , public element:ElementRef ,private translate:TranslateService ,private observer: BreakpointObserver) {  
+  constructor(private public_service:PublicService , private cdRef: ChangeDetectorRef , public element:ElementRef ,private translate:TranslateService ,private observer: BreakpointObserver) {  
  
     window.scrollTo({
       top:  0,
@@ -190,7 +191,30 @@ export class HomePageComponent implements OnInit{
   //  this.topProducts();
   //  this.topServices();
   }
- 
+
+  ngAfterViewInit() {
+    this.cdRef.detectChanges();
+  }
+  
+  @ViewChild('owlElement', { static: false }) owlElement:any;
+   handleParentSlide(disable: boolean) {
+    this.parentSlideDisabled =disable
+    if (this.parentSlideDisabled) {
+     
+      this.ProductOptions.mouseDrag=false;
+      this.ProductOptions.touchDrag=false;
+      this.ProductOptions.pullDrag= false;
+   
+    }
+    this.cdRef.detectChanges();
+    timer(100).subscribe(() => {
+      // التأكد من إعادة تهيئة الكاروسيل بعد التغييرات
+      if (this.owlElement) {
+        this.owlElement.refresh();
+      }
+    });
+  }
+
   homeBanners(){
     this.public_service.homeBanners.pipe(map((response:any)=>response)).subscribe((banners:any)=>{
       this.banners_arr=banners ;
@@ -230,7 +254,7 @@ export class HomePageComponent implements OnInit{
   //   })
   // }
 
-  @ViewChild('owlElement', { static: false }) owlElement:any;
+ 
   checkCarousel(event: any) {
     // const currentIndex = event.startPosition;
     // const totalItems = event.slides.length;

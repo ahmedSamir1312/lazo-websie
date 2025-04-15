@@ -9,17 +9,18 @@ import { CommonModule } from '@angular/common';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { TranslateModule } from '@ngx-translate/core';
 import { OwlButtonsDirective } from '../../../directives/owl-buttons.directive';
+import { PreventClickDragDirective } from '../../../directives/prevent-click-drag.directive';
 
 @Component({
   selector: 'mobile-categorty-occasion',
   standalone: true,
-  imports: [HttpClientModule ,RouterModule ,CarouselModule,CommonModule ,TranslateModule ,OwlButtonsDirective],
+  imports: [HttpClientModule ,RouterModule ,CarouselModule,CommonModule ,TranslateModule ,PreventClickDragDirective ,OwlButtonsDirective],
   templateUrl: './mobile-categorty-occasion.component.html',
   styleUrl: './mobile-categorty-occasion.component.scss'
 })
 export class MobileCategortyOccasionComponent implements OnInit { 
   @ViewChild('owlCarousel') owlCarousel: any;
-  owlCarouselInstance :any;
+  // owlCarouselInstance :any;
   categories:any=[];
   smallCategories:any=[]
   occasions:any=[];
@@ -69,7 +70,7 @@ export class MobileCategortyOccasionComponent implements OnInit {
       },
     } 
   }
- 
+  
   constructor(private public_service:PublicService , private filter_service:FilterService ,private top_service:TopService , private router:Router) {}
   ngOnInit(): void {
 
@@ -117,7 +118,6 @@ export class MobileCategortyOccasionComponent implements OnInit {
   }
 
   filterOccaionHomePage(event:MouseEvent , occasion :any  ){
-    
     if (this.isDragging ) {
       event.preventDefault(); 
     }
@@ -139,31 +139,9 @@ export class MobileCategortyOccasionComponent implements OnInit {
     return result;
   }
  
-  onOwlInit(owl: any) {
-     this.owlCarouselInstance = owl;
-  }
-
-  //////////to handel not click incase of dargging///////////
   private isDragging = false; 
-  private startX = 0;  
-  private startY = 0; 
-  private threshold = 10; 
-
- 
-  onMouseDown(event: MouseEvent) {
-    this.startX = event.clientX;
-    this.startY = event.clientY;
-    this.isDragging = false; 
+  onDragCheck(isDragging: any) {
+   this.isDragging = isDragging; 
   }
-
  
-  onMouseMove(event: MouseEvent) {
-    const diffX = Math.abs(event.clientX - this.startX);
-    const diffY = Math.abs(event.clientY - this.startY);
-
-    if (diffX > this.threshold || diffY > this.threshold) {
-      this.isDragging = true;  
-    }
-  }
-
 }
