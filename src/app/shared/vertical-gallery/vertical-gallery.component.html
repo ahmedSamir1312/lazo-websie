@@ -3,6 +3,7 @@
  
   <div class="row justify-content-center" [ngClass]="{'sticky_col pb-0': !isMobile , 'fixed_col': isMobile}">
   @if(!isMobile) { 
+  
     <div class="small_gallery col-lg-2 col-md-3 col-3 px-1 text-start">  <!-- m-auto align-self-center-->
       @for( small_image of productImages  ; track small_image; let index=$index) { 
       <div class="image-preview" (click)="slider.to(small_image.imagePath); changeimage(index)" [ngClass]="{'active': startPosition == index}">
@@ -24,6 +25,7 @@
           }
         </owl-carousel-o>  
     </div>
+ 
   }
   <div class="col-12 order_item" [ngClass]="{'mt-3': !isMobile}"> 
     <div class="row"> 

@@ -1,0 +1,57 @@
+@import '../../../assets/variables.scss';
+.dashboard {
+    height: 100%;
+    width: 40%;
+    position: absolute;
+    background-color:$white;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    overflow-y: scroll !important; 
+    overflow-x: hidden;
+    
+    @media (max-width:1440px) {  
+        width:50%;
+    }
+
+    @media (max-width:768px) {  
+        width:85%;
+    }
+ 
+    &::-webkit-scrollbar {
+        width:5px !important ;
+        height:5px !important;
+      }
+    
+      &::-webkit-scrollbar-track {
+        background: $light;
+      }
+    
+      &::-webkit-scrollbar-thumb {
+        background:$danger ;
+        border-radius: 30px;
+      }
+    
+      &::-webkit-scrollbar-thumb:hover {
+        background:$danger ;
+      }
+      
+    .notifications {
+        box-shadow: 0px 5px 15px 0px #f2eeeebf;
+        cursor: pointer;
+        .time {
+            color:#667085;
+        }
+    }
+    
+   
+}
+
+ 
+
+.dashboard.show {
+    animation-name: fadeInRight;
+    animation-duration: 2s ;
+    animation-iteration-count: 1;
+}
+ 

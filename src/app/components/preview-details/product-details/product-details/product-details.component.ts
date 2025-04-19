@@ -1,5 +1,5 @@
 import { CommonModule, ViewportScroller } from '@angular/common';
-import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
 import { FormsModule } from '@angular/forms';
  
 import { ActivatedRoute, NavigationEnd, Router, RouterModule } from '@angular/router';
@@ -20,12 +20,13 @@ import { TranslateModule } from '@ngx-translate/core';
 import { PublicService } from '../../../../services/public.service';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { LazyBackgroundDirective } from '../../../../directives/lazy-background.directive';
+import { ProductDetailsPlaceholderComponent } from '../../../../shared/product-details-placeholder/product-details-placeholder.component';
  
 
 @Component({
   selector: 'app-product-details',
   standalone: true,
-  imports: [ CommonModule,RouterModule ,TranslateModule ,CarouselModule,FormsModule ,VerticalGalleryComponent ,RatingReviewComponent ,LazyBackgroundDirective,ReadMoreDescriptionComponent ,ProductComponent ,ItemListsComponent], 
+  imports: [ CommonModule,RouterModule ,TranslateModule ,CarouselModule,FormsModule ,VerticalGalleryComponent ,RatingReviewComponent ,LazyBackgroundDirective,ReadMoreDescriptionComponent ,ProductDetailsPlaceholderComponent ,ProductComponent ,ItemListsComponent], 
   templateUrl: './product-details.component.html',
   styleUrl: './product-details.component.scss',
   encapsulation: ViewEncapsulation.None
@@ -241,5 +242,17 @@ export class ProductDetailsComponent implements OnInit {
       }) ;
     })
     
+  }
+
+  // @ViewChild('review') review!: ElementRef;
+  @ViewChild('review', { static: false }) review!: ElementRef;
+
+  scrollToSection(): void {
+    this.review.nativeElement.scrollIntoView({ behavior: 'smooth' });
+
+  //   const element = document.getElementById('smooth');
+  // if (element) {
+  //   element.scrollIntoView({ behavior: 'smooth' });
+  // }
   }
 }

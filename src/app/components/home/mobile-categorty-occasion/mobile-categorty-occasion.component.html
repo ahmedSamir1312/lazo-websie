@@ -1,5 +1,5 @@
 @if(type=='category' && smallCategories.length!=0) { 
-<owl-carousel-o [options]="ProductOptions"   (drag)="$event.preventDefault() ; $event.stopPropagation()" owlButtons> <!-- [owlCarousel]="owlCarouselInstance" (initialized)="onOwlInit(owlCarousel)"-->
+<owl-carousel-o [options]="ProductOptions" (drag)="$event.preventDefault() ; $event.stopPropagation()" owlButtons> <!-- [owlCarousel]="owlCarouselInstance" (initialized)="onOwlInit(owlCarousel)"-->
    @for(category of smallCategories ; track category) { 
      <ng-template carouselSlide>
       <div class="carousel-item">

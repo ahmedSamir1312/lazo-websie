@@ -43,6 +43,14 @@ export class MobileNavbarComponent implements OnInit {
  
   ngOnInit() {}
 
+  @Output() categoryMenuEvent = new EventEmitter<boolean>();
+  menuToggle:boolean=true;
+  categoryMenuToggle(status:any) {
+    this.menuToggle=!this.menuToggle;
+    this.categoryMenuEvent.emit(status)
+  }
+
+
   changeLanguage(lang:any){
     if(lang=='ar') {
       this.lang='en';

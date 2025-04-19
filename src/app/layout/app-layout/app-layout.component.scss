@@ -1,3 +1,4 @@
+@import '../../../assets/variables.scss';
 .layout {
     position: relative;
     z-index: 1;
@@ -32,17 +33,71 @@
     animation-iteration-count: 1;
 
 }
-
+ 
 .notification-nav.hide { 
-   animation-name: fadeInLeft ;  
-}
+    animation-name: fadeInLeft ;  
+ }
+ 
+ .notification-nav.show { 
+     width: 100%;
+     animation-name: fadeInRight;
+ }
 
-.notification-nav.show { 
+  .category-nav {
+    background:#0b0b0b69;
+    color: #454544;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 300px;
+    z-index: 9999;
+    padding: 20px;
+    opacity: 0;
+    transform: translateX(-100%);
+    animation-fill-mode: forwards;
+    animation-timing-function: ease-in-out;
+    animation-duration:1s ;
+    display: none;  
+ 
+    
+  }
+  
+  .category-nav.show {
+    display: block;
     width: 100%;
-    animation-name: fadeInRight;
-}
+    animation-name: fadeInFromLeft;
+  }
+  
+  .category-nav.hide {
+    animation-name: fadeOutToLeft;
+  }
+   
 
-@keyframes fadeInRight {
+  @keyframes fadeInFromLeft {
+    from {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  
+  @keyframes fadeOutToLeft {
+    from {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+  }
+
+
+  @keyframes fadeInRight {
     from {
     opacity: 0;
     transform: translateX(300px);
@@ -66,5 +121,3 @@ to {
 } 
 
 }
- 
- 

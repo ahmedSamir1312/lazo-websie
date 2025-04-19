@@ -179,7 +179,8 @@ input::-webkit-inner-spin-button {
         span {
           width: 35px;
           height: 4px;
-          margin: 5px 7px;
+          // margin: 5px 7px;
+          margin: 2px;
           background:$white ;
           display: block;
           transition: opacity 200ms ease;

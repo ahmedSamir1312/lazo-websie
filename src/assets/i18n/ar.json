@@ -288,10 +288,10 @@
       "NO_AVAILABLE_OCCASIONS": "لا توجد مناسبات متاحة",
   
       "COLOR": "لون المنتج:",
-  
+      "NO_AVAILABLE_COLOR":"لا توجد ألوان متاحة",
       "SIZE": "حجم المنتج:",
       "NO_AVAILABLE_SIZE": "لا توجد مقاسات متاحة",
-  
+      "NO_AVAILABLE_DATA":"لا توجد بيانات متاحة", 
       "SOLD_BY": "مباع بواسطة",
       "RATING_REVIEWS": "التقييمات و المراجعات",
       "BASED_ON": "استنادًا إلى",

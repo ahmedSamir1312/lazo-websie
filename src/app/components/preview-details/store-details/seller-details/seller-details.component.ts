@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatTabsModule } from '@angular/material/tabs';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
@@ -11,19 +11,24 @@ import { SearchByNamePipe } from '../../../../pipes/search-by-name.pipe';
 import { ReadMoreDescriptionComponent } from '../../../../shared/read-more-description/read-more-description.component';
 import { RatingReviewComponent } from '../../product-details/rating-review/rating-review.component';
 import { TranslateModule } from '@ngx-translate/core';
- 
- 
+import { FilterStoreCategoriesComponent } from '../filter-store-categories/filter-store-categories.component';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { FilterService } from '../../../../services/filter.service';
+import { DetailsService } from '../../../../services/details.service';
+  
  
 @Component({
   selector: 'app-seller-details',
   standalone: true,
-  imports: [CommonModule ,TranslateModule,RouterModule ,FormsModule, MatButtonModule, MatMenuModule , ReactiveFormsModule ,NgSelectModule,MatTabsModule,StoreCategoriesProductsComponent ,ReadMoreDescriptionComponent ,RatingReviewComponent],
+  imports: [CommonModule ,TranslateModule,RouterModule ,FormsModule, MatButtonModule, MatMenuModule , ReactiveFormsModule ,NgSelectModule,MatTabsModule,StoreCategoriesProductsComponent ,ReadMoreDescriptionComponent ,RatingReviewComponent , FilterStoreCategoriesComponent],
   templateUrl: './seller-details.component.html',
-  styleUrl: './seller-details.component.scss'
+  styleUrl: './seller-details.component.scss',
+ 
 })
 
 export class SellerDetailsComponent implements OnInit {
   public reciever:boolean=false ;
+  public checked_categories:any=[];
   public id:any= this.route.snapshot.params['id'];
   public type:any ;
   public details:any ;
@@ -35,9 +40,18 @@ export class SellerDetailsComponent implements OnInit {
   searchText:any ;
   searchArr:any=[]
   
- 
-  constructor(private route:ActivatedRoute , private router:Router , private formbuilder:FormBuilder) {
-     
+  isMobile:boolean=false;
+  constructor(private route:ActivatedRoute , private router:Router , private formbuilder:FormBuilder , private observer:BreakpointObserver , private details_service:DetailsService) {
+    this.observer.observe(['(max-width:800px)'] ).subscribe((screenSizes: any) => {  
+        if (screenSizes.matches) { 
+          this.isMobile=true;
+        }
+        else {
+          this.isMobile=false;
+        }
+      })
+         
+
     switch(this.route.snapshot.params['type']) { 
       case '0' : {
         this.type='products' ;
@@ -52,27 +66,34 @@ export class SellerDetailsComponent implements OnInit {
         break;
       }
     }
+
+    this.details_service.getRefreshSideCategoriesFilter().subscribe((value:any)=>{
+      if(value) {
+        if(value?.selected && value?.selected.length!=0) {
+          this.checked_categories=value?.selected
+          this.reciever=value?.status
+          sessionStorage.setItem('category_filter',JSON.stringify(this.checked_categories))
+          console.log("detaillllls",this.checked_categories , this.reciever)
+        }
+      }
+      else if (value==null) {
+        this.checked_categories=[]
+        this.reciever=false
+      }
+    })
   }
  
   ngOnInit(): void {
 
     this.route.data.subscribe((res:any)=>{ 
-      this.reciever=false 
+       this.reciever=false 
       this.details= res?.data?.data ;
       this.categories=this.details?.categories ;
       
       if (this.type=='reviews'){
         this.feedBack=this.details
-        console.log("DSDSFSDFSDFSDFSDFSDFF33333333333",this.feedBack)
       }
-    })
- 
-    const cats = this.categories.map((control:any) => this.formbuilder.control(false));
-
-    this.form = this.formbuilder.group({
-      categories_ids: this.formbuilder.array(cats), 
-    });
-  
+    })  
   }
   
 
@@ -87,32 +108,19 @@ export class SellerDetailsComponent implements OnInit {
       return false;
     };
   }
- 
-  get Categories():any {
-    return this.form.get('categories_ids') as FormArray;
+
+  filterMenuToggle(event:any){
+    this.details_service.setRefreshSideCategoriesFilter({status:true , items :this.categories})
   }
 
-  checked_categories:any=[];
-  selectedFilterCategories :any=[];
-  getCheckedValues(event:any) {
-    this.checked_categories=[]
-    const selectedCategories:any= this.form.value.categories_ids.map((checked:any, i:any) => checked ? this.categories[i].id : null).filter((value:any) => value !== null);
-    selectedCategories.forEach((select:any) => {
-      this.selectedFilterCategories=this.categories.filter((cat:any)=>{
-        if(cat.id==select) {
-          return cat ;
-        }
-      })
-      this.checked_categories.push(...this.selectedFilterCategories)
-      this.reciever=true ;
-    })
-
-    if(this.checked_categories.length==0) {
-      this.checked_categories=this.categories
-    }
-
-  // console.log("checked_categories",this.checked_categories)
-  
-  }
  
+  getCategoriesFilter(event:any) {
+    this.checked_categories=event.selected_categories;
+    this.reciever =event.reciever;
+  }
+
+  ngOnDestroy() { 
+     sessionStorage.removeItem('category_filter')
+     this.details_service.setRefreshSideCategoriesFilter(null)
+  }
 }

@@ -12,12 +12,16 @@ import { NotificationComponent } from '../../components/account/notification/not
 import { MobileSideFilterComponent } from '../../shared/mobile-side-filter/mobile-side-filter.component';
 import { EventEmitterService } from '../../services/event-emitter.service';
 import { FilterService } from '../../services/filter.service';
+import { DetailsService } from '../../services/details.service';
+import { MobileCategoryFilterComponent } from '../../shared/mobile-category-filter/mobile-category-filter.component';
+import { NewTopbarCategeoryOccasionComponent } from '../../components/filter/new-topbar-categeory-occasion/new-topbar-categeory-occasion.component';
+import { FooterComponent } from '../../shared/footer/footer.component';
 // import { TopbarFilterComponent } from '../../components/filter/topbar-filter/topbar-filter.component';
  
-@Component({
+@Component({ 
   selector: 'app-app-layout',
   standalone: true,
-  imports: [RouterModule, TranslateModule,NavbarComponent, MobileSideFilterComponent  ,CartComponent ,NotificationComponent,MobileNavbarComponent ,CommonModule ,HideCartDirective],
+  imports: [RouterModule, TranslateModule,NavbarComponent, MobileSideFilterComponent  ,CartComponent ,NotificationComponent,MobileNavbarComponent ,MobileCategoryFilterComponent ,CommonModule ,HideCartDirective ,NewTopbarCategeoryOccasionComponent ,FooterComponent], 
   templateUrl: './app-layout.component.html',
   styleUrl: './app-layout.component.scss',
 })
@@ -27,10 +31,13 @@ export class AppLayoutComponent implements OnInit{
   cartHide:boolean=false ;
   bellHide:boolean=false ;
   filterHide:boolean=false;
+  categoriesHide:boolean=false ;
+  categoryMenuHide:boolean=false;
   mob_toggle:boolean=false;
   mob_toggle_filter:boolean=false;
   isDetailsPage:boolean=false
-  constructor( private router:Router ,private observer: BreakpointObserver ,public eventEmitterService: EventEmitterService ,private filter_service:FilterService) {
+  // categories:any=[];
+  constructor( private router:Router ,private observer: BreakpointObserver ,public eventEmitterService: EventEmitterService ,private filter_service:FilterService , private details_service:DetailsService) {
     window.scrollTo({
       top:  0,
       behavior: 'smooth',
@@ -38,9 +45,11 @@ export class AppLayoutComponent implements OnInit{
     
     if((this.router.url.split('/')[1] == 'product') || this.router.url.split('/')[1] == 'service') {
       this.isDetailsPage=true
-    }else {
+    }
+    else {
       this.isDetailsPage=false
     }
+
     // this.observer.observe(['(max-width:500px)']).subscribe((screenSizes: any) => {
     //   if (screenSizes.matches) {
     //    this.mob_toggle=true
@@ -49,11 +58,12 @@ export class AppLayoutComponent implements OnInit{
     //   //  document.body.style.overflowY = 'auto';
     //   }
     // });
-    this.observer.observe([ Breakpoints.XSmall, Breakpoints.Small , Breakpoints.Medium , Breakpoints.Large ,Breakpoints.XLarge ] ).subscribe((screenSizes: any) => { //['(max-width:800px)']
+    this.observer.observe([ Breakpoints.XSmall, Breakpoints.Small , Breakpoints.Medium , Breakpoints.Large ,Breakpoints.XLarge, '(max-width:425px)'] ).subscribe((screenSizes: any) => { //['(max-width:800px)']
         if (screenSizes.matches) { 
           if (screenSizes.breakpoints[Breakpoints.XSmall] ) { // mobile and tablet
             this.mob_toggle_filter=true
             this.mob_toggle=true
+            
           } 
           else if( screenSizes.breakpoints[Breakpoints.Small]) {
             this.mob_toggle_filter=true
@@ -64,9 +74,17 @@ export class AppLayoutComponent implements OnInit{
             this.mob_toggle_filter=false
             this.mob_toggle=false
             this.filterHide=false;
+            
           }
         }
+        console.log("screenSizes.matches",screenSizes.matches)
     });
+
+    // this.observer.observe(['(max-width:425px)'] ).subscribe((screenSizes: any) => { 
+    //   if (screenSizes.matches) { 
+
+    //   }
+    // })
 
     this.filter_service.getRefreshSideFilter().subscribe((value:any)=>{
       // console.log("SSSSSSSS",typeof(value))
@@ -81,6 +99,36 @@ export class AppLayoutComponent implements OnInit{
           this.filterHide=false;
         }
       }
+    })
+
+    this.details_service.getRefreshSideCategoriesFilter().subscribe((value:any)=>{
+      this.observer.observe(['(max-width:800px)'] ).subscribe((screenSizes: any) => { 
+        if (screenSizes.matches) { 
+      // console.log("DDASASDASDASDASDASD",value!=null)
+      if(value !=null) {
+      if(typeof(value)=='boolean') {  
+      this.categoriesHide = value;
+      if(this.categoriesHide) {
+        document.body.style.overflowY = 'hidden';
+        this.categoriesHide=true;
+      }
+      else {
+        document.body.style.overflowY = 'auto';
+        this.categoriesHide=false;
+      }
+      }
+      else if(typeof(value)=='object') { 
+        this.categoriesHide=true
+        document.body.style.overflowY = 'hidden';
+      }
+      }
+      else if(value==null){
+        this.categoriesHide=false
+        document.body.style.overflowY = 'auto';
+
+      }
+    }
+  })
     })
   }
 
@@ -104,7 +152,8 @@ export class AppLayoutComponent implements OnInit{
     if(event) {
       document.body.style.overflowY = 'hidden';
       this.cartHide=true;
-    }else {
+    }
+    else {
       document.body.style.overflowY = 'auto';
       this.cartHide=false;
       // this.router.navigateByUrl(this.router.url, {replaceUrl: true}).then(() =>
@@ -116,24 +165,25 @@ export class AppLayoutComponent implements OnInit{
     if(event) {
       document.body.style.overflowY = 'hidden';
       this.bellHide=true;
-    }else {
+    }
+    else {
       document.body.style.overflowY = 'auto';
       this.bellHide=false;
     }
   } 
+ 
+  menuToggle(event:any){
+    if(event) {
+      document.body.style.overflowY = 'hidden';
+      this.categoryMenuHide=true;
+    }
+    else {
+      document.body.style.overflowY = 'auto';
+      this.categoryMenuHide=false;
+    }
+  } 
 
-  // filterMenuToggle(event:any) {
-  //   console.log(this.filterHide)
-  //   console.log("filter",event)
-  //   if(event) {
-  //     document.body.style.overflowY = 'hidden';
-  //     this.filterHide=true;
-  //   }else {
-  //     document.body.style.overflowY = 'auto';
-  //     this.filterHide=false;
-  //   }
-  // } 
-   
+ 
   closeFilter(event:MouseEvent) {
     const targetElement = event.target as HTMLElement;
     if (targetElement.closest('side-filter')) {
@@ -141,9 +191,19 @@ export class AppLayoutComponent implements OnInit{
       return;   
     }
     this.filter_service.setRefreshSideFilter(false)
-    // this.eventEmitterService.emitEvent(false)
-     
+    // this.eventEmitterService.emitEvent(false)    
   }
     
+  closeCategoryFilter(event:MouseEvent) {
+    const targetElement = event.target as HTMLElement;
+    if (targetElement.closest('filter-store-categories')) {
+      // console.log('Click inside side-filter, nothing happens');
+      // this.details_service.setRefreshSideCategoriesFilter(false)
+      return;   
+    }
+    this.details_service.setRefreshSideCategoriesFilter(false)
+    // this.eventEmitterService.emitEvent(false)    
+  }
+
 }
 

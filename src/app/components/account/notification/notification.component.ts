@@ -32,6 +32,7 @@ export class NotificationComponent  implements OnInit {
       this.toggle=false;
     })
   }
+  
   notificationMenuToggle(status:any) {
     this.notificationEvent.emit(status);
     //console.log("notification",status)

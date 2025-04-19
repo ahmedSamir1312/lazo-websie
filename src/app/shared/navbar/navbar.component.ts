@@ -27,9 +27,11 @@ export class NavbarComponent implements OnInit {
  
   @Output() cartEvent = new EventEmitter<boolean>();
   @Output() notificationEvent = new EventEmitter<boolean>();
+  @Output() categoryMenuEvent = new EventEmitter<boolean>();
   cartToggle:boolean=true ;
   pofileToggle:boolean=true ;
   bellsToggle:boolean=true ;
+  menuToggle:boolean=true;
   accountTogggle:boolean=true; 
   navbarOpen = false;
   public clicked = false;
@@ -175,6 +177,12 @@ export class NavbarComponent implements OnInit {
     this.notificationEvent.emit(status)
   }
  
+   
+  categoryMenuToggle(status:any) {
+    this.menuToggle=!this.menuToggle;
+    this.categoryMenuEvent.emit(status)
+  }
+
   @HostListener('window:scroll', ['$event'])
   
   setOrderTab() {

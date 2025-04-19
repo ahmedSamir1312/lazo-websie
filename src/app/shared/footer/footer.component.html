@@ -1,0 +1,127 @@
+<section class="footer mt-3 p-4">
+    <div class="container"> 
+        <div class="row"> 
+            <div class="col-lg-2 col-md-4 col-6"> 
+                <h3 class="mb-0 fw-semibold"> About</h3>
+                <ul class="about_list list-unstyled d-inline-block">
+                    <li> 
+                        <a> About Us </a>
+                    </li>
+                    <li>
+                    <a> Partner With Us</a>  
+                    </li>
+                    <li>
+                        <a> Privacy & Policy </a>  
+                    </li>
+                    <li>
+                        <a> Terms & Conditions </a>  
+                    </li>
+                </ul> 
+            </div>
+
+            <div class="col-lg-2 col-md-4 col-6"> 
+                <h3 class="mb-0 fw-semibold"> My Account</h3>
+                <ul class="about_list list-unstyled d-inline-block">
+                    <li [routerLink]="['/auth']">  
+                        <a>Login</a>
+                    </li>
+                    <li [routerLink]="['/profile']">  
+                        <a> My Account </a>  
+                    </li>
+                    <li>
+                        <a>Basket </a>  
+                    </li>
+                    <li  [routerLink]="['/orders']">
+                        <a> My Orders </a>  
+                    </li>
+                    <li  [routerLink]="['/wishlist']">
+                        <a>Wishlist </a>  
+                    </li>
+                </ul> 
+            </div>
+
+            <div class="col-lg-2 col-md-4 col-5"> 
+                <h3 class="mb-0 fw-semibold"> Navigation</h3>
+                <ul class="about_list list-unstyled d-inline-block">
+                    <li [routerLink]="['/filter']" [queryParams]="{ type:'products'}"> 
+                        <a>Products </a>
+                    </li>
+                    <li [routerLink]="['/filter']" [queryParams]="{ type:'services'}">
+                       <a> Services</a>  
+                    </li>
+                    <li [routerLink]="['/filter']" [queryParams]="{ type:'stores'}">
+                        <a> Sellers </a>  
+                    </li>
+                </ul> 
+            </div>
+
+            <div class="col-lg-6 col-md-12 col-7"> 
+                <div class="row">
+                    <div class="col-lg-6 col-md-6 col-12"> 
+                        <h3 class="mb-0 fw-semibold"> Customer Service</h3>
+                        <ul class="about_list list-unstyled">
+                            <li> 
+                                <a>Contact Us </a>
+                            </li>
+                            <li>
+                               <a> FAQ</a>  
+                            </li>
+                        </ul> 
+                        <div class="follow_us" >
+                            <h3 class="mb-0 fw-semibold">Follow Us</h3>
+                            <ul class="social_list list-unstyled">
+                                <li> facebook</li>
+                                <li> twitter</li>
+                            </ul>
+                        </div>
+                      
+                    </div>
+                   
+                    <div class="col-lg-6 col-md-6 col-12 download_app"> 
+                        <h3 class="mb-0 fw-semibold"> Download App</h3>
+                        <div class="row my-1">
+                            <div class="col-md-6 col-3">
+                                <button class="w-100 btn bg-dark text-white">andriod </button>
+                            </div>
+                            <div class="col-md-6 col-3">
+                                <button class="w-100  btn bg-dark text-white">iphone </button>
+                             </div>
+                        </div>
+                        <h3 class="mb-0 fw-semibold mt-3">Payment Methods</h3>
+                        <ul class="social_list list-unstyled">
+                            <li> facebook</li>
+                            <li> twitter</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 mobile_download_app"> 
+                <h3 class="mb-0 fw-semibold"> Download App</h3>
+                <div class="row my-1">
+                    <div class="col-6">
+                        <button class="w-100 btn bg-dark text-white">andriod </button>
+                    </div>
+                    <div class="col-6">
+                        <button class="w-100  btn bg-dark text-white">iphone </button>
+                     </div>
+                </div>
+                <h3 class="mb-0 fw-semibold mt-3">Payment Methods</h3>
+                <ul class="social_list list-unstyled">
+                    <li> facebook</li>
+                    <li> twitter</li>
+                </ul>
+
+                <div class="">
+                    <h3 class="mb-0 fw-semibold">Follow Us</h3>
+                    <ul class="social_list list-unstyled">
+                        <li> facebook</li>
+                        <li> twitter</li>
+                    </ul>
+                </div>
+            </div>
+ 
+        </div>
+    </div>
+</section>
+ 

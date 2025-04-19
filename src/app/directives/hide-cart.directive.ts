@@ -8,7 +8,7 @@ export class HideCartDirective {
   @Output() cartEvent = new EventEmitter<boolean>();
   @Output() notificationEvent = new EventEmitter<boolean>();
   @Output() filterEvent = new EventEmitter<boolean>();
-   
+  @Output() categoryMenuEvent = new EventEmitter<boolean>();
   constructor(private renderer: Renderer2, private el:ElementRef) { }
   ngAfterViewInit() {
    this.renderer.listen(this.el.nativeElement, 'click', () => {
@@ -21,6 +21,10 @@ export class HideCartDirective {
 
      this.renderer.listen(this.el.nativeElement, 'click', () => {
       this.filterEvent.emit(false);
+     });
+
+     this.renderer.listen(this.el.nativeElement, 'click', () => {
+      this.categoryMenuEvent.emit(false);
      });
   }
 }

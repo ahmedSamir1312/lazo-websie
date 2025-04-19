@@ -1,12 +1,19 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
+import { BehaviorSubject, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class DetailsService {
  
+   //close side filter and send data to parent
+    private sideFilterResultRefresh:BehaviorSubject<any> = new BehaviorSubject<any>('');
+    public getRefreshSideCategoriesFilter(): Observable<any> { return this.sideFilterResultRefresh.asObservable()}  //recieve
+    public setRefreshSideCategoriesFilter(value: any):void { this.sideFilterResultRefresh.next(value)} //send
+   
+    
   constructor(private http:HttpClient) { }
   productDetails(product_id:any){
     return this.http.get(`${environment.endpoint}/product/show?product_id=${product_id}`)

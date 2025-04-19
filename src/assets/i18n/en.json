@@ -291,10 +291,10 @@
       "NO_AVAILABLE_OCCASIONS":"No occasions available",
 
       "COLOR":"Color :",
-
+      "NO_AVAILABLE_COLOR":"No colors available", 
       "SIZE":"Size :",
       "NO_AVAILABLE_SIZE":"No sizes available", 
-
+      "NO_AVAILABLE_DATA":"No data available", 
       "SOLD_BY":"Sold By",
       "RATING_REVIEWS":"Ratings & Reviews",
       "BASED_ON":"Based on",

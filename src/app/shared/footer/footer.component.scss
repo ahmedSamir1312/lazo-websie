@@ -1,0 +1,40 @@
+
+@import '../../../assets/variables.scss';
+.footer {
+    width: 100%;
+    background-color:#f6f6f6;
+    border-top: 1px solid #f1f1f1;
+    img {
+        cursor: pointer;
+    }
+    
+    .about_list {
+        li {
+            line-height: 35px;
+            color:$secondary; 
+            &:hover {
+                color:$danger;  
+            }
+        }
+    }
+
+    .social_list {
+        li {
+            display: inline-block;
+            margin-right: 5px;
+        }
+    }
+
+    .download_app ,.follow_us {
+        @media (max-width: 500px) {  
+            display: none;
+        } 
+        
+    }
+
+    .mobile_download_app {
+        @media (min-width: 500px) {  
+            display: none;
+        } 
+    }
+}  

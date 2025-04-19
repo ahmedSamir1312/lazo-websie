@@ -39,8 +39,6 @@ export class ProductComponent implements OnInit {
       } else {
         this.isMobile = false;
       }
-
-      console.log(" Breakpoints.Medium ", Breakpoints.Medium )
     })
 
     this.customOptions  = {
@@ -165,6 +163,7 @@ export class ProductComponent implements OnInit {
       this.modalRef = this.modalService.show(UnauthWishlistComponent, {class:'modal-md modal-dialog-centered'});
     }
   }
+
   viewStoreDetails(type:any,id:any) {
     this.router.navigate(['/store',type,id]).then(()=>{
       window.scrollTo({
@@ -173,6 +172,7 @@ export class ProductComponent implements OnInit {
       }) ;
     })
   }
+
   viewItemsDetails(event:MouseEvent ,item_id:any) {
      if (!this.isDragging ) {
        event.preventDefault(); 
@@ -190,7 +190,7 @@ export class ProductComponent implements OnInit {
      };
     }
    this.isDragging=false
- } 
+  } 
 
  
  @Output() disableParentSlide = new EventEmitter<boolean>();
@@ -215,9 +215,7 @@ export class ProductComponent implements OnInit {
     this.disableParentSlide.emit(true);
   }
  }
-
  
-
  onDragDetected(isDragging: boolean) {
   // console.log("isDragging",isDragging)
   this.isDragging=isDragging

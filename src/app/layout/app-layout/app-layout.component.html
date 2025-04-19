@@ -1,28 +1,43 @@
 <section class="layout">
   @if(!mob_toggle) { 
-    <app-navbar (cartEvent)="cartMenuToggle($event)" (notificationEvent)="bellMenuToggle($event)"></app-navbar> 
+    <app-navbar (cartEvent)="cartMenuToggle($event)" (notificationEvent)="bellMenuToggle($event)" (categoryMenuEvent)="menuToggle($event)"></app-navbar> 
   }
   @else {
-    <mobile-navbar (cartEvent)="cartMenuToggle($event)" (notificationEvent)="bellMenuToggle($event)"></mobile-navbar>
+    <mobile-navbar (cartEvent)="cartMenuToggle($event)" (notificationEvent)="bellMenuToggle($event)"  (categoryMenuEvent)="menuToggle($event)"></mobile-navbar>
   }
     <!-- <app-topbar-filter></app-topbar-filter>  -->
  
     <div class="container" >
-        <div class="content position-relative"   [ngStyle]="{'bottom' :( mob_toggle==true && isDetailsPage==true )? '70px' : '0'}"  >  
+        <div class="content position-relative" [ngStyle]="{'bottom' :( mob_toggle==true && isDetailsPage==true )? '70px' : '0'}"  >  
            <router-outlet></router-outlet> 
         </div>
     </div>
+    <app-footer></app-footer>
 </section>
-<!--[@slideInOut]="menuState" -->
  
+<!--[@slideInOut]="menuState" -->
+
+ <!-- <topbar-categeory-occasion> </topbar-categeory-occasion> -->
+
 @if(cartHide) {  
   <cart class="notification-nav" (cartEvent)="cartMenuToggle($event)" [ngClass]="{'show':cartHide ,'hide':!cartHide }" appHideCart></cart> 
 } 
 @if(bellHide) { 
   <notification class="notification-nav" (notificationEvent)="bellMenuToggle($event)" [ngClass]="{'show':bellHide ,'hide':!bellHide }" appHideCart></notification>   
-} 
+}
+
+@if(categoryMenuHide) { 
+  <topbar-categeory-occasion class="category-nav" (categoryMenuEvent)="menuToggle($event)" [ngClass]="{'show':categoryMenuHide ,'hide':!categoryMenuHide }" appHideCart></topbar-categeory-occasion>
+}
  
- <!--(filterEvent)="filterMenuToggle($event)"-->
+<!--(filterEvent)="filterMenuToggle($event)"-->
 @if(filterHide  && mob_toggle_filter ) {   <!-- (click)="eventEmitterService.emitEvent(false)" --> 
   <filter class="notification-nav" (click)="closeFilter($event)" [ngClass]="{'show':filterHide ,'hide':!filterHide }"></filter> 
 }
+
+
+@if(categoriesHide  && mob_toggle_filter) {   
+  <category-filter class="notification-nav" (click)="closeCategoryFilter($event)" [ngClass]="{'show':categoriesHide ,'hide':!categoriesHide }"></category-filter>
+}
+
+ 

@@ -1,0 +1,48 @@
+<section class="  dashboard">
+  <div class="container-fluid" [ngClass]="{'show':hide ,'hide':!hide }">
+      <div class="row justify-content-center" style="border-bottom: 1px solid #D9D9D9;">   
+          <div class="col-10 align-self-center"> 
+            <h2 class="fw-bold p-3 text-center mb-0"> 
+              <span> Menu</span>
+         </h2> 
+          </div>
+          <div class="col-2 text-end align-self-center"> 
+            <a class="p-3" (click)="categoryMenuToggle(false)">  
+              <img src="assets/icons/Arrow_Left.svg">  
+             </a> 
+          </div>
+      </div>
+
+      <div class="category_filter p-2">  
+
+      <div class="row mb-2"> 
+        <div class="col-12 my-3">
+            <h2 class="fw-semibold mb-0"> Occasions</h2>
+        </div>
+        @for( occasion of occasions ; track occasion) {
+         <div class="col-md-4 col-6 mb-3">
+          <a (click)="filterTopbar('occasion',occasion)"> 
+            {{occasion?.name |titlecase}} 
+            <img [src]="occasion?.imagePath" class="mx-1" height="15px" width="15px">
+          </a>   
+         </div>
+        }
+      </div> 
+
+      <div class="row"> 
+        <div class="col-12 my-3">
+            <h2 class="fw-semibold mb-0"> Categories</h2>
+        </div>
+        @for( category of categories ; track category) {
+         <div class="col-md-4 col-6 mb-3">
+          <a (click)="filterTopbar('category',category)">
+            {{category?.name |titlecase}}  
+            <img [src]="category?.imagePath" class="mx-1" height="15px" width="15px"> 
+          </a> 
+         </div>
+        }
+      </div>
+
+    </div> 
+    </div>
+</section>
