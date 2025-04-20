@@ -6,14 +6,14 @@
         @if(from=='login') {
             <!--[routerLink]="['/auth']" [queryParams]="{phone:phone}"-->
             <a (click)="back('login')"> 
-                <img src="assets/icons/back.png" height="20px" width="auto" alt="back icon">
+                <img src="assets/icons/back.png" height="20px" width="auto" alt="back_icon" loading="lazy">
                 <span class="mx-2">{{'VERIFY.BACK_LOGIN' |translate}}</span>
             </a>
         }
         @else {
             <!--[routerLink]="['/signup']" [queryParams]="{phone:phone}"-->
             <a (click)="back('signup')"> 
-                <img src="assets/icons/back.png" height="20px" width="auto" alt="back icon">
+                <img src="assets/icons/back.png" height="20px" width="auto" alt="back_icon" loading="lazy">
                 <span class="mx-2"> {{'VERIFY.BACK_SIGNUP' |translate}} </span>
             </a>
         }

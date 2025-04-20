@@ -1,10 +1,10 @@
-@import 'leaflet/dist/leaflet.css';
+// @import 'leaflet/dist/leaflet.css';
 @import 'ngx-owl-carousel-o/lib/styles/scss/owl.carousel';
 @import 'ngx-owl-carousel-o/lib/styles/scss/owl.theme.default';
 @import "@ng-select/ng-select/themes/default.theme.css";
 @import 'ngx-toastr/toastr';
-@import 'mapbox-gl/dist/mapbox-gl.css';
-@import '@mapbox/mapbox-gl-geocoder/lib/mapbox-gl-geocoder.css';
+// @import 'mapbox-gl/dist/mapbox-gl.css';
+// @import '@mapbox/mapbox-gl-geocoder/lib/mapbox-gl-geocoder.css';
 @import "./assets/variables.scss";
 @import '../node_modules/bootstrap/scss/bootstrap.scss';
 @import "aos/dist/aos.css";
@@ -62,12 +62,7 @@ input::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
-
-/* Firefox */
-// input[type=number] {
-//   -moz-appearance: textfield;
-// }
-
+ 
 .mat-mdc-menu-panel {
   &::-webkit-scrollbar {
     width:5px !important ;

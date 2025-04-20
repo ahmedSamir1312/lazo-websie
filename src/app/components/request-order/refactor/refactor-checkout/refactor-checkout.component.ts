@@ -20,8 +20,8 @@ import { PublicService } from '../../../../services/public.service';
 import { RefactorCheckoutService } from '../../../../services/refactor-checkout.service';
  
 import { UnauthWishlistComponent } from '../../../../shared/unauth-wishlist/unauth-wishlist.component';
+import { CheckoutStepsComponent } from '../checkout-steps/checkout-steps.component';
  
-import { CheckoutStepsComponent } from '../../checkout/checkout-steps/checkout-steps.component';
 import { HardCheckoutFormComponent } from '../hard-checkout-form/hard-checkout-form.component';
 import { RefactorCheckoutCartComponent } from '../refactor-checkout-cart/refactor-checkout-cart.component';
 import { SoftCheckoutFormComponent } from '../soft-checkout-form/soft-checkout-form.component';

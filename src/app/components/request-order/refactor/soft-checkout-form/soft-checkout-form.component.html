@@ -51,7 +51,7 @@
                 
                 <div class="form-group text-end mt-4" (click)="show_time_range=!show_time_range">
                     <input type="text" class="form-control" id="delivery_time" placeholder="{{'PLACEHOLDERS.FROM'|translate}}" readonly [value]="form.value.delivery_time">
-                    <img class="promo_submit" src="assets/icons/time_circle.svg">   
+                    <img class="promo_submit" src="assets/icons/time_circle.svg" alt="promo" loading="lazy">   
                 </div>
             
                 <div class="time_range mb-4" [ngClass]="{'hide':!show_time_range , 'show':show_time_range}"> 

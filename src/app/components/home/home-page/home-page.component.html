@@ -69,7 +69,7 @@
             <owl-carousel-o [options]="SellerOptions"> 
             @for(seller of seller_arr ; track seller) { 
                     <ng-template carouselSlide>
-                        <div class="card" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
+                        <div class="card" data-aos-once="true"> <!--data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"-->
                             <app-product [data]="{type:'seller',values:seller}"> </app-product>
                         </div>
                     </ng-template> 
@@ -114,7 +114,7 @@
             <owl-carousel-o [options]="ProductOptions"  #owlElement (translated)="checkCarousel($event)"> 
                 @for(product of product_arr ; track product) {
                     <ng-template carouselSlide>
-                        <div class="card" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
+                        <div class="card"> <!--data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"-->
                             <app-product  (disableParentSlide)="handleParentSlide($event)" [data]="{type:'products',values:product}"> </app-product>
                         </div>
                     </ng-template> 
@@ -151,7 +151,7 @@
             <owl-carousel-o [options]="ProductOptions">
             @for(service of service_arr ; track service ) {
                 <ng-template carouselSlide>
-                    <div class="card" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
+                    <div class="card"  > <!--data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"-->
                         <app-product (disableParentSlide)="handleParentSlide($event)" [data]="{type:'services',values:service}" > </app-product>
                     </div>
                 </ng-template> 

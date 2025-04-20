@@ -3,7 +3,7 @@
         <div class="col-auto align-self-center mt-3 mb-4"> 
             <h1 class="fw-bold mb-0"> 
                 <a class=lazo_title [routerLink]="['/orders']"> 
-                  <img src="assets/icons/Arrow_Left.svg">  
+                  <img src="assets/icons/Arrow_Left.svg" alt="arrow" loading="lazy">  
                   {{'ORDERS.DETAILS'|translate}}
                 </a>
             </h1>
@@ -39,7 +39,7 @@
             @else {    <!-- items from more than one provider--> 
                 <div class="col-lg-1 col-md-2 col-12 text-center align-self-center"> 
                     <div class="collective_img">
-                        <img src="assets/logo.svg"> 
+                        <img src="assets/logo.svg" alt="logo" loading="lazy"> 
                     </div>
                 </div>
                 <div class="col-lg-11 col-md-10 col-12 text-end align-self-center"> 
@@ -75,38 +75,38 @@
                 <h2 class="fw-bold mb-1 px-2"> {{'ORDERS.ORDER_INFO'|translate}} </h2>
                 <ul class="row list-unstyled mb-0 px-2 pt-3">
                     <li class="col-xl-2 col-md-4 col-12"> 
-                        <img class="details_img" src="assets/orders/order_id.svg">  
+                        <img class="details_img" src="assets/orders/order_id.svg" alt="order_id" loading="lazy">  
                         <h4 class="d-inline"> {{'ORDERS.ORDER_ID'|translate}} </h4>   
                         <span class="text-secondary mx-1"> {{order?.id}} </span> 
                     </li>
 
                     <li class="col-xl-2 col-md-4 col-12"> 
-                        <img class="details_img" src="assets/orders/total_price.svg"> 
+                        <img class="details_img" src="assets/orders/total_price.svg" alt="total_price" loading="lazy"> 
                         <h4 class="d-inline"> {{'ORDERS.PRICE'|translate}} </h4>   
                         <span class="text-secondary mx-1"> {{order?.total_with_shipping_fee}} {{'APP.SAR'|translate}}  </span> 
                     </li>
 
                     <li class="col-xl-2 col-md-4 col-12"> 
-                        <img class="details_img" src="assets/orders/items_num.svg">    
+                        <img class="details_img" src="assets/orders/items_num.svg" alt="num" loading="lazy">    
                         <h4 class="d-inline"> {{'ORDERS.ITEMS'|translate}}</h4>   
                         <span class="text-secondary mx-1"> {{order?.order_items.length}}  {{'ORDERS.ITEMS'|translate}} </span> 
                     </li>
 
                     <li class="col-xl-2 col-md-4 col-12"> 
-                        <img class="details_img" src="assets/orders/date.svg"> 
+                        <img class="details_img" src="assets/orders/date.svg" alt="date" loading="lazy"> 
                         <h4 class="d-inline"> {{'ORDERS.DATE'|translate}} </h4>  
                         <span class="text-secondary mx-1"> {{(order?.created_at|moment:'YYYY-MM-DD')}}  </span>
                         <!-- <span class="text-secondary mx-1"> {{order?.delivery_date}}</span>  -->
                     </li> 
                   
                     <li class="col-xl-2 col-md-4 col-12"> 
-                        <img class="details_img" src="assets/orders/time.svg"> 
+                        <img class="details_img" src="assets/orders/time.svg" alt="time" loading="lazy"> 
                         <h4 class="d-inline"> {{'ORDERS.TIME'|translate}} </h4>  
                         <span class="text-secondary"> {{order?.delivery_time}} </span> <!-- mx-1-->
                     </li> 
                    
                     <li class="col-xl-2 col-md-4 col-12"> 
-                        <img class="details_img" src="assets/orders/order_status.svg"> 
+                        <img class="details_img" src="assets/orders/order_status.svg" alt="status" loading="lazy"> 
                         <h4 class="d-inline"> {{'ORDERS.STATUS'|translate}} </h4>
                         <span class=" mx-1"> 
                             @switch(order?.status_id) {
@@ -206,27 +206,27 @@
                 <h2 class="fw-bold px-2">{{'ORDERS.CANCELLED_ON'|translate}}</h2>
                 <ul class="row  cancelled list-unstyled recipient px-2 py-3 m-2">
                     <li class="col-xl-2 col-md-6 col-12"> 
-                        <img class="details_img" src="assets/orders/date.svg"> 
+                        <img class="details_img" src="assets/orders/date.svg" alt="date" loading="lazy"> 
                         <h4 class="d-inline"> {{'ORDERS.DATE'|translate}} </h4>   
                         <span class="text-secondary mx-1"> {{order?.delivery_date}}</span> 
                     </li> 
                   
                     <li class="col-xl-3 col-md-6 col-12"> 
-                        <img class="details_img" src="assets/orders/time.svg"> 
+                        <img class="details_img" src="assets/orders/time.svg" alt="time" loading="lazy"> 
                         <h4 class="d-inline"> {{'ORDERS.TIME'|translate}} </h4>  
                         <span class="text-secondary mx-1"> {{order?.delivery_time}} </span> <!-- mx-1-->
                     </li> 
                     
                     @if(order?.cancelled_by) { 
                     <li class="col-xl-2 col-md-6 col-12"> 
-                        <img class="details_img" src="assets/orders/cancelled_by.svg" class="mb-1">    
+                        <img class="details_img" src="assets/orders/cancelled_by.svg" class="mb-1" alt="cancel" loading="lazy">    
                         <h4 class="d-inline"> {{'ORDERS.CANCELLED_BY'|translate}}</h4> 
                         <span class="text-secondary mx-1"> {{order?.cancelled_by}}</span> 
                     </li>
                     } 
                     @if(order?.cancelled_by=='admin') { 
                     <li class="col-xl-5 col-md-6 col-12"> 
-                        <img class="details_img" src="assets/orders/cancelled_by.svg"  class="mb-1">       
+                        <img class="details_img" src="assets/orders/cancelled_by.svg"  class="mb-1" alt="cancel" loading="lazy">       
                         <h4 class="d-inline">{{'ORDERS.CANCELLED_REASON'|translate}}  </h4>
                         <span class="text-secondary mx-1"> {{order?.cancellation_reason}}</span> 
                     </li>
@@ -241,18 +241,18 @@
             <h2 class="fw-bold px-2">{{'ORDERS.RECIPIENT_INFO'|translate}} </h2>
             <ul class="row list-unstyled recipient px-2 py-3 m-2">
                 <li class="col-xl-4 col-12 px-0"> 
-                    <img class="details_img" src="assets/orders/order_id.svg">  
+                    <img class="details_img" src="assets/orders/order_id.svg" alt="order" loading="lazy">  
                     <h4 class="d-inline"> {{'ORDERS.RECIPIENT_NAME'|translate}} </h4>   
                     <span class="text-secondary mx-1">{{order?.receiver_name}} </span> 
                 </li>
                 <li class="col-xl-3 col-12 px-0"> 
-                    <img class="details_img" src="assets/orders/total_price.svg">  
+                    <img class="details_img" src="assets/orders/total_price.svg" alt="total" loading="lazy">  
                     <h4 class="d-inline"> {{'ORDERS.RECIPIENT_PHONE'|translate}} </h4>
                     <span class="text-secondary mx-1"> {{order?.receiver_phone_number}} </span> 
                 </li>
                 @if(order_type!='instant' && order?.receiver_address_details) { 
                 <li class="col-xl-5 col-12 px-0"> 
-                    <img class="details_img" src="assets/orders/items_num.svg">    
+                    <img class="details_img" src="assets/orders/items_num.svg" alt="num" loading="lazy">    
                     <h4 class="d-inline"> {{'ORDERS.RECIPIENT_LOCATION'|translate}} </h4>
                     <span class="text-secondary mx-1"> {{order?.receiver_address_details}}</span> 
                 </li>

@@ -7,7 +7,7 @@
                 @switch(type) {
                     @case ('unready_made') { 
                         <a class="lazo_title"  (click)="((stepper?.selectedIndex!=0)? (stepper?.previous()) : ''); counter=0">  
-                            <img src="assets/icons/Arrow_Left.svg" [hidden]="stepper?.selectedIndex ==0">  
+                            <img src="assets/icons/Arrow_Left.svg" [hidden]="stepper?.selectedIndex ==0" alt="arrow" loading="lazy">  
                             <span>  {{((stepper?.selectedIndex !=0) ? ('CART.DELIVEY_DETAILS') : ('CART.TITLE'))|translate}} </span>
                         </a>
                     }

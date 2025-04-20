@@ -12,7 +12,7 @@
             @if ((searchSelection=='products') || (type_field=='occasion')) {  
             <accordion-group [heading]="'Product Type'" class="accordion-child" [isOpen]="true" accordionRotateImage>
                 <span accordion-heading>
-                    <img src="assets/icons/down-arrow.svg"> 
+                    <img src="assets/icons/down-arrow.svg" alt="arrow" loading="lazy"> 
                 </span>
                 <div class="radio">
                     <label class="fs-6">
@@ -37,7 +37,7 @@
            
             <accordion-group [heading]="'BUTTONS.CATEGORIES'|translate" class="accordion-child" [isOpen]="true" accordionRotateImage>
                 <span accordion-heading >
-                    <img src="assets/icons/down-arrow.svg"> 
+                    <img src="assets/icons/down-arrow.svg" alt="down" loading="lazy"> 
                 </span>
                 <div class="checkbox"> 
                     <!-- @for(category of Categories().controls; track category){  -->
@@ -60,7 +60,7 @@
           
             <accordion-group [heading]="'BUTTONS.OCCAIONS'|translate"  class="accordion-child" [isOpen]="true" accordionRotateImage>
                 <span accordion-heading>
-                    <img src="../../assets/icons/down-arrow.svg"> 
+                    <img src="assets/icons/down-arrow.svg" alt="down" loading="lazy"> 
                 </span>
                 <div class="checkbox"> 
                     <!-- @for(occasion of Occasions().controls; track occasion ){  -->
@@ -83,7 +83,7 @@
             @if( type_field=='occasion' || type_field=='best_products' || type_field=='best_services'  || type_field=='products' || type_field=='services' || (type_field=='search_results' && searchSelection) || (type_field=='filter_result' && searchSelection)   ) {
                 <accordion-group [heading]="'BUTTONS.PRICE'|translate" class="accordion-child" [isOpen]="true"  accordionRotateImage>
                     <span accordion-heading>
-                        <img src="../../assets/icons/down-arrow.svg"> 
+                        <img src="assets/icons/down-arrow.svg"  alt="down" loading="lazy"> 
                     </span>
                     <div class="row">
                         <div class="col-lg-6 col-6">
@@ -102,7 +102,7 @@
 
             <accordion-group [heading]="'BUTTONS.RATINGS'|translate" class="accordion-child" [isOpen]="true" accordionRotateImage>
                 <span accordion-heading >
-                    <img src="../../assets/icons/down-arrow.svg"> 
+                    <img src="assets/icons/down-arrow.svg" alt="down" loading="lazy"> 
                 </span>
                 <div class="checkbox"> 
                     @for(rate of Rates().controls; track rate ){ 
@@ -111,7 +111,7 @@
                             <label [for]="'rate'+$index" class="col-12 checkbox stars">
                                 <span></span>
                                 @for(star of [].constructor(rates[$index].rate) ; track star) { 
-                                    <img class="me-2" src="assets/icons/Star.svg" height="18px" width="18px"> 
+                                    <img class="me-2" src="assets/icons/Star.svg" height="18px" width="18px" alt="star" loading="lazy"> 
                                 }
                                 {{rates[$index].value}}
                             </label>

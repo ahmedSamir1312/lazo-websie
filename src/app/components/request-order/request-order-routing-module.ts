@@ -3,7 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { authGuard } from '../../guards/auth.guard';
 // import { authGuard } from '../../guards/auth.guard';
  
-import { CheckoutPageComponent } from './checkout/checkout-page/checkout-page.component';
+// import { CheckoutPageComponent } from './checkout/checkout-page/checkout-page.component';
 import { OrderDetailsComponent } from './orders/order-details/order-details.component';
 import { OrderTabsComponent } from './orders/order-tabs/order-tabs.component';
 import { PaymentSuccessComponent } from './payment-success/payment-success.component';

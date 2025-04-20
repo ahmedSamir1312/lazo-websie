@@ -91,7 +91,7 @@
   
       <div class="form-group input_list ">
   
-        <img class="icon" src="assets/icons/Search.svg" alt="search" (click)="onChangeSearch(searchText) ; modalService.hide()"> 
+        <img class="icon" src="assets/icons/Search.svg" alt="search" loading="lazy"   (click)="onChangeSearch(searchText) ; modalService.hide()"> 
         
         <div  (mouseenter)="showHistoryList=true && results.length!=0"> <!--(mouseleave)="showHistoryList=false"  (mouseenter)="showHistoryList=true && results.length!=0"-->  
         <form> 

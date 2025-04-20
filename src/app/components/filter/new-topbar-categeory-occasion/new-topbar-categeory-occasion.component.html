@@ -8,7 +8,7 @@
           </div>
           <div class="col-2 text-end align-self-center"> 
             <a class="p-2" (click)="categoryMenuToggle(false)">  
-              <img src="assets/icons/Arrow_Left.svg">  
+              <img src="assets/icons/Arrow_Left.svg" alt="arrow"  loading="lazy">  
              </a> 
           </div>
       </div>
@@ -23,7 +23,7 @@
          <div class="col-md-4 col-6 mb-3">
           <a (click)="filterTopbar('occasion',occasion)"> 
             {{occasion?.name |titlecase}} 
-            <img [src]="occasion?.imagePath" class="mx-1" height="15px" width="15px">
+            <img [src]="occasion?.imagePath" class="mx-1" height="15px" width="15px" alt="occasion" loading="lazy">
           </a>   
          </div>
         }
@@ -37,7 +37,7 @@
          <div class="col-md-4 col-6 mb-3">
           <a (click)="filterTopbar('category',category)">
             {{category?.name |titlecase}}  
-            <img [src]="category?.imagePath" class="mx-1" height="15px" width="15px"> 
+            <img [src]="category?.imagePath" class="mx-1" height="15px" width="15px" alt="category" loading="lazy"> 
           </a> 
          </div>
         }
