@@ -75,19 +75,19 @@
               <h1 class="mb-1 mt-2 fw-semibold"> {{details?.name|titlecase}} </h1>
               <span class="text-secondary">
 
-                {{details?.provider?.overall_rating}}
+                {{details?.overall_rating}}
 
-                @for(item of [].constructor(details?.provider?.overall_rating) ;track item) {
+                @for(item of [].constructor(details?.overall_rating) ;track item) {
                   <img class="me-1" src="assets/icons/Star.svg" height="15px">
                 }
                     
-                @for(item of [].constructor(5 - (details?.provider?.overall_rating)) ;track item) {
+                @for(item of [].constructor(5 - (details?.overall_rating)) ;track item) {
                 <img class="me-1" src="assets/icons/empty_star.svg" height="15px">
                 }
 
-              ({{details?.provider?.ratings_count}})  <a class="text-decoration-underline text-secondary" (click)="scrollToSection()"> Reviews </a> 
+              ({{details?.ratings_count}})  <a class="text-decoration-underline text-secondary" (click)="scrollToSection()"> Reviews </a> 
               </span>
-              <p class="mt-2 mb-0"> by <span class="text-danger"> {{details?.provider?.name |titlecase}} </span></p>
+              <a class="d-block mt-2" [routerLink]="['/store',0,details?.provider?.id]"> by <span class="text-danger"> {{details?.provider?.name |titlecase}} </span></a>
             </div>    
         
             <div class="col-lg-4 col-12 align-self-baseline">
@@ -135,7 +135,7 @@
                     <li class="position-relative"> 
                       <span> Type : </span>
                       <span class="text-secondary multi text-decoration-underline cutsome_tooltip"> {{(details?.type=='various_gifts') ? 'Unready Gift' : 'Ready Gift'}} 
-                        <a class="fw-semibold" attr.data-bubble="{{'These gift will be delivered with no packaging.'}}">      
+                        <a class="fw-semibold" attr.data-bubble="{{(details?.type=='various_gifts') ? ('These gift will be delivered with packaging.') :  ('These gift will be delivered with no packaging.')}}">      
                           <img src="assets/shared/gift.svg" alt="cutsome_tooltip"/> 
                         </a>
                       </span>
@@ -236,24 +236,7 @@
                       <span>{{'PRODUCT_DETAILS.ONLINE_STORE'|translate}}</span>
                       <span class="text-secondary"> {{details?.is_service_deliverable_outside_store==1?'Yes':'No'}}</span>
                     </li>
-
-                    <!-- <li> 
-
-                      <span>{{'PRODUCT_DETAILS.CATEGORIES'|translate}}</span> 
-
-                      @if(details?.categories.length!=0) {
-
-                        @for(category of details?.categories ; track category) {  
-                        <span class="text-secondary multi"> {{category?.name |titlecase}} </span>
-                        }
-
-                      }
-                      @else { 
-                        <span class="text-secondary"> {{'PRODUCT_DETAILS.NO_AVAILABLE_CATEGORIES'|translate}}</span>
-                      }
-
-                    </li> -->
-
+ 
                   </ul>
                 }
               
@@ -280,11 +263,11 @@
   </div>
  
   <div #review>  
-  @if( details?.overall_rating) {   
+  <!-- @if( details?.overall_rating) {    -->
     <h2 class="fw-bold my-3"> {{'PRODUCT_DETAILS.RATING_REVIEWS'|translate}}</h2>
     <rating-review [data]="feedBack"> </rating-review> 
-  } 
-  </div>
+  <!-- }  -->
+  </div>  
 
   @if(related_data.length!=0) {  
     <div class="products">  

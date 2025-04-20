@@ -36,7 +36,7 @@
         
         @if(categories.length!=0 && isMobile) {
         <div class="col-xl-8 col-md-4 col-12"> 
-            <button class="btn btn-outline-danger mobile_filter p-2 my-2 w-100 d-block d-lg-none" (click)="filterMenuToggle($event)"> <img src="assets/menu/filter.svg" height="20px"/> Filter </button>
+            <button class="btn btn-outline-danger mobile_filter p-2 my-2 w-100 d-block d-lg-none" (click)="filterMenuToggle($event)"> <img src="assets/menu/filter.svg" height="20px"/> FilterBy Category </button>
         </div>
         }
         
@@ -64,16 +64,16 @@
         
         @else if(type=='reviews') { 
             <div>  
-                @if(this.details?.ratings?.length==0) {
+                <!-- @if(this.details?.ratings?.length==0) {
                     <div class="text-center mt-3">
                         <img src="assets/shared/no-reviews.svg">  
                         <h3 class="text-secondary fw-bold"> {{'STORE_DETAILS.NO_REVIEWS'|translate}}</h3>
                     </div>
                 }
-                @else {
+                @else { -->
                    <h2 class="fw-bold text-start my-4">{{'STORE_DETAILS.RATING_REVIEWS'|translate}} </h2>
                    <rating-review [data]="feedBack"> </rating-review>
-                }
+                <!-- } -->
             </div>
         }
         

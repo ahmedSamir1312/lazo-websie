@@ -21,8 +21,48 @@
     .social_list {
         li {
             display: inline-block;
-            margin-right: 5px;
+            margin-right: 15px;
         }
+    }
+
+    .payment {
+        li {
+            display: inline-block;
+            margin-right: 15px;
+            @media (max-width: 1025px) {   margin-right: 5px; } 
+            @media (max-width: 800px) {   margin-right: 15px; }
+            &:nth-of-type(1) {
+                img {
+                    height: 40px;
+                    @media (max-width: 1025px) {  height: 35px; }
+                    @media (max-width: 500px) {  height: 35px; }
+                }
+            }
+            &:nth-of-type(2) {
+                img {
+                    height:25px; 
+                    @media (max-width: 1025px) {  height: 25px; }
+                    @media (max-width: 500px) {  height: 22px; }
+                }
+            }
+            &:nth-of-type(3) {
+                img {
+                    height: 33px;
+                    @media (max-width: 1025px) {  height:28px; }
+                    @media (max-width: 500px) {  height: 30px; }
+                }
+            }
+        }
+    }
+      
+    .download_app {
+      .apps {
+        height: 45px;
+        img { 
+            @media (max-width:1025px) {  height: 30px; }
+            @media (max-width:800px) {  height: 40px; }
+        }
+      }
     }
 
     .download_app ,.follow_us {
@@ -36,5 +76,10 @@
         @media (min-width: 500px) {  
             display: none;
         } 
+        // @media (max-width:375px) {  
+        //    img {
+        //     height: 40px !important;
+        //    }
+        // } 
     }
 }  
