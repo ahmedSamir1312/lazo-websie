@@ -67,14 +67,14 @@
                     </li>
                 }
                 @if(isEmptyObject(user)) {
-                    <li class="nav-item my-auto">  
+                    <li class="nav-item my-auto  ">  
                         <button mat-button [matMenuTriggerFor]="accountMenu" class="account" (click)="accountTogggle=!accountTogggle  ; bellsToggle=true ; cartToggle=true">
                          <img src="assets/menu/user.svg"  alt="user" loading="lazy" />
                          {{'BUTTONS.ACCOUNT'|translate}} 
                          <img src="assets/menu/down_arrow.svg"  alt="down_arrow" loading="lazy"> 
                         </button>  
-                        <mat-menu #accountMenu="matMenu">
-                        <button class="btn btn-danger p-3" mat-menu-item>   
+                        <mat-menu #accountMenu="matMenu" class="user_account">
+                            <button class="btn btn-danger p-3" mat-menu-item>   
                                 <ul class="list-unstyled account_list"> 
                                     <li [routerLink]="['/profile']">  
                                        <a> <img class="ms-2 me-1" src="assets/menu/profile.svg"  alt="profile" loading="lazy"> <span> {{'PROFILE.TITLE'|translate}} </span> </a> 
@@ -102,7 +102,7 @@
                                     </li>   
                                     
                                     <li> 
-                                       <a class="text-secondary"> version 1.78</a>
+                                       <a class="text-secondary"> version 1.80</a>
                                     </li>
                                 </ul> 
                             </button>

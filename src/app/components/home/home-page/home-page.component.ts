@@ -63,7 +63,7 @@ export class HomePageComponent implements OnInit{
   }
 
   parentSlideDisabled = false;
-  ProductOptions: any = {
+  ProductOptions: OwlOptions = {
     rtl:false,
     loop: false,
     rewind: false,
@@ -76,7 +76,7 @@ export class HomePageComponent implements OnInit{
     dots: false,
     autoHeight: true,
     autoWidth: true,
-    navText: ['<img src="https://d1ycj7j4cqq4r8.cloudfront.net/20bd4ea61b53e89f4d8c6531d59f19ab.svg" />','<img src="https://d1ycj7j4cqq4r8.cloudfront.net/bbb447994b253bea1bb81b002e3413b2.svg" />'],
+    navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
     responsive: {
       0: {
         items: 2
@@ -111,7 +111,7 @@ export class HomePageComponent implements OnInit{
     pullDrag: true,
     margin:12,
     navSpeed: 700,
-    navText: ['<img src="https://d1ycj7j4cqq4r8.cloudfront.net/20bd4ea61b53e89f4d8c6531d59f19ab.svg" />','<img src="https://d1ycj7j4cqq4r8.cloudfront.net/bbb447994b253bea1bb81b002e3413b2.svg" />'],
+    navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
     dots: false,
     autoHeight: true,
     responsive: {

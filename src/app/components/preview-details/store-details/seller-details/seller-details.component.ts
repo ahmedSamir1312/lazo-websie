@@ -73,7 +73,7 @@ export class SellerDetailsComponent implements OnInit {
           this.checked_categories=value?.selected
           this.reciever=value?.status
           sessionStorage.setItem('category_filter',JSON.stringify(this.checked_categories))
-          console.log("detaillllls",this.checked_categories , this.reciever)
+          // console.log("detaillllls",this.checked_categories , this.reciever)
         }
       }
       else if (value==null) {

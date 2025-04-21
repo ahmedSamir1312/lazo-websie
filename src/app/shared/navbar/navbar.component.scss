@@ -193,10 +193,7 @@
       }
     }    
    
-
-    ::ng-deep {
-      .mat-ripple {
-          visibility: hidden;
-      }
+    .user_account .mat-mdc-menu-ripple {
+      display: none !important;
     }
-    
+   

@@ -92,7 +92,13 @@
   //     margin-left: 4px;
   //   }
   // }
- 
+  .feather-chevron-right {
+    stroke: #ff4081 !important; 
+    width: 24px !important;    
+    height: 24px !important; 
+  }
+  
+
   .categories {
    
     .owl-theme .owl-nav { 
@@ -110,4 +116,12 @@
       position: absolute;
     }
   }
+}
+
+.feather-chevron-left,
+.feather-chevron-right {
+  width: 24px;
+  height: 24px;
+  stroke: #ff4081; // اللون اللي إنتي عاوزاه
+  stroke-width: 2;
 }

@@ -11,10 +11,10 @@
     .about_list {
         li {
             line-height: 35px;
-            color:$secondary; 
-            &:hover {
-                color:$danger;  
-            }
+            // color:$secondary; 
+            // &:hover {
+            //     color:$danger;  
+            // }
         }
     }
 
@@ -83,3 +83,13 @@
         // } 
     }
 }  
+
+li {
+    line-height: 35px;
+    a {
+        color:$secondary; 
+        &:hover {
+            color:$danger;  
+        }
+    }
+}

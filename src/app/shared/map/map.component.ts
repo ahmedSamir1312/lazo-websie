@@ -1,6 +1,6 @@
-import { Component ,ElementRef,EventEmitter,NgZone,OnInit, Output, ViewChild } from '@angular/core';
+import { Component ,ElementRef,EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { BsModalRef, BsModalService, ModalModule } from 'ngx-bootstrap/modal';
+import { BsModalRef,  ModalModule } from 'ngx-bootstrap/modal';
 import { HttpClient, HttpClientJsonpModule, HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';

@@ -34,8 +34,8 @@
               "@angular/material/prebuilt-themes/indigo-pink.css",
               "node_modules/bootstrap/scss/bootstrap.scss",
               "node_modules/ngx-toastr/toastr.css",
-              "node_modules/leaflet/dist/leaflet.css",
-              "src/assets/variables.scss",
+              "node_modules/@fortawesome/fontawesome-free/css/all.min.css",
+               "src/assets/variables.scss",
                "src/styles.scss",
                "src/assets/rtl.scss"
               
@@ -120,8 +120,8 @@
               "@angular/material/prebuilt-themes/indigo-pink.css",
               "node_modules/bootstrap/scss/bootstrap.scss",
               "node_modules/ngx-toastr/toastr.css",
-              "node_modules/leaflet/dist/leaflet.css",
-              "src/assets/variables.scss",
+              "node_modules/@fortawesome/fontawesome-free/css/all.min.css",
+              "src/assets/variables.scss", 
               "src/styles.scss",
               "src/assets/rtl.scss" 
               
