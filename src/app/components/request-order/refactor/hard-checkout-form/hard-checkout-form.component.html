@@ -125,9 +125,9 @@
               
             </div>
 
-            <div class="col-12">  
+            <div class="col-12 position-relative">  
                
-                <div class="form-group text-end mb-0 mt-4" (click)="show_time_range=!show_time_range">
+                <div class="form-group text-end mb-0 mt-4" (click)="show_time_range=!show_time_range"    >
                     <input type="text" class="form-control" id="delivery_time" placeholder="{{'PLACEHOLDERS.FROM'|translate}}" readonly [value]="form.value.delivery_time">
                     <img class="promo_submit"src="assets/icons/time_circle.svg" alt="time" loading="lazy">   
                 </div>
@@ -156,8 +156,8 @@
             </div>
 
             @if(form.value.order_type!='self_order'){ 
-            <div class="col-12">
-                <div class="recipient p-3 mb-3" style="background-color:#F4F5F7;border:1px solid #E9EAEF ;border-radius: 5px;"> 
+            <div class="col-12 ">
+                <div class="recipient p-3 mb-3" style="background-color:#F4F5F7;border:1px solid #E9EAEF ;border-radius: 5px; "> 
                     <div class="row"> 
                         <div class="col-lg-11 col-md-10 col-10  align-self-center">
                             <h3 class="mb-1"> {{'CART.SECRET_IDENTITY'|translate}}</h3>

@@ -22,12 +22,12 @@
     "AUTH_SLIDER": {
 
       "TITLE_ONE":" Welcome to",
-      "DESCRIPTION_ONE":"Unique platform to make gift giving a special and easy experience. Discover carefully selected products and services for every occasion.",
+      "DESCRIPTION_ONE":"Find the perfect gift for every occasion! From flowers to office essentials – we’ve got it all.",
      
-      "TITLE_TWO":"Create your perfect gift",
-      "DESCRIPTION_TWO":"Choose products from different stores and design your own gift. We will wrap it in an elegant style befitting your loved one.",
+      "TITLE_TWO":"Customize your perfect Gift",
+      "DESCRIPTION_TWO":"Choose gifts from different stores, and we’ll wrap them elegantly for your loved one!",
       
-      "TITLE_THREE":"Distinctive gifts and services",
+      "TITLE_THREE":"More Than Gifts ",
       "DESCRIPTION_THREE":"Choose from ready-made gifts or service cards, a seamless purchasing experience and fast delivery."
     },
      
@@ -46,7 +46,7 @@
     "SIGNUP": {
         "TITLE":"Signup",
         "WELCOME_MESSAGE":"Welcome Friend!",
-        "HAVE_ACCOUNT":"Have an account?"
+        "HAVE_ACCOUNT":"Already have an account? "
     },
 
     "VERIFY": {
@@ -54,8 +54,8 @@
         "DESCRIPTION":"Please enter the verification code you received from",
         "BACK_LOGIN":"Back To Log in",
         "BACK_SIGNUP":"Back To Sign up",
-        "HINT":"Verification code will be sent within ",
-        "RESEND":"Resend verification code",
+        
+        "RESEND":"Resend code",
         "SEND":"Send"
     },
      
@@ -170,7 +170,9 @@
      "TITLE":"Profile",
      "EDIT_PROFILE":"Edit Profile"
     },
-     
+    "ADDRESSES" : {
+      "TITLE":"Addresses"
+    } ,
     "ORDERS": {
      "TITLE":"Orders",
      "ORDER":"Order",

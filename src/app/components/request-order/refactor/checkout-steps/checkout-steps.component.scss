@@ -58,11 +58,36 @@
   
 
   ::ng-deep {
-    .mat-horizontal-content-container {
-        padding: 0 !important;
-    }
+    
 
     .owl-carousel .owl-item img[alt="right"] {
       width: 20px !important;
     }
+ 
+    
+    //  .mat-step-body {
+    //   height: auto !important;
+    //   overflow: visible !important;
+    // }
+  }
+
+ 
+  ::ng-deep mat-horizontal-stepper {
+    display: block;
+  }
+  
+  ::ng-deep .mat-horizontal-stepper-wrapper {
+    height: auto !important;
+  }
+  
+  ::ng-deep .mat-step-body {
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+  
+  ::ng-deep .mat-horizontal-stepper-content:not(.mat-horizontal-stepper-content-inactive) {
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
   }

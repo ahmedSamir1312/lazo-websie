@@ -45,7 +45,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
   public refactor_type:any = this.route.snapshot.params['type'];
   public cart_id:number=0
   constructor(private refactor_service:RefactorCheckoutService ,private cart:CartService , private service:OrdersService  ,private translate:TranslateService,private toastr: ToastrService ,private router:Router , private route:ActivatedRoute){
-    console.log("refactor_type",this.refactor_type !='instant')
+   // console.log("refactor_type",this.refactor_type !='instant')
     if(localStorage.getItem('session_id')){
       this.session_id=localStorage.getItem('session_id')
     }
@@ -132,7 +132,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
     this.cart.getRefreshSelectedList().subscribe((res:any)=>{ //soft service lists
       if(res){
         // this.service_lists_ids=res?.list 
-        console.log("dsfdsfsdfsdfsdfsdf",res,this.data )
+       // console.log("getRefreshSelectedList",res,this.data )
         if(Object.keys(res?.list).length==0) {
           sessionStorage.removeItem('soft_list_ids')
           sessionStorage.removeItem('soft_list_names')
@@ -311,7 +311,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
  
   cartCalculations(form:any) {
     this.cart.cartCalculate(form).subscribe((res:any)=>{
-       console.log("form checkout ",res)
+     //console.log("form checkout ",res)
       this.subtotal_price = res?.data?.total_before
       this.discount= res?.data?.discount_total
       this.total_price= res?.data?.total_after
@@ -322,7 +322,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
 
   cartCalculationInstant(form:any) {
     this.cart.cartInstantCalculate(form).subscribe((res:any)=>{
-      console.log("form instant checkout ",res)
+      //console.log("form instant checkout ",res)
       this.subtotal_price = res?.data?.total_before_discount
       this.discount= res?.data?.discount
       this.total_price= res?.data?.total
@@ -425,7 +425,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
         this.cartCalculations(form)
       }
       else { 
-        console.log("data",this.data)
+        //console.log("data",this.data)
         let soft  = JSON.parse(sessionStorage.getItem('soft_list_ids')||'{}')
         let soft_form :any = {
         service_id : this.data?.detail?.id  ,

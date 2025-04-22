@@ -5,19 +5,20 @@ import { Component, OnInit  ,  HostListener, ViewEncapsulation, EventEmitter, Ou
 import { FormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatMenuModule } from "@angular/material/menu";
-import { NavigationEnd, Router, RouterModule } from "@angular/router";
-import { TranslateModule, TranslateService } from "@ngx-translate/core";
+import { Router, RouterModule } from "@angular/router";
+import { TranslateModule } from "@ngx-translate/core";
 import { AuthService } from "../../services/auth.service";
 import { CartService } from "../../services/cart.service";
 import { PublicService } from "../../services/public.service";
 import { TopService } from "../../services/top.service";
 import { BsModalService } from "ngx-bootstrap/modal";
 import { TopbarFilterComponent } from "../../components/filter/topbar-filter/topbar-filter.component";
-  
+import { AddressComponent } from "../address/address.component";
+ 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [  FormsModule, HttpClientModule ,RouterModule ,TranslateModule ,CommonModule , MatButtonModule, MatMenuModule], 
+  imports: [ FormsModule, HttpClientModule ,RouterModule ,TranslateModule ,CommonModule , MatButtonModule, MatMenuModule], 
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
   encapsulation: ViewEncapsulation.None
@@ -195,5 +196,9 @@ export class NavbarComponent implements OnInit {
     sessionStorage.removeItem('SubSelectedForm')
     this.top_service.setPublicSearchRefresh(null) 
     this.modalService.show(TopbarFilterComponent, {class:'modal-lg'}); // modal-dialog-centered
+  }
+  
+  openAddress() {
+  this.modalService.show(AddressComponent, {class:'modal-lg'}); // modal-dialog-centered
   }
 }

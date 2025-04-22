@@ -3,7 +3,7 @@
   <div class="row"> 
       <div class="col-12 align-self-center " [ngClass]="{'my-2': isMobile , ' mt-3 mb-4':!isMobile}"> 
         <h1 class="fw-bold mb-0">   
-          <a class="lazo_title" (click)="back()"> <!--[routerLink]="['/']"   [routerLink]="['/filter']" [queryParams]="{ type:type+'s' }"-->    
+          <a class="lazo_title" (click)="back()" href="javascript:void(0);" role="button"> <!--[routerLink]="['/']"   [routerLink]="['/filter']" [queryParams]="{ type:type+'s' }"-->    
             <img src="assets/icons/Arrow_Left.svg" alt="arrow" loading="lazy">  
             {{((type=='product')?'BUTTONS.PRODUCT':'BUTTONS.SERVICE')|translate}} {{'PRODUCT_DETAILS.DETAILS'|translate}}
           </a>
@@ -85,9 +85,9 @@
                 <img class="me-1" src="assets/icons/empty_star.svg" height="15px" alt="star" loading="lazy">
                 }
 
-              ({{details?.ratings_count}})  <a class="text-decoration-underline text-secondary" (click)="scrollToSection()"> Reviews </a> 
+              ({{details?.ratings_count}})  <a class="text-decoration-underline text-secondary" (click)="scrollToSection()" href="javascript:void(0);" role="button"> Reviews </a> 
               </span>
-              <a class="d-block mt-2" [routerLink]="['/store',0,details?.provider?.id]"> by <span class="text-danger"> {{details?.provider?.name |titlecase}} </span></a>
+              <a class="d-block mt-2" [routerLink]="['/store',0,details?.provider?.id]" href="javascript:void(0);" role="button"> by <span class="text-danger"> {{details?.provider?.name |titlecase}} </span></a>
             </div>    
         
             <div class="col-lg-4 col-12 align-self-baseline">
@@ -135,7 +135,7 @@
                     <li class="position-relative"> 
                       <span> Type : </span>
                       <span class="text-secondary multi text-decoration-underline cutsome_tooltip"> {{(details?.type=='various_gifts') ? 'Unready Gift' : 'Ready Gift'}} 
-                        <a class="fw-semibold" attr.data-bubble="{{(details?.type=='various_gifts') ? ('These gift will be delivered with packaging.') :  ('These gift will be delivered with no packaging.')}}">      
+                        <a class="fw-semibold" href="javascript:void(0);" role="button" attr.data-bubble="{{(details?.type=='various_gifts') ? ('These gift will be delivered with packaging.') :  ('These gift will be delivered with no packaging.')}}">      
                           <img src="assets/shared/gift.svg" alt="cutsome_tooltip"  loading="lazy"/> 
                         </a>
                       </span>
@@ -225,7 +225,7 @@
                     <li class="position-relative"> 
                       <span>{{'PRODUCT_DETAILS.CARD_DATE'|translate}} </span>
                       <span class="text-secondary multi text-decoration-underline cutsome_tooltip">{{details?.card_expiration}} 
-                        <a class="fw-semibold" attr.data-bubble="{{'PRODUCT_DETAILS.CARD_DATE_HINT'|translate}}" style="left: 195px;">      
+                        <a class="fw-semibold" href="javascript:void(0);" role="button" attr.data-bubble="{{'PRODUCT_DETAILS.CARD_DATE_HINT'|translate}}" style="left: 195px;">      
                           <img class="mb-1" src="assets/shared/note.svg" alt="cutsome_tooltip" loading="lazy"/> 
                         </a>
                       </span>

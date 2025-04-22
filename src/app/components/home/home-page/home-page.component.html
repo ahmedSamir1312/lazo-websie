@@ -60,7 +60,7 @@
     <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
         <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.SELLERS'|translate}} </h1> </div>
         @if(seller_arr.length!=0  && list_show == false ) {  
-            <div class="col-md-6 col-4 text-end align-self-center"> <a class=" text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'top_seller' }">{{'BUTTONS.SEE_ALL'|translate}}</a> </div>
+            <div class="col-md-6 col-4 text-end align-self-center"> <a class=" text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'top_seller' }" href="javascript:void(0);" role="button">{{'BUTTONS.SEE_ALL'|translate}}</a> </div>
         }
     </div>
 
@@ -103,7 +103,7 @@
     <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
         <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.PRODUCTS'|translate}} </h1> </div>
         @if(product_arr.length!=0  && list_show == false ) {  
-           <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'best_products' }"> {{'BUTTONS.SEE_ALL'|translate}} </a> </div>
+           <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'best_products' }" href="javascript:void(0);" role="button"> {{'BUTTONS.SEE_ALL'|translate}} </a> </div>
         }
     </div>
     <div class="product_carousel"> 
@@ -142,7 +142,7 @@
     <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
         <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0">{{'HOME.SERVICES'|translate}} </h1> </div>
         @if(service_arr.length!=0 && list_show == false) { 
-           <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'best_services' }"> {{'BUTTONS.SEE_ALL'|translate}} </a> </div>
+           <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'best_services' }" href="javascript:void(0);" role="button"> {{'BUTTONS.SEE_ALL'|translate}} </a> </div>
         }
     </div>
 

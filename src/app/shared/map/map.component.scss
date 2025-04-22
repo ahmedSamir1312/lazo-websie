@@ -2,6 +2,37 @@
   min-height:400px;
 }
  
+.search_input {
+  position: absolute;
+  top: 10px;
+  left: 208px;
+  z-index: 9;
+  width: 65%;
+  margin: auto;
+  @media (max-width:800px) { 
+    top: 55px;
+    left: 11px;
+    width: 96%;
+  }  
+}
+
+.location_input {
+  text-indent:22px ;   
+ line-height: 28px;
+}
+
+.locate_user {
+  position: absolute;
+  right: 20px;
+  bottom: 15px;
+}
+
+.location_icon {
+  position: absolute;
+  top: 15px;
+  left: 20px;
+}
+
 ::ng-deep {
   .map-container {
     width: 100% !important;

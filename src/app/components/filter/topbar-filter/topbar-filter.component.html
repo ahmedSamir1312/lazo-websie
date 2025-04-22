@@ -106,11 +106,11 @@
         </form>
           <!--searchText!=' ' ? onChangeSearch(searchText) :' ' ;-->
           <ul class="results_list"  [hidden]="!showHistoryList" > <!--[ngStyle]="{'display': (showResults== true) ? 'block' : 'none'}"-->
-            <li> <span> {{'Your recent searches'|titlecase}}</span> <a class="text-danger" (click)="clearHistory()" class="text-danger float-end"> Clear all </a> </li>
+            <li> <span> {{'Your recent searches'|titlecase}}</span> <a class="text-danger" (click)="clearHistory()" class="text-danger float-end" href="javascript:void(0);" role="button"> Clear all </a> </li>
             @for(result of results  ;track result) { <!--|search:searchText-->
               <li (click)=" showResults=false; showHistoryList=false; searchText=result ; onChangeSearch(searchText) " 
                   [ngStyle]="{'pointer-events': result== 'no result found' ? 'none' : 'auto' , 'color': result== 'no result found' ? '#8088A4' : '#000' }"> 
-                <a> {{result |titlecase}} </a> 
+                <a href="javascript:void(0);" role="button"> {{result |titlecase}} </a> 
               </li>
             }
           </ul>

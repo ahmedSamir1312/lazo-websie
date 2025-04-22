@@ -69,11 +69,11 @@
          
         <div class="modal-header pb-0 px-3"  [ngClass]="{'justify-content-between' : verify_back , 'justify-content-end' : !verify_back}">   
             @if(verify_back) {
-                <a (click)="stepper.previous();verify_back=false">
+                <a href="javascript:void(0);" role="button" (click)="stepper.previous();verify_back=false">
                     <img src="assets/icons/back.png" height="20px" width="auto" alt="back_icon" loading="lazy">
                 </a>
             }
-            <a (click)="modalService.hide()"> 
+            <a href="javascript:void(0);" role="button" (click)="modalService.hide()"> 
                 <img src="assets/icons/close_square.svg" alt="close" loading="lazy">
             </a> 
         </div>

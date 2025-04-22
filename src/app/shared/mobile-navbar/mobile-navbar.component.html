@@ -4,10 +4,10 @@
           <img src="assets/shared/logo.svg" alt="logo"  loading="lazy" height="35px" (click)="goHome()"> 
           <!-- <p class="d-block">fsdfds</p> -->
             <div class="align-self-center"> 
-                <a class="nav_mobile_icons" (click)="categoryMenuToggle(menuToggle)">
+                <a class="nav_mobile_icons" (click)="categoryMenuToggle(menuToggle)" href="javascript:void(0);" role="button">
                 <img class="icon" src="assets/icons/tabler_menu.svg" alt="top_filter" loading="lazy">  
                 </a>
-                <a class="mx-2" (click)="openSearch()">
+                <a class="mx-2" (click)="openSearch()" href="javascript:void(0);" role="button">
                     <img class="ms-2 me-1 icon" src="assets/icons/public_search.svg" alt="search" loading="lazy" height="20px"  width="20px">  
                 </a>
             </div>
@@ -31,7 +31,7 @@
             }
          
             <li (click)="cartMenuToggle(cartToggle)"> 
-                <a>  
+                <a href="javascript:void(0);" role="button">  
                     <img class="ms-2 me-1 icon" src="assets/icons/cart.svg" alt="cart"  loading="lazy" height="18px" width="18px"> {{'CART.TITLE'|translate}}
                 </a>
             </li>
@@ -39,68 +39,68 @@
             @if(isEmptyObject(user)) {
                 
                 <li [routerLink]="['/profile']">  
-                    <a> 
+                    <a href="javascript:void(0);" role="button"> 
                     <img class="ms-2 me-1" src="assets/menu/profile.svg" alt="profile" loading="lazy"> {{'PROFILE.TITLE'|translate}} 
                     </a> 
                 </li>
     
                 <li [routerLink]="['/orders']" (click)="setOrderTab()"> 
-                    <a> 
+                    <a href="javascript:void(0);" role="button"> 
                     <img class="ms-2 me-1" src="assets/menu/orders.svg" alt="order" loading="lazy"> {{'ORDERS.TITLE'|translate}} 
                     </a>
                 </li> 
 
                 <li [routerLink]="['/wishlist']">   
-                <a> 
+                <a href="javascript:void(0);" role="button"> 
                     <img class="ms-2 me-1" src="assets/menu/heart.svg" alt="heart" loading="lazy">  {{'WHISHLIST.TITLE'|translate}}  
                 </a>
                 </li> 
 
                 <li> 
-                    <a (click)="notificationMenuToggle(bellsToggle) ; bellsToggle=!bellsToggle">  
+                    <a (click)="notificationMenuToggle(bellsToggle) ; bellsToggle=!bellsToggle" href="javascript:void(0);" role="button">  
                         <img class="ms-2 me-1 icon" src="assets/icons/bell.svg" alt="bell" loading="lazy" height="18px" width="18px"> {{'NOTIFICATIONS.TITLE'|translate}}
                     </a>
                 </li>   
             }
 
             <li class="row justify-content-between  p-0" (click)="changeLanguage(lang)"> 
-                <a class="col-6 align-self-center"> 
+                <a class="col-6 align-self-center" href="javascript:void(0);" role="button"> 
                     <img class="me-2 me-1" src="assets/menu/lang.svg" alt="lang" loading="lazy">   
                     <span> {{'APP.LANG'|translate}} </span>
                 </a> 
-                <a class="col-6 text-end align-self-center"> 
+                <a class="col-6 text-end align-self-center" href="javascript:void(0);" role="button"> 
                     <span class="text-danger mx-1" [ngClass]="{'fs-6':lang == 'ar'}" > {{ lang == 'en' ? 'English' : 'عربي' }}</span> 
                 </a>
                 
             </li>   
 
             <li> 
-                <a> 
+                <a href="javascript:void(0);" role="button"> 
                     <img class="ms-2 me-1" src="assets/menu/contact.svg" alt="contact" loading="lazy"> {{'APP.CONTACT_US'|translate}}
                 </a>
             </li>   
 
             <li>  
-                <a> 
+                <a href="javascript:void(0);" role="button"> 
                     <img class="ms-2 me-1" src="assets/menu/faq.svg" alt="faq" loading="lazy"> {{'APP.FAQ'|translate}}
                 </a>
             </li>     
 
             <li> 
-                <a> 
+                <a href="javascript:void(0);" role="button"> 
                     <img class="ms-2 me-1" src="assets/menu/terms.svg" alt="terms" loading="lazy"> {{'APP.TERMS_CONDITIONS'|translate}}
                 </a>
             </li> 
 
             <li>  
-                <a> 
+                <a href="javascript:void(0);" role="button"> 
                     <img class="ms-2 me-1" src="assets/menu/privacy.svg" alt="privacy" loading="lazy" >  {{'APP.PRIVACY_POLICY'|translate}} 
                 </a>
             </li>     
             
             @if(isEmptyObject(user)) {
                 <li (click)="Logout()">  
-                    <a class="text-danger signup"> <img class="ms-2 me-1" src="assets/menu/signup.svg" alt="signup" loading="lazy">  {{'BUTTONS.SIGN_OUT'|translate}}  </a> 
+                    <a class="text-danger signup" href="javascript:void(0);" role="button"> <img class="ms-2 me-1" src="assets/menu/signup.svg" alt="signup" loading="lazy">  {{'BUTTONS.SIGN_OUT'|translate}}  </a> 
                 </li>  
             }
         </ul>

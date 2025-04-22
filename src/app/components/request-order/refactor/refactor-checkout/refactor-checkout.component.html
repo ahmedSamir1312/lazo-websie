@@ -1,35 +1,29 @@
  
 <section class="checkout"> 
- 
     <div class="row"> 
         <div class="col-12 align-self-center mb-4"> 
             <h1 class="fw-bold mb-0">  
                 @switch(type) {
                     @case ('unready_made') { 
                         @if(stepprt_ready){  
-                            <a class="lazo_title"  (click)="((stepper.selectedIndex!=0)? (stepper.previous()) : ''); counter=0">  
+                            <a class="lazo_title"  (click)="((stepper.selectedIndex!=0)? (stepper.previous()) : ''); counter=0" href="javascript:void(0);" role="button">  
                                 <img src="assets/icons/Arrow_Left.svg" [hidden]="stepper.selectedIndex ==0" alt="arrow" loading="lazy">  
                                 <span>  {{((stepper.selectedIndex !=0) ? ('CART.DELIVEY_DETAILS') : ('CART.TITLE'))|translate}} </span>
                             </a>
                         }
                     }
                     @default  {
-                        <a>  {{'CART.DELIVEY_DETAILS'|translate}} </a>  
+                        <a href="javascript:void(0);" role="button">  {{'CART.DELIVEY_DETAILS'|translate}} </a>  
                     } 
                 }
             </h1>  
         </div>
         <div class="col-xl-8 col-md-7 col-12 form_details">
             <div class="row stick_row">  
-                
-
                 @switch(type) {
-
-                    @case ('ready_made') {  
-
+                   @case ('ready_made') {  
                         <hard-checkout-form (hard)="gethardForm($event)"></hard-checkout-form>
                     }
-
                     @case ('unready_made') { 
                     
                         <mat-stepper labelPosition="bottom" #stepper>  

@@ -718,7 +718,7 @@ input::-webkit-inner-spin-button {
   }
 
   .mat-mdc-icon-button svg {
-    filter: brightness(0) saturate(100%) invert(25%) sepia(35%) saturate(4642%) hue-rotate(334deg) brightness(91%) contrast(111%) !important;
+    filter: brightness(0) saturate(100%) invert(10%) sepia(64%) saturate(6206%) hue-rotate(358deg) brightness(96%) contrast(109%) !important; 
   }
 
   .mat-mdc-paginator {
@@ -1043,4 +1043,6 @@ input::-webkit-inner-spin-button {
   }
 
   
-  
+  .mat-horizontal-stepper-content:not(.mat-horizontal-stepper-content-inactive) {
+    height: 100% !important;
+}

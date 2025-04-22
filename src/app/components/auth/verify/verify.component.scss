@@ -13,22 +13,31 @@ button {
 
  .space_right {
     @media  (max-width:1500px) and (min-width:992px) {
-      padding: 65px 12px !important;
+      padding: 55px 12px !important;
 
     }
     @media  (max-width:320px)  {
-      padding: 65px 4px !important;
+      padding: 55px 4px !important;
     }
 }
 
 .space_right_profile {
   padding: 12px !important;
+ 
 }
 
 .reset {
   p span , a {
-    text-decoration: underline;
+   
     cursor: pointer;
+  }
+
+  a {
+    span {
+      &:nth-of-type(1) {
+        text-decoration: underline;
+      }
+    }
   }
 }
  

@@ -1,18 +1,15 @@
 
-<section class=" "  [ngClass]="{'space_right':!verify_profile , 'space_right_profile': verify_profile}" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
-    <!-- <ngx-otp-input [options]="otpOptions"></ngx-otp-input>        -->
-     @if(!verify_profile) { 
-     <div class="back my-5">
+<section [ngClass]="{'space_right':!verify_profile , 'space_right_profile': verify_profile}" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
+    @if(!verify_profile) { 
+     <div class="back my-4">
         @if(from=='login') {
-            <!--[routerLink]="['/auth']" [queryParams]="{phone:phone}"-->
-            <a (click)="back('login')"> 
+            <a href="javascript:void(0);" role="button" (click)="back('login')"> 
                 <img src="assets/icons/back.png" height="20px" width="auto" alt="back_icon" loading="lazy">
                 <span class="mx-2">{{'VERIFY.BACK_LOGIN' |translate}}</span>
             </a>
         }
         @else {
-            <!--[routerLink]="['/signup']" [queryParams]="{phone:phone}"-->
-            <a (click)="back('signup')"> 
+            <a href="javascript:void(0);" role="button" (click)="back('signup')"> 
                 <img src="assets/icons/back.png" height="20px" width="auto" alt="back_icon" loading="lazy">
                 <span class="mx-2"> {{'VERIFY.BACK_SIGNUP' |translate}} </span>
             </a>
@@ -31,17 +28,16 @@
 
         <div class="form-group text-center mt-3 mb-5 pt-1">
             <div class="col-md-12 col-sm-12 reset">
-
-                <!-- <button class="btn btn-danger text-white w-100 mt-2 mb-3" (click)="confirmCode()"> Send </button>  -->
-                <button class="animated-button mt-3" (click)="confirmCode()">
+                <button class="animated-button my-3" (click)="confirmCode()">
                     <span>{{'VERIFY.SEND' |translate}}</span>
                     <div class="liquid"></div>
                 </button>
-                <p class="my-4">{{'VERIFY.HINT' |translate}} <span class="text-danger">  {{  timeRemaining | async | date:'mm:ss' }}  </span> </p>
-                <a class="text-danger" (click)="sendCode()" [ngStyle]="{'pointer-events':(timeRemaining | async)!= 0? 'none' : 'auto' }">{{'VERIFY.RESEND' |translate}}</a>
+                <a href="javascript:void(0);" role="button" (click)="sendCode()" [ngStyle]="{'pointer-events':(timeRemaining | async)!= 0? 'none' : 'auto' }">
+                    <span class="text-danger">  {{'VERIFY.RESEND' |translate}} </span>
+                    <span class="text-secondary"> ({{  timeRemaining | async | date:'mm:ss' }}) </span>
+                </a>
             </div>
         </div>  
-      
     </div>
   </section>
      
