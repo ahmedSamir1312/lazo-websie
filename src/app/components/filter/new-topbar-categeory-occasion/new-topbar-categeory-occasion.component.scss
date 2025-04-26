@@ -4,7 +4,7 @@
 
 .dashboard {
     height: 100%;
-    width: 40%;
+    width: 30%;
     position: absolute;
     background-color:$white;
     top: 0px;
@@ -22,7 +22,7 @@
     }
   
     @media (max-width:500px) { 
-        width:85%;
+        width:90%;
     }
  
     .category_filter {

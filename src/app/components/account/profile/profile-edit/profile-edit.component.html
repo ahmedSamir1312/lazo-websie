@@ -2,7 +2,7 @@
 <div class="row justify-content-between"> 
     <div class="col-auto align-self-center mt-3 mb-4"> 
         <h1 class="fw-bold mb-0"> 
-            <a class=lazo_title [routerLink]="['/profile']"> 
+            <a class=lazo_title [routerLink]="['/profile']" href="javascript:void(0);" role="button"> 
               <img src="assets/icons/Arrow_Left.svg">  
                {{'PROFILE.EDIT_PROFILE'|translate}} 
             </a>
@@ -18,15 +18,15 @@
         <div class="col-12  my-4">  
             <div class="m-auto" id="photo_parent">
                 @if(images.length!=0) {
-                    <img [src]="images[images.length-1]" height="100%" width="100%"/> 
+                    <img [src]="images[images.length-1]" alt="profile" loading="lazy" height="100%" width="100%"/> 
                   
                 }
                 @else {
-                    <img src="assets/client_profile.svg" height="100%" width="100%"/> 
+                    <img src="assets/client_profile.svg" alt="profile" loading="lazy" height="100%" width="100%"/> 
                 }
                 
                 <label id="photo_child" for="profile_photo">  
-                    <img src="assets/shared/layout.svg"/> 
+                    <img src="assets/shared/layout.svg" alt="layout" loading="lazy"/> 
                     <input id="profile_photo" type="file" accept="image/*" class="custom-file-upload" multiple="" (change)="onProfileChange($event)"> 
                 </label>
             </div> 

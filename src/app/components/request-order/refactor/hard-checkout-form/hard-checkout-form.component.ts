@@ -11,8 +11,6 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { MapComponent } from '../../../../shared/map/map.component';
-import { CartService } from '../../../../services/cart.service';
-import { ActivatedRoute, Router } from '@angular/router';
 import { RefactorCheckoutService } from '../../../../services/refactor-checkout.service';
 import { TranslateModule } from '@ngx-translate/core';
 import moment from 'moment';

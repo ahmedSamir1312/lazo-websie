@@ -1,21 +1,21 @@
 <div class="p-1"> 
     <div class="row total_rates">
        <div class="col-xl-2 col-md-3 col-12" style="border-right: 1px solid #D9D9D9;"> 
-        @if(feed_details?.overall_rating) {   
+        <!-- @if(feed_details?.overall_rating) {    -->
             <p class="fw-normal fs-6 mb-3">Overall rating</p>
             <p class="fw-bold fs-3">{{ feed_details?.overall_rating || 0 }}</p> 
             <div class="mb-2">
                 @for(item of [].constructor(feed_details?.overall_rating) ;track item) {
-                    <img class="me-1" src="assets/icons/Star.svg" height="25px" >
+                    <img class="me-1" src="assets/icons/Star.svg" height="25px" alt="star" loading="lazy" >
                 }
                 @for(item of [].constructor(5 - (feed_details?.overall_rating)) ;track item) {
-                    <img class="me-1" src="assets/icons/empty_star.svg" height="25px" >
+                    <img class="me-1" src="assets/icons/empty_star.svg" height="25px" alt="star" loading="lazy">
                 }
             </div>
             <p class="text-secondary fs-6 mb-0"> 
                 {{'PRODUCT_DETAILS.BASED_ON'|translate}} {{feed_details?.ratings_count || 0 }} {{'PRODUCT_DETAILS.RATE'|translate}}
             </p>
-        }
+        <!-- } -->
          </div>
 
          <div class="col-xl-10 col-md-9 col-12"> 
@@ -39,10 +39,10 @@
                                     <p class="mb-1 text-secondary rating_user_name">{{feed?.user_name |titlecase}} on {{feed?.date}}</p>
                                     <span class="text-end"> 
                                         @for(item of [].constructor((feed?.rating|ceil)) ;track item) {
-                                          <img class="me-1" src="assets/icons/Star.svg" height="15px">
+                                          <img class="me-1" src="assets/icons/Star.svg" height="15px" alt="rate" loading="lazy">
                                         }
                                         @for(eitem of [].constructor(5-(feed?.rating|ceil)) ;track eitem) {
-                                            <img class="me-1" src="assets/icons/empty_star.svg" height="15px">
+                                            <img class="me-1" src="assets/icons/empty_star.svg" height="15px" alt="rate" loading="lazy">
                                           }
                                     </span>
                                 </div>
@@ -59,6 +59,12 @@
                         </div> 
                     </div>
                 }
+            }
+            @else {  
+                <div class="text-center mt-3">
+                    <img src="assets/shared/no-reviews.svg" alt="review" loading="lazy">  
+                    <h3 class="text-secondary fw-bold"> No available reviews right now!</h3>
+               </div>
             }
          </div>
     

@@ -7,7 +7,7 @@
         <div class="col-md-4 col-12">
             <div class="form-group"> 
                 <input class="form-control" style="text-indent: 20px;" autocomplete="off" name="local_search" placeholder="{{'PLACEHOLDERS.SEARCH_BY'|translate}} {{statusLabel|translate}}" [(ngModel)]="searchInputValue" (keyup.enter)="localSearchValue(searchInputValue)">
-                <img class="local-search-icon" src="assets/icons/Search.svg" alt="search"  (click)="localSearchValue(searchInputValue)"> 
+                <img class="local-search-icon" src="assets/icons/Search.svg" alt="search"  loading="lazy" (click)="localSearchValue(searchInputValue)"> 
             </div>  
         </div>
     </div>
@@ -21,7 +21,7 @@
                             @if(products.length!=0 && show_products == false ) {     
                                 @for(product of products ; track product){
                                     <div class="col-xl-2 col-lg-3 col-md-4 col-6 mt-5 mb-2">
-                                        <div class="card" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
+                                        <div  data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
                                             <app-product [data]="{type:'products',values:product}"></app-product>
                                         </div>
                                     </div>
@@ -38,7 +38,7 @@
                                 <div class="row justify-content-center mt-5">
                                     <div class="col-12 align-self-center">
                                         <div class="text-center">  
-                                            <img src="assets/shared/{{use_search?'no-search-image.png':'no-wishlist.svg'}}">
+                                            <img src="assets/shared/{{use_search?'no-search-image.png':'no-wishlist.svg'}}" alt="wishlist" loading="lazy">
                                             <h1 class="fw-bold"> {{((use_search)?('WHISHLIST.NO_MATCH'): ('WHISHLIST.NO_PRODUCT'))|translate}} </h1>
                                             <h3 class="text-secondary">{{((use_search) ? ('WHISHLIST.ADJUST_FILTER') : ('WHISHLIST.ADD_PRODUCT'))|translate}} </h3>
                                         </div>
@@ -54,7 +54,7 @@
                             @if(services.length!=0 && show_service == false) {   
                                 @for(service of services ; track service){
                                     <div class="col-xl-2 col-lg-3 col-md-4 col-6 mt-5 mb-2">
-                                        <div class="card" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
+                                        <div  data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
                                             <app-product [data]="{type:'services',values:service}"> </app-product>
                                         </div>
                                     </div>
@@ -71,7 +71,7 @@
                                 <div class="row justify-content-center mt-5">
                                     <div class="col-12 align-self-center">
                                         <div class="text-center">  
-                                            <img src="assets/shared/{{use_search?'no-search-image.png':'no-wishlist.svg'}}">
+                                            <img src="assets/shared/{{use_search?'no-search-image.png':'no-wishlist.svg'}}"  alt="wishlist" loading="lazy">
                                             <h1 class="fw-bold"> {{((use_search)?('WHISHLIST.NO_MATCH'): ('WHISHLIST.NO_SERVICE'))|translate}} </h1>
                                             <h3 class="text-secondary">{{((use_search) ? ('WHISHLIST.ADJUST_FILTER') : ('WHISHLIST.ADD_SERVICE'))|translate}}</h3>
                                          </div>

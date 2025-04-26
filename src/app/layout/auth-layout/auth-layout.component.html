@@ -17,19 +17,19 @@
 
                                         <div class="col-6 align-self-center">
                                             <div class="dropdown flag">
-                                                <a class="btn  dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                                  <img [src]="flags[0].flag" alt="" class="mx-1" height="25px">  {{flags[0].name}} <!--  <img [src]="lang[0].flag" alt="" class="mx-1">   {{lang[0].name}}-->
+                                                <a class="btn dropdown-toggle"  role="button" data-bs-toggle="dropdown" aria-expanded="false" href="javascript:void(0);" role="button">
+                                                  <img [src]="flags[0].flag" alt="flag" loading="lazy" class="mx-1" height="25px">  {{flags[0].name}} <!--  <img [src]="lang[0].flag" alt="" class="mx-1">   {{lang[0].name}}-->
                                                 </a>
 
                                                 <ul class="dropdown-menu">
                                                     @for(flag of flags ; track flag ) {
-                                                        <li (click)="changeLang(flag)"><a class="dropdown-item d-flex justify-content-between" ><img [src]="flag.flag" alt="" srcset="" height="25px"> {{flag.name}}</a></li>
+                                                        <li (click)="changeLang(flag)"><a class="dropdown-item d-flex justify-content-between" href="javascript:void(0);" role="button"><img [src]="flag.flag" alt="flag" loading="lazy" srcset="" height="25px"> {{flag.name}}</a></li>
                                                     }
                                                 </ul>
                                             </div>
                                         </div>
 
-                                        <div class="col-6 align-self-center text-end logo_lazo" [routerLink]="['/']">  <img class="logo" src="assets/logo.svg" height="50px" width="50px">  </div>
+                                        <div class="col-6 align-self-center text-end logo_lazo" [routerLink]="['/']">  <img class="logo"  alt="logo" loading="lazy" src="assets/auth/logo.svg" height="60px" width="60px">  </div>
 
                                         <div class="col-lg-10 col-md-12 col-12 my-5 d-none d-lg-block">
                                             <owl-carousel-o [options]="authOptions" #activeSlides  >
@@ -37,7 +37,7 @@
                                                     <ng-template carouselSlide [id]="slide?.id" >
                                                         <div>
                                                             <div>  
-                                                                <img [src]="slide?.image" height="200px">
+                                                                <img [src]="slide?.image" height="200px" alt="img" loading="lazy">
                                                             </div>
                                                             <h3 class="fw-bold text-center"> {{slide?.title}} 
                                                              @if(slide?.id==1) { 

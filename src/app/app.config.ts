@@ -3,8 +3,6 @@ import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { routes } from './app.routes';
 import { provideClientHydration } from '@angular/platform-browser';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
-import { FeatherModule } from 'angular-feather';
-import { ChevronLeft, ChevronRight} from 'angular-feather/icons';
 import { HttpClient, HttpClientModule, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { PublicService } from './services/public.service';
 import { FilterService } from './services/filter.service';
@@ -25,11 +23,11 @@ import { TranslateLoader, TranslateModule, TranslateService } from '@ngx-transla
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { MatDialogModule } from '@angular/material/dialog';
 import { EventEmitterService } from './services/event-emitter.service';
- 
-const icons = {
-  ChevronRight,
-  ChevronLeft,
-};
+// import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+// const icons = {
+//   ChevronRight,
+//   ChevronLeft,
+// };
 
 export function HttpLoaderFactory(httpClient: HttpClient) {
   return  new  TranslateHttpLoader(httpClient, './assets/i18n/', '.json');
@@ -41,13 +39,15 @@ export const appConfig: ApplicationConfig = {
      provideRouter(routes),
      provideClientHydration(), 
      provideAnimationsAsync() ,
-     importProvidersFrom(FeatherModule.pick(icons)) ,
+    //  importProvidersFrom(FeatherModule.pick(icons)) ,
+    // importProvidersFrom( FeatherModule.pick({ ChevronRight, ChevronLeft })) ,
      provideAnimations(),
      provideToastr({timeOut: 10000, positionClass: 'toast-bottom-left',  preventDuplicates: true, closeButton: true,  progressBar: true}),
      provideHttpClient(withInterceptors([jwtInterceptor ,errorInterceptor])  ) ,
      provideRouter(routes, withComponentInputBinding()),
  
     //  NgxSpinnerModule  ,
+    //  FontAwesomeModule,
      BrowserAnimationsModule,
      BsModalService,
      TranslateService,

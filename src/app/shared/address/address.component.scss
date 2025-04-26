@@ -1,0 +1,8 @@
+::ng-deep {
+    .mat-stepper-vertical, .mat-stepper-horizontal { 
+        padding: 0px !important;
+        .mat-horizontal-content-container {
+            padding: 0px !important;
+        }
+    }
+}

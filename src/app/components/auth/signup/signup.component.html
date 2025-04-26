@@ -8,10 +8,10 @@
     <div class="col-12"> 
         <div id="photo_parent">
             @if(images.length!=0){
-                <img [src]="images[images.length-1]" height="100%" width="100%"/> 
+                <img [src]="images[images.length-1]" height="100%" width="100%"  alt="frame" loading="lazy"/> 
             }
            <label id="photo_child" for="profile_photo">
-                <img src="assets/shared/Frame.svg" [ngStyle]="{'display': images.length==0 ? 'inline' : 'none' }"/> 
+                <img src="assets/shared/Frame.svg" [ngStyle]="{'display': images.length==0 ? 'inline' : 'none' }"  alt="frame" loading="lazy"/> 
                 <input id="profile_photo" type="file" class="custom-file-upload" multiple="false" (change)="onProfileChange($event)"> 
             </label>
         </div>
@@ -77,7 +77,7 @@
                     <span> {{'SIGNUP.TITLE' |translate}} </span>
                     <div class="liquid"></div>
                 </button>
-                <p class="mt-3"> {{'SIGNUP.HAVE_ACCOUNT' |translate}} <a class="text-danger" (click)="goSignIn()"> {{'LOGIN.TITLE' |translate}} </a></p>
+                <p class="mt-3"> {{'SIGNUP.HAVE_ACCOUNT' |translate}} <a class="text-danger" (click)="goSignIn()" href="javascript:void(0);" role="button"> {{'LOGIN.TITLE' |translate}} </a></p>
             </div>
         </div>
     </form>

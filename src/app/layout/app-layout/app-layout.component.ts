@@ -77,7 +77,7 @@ export class AppLayoutComponent implements OnInit{
             
           }
         }
-        console.log("screenSizes.matches",screenSizes.matches)
+        //console.log("screenSizes.matches",screenSizes.matches)
     });
 
     // this.observer.observe(['(max-width:425px)'] ).subscribe((screenSizes: any) => { 

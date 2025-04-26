@@ -1,5 +1,5 @@
 <div class="modal-header justify-content-end px-3">   
-    <a (click)="modalService.hide()"> 
+    <a (click)="modalService.hide()" href="javascript:void(0);" role="button"> 
         <img src="assets/icons/close_square.svg">
     </a> 
 </div>
@@ -9,7 +9,7 @@
     <div class="row">
         <div class="col-12 text-center">
             <h2 class="fw-bold mb-1">{{'ORDERS.CANCEL_ORDER'|translate}}</h2>
-            <img src="assets/orders/cancel.svg"> 
+            <img src="assets/orders/cancel.svg" alt="cancel" loading="lazy"> 
             <h2 class="text-secondary">{{'ORDERS.CONFIRM_CANCEL_ORDER'|translate}}</h2>
             <div class="row justify-content-center">
                 <div class="col-md-6 col-12 text-end"> 

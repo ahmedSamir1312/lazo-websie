@@ -17,7 +17,7 @@
     left: 40%;
     position: relative;
     border-radius: 50%;  
-    background:rgb(245 245 245);
+    background:#fcfcfc;
     img {
       border-radius: 50%;
     }
@@ -35,6 +35,7 @@
     top: 0;
     left: 0;
     border-radius:  50%;
+    border: 2px dashed #E6E9EC;
     img {
       display: none;
       filter: brightness(0) saturate(100%) invert(71%) sepia(0%) saturate(2628%) hue-rotate(39deg) brightness(102%) contrast(99%);

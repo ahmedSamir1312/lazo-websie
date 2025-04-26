@@ -10,11 +10,11 @@ import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { TranslateModule } from '@ngx-translate/core';
 import { OwlButtonsDirective } from '../../../directives/owl-buttons.directive';
 import { PreventClickDragDirective } from '../../../directives/prevent-click-drag.directive';
-
+// import { FontAwesomeModule } from '@fortawesome/angular-fontawesome'; 
 @Component({
-  selector: 'mobile-categorty-occasion',
+  selector: 'mobile-categorty-occasion', 
   standalone: true,
-  imports: [HttpClientModule ,RouterModule ,CarouselModule,CommonModule ,TranslateModule ,PreventClickDragDirective ,OwlButtonsDirective],
+  imports: [HttpClientModule ,RouterModule ,CarouselModule,CommonModule ,TranslateModule ,PreventClickDragDirective ,OwlButtonsDirective ],
   templateUrl: './mobile-categorty-occasion.component.html',
   styleUrl: './mobile-categorty-occasion.component.scss'
 })
@@ -36,7 +36,7 @@ export class MobileCategortyOccasionComponent implements OnInit {
     pullDrag: true,
     margin:12,
     navSpeed: 700,
-    navText: ['<img src="https://d1ycj7j4cqq4r8.cloudfront.net/20bd4ea61b53e89f4d8c6531d59f19ab.svg" />','<img src="https://d1ycj7j4cqq4r8.cloudfront.net/bbb447994b253bea1bb81b002e3413b2.svg" />'],
+    navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
     dots: false,
     autoHeight: true,
     autoWidth: true,

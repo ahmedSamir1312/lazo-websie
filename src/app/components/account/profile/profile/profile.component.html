@@ -8,7 +8,7 @@
 
     <div class="col-auto align-self-center mt-3 mb-4"> 
         <button class="btn btn-danger" [routerLink]="['/profile-edit']">  
-            <img src="assets/icons/edit_profile.svg"> {{'PROFILE.EDIT_PROFILE'|translate}} 
+            <img src="assets/icons/edit_profile.svg" loading="lazy" alt="edit"> {{'PROFILE.EDIT_PROFILE'|translate}} 
         </button>
     </div>
 </div>
@@ -19,10 +19,10 @@
         <div class="col-12">  
             <div class="m-auto" id="photo_parent">
                 @if(images.length!=0) {
-                    <img [src]="images[images.length-1]" height="100%" width="100%"/> 
+                    <img [src]="images[images.length-1]" alt="client_profile" height="100%" width="100%" loading="lazy"/> 
                 }
                 @else {
-                    <img src="assets/client_profile.svg" height="100%" width="100%"/> 
+                    <img src="assets/client_profile.svg" alt="client_profile" height="100%" width="100%" loading="lazy"/> 
                 }
             </div> 
         </div>
@@ -40,7 +40,7 @@
             <label for="phone">{{'PLACEHOLDERS.PHONE'|translate}}</label>  
 
             <div class="eye" (click)="openEditModel(edit)">  
-                <img class="" src="assets/icons/edit.svg" height="25px" alt=""/>
+                <img class="" src="assets/icons/edit.svg" height="25px" alt="edit" loading="lazy"/>
              </div>
         </div>
          
@@ -69,12 +69,12 @@
          
         <div class="modal-header pb-0 px-3"  [ngClass]="{'justify-content-between' : verify_back , 'justify-content-end' : !verify_back}">   
             @if(verify_back) {
-                <a (click)="stepper.previous();verify_back=false">
-                    <img src="assets/icons/back.png" height="20px" width="auto" alt="back icon">
+                <a href="javascript:void(0);" role="button" (click)="stepper.previous();verify_back=false">
+                    <img src="assets/icons/back.png" height="20px" width="auto" alt="back_icon" loading="lazy">
                 </a>
             }
-            <a (click)="modalService.hide()"> 
-                <img src="assets/icons/close_square.svg">
+            <a href="javascript:void(0);" role="button" (click)="modalService.hide()"> 
+                <img src="assets/icons/close_square.svg" alt="close" loading="lazy">
             </a> 
         </div>
 

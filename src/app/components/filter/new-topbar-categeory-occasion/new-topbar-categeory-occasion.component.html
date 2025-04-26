@@ -7,8 +7,8 @@
          </h2> 
           </div>
           <div class="col-2 text-end align-self-center"> 
-            <a class="p-3" (click)="categoryMenuToggle(false)">  
-              <img src="assets/icons/Arrow_Left.svg">  
+            <a class="p-2" (click)="categoryMenuToggle(false)" href="javascript:void(0);" role="button">  
+              <img src="assets/icons/Arrow_Left.svg" alt="arrow"  loading="lazy">  
              </a> 
           </div>
       </div>
@@ -21,9 +21,9 @@
         </div>
         @for( occasion of occasions ; track occasion) {
          <div class="col-md-4 col-6 mb-3">
-          <a (click)="filterTopbar('occasion',occasion)"> 
+          <a (click)="filterTopbar('occasion',occasion)" href="javascript:void(0);" role="button"> 
             {{occasion?.name |titlecase}} 
-            <img [src]="occasion?.imagePath" class="mx-1" height="15px" width="15px">
+            <img [src]="occasion?.imagePath" class="mx-1" height="15px" width="15px" alt="occasion" loading="lazy">
           </a>   
          </div>
         }
@@ -35,9 +35,9 @@
         </div>
         @for( category of categories ; track category) {
          <div class="col-md-4 col-6 mb-3">
-          <a (click)="filterTopbar('category',category)">
+          <a (click)="filterTopbar('category',category)" href="javascript:void(0);" role="button">
             {{category?.name |titlecase}}  
-            <img [src]="category?.imagePath" class="mx-1" height="15px" width="15px"> 
+            <img [src]="category?.imagePath" class="mx-1" height="15px" width="15px" alt="category" loading="lazy"> 
           </a> 
          </div>
         }

@@ -1,6 +1,6 @@
-import { Component ,ElementRef,EventEmitter,NgZone,OnInit, Output, ViewChild } from '@angular/core';
+import { Component ,ElementRef,EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { BsModalRef, BsModalService, ModalModule } from 'ngx-bootstrap/modal';
+import { BsModalRef,  ModalModule } from 'ngx-bootstrap/modal';
 import { HttpClient, HttpClientJsonpModule, HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
@@ -20,7 +20,8 @@ export class MapComponent implements OnInit{
 
   @ViewChild('googleMap', { static: false }) map!: GoogleMap;
   @ViewChild('searchBoxInput', { static: true }) searchBoxInput!: ElementRef;
-  public event: EventEmitter<any> = new EventEmitter();
+ @Output() event  = new EventEmitter<any>();
+
   public apiLoaded:boolean = false;
   public address:any='';
   public position:any;
@@ -160,19 +161,18 @@ export class MapComponent implements OnInit{
       location: this.address
     };
   
-   
-    
+     this.event.emit(form) ;
+    console.log("DSDSAD",form)
     this.modalRef.content = form;
    // حفظ البيانات داخل المودالlog
   // console.log(this.modalRef.content);
   
-   setTimeout(() => {
-    if (this.modalRef) {
-     // console.log(this.modalRef);
-      
-      this.modalRef.hide();  // إغلاق المودال
-    }
-  }, 1000);
+  //  setTimeout(() => {
+  //   if (this.modalRef) {
+  //    // console.log(this.modalRef);
+  //     this.modalRef.hide();  // إغلاق المودال
+  //   }
+  // }, 1000);
   }
   
 }

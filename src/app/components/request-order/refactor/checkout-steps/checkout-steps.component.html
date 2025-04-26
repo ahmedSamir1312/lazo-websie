@@ -1,0 +1,21 @@
+<section class="checkout-stpes pt-3">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="gift p-0"> 
+                <div class="coverPhoto" [style.background-image]="'url('+items?.imagePath+')'"></div>  
+                <div class="details p-3 pt-2"> 
+                    <h3 class="mb-0 name   text-secondary"> {{ items?.name|titlecase}} </h3> 
+                    <h2 class="mb-0 price text-danger">{{items?.price || 0}} {{'APP.SAR'|translate}} </h2>
+                    <div class=" mt-2">  
+                        <button class="btn w-100" (click)="addGift(items)" [ngClass]="{'btn-outline-danger':!items.selected , 'btn-danger':items.selected }"> 
+                            @if(items.selected){
+                             <img alt="right" src="assets/shared/right.svg" height="20px" class="mx-1 d-inline" alt="right" loading="lazy"> 
+                            }
+                           {{'BUTTONS.ADD'|translate}}  
+                        </button>  
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+</section>

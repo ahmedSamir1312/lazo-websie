@@ -76,10 +76,10 @@
 
  
  
-    <a class=" "  (click)="addToWishList()"   
-    [ngClass]="{'web_whishlist': !isMobile , 'mobile_whislist': isMobile}"
-  >
-      <img  src="assets/icons/{{addedWishlist?'full_heart':'empty_heart'}}.svg"> 
+    <a (click)="addToWishList()"   
+    href="javascript:void(0);" role="button"
+    [ngClass]="{'web_whishlist': !isMobile , 'mobile_whislist': isMobile}">
+      <img  src="assets/icons/{{addedWishlist?'full_heart':'empty_heart'}}.svg" alt="heart" loading="lazy"> 
     </a>
  
 </section>
@@ -88,4 +88,4 @@
 
  
  
- 
+  

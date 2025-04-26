@@ -10,17 +10,17 @@
                         <div class="overlay"></div>  
                         <div class="content"> 
                             <div class="wish_heart" (click)="addToWishList(); $event.stopPropagation()">
-                                <img src="assets/shared/{{items?.in_wishlist?'wishlist_icon':'not_wishlist_icon'}}.svg" title="product"  [ngClass]="{'img_puls':items?.in_wishlist}">
+                                <img src="assets/shared/{{items?.in_wishlist?'wishlist_icon':'not_wishlist_icon'}}.svg" title="product" alt="product" loading="lazy" [ngClass]="{'img_puls':items?.in_wishlist}">
                             </div>
                             
                             <div class="type" [hidden]="items?.type != 'ready_made_gifts'" >
-                                <img src="assets/shared/gift.svg"  height="20px" width="20px" title="product"> 
+                                <img src="assets/shared/gift.svg"  height="20px" width="20px" title="product" alt="product" loading="lazy"> 
                                 <span class="mx-1 mb-1">Ready Gifts</span>
                             </div>
                           
                             <div  [ngClass]="{'rating':(items?.type == 'ready_made_gifts') ,'mobile_rating':(items?.type != 'ready_made_gifts')}" >
                                 <span>{{items?.overall_rating ?(items?.overall_rating) : 0 }}.0 </span> 
-                                <img class="mb-1 me-1" src="assets/icons/Star.svg" height="15px" width="15px" title="product">  
+                                <img class="mb-1 me-1" src="assets/icons/Star.svg" height="15px" width="15px" title="product" alt="star" loading="lazy">  
                                 <span class="text-light">({{items?.ratings_count ? (items?.ratings_count) : 0}})</span>
                             </div>
                         </div>  
@@ -57,12 +57,12 @@
         <div class="content"> 
             @if(items?.is_promoted == '1'){ 
                 <div class="promoted"> 
-                    <img src="assets/shared/promoted.png" title="product" height="60px">    <!--height="60px"-->
+                    <img src="assets/shared/promoted.png" title="product" height="60px" alt="promoted" loading="lazy">    <!--height="60px"-->
                 </div> 
             } 
             <div class="rating" > <!-- [ngStyle]="{'top':items?.is_promoted == '1' ? '57%' : '83%' }"-->
                 <span>{{items?.overall_rating ?(items?.overall_rating) : 0 }}.0 </span> 
-                <img class="mb-1 me-1" src="assets/icons/Star.svg" height="15px" width="15px" title="product">  
+                <img class="mb-1 me-1" src="assets/icons/Star.svg" height="15px" width="15px" title="product" alt="star" loading="lazy">  
                 <span class="text-light">({{items?.ratings_count ? (items?.ratings_count) : 0}})</span>
             </div>
         </div>

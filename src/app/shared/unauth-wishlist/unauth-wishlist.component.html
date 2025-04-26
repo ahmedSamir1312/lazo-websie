@@ -1,5 +1,5 @@
 <!-- <div class="modal-header justify-content-end px-3">   
-    <a (click)="modalService.hide()"> 
+    <a (click)="modalService.hide()" href="javascript:void(0);" role="button"> 
         <img src="assets/icons/close_square.svg">
     </a> 
 </div> -->
@@ -8,7 +8,7 @@
   <div class="container-fluid">
     <div class="row">
         <div class="col-12 text-center">
-            <img src="assets/shared/wishlist_auth.svg"> 
+            <img src="assets/shared/wishlist_auth.svg" alt="wishlist" loading="lazy"> 
             <h2> {{'AUTH_POPUP.UNAUTH_TITLE'|translate}} </h2>
             <span class="text-secondary"> {{'AUTH_POPUP.UNAUTH_DESCRIPTION'|translate}} </span>
             <button class="btn btn-danger w-100 mt-4 mb-3" (click)="goWishlistAuth('login')"> {{'LOGIN.TITLE'|translate}}</button>

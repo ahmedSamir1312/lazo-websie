@@ -5,16 +5,16 @@
                 <h3 class="mb-0 fw-semibold"> About</h3>
                 <ul class="about_list list-unstyled d-inline-block">
                     <li> 
-                        <a> About Us </a>
+                        <a href="javascript:void(0);" role="button"> About Us </a>
                     </li>
                     <li>
-                    <a> Partner With Us</a>  
+                        <a href="javascript:void(0);" role="button"> Partner With Us</a>  
                     </li>
                     <li>
-                        <a> Privacy & Policy </a>  
+                        <a href="javascript:void(0);" role="button"> Privacy & Policy </a>  
                     </li>
                     <li>
-                        <a> Terms & Conditions </a>  
+                        <a href="javascript:void(0);" role="button"> Terms & Conditions </a>  
                     </li>
                 </ul> 
             </div>
@@ -23,19 +23,19 @@
                 <h3 class="mb-0 fw-semibold"> My Account</h3>
                 <ul class="about_list list-unstyled d-inline-block">
                     <li [routerLink]="['/auth']">  
-                        <a>Login</a>
+                        <a href="javascript:void(0);" role="button"> Login</a>
                     </li>
                     <li [routerLink]="['/profile']">  
-                        <a> My Account </a>  
+                        <a href="javascript:void(0);" role="button"> My Account </a>  
                     </li>
                     <li>
-                        <a>Basket </a>  
+                        <a href="javascript:void(0);" role="button">Basket </a>  
                     </li>
                     <li  [routerLink]="['/orders']">
-                        <a> My Orders </a>  
+                        <a href="javascript:void(0);" role="button"> My Orders </a>  
                     </li>
                     <li  [routerLink]="['/wishlist']">
-                        <a>Wishlist </a>  
+                        <a href="javascript:void(0);" role="button">Wishlist </a>  
                     </li>
                 </ul> 
             </div>
@@ -44,13 +44,13 @@
                 <h3 class="mb-0 fw-semibold"> Navigation</h3>
                 <ul class="about_list list-unstyled d-inline-block">
                     <li [routerLink]="['/filter']" [queryParams]="{ type:'products'}"> 
-                        <a>Products </a>
+                        <a href="javascript:void(0);" role="button">Products </a>
                     </li>
                     <li [routerLink]="['/filter']" [queryParams]="{ type:'services'}">
-                       <a> Services</a>  
+                       <a href="javascript:void(0);" role="button"> Services</a>  
                     </li>
                     <li [routerLink]="['/filter']" [queryParams]="{ type:'stores'}">
-                        <a> Sellers </a>  
+                        <a href="javascript:void(0);" role="button"> Sellers </a>  
                     </li>
                 </ul> 
             </div>
@@ -61,36 +61,38 @@
                         <h3 class="mb-0 fw-semibold"> Customer Service</h3>
                         <ul class="about_list list-unstyled">
                             <li> 
-                                <a>Contact Us </a>
+                                <a href="javascript:void(0);" role="button">Contact Us </a>
                             </li>
                             <li>
-                               <a> FAQ</a>  
+                               <a href="javascript:void(0);" role="button"> FAQ</a>  
                             </li>
                         </ul> 
                         <div class="follow_us" >
                             <h3 class="mb-0 fw-semibold">Follow Us</h3>
                             <ul class="social_list list-unstyled">
-                                <li> facebook</li>
-                                <li> twitter</li>
+                                <li> <img src="assets/social_media/facebook.svg" width="auto" loading="lazy" alt="facebook"> </li>
+                                <li> <img src="assets/social_media/instagram.svg" width="auto" loading="lazy" alt="instagram"> </li>
+                                <li> <img src="assets/social_media/twitter.svg" width="auto" loading="lazy" alt="twitter"></li>
+                                <li> <img src="/assets/social_media/linkedIn.svg" width="auto" loading="lazy" alt="linkedIn"> </li>
                             </ul>
                         </div>
-                      
                     </div>
                    
                     <div class="col-lg-6 col-md-6 col-12 download_app"> 
                         <h3 class="mb-0 fw-semibold"> Download App</h3>
-                        <div class="row my-1">
+                        <div class="row my-1 apps">
                             <div class="col-md-6 col-3">
-                                <button class="w-100 btn bg-dark text-white">andriod </button>
+                                <a href="javascript:void(0);" role="button" class="w-100"> <img src="assets/shared/google.png" width="auto" loading="lazy" alt="google"> </a>
                             </div>
-                            <div class="col-md-6 col-3">
-                                <button class="w-100  btn bg-dark text-white">iphone </button>
+                            <div class="col-md-6 col-3"> 
+                                <a href="javascript:void(0);" role="button" class="w-100"> <img src="assets/shared/apple.png" width="auto" loading="lazy" alt="apple"> </a>
                              </div>
                         </div>
                         <h3 class="mb-0 fw-semibold mt-3">Payment Methods</h3>
-                        <ul class="social_list list-unstyled">
-                            <li> facebook</li>
-                            <li> twitter</li>
+                        <ul class="payment list-unstyled">
+                            <li> <img src="assets/payment/mastercard.svg" width="auto" loading="lazy" alt="mastercard">  </li>
+                            <li> <img src="assets/payment/visa.svg"  width="auto" loading="lazy" alt="visa">  </li>
+                            <li> <img src="assets/payment/applepay.svg" width="auto" loading="lazy" alt="applepay"> </li>
                         </ul>
                     </div>
                 </div>
@@ -98,25 +100,28 @@
 
             <div class="col-12 mobile_download_app"> 
                 <h3 class="mb-0 fw-semibold"> Download App</h3>
-                <div class="row my-1">
+                <div class="row my-1 apps">
                     <div class="col-6">
-                        <button class="w-100 btn bg-dark text-white">andriod </button>
+                        <a href="javascript:void(0);" role="button" class="w-100"> <img src="assets/shared/google.png" width="auto" loading="lazy" alt="google"> </a>
                     </div>
                     <div class="col-6">
-                        <button class="w-100  btn bg-dark text-white">iphone </button>
+                        <a href="javascript:void(0);" role="button" class="w-100"> <img src="assets/shared/apple.png" width="auto" loading="lazy" alt="apple"> </a>
                      </div>
                 </div>
                 <h3 class="mb-0 fw-semibold mt-3">Payment Methods</h3>
-                <ul class="social_list list-unstyled">
-                    <li> facebook</li>
-                    <li> twitter</li>
+                <ul class="payment list-unstyled">
+                    <li> <img src="assets/payment/mastercard.svg" width="auto" loading="lazy" alt="mastercard">  </li>
+                    <li> <img src="assets/payment/visa.svg"  width="auto" loading="lazy" alt="visa">  </li>
+                    <li> <img src="assets/payment/applepay.svg"  width="auto" loading="lazy" alt="applepay"> </li>
                 </ul>
 
                 <div class="">
                     <h3 class="mb-0 fw-semibold">Follow Us</h3>
                     <ul class="social_list list-unstyled">
-                        <li> facebook</li>
-                        <li> twitter</li>
+                        <li> <img src="assets/social_media/facebook.svg" width="auto" loading="lazy"  alt="facebook">  </li>
+                        <li> <img src="assets/social_media/instagram.svg" width="auto" loading="lazy"  alt="instagram"> </li>
+                        <li> <img src="assets/social_media/twitter.svg" width="auto" loading="lazy"  alt="twitter"> </li>
+                        <li> <img src="/assets/social_media/linkedIn.svg" width="auto" loading="lazy"  alt="linkedIn"> </li>
                     </ul>
                 </div>
             </div>

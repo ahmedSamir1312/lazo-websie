@@ -1,13 +1,13 @@
  
-<div style="width: 95%;" #descParent>  
-    <p class="desc mb-1" #description style="z-index: 8; position: relative ">   <!-- text-secondary-->
+<div class="w-100">  <!-- style="width: 95%;" #descParent-->
+    <p class="desc mb-1">   <!--  #description  text-secondary-->
       {{this.data|titlecase}} 
       
     </p> 
      
 </div> 
  
-@if(showMore){  
+<!-- @if(showMore){  
   <a  class="float-end" [ngClass]="{'text-success less':!toogleShowText , 'text-danger more':toogleShowText}"  (click)="readMore()"> {{ ((toogleShowText)? ('BUTTONS.LESS') : ('BUTTONS.MORE'))|translate}}</a>
-}   
+}    -->
  

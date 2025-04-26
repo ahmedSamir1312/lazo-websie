@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewEncapsulation ,ChangeDetectorRef} from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
@@ -20,8 +20,8 @@ import { PublicService } from '../../../../services/public.service';
 import { RefactorCheckoutService } from '../../../../services/refactor-checkout.service';
  
 import { UnauthWishlistComponent } from '../../../../shared/unauth-wishlist/unauth-wishlist.component';
+import { CheckoutStepsComponent } from '../checkout-steps/checkout-steps.component';
  
-import { CheckoutStepsComponent } from '../../checkout/checkout-steps/checkout-steps.component';
 import { HardCheckoutFormComponent } from '../hard-checkout-form/hard-checkout-form.component';
 import { RefactorCheckoutCartComponent } from '../refactor-checkout-cart/refactor-checkout-cart.component';
 import { SoftCheckoutFormComponent } from '../soft-checkout-form/soft-checkout-form.component';
@@ -44,8 +44,8 @@ export class RefactorCheckoutComponent implements OnInit {
   
    public type:any = this.route.snapshot.params['type'];
   
-   @ViewChild('stepper') stepper!: MatStepper;
-   
+  //  @ViewChild('stepper') stepper!: MatStepper;
+  @ViewChild('stepper', { static: false }) stepper!: MatStepper;
     giftOptions: OwlOptions = {
       rtl:false,
       loop: false,
@@ -113,7 +113,7 @@ export class RefactorCheckoutComponent implements OnInit {
     hard_storage:any={} ; // to save hard form from local storage incase order fail
     soft_storage:any={} // to save soft form from local storage incase order fail
 
-    constructor(private route:ActivatedRoute,private router:Router ,private refactor_service:RefactorCheckoutService,private public_service:PublicService , private service_details:DetailsService,private order_service:OrdersService,private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService ,private toastr:ToastrService) {
+    constructor( private cdr:ChangeDetectorRef, private route:ActivatedRoute,private router:Router ,private refactor_service:RefactorCheckoutService,private public_service:PublicService , private service_details:DetailsService,private order_service:OrdersService,private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService ,private toastr:ToastrService) {
       this.public_service.getLanguage().subscribe((lang:any)=>{ 
        // console.log("langlanglang",lang)
         if(lang) {
@@ -237,7 +237,7 @@ export class RefactorCheckoutComponent implements OnInit {
         }
       })
     }
-     
+      
     getSoftForm(event:any){
       this.soft_cart_output_form=event.form
       this.form_status=event.status
@@ -253,8 +253,10 @@ export class RefactorCheckoutComponent implements OnInit {
     ngOnInit(): void {
     }
   
+    stepprt_ready:boolean=false;
     ngAfterViewInit() {
-      
+      this.stepprt_ready =true;
+      this.cdr.detectChanges();
       if(this.type=='instant' && this.soft_service_id) {  
         this.getServiceDetails(this.soft_service_id)
         sessionStorage.removeItem('gift')
@@ -271,7 +273,6 @@ export class RefactorCheckoutComponent implements OnInit {
         sessionStorage.removeItem('card')
         this.cart.setRefreshGift({is_deleted:true,gift:{},card:{}})
       }
-      
       if(!localStorage.getItem('token')) {
         let initialState:any ;
   
