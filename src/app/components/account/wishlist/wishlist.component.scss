@@ -17,4 +17,19 @@ input {
     bottom: 36px;
     left: 8px;
 }
+
+.folder {
+    padding: 15px;
+    border-width: 2px;
+    background: transparent;
+
+    &.active {
+        background: #ededed;
+    }
+}
  
+::ng-deep {
+    .mat-mdc-tab-body-wrapper {
+        display: none !important;
+    }
+}

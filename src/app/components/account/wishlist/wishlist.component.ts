@@ -8,6 +8,8 @@ import { EmptyProductComponent } from '../../../shared/empty-product/empty-produ
 import { CartService } from '../../../services/cart.service';
 import {TranslateModule} from '@ngx-translate/core';
 import Aos from 'aos';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { NewWishlistModelComponent } from '../new-wishlist-model/new-wishlist-model.component';
 @Component({
   selector: 'app-wishlist',
   standalone: true,
@@ -26,8 +28,9 @@ export class WishlistComponent implements OnInit {
   show_products:boolean=false;
   show_service:boolean=false ;
   use_search:boolean=false;
+ public modalRef?: BsModalRef; 
  
-  constructor(private service:CartService){
+  constructor(private service:CartService , public modalService: BsModalService){
     this.use_search=false;
     this.searchInputValue='';
   
@@ -91,5 +94,15 @@ export class WishlistComponent implements OnInit {
     this.use_search=true
     // console.log("searchInputValue",searchInputValue)
     this.wishlistShow(this.searchInputValue)
+  }
+
+  createNewCollection(){  
+    this.modalRef =this.modalService.show(NewWishlistModelComponent, {
+      class: 'modal-md modal-dialog-centered',
+      initialState: {
+        data:'add',
+      }
+    });
+    
   }
 }

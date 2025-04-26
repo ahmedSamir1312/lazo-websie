@@ -1,0 +1,15 @@
+.title {
+    text-align: right;
+    @media (max-width:400px) { text-align:left !important;} 
+}
+
+button.btn {
+    padding: 12px !important;
+}
+
+::ng-deep { 
+    .mat-horizontal-content-container {
+        padding: 24px !important;
+        @media (max-width:400px) { padding: 14px !important;} 
+    }
+}
