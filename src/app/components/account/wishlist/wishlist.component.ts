@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { MatTabsModule } from '@angular/material/tabs';
-import { RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ProductComponent } from '../../../shared/product/product.component';
@@ -11,11 +11,15 @@ import Aos from 'aos';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { NewWishlistModelComponent } from '../new-wishlist-model/new-wishlist-model.component';
 import { WishlistCaseTemplateComponent } from '../wishlist-case-template/wishlist-case-template.component';
+import { MatButtonModule } from '@angular/material/button';
+import { MatMenuModule } from '@angular/material/menu';
+import { timer } from 'rxjs';
+ 
  
 @Component({
   selector: 'app-wishlist',
   standalone: true,
-  imports: [ CommonModule,FormsModule,MatTabsModule ,RouterModule  ,EmptyProductComponent,TranslateModule , WishlistCaseTemplateComponent],
+  imports: [ CommonModule,FormsModule,MatTabsModule ,RouterModule  , MatButtonModule, MatMenuModule  ,EmptyProductComponent,TranslateModule , WishlistCaseTemplateComponent],
   templateUrl: './wishlist.component.html',
   styleUrl: './wishlist.component.scss'
 })
@@ -32,33 +36,44 @@ export class WishlistComponent implements OnInit {
   use_search:boolean=false;
  public modalRef?: BsModalRef;
 
- all_itmes:any = [] ;
+ 
  unready_made:any = [] ;
  ready_made:any = [] ;
  collections:any = [] ;
- collection_id:number=80;
-
-  constructor(private service:CartService , public modalService: BsModalService){
-    this.use_search=false;
-    this.searchInputValue='';
-  
-    this.service.getWishlistDeleteItem().subscribe((res:any)=>{
-      switch(res.type){
-        case 'product': {
-          this.products= this.products.filter((product:any) => {
-            return product.id!=res?.id
-          });
-          break ; 
-        }
-       
-        case 'service': {
-          this.services= this.services.filter((service:any) => {
-           return service.id!=res?.id
-          });
-          break ; 
-        }
-      }
+ public collection_name:any ;
+  public collection_id:any = 80 // this.route.snapshot.params['id']
+  selectedIndex:number =0
+  constructor(private service:CartService , public modalService: BsModalService , private route:ActivatedRoute , private router:Router ,private cdr:ChangeDetectorRef){
+    
+    this.route.queryParams.subscribe(params => {
+      this.collection_id = params['collection_id']
+      this.show_products=true ;
+      this.show_service=true ;
+      this.wishlistShow(this.collection_id)
+     
     })
+
+    this.collectionList();
+    // this.use_search=false;
+    // this.searchInputValue='';
+  
+    // this.service.getWishlistDeleteItem().subscribe((res:any)=>{
+    //   switch(res.type){
+    //     case 'product': {
+    //       this.products= this.products.filter((product:any) => {
+    //         return product.id!=res?.id
+    //       });
+    //       break ; 
+    //     }
+       
+    //     case 'service': {
+    //       this.services= this.services.filter((service:any) => {
+    //        return service.id!=res?.id
+    //       });
+    //       break ; 
+    //     }
+    //   }
+    // })
   }
  
   
@@ -70,11 +85,25 @@ export class WishlistComponent implements OnInit {
 
   ngOnInit(): void {
     Aos.init();  
-    this.show_products=true ;
-    this.show_service=true ;
-    this.wishlistShow(this.collection_id)
-    this.collectionList();
-    // this.getCollectionWishlist(80);
+    
+  
+    // this.show_products=true ;
+    // this.show_service=true ;
+    // this.wishlistShow(this.collection_id)
+    // this.collectionList();
+    
+  }
+
+  ngAfterViewInit(){
+   
+    // timer(500).subscribe(()=>{
+    //   console.log("collection ", this.collections)
+    //   if(this.collections.length!=0) {
+    //     this.collection_name =this.collections.find((element: any) => element.tag_id == 0)?.name;
+    //     console.log("collection_name", this.collection_name)
+    //   }
+    // })
+     
   }
 
    //wishlistShow(search:any){ 
@@ -90,7 +119,7 @@ export class WishlistComponent implements OnInit {
           this.services=res['data']?.services;
           this.show_products=false ;
           this.show_service=false ; 
-          // this.all_itmes=[...this.products , ...this.services];
+          
 
           this.ready_made= this.products.filter((product:any) => {
             return product.type == "ready_made_gifts";
@@ -138,19 +167,57 @@ export class WishlistComponent implements OnInit {
   //   this.wishlistShow(this.collection_id)
   // }
 
-  createNewCollection(){  
+  createNewCollection(type:any ){  
     this.modalRef =this.modalService.show(NewWishlistModelComponent, {
       class: 'modal-md modal-dialog-centered',
       initialState: {
-        data:'add',
+        data:type,
+        collection :this.collections.find((element: any) =>  element.id == this.collection_id) 
       }
     });
+  
     
+    this.modalRef?.content.onClose?.subscribe((result: any) => {
+      if(type=='edit') {
+        this.collections = this.collections.map((element: any) => {
+          if (element.id == result?.id) {
+            return { ...element, name: result.name }; 
+          }
+          return element;  
+        });
+      }
+      else {
+        this.collections.push(result)
+      }
+    });
+  
   }
+
+  deleteCollection(){
+    this.service.deleteCollcetion(this.collection_id).subscribe((res:any)=>{
+      console.log("deleteCollcetion",res)
+      this.collections=this.collections.filter((element: any) => element.id != this.collection_id)
+      this.collection_name =this.collections.find((element: any) => element.tag_id == 0)?.name;
+    })
+     
+   }
+  emptyCollection(){
+    this.service.emptyCollection(this.collection_id).subscribe((res:any)=>{
+      console.log("emptyCollection",res)
+      this.products=[]
+      this.ready_made=[]
+      this.unready_made=[]
+      this.services=[]
+    })
+      
+   }
 
   collectionList(){
     this.service.collectionShow().subscribe((res:any)=>{
       this.collections=res['data'];
+      this.collection_name =this.collections.find((element: any) => element.tag_id == 0)?.name;
+      this.selectedIndex=0;
+      this.cdr.detectChanges();
       console.log("collectionList",this.collections)
     })
   }
@@ -159,5 +226,12 @@ export class WishlistComponent implements OnInit {
     this.service.collectionWishlist(collection_id).subscribe((res:any)=>{
       console.log("collectionWishlist",res)
     })
+  }
+ 
+  selectCollection(index: number , collection:any) {
+    this.selectedIndex = index;
+    this.collection_name=collection?.name;
+    this.collection_id=collection?.id
+    this.router.navigate(['wishlist'], {queryParams: {collection_id:this.collection_id}}); 
   }
 }

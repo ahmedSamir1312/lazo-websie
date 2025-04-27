@@ -12,4 +12,8 @@ button.btn {
         padding: 24px !important;
         @media (max-width:400px) { padding: 14px !important;} 
     }
+    
+    .form-floating > label {
+        left: 0px;
+    }
 }

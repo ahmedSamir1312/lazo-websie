@@ -111,7 +111,7 @@ export class CartService {
     return this.http.post(`${environment.endpoint}/client/wishlist/toggle`,formData)
   }
  
-
+ ////////////////////NEW APIs////////////////
   collectionShow() {
     return this.http.get(`${environment.endpoint}/client/wishlist/collections`)
   }
@@ -120,5 +120,26 @@ export class CartService {
     return this.http.get(`${environment.endpoint}/client/wishlist/show?collection_id=${collection_id}`)
   }
 
+  createCollection(name:string){
+    const formData:any = new FormData()
+    formData.append('name',name)
+    return this.http.post(`${environment.endpoint}/client/wishlist/collection/create`,formData)
+  }
 
+  editCollection(form:any){
+    const formData:any = new FormData()
+    formData.append('name',form.name)
+    formData.append('collection_id',form.collection_id)
+    return this.http.post(`${environment.endpoint}/client/wishlist/collection/update`,formData)
+  }
+   
+  deleteCollcetion(collection_id:number) {
+    return this.http.delete(`${environment.endpoint}/client/wishlist/collection/delete?collection_id=${collection_id}`)
+  }
+   
+
+  emptyCollection(collection_id:number) {
+    return this.http.get(`${environment.endpoint}/client/wishlist/collection/reset?collection_id=${collection_id}`)
+  }
+  
 }

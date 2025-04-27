@@ -160,7 +160,7 @@ export class ProductComponent implements OnInit {
       //   // }
       // })
       this.modalRef = this.modalService.show(NewWishlistFolderComponent, {class:'modal-md modal-dialog-centered'});
-       
+      
     }
     else {
       this.modalRef = this.modalService.show(UnauthWishlistComponent, {class:'modal-md modal-dialog-centered'});

@@ -28,9 +28,33 @@ input {
     }
 }
  
+.more {
+    border: 1px solid #D4D4D4 !important;
+    border-radius: 8px !important;
+    background-color: transparent !important;
+    color:$dark !important;
+    .more_list {
+        li {
+            line-height: 35px;
+            border-bottom: 1px solid #D4D4D4;
+        }
+    }
+}
+
 ::ng-deep {
     .mat-mdc-tab-body-wrapper {
         display: none !important;
     }
+
+    .mat-mdc-menu-content {
+        padding: 0 !important;  
+        border: 1px solid #D4D4D4;
+        border-radius: 8px !important;
+        background-color: #fafafa !important;
+    }
    
+    .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label { 
+        color:$dark !important;
+        font-weight: bold ;
+    }
 }
