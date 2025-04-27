@@ -28,7 +28,7 @@
                         <form [formGroup]="form">     
                             @for(item of [].constructor(3); track item) {
                                 <div class="radio mb-3">
-                                    <label class="fs-6 p-2 w-100 rounded-1"  style="  box-shadow: 0 4px 8px #eaeaea33">
+                                    <label class="fs-6 p-1 w-100 rounded-1"  style="box-shadow:0 4px 8px #c1c1c133">
                                         <div class="span_radio"> 
                                         <div class="d-flex">
                                             <div> 
@@ -40,8 +40,7 @@
                                             </div>
                                         </div>    
                                         </div>
-                                        <input type="radio" class="input-radio off " name="shipment_type"   [value]="'all'"  (change)="changeFilter()">  <!--formControlName="shipment_type"-->
-                                    
+                                        <input type="radio" class="input-radio off" name="shipment_type" [value]="'all'" (change)="changeFilter()">  <!--formControlName="shipment_type"-->
                                     </label>
                                 </div>
                             }

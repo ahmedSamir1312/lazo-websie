@@ -111,4 +111,14 @@ export class CartService {
     return this.http.post(`${environment.endpoint}/client/wishlist/toggle`,formData)
   }
  
+
+  collectionShow() {
+    return this.http.get(`${environment.endpoint}/client/wishlist/collections`)
+  }
+   
+  collectionWishlist(collection_id:number) {
+    return this.http.get(`${environment.endpoint}/client/wishlist/show?collection_id=${collection_id}`)
+  }
+
+
 }

@@ -1,0 +1,53 @@
+ 
+    <div class="row">
+        @if(step!=0) { 
+            @if(items.length!=0 && show_item == false ) {     
+                @for(item of items ; track item){
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-6 mt-4 mb-2">
+                        <div  data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
+                            <app-product [data]="{type:type,values:item}"></app-product>
+                        </div>
+                    </div>
+                }
+            }
+        }
+        @else if(step==0) {  
+            @if((items.length!=0 && show_item == false ) || (items_service.length!=0 && show_item == false)) {     
+                @for(product of items ; track product){
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-6 mt-3 mb-2">
+                        <div  data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
+                            <app-product [data]="{type:'products',values:product}"></app-product>
+                        </div>
+                    </div>
+                }
+                @for(service of items_service ; track service){
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-6 mt-3 mb-2">
+                        <div  data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
+                            <app-product [data]="{type:'services',values:service}"> </app-product>
+                        </div>
+                    </div>
+                }
+            }
+        }
+
+        <!-- @if(items.length==0 && show_item == true){
+            @for (item of [].constructor(6); track $index) {
+                <div class="col-xl-3 col-lg-4 col-md-6 col-6 mt-4 mb-2">
+                  <empty-product></empty-product>
+                </div>
+            }
+        } -->
+
+        <!-- @if(items.length==0 && show_item == false) {
+            <div class="row justify-content-center mt-5">
+                <div class="col-12 align-self-center">
+                    <div class="text-center">  
+                        <img src="assets/shared/no-wishlist.svg" alt="wishlist" loading="lazy">
+                        <h3 class="text-secondary">Your wishlist is empty. Add something special! </h3>
+                    </div>
+                </div>
+            </div>
+        } -->
+    </div>
+ 
+     
