@@ -13,12 +13,12 @@ import { TranslateModule } from '@ngx-translate/core';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { StopParentOndragDirective } from '../../directives/stop-parent-ondrag.directive';
 import { NewWishlistFolderComponent } from '../../components/account/new-wishlist-folder/new-wishlist-folder.component';
- 
+import {MatSnackBar, MatSnackBarModule} from '@angular/material/snack-bar';
 // import Aos from 'aos';
 @Component({
   selector: 'app-product',
   standalone: true,
-  imports: [CommonModule ,HttpClientModule , RouterModule ,TranslateModule ,CarouselModule ,LazyBackgroundDirective ,StopParentOndragDirective] ,  
+  imports: [CommonModule ,HttpClientModule , RouterModule ,TranslateModule ,MatSnackBarModule,CarouselModule ,LazyBackgroundDirective ,StopParentOndragDirective] ,  
   templateUrl: './product.component.html',
   styleUrl: './product.component.scss'
 })
@@ -32,7 +32,7 @@ export class ProductComponent implements OnInit {
   sent_type:any ;
   customOptions : OwlOptions ;
   isDragging:boolean=false
-  constructor(private observer:BreakpointObserver , public router:Router , private cart:CartService  ,public modalService: BsModalService, public service:PublicService, private toastr:ToastrService) {
+  constructor(private observer:BreakpointObserver , private snackBar: MatSnackBar, public router:Router , private cart:CartService  ,public modalService: BsModalService, public service:PublicService, private toastr:ToastrService) {
     this.observer.observe([ Breakpoints.XSmall, Breakpoints.Small , Breakpoints.Medium  ]).subscribe((screenSizes: any) => {  //['(max-width:500px)']
       if (screenSizes.matches) {
         this.isDragging =true;
@@ -138,28 +138,36 @@ export class ProductComponent implements OnInit {
   //     this.toastr.error(err?.error?.errors[0],'Error');
   //   })
   // }
-  addToWishList() {
+  addToWishList(collection_id:any) {
+    console.log("wishlist_collection_id",collection_id)
     if(localStorage.getItem('token')) { 
-      // this.cart.addToWishList(this.sent_type,this.items?.id).subscribe((res:any)=>{
-      //   if(res?.status) {
-      //   // console.log("wishlist repsonse",res?.data)
-      //     this.items.in_wishlist=res?.data?.in_wishlist
-      //     this.cart.setWishlistDeleteItem({type:this.sent_type , id:this.items?.id})
-      //   }
-      //   else {
-      //     this.toastr.error(res?.errors[0],'Error');
-      //   }
-      // },(err:any)=>{
-      //   // if(err?.error?.errors) {
-      //     this.toastr.error(err?.error?.errors[0],'Error'); 
-      //   // }
-      //   // else {
-      //   //   if(err?.error?.message=="Unauthenticated.") {
-      //   //     this.modalRef = this.modalService.show(UnauthWishlistComponent, {class:'modal-md modal-dialog-centered'});
-      //   //   }
-      //   // }
-      // })
-      this.modalRef = this.modalService.show(NewWishlistFolderComponent, {class:'modal-md modal-dialog-centered'});
+      this.cart.addToWishList(this.sent_type,this.items?.id,collection_id).subscribe((res:any)=>{
+        if(res?.status) {
+          this.items.in_wishlist=res?.data?.in_wishlist
+          this.cart.setWishlistDeleteItem({type:this.sent_type , id:this.items?.id})
+          console.log("in_wishlist",res?.data)
+          if(res?.data?.in_wishlist) {
+            this.snackBar.open('Added to Default!', 'Edit', {
+              duration: 3000,
+              horizontalPosition:'start',
+              verticalPosition: 'bottom',
+            }).onAction().subscribe(() => {
+              this.modalRef = this.modalService.show(NewWishlistFolderComponent, {class:'modal-md modal-dialog-centered',
+                initialState: {
+                  data:{type:this.sent_type ,item_id:this.items?.id , collection_id:res?.data?.collection_id}
+                } 
+              });
+            });
+          }
+        }
+        else {
+          this.toastr.error(res?.errors[0],'Error');
+        }
+      },(err:any)=>{
+        this.toastr.error(err?.error?.errors[0],'Error'); 
+      })
+
+     
       
     }
     else {

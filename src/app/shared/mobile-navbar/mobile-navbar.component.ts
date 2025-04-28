@@ -41,7 +41,9 @@ export class MobileNavbarComponent implements OnInit {
     })
   }
  
-  ngOnInit() {}
+  ngOnInit() {
+    this.collectionList();
+  }
 
   @Output() categoryMenuEvent = new EventEmitter<boolean>();
   menuToggle:boolean=true;
@@ -131,5 +133,12 @@ export class MobileNavbarComponent implements OnInit {
 
   openSearch() {
     this.modalService.show(TopbarFilterComponent, {class:'modal-lg'});  
+  }
+
+  collection_id:any ;
+  collectionList(){
+    this.cart.collectionShow().subscribe((res:any)=>{
+     this.collection_id =res['data'].find((element: any) => element.tag_id == 0)?.id;
+    })
   }
 }

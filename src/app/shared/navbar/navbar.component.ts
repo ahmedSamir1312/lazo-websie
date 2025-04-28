@@ -99,7 +99,9 @@ export class NavbarComponent implements OnInit {
     // });
   }
  
-  ngOnInit() {}
+  ngOnInit() {
+    this.collectionList();
+  }
 
   changeLanguage(lang:any){
     if(lang=='ar') {
@@ -177,8 +179,7 @@ export class NavbarComponent implements OnInit {
     this.bellsToggle=!this.bellsToggle
     this.notificationEvent.emit(status)
   }
- 
-   
+  
   categoryMenuToggle(status:any) {
     this.menuToggle=!this.menuToggle;
     this.categoryMenuEvent.emit(status)
@@ -199,6 +200,15 @@ export class NavbarComponent implements OnInit {
   }
   
   openAddress() {
-  this.modalService.show(AddressComponent, {class:'modal-lg'}); // modal-dialog-centered
+     this.modalService.show(AddressComponent, {class:'modal-lg'}); // modal-dialog-centered
   }
+
+ 
+  collection_id:any ;
+  collectionList(){
+    this.cart.collectionShow().subscribe((res:any)=>{
+     this.collection_id =res['data'].find((element: any) => element.tag_id == 0)?.id;
+    })
+  }
+  
 }

@@ -96,8 +96,12 @@ export class CartService {
     } 
   }
 
-  addToWishList(type:any,id:any){
+  addToWishList(type:any,id:any,collection_id:any){
     const formData:any = new FormData()
+    if(collection_id) {
+      formData.append('collection_id',collection_id)
+    }
+   
     switch (type) {
       case 'product' : {
         formData.append('product_id',id)

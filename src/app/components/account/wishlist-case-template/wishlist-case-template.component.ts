@@ -25,7 +25,7 @@ export class WishlistCaseTemplateComponent implements OnInit {
       this.items =this.data.wishlist_items ;
       this.type = this.data.type ;
       this.step =this.data.step ;
-      console.log("data",this.data)
+     // console.log("data",this.data)
     }
     else if (this.data.step==0){
       this.show_item=this.data.show ;

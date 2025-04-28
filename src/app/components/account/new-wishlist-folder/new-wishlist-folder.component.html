@@ -25,26 +25,34 @@
                 
 
                     <div class="col-12"> 
-                        <form [formGroup]="form">     
-                            @for(item of [].constructor(3); track item) {
-                                <div class="radio mb-3">
-                                    <label class="fs-6 p-1 w-100 rounded-1"  style="box-shadow:0 4px 8px #c1c1c133">
-                                        <div class="span_radio"> 
-                                        <div class="d-flex">
-                                            <div> 
-                                                <img src="assets/no-image.jpg" height="50px" width="50px" style="border-radius: 8px;">
+                        @if(collections.length!=0) { 
+                            <form [formGroup]="form">     
+                                @for(collection of collections; track collection) {
+                                    <div class="radio mb-3">
+                                        <label class="fs-6 p-1 w-100 rounded-1"> <!-- style="box-shadow:0 4px 8px #c1c1c133"-->
+                                            <div class="span_radio"> 
+                                            <div class="d-flex">
+                                                <div> 
+                                                    <img [src]="collection?.items[0]?.imagePath ? (collection?.items[0]?.imagePath) : 'assets/icons/empty_collection.svg'"   height="50px" width="50px" style="border-radius: 8px;">
+                                                </div>
+                                                <div class="mx-2">
+                                                    <p class="fw-bold mb-1"> {{collection?.name}} </p>
+                                                    <span class="text-secondary">  {{collection?. items_count}} Item </span>
+                                                </div>
+                                            </div>    
                                             </div>
-                                            <div class="mx-2">
-                                                <p class="fw-bold mb-1"> Default </p>
-                                                <span class="text-secondary"> 4 Item </span>
-                                            </div>
-                                        </div>    
-                                        </div>
-                                        <input type="radio" class="input-radio off" name="shipment_type" [value]="'all'" (change)="changeFilter()">  <!--formControlName="shipment_type"-->
-                                    </label>
-                                </div>
-                            }
-                       </form>
+                                            <input type="radio" class="input-radio off" name="collections" [value]="collection?.id" [checked]="collection?.status" (change)="changeFilter($event,collection)">  
+                                        </label>
+                                    </div>
+                                }
+                            </form>
+                       }
+                       @else {  
+                        <div class="text-center my-2">  
+                            <img src="assets/shared/no-wishlist.svg" alt="wishlist" loading="lazy">
+                            <!-- <h3 class="text-secondary">You have no collections yet! </h3> -->
+                        </div>
+                       }
                     </div>
 
                     <div class="col-12 text-start mb-3" (click)="stepper.next()" > <!-- style="border-top:1px solid #D4D4D4"-->
@@ -60,7 +68,7 @@
 
                 <div class="row mb-3">
                     <div class="col-6">
-                        <button class="w-100 btn btn-outline-danger" (click)="modalService.hide()" [routerLink]="['/wishlist']"> Go to wishlist </button>
+                        <button class="w-100 btn btn-outline-danger" (click)="modalService.hide()" [routerLink]="['/wishlist']" [queryParams]="{collection_id:collection_id}"> Go to wishlist </button>
                     </div>
                     <div class="col-6">
                         <button class="w-100 btn btn-danger" (click)="saveSelectedFolder()"> Save </button>
@@ -69,7 +77,7 @@
  
             </mat-step>
             <mat-step>
-               <new-wishlist-model [type]="'add'"></new-wishlist-model>
+               <new-wishlist-model [type]="'add'" (onClose)="backCollectionList($event,stepper)"></new-wishlist-model>
             </mat-step>
         </mat-stepper>
     </div>

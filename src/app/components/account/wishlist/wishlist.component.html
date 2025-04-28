@@ -1,5 +1,5 @@
 <section>  
-    <div class="row justify-content-between my-2">
+    <div class="row justify-content-between mt-2 mb-3">
         <div class="ccol-xl-10 col-lg-9 col-md-8 col-4 align-self-center">
            <h1 class="fw-bold mb-0"> {{'WHISHLIST.TITLE'|translate}} </h1>
         </div>
@@ -18,15 +18,28 @@
         
         <div class="col-xl-3 col-lg-3 col-md-4"> 
             <div class="row">
-                @for(collection of collections ; track collection) {
-                    <div class="col-12">
-                        <div class="card folder mb-3" [class.active]="selectedIndex === $index" (click)="selectCollection($index ,collection)"> <!--active-->
-                            <p class="fw-semibold"> {{collection?.name |titlecase}}</p>  
-                            <span class="text-secondary"> {{collection?.items_count}} items </span>
+               @if(collections.length!=0) {
+                    @for(collection of collections ; track collection) {
+                        <div class="col-12">
+                            <div class="card folder mb-3" [class.active]="selectedIndex === $index" (click)="selectCollection($index ,collection)"> 
+                                <p class="fw-semibold"> {{collection?.name |titlecase}}</p>  
+                                <span class="text-secondary"> {{collection?.items_count}} items </span>
+                            </div>
                         </div>
+                    } 
+                }
+                @else { 
+                    <div class="col-12">
+                        @for(collection of [].constructor(5) ; track collection) {
+                        <div class="ph-item my-2"  >
+                            <div class="ph-col-12">
+                                <div class="ph-picture" style="height:55px;"></div> 
+                            </div>
+                        </div>
+                       }
                     </div>
                 }
-            </div>
+             </div>
         </div>
 
         <div class="col-xl-9 col-lg-9 col-md-8">
@@ -65,18 +78,23 @@
                 </div>
             </div>
 
-            <mat-tab-group (selectedTabChange)="resetShowItem($event)" [(selectedIndex)]="matTabGroup">  
+            <mat-tab-group (selectedTabChange)="resetShowItem($event)" [(selectedIndex)]="matTabGroup" #tabGroup>  
                 <mat-tab label="All"></mat-tab>
                 <mat-tab label="Ready Gifts"> </mat-tab>
                 <mat-tab label="Unready Gifts"></mat-tab>
                 <mat-tab label="{{'BUTTONS.SERVICES'|translate}}"></mat-tab>
             </mat-tab-group>
-
-            @if( ((statusLabel=='services') && (services.length!=0) && (show_service == false)) ||
-                 ((statusLabel!='services') && (products.length!=0) && (show_products == false)) ){ 
+          
+            @if(  
+                 (((statusIndex==0) && (products.length!=0) && (show_products == false)) || (statusIndex==0) && (services.length!=0) && (show_service == false)) ||
+                 ((statusIndex==1) && (ready_made.length!=0) && (show_products == false)) ||  
+                 ((statusIndex==2) && (unready_made.length!=0) && (show_products == false))  ||
+                 ((statusIndex==3) && (services.length!=0) && (show_service == false))  
+                 ){ 
+                  
                 @switch(statusIndex) {
                     @case (0) { 
-                        @if(ready_made.length!=0){  
+                        @if((products.length!=0) || (services.length!=0)){  
                             <wishlist-case-template [data]="{ wishlist_items:products ,wishlist_services:services , show:(show_products && show_service) , step:0}"> </wishlist-case-template>
                         }
                     }
@@ -97,8 +115,12 @@
                     }
                 }
             }
-            @else if ( ((statusLabel=='services') && (services.length==0) && (show_service == true)) ||
-                       ((statusLabel!='services') && (products.length==0) && (show_products == true)) ){              
+            @else if (  
+                       (((statusIndex==0) && (products.length==0) && (show_products == true)) || ((statusIndex==0) && (services.length==0) && (show_service == true))) ||
+                       ((statusIndex==1) && (ready_made.length==0) && (show_products == true)) ||
+                       ((statusIndex==2) && (unready_made.length==0) && (show_products == true)) || 
+                       ((statusIndex==3) && (services.length==0) && (show_service == true))
+                   ){              
                 <div class="row">
                     @for(item of [].constructor(6); track $index) {
                         <div class="col-xl-3 col-lg-4 col-md-6 col-6 mt-4 mb-2">
@@ -108,7 +130,6 @@
                 </div>
             }
             @else {    
-              
                 <div class="row justify-content-center mt-5">
                     <div class="col-12 align-self-center">
                         <div class="text-center" style=" min-height: 200px;">  

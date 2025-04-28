@@ -50,7 +50,7 @@
                     </a>
                 </li> 
 
-                <li [routerLink]="['/wishlist']">   
+                <li [routerLink]="['/wishlist']" [queryParams]="{collection_id:collection_id}">   
                 <a href="javascript:void(0);" role="button"> 
                     <img class="ms-2 me-1" src="assets/menu/heart.svg" alt="heart" loading="lazy">  {{'WHISHLIST.TITLE'|translate}}  
                 </a>

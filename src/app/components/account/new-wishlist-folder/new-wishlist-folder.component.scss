@@ -3,14 +3,13 @@
     label {
       cursor: pointer;
       padding: 10px 0px;
-      
       div.span_radio {
         position: relative;
         // bottom: 5px;
         bottom: 0px;
         font-weight: 500;
         color:#4b4b4b;
-        width: calc(100% - 25px);
+        width: calc(100% - 35px);
         display: inline-block;
       }
   
@@ -35,9 +34,9 @@
             background-color: $danger;
         }
          
-        &:checked + div.span_radio {
-          color: $danger !important;
-        }
+        // &:checked + div.span_radio {
+        //   color: $danger !important;
+        // }
       }
     }
    

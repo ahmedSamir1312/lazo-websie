@@ -86,7 +86,7 @@
                                     <li [routerLink]="['/orders']" (click)="setOrderTab()"> 
                                        <a href="javascript:void(0);" role="button"> <img class="ms-2 me-1" src="assets/menu/order.svg"  alt="order" loading="lazy"> <span> {{'ORDERS.TITLE'|translate}} </span> </a>
                                     </li> 
-                                    <li [routerLink]="['/wishlist']">   
+                                    <li [routerLink]="['/wishlist']" [queryParams]="{collection_id:collection_id}">   
                                         <a href="javascript:void(0);" role="button"> <img class="ms-2 me-1" src="assets/menu/heart.svg"  alt="heart" loading="lazy"> <span> {{'WHISHLIST.TITLE'|translate}} </span> </a>
                                     </li>    
                                     <li> 

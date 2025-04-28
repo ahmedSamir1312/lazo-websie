@@ -1026,6 +1026,22 @@ input::-webkit-inner-spin-button {
     .star .star-empty {
       background-color: grey !important;
     }
+     
+    .mat-snack-bar-container .mat-simple-snackbar-action {
+      color: #dc3545; /* اللون الأحمر اللي تحبيه */
+      font-weight: normal;
+      text-decoration: underline;
+      background: transparent;
+      border: none;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    
+    .mat-snack-bar-container .mat-simple-snackbar-action:hover {
+      color: #c82333; /* لون hover */
+    }
+
+     
   
   }
       
@@ -1045,4 +1061,21 @@ input::-webkit-inner-spin-button {
   
   .mat-horizontal-stepper-content:not(.mat-horizontal-stepper-content-inactive) {
     height: 100% !important;
+}
+
+.mat-mdc-snack-bar-actions {
+  .mat-mdc-button:not(:disabled) { 
+    background-color: transparent !important;
+    color:$danger !important;
+  }
+
+  .mat-ripple .mat-mdc-button-ripple {
+    visibility: hidden !important;
+  }
+}
+
+
+.mat-mdc-snack-bar-container .mat-mdc-button.mat-mdc-snack-bar-action:not(:disabled) {
+  --mat-text-button-state-layer-color: transparent !important;
+  --mat-text-button-ripple-color: transparent !important;
 }

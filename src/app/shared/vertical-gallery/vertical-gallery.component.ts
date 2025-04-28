@@ -12,6 +12,8 @@ import { ShowForMsPipe } from '../../pipes/show-for-ms.pipe';
 import { TranslateModule } from '@ngx-translate/core';
 import { PublicService } from '../../services/public.service';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { NewWishlistFolderComponent } from '../../components/account/new-wishlist-folder/new-wishlist-folder.component';
+import {MatSnackBar, MatSnackBarModule} from '@angular/material/snack-bar';
 @Component({
   selector: 'vertical-gallery',
   standalone: true,
@@ -56,7 +58,8 @@ export class VerticalGalleryComponent  implements OnInit{
   public cart_item_quantity:any=0;
   isMobile:boolean=false ;
   count:any=0;
- constructor(private route:ActivatedRoute ,private router:Router ,private observer: BreakpointObserver , private cart:CartService , private toastr:ToastrService ,private public_service:PublicService,private service:DetailsService ,public modalService: BsModalService ) {
+  collection_id:any=0; 
+ constructor(private route:ActivatedRoute ,private router:Router ,private observer: BreakpointObserver ,  private snackBar: MatSnackBar, private cart:CartService , private toastr:ToastrService ,private public_service:PublicService,private service:DetailsService ,public modalService: BsModalService ) {
   this.observer.observe([ Breakpoints.XSmall] ).subscribe((screenSizes: any) => { //['(max-width:800px)'] // , Breakpoints.Small , Breakpoints.Medium , Breakpoints.Large ,Breakpoints.XLarge 
     if (screenSizes.matches) { 
       if (screenSizes.breakpoints[Breakpoints.XSmall] ) { // mobile and tablet
@@ -118,7 +121,7 @@ export class VerticalGalleryComponent  implements OnInit{
     this.cart_item_id=this.data?.cart_item_id ;
     this.service_type=this.data?.service_type ;
     this.product_amout =this.data?.amount ; 
-
+    this.collection_id=this.data?.collection_id ;
     this.route.queryParams.subscribe((params:any) => { 
       if( Object.keys(params).length!=0){
        this.cart_item_quantity =params['quantity']  
@@ -261,18 +264,47 @@ export class VerticalGalleryComponent  implements OnInit{
 
   addToWishList() {
     if(localStorage.getItem('token')) {
-      this.cart.addToWishList(this.type,this.id).subscribe((res:any)=>{
+      this.cart.addToWishList(this.type,this.id,this.collection_id).subscribe((res:any)=>{
         if(res?.status) {
           switch (this.type) {
             case 'product' : {
               this.service.productDetails(this.id).subscribe((res:any)=>{
-                 this.addedWishlist=res?.data?.in_wishlist
+                 this.addedWishlist=res?.data?.in_wishlist;
+
+                 console.log("rrrrrrrr",res)
+                 if(res?.data?.in_wishlist) {
+                  this.snackBar.open('Added to Default!', 'Edit', {
+                    duration: 3000,
+                    horizontalPosition:'start',
+                    verticalPosition: 'bottom',
+                  }).onAction().subscribe(() => {
+                    // this.modalRef = this.modalService.show(NewWishlistFolderComponent, {class:'modal-md modal-dialog-centered'});
+                    this.modalRef = this.modalService.show(NewWishlistFolderComponent, {class:'modal-md modal-dialog-centered',
+                      initialState: {
+                        data:{type:'product' ,item_id:this.id  , collection_id:this.collection_id }    
+                      } 
+                    });
+                  });
+                }
               }) 
               break; 
             }
             case 'service' : {
                this.service.serviceDetails(this.id).subscribe((res:any)=>{
-                this.addedWishlist=res?.data?.in_wishlist
+                this.addedWishlist=res?.data?.in_wishlist;
+                if(res?.data?.in_wishlist) {
+                  this.snackBar.open('Added to Default!', 'Edit', {
+                    duration: 3000,
+                    horizontalPosition:'start',
+                    verticalPosition: 'bottom',
+                  }).onAction().subscribe(() => {
+                    this.modalRef = this.modalService.show(NewWishlistFolderComponent, {class:'modal-md modal-dialog-centered',
+                    initialState: {
+                      data:{type:'service'  ,item_id:this.id  , collection_id:this.collection_id}
+                    } 
+                  });
+                  });
+                }
               }) 
               break; 
             }
