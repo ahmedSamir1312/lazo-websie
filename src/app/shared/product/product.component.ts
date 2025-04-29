@@ -148,7 +148,7 @@ export class ProductComponent implements OnInit {
           console.log("in_wishlist",res?.data)
           if(res?.data?.in_wishlist) {
             this.snackBar.open('Added to Default!', 'Edit', {
-              duration: 3000,
+              duration: 5000,
               horizontalPosition:'start',
               verticalPosition: 'bottom',
             }).onAction().subscribe(() => {

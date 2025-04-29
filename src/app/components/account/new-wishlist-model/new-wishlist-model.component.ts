@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule,ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { CartService } from '../../../services/cart.service';
 
@@ -23,7 +24,7 @@ export class NewWishlistModelComponent implements OnInit {
   
   @Output() onClose = new EventEmitter<any>();
   @Output() backCollections = new EventEmitter<any>();
-  constructor(private formBuilder:FormBuilder ,public modalService: BsModalService , private service:CartService) {}
+  constructor(private formBuilder:FormBuilder , private snackBar: MatSnackBar,public modalService: BsModalService , private service:CartService) {}
   ngOnInit(): void {
     this.form = this.formBuilder.group({
       name:['',Validators.required]
@@ -33,13 +34,11 @@ export class NewWishlistModelComponent implements OnInit {
     if(this.type) {
       this.title=this.type;
       this.from_input=true;
-    }else {
+    }
+    else {
       this.title=this.data;
       this.from_input=false;
-      
     }
-   // console.log("from_popup", this.from_input)  
- 
   }
  
   ngAfterViewInit() {
@@ -51,16 +50,19 @@ export class NewWishlistModelComponent implements OnInit {
   }
   submit() {
     if(this.title=='add') {
-     // console.log("add new collection")
      this.service.createCollection(this.form.value.name).subscribe((res:any)=>{
-     // console.log("createCollection",res)
       this.onClose.emit(res?.data);
-    
       if(!this.from_input) {
        this.modalService.hide();
       }
        
-     })
+     },(err:any)=>{
+      this.snackBar.open(err.error.errors[0], 'Close', {
+        duration:5000,
+        horizontalPosition:'start',
+        verticalPosition: 'bottom',
+      })
+    })
        
     }
     else {
@@ -72,7 +74,13 @@ export class NewWishlistModelComponent implements OnInit {
         //console.log("editCollection",res?.data)
         this.onClose.emit(res?.data);
         this.modalService.hide();
-       })
+       },(err:any)=>{
+        this.snackBar.open(err.error.errors[0], 'Close', {
+          duration:5000,
+          horizontalPosition:'start',
+          verticalPosition: 'bottom',
+        })
+      })
     }
   }
 }

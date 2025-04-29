@@ -7,6 +7,7 @@ import { BsModalService } from 'ngx-bootstrap/modal';
 import { RouterModule } from '@angular/router';
 import { CartService } from '../../../services/cart.service';
 import { timer } from 'rxjs';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'new-wishlist-folder',
@@ -23,7 +24,7 @@ export class NewWishlistFolderComponent implements OnInit {
   collections:any = [];
   collection_id:any;
   
-  constructor( private service:CartService,private formBuilder:FormBuilder,public modalService: BsModalService) {
+  constructor( private service:CartService , private snackBar: MatSnackBar,private formBuilder:FormBuilder,public modalService: BsModalService) {
     this.collectionList()
   }
 
@@ -36,7 +37,6 @@ export class NewWishlistFolderComponent implements OnInit {
     if(this.data?.collection_id) {
       this.collection_id=this.data?.collection_id
     }
-    
   }
 
 
@@ -51,12 +51,24 @@ export class NewWishlistFolderComponent implements OnInit {
         return { ...element, status: false }; 
       });
      // console.log("collectionList",this.collections)
+    },(err:any)=>{
+      this.snackBar.open(err.error.errors[0], 'Close', {
+        duration:5000,
+        horizontalPosition:'start',
+        verticalPosition: 'bottom',
+      })
     })
   }
 
   changeCollection(){
     this.service.addToWishList(this.data.type,this.data.item_id,this.collection_id).subscribe((res:any)=>{
      // console.log("addToWishList",res)
+    },(err:any)=>{
+      this.snackBar.open(err.error.errors[0], 'Close', {
+        duration:5000,
+        horizontalPosition:'start',
+        verticalPosition: 'bottom',
+      })
     })
   }
 
@@ -66,6 +78,12 @@ export class NewWishlistFolderComponent implements OnInit {
       this.collection_id=collection?.id;
       this.service.addToWishList(this.data.type,this.data.item_id, this.collection_id).subscribe((res:any)=>{
        // console.log("addToWishList",res)
+      },(err:any)=>{
+        this.snackBar.open(err.error.errors[0], 'Close', {
+          duration:5000,
+          horizontalPosition:'start',
+          verticalPosition: 'bottom',
+        })
       })
     }
   }

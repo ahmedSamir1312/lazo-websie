@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, SimpleChanges } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
@@ -20,12 +20,17 @@ export class WishlistCaseTemplateComponent implements OnInit {
   step:any;
   @Input('data') data:any;
   ngOnInit(): void {
-     if(this.data.step!=0) { //this.data && 
+     
+  }
+
+  ngOnChanges(changes:SimpleChanges) { 
+    console.log("changes",changes)
+    if(this.data.step!=0) {  
       this.show_item=this.data.show ;
       this.items =this.data.wishlist_items ;
       this.type = this.data.type ;
       this.step =this.data.step ;
-     // console.log("data",this.data)
+     
     }
     else if (this.data.step==0){
       this.show_item=this.data.show ;
@@ -33,6 +38,10 @@ export class WishlistCaseTemplateComponent implements OnInit {
       this.items_service=this.data.wishlist_services;
       this.step =this.data.step ;
     } 
+
+  console.log("data",this.data)
+  // console.log("data",this.data)
+    
   }
 
 }
