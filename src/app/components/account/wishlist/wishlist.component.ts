@@ -13,6 +13,8 @@ import { WishlistCaseTemplateComponent } from '../wishlist-case-template/wishlis
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { NgxSpinnerService } from 'ngx-spinner';
  
  
 @Component({
@@ -40,40 +42,62 @@ export class WishlistComponent implements OnInit {
  ready_made:any = [] ;
  collections:any = [] ;
  public collection_name:any ;
-  public collection_id:any ; //= 80 // this.route.snapshot.params['id']
-  selectedIndex:number =0
+ public collection_id:any ; 
+ selectedIndex:number =0
+ mob_toggle:boolean=false;
   @ViewChild('tabGroup') tabGroup!: MatTabGroup; 
-  constructor(private service:CartService , public modalService: BsModalService , private snackBar: MatSnackBar , private route:ActivatedRoute , private router:Router){
-    this.service.getWishlistDeleteItem().subscribe((res:any)=>{
-      console.log("Res",res , this.statusLabel)
-      switch(res.type){
-        case 'product': {
-          if(this.statusLabel=='all'){
-            this.products= this.products.filter((product:any) => {
-              return product.id!=res?.id
-            });
-          }else if(this.statusLabel=='ready_made_gifts') {
-            this.ready_made= this.ready_made.filter((product:any) => {
-              return product.id!=res?.id
-          });
-          }
-          else if(this.statusLabel=='various_gifts') {
-            this.unready_made= this.unready_made.filter((product:any) => {
-             return product.id!=res?.id
-            });
-          }
-          break ; 
-        }
-       
-        case 'service': { 
-          this.services= this.services.filter((service:any) => {
-           return service.id!=res?.id
-          });
-          break ; 
-        }
+  constructor(private service:CartService ,private observer:BreakpointObserver , private spinner: NgxSpinnerService, public modalService: BsModalService , private snackBar: MatSnackBar , private route:ActivatedRoute , private router:Router){
+    this.observer.observe([ Breakpoints.XSmall] ).subscribe((screenSizes: any) => { // ['(max-width:800px)']
+      if (screenSizes.matches) {
+       this.mob_toggle=true
       }
-     
+      else {
+        this.mob_toggle=false
+      }
     })
+
+    this.service.getWishlistDeleteItem().subscribe((res:any)=>{
+     
+      if(res) {
+      
+        switch(res.type){
+          case 'product': {
+            if(this.statusLabel=='all'){
+              this.products= this.products.filter((product:any) => {
+                return product.id!=res?.id
+              });
+            }
+            else if(this.statusLabel=='ready_made_gifts') {
+              this.ready_made= this.ready_made.filter((product:any) => {
+                return product.id!=res?.id
+            });
+            }
+            else if(this.statusLabel=='various_gifts') {
+              this.unready_made= this.unready_made.filter((product:any) => {
+              return product.id!=res?.id
+              });
+            }
+            break ; 
+          }
+        
+          case 'service': { 
+            this.services= this.services.filter((service:any) => {
+              return service.id!=res?.id
+            });
+            break ; 
+          }
+        }
+
+        this.collections =this.collections.map((element: any , index:any) =>{ 
+          if( element?.id == this.collection_id ) {
+            return ({...element , items_count:element.items_count-1}) 
+          }
+          return element;
+        });
+  
+      }
+    })
+
     this.route.queryParams.subscribe(params => {
       this.products=[];
       this.services=[];
@@ -102,7 +126,9 @@ export class WishlistComponent implements OnInit {
   }
   
   wishlistShow(collection_id:number){
+    this.spinner.show()
     this.service.collectionWishlist(collection_id).subscribe((res:any)=>{
+    this.spinner.hide()
       switch(this.statusIndex){
         case 0:{
           this.statusLabel='all';
@@ -147,10 +173,11 @@ export class WishlistComponent implements OnInit {
           break ; 
         }
       }
+    },(err:any)=>{
+      this.spinner.hide()
     })
   }
-
-  
+ 
   createNewCollection(type:any ){  
     this.modalRef =this.modalService.show(NewWishlistModelComponent, {
       class: 'modal-md modal-dialog-centered',
@@ -202,6 +229,14 @@ export class WishlistComponent implements OnInit {
       this.ready_made=[]
       this.unready_made=[]
       this.services=[]
+      // items_count
+      this.collections =this.collections.map((element: any , index:any) =>{ 
+        if( element?.id == this.collection_id ) {
+          return ({...element , items_count:0}) 
+        }
+        return element;
+      });
+
     },(err:any)=>{
       this.snackBar.open(err.error.errors[0], 'Close', {
         duration:5000,
@@ -248,6 +283,8 @@ export class WishlistComponent implements OnInit {
     this.selectedIndex = index;
     this.collection_name=collection?.name;
     this.collection_id=collection?.id
-    this.router.navigate(['wishlist'], {queryParams: {collection_id:this.collection_id}}) 
+     this.router.navigate(['wishlist'], {queryParams: {collection_id:this.collection_id}}).then(()=>{
+     
+    })
   }
 }

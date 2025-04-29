@@ -4,7 +4,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { PublicService } from './services/public.service';
 import { Location, LocationStrategy } from '@angular/common';
  
- 
+import { NgxSpinnerModule, NgxSpinnerService } from 'ngx-spinner';
+
 import { CommonModule } from '@angular/common';
 import { timer } from 'rxjs';
  
@@ -13,7 +14,7 @@ import { timer } from 'rxjs';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule,RouterOutlet  ], 
+  imports: [CommonModule,RouterOutlet ,NgxSpinnerModule  ], 
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
   
@@ -25,7 +26,7 @@ export class AppComponent implements OnInit {
   title = 'lazo-website';
   lang='';
  
-  constructor(private service:PublicService ,private translate: TranslateService ,     private locationStrategy: LocationStrategy,  private router: Router ) { 
+  constructor(private service:PublicService ,private translate: TranslateService ,  private spinner: NgxSpinnerService,  private locationStrategy: LocationStrategy,  private router: Router ) { 
     //  this.HomeData();
     
   //  this.backToHome();
@@ -78,13 +79,16 @@ export class AppComponent implements OnInit {
   ngOnInit(): void { this.HomeData(); }
   
   HomeData() { 
-   
+    this.spinner.show()
     this.service.Home().subscribe((res:any)=>{ 
       this.data=res['data']
+      this.spinner.hide()
       //console.log("Home",this.data)
       this.service.homeBanners.next(res?.data?.banners)
       this.service.homeCategories.next(res?.data?.categories);
       this.service.homeOccasions.next(res?.data?.occasions)
+    },(err:any)=>{
+      this.spinner.hide()
     }) 
   }
  

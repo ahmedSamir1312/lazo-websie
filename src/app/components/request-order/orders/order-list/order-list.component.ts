@@ -5,6 +5,7 @@ import { OrdersService } from '../../../../services/orders.service';
 import Aos from 'aos';
 import { MomentPipe } from '../../../../pipes/moment.pipe';
 import { TranslateModule } from '@ngx-translate/core';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'order-list',
@@ -18,7 +19,7 @@ export class OrderListComponent implements OnInit{
   tab_name:any;
   orders:any=[];
   toogle_tabs:boolean=true ;
-  constructor(private order:OrdersService){
+  constructor(private order:OrdersService , private spinner:NgxSpinnerService){
     Aos.init();  
     if(sessionStorage.getItem('status')){
       this.status=sessionStorage.getItem('status') 
@@ -81,11 +82,14 @@ export class OrderListComponent implements OnInit{
  
   getOrders(name:any) {
     this.toogle_tabs=true;
+    this.spinner.show()
     this.order.ordersList(name).subscribe((res:any)=>{
+      this.spinner.hide()
       this.toogle_tabs=false;
       this.orders=res?.data['data']
      // console.log("orders",this.orders )
     },(err:any)=>{
+      this.spinner.hide()
       this.toogle_tabs=false;
     })
   }

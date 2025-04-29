@@ -264,14 +264,13 @@ export class VerticalGalleryComponent  implements OnInit{
 
   addToWishList() {
     if(localStorage.getItem('token')) {
-      this.cart.addToWishList(this.type,this.id,this.collection_id).subscribe((res:any)=>{
+      this.cart.addToWishList(this.type,this.id,(this.addedWishlist == false ) ? (null) :(this.collection_id)).subscribe((res:any)=>{
         if(res?.status) {
           switch (this.type) {
             case 'product' : {
               this.service.productDetails(this.id).subscribe((res:any)=>{
                  this.addedWishlist=res?.data?.in_wishlist;
-
-                 console.log("rrrrrrrr",res)
+                 //  console.log("rrrrrrrr",res)
                  if(res?.data?.in_wishlist) {
                   this.snackBar.open('Added to Default!', 'Edit', {
                     duration: 3000,

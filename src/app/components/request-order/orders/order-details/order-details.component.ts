@@ -8,6 +8,7 @@ import { CancelOrderComponent } from '../../../../shared/cancel-order/cancel-ord
 import Aos from 'aos';
 import { MomentPipe } from '../../../../pipes/moment.pipe';
 import { TranslateModule } from '@ngx-translate/core';
+import { NgxSpinnerService } from 'ngx-spinner';
 @Component({
   selector: 'app-order-details',
   standalone: true,
@@ -22,7 +23,7 @@ export class OrderDetailsComponent implements OnInit {
   public order:any ;
   public modalRef?:BsModalRef;
   toogle_tabs:boolean=true ;
-  constructor(private service:OrdersService,private route:ActivatedRoute ,public modalService: BsModalService) {
+  constructor(private service:OrdersService,private route:ActivatedRoute ,public modalService: BsModalService , private spinner:NgxSpinnerService) {
     //collective  , hard , instant
   //  console.log("detail_params", this.tab_name ,this.order_id , this.order_type)
   Aos.init();  
@@ -33,11 +34,14 @@ export class OrderDetailsComponent implements OnInit {
 
   getOrderDetails() {
     this.toogle_tabs=true;
+    this.spinner.show()
     this.service.orderDetails(this.order_id).subscribe((res:any)=>{
+    this.spinner.hide()
     this.toogle_tabs=false;
     this.order=res?.data;
     //console.log("order details",this.order)
    },(err:any)=>{
+    this.spinner.hide()
     this.toogle_tabs=false;
    })
   }

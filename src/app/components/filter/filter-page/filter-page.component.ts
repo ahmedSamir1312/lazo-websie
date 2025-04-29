@@ -16,6 +16,7 @@ import { EmptyProductComponent } from '../../../shared/empty-product/empty-produ
 import { TranslateModule } from '@ngx-translate/core';
 import { EventEmitterService } from '../../../services/event-emitter.service';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { NgxSpinnerService } from 'ngx-spinner';
 // import { NgxSpinnerService } from '@hardpool/ngx-spinner/src/app/ngx-spinner/ngx-spinner/ngx-spinner.service';
  
 
@@ -60,7 +61,7 @@ export class FilterPageComponent  implements OnInit {
   mob_toggle_filter:boolean=false ;
   hide_clear_btn:boolean = false;
   // private changeSubject = new Subject<any>();
-  constructor(private observer: BreakpointObserver  , private eventEmitterService: EventEmitterService ,private filter_service:FilterService  ,private top_service:TopService , private router:Router ,private route:ActivatedRoute , private toastr: ToastrService ,private viewPortScroller:ViewportScroller){ //, private toastr: ToastrService
+  constructor(private observer: BreakpointObserver  , private eventEmitterService: EventEmitterService ,private filter_service:FilterService ,private spinner:NgxSpinnerService ,private top_service:TopService , private router:Router ,private route:ActivatedRoute , private toastr: ToastrService ,private viewPortScroller:ViewportScroller){ //, private toastr: ToastrService
     this.observer.observe([ Breakpoints.XSmall, Breakpoints.Small , Breakpoints.Medium  , Breakpoints.Medium , Breakpoints.Large ,Breakpoints.XLarge ] ).subscribe((screenSizes: any) => { // ['(max-width:800px)']
       if (screenSizes.matches) {
        
@@ -328,8 +329,10 @@ export class FilterPageComponent  implements OnInit {
     this.managePagination =false ;
     this.filterType='seller'
     this.showList=true;
+    this.spinner.show()
     this.filter_service.filterTopSeller(form).subscribe((res:any)=>{
     this.showList=false;
+    this.spinner.hide()
    // this.toastr.success( res?.message , 'sucess', { timeOut: 2000,positionClass: 'toast-bottom-right'});
     if(res?.status) { 
       if(res.data.providers) {
@@ -353,6 +356,7 @@ export class FilterPageComponent  implements OnInit {
     // }
 
    },(err:any)=>{
+    this.spinner.hide()
     this.showList=false;
     this.toastr.error(err.error.errors[0] , 'Error', { timeOut: 2000,positionClass: 'toast-bottom-right'});
    }) 
@@ -365,9 +369,9 @@ export class FilterPageComponent  implements OnInit {
     if(form.shipment_type == 'all') {
      delete form['shipment_type'] 
     }  
-    // this.spinner.show()
+    this.spinner.show()
     this.filter_service.filterTopProductService(form).subscribe((res:any)=>{
-    // this.spinner.hide()
+    this.spinner.hide()
     this.showList=false;
       if(res?.status) { 
       // this.toastr.success( res?.message , 'Sucess', { timeOut: 2000,positionClass: 'toast-bottom-right'});
@@ -400,6 +404,7 @@ export class FilterPageComponent  implements OnInit {
     },
     (err:any)=>{
       this.showList=false;
+      this.spinner.hide()
       this.toastr.error(err?.error?.errors[0] , 'Error', { timeOut: 2000,positionClass: 'toast-bottom-right'}); 
     })
     

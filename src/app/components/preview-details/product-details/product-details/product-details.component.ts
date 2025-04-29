@@ -21,6 +21,7 @@ import { PublicService } from '../../../../services/public.service';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { LazyBackgroundDirective } from '../../../../directives/lazy-background.directive';
 import { ProductDetailsPlaceholderComponent } from '../../../../shared/product-details-placeholder/product-details-placeholder.component';
+import { NgxSpinnerService } from 'ngx-spinner';
  
 
 @Component({
@@ -106,7 +107,7 @@ export class ProductDetailsComponent implements OnInit {
   },
   nav: false
 }
-  constructor(private route:ActivatedRoute , private observer:BreakpointObserver ,private public_service:PublicService,private service:DetailsService , private cart:CartService, private router:Router , private filter_service:FilterService,  private urlService:UrlService,private viewPortScroller:ViewportScroller  ){ 
+  constructor(private route:ActivatedRoute , private observer:BreakpointObserver ,private public_service:PublicService,private service:DetailsService , private cart:CartService, private router:Router , private filter_service:FilterService,  private urlService:UrlService,private viewPortScroller:ViewportScroller ,private spinner:NgxSpinnerService   ){ 
     this.observer.observe([Breakpoints.XSmall] ).subscribe((screenSizes: any) => { //['(max-width:800px)'] // , Breakpoints.Small , Breakpoints.Medium , Breakpoints.Large ,Breakpoints.XLarge 
       if (screenSizes.matches) { 
         if (screenSizes.breakpoints[Breakpoints.XSmall] ) {  //  mobile and tablet 
@@ -131,9 +132,11 @@ export class ProductDetailsComponent implements OnInit {
     
     switch(this.type) {
       case 'product' : {
+        this.spinner.show()
         this.service.productDetails(this.id).subscribe((res:any)=>{
           this.details= res?.data  ;
-          console.log("DSDSFSDFSDFSDFSDFSDFF11111111111",this.details)
+          this.spinner.hide
+          // console.log("DSDSFSDFSDFSDFSDFSDFF11111111111",this.details)
           this.details.in_cart= this.quantityParam ?true:false;
           this.cart.setRefreshSelectedList({list:{} , in_cart:this.details?.in_cart , id:this.details?.id  }) // to confirm empty lists 
         //console.log("details",res?.data)
@@ -143,13 +146,17 @@ export class ProductDetailsComponent implements OnInit {
             })   
             this.relatedProducts({categories_ids:this.category_ids , form_web:1 , type:this.type=='product'?'products':'services'})
           }
+        },(err:any)=>{
+          this.spinner.hide()
         })
         break ;
       };
       case 'service' : {
+        this.spinner.show()
         this.service.serviceDetails(this.id).subscribe((res:any)=>{
+          this.spinner.hide()
           this.details= res?.data  ;
-          console.log("DSDSFSDFSDFSDFSDFSDFF11111111111",this.details)
+          // console.log("DSDSFSDFSDFSDFSDFSDFF11111111111",this.details)
           this.details.in_cart= this.quantityParam ?true:false;
           this.cart.setRefreshSelectedList({list:{} , in_cart:this.details?.in_cart , id:this.details?.id  }) // to confirm empty lists 
          // console.log("details",res?.data)
@@ -159,6 +166,8 @@ export class ProductDetailsComponent implements OnInit {
             })   
             this.relatedProducts({categories_ids:this.category_ids , form_web:1 , type:this.type=='product'?'products':'services'})
           }
+        },(err:any)=>{
+          this.spinner.hide()
         })
         break ;
       };

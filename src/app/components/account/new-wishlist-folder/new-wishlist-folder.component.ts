@@ -8,6 +8,7 @@ import { RouterModule } from '@angular/router';
 import { CartService } from '../../../services/cart.service';
 import { timer } from 'rxjs';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'new-wishlist-folder',

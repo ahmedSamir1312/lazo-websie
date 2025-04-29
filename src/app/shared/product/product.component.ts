@@ -144,7 +144,7 @@ export class ProductComponent implements OnInit {
       this.cart.addToWishList(this.sent_type,this.items?.id,collection_id).subscribe((res:any)=>{
         if(res?.status) {
           this.items.in_wishlist=res?.data?.in_wishlist
-          this.cart.setWishlistDeleteItem({type:this.sent_type , id:this.items?.id})
+          this.cart.setWishlistDeleteItem({type:this.sent_type , id:this.items?.id , in_wishlist:res?.data?.in_wishlist})
           console.log("in_wishlist",res?.data)
           if(res?.data?.in_wishlist) {
             this.snackBar.open('Added to Default!', 'Edit', {

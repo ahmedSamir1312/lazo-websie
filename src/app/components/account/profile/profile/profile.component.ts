@@ -31,7 +31,7 @@ export class ProfileComponent implements OnInit{
   // cities:any=[];
   public modalRef?: BsModalRef;
   @ViewChild(MatStepper) stepper!: MatStepper;
-   constructor( private formBuilder:FormBuilder ,public modalService: BsModalService, private authService:AuthService  ,  private service:ProfileService,  private toastr:ToastrService ,private route:ActivatedRoute ) {
+   constructor( private formBuilder:FormBuilder ,public modalService: BsModalService, private authService:AuthService ,  private service:ProfileService,  private toastr:ToastrService ,private route:ActivatedRoute ) {
     this.form = this.formBuilder.group({ 
       image:[null,Validators.required],
       name:[null,Validators.required],
@@ -53,6 +53,7 @@ export class ProfileComponent implements OnInit{
   //   })
   // }
  
+
   profileDetails() {
     this.route.data.subscribe((res:any)=>{ 
       this.details=res?.data?.data

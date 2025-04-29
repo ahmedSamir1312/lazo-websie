@@ -9,7 +9,7 @@
                         <div (click)="viewItemsDetails($event,items?.id)" (dragStarted)="!isMobile ? pauseParentCarousel() : ''" (dragEnded)="!isMobile ? resumeParentCarousel() :'' "> 
                         <div class="overlay"></div>  
                         <div class="content"> 
-                            <div class="wish_heart" (click)="addToWishList(items?.wishlist_collection_id); $event.stopPropagation()">
+                            <div class="wish_heart" (click)="addToWishList((items?.in_wishlist == false ) ? (null) :(items?.wishlist_collection_id)); $event.stopPropagation()">
                                 <img src="assets/shared/{{items?.in_wishlist?'wishlist_icon':'not_wishlist_icon'}}.svg" title="product" alt="product" loading="lazy" [ngClass]="{'img_puls':items?.in_wishlist}">
                             </div>
                             

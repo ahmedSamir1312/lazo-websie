@@ -1,14 +1,15 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, TemplateRef } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { AuthService } from '../../../../services/auth.service';
+ 
 import { ToastrService } from 'ngx-toastr';
-import { environment } from '../../../../../environments/environment';
+ 
 import { PublicService } from '../../../../services/public.service';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ProfileService } from '../../../../services/profile.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+ 
 
 @Component({
   selector: 'app-profile-edit',
@@ -27,7 +28,7 @@ export class ProfileEditComponent implements OnInit{
   public form!:FormGroup ;
   
  
-  constructor( private formBuilder:FormBuilder  ,  private service:ProfileService , private public_service:PublicService, private toastr:ToastrService , private router:Router , private route:ActivatedRoute ,private translate:TranslateService) {
+  constructor( private formBuilder:FormBuilder  ,  private service:ProfileService , private public_service:PublicService,private toastr:ToastrService , private router:Router , private route:ActivatedRoute ,private translate:TranslateService) {
     this.form = this.formBuilder.group({ 
       image:[null,Validators.required],
       name:[null,Validators.required],

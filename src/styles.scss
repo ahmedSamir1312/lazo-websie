@@ -1064,6 +1064,7 @@ input::-webkit-inner-spin-button {
 }
 
 .mat-mdc-snack-bar-actions {
+ 
   .mat-mdc-button:not(:disabled) { 
     background-color: transparent !important;
     color:$danger !important;
@@ -1077,5 +1078,9 @@ input::-webkit-inner-spin-button {
 
 .mat-mdc-snack-bar-container .mat-mdc-button.mat-mdc-snack-bar-action:not(:disabled) {
   --mat-text-button-state-layer-color: transparent !important;
-  --mat-text-button-ripple-color: transparent !important;
+  --mat-text-button-ripple-color: transparent !important; 
+}
+
+.cdk-overlay-container { // to make snack bar above model
+  z-index: 9999 !important;
 }

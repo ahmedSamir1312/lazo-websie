@@ -41,6 +41,45 @@ input {
     }
 }
 
+.scroll-container {
+    overflow-x: auto; 
+    white-space: nowrap;  
+    min-width: 100%; 
+    display: flex;  
+    gap: 10px; 
+    margin-bottom: 20px;
+    &::-webkit-scrollbar {
+      width:5px !important ;
+      height:5px !important;
+    }
+  
+    &::-webkit-scrollbar-track {
+        background: $light;
+    }
+  
+    &::-webkit-scrollbar-thumb {
+        background:$danger ;
+        border-radius: 30px;
+    }
+  
+    &::-webkit-scrollbar-thumb:hover {
+        background:$danger ;
+    }
+  
+    .item {
+      flex: 0 0 auto;
+      max-width: fit-content;
+      min-width: 130px;
+      .folder {
+        padding: 10px;
+        p {
+          margin-bottom:6px;
+        }
+      }
+    }
+ 
+  }
+
 ::ng-deep {
     .mat-mdc-tab-body-wrapper {
         display: none !important;
@@ -49,7 +88,7 @@ input {
     .mat-mdc-menu-content {
         padding: 0 !important;  
         border: 1px solid #D4D4D4;
-        border-radius: 8px !important;
+        border-radius: 4px !important;
         background-color: #fafafa !important;
     }
    

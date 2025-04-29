@@ -16,7 +16,7 @@
     
     <div class="row justify-content-end">
         
-        <div class="col-xl-3 col-lg-3 col-md-4"> 
+        <div [ngClass]="{'d-none':mob_toggle ,'col-xl-3 col-lg-3 col-md-4':!mob_toggle }"> 
             <div class="row">
                @if(collections.length!=0) {
                     @for(collection of collections ; track collection) {
@@ -42,8 +42,19 @@
              </div>
         </div>
 
-        <div class="col-xl-9 col-lg-9 col-md-8">
-
+        <div [ngClass]="{'col-12':mob_toggle ,'col-xl-9 col-lg-9 col-md-8':!mob_toggle }">
+            @if(mob_toggle) { 
+            <div class="scroll-container mb-4">
+                @for(collection of collections ; track collection) {
+                    <div class="item">
+                        <div class="card folder mb-3" [class.active]="selectedIndex === $index" (click)="selectCollection($index ,collection)"> 
+                            <p class="fw-semibold"> {{collection?.name |titlecase}}</p>  
+                            <span class="text-secondary"> {{collection?.items_count}} items </span>
+                        </div>
+                    </div>
+                } 
+            </div>   
+            }
             <div class="row justify-content-between ">
                 <div class="ccol-xl-10 col-lg-9 col-md-8 col-6 align-self-center">
                    <h1 class="fw-bold mb-0"> {{collection_name|titlecase}} </h1>
@@ -78,6 +89,7 @@
                 </div>
             </div>
 
+            
             <mat-tab-group (selectedTabChange)="resetShowItem($event)" [(selectedIndex)]="matTabGroup" #tabGroup>  
                 <mat-tab label="All"></mat-tab>
                 <mat-tab label="Ready Gifts"> </mat-tab>

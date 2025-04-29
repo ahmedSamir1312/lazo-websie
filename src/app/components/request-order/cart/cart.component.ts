@@ -9,6 +9,7 @@ import { CartService } from '../../../services/cart.service';
 import { OrdersService } from '../../../services/orders.service';
 import { Location } from '@angular/common';
 import { PublicService } from '../../../services/public.service';
+import { NgxSpinnerService } from 'ngx-spinner';
 @Component({
   selector: 'cart',
   standalone: true,
@@ -35,7 +36,7 @@ export class CartComponent implements OnInit {
   public item_id:any;
   public packaging_fee:any ;
   toggle:boolean=false;
-  constructor(private cart:CartService ,private location: Location, private router:Router ,private route :ActivatedRoute, private translate:TranslateService ,private public_service:PublicService,private service:OrdersService , private toastr:ToastrService){
+  constructor(private cart:CartService ,private location: Location, private router:Router ,private route :ActivatedRoute , private spinner:NgxSpinnerService, private translate:TranslateService ,private public_service:PublicService,private service:OrdersService , private toastr:ToastrService){
     // sessionStorage.removeItem('cart_count')
     const urlTree = this.router.parseUrl(this.router.url);
     const segmentGroup = urlTree.root.children['primary'];  
@@ -94,7 +95,9 @@ export class CartComponent implements OnInit {
 
   getCartItems(){
     this.toggle=true;
+    this.spinner.show()
     this.cart.cartShow(this.session_id).subscribe((res:any) => { //.pipe(map((res:any)=>res['data']))
+      this.spinner.hide()
       this.toggle=false;
       if(res?.data.length!=0){
           this.cart_type=res?.data?.shipment_type ;
@@ -133,6 +136,7 @@ export class CartComponent implements OnInit {
       // }
       
      },(err:any)=>{
+      this.spinner.hide()
         this.cart_items=[];
         this.toggle=false;
         localStorage.removeItem('session_id')

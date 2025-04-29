@@ -15,6 +15,7 @@ import { FilterStoreCategoriesComponent } from '../filter-store-categories/filte
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { FilterService } from '../../../../services/filter.service';
 import { DetailsService } from '../../../../services/details.service';
+import { NgxSpinnerService } from 'ngx-spinner';
   
  
 @Component({

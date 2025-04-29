@@ -28,7 +28,7 @@ import { EventEmitterService } from './services/event-emitter.service';
 //   ChevronRight,
 //   ChevronLeft,
 // };
-
+import { NgxSpinnerModule } from 'ngx-spinner';
 export function HttpLoaderFactory(httpClient: HttpClient) {
   return  new  TranslateHttpLoader(httpClient, './assets/i18n/', '.json');
 }
@@ -46,7 +46,7 @@ export const appConfig: ApplicationConfig = {
      provideHttpClient(withInterceptors([jwtInterceptor ,errorInterceptor])  ) ,
      provideRouter(routes, withComponentInputBinding()),
  
-    //  NgxSpinnerModule  ,
+    NgxSpinnerModule  ,
     //  FontAwesomeModule,
      BrowserAnimationsModule,
      BsModalService,

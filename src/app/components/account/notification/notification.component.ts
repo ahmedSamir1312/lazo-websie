@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { PublicService } from '../../../services/public.service';
 import { MomentPipe } from '../../../pipes/moment.pipe';
 import { environment } from '../../../../environments/environment';
+import { NgxSpinnerService } from 'ngx-spinner';
  
 @Component({
   selector: 'notification',
@@ -16,7 +17,7 @@ export class NotificationComponent  implements OnInit {
   @Output() notificationEvent = new EventEmitter<boolean>();
   notifications:any=[];
   toggle:boolean=false;
-  constructor(private public_service:PublicService){}
+  constructor(private public_service:PublicService , private spinner:NgxSpinnerService ){}
 
   ngOnInit(): void {
     this.notificationList()
@@ -24,11 +25,14 @@ export class NotificationComponent  implements OnInit {
   
   notificationList(){
     this.toggle=true;
+    this.spinner.show()
     this.public_service.allNotification().subscribe((res:any)=>{
+      this.spinner.hide()
       this.toggle=false;
       this.notifications= res?.data?.data;
       //console.log("res",this.notifications)
     },(err:any)=>{
+      this.spinner.hide()
       this.toggle=false;
     })
   }
