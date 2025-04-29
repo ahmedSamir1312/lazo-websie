@@ -16,4 +16,8 @@ button.btn {
     .form-floating > label {
         left: 0px;
     }
+
+    .form-control.is-invalid:focus { 
+      box-shadow: none !important;
+    }
 }

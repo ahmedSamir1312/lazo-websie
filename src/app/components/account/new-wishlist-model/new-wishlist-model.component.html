@@ -18,9 +18,12 @@
             <div class="col-12 text-center my-4">
                 <form [formGroup]="form">     
                     <div class="form-floating col-12 mb-3">
-                        <input autocomplete="off" type="text" class="form-control" id="name" placeholder="Collection name" formControlName="name">
+                        <input autocomplete="off" type="text" class="form-control" id="name" placeholder="Collection name" formControlName="name" [ngClass]="{'is-invalid':submitted && f.name?.errors}">
                         <label for="name">Collection name </label>
                     </div>
+                    @if(submitted&&f.name?.errors?.required) { 
+                        <p class="text-start text-danger mt-2">*This field is required</p>
+                      }
                 </form>  
             </div>
             <div class="col-12 text-start mb-3"> 

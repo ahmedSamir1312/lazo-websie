@@ -20,7 +20,7 @@ export class NewWishlistModelComponent implements OnInit {
   collection:any
   public modalRef?: BsModalRef;
   from_input!:boolean;
- 
+  submitted:boolean=false;
   
   @Output() onClose = new EventEmitter<any>();
   @Output() backCollections = new EventEmitter<any>();
@@ -48,15 +48,23 @@ export class NewWishlistModelComponent implements OnInit {
       })
     }
   }
+  get f():any {return this.form.controls}
   submit() {
+    this.submitted=true;
+    if(this.form.invalid){
+      return;
+    }
+
     if(this.title=='add') {
-     this.service.createCollection(this.form.value.name).subscribe((res:any)=>{
+      this.service.createCollection(this.form.value.name).subscribe((res:any)=>{
+      this.submitted=false;
       this.onClose.emit(res?.data);
       if(!this.from_input) {
        this.modalService.hide();
       }
        
      },(err:any)=>{
+      this.submitted=false;
       this.snackBar.open(err.error.errors[0], 'Close', {
         duration:5000,
         horizontalPosition:'start',
@@ -71,10 +79,12 @@ export class NewWishlistModelComponent implements OnInit {
         collection_id:this.collection.id
       }
        this.service.editCollection(form).subscribe((res:any)=>{
+        this.submitted=false;
         //console.log("editCollection",res?.data)
         this.onClose.emit(res?.data);
         this.modalService.hide();
        },(err:any)=>{
+        this.submitted=false;
         this.snackBar.open(err.error.errors[0], 'Close', {
           duration:5000,
           horizontalPosition:'start',
