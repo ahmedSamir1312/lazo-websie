@@ -68,7 +68,7 @@
                 }
                 @if(isEmptyObject(user)) {
                     <li class="nav-item my-auto">  
-                        <button mat-button [matMenuTriggerFor]="accountMenu" class="account" (click)="accountTogggle=!accountTogggle  ; bellsToggle=true ; cartToggle=true">
+                        <button mat-button [matMenuTriggerFor]="accountMenu" class="account" (click)="accountTogggle=!accountTogggle  ; bellsToggle=true ; cartToggle=true ; refreshCollection()">
                          <img src="assets/menu/user.svg"  alt="user" loading="lazy" />
                          {{'BUTTONS.ACCOUNT'|translate}} 
                          <img src="assets/menu/down_arrow.svg"  alt="down_arrow" loading="lazy"> 
@@ -86,7 +86,7 @@
                                     <li [routerLink]="['/orders']" (click)="setOrderTab()"> 
                                        <a href="javascript:void(0);" role="button"> <img class="ms-2 me-1" src="assets/menu/order.svg"  alt="order" loading="lazy"> <span> {{'ORDERS.TITLE'|translate}} </span> </a>
                                     </li> 
-                                    <li [routerLink]="['/wishlist']" [queryParams]="{collection_id:collection_id}">   
+                                    <li (click)="goWishlist()">   
                                         <a href="javascript:void(0);" role="button"> <img class="ms-2 me-1" src="assets/menu/heart.svg"  alt="heart" loading="lazy"> <span> {{'WHISHLIST.TITLE'|translate}} </span> </a>
                                     </li>    
                                     <li> 

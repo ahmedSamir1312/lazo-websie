@@ -205,10 +205,31 @@ export class NavbarComponent implements OnInit {
 
  
   collection_id:any ;
+  is_empty_collection:boolean=false;
   collectionList(){
     this.cart.collectionShow().subscribe((res:any)=>{
      this.collection_id =res['data'].find((element: any) => element.tag_id == 0)?.id;
+    
+     if((res['data'].length==1) && res['data'][0]['items'].length==0) { // there is one default collection with no items 
+      console.log("collectionList",res)
+      this.is_empty_collection=true
+     }
+     else {
+      this.is_empty_collection=false
+     }
     })
   }
   
+  goWishlist() {
+    if(!this.is_empty_collection) {
+      this.router.navigate(['/wishlist'], {queryParams: {collection_id:this.collection_id}});  
+    }
+    else {
+      this.router.navigate(['/wishlist']);  
+    }
+  }
+
+  refreshCollection() {
+    this.collectionList()
+  }
 }

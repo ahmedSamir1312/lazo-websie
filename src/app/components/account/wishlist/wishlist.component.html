@@ -14,6 +14,7 @@
         </div>
     </div>
     
+    @if(is_empty_collection == false) {
     <div class="row justify-content-end">
         
         <div [ngClass]="{'d-none':mob_toggle ,'col-xl-3 col-lg-3 col-md-4':!mob_toggle }"> 
@@ -152,6 +153,17 @@
             }
         </div>
     </div>
+    }
+    @else {
+        <div class="row justify-content-center mt-5">
+            <div class="col-12 align-self-center">
+                <div class="text-center" style=" min-height: 200px;">  
+                    <img src="assets/shared/no-wishlist.svg" alt="wishlist" loading="lazy">
+                    <h3 class="text-secondary">Your wishlist is empty. Add something special! </h3>
+                </div>
+            </div>
+        </div>
+    }
 </section>
 
  

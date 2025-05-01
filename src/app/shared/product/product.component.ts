@@ -158,6 +158,12 @@ export class ProductComponent implements OnInit {
                 } 
               });
             });
+          }else {
+            this.snackBar.open(res?.message,'', {
+              duration: 5000,
+              horizontalPosition:'start',
+              verticalPosition: 'bottom',
+            })
           }
         }
         else {

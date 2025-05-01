@@ -37,7 +37,7 @@ export class WishlistComponent implements OnInit {
  
  public modalRef?: BsModalRef;
 
- 
+ is_empty_collection:boolean=false;
  unready_made:any = [] ;
  ready_made:any = [] ;
  collections:any = [] ;
@@ -94,25 +94,43 @@ export class WishlistComponent implements OnInit {
           }
           return element;
         });
-  
+        
+        
+        if(this.collections.length==1 && this.collections[0]?.items_count==0) {
+          this.is_empty_collection=true
+          this.router.navigate(['/wishlist']);  
+        }
+        else {
+          this.is_empty_collection=false
+        }
       }
     })
 
     this.route.queryParams.subscribe(params => {
-      this.products=[];
-      this.services=[];
-      this.collection_id = params['collection_id'];
-      this.show_products=true ;
-      this.show_service=true ;
-      this.wishlistShow(this.collection_id)
-      if(this.tabGroup) {
-        this.tabGroup.selectedIndex = 0;
-        this.statusIndex=0
+       
+      if(params['collection_id']) {
+        this.products=[];
+        this.services=[];
+        this.collection_id = params['collection_id'];
+        this.show_products=true ;
+        this.show_service=true ;
+        this.wishlistShow(this.collection_id)
+        if(this.tabGroup) {
+          this.tabGroup.selectedIndex = 0;
+          this.statusIndex=0
+        }
+        this.collectionList();
+       this.is_empty_collection=false
       }
-      this.collectionList();
+      else {
+         this.collections=[]
+         this.is_empty_collection=true
+        
+      }
       
     })
   
+     
   }
   
   resetShowItem(event:any) {
@@ -206,13 +224,23 @@ export class WishlistComponent implements OnInit {
 
   deleteCollection(){
     this.service.deleteCollcetion(this.collection_id).subscribe((res:any)=>{
-     // console.log("deleteCollcetion",res)
+    
       this.collections=this.collections.filter((element: any) => element.id != this.collection_id)
       this.collections.find((element: any , index:any) => { 
         if(element.tag_id == 0) {
         this.collection_id=element.id
         this.router.navigate(['wishlist'], {queryParams: {collection_id:this.collection_id}}) 
       }}) 
+
+       if((this.collections.length==1) && this.collections[0]['items'].length==0) { // there is one default collection with no items 
+        console.log("collectionList",res , this.is_empty_collection)
+        this.is_empty_collection=true
+        this.router.navigate(['/wishlist']);  
+       }
+       else {
+        this.is_empty_collection=false
+       }
+
     },(err:any)=>{
       this.snackBar.open(err.error.errors[0], 'Close', {
         duration:5000,
@@ -221,21 +249,31 @@ export class WishlistComponent implements OnInit {
       })
     })
      
-   }
+  }
+
   emptyCollection(){
     this.service.emptyCollection(this.collection_id).subscribe((res:any)=>{
-     // console.log("emptyCollection",res)
+  
       this.products=[]
       this.ready_made=[]
       this.unready_made=[]
       this.services=[]
-      // items_count
+     
       this.collections =this.collections.map((element: any , index:any) =>{ 
         if( element?.id == this.collection_id ) {
           return ({...element , items_count:0}) 
         }
         return element;
       });
+
+      if((this.collections.length==1) && this.collections[0]['items'].length==0) { // there is one default collection with no items 
+        console.log("collectionList",res , this.is_empty_collection)
+        this.is_empty_collection=true
+        this.router.navigate(['/wishlist']);  
+       }
+       else {
+        this.is_empty_collection=false
+       }
 
     },(err:any)=>{
       this.snackBar.open(err.error.errors[0], 'Close', {
@@ -247,6 +285,7 @@ export class WishlistComponent implements OnInit {
       
   }
 
+ 
   collectionList(){
     this.service.collectionShow().subscribe((res:any)=>{
       this.collections=res['data'];
@@ -257,7 +296,7 @@ export class WishlistComponent implements OnInit {
         }
       })?.name ;
      
-     // console.log("collectionList",this.collections)
+    
     },(err:any)=>{
       this.snackBar.open(err.error.errors[0], 'Close', {
         duration:5000,
