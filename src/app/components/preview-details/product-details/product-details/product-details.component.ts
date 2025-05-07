@@ -135,7 +135,7 @@ export class ProductDetailsComponent implements OnInit {
         this.spinner.show()
         this.service.productDetails(this.id).subscribe((res:any)=>{
           this.details= res?.data  ;
-          this.spinner.hide
+          this.spinner.hide()
           // console.log("DSDSFSDFSDFSDFSDFSDFF11111111111",this.details)
           this.details.in_cart= this.quantityParam ?true:false;
           this.cart.setRefreshSelectedList({list:{} , in_cart:this.details?.in_cart , id:this.details?.id  }) // to confirm empty lists 

@@ -51,11 +51,10 @@
 
     "VERIFY": {
         "TITLE":"Verification Code",
-        "DESCRIPTION":"Please enter the verification code you received from",
+        "DESCRIPTION":"Please enter the 4-diget code we’ve send to ",
         "BACK_LOGIN":"Back To Log in",
         "BACK_SIGNUP":"Back To Sign up",
-        
-        "RESEND":"Resend code",
+         "RESEND":"Resend code",
         "SEND":"Send"
     },
      

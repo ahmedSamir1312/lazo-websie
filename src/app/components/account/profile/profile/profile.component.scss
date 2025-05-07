@@ -1,38 +1,17 @@
-.profile{ 
-
-  .eye  {
-    position: relative;
-    float: right;
-    top: -40px;
-    right: 10px;
-    img {
-      filter: brightness(0) saturate(100%) invert(7%) sepia(90%) saturate(5958%) hue-rotate(4deg) brightness(105%) contrast(105%);
+.user_profile{ 
+  min-height:500px;
+  ul.profile_info {
+    border: 1px solid #D9D9D9;
+    border-radius: 8px;
+    @media (min-width:768px){ 
+      padding: 30px !important;
+    }
+    li {
+      line-height: 40px;
+      @media (max-width:768px){ 
+        line-height:35px;
+      }
     }
   }
-  
-  .eye_edit {
-    top: -41px;
-  }
-  
-  #photo_parent {
-    width: 100px;
-    height: 100px;
-    position: relative;
-    border-radius: 50%;  
-    img {
-      border-radius: 50%;
-    }
-  
-    @media (max-width:1024px){
-     width:70px;
-     height: 70px;
-    }
-  }
-  
 }
-
-// .edit {
-//   img {
-//     filter: brightness(0) saturate(100%) invert(7%) sepia(90%) saturate(5958%) hue-rotate(4deg) brightness(105%) contrast(105%);
-//   }
-// }
+ 

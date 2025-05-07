@@ -2,9 +2,8 @@
 .layout {
     position: relative;
     z-index: 1;
-    // top:175px;
-    // @media (max-width: 500px) {  top:240px;} 
     top:82px;
+    
 }
 
 .btn-menu-custom {
@@ -95,8 +94,7 @@
       opacity: 0;
     }
   }
-
-
+ 
   @keyframes fadeInRight {
     from {
     opacity: 0;
@@ -105,19 +103,24 @@
     to {
     opacity: 1;
     }
+  }
+
+  @keyframes fadeInLeft {
+
+  from {
+      width:40%; 
+      opacity: 0;
+      transform: translateX(-100px);
+  }
+  to { 
+      opacity: 1;
+      width:0%;
+      background:transparent;
+  } 
+
 }
 
-@keyframes fadeInLeft {
-
-from {
-    width:40%; 
-    opacity: 0;
-    transform: translateX(-100px);
-}
-to { 
-    opacity: 1;
-    width:0%;
-    background:transparent;
-} 
-
-}
+// .content {
+ 
+//   height: calc(100vh - 380px);
+// }

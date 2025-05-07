@@ -1,55 +1,57 @@
  
-<div class="row justify-content-between"> 
-    <div class="col-auto align-self-center mt-3 mb-4"> 
-        <h1 class="fw-bold mb-0"> 
-            <a class=lazo_title [routerLink]="['/profile']" href="javascript:void(0);" role="button"> 
-              <img src="assets/icons/Arrow_Left.svg">  
-               {{'PROFILE.EDIT_PROFILE'|translate}} 
-            </a>
-        </h1>
-    </div>
+<section class="user_profile container-fluid">  
+    <div class="row justify-content-center">
+         <div class="col-xl-6 col-md-8 col-12 align-self-center mt-3 mb-4"> 
+            <div class="col-12 align-self-center mt-3 mb-4"> 
+                <h1 class="fw-bold mb-0"> 
+                    <a class=lazo_title [routerLink]="['/profile']" href="javascript:void(0);" role="button"> 
+                      <img src="assets/icons/Arrow_Left.svg">  
+                       {{'PROFILE.EDIT_PROFILE'|translate}} 
+                    </a>
+                </h1>
+            </div>
+            <div class="row">
+                <form [formGroup]="form" class="profile p-2">    
+                    <div class="row">
+                        
+                        <div class="form-floating col-12 mb-3">
+                            <input autocomplete="off" type="email" class="form-control" id="email" placeholder="{{'PLACEHOLDERS.REQUIRED_EMAIL'|translate}}" formControlName="email">
+                            <label for="email">{{'PLACEHOLDERS.REQUIRED_EMAIL'|translate}}</label>
+                        </div>
 
-    <div class="col-auto align-self-center mt-3 mb-4"> 
-        <button class="btn btn-danger" style="padding: 10px 40px !important" (click)="saveProfile()"> {{'BUTTONS.SAVE'|translate}}  </button> 
-    </div>
-</div>
-<form [formGroup]="form" class="profile">    
-    <div class="row">
-        <div class="col-12  my-4">  
-            <div class="m-auto" id="photo_parent">
-                @if(images.length!=0) {
-                    <img [src]="images[images.length-1]" alt="profile" loading="lazy" height="100%" width="100%"/> 
-                  
-                }
-                @else {
-                    <img src="assets/client_profile.svg" alt="profile" loading="lazy" height="100%" width="100%"/> 
-                }
+                        <div class="form-floating col-12 mb-3">
+                            <input autocomplete="off" type="text" class="form-control" id="name" placeholder="{{'PLACEHOLDERS.FULL_NAME'|translate}}" formControlName="name">
+                            <label for="name"> {{'PLACEHOLDERS.FULL_NAME'|translate}}</label>
+                        </div>
                 
-                <label id="photo_child" for="profile_photo">  
-                    <img src="assets/shared/layout.svg" alt="layout" loading="lazy"/> 
-                    <input id="profile_photo" type="file" accept="image/*" class="custom-file-upload" multiple="" (change)="onProfileChange($event)"> 
-                </label>
-            </div> 
-        </div>
-       
+                        <div class="col-12 form-group ">
+                            <ng-select  class="mt-1" placeholder="{{'PLACEHOLDERS.CITY'|translate}}"  formControlName="city_id"  [multiple]="false">
+                                @for(city of cities ; track city){  
+                                    <ng-option [value]="city?.id"> {{city?.name}} </ng-option>
+                                }
+                            </ng-select>
+                        </div>
 
-        <div class="form-floating  col-md-6 col-12 mb-3">
-            <input autocomplete="off" type="text" class="form-control" id="name" placeholder="{{'PLACEHOLDERS.FULL_NAME'|translate}}" formControlName="name">
-            <label for="name"> {{'PLACEHOLDERS.FULL_NAME'|translate}}</label>
-        </div>
+                        <div class="col-12">
+                            <div class="row">
+                                <div class="col-lg-3 col-md-4 col-12 align-self-center mt-2"> 
+                                    <button class="btn btn-soft-danger w-100" style="padding: 10px 40px !important" [routerLink]="['/profile']"> Cancel </button> 
+                                </div>
+                                <div class="col-lg-9 col-md-8 col-12 align-self-center mt-2"> 
+                                    <button class="btn btn-danger w-100" style="padding: 10px 40px !important" (click)="saveProfile()"> {{'BUTTONS.SAVE'|translate}}  </button> 
+                                </div>
+                            </div>
+                        </div>
+                       
+                         
 
-        <div class="form-floating  col-md-6 col-12 mb-3">
-            <input autocomplete="off" type="email" class="form-control" id="email" placeholder="{{'PLACEHOLDERS.REQUIRED_EMAIL'|translate}}" formControlName="email">
-            <label for="email">{{'PLACEHOLDERS.REQUIRED_EMAIL'|translate}}</label>
-        </div>
-
-        <div class="col-md-6 col-12 form-group ">
-             <ng-select  class="mt-1" placeholder="{{'PLACEHOLDERS.CITY'|translate}}"  formControlName="city_id"  [multiple]="false">
-                @for(city of cities ; track city){  
-                    <ng-option [value]="city?.id"> {{city?.name}} </ng-option>
-                }
-            </ng-select>
+                        <a class="text-danger my-3" (click)="deleteAccount()">
+                            <img src="assets/icons/trash_can.svg" alt="trash_can" loading="lazy">
+                            Delete Account </a>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
-</form>
+</section>
  

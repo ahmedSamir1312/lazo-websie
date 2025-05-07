@@ -21,7 +21,9 @@
         <div class="text-center my-3" >
           <h1 class="text-default fw-bold mb-3"> {{'VERIFY.TITLE' |translate}}</h1>
           <p class="text-muted mb-2">{{'VERIFY.DESCRIPTION' |translate}}</p>
-          <p class="fw-bold my-3">{{phone}}</p>
+          <a class="text-secondary text-decoration-underline my-3">
+            <img src="assets/icons/verify_icon2.svg" alt="verify_icon2" loading="lazy">
+           ({{'+'+country_code}}) {{phone}}</a>
         </div>
     
         <ngx-otp-input [options]="otpOptions" (otpChange)="onOtpChange($event)"></ngx-otp-input>   

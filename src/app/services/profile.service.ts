@@ -13,6 +13,10 @@ export class ProfileService {
     return this.http.get(`${environment.endpoint}/client/profile/show`)
   }
 
+  deleteUserAccount() {
+    return this.http.get(`${environment.endpoint}/client/account-delete`)
+  }
+
   editProfile(form:any) {
     const formData:any = new FormData()
     for (const [key, value] of Object.entries(form)) {

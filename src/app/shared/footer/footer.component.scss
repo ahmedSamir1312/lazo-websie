@@ -1,9 +1,13 @@
 
 @import '../../../assets/variables.scss';
 .footer {
-    width: 100%;
+    // width: 100%;
+    // position: relative;
+    // bottom:0px;
+    // z-index: 99;
     background-color:#f6f6f6;
     border-top: 1px solid #f1f1f1;
+    
     img {
         cursor: pointer;
     }

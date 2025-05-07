@@ -52,6 +52,7 @@ export class AuthService {
   
   sendOtp(form:any){
     const formData:any = new FormData() 
+    formData.append('country_code',form.country_code)   
     formData.append('email_or_phone',form.phone)   
     formData.append('account_type',form.account_type)   
     return this.http.post(`${environment.endpoint}/code/send`,formData)
@@ -59,6 +60,7 @@ export class AuthService {
  
   confirmOtp(form:any){
     const formData:any = new FormData() 
+    formData.append('country_code',form.country_code)   
     formData.append('email_or_phone',form.phone)  
     formData.append('confirm_code',form.confirm_code)    
     formData.append('account_type',form.account_type)   

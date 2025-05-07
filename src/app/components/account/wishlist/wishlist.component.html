@@ -1,4 +1,4 @@
-<section>  
+<section class="h-100">  
     <div class="row justify-content-between mt-2 mb-3">
         <div class="ccol-xl-10 col-lg-9 col-md-8 col-4 align-self-center">
            <h1 class="fw-bold mb-0"> {{'WHISHLIST.TITLE'|translate}} </h1>
@@ -14,7 +14,7 @@
         </div>
     </div>
     
-    @if(is_empty_collection == false) {
+    <!-- @if(is_empty_collection == false) { -->
     <div class="row justify-content-end">
         
         <div [ngClass]="{'d-none':mob_toggle ,'col-xl-3 col-lg-3 col-md-4':!mob_toggle }"> 
@@ -142,9 +142,9 @@
                 </div>
             }
             @else {    
-                <div class="row justify-content-center mt-5">
-                    <div class="col-12 align-self-center">
-                        <div class="text-center" style=" min-height: 200px;">  
+                <div class="row justify-content-center empty_card">
+                    <div class="col-12 align-self-center align-self-center">
+                        <div class="text-center m-auto">  
                             <img src="assets/shared/no-wishlist.svg" alt="wishlist" loading="lazy">
                             <h3 class="text-secondary">Your wishlist is empty. Add something special! </h3>
                         </div>
@@ -153,17 +153,17 @@
             }
         </div>
     </div>
-    }
+    <!-- }
     @else {
-        <div class="row justify-content-center mt-5">
-            <div class="col-12 align-self-center">
-                <div class="text-center">  
+        <div class="row justify-content-center empty_card">
+            <div class="col-12 align-self-center align-self-center">
+                <div class="text-center m-auto">  
                     <img src="assets/shared/no-wishlist.svg" alt="wishlist" loading="lazy">
                     <h3 class="text-secondary">Your wishlist is empty. Add something special! </h3>
                 </div>
             </div>
         </div>
-    }
+    } -->
 </section>
 
  

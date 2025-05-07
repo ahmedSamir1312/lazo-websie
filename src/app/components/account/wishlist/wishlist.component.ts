@@ -96,13 +96,13 @@ export class WishlistComponent implements OnInit {
         });
         
         
-        if(this.collections.length==1 && this.collections[0]?.items_count==0) {
-          this.is_empty_collection=true
-          this.router.navigate(['/wishlist']);  
-        }
-        else {
-          this.is_empty_collection=false
-        }
+        // if(this.collections.length==1 && this.collections[0]?.items_count==0) {
+        //   this.is_empty_collection=true
+        //   this.router.navigate(['/wishlist']);  
+        // }
+        // else {
+        //   this.is_empty_collection=false
+        // }
       }
     })
 
@@ -119,15 +119,17 @@ export class WishlistComponent implements OnInit {
           this.tabGroup.selectedIndex = 0;
           this.statusIndex=0
         }
-        this.collectionList();
-       this.is_empty_collection=false
+        // this.collectionList();
+      //  this.is_empty_collection=false
       }
       else {
-         this.collections=[]
-         this.is_empty_collection=true
+        //  this.collections=[]
+          this.products=[];
+          this.services=[];
+          // this.is_empty_collection=true
         
-      }
-      
+       }
+       this.collectionList();
     })
   
      
@@ -232,14 +234,14 @@ export class WishlistComponent implements OnInit {
         this.router.navigate(['wishlist'], {queryParams: {collection_id:this.collection_id}}) 
       }}) 
 
-       if((this.collections.length==1) && this.collections[0]['items'].length==0) { // there is one default collection with no items 
-        console.log("collectionList",res , this.is_empty_collection)
-        this.is_empty_collection=true
-        this.router.navigate(['/wishlist']);  
-       }
-       else {
-        this.is_empty_collection=false
-       }
+      //  if((this.collections.length==1) && this.collections[0]['items'].length==0) { // there is one default collection with no items 
+      //   console.log("collectionList",res , this.is_empty_collection)
+      //   this.is_empty_collection=true
+      //   this.router.navigate(['/wishlist']);  
+      //  }
+      //  else {
+      //   this.is_empty_collection=false
+      //  }
 
     },(err:any)=>{
       this.snackBar.open(err.error.errors[0], 'Close', {
@@ -266,14 +268,14 @@ export class WishlistComponent implements OnInit {
         return element;
       });
 
-      if((this.collections.length==1) && this.collections[0]['items'].length==0) { // there is one default collection with no items 
-        console.log("collectionList",res , this.is_empty_collection)
-        this.is_empty_collection=true
-        this.router.navigate(['/wishlist']);  
-       }
-       else {
-        this.is_empty_collection=false
-       }
+      // if((this.collections.length==1) && this.collections[0]['items'].length==0) { // there is one default collection with no items 
+      //   console.log("collectionList",res , this.is_empty_collection)
+      //   this.is_empty_collection=true
+      //   this.router.navigate(['/wishlist']);  
+      //  }
+      //  else {
+      //   this.is_empty_collection=false
+      //  }
 
     },(err:any)=>{
       this.snackBar.open(err.error.errors[0], 'Close', {

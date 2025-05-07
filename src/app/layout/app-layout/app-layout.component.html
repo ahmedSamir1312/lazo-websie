@@ -1,4 +1,4 @@
-<section class="layout">
+<section class="layout ">
   @if(!mob_toggle) { 
     <app-navbar (cartEvent)="cartMenuToggle($event)" (notificationEvent)="bellMenuToggle($event)" (categoryMenuEvent)="menuToggle($event)"></app-navbar> 
   }
@@ -8,7 +8,7 @@
     <!-- <app-topbar-filter></app-topbar-filter>  -->
  
     <div class="container" >
-        <div class="content  " [ngStyle]="{'bottom' :( mob_toggle==true && isDetailsPage==true )? '70px' : '0'}"  >   <!--position-relative-->
+        <div class="content"  [ngStyle]="{'bottom' :( mob_toggle==true && isDetailsPage==true )? '70px' : '0'}"  >   <!--position-relative-->
            <router-outlet></router-outlet> 
         </div>
     </div>

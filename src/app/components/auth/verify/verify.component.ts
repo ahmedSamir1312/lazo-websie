@@ -20,7 +20,11 @@ import { PublicService } from '../../../services/public.service';
 })
 export class VerifyComponent implements OnInit  {
   public otpOptions: NgxOtpInputComponentOptions ={otpLength:4 ,autoFocus :true ,showBlinkingCursor:false  }
-  public phone:any =  this.route.snapshot.params['phone']
+ 
+  public itel_phone:any//=(this.route.snapshot.params['phone'])  ;
+ 
+  public phone:any  //= (this.route.snapshot.params['phone'])?.replace('+', '')?.split(' ')?.slice(1)?.join(''); 
+  public country_code:any// =(this.route.snapshot.params['phone'])?.replace('+', '')?.split(' ')[0] ;
   public from:any =  this.route.snapshot.params['from']
   public otp: any='';
   session_id:any;
@@ -30,11 +34,12 @@ export class VerifyComponent implements OnInit  {
   @Output() verify = new EventEmitter<any>();
   public path:any='';
   verify_profile:boolean=false;
-   
+  
   constructor(private zone:NgZone ,private service: AuthService, private router:Router,private route:ActivatedRoute  ,private toastr: ToastrService , private public_service:PublicService ) {  
+   // console.log("phone_code",this.itel_phone)
     this.session_id =  localStorage.getItem("session_id")  || null
     this.zone.run(() => { this.timeRemaining  =timer(0, 500).pipe(map((n )=> (150 - n) * 500 ) ,takeUntil(this.onDestroy), takeWhile((n: number) =>n>= 0)) })  
- 
+   // console.log("phone",this.phone)
     this.route.queryParams.subscribe(params => {
      // console.log("params",params)
       if(params['path']) {
@@ -46,10 +51,18 @@ export class VerifyComponent implements OnInit  {
   ngOnInit(): void {
     Aos.init();  
     if(this.data) {
-     // console.log('verify')
+     //console.log('verify' ,this.data)
       this.verify_profile=true;
-      this.phone=this.data?.phone
+      this.itel_phone=this.data?.phone
+      this.phone  = (this.data?.phone)?.replace('+', '')?.split(' ')?.slice(1)?.join(''); 
+      this.country_code =(this.data?.phone)?.replace('+', '')?.split(' ')[0] ;
     }
+    else {
+      this.itel_phone =(this.route.snapshot.params['phone'])  ;
+      this.phone  = (this.route.snapshot.params['phone'])?.replace('+', '')?.split(' ')?.slice(1)?.join(''); 
+      this.country_code =(this.route.snapshot.params['phone'])?.replace('+', '')?.split(' ')[0] ;
+    }
+     
   }    
  
   ngOnDestroy() {
@@ -63,6 +76,7 @@ export class VerifyComponent implements OnInit  {
 
   sendCode(){
     let send_form:any ={
+      country_code:this.country_code,
       phone: this.phone,
       account_type:'client'
     }
@@ -87,6 +101,7 @@ export class VerifyComponent implements OnInit  {
   confirmCode(){
    // console.log("otp",this.otp)
     let send_form:any ={
+      country_code:this.country_code,
       phone: this.phone,
       confirm_code:this.otp ,
       account_type:'client'
@@ -106,6 +121,7 @@ export class VerifyComponent implements OnInit  {
             }
          }
          else {
+         
           this.verify.emit(res?.status);
          }
       }
@@ -120,6 +136,7 @@ export class VerifyComponent implements OnInit  {
 
   login() {
     let form = {
+      country_code:this.country_code,
       phone:this.phone,
       session_id:this.session_id ? this.session_id : null
     }
@@ -160,7 +177,11 @@ export class VerifyComponent implements OnInit  {
   signup() { 
     let signupForm:any =JSON.parse(sessionStorage.getItem('signup_form')|| '{}')
     let form = {
-      ...signupForm,
+      name: signupForm?.name,
+      country_code:signupForm?.country_code,
+      phone: signupForm?.phone,
+      city_id:signupForm?.city_id,
+      email: signupForm?.email,
       session_id:this.session_id ? this.session_id : null
     }
 
@@ -202,17 +223,17 @@ export class VerifyComponent implements OnInit  {
   switch(type) {
     case 'login': {
       if(this.path=='') { 
-        this.router.navigate(['auth'], {queryParams: {phone:this.phone}})
+        this.router.navigate(['auth']) //, {queryParams: {phone:this.itel_phone}}
       }else {
-        this.router.navigate(['auth'], {queryParams: {phone:this.phone , path: this.path}})
+        this.router.navigate(['auth'], {queryParams: { path: this.path}}) //phone:this.itel_phone , 
       }
    break ;
     }  ;
     case 'signup': {
       if(this.path=='') { 
-        this.router.navigate(['/auth/signup'], {queryParams: {phone:this.phone}})
+        this.router.navigate(['/auth/signup'] ) //, {queryParams: {phone:this.itel_phone}}
       }else {
-        this.router.navigate(['/auth/signup'], {queryParams: {phone:this.phone , path: this.path}})
+        this.router.navigate(['/auth/signup'], {queryParams: { path: this.path}}) //phone:this.itel_phone ,
       }
      break ;
     } ;

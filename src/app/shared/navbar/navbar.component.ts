@@ -100,7 +100,10 @@ export class NavbarComponent implements OnInit {
   }
  
   ngOnInit() {
-    this.collectionList();
+    if(this.user && Object.keys(this.user).length!=0){
+      this.collectionList();
+    }
+ 
   }
 
   changeLanguage(lang:any){
@@ -210,23 +213,23 @@ export class NavbarComponent implements OnInit {
     this.cart.collectionShow().subscribe((res:any)=>{
      this.collection_id =res['data'].find((element: any) => element.tag_id == 0)?.id;
     
-     if((res['data'].length==1) && res['data'][0]['items'].length==0) { // there is one default collection with no items 
-      console.log("collectionList",res)
-      this.is_empty_collection=true
-     }
-     else {
-      this.is_empty_collection=false
-     }
+    //  if((res['data'].length==1) && res['data'][0]['items'].length==0) { // there is one default collection with no items 
+    //   console.log("collectionList",res)
+    //   this.is_empty_collection=true
+    //  }
+    //  else {
+    //   this.is_empty_collection=false
+    //  }
     })
   }
   
   goWishlist() {
-    if(!this.is_empty_collection) {
+    // if(!this.is_empty_collection) {
       this.router.navigate(['/wishlist'], {queryParams: {collection_id:this.collection_id}});  
-    }
-    else {
-      this.router.navigate(['/wishlist']);  
-    }
+    // }
+    // else {
+    //   this.router.navigate(['/wishlist']);  
+    // }
   }
 
   refreshCollection() {

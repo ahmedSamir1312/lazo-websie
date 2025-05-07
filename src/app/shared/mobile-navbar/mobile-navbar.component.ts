@@ -1,11 +1,11 @@
  
 import { CommonModule } from "@angular/common";
 import { HttpClientModule } from "@angular/common/http";
-import { Component, OnInit  ,  HostListener, ViewEncapsulation, EventEmitter, Output } from "@angular/core";
+import { Component, OnInit  , EventEmitter, Output } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatMenuModule } from "@angular/material/menu";
-import { NavigationEnd, Router, RouterModule } from "@angular/router";
+import { Router, RouterModule } from "@angular/router";
 import { TranslateModule } from "@ngx-translate/core";
 import { BsModalService } from "ngx-bootstrap/modal";
 import { timer } from "rxjs";
@@ -42,7 +42,9 @@ export class MobileNavbarComponent implements OnInit {
   }
  
   ngOnInit() {
-    this.collectionList();
+    if(this.user && Object.keys(this.user).length!=0){
+      this.collectionList();
+    }
   }
 
   @Output() categoryMenuEvent = new EventEmitter<boolean>();
@@ -93,11 +95,11 @@ export class MobileNavbarComponent implements OnInit {
       })
      
     } 
-    else {
-      // this.service.Home().subscribe((res:any)=>{
-      //   this.service.setPublicHomeRefresh(res)
-      // })
-    }
+    // else {
+    //   // this.service.Home().subscribe((res:any)=>{
+    //   //   this.service.setPublicHomeRefresh(res)
+    //   // })
+    // }
   
   }
 
@@ -142,23 +144,23 @@ export class MobileNavbarComponent implements OnInit {
     this.cart.collectionShow().subscribe((res:any)=>{
      this.collection_id =res['data'].find((element: any) => element.tag_id == 0)?.id;
     
-     if((res['data'].length==1) && res['data'][0]['items'].length==0) { // there is one default collection with no items 
-      console.log("collectionList",res)
-      this.is_empty_collection=true
-     }
-     else {
-      this.is_empty_collection=false
-     }
+    //  if((res['data'].length==1) && res['data'][0]['items'].length==0) { // there is one default collection with no items 
+    //   console.log("collectionList",res)
+    //   this.is_empty_collection=true
+    //  }
+    //  else {
+    //   this.is_empty_collection=false
+    //  }
     })
   }
   
   goWishlist() {
-    if(!this.is_empty_collection) {
+    // if(!this.is_empty_collection) {
       this.router.navigate(['/wishlist'], {queryParams: {collection_id:this.collection_id}});  
-    }
-    else {
-      this.router.navigate(['/wishlist']);  
-    }
+    // }
+    // else {
+    //   this.router.navigate(['/wishlist']);  
+    // }
   }
  
 }

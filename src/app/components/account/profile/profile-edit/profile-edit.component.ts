@@ -30,7 +30,7 @@ export class ProfileEditComponent implements OnInit{
  
   constructor( private formBuilder:FormBuilder  ,  private service:ProfileService , private public_service:PublicService,private toastr:ToastrService , private router:Router , private route:ActivatedRoute ,private translate:TranslateService) {
     this.form = this.formBuilder.group({ 
-      image:[null,Validators.required],
+     // image:[null,Validators.required],
       name:[null,Validators.required],
       email:[null,Validators.required],
       city_id:[null,Validators.required],
@@ -66,9 +66,9 @@ export class ProfileEditComponent implements OnInit{
     this.route.data.subscribe((res:any)=>{ 
       this.details=res?.data?.data
      // console.log("profileDetails",this.details)
-      this.images.push(this.details?.imagePath)
+     // this.images.push(this.details?.imagePath)
       this.form.patchValue({
-        image: this.details?.imagePath,
+       // image: this.details?.imagePath,
         name: this.details?.name ,
         email: this.details?.email ,
         city_id:  this.details?.city?.id , 
@@ -87,42 +87,54 @@ export class ProfileEditComponent implements OnInit{
     // })
   }
  
-  onProfileChange(event:any) {
+  // onProfileChange(event:any) {
    
-    if(event.target.files[0]?.size<=600000) {
-      this.uploded_img=[]
-      this.uploded_img.push(event.target.files[0])
-      if (event.target.files && event.target.files[0]) {
-        var filesAmount = event.target.files.length;
-        for (let i = 0; i < filesAmount; i++) {
-          var reader = new FileReader();
-         reader.onload = (event:any) => {
-            this.images.push(event.target.result);
-          }
-          reader.readAsDataURL(event.target.files[i]);
-        }
-       // console.log("images",this.images)
-      }
+  //   if(event.target.files[0]?.size<=600000) {
+  //     this.uploded_img=[]
+  //     this.uploded_img.push(event.target.files[0])
+  //     if (event.target.files && event.target.files[0]) {
+  //       var filesAmount = event.target.files.length;
+  //       for (let i = 0; i < filesAmount; i++) {
+  //         var reader = new FileReader();
+  //        reader.onload = (event:any) => {
+  //           this.images.push(event.target.result);
+  //         }
+  //         reader.readAsDataURL(event.target.files[i]);
+  //       }
+  //      // console.log("images",this.images)
+  //     }
       
-      this.public_service.uploadFiles(this.uploded_img).subscribe((res:any)=>{
+  //     this.public_service.uploadFiles(this.uploded_img).subscribe((res:any)=>{
      
-        if(res.status==true) {
-        //  this.toastr.success(res.message ,'Success');
-          this.form.patchValue({
-            image:res['data'][0]
-          })
-        }
-        else {
-          this.toastr.error(res?.errors[0],'Error');
-        }
-      },
-      (err:any)=>{
+  //       if(res.status==true) {
+  //       //  this.toastr.success(res.message ,'Success');
+  //         this.form.patchValue({
+  //           image:res['data'][0]
+  //         })
+  //       }
+  //       else {
+  //         this.toastr.error(res?.errors[0],'Error');
+  //       }
+  //     },
+  //     (err:any)=>{
       
-        this.toastr.error(err.error.errors[0],'Error')
-      })
-    } else {
-      this.toastr.error(this.translate.instant('VALIDATION.IMAGE_SIZE') ,'Error');
-    }
+  //       this.toastr.error(err.error.errors[0],'Error')
+  //     })
+  //   } else {
+  //     this.toastr.error(this.translate.instant('VALIDATION.IMAGE_SIZE') ,'Error');
+  //   }
+  // }
+
+
+  deleteAccount(){ 
+    this.service.deleteUserAccount().subscribe((res:any)=>{
+       this.toastr.success(res?.message , 'success')
+       localStorage.removeItem('current_admin')
+       localStorage.removeItem('token')
+       this.router.navigate(['/auth'])
+    },(err:any)=>{
+      this.toastr.error(err?.error?.errors[0],'error'); 
+    })
   }
  
 }

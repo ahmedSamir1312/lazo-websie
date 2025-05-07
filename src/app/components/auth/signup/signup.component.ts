@@ -9,16 +9,18 @@ import { PublicService } from '../../../services/public.service';
 import { environment } from '../../../../environments/environment';
 import Aos from 'aos';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { NgxIntlTelInputModule ,CountryISO} from 'ngx-intl-tel-input';
  
  
 @Component({
   selector: 'app-signup',
   standalone: true,
-  imports: [FormsModule,ReactiveFormsModule, TranslateModule, NgSelectModule  ,RouterModule ,CommonModule],
+  imports: [FormsModule,ReactiveFormsModule, TranslateModule, NgSelectModule  ,RouterModule ,CommonModule ,NgxIntlTelInputModule],
   templateUrl: './signup.component.html',
   styleUrl: './signup.component.scss'
 })
 export class SignupComponent implements OnInit {
+  CountryISO = CountryISO;
   public submitted = false;
   form!:FormGroup;
   environment=environment.files ;
@@ -27,13 +29,17 @@ export class SignupComponent implements OnInit {
   images : any[] = [];
   cities:any=[];
   phone: any='';
+  itel_phone:any ;
+  country_code:any;
   // session_id:any ;
   public path:any='';
   constructor( private service:AuthService, private public_service:PublicService,private route:ActivatedRoute ,private router: Router  ,private formbuilder:FormBuilder  ,private toastr: ToastrService ,private translate:TranslateService) { //,private service:AuthenticationService 
     this.route.queryParams.subscribe(params => {
      // console.log("params",params)
       if(params['phone']) {
-         this.phone = params['phone'];
+         this.itel_phone = params['phone'];
+         this.phone =  this.itel_phone.replace(/\s+/g, '').replace(/^0/, '') ;
+         this.country_code = this.itel_phone.replace('+', '') ;
       }
       if(params['path']) {
         this.path=params['path']
@@ -45,9 +51,12 @@ export class SignupComponent implements OnInit {
     // })
     
     this.form = this.formbuilder.group({
-      image:[null] ,
+      // image:[null] ,
       name:[null,Validators.required] ,
-      phone:[(this.phone ? this.phone :null) , [ Validators.required , Validators.pattern("^(5)([0-9]){8}$") ]], // 9 numbers start with 5
+      country_code:[null,  Validators.required ],
+      phone:[ null,  Validators.required ],
+      intl_phone:[null,  Validators.required ],
+      // phone:[(this.phone ? this.phone :null) , [ Validators.required , Validators.pattern("^(5)([0-9]){8}$") ]], // 9 numbers start with 5
       city_id:[null,Validators.required] ,
       email:[null] ,
       // session_id:[this.session_id ? this.session_id : null] 
@@ -60,9 +69,10 @@ export class SignupComponent implements OnInit {
    let signupForm =JSON.parse(sessionStorage.getItem('signup_form')|| '{}')
     if(Object.keys(signupForm).length!=0) {
       this.form.patchValue({
-        image: signupForm?.image || null, 
+        // image: signupForm?.image || null, 
         name: signupForm.name,
-        phone: signupForm.phone, 
+        country_code:(signupForm.country_code) ,
+        phone:(signupForm.phone) ,
         city_id: signupForm.city_id,
         email: signupForm?.email || null,
       })
@@ -71,47 +81,47 @@ export class SignupComponent implements OnInit {
     this.allCities();
   }
   
-  onProfileChange(event:any) {
-    this.uploded_img=[]
-    if(event.target.files[0]?.size<=600000) {
-      this.uploded_img.push(event.target.files[0])
-      if (event.target.files && event.target.files[0]) {
-        var filesAmount = event.target.files.length;
-        for (let i = 0; i < filesAmount; i++) {
-          var reader = new FileReader();
-          // this.imagePath.push(...event.target.files)     imagePath :File[]= [];
-          reader.onload = (event:any) => {
-            this.images.push(event.target.result);
-          }
-          reader.readAsDataURL(event.target.files[i]);
-        }
-      }
+  // onProfileChange(event:any) {
+  //   this.uploded_img=[]
+  //   if(event.target.files[0]?.size<=600000) {
+  //     this.uploded_img.push(event.target.files[0])
+  //     if (event.target.files && event.target.files[0]) {
+  //       var filesAmount = event.target.files.length;
+  //       for (let i = 0; i < filesAmount; i++) {
+  //         var reader = new FileReader();
+  //         // this.imagePath.push(...event.target.files)     imagePath :File[]= [];
+  //         reader.onload = (event:any) => {
+  //           this.images.push(event.target.result);
+  //         }
+  //         reader.readAsDataURL(event.target.files[i]);
+  //       }
+  //     }
       
-    //  this.spinner.show();
-      this.public_service.uploadFiles(this.uploded_img).subscribe((res:any)=>{
-       this.image_exist =true ;
-       this.images.push(this.environment+res['data'][0])
-        //this.spinner.hide();
-        if(res.status==true) {
-          this.toastr.success(res.message ,'Success');
-          this.form.patchValue({
-            image:res['data'][0]
-          })
-        }
-        else {
-        //  this.spinner.hide();
-          this.toastr.error(res?.errors[0],'Error');
-        }
-      },
-      (err:any)=>{
-      //  this.spinner.hide();
-        this.toastr.error(err.error.errors[0],'Error')
-      })
-    } 
-    else {
-      this.toastr.error(this.translate.instant('VALIDATION.IMAGE_SIZE') ,'Error');
-    }
-  }
+  //   //  this.spinner.show();
+  //     this.public_service.uploadFiles(this.uploded_img).subscribe((res:any)=>{
+  //      this.image_exist =true ;
+  //      this.images.push(this.environment+res['data'][0])
+  //       //this.spinner.hide();
+  //       if(res.status==true) {
+  //         this.toastr.success(res.message ,'Success');
+  //         this.form.patchValue({
+  //           image:res['data'][0]
+  //         })
+  //       }
+  //       else {
+  //       //  this.spinner.hide();
+  //         this.toastr.error(res?.errors[0],'Error');
+  //       }
+  //     },
+  //     (err:any)=>{
+  //     //  this.spinner.hide();
+  //       this.toastr.error(err.error.errors[0],'Error')
+  //     })
+  //   } 
+  //   else {
+  //     this.toastr.error(this.translate.instant('VALIDATION.IMAGE_SIZE') ,'Error');
+  //   }
+  // }
  
   allCities() {
     this.public_service.allCities().subscribe((res:any)=>{
@@ -126,19 +136,19 @@ export class SignupComponent implements OnInit {
     })
   }
   
-  getPhoneNumber(event:any){
-    this.phone=event.target.value
-  }
+  // getPhoneNumber(event:any){
+  //   this.phone=event.target.value
+  // }
 
-  updatePhoneNumber(){
-    if(this.phone) {
-      this.router.navigate([], { 
-        relativeTo: this.route, 
-        queryParams: { phone:this.form.value.phone},
-        queryParamsHandling: 'merge'
-      });
-    }
-  }
+  // updatePhoneNumber(){
+  //   if(this.phone) {
+  //     this.router.navigate([], { 
+  //       relativeTo: this.route, 
+  //       queryParams: { phone:this.form.value.phone},
+  //       queryParamsHandling: 'merge'
+  //     });
+  //   }
+  // }
 
   goSignIn() {
     // if(this.phone) {
@@ -149,13 +159,13 @@ export class SignupComponent implements OnInit {
     // }
 
     if(this.phone!='' && this.path!='') {
-      this.router.navigate(['auth'], {queryParams: {phone:this.phone ,path:this.path}});  
+      this.router.navigate(['auth'], {queryParams: {phone: this.itel_phone ,path:this.path}});  
     }
     else if (this.phone=='' && this.path!='') {
       this.router.navigate(['auth'], {queryParams: {path:this.path}}); 
     }
     else if (this.phone!='' && this.path=='') {
-      this.router.navigate(['auth'], {queryParams: {phone:this.phone}}); 
+      this.router.navigate(['auth'], {queryParams: {phone:this.itel_phone}}); 
     }
     else {
       this.router.navigate(['auth'])
@@ -192,6 +202,7 @@ export class SignupComponent implements OnInit {
   SendOtp() {
     this.submitted=true;
     let send_form:any ={
+      country_code:this.form.value.country_code ,
       phone: this.form.value.phone,
       account_type:'client'
     }
@@ -206,10 +217,10 @@ export class SignupComponent implements OnInit {
         sessionStorage.setItem('signup_form',JSON.stringify(this.form.value))
 
         if (this.path=='') {
-          this.router.navigate(['/auth','signup',this.form.value.phone]) 
+          this.router.navigate(['/auth','signup',this.form.value.intl_phone?.internationalNumber]) 
          }
          else {
-          this.router.navigate(['/auth','signup',this.form.value.phone], {queryParams: {path:this.path}}); 
+          this.router.navigate(['/auth','signup',this.form.value.intl_phone?.internationalNumber], {queryParams: {path:this.path}}); 
          }
 
       }
@@ -223,6 +234,23 @@ export class SignupComponent implements OnInit {
 
   }
 
+  getPhoneNumber() {
+    const dialCode = this.form.value.intl_phone.dialCode.replace('+', '');
+    const cleanedNumber = this.form.value.intl_phone.nationalNumber.replace(/\s+/g, '').replace(/^0/, '');
+    this.form.patchValue({
+      country_code:dialCode ,
+      phone: cleanedNumber
+    }) 
+   // console.log("form",this.form.value)
+
+    // const input = document.querySelector('ngx-intl-tel-input input');
+    //   if (input && this.f['phone_number'].invalid && this.f['phone_number'].touched) {
+    //     input.classList.add('is-invalid');
+    //   } else {
+    //     input?.classList.remove('is-invalid');
+    // }
+    
+  }
 }
 
 

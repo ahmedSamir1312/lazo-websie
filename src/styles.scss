@@ -5,6 +5,7 @@
 @import 'ngx-toastr/toastr';
 @import "./assets/variables.scss";
 @import '../node_modules/bootstrap/scss/bootstrap.scss';
+ 
 @import "aos/dist/aos.css";
  
 @font-face { 
@@ -14,9 +15,10 @@
 }
  
 html, body {
-  height: 100vh;  
+  // height: 100vh;  
   background-color:$grey;
   scroll-behavior: smooth;
+ 
  // font-family: myFirstFont !important;
 }
 
@@ -1083,4 +1085,37 @@ input::-webkit-inner-spin-button {
 
 .cdk-overlay-container { // to make snack bar above model
   z-index: 9999 !important;
+}
+
+
+///////////international phone////////////
+
+.iti--allow-dropdown input, .iti--allow-dropdown input[type=tel] {
+  text-indent: 35px;
+  padding: 12px;
+}
+
+.iti {
+  width: 100%; 
+  input#country-search-box {
+    outline: none;
+    padding: 10px;
+    caret-color: $danger;
+    text-indent: 0px;
+  }
+}
+ 
+.iti__dropdown-content {
+  border: 1px solid #e9eaef !important;
+}
+
+.iti__divider ,.search-container  input  {
+  border-bottom: 1px solid #e9eaef !important;
+}
+ 
+.modal-body {
+  .mat-horizontal-content-container {
+    overflow-y: auto !important;
+    
+  }
 }
