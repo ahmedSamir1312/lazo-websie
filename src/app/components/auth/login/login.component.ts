@@ -7,7 +7,7 @@ import { AuthService } from '../../../services/auth.service';
 import { CountryISO ,NgxIntlTelInputComponent,NgxIntlTelInputModule } from 'ngx-intl-tel-input'
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import Aos from 'aos';
-import { timer } from 'rxjs';
+ 
  
 @Component({
   selector: 'app-login', 

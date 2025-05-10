@@ -3,8 +3,6 @@ import { MatTabGroup, MatTabsModule } from '@angular/material/tabs';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { EmptyProductComponent } from '../../../shared/empty-product/empty-product.component';
-import { CartService } from '../../../services/cart.service';
 import {TranslateModule} from '@ngx-translate/core';
 import Aos from 'aos';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
@@ -15,6 +13,8 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { EmptyProductComponent } from '../../../../shared/empty-product/empty-product.component';
+import { CartService } from '../../../../services/cart.service';
  
  
 @Component({
@@ -226,7 +226,6 @@ export class WishlistComponent implements OnInit {
 
   deleteCollection(){
     this.service.deleteCollcetion(this.collection_id).subscribe((res:any)=>{
-    
       this.collections=this.collections.filter((element: any) => element.id != this.collection_id)
       this.collections.find((element: any , index:any) => { 
         if(element.tag_id == 0) {
@@ -286,7 +285,6 @@ export class WishlistComponent implements OnInit {
     }) 
       
   }
-
  
   collectionList(){
     this.service.collectionShow().subscribe((res:any)=>{

@@ -79,7 +79,7 @@
                                     <li [routerLink]="['/profile']">  
                                        <a href="javascript:void(0);" role="button"> <img class="ms-2 me-1" src="assets/menu/profile.svg"  alt="profile" loading="lazy"> <span> {{'PROFILE.TITLE'|translate}} </span> </a> 
                                     </li>
-                                    <li (click)="openAddress()">  
+                                    <li [routerLink]="['/address']"> <!--(click)="openAddress()"-->
                                         <a href="javascript:void(0);" role="button"> <img class="ms-2 me-1" src="assets/menu/address.svg"  alt="profile" loading="lazy"> <span> {{'ADDRESSES.TITLE'|translate}} </span> </a> 
                                      </li>
                                      

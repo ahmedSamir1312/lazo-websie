@@ -5,11 +5,10 @@ import { MatStepper, MatStepperModule } from '@angular/material/stepper';
 import { NewWishlistModelComponent } from '../new-wishlist-model/new-wishlist-model.component';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { RouterModule } from '@angular/router';
-import { CartService } from '../../../services/cart.service';
 import { timer } from 'rxjs';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { NgxSpinnerService } from 'ngx-spinner';
-
+import { CartService } from '../../../../services/cart.service';
+ 
 @Component({
   selector: 'new-wishlist-folder',
   standalone: true, 

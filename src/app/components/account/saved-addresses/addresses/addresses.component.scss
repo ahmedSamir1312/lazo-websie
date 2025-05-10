@@ -1,0 +1,39 @@
+.addresses {
+    min-height:480px;
+
+    .divider {
+        height: 1px;
+        background-color:#D4D4D4;
+    }
+
+    .address_img {
+        background-image: url('../../../../../assets/shared/map.png');
+        background-position: center center;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+
+    .settings {
+        text-align: end;
+        vertical-align: middle;
+        @media (max-width:500px) { 
+            text-align: start;
+            order:3;
+        }
+
+        .edit {
+            @media (max-width:500px) { 
+               margin: 0 !important;
+               img {
+                margin-left: 0px !important;
+               }
+            }
+        }
+    }
+
+    .info {
+        @media (max-width:500px) { 
+          order:2
+        }
+    }
+}

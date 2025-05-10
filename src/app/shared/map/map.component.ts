@@ -21,7 +21,7 @@ export class MapComponent implements OnInit{
   @ViewChild('googleMap', { static: false }) map!: GoogleMap;
   @ViewChild('searchBoxInput', { static: true }) searchBoxInput!: ElementRef;
  @Output() event  = new EventEmitter<any>();
-
+ @Output() addressEvent  = new EventEmitter<any>();
   public apiLoaded:boolean = false;
   public address:any='';
   public position:any;
@@ -91,7 +91,7 @@ export class MapComponent implements OnInit{
           location:this.address
         }
         this.event.emit(form) ;
-       
+      
       } 
     }).catch((error) => {
       // console.error('Geocoder failed due to: ' + error);
@@ -154,14 +154,15 @@ export class MapComponent implements OnInit{
       }
     });
   }
+
   sendAddress() {
     let form = {
       lat: this.position.lat,
       long: this.position.lng,
       location: this.address
     };
-  
-     this.event.emit(form) ;
+    this.addressEvent.emit(form)
+    this.event.emit(form) ;
     console.log("DSDSAD",form)
     this.modalRef.content = form;
    // حفظ البيانات داخل المودالlog

@@ -3,7 +3,8 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule,ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
-import { CartService } from '../../../services/cart.service';
+import { CartService } from '../../../../services/cart.service';
+
 
 @Component({
   selector:  'new-wishlist-model',

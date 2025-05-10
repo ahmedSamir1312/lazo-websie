@@ -13,7 +13,7 @@ import { PublicService } from "../../services/public.service";
 import { TopService } from "../../services/top.service";
 import { BsModalService } from "ngx-bootstrap/modal";
 import { TopbarFilterComponent } from "../../components/filter/topbar-filter/topbar-filter.component";
-import { AddressComponent } from "../address/address.component";
+// import { AddressComponent } from "../../components/saved-addresses/address/address.component";
  
 @Component({
   selector: 'app-navbar',
@@ -202,9 +202,9 @@ export class NavbarComponent implements OnInit {
     this.modalService.show(TopbarFilterComponent, {class:'modal-lg'}); // modal-dialog-centered
   }
   
-  openAddress() {
-     this.modalService.show(AddressComponent, {class:'modal-lg'}); // modal-dialog-centered
-  }
+  // openAddress() {
+  //    this.modalService.show(AddressComponent, {class:'modal-lg'}); // modal-dialog-centered
+  // }
 
  
   collection_id:any ;

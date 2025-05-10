@@ -12,8 +12,9 @@ import { LazyBackgroundDirective } from '../../directives/lazy-background.direct
 import { TranslateModule } from '@ngx-translate/core';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { StopParentOndragDirective } from '../../directives/stop-parent-ondrag.directive';
-import { NewWishlistFolderComponent } from '../../components/account/new-wishlist-folder/new-wishlist-folder.component';
+ 
 import {MatSnackBar, MatSnackBarModule} from '@angular/material/snack-bar';
+import { NewWishlistFolderComponent } from '../../components/account/wishlist-collections/new-wishlist-folder/new-wishlist-folder.component';
 // import Aos from 'aos';
 @Component({
   selector: 'app-product',

@@ -3,8 +3,8 @@ import { Component, Input, OnInit, SimpleChanges } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
-import { ProductComponent } from '../../../shared/product/product.component';
-
+import { ProductComponent } from '../../../../shared/product/product.component';
+  
 @Component({
   selector: 'wishlist-case-template',
   standalone: true,

@@ -1,0 +1,27 @@
+::ng-deep {
+    .mat-stepper-vertical, .mat-stepper-horizontal { 
+        padding: 0px !important;
+        .mat-horizontal-content-container {
+            padding: 0px !important;
+        }
+    }
+}
+
+.add_address {
+    .go-map {
+       height:200px;
+
+       .go-map-btn {
+           position: absolute;
+            left: 0;
+            top: 75px;
+            width: 100%;
+            margin: 0;
+            text-align: center;
+        }
+    }
+
+    .form-floating > label {
+       left: 0px;
+    }
+}

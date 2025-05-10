@@ -140,8 +140,7 @@ export class CartService {
   deleteCollcetion(collection_id:number) {
     return this.http.delete(`${environment.endpoint}/client/wishlist/collection/delete?collection_id=${collection_id}`)
   }
-   
-
+  
   emptyCollection(collection_id:number) {
     return this.http.get(`${environment.endpoint}/client/wishlist/collection/reset?collection_id=${collection_id}`)
   }

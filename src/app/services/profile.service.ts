@@ -27,5 +27,34 @@ export class ProfileService {
     return this.http.post(`${environment.endpoint}/client/profile/update`,formData)  
   }
 
+  ////////////////////////Addresses//////////////////////
   
+  showAddresses(){
+    return this.http.get(`${environment.endpoint}/client/addresses`)
+  }
+
+  addAddress(form:any) {
+     const formData:any = new FormData()
+    for (const [key, value] of Object.entries(form)) {
+      if(value!=null ) {
+        formData.append(key,`${value}`)
+      }
+   }
+    return this.http.post(`${environment.endpoint}/client/address/create`,formData)  
+  }
+
+   editAddress(form:any) {
+     const formData:any = new FormData()
+    for (const [key, value] of Object.entries(form)) {
+      if(value!=null ) {
+        formData.append(key,`${value}`)
+      }
+   }
+    return this.http.post(`${environment.endpoint}/client/address/update`,formData)  
+  }
+ 
+   removeAddresses(address_id:any){
+    return this.http.delete(`${environment.endpoint}/client/address/delete?address_id=${address_id}`)
+  }
+
 }

@@ -12,8 +12,9 @@ import { ShowForMsPipe } from '../../pipes/show-for-ms.pipe';
 import { TranslateModule } from '@ngx-translate/core';
 import { PublicService } from '../../services/public.service';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
-import { NewWishlistFolderComponent } from '../../components/account/new-wishlist-folder/new-wishlist-folder.component';
-import {MatSnackBar, MatSnackBarModule} from '@angular/material/snack-bar';
+ 
+import {MatSnackBar} from '@angular/material/snack-bar';
+import { NewWishlistFolderComponent } from '../../components/account/wishlist-collections/new-wishlist-folder/new-wishlist-folder.component';
 @Component({
   selector: 'vertical-gallery',
   standalone: true,

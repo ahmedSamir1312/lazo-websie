@@ -38,6 +38,11 @@ export const routes: Routes = [
         // canActivate: [authGuard],
         loadChildren: () => import('./components/request-order/request-order-routing-module').then(m => m.OrderRoutingModule)
       },
+      //  {
+      //   path:'',
+      //   loadChildren: () => import('./components/saved-addresses/addresses-routing-module').then(m => m.AddressesRoutingModule)
+      // },
+       
     ] 
   },
   
