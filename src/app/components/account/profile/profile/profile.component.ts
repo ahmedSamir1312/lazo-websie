@@ -96,8 +96,6 @@ export class ProfileComponent implements OnInit{
 
 
   updateProfilePhone(stepper:MatStepper) {
-     
-      
      const phone = this.form.value.edit_phone.internationalNumber.replace('+', '')?.split(' ')?.slice(1)?.join('');
      const country_code = this.form.value.edit_phone.internationalNumber.replace('+', '')?.split(' ')[0] ;
      console.log("updateProfilePhone" ,this.form.value.edit_phone)//,phone , country_code)

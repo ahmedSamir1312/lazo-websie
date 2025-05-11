@@ -6,10 +6,11 @@
             <div class="col-12 text-center">
                <h2 class="fw-semibold p-3 mb-0">Add New Address</h2>
             </div>
-      
+            
             <mat-stepper [linear]="isLinear" #stepper>  
                 <mat-step> 
-                    <div class="address p-3">
+                    <div class="address p-4">
+                        <p>Please ensure all the below details are accurate.</p>
                         <form [formGroup]="form">  
                             <div class="form-floating col-12 mb-3">
                                 <input autocomplete="off" type="text" class="form-control" id="recipient_name" placeholder="Recipient Name" formControlName="recipient_name">
@@ -44,7 +45,7 @@
 
                             <div class="col-12 mb-3">
                                 <div class="go-map position-relative">
-                                    <img src="assets/shared/map.png" alt="map" loading="lazy" height="100%" width="100%"/>
+                                    <img src="assets/shared/map.png" class="rounded" alt="map" loading="lazy" height="100%" width="100%"/> 
                                     <div class="go-map-btn row justify-content-center">
                                         <button class="btn btn-soft-danger fw-bold col-lg-3 col-md-4 col-6"  (click)="stepper.next()">Select Location</button>
                                     </div>
@@ -52,8 +53,8 @@
                             </div>
 
                             <div class="form-floating col-12 mb-3">
-                                <input autocomplete="off" type="text" class="form-control" id="recipient_area" placeholder="Recipient Area" formControlName="recipient_area">
-                                <label for="recipient_area">Recipient Area" </label>
+                                <input autocomplete="off" type="text" class="form-control" id="recipient_landmark" placeholder="Recipient Landmark" formControlName="recipient_landmark">
+                                <label for="recipient_landmark">Recipient Landmark </label>
                             </div>
 
     

@@ -16,6 +16,9 @@
     .settings {
         text-align: end;
         vertical-align: middle;
+        div {
+          cursor: pointer;
+        }
         @media (max-width:500px) { 
             text-align: start;
             order:3;

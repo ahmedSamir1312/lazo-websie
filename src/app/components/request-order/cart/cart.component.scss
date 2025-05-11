@@ -17,7 +17,7 @@
     }
  
     @media (max-width:400px) { 
-        width:90%;
+        width:95%;
     }
     
     .card {
@@ -29,10 +29,22 @@
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
-        height: 110px;
+        height: 125px;
         border-radius: 5px;
         @media (max-width:500px) { 
            height: 140px;
+        }
+
+        .overlay {
+            position: absolute;
+            height: 30px;
+            width: fit-content;
+            background: #00000085;
+            top: 5px;
+            left: 5px;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 15px;
         }
     
     }
@@ -55,9 +67,15 @@
     
     }
 
-    img.cart_edit {
-        filter: brightness(0) saturate(100%) invert(12%) sepia(77%) saturate(4380%) hue-rotate(3deg) brightness(90%) contrast(115%);
-        margin-bottom: 2px;
+    img.delete{ // img.edit , 
+       
+        height: 30px;
+        width: 30px;
+ 
+        @media (max-width:500px) { 
+            height: auto;
+            width: auto;
+        }
     }
     
    
@@ -76,11 +94,11 @@
         }
     }
  
-   .qty-container .input-qty{
+    .qty-container .input-qty{
         text-align: center;
         padding: 6px 10px;
         border: none;
-        max-width: 120px;
+        max-width: 150px;
         margin: 0 5px; 
         font-weight: 600;
         background-color: transparent;
@@ -91,43 +109,45 @@
         }
 
         @media (max-width:1440px) {  
-            max-width:60px;
+            // max-width:60px;
+            max-width: 85px;
         }
 
         @media (max-width:1024px) {  
-            max-width:42px;
+            max-width:65px;
         }
 
         @media (max-width:768px) {  
-            max-width:85px;
+            max-width:110px;
         }
 
         @media (max-width:500px) { 
-            max-width:100px;
+            max-width:70px;
             margin: 0px; 
         }
-
-        @media (max-width:375px) { 
-            max-width:72px;
-            margin: 0px; 
-        }
-     
     }
 
     .qty-container .qty-btn-minus,
     .qty-container .qty-btn-plus{
-        border: 1px solid $danger;
-        padding: 10px 13px;
-        font-size: 10px;
-        height: 38px;
-        width: 38px;
+        // border: 1px solid $danger;
+        // padding: 10px 13px;
+        // padding: 8px;
+        // font-size: 10px;
+        // height: 38px;
+        // width: 38px;
         transition: 0.3s;
-
+        img {
+            height: 30px;
+            width: 30px;
+        }
         @media (max-width:500px) { 
-        padding: 5px;
-        font-size: 5px;
-        height: 32px;
-        width: 32px;
+        // padding: 5px;
+        // font-size: 5px;
+        img {
+            height: auto;
+            width: auto;
+        }
+    
         }
     }
    

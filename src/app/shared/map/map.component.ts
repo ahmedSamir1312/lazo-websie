@@ -48,7 +48,7 @@ export class MapComponent implements OnInit{
       this.address=this.data.location;
       const lat=Number(this.data.latlong.split(',')[0]);
       const lng=Number(this.data.latlong.split(',')[1]);
-  this.position={lat:lat,lng:lng}
+      this.position={lat:lat,lng:lng}
       this.markerPositions[0]={lat:lat,lng:lng} ;  
       this.options.center={lat ,lng };
       this.options.zoom = 4;
@@ -84,13 +84,28 @@ export class MapComponent implements OnInit{
     geocoder.geocode({ location: latLng }).then((response) => {
       if (response.results[0]) {
         this.address=response.results[0].formatted_address
-       
-        let form ={
-          lat:this.position.lat ,
-          long:this.position.lng,
-          location:this.address
+        ///////////////
+        const addressComponents = response.results[0].address_components;
+        const isInRiyadh = addressComponents.some(component => {
+          const typeMatch = component.types.includes("locality") || component.types.includes("administrative_area_level_1");
+          const nameMatch =
+            component.long_name.includes("Riyadh") ||
+            component.long_name.includes("الرياض");
+    
+          return typeMatch && nameMatch;
+        });
+        if (isInRiyadh) {
+          let form ={
+            lat:this.position.lat ,
+            long:this.position.lng,
+            location:this.address
+          }
+          this.event.emit(form) ;
+        } else {
+          this.address='Sorry! We currently deliver in Riyadh only. Stay tuned for more cities soon!'
         }
-        this.event.emit(form) ;
+        ///////////////
+     
       
       } 
     }).catch((error) => {
@@ -163,7 +178,7 @@ export class MapComponent implements OnInit{
     };
     this.addressEvent.emit(form)
     this.event.emit(form) ;
-    console.log("DSDSAD",form)
+    // console.log("DSDSAD",form)
     this.modalRef.content = form;
    // حفظ البيانات داخل المودالlog
   // console.log(this.modalRef.content);
