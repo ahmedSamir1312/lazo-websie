@@ -11,9 +11,9 @@
                            </div>
                            <div class="col-4 text-end align-self-center"> 
                             <span class="badge bg-soft-danger text-dark"> Optional </span>
-                          @if(detail_lists[parent_index]?.is_multi_selectable=='0' && f['lists']['controls'][parent_index]['controls']['radios'].value.includes(true)) {
-                            <input type="button" class="text-danger text-end" (click)="resetList(parent_index)" [name]="parent_index" value="reset">   
-                          }   
+                            <!-- @if(detail_lists[parent_index]?.is_multi_selectable=='0' && f['lists']['controls'][parent_index]['controls']['radios'].value.includes(true)) {
+                                <input type="button" class="text-danger text-end" (click)="resetList(parent_index)" [name]="parent_index" value="reset">   
+                            }    -->
                         </div>
                         <div class="items">  
                           
@@ -22,38 +22,21 @@
                                
                                 @for( item of items(parent_index).controls ; track item ;let child_index= $index) { 
 
-                                    <div class="row item mb-3  "> 
+                                    <div class="row item mb-3"> 
                                     
-                                        <div class="col-lg-8 col-md-6 col-6 align-self-center"> <!-- px-0--> 
-                                            <!-- <div class="checkbox mb-0"> 
-                                                <input [id]="'rate'+parent_index+child_index" type="checkbox" [formControlName]="child_index" (change)="checkValue()"  [checked]="f['lists']['controls'][parent_index]['controls']['items']['controls'][child_index].value==true" > 
-                                                <label [for]="'rate'+parent_index+child_index" class="col-12 checkbox" >
-                                                    <span></span>
-                                                    <p class="item_name mb-1"> {{detail_lists[parent_index].items[child_index]?.name_en}} {{detail_lists[parent_index].items[child_index]?.id}}</p> 
-                                                </label>
-                                            </div>  -->
-                                            <p class="item_name text-secondary fw-normal  mb-0"> {{detail_lists[parent_index].items[child_index]?.name_en}} 
-                                                <!-- {{detail_lists[parent_index].items[child_index]?.id}} -->
-                                            </p> 
+                                        <div class="col-lg-8 col-md-6 col-6 align-self-center"> 
+                                            <p class="item_name text-secondary fw-normal  mb-0"> {{detail_lists[parent_index].items[child_index]?.name_en}} </p> 
                                         </div>
                                     
-                                        <div class="col-lg-4 col-md-6 col-6  item_price align-self-center">   <!-- px-0-->  
+                                        <div class="col-lg-4 col-md-6 col-6  item_price align-self-center">    
                                             <div class="checkbox position-relative"> 
                                                 <input [id]="'rate'+parent_index+child_index" type="checkbox" [formControlName]="child_index" (change)="checkValue()"  [checked]="f['lists']['controls'][parent_index]['controls']['items']['controls'][child_index].value==true" > 
-                                                <label [for]="'rate'+parent_index+child_index" class=" checkbox  justify-content-end"  style="    position: absolute;
-                                                z-index:8;
-                                                right: 0px;
-                                                top:0px;
-                                                ">
+                                                <label [for]="'rate'+parent_index+child_index" class="checkbox justify-content-end" style=" position: absolute;z-index:8;right: 0px;  top:0px; ">    
                                                     <span></span>
-                                                    <span class="text-secondary">(&#43;{{detail_lists[parent_index].items[child_index]?.price}} {{'APP.SAR'|translate}})</span>
-                                                    <!-- <p class="item_name mb-1"> {{detail_lists[parent_index].items[child_index]?.name_en}} {{detail_lists[parent_index].items[child_index]?.id}}</p> {{detail_lists[parent_index].items[child_index]?.id}} -->
+                                                    <span class="text-secondary">&#43; ({{detail_lists[parent_index].items[child_index]?.price}} {{'APP.SAR'|translate}})</span>
                                                 </label>
-                                               
                                             </div> 
-                                         
                                         </div> 
-
                                     </div>
                                 }
                             </ng-container>
@@ -67,39 +50,25 @@
                                     
                                     <div class="row item ">
                                     
-                                        <div class="col-lg-8 col-md-6 col-6  align-self-center"> <!-- px-0-->
-                                            <span class="span_radio item_name fw-normal text-secondary"> {{detail_lists[parent_index].items[radio_child_index]?.name_en}} 
-                                                <!-- {{detail_lists[parent_index].items[radio_child_index]?.id}} -->
-                                            </span> 
-                                            <!-- <div class="radio">
-                                                <label >  
-                                                    <span class="span_radio item_name"> {{detail_lists[parent_index].items[radio_child_index]?.name_en}} 
-                                                       
-                                                    </span> 
-                                                    <input type="radio" class="input-radio" [checked]="f['lists']['controls'][parent_index]['controls']['radios']['controls'][radio_child_index].value==true" [name]="$any(radio_child_index)" [formControlName]="$any(radio_child_index)" (change)="radioValue(parent_index , radio_child_index)">
-                                                </label>
-                                            </div>  -->
+                                        <div class="col-lg-8 col-md-6 col-6  align-self-center">  
+                                            <span class="span_radio item_name fw-normal text-secondary"> {{detail_lists[parent_index].items[radio_child_index]?.name_en}} </span>  
                                         </div>
                                      
-                                        <div class="col-lg-4 col-md-6 col-6  item_price align-self-center">   <!-- px-0-->
+                                        <div class="col-lg-4 col-md-6 col-6  item_price align-self-center"> 
                                             <div class="radio">
-                                                <label > <!--[for]="'radio-'+parent_index+'-'+radio_child_index"   [id]="'radio-'+parent_index+'-'+radio_child_index" [value]="detail_lists[parent_index].items[radio_child_index]?.id"-->
-                                                   
-                                                    <!-- <span class="span_radio item_name"> {{detail_lists[parent_index].items[radio_child_index]?.name_en}} </span>  -->
-                                                       
-                                                   
-                                                    <span class="text-secondary">(&#43;{{detail_lists[parent_index].items[radio_child_index]?.price}} {{'APP.SAR'|translate}})</span>
-                                                    <input type="radio" class="input-radio" [checked]="f['lists']['controls'][parent_index]['controls']['radios']['controls'][radio_child_index].value==true" [name]="$any(radio_child_index)" [formControlName]="$any(radio_child_index)" (change)="radioValue(parent_index , radio_child_index)">
+                                                <label>   <!--  [checked]="f['lists']['controls'][parent_index]['controls']['radios']['controls'][radio_child_index].value==true"  [formControlName]="$any(radio_child_index)" --> <!-- here radio button behaviour-->
+                                                    <span class="text-secondary">&#43; ({{detail_lists[parent_index].items[radio_child_index]?.price}} {{'APP.SAR'|translate}})</span>
+                                                    <input type="radio" class="input-radio" 
+                                                    [checked]="f['lists']['controls'][parent_index]['controls']['radios']['controls'][radio_child_index].value === true"
+                                                    [name]="$any(radio_child_index)" 
+                                                    (click)="radioValue(parent_index , radio_child_index)">
                                                 </label>
                                             </div> 
-                                         
                                         </div> 
-                            
                                     </div>
                                 }
                                 </ng-container>
                             }
-                            
                         </div>
                     </div>
                 </ng-container>

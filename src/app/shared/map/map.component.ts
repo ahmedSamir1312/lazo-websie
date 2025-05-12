@@ -93,6 +93,7 @@ export class MapComponent implements OnInit{
             component.long_name.includes("الرياض");
     
           return typeMatch && nameMatch;
+
         });
         if (isInRiyadh) {
           let form ={
@@ -101,8 +102,10 @@ export class MapComponent implements OnInit{
             location:this.address
           }
           this.event.emit(form) ;
+          console.log("in city")
         } else {
-          this.address='Sorry! We currently deliver in Riyadh only. Stay tuned for more cities soon!'
+          this.address='Sorry! We currently deliver in Riyadh only. Stay tuned for more cities soon!';
+          console.log("in city")
         }
         ///////////////
      
@@ -111,6 +114,22 @@ export class MapComponent implements OnInit{
     }).catch((error) => {
       // console.error('Geocoder failed due to: ' + error);
     });
+
+
+//  const cityCenter = new google.maps.LatLng(24.7136, 46.6753); // الرياض مثلاً
+//   const radius = 10000; // نصف القطر بالمتر (10 كم مثلاً)
+
+//   const cityCircle = new google.maps.Circle({
+//     center: cityCenter,
+//     radius: radius
+//   });
+
+//   const testPoint = new google.maps.LatLng(this.position.lat,this.position.lng);
+
+//   const isInside = cityCircle.getBounds()?.contains(testPoint);
+
+//   console.log('النقطة جوا المدينة؟', isInside);
+
   }
 
   reverseGeocode(lat: number, lng: number) { // get address by lat and lng

@@ -1,7 +1,7 @@
  
 import { CommonModule } from "@angular/common";
 import { HttpClientModule } from "@angular/common/http";
-import { Component, OnInit  ,  HostListener, ViewEncapsulation, EventEmitter, Output } from "@angular/core";
+import { Component, OnInit  ,  HostListener, ViewEncapsulation, EventEmitter, Output, TemplateRef } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatMenuModule } from "@angular/material/menu";
@@ -11,12 +11,12 @@ import { AuthService } from "../../services/auth.service";
 import { CartService } from "../../services/cart.service";
 import { PublicService } from "../../services/public.service";
 import { TopService } from "../../services/top.service";
-import { BsModalService } from "ngx-bootstrap/modal";
+import { BsModalRef, BsModalService } from "ngx-bootstrap/modal";
 import { TopbarFilterComponent } from "../../components/filter/topbar-filter/topbar-filter.component";
-// import { AddressComponent } from "../../components/saved-addresses/address/address.component";
+import { CountriesComponent } from "../countries/countries.component";
  
 @Component({
-  selector: 'app-navbar',
+  selector: 'app-navbar', 
   standalone: true,
   imports: [ FormsModule, HttpClientModule ,RouterModule ,TranslateModule ,CommonModule , MatButtonModule, MatMenuModule], 
   templateUrl: './navbar.component.html',
@@ -42,12 +42,35 @@ export class NavbarComponent implements OnInit {
   showNotification:boolean=true;
   lang:any='en';
   count:number=0
+  modalRef!: BsModalRef;
+  public selected_city:any;
   constructor(private auth:AuthService ,private cart:CartService , private top_service:TopService, public service:PublicService,private router:Router ,public modalService: BsModalService) { 
+   
     this.auth.currentUser.subscribe((currentUserSubject:any) => {
       this.user = currentUserSubject ; 
      // console.log("userrrr",this.user)
     })
     
+ 
+    this.service.getCountriesRefresh().subscribe((data:any)=>{
+     if(data) {
+      this.selected_city=data;
+      console.log("selected_city",this.selected_city)
+     }
+     else if(Object.keys(JSON.parse(localStorage.getItem('selected_countries') || '{}')).length!=0){
+     this.selected_city=JSON.parse(localStorage.getItem('selected_countries') || '{}')
+     } 
+     else {
+      this.selected_city = {
+        name:'Riyadh',
+        flag:'https://flagcdn.com/w40/sa.png',
+        lat: 24.7136,
+        lng: 46.6753
+      }
+     }
+      
+    }) 
+
     this.service.getCartNotificationRefresh().subscribe((res:any)=>{
     if(res) {
       this.count=res
@@ -103,7 +126,6 @@ export class NavbarComponent implements OnInit {
     if(this.user && Object.keys(this.user).length!=0){
       this.collectionList();
     }
- 
   }
 
   changeLanguage(lang:any){
@@ -201,12 +223,12 @@ export class NavbarComponent implements OnInit {
     this.top_service.setPublicSearchRefresh(null) 
     this.modalService.show(TopbarFilterComponent, {class:'modal-lg'}); // modal-dialog-centered
   }
-  
-  // openAddress() {
-  //    this.modalService.show(AddressComponent, {class:'modal-lg'}); // modal-dialog-centered
-  // }
-
  
+  addLocation() {
+    this.modalRef =this.modalService.show(CountriesComponent, {class:'modal-lg'}); // modal-dialog-centered
+  }
+ 
+  
   collection_id:any ;
   is_empty_collection:boolean=false;
   collectionList(){

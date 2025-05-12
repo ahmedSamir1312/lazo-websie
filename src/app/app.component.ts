@@ -30,7 +30,7 @@ export class AppComponent implements OnInit {
     //  this.HomeData();
     
   //  this.backToHome();
-
+    
      this.service.getLanguage().subscribe((lang:any)=>{
      
       if(lang) {
