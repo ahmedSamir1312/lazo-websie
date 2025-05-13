@@ -51,18 +51,17 @@
                                     </div>
                                 </div>
                             </div>
-
-                            <div class="form-floating col-12 mb-3">
-                                <input autocomplete="off" type="text" class="form-control" id="recipient_landmark" placeholder="Recipient Landmark" formControlName="recipient_landmark">
-                                <label for="recipient_landmark">Recipient Landmark </label>
-                            </div>
-
-    
+ 
                             <div class="form-floating col-12 mb-3">
                                 <input autocomplete="off" type="text" class="form-control" id="recipient_address" placeholder="Recipient Address" formControlName="recipient_address" [readOnly]="true">
                                 <label for="recipient_address">Recipient Address </label>
                             </div>
 
+                            <div class="form-floating col-12 mb-3">
+                                <input autocomplete="off" type="text" class="form-control" id="recipient_landmark" placeholder="Recipient Landmark" formControlName="recipient_landmark">
+                                <label for="recipient_landmark">Recipient Landmark </label>
+                            </div>
+                            
                             <div class="col-12">
                                 <button class="btn btn-danger w-100" type="button" [disabled]="form.invalid" (click)="saveAddress()">Save Address</button>
                             </div>
@@ -71,7 +70,7 @@
                 </mat-step>
                 <mat-step   label="Fill out your address">  
                    
-                    <map (addressEvent)="getUserLocation($event)"></map>
+                    <map (addressEvent)="getUserLocation($event)" [address_data]="selected_countries"></map>
                 <!-- <form [formGroup]="secondFormGroup">
                     <mat-form-field>
                     <mat-label>Address</mat-label>
