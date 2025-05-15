@@ -180,18 +180,40 @@ export class ItemListsComponent implements OnInit {
   }
   
   selected_radios:any=[]
-  radioValue(parent_index:any , child_index:any ) {
-    this.form.value.lists[parent_index].radios.forEach((element:any ,index:any) => {
-      if (child_index!=index) {
-        this.form.value.lists[parent_index].radios[index]=false;
-        this.f['lists']['controls'][parent_index]['controls']['radios']['controls'][index].value=false 
+  // radioValue(parent_index:any , child_index:any ) {  // radio button behaviour
+  //   this.form.value.lists[parent_index].radios.forEach((element:any ,index:any) => {
+  //     if (child_index!=index) {
+  //       this.form.value.lists[parent_index].radios[index]=false;
+  //       this.f['lists']['controls'][parent_index]['controls']['radios']['controls'][index].value=false 
        
-     }else {
-       this.form.value.lists[parent_index].radios[index]=true;
-      this.f['lists']['controls'][parent_index]['controls']['radios']['controls'][index].value=true 
-     }
-    });  
+  //    }else {
+  //      this.form.value.lists[parent_index].radios[index]=true;
+  //     this.f['lists']['controls'][parent_index]['controls']['radios']['controls'][index].value=true 
+  //    }
+  //   });  
+  //   console.log("this.form.value.lists[parent_index].radiosthis.form.value.lists[parent_index].radios",this.form.value.lists[parent_index].radios)
+  //   this.checkValue()
+  // }
+
+  radioValue(parent_index: number, child_index: number) { // radio button with checkbox behaviour
+    const radiosArray = this.f['lists']['controls'][parent_index]['controls']['radios'] as FormArray;
   
+    const isSelected = radiosArray.at(child_index).value === true;
+  
+    // remove selected element
+    if (isSelected) {
+      radiosArray.at(child_index).patchValue(false);
+      this.form.value.lists[parent_index].radios[child_index] = false;
+    } else {
+      // remove all selected elements
+      radiosArray.controls.forEach((control, index) => {
+        control.patchValue(false);
+        this.form.value.lists[parent_index].radios[index] = false;
+      });
+      // select current element
+      radiosArray.at(child_index).patchValue(true);
+      this.form.value.lists[parent_index].radios[child_index] = true;
+    }
     this.checkValue()
   }
 
@@ -297,17 +319,16 @@ export class ItemListsComponent implements OnInit {
     return finalStr ;
   }
 
-  resetList(parent_index:any) {
-    (this.f['lists']['controls'][parent_index]['controls']['radios']['controls']).forEach((rad:any , indx:any) => {
-    this.form.value.lists[parent_index].radios[indx]=false;
-     this.f['lists']['controls'][parent_index]['controls']['radios']['controls'][indx].patchValue(false)
-    });
-    sessionStorage.removeItem("soft_list_names")
-    sessionStorage.removeItem("soft_list_ids")
-    this.checkValue();
-  } 
-
-  
+  // resetList(parent_index:any) {
+  //   (this.f['lists']['controls'][parent_index]['controls']['radios']['controls']).forEach((rad:any , indx:any) => {
+  //   this.form.value.lists[parent_index].radios[indx]=false;
+  //    this.f['lists']['controls'][parent_index]['controls']['radios']['controls'][indx].patchValue(false)
+  //   });
+  //   sessionStorage.removeItem("soft_list_names")
+  //   sessionStorage.removeItem("soft_list_ids")
+  //   this.checkValue();
+  // } 
+ 
 }
 
  

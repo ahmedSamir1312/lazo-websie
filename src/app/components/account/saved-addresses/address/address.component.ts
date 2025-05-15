@@ -26,40 +26,52 @@ export class AddressComponent implements OnInit {
   CountryISO = CountryISO;
   submitted:boolean=false
   data:any;
-  constructor(private formBuilder:FormBuilder , private service:ProfileService ,public modalService: BsModalService) { }
+  selected_countries:any
+  constructor(private formBuilder:FormBuilder , private service:ProfileService ,public modalService: BsModalService) {
+    this.selected_countries =JSON.parse(localStorage.getItem('selected_countries')|| '{}')
+    if(Object.keys(this.selected_countries).length!=0) {
+      console.log("selected_countries",this.selected_countries)
+    }
+   }
 
   ngOnInit(): void {
       this.form = this.formBuilder.group({
       recipient_name:['',Validators.required],
       intl_phone:['',Validators.required],
       recipient_phone:['',Validators.required],
-      recipient_area:['',Validators.required],
-      recipient_address:['',Validators.required]
+      recipient_landmark:['',Validators.required],
+      recipient_address:['',Validators.required],
+      lat:['',Validators.required],
+      lng:['',Validators.required],
     })
   }
   
   ngAfterViewInit() {
    if(this.data) {
-    timer(1000).subscribe(()=>{
-      this.form.patchValue({
-        recipient_name :this.data?.recipient_name ,
-        intl_phone : this.data?.recipient_phone ,
-        recipient_phone :this.data?.recipient_phone ,
-        recipient_area :this.data?.recipient_area ,
-        recipient_address :this.data?.recipient_address ,
-      })
-
-      
-    })
-   
     
-   }
+      timer(1000).subscribe(()=>{
+        this.form.patchValue({
+          recipient_name :this.data?.recipient_name ,
+          intl_phone : this.data?.recipient_phone ,
+          recipient_phone :this.data?.recipient_phone ,
+          recipient_landmark :this.data?.recipient_landmark ,
+          recipient_address :this.data?.recipient_address ,
+          lat:this.data?.lat ,
+          lng:this.data?.lng ,
+        })
+      })
+    
+    }
+    console.log("FFFFF",this.data)
   }
 
   getUserLocation(event:any ) {
+ 
     if(Object.keys(event).length!=0) {
       this.form.patchValue({
-        recipient_address:event.location
+        recipient_address:event.location,
+        lat:event.lat,
+        lng:event.long
       })
       timer(100).subscribe(()=>{
         this.stepper.previous()
@@ -76,8 +88,7 @@ export class AddressComponent implements OnInit {
       recipient_phone:this.form.value.intl_phone?.internationalNumber
     }) 
   }
-  
-  
+   
   resultData:any
   saveAddress() {
     this.submitted=true
@@ -88,11 +99,12 @@ export class AddressComponent implements OnInit {
     let form = {
       recipient_name:this.form.value.recipient_name,
       recipient_phone:(this.form.value.recipient_phone).replace(/\s+/g, '').replace(/^0/, ''),
-      recipient_area:this.form.value.recipient_area,
-      recipient_address:this.form.value.recipient_address
+      recipient_landmark:this.form.value.recipient_landmark,
+      recipient_address:this.form.value.recipient_address,
+      lat:this.form.value.lat,
+      lng:this.form.value.lng,
     }
     this.service.addAddress(form).subscribe((res:any)=>{
-     // console.log("addAddress",res?.data)
      this.modalService.hide()
      this.locationEvent.emit({type:this.data?'edit':'add',data:res?.data})
     })

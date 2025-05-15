@@ -94,6 +94,7 @@ export class CartComponent implements OnInit {
   }
 
   getCartItems(){
+    let total:any=0 ;
     this.toggle=true;
     this.spinner.show()
     this.cart.cartShow(this.session_id).subscribe((res:any) => { //.pipe(map((res:any)=>res['data']))
@@ -103,9 +104,12 @@ export class CartComponent implements OnInit {
           this.cart_type=res?.data?.shipment_type ;
           sessionStorage.setItem('expected_processing_time',res?.data?.expected_processing_time)
           this.cart_items=res['data']['cart_items']
-          sessionStorage.setItem('cart_count',this.cart_items.length)
-          this.public_service.setCartNotificationRefresh(this.cart_items.length)
-          // console.log("cart_items",this.cart_items)
+          total = this.cart_items.reduce((total:any, item:any) => total + item.items.length, 0)
+          sessionStorage.setItem('cart_count',total)
+          this.public_service.setCartNotificationRefresh(total)
+
+           
+          console.log("cart_items",this.cart_items)
           //   this.cart_items.forEach((cart:any) => {
           //   this.quantity=cart?.quantity
           //   this.subtotal_price += (Number(cart?.cart_item_total_after_discount)* Number(cart?.quantity))  ; 
@@ -119,13 +123,13 @@ export class CartComponent implements OnInit {
           //   this.total_price=this.subtotal_price + this.shipping_fee-this.discount  ;
          // });
       
-        let form :any = {
-          cart_id : res?.data?.id ,
-          promocode: this.code || null ,
-          gift_box_id: null ,
-          gift_card_id : null
-        }
-        this.cartCalculations(form)
+        // let form :any = {
+        //   cart_id : res?.data?.id ,
+        //   promocode: this.code || null ,
+        //   gift_box_id: null ,
+        //   gift_card_id : null
+        // }
+        // this.cartCalculations(form)
       }
       else {
         this.cart_items=[]
@@ -212,7 +216,9 @@ export class CartComponent implements OnInit {
       }
       else {
         this.subtotal_price=0;
+        this.spinner.show()
         this.cart.cartUpdate(form).subscribe((res:any)=>{
+          this.spinner.hide();
           this.cart_items=res?.data['cart_items'];
           if (res?.status) {
             this.cart_items.forEach((cart:any) => {
@@ -233,21 +239,28 @@ export class CartComponent implements OnInit {
             
             });
 
-            let form :any = {
-              cart_id : res?.data?.id ,
-              promocode: this.code || null ,
-              gift_box_id: null ,
-              gift_card_id : null
-            }
-            this.cartCalculations(form)
+            // let form :any = {
+            //   cart_id : res?.data?.id ,
+            //   promocode: this.code || null ,
+            //   gift_box_id: null ,
+            //   gift_card_id : null
+            // }
+            // this.cartCalculations(form)
           }
+        },(err:any)=>{
+          this.spinner.hide();
         }) 
       }
     
   }
-  
+  addWishlistItem(cart_item_id:any , id:any ,type:any) {
+
+  }
+
   deleteItem(cart_item_id:any , id:any ,type:any){
+    this.spinner.show();
     this.cart.cartDelete(cart_item_id).subscribe((res:any)=>{
+      this.spinner.hide();
       this.subtotal_price=0
       this.getCartItems(); 
       if((res?.items_count==0)) {
@@ -264,19 +277,19 @@ export class CartComponent implements OnInit {
       }
      
     },(err:any)=>{
-
+      this.spinner.hide();
     })
   }
 
-  cartCalculations(form:any) {
-    this.cart.cartCalculate(form).subscribe((res:any)=>{
-      this.subtotal_price = res?.data?.total_before
-      this.discount= res?.data?.discount_total
-      this.total_price= res?.data?.total_after
-      this.shipping_fee=res?.data?.shipping_fee
-      this.packaging_fee = res?.data?.packaging_fee
-    })
-  }
+  // cartCalculations(form:any) {
+  //   this.cart.cartCalculate(form).subscribe((res:any)=>{
+  //     this.subtotal_price = res?.data?.total_before
+  //     this.discount= res?.data?.discount_total
+  //     this.total_price= res?.data?.total_after
+  //     this.shipping_fee=res?.data?.shipping_fee
+  //     this.packaging_fee = res?.data?.packaging_fee
+  //   })
+  // }
 
   removeQueryParam(paramKey: string) {
     const currentUrl = this.location.path(); // Get the current URL with query params

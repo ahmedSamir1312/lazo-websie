@@ -2,10 +2,29 @@
     <div class="container">
         <div class="justify-content-start navbar-collapse collapse nav-content order-2" [ngClass]="{'show':navbarOpen}">
             <ul class="nav navbar-nav">
-                <li class="nav-item active">
-                    <a class="nav-link" href="javascript:void(0);" role="button">
-                        <img class="logo" src="assets/icons/location.svg" alt="logo" loading="lazy"> <span class="text-dark mx-1">{{'APP.LOCATION'|translate}} </span>
+                <li class="nav-item active"> 
+                    <a class="nav-link" href="javascript:void(0);" role="button" (click)="addLocation()">
+                        <img class="logo" src="assets/icons/location.svg" alt="logo" loading="lazy"> 
+                        <span class="text-dark mx-1">{{'APP.LOCATION'|translate}}
+                        <img [src]="selected_city?.flag" class="rounded" width="30px" height="20px">
+                        {{selected_city?.name|titlecase }}
+                        </span>
+                        <img src="assets/menu/down_arrow.svg"  alt="down_arrow" loading="lazy">
                     </a> 
+                    <!-- <button mat-button [matMenuTriggerFor]="locationMenu" class="account">
+                        <img src="assets/icons/location.svg" alt="logo" loading="lazy"> 
+                        {{'APP.LOCATION'|translate}} 
+                        <img src="assets/menu/down_arrow.svg"  alt="down_arrow" loading="lazy"> 
+                    </button>  
+                    <mat-menu #locationMenu="matMenu" class="user_account">
+                        <button class="btn btn-danger p-3" mat-menu-item>   
+                            <ul class="list-unstyled mb-0"> 
+                                <li>LOCATION </li>
+                                <li>LOCATION </li>
+                            </ul>
+                        </button>
+                    </mat-menu> -->
+
                     <a class="nav-link" href="javascript:void(0);" role="button"> 
                         <img src="assets/icons/Language_icon.svg"  alt="lang"  loading="lazy"/> <span class="text-dark" loading="lazy"> {{ lang == 'en' ? 'العربية' : 'English' }}</span>
                     </a>
@@ -21,38 +40,35 @@
                 <img src="assets/shared/logo.svg" alt="logo"  height="42px" loading="lazy"> 
             </li>
             <li class="nav-item d-flex">
-             
-                <button class="navbar-toggler my-auto"  (click)="toggleNavbar()" type="button" data-toggle="collapse" data-target=".nav-content" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon" style="filter: brightness(0) saturate(100%) invert(28%) sepia(32%) saturate(7136%) hue-rotate(338deg) brightness(85%) contrast(109%);"></span></button>
+               <button class="navbar-toggler my-auto"  (click)="toggleNavbar()" type="button" data-toggle="collapse" data-target=".nav-content" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon" style="filter: brightness(0) saturate(100%) invert(28%) sepia(32%) saturate(7136%) hue-rotate(338deg) brightness(85%) contrast(109%);"></span></button>
             </li>
- 
         </ul>
 
         <div class="justify-content-end navbar-collapse collapse nav-content order-3 order-md-3" [ngClass]="{'show':navbarOpen}">
             <ul class="icons_menu ml-auto nav navbar-nav align-self-center">
                 <li class="nav-item">
-                    <a class="nav-link" (click)="openSearch()" href="javascript:void(0);" role="button"> <!-- -->  
+                    <a class="nav-link" (click)="openSearch()" href="javascript:void(0);" role="button">  
                         <div class="position-relative ">  
                           <img src="assets/icons/public_search.svg" alt="search" height="20px" width="20px" loading="lazy"> 
                           <p class="text-dark d-inline mb-0 mx-1">Search</p> 
                         </div>
                     </a>
                 </li>
+
                 @if(isEmptyObject(user)) {
                 <li class="nav-item">
                     <a class="nav-link" (click)="notificationMenuToggle(bellsToggle) ;bellsToggle=!bellsToggle ; cartToggle=true" href="javascript:void(0);" role="button">  
                         <div class="position-relative cart"  [ngClass]="{'default':bellsToggle  , 'active':!bellsToggle}">  
                           <img src="assets/menu/notification.svg" alt="notification" height="22px"  width="22px" loading="lazy"> 
-                          <!-- <span class="cart_badge"> 
-                            <span>{{count}}</span>   
-                           </span>   -->
                         </div>
                     </a>
                 </li>
                 }
+
                 @if(showCart){
                     <li class="nav-item">
                         <a class="nav-link" (click)="cartMenuToggle(cartToggle) ;cartToggle=!cartToggle ; bellsToggle=true" href="javascript:void(0);" role="button">  
-                            <div class="position-relative cart"  [ngClass]="{'default':cartToggle  , 'active':!cartToggle}">  <!--class="icons" -->
+                            <div class="position-relative cart"  [ngClass]="{'default':cartToggle  , 'active':!cartToggle}">  
                               <img src="assets/menu/cart.svg" alt="cart" height="22px"  width="22px" loading="lazy"> 
                                @if(!isEmptyObject(user)) {
                                 <p class="text-dark d-inline mb-0 mx-1">Cart</p> 
@@ -69,9 +85,9 @@
                 @if(isEmptyObject(user)) {
                     <li class="nav-item my-auto">  
                         <button mat-button [matMenuTriggerFor]="accountMenu" class="account" (click)="accountTogggle=!accountTogggle  ; bellsToggle=true ; cartToggle=true ; refreshCollection()">
-                         <img src="assets/menu/user.svg"  alt="user" loading="lazy" />
-                         {{'BUTTONS.ACCOUNT'|translate}} 
-                         <img src="assets/menu/down_arrow.svg"  alt="down_arrow" loading="lazy"> 
+                            <img src="assets/menu/user.svg"  alt="user" loading="lazy" />
+                            {{'BUTTONS.ACCOUNT'|translate}} 
+                            <img src="assets/menu/down_arrow.svg"  alt="down_arrow" loading="lazy"> 
                         </button>  
                         <mat-menu #accountMenu="matMenu" class="user_account">
                             <button class="btn btn-danger p-3" mat-menu-item>   
@@ -106,7 +122,7 @@
                                     </li>   
                                     
                                     <li> 
-                                       <a class="text-secondary" href="javascript:void(0);" role="button"> version 1.87</a>
+                                       <a class="text-secondary" href="javascript:void(0);" role="button"> version 1.88</a>
                                     </li>
                                 </ul> 
                             </button>
@@ -124,7 +140,5 @@
         </div>
     </div>
 </nav>
- 
-
  
  

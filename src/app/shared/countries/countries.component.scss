@@ -1,0 +1,19 @@
+::ng-deep {
+    .ng-select.ng-select-single {
+          .ng-select-container {
+            background: transparent;
+            border-color: #E6E9EC;
+            padding: 24px 0px;
+            color:#000;
+        }
+    }   
+    .ng-dropdown-panel {
+       right:0px !important;
+    }
+
+    .ng-arrow-wrapper {
+        .ng-arrow {
+            filter: brightness(0) saturate(100%) invert(12%) sepia(79%) saturate(3425%) hue-rotate(353deg) brightness(98%) contrast(118%) !important;
+        }
+    }
+}

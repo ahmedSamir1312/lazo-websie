@@ -24,27 +24,28 @@
                         }
                           
                         @else {
+                           
                             @for(address of addresses ; track address) {
                             <div class="card p-3 mb-3" style="border:1px solid #cecece"> 
                                     <div class="row">
                                         <div class="col-md-4 d-md-block d-none align-self-center h-100">
                                            <div class="address_img rounded p-2 w-100 h-100">
-                                                 <!--  <img src="assets/shared/map.png" alt="map" loading="lazy" height="100%" width="100%"/> -->
+                                                  <img src="assets/shared/map.png" alt="map" loading="lazy" height="auto" width="100%"/>
                                             </div> 
                                         </div>
                                         <div class="col-md-8 col-12 align-self-center">
                                             <div class="row"> 
                                                 <div class="col-md-6 col-12">
-                                                    <h3 class="mb-1 fw-semibold"> {{address?.recipient_name|titlecase}} </h3>
+                                                    <h3 class="mb-1 fw-semibold"> {{(address?.recipient_name.split(' ')[0]) + ' , Riyadh' |titlecase}} </h3>
                                                 </div>
                                                 <div class="col-md-6 col-12 settings">
                                                     <div class="d-inline edit mx-2" (click)="updateAddress(address)">
-                                                        <img class="mx-1" src="assets/icons/edit.svg" alt="edit" loading="lazy" height="15px">
+                                                        <img class="mx-1" src="assets/icons/edit_address.svg" alt="edit" loading="lazy" height="15px">
                                                         <span>Edit</span>
                                                     </div>
 
                                                     <div class="d-inline" (click)="deleteAddress(address?.id)">
-                                                        <img class="mx-1" src="assets/icons/delete.svg" alt="delete" loading="lazy" height="15px">
+                                                        <img class="mx-1" src="assets/icons/remove_address.svg" alt="delete" loading="lazy" height="15px">
                                                         <span>Delete</span>
                                                     </div>
                                                 </div>
