@@ -1,3 +1,4 @@
+@import '../../../../../assets/variables.scss';
 .order_details {
     .stick_row {
         min-height:100px; 
@@ -11,6 +12,18 @@
         }
     }
 
+     .go-map {
+       height:200px;
+
+       .go-map-btn {
+           position: absolute;
+            left: 0;
+            top: 75px;
+            width: 100%;
+            margin: 0;
+            text-align: center;
+        }
+    }
    .custom_error{
        bottom: 25px;
        position: relative;
@@ -67,63 +80,63 @@
 
         ///////////time picker/////////
    
-        ngx-material-timepicker-toggle {
-            border: 1px solid #f4f5f7;
-            /* height: 40px; */
-            display: block;
-            position: relative;
-            bottom: 4px;
-            z-index: 99;
-            height: 50px;
-            border-radius: 5px;
+        // ngx-material-timepicker-toggle {
+        //     border: 1px solid #f4f5f7;
+        //     /* height: 40px; */
+        //     display: block;
+        //     position: relative;
+        //     bottom: 4px;
+        //     z-index: 99;
+        //     height: 50px;
+        //     border-radius: 5px;
 
-            button {
-                float: right;
-                margin-top: 8px;
-                margin-right: 8px;
-                svg {
-                    filter: brightness(0) saturate(100%) invert(17%) sepia(83%) saturate(4301%) hue-rotate(344deg) brightness(91%) contrast(94%);
-                }
-            }
-        }
+        //     button {
+        //         float: right;
+        //         margin-top: 8px;
+        //         margin-right: 8px;
+        //         svg {
+        //             filter: brightness(0) saturate(100%) invert(17%) sepia(83%) saturate(4301%) hue-rotate(344deg) brightness(91%) contrast(94%);
+        //         }
+        //     }
+        // }
  
-        ///////////datepicker/////////
-        .mdc-text-field--filled:not(.mdc-text-field--disabled) {
-            border: 1px solid #e9eaef !important;
-            border-radius: 5px !important;
-        }
+        // ///////////datepicker/////////
+        // .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+        //     border: 1px solid #e9eaef !important;
+        //     border-radius: 5px !important;
+        // }
 
-        .mat-mdc-form-field {
-            position: relative;
-            top: 25px;
-            display: inline-flex !important; 
-            flex-direction: row !important;
-        }
+        // .mat-mdc-form-field {
+        //     position: relative;
+        //     top: 25px;
+        //     display: inline-flex !important; 
+        //     flex-direction: row !important;
+        // }
        
-        .mdc-floating-label {
-            font-size: 14px !important;
-            color:#a6abc0 !important;
-            font-weight: 500 !important; 
-            left: 10px !important;
+        // .mdc-floating-label {
+        //     font-size: 14px !important;
+        //     color:#a6abc0 !important;
+        //     font-weight: 500 !important; 
+        //     left: 10px !important;
 
-            span {
-                &::after {
-                    display: none !important;
-                }
-            }
-        }    
+        //     span {
+        //         &::after {
+        //             display: none !important;
+        //         }
+        //     }
+        // }    
         
-        .mdc-floating-label--float-above {
-            font-size: 18px !important;
-        }
+        // .mdc-floating-label--float-above {
+        //     font-size: 18px !important;
+        // }
         
-        .mat-mdc-form-field-infix {
-            pointer-events: none !important;
-        }
+        // .mat-mdc-form-field-infix {
+        //     pointer-events: none !important;
+        // }
 
-        .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-text-field__input { 
-            text-indent: 12px !important;
-        }
+        // .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-text-field__input { 
+        //     text-indent: 12px !important;
+        // }
 
         .gift_placeholder {
             .owl-nav {
@@ -142,7 +155,7 @@
         
             &::placeholder {
                 font-size: 14px;
-                color:#a5abbf;
+                color:#8e8e8e;
             }
         }
          position: relative;
@@ -157,7 +170,7 @@
         height: 55px;
         &::placeholder {
             font-size: 14px;
-            color:#a5abbf;
+            color:#8e8e8e;
         }
     }
      
@@ -261,4 +274,52 @@
     opacity: 0;
     transform: translateY(1.5rem);
 }
+}
+
+
+
+  .scroll-container {
+    overflow-x: auto; 
+    white-space: nowrap;  
+    min-width: 100%; 
+    display: flex;  
+    gap: 10px; 
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: $white;
+    &::-webkit-scrollbar {
+      width:5px !important ;
+      height:5px !important;
+    }
+  
+    &::-webkit-scrollbar-track {
+        background: $light;
+    }
+  
+    &::-webkit-scrollbar-thumb {
+        background:$secondary ;
+        border-radius: 30px;
+    }
+  
+    &::-webkit-scrollbar-thumb:hover {
+        background:$secondary ;
+    }
+  
+    .item {
+      flex: 0 0 auto;
+      width: fit-content;
+      min-width: 180px;
+      padding: 10px;
+      background: #fff;
+      text-align: start;
+      margin-bottom: 5px;
+    //   border: 1px solid #D4D4D4;  
+      color:#8E8E8E;
+      border-radius: 5px;
+      cursor: pointer;
+      img {
+        vertical-align: sub; 
+        filter: brightness(0) saturate(100%) invert(13%) sepia(60%) saturate(3470%) hue-rotate(349deg) brightness(109%) contrast(123%);
+      }
+    }
 }

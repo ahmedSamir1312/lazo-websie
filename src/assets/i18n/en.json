@@ -237,7 +237,7 @@
       "NO_ITEM":"No Items Added",
       "NO_ITEM_DESCRIPTION":"When you add Items in cart , they will appear here" ,
 
-      "ALL_PRODUCTS":"All Products",
+      "ALL_PRODUCTS":"Myself",
       "SAVE_ORDER":"Save on your order",
 
       "REQUIRED_GIFT":"You have to choose gift box",
@@ -247,12 +247,12 @@
       "CHOOSE_CARD":"Choose your gift card",
 
       "RECIEVER_NAME":"Receiver Name",
-      "ADD_MESAGE":"Add your message",
+      "ADD_MESAGE":"Add a personal message",
 
       "ASK_ADDRESS":"Ask the recipient for the address",
-      "ASK_DESCRIPTION":"We will collect the address from the recipient. Delivery time may be impacted if recipient is unreachable",
+      "ASK_DESCRIPTION":"We'll collect the recipient's address. Delivery may be delayed if they're unreachable.",
       "SELF_ORDER":"Self Order",
-      "RECIEVER_ORDER":"Receiver Order",
+      "RECIEVER_ORDER":"Someone",
       "SELECT_LOCATION":"Select Location on map",
       "SECRET_IDENTITY":"Keep my identity secret",
       "SECRET_IDENTITY_DETAILS":"By checking this box, we will not share any of your personal details with the recipient even if they call to ask.",

@@ -46,7 +46,6 @@ export class CartComponent implements OnInit {
       this.item_id = segments[1]?.path; 
       // console.clear()
       // console.log(" this.route_id", this.route_id)
-      
     }
   
     if(localStorage.getItem('session_id')){
@@ -150,9 +149,7 @@ export class CartComponent implements OnInit {
           }else {
             this.toastr.error(err?.error?.errors[0],'Error')
           }
-         
         }
-        
      })
   }
 

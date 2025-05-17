@@ -27,7 +27,13 @@ export class CheckoutStepsComponent implements OnInit {
     // this.items.selected=false;
     switch(Object.keys(this.data)[0]) {
       case 'gifts' : {
-         this.items=this.data['gifts'];
+         this.items=this.data['gifts'];  
+         if(this.data.index==0) {  //here
+         console.log("this.data['gifts']",this.items)
+         this.giftBox.emit({gifts:this.items})  
+         this.items.selected=true; 
+         }
+      
          this.type='gifts';
          break;
       };

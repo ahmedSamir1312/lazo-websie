@@ -21,7 +21,7 @@ import { RefactorCheckoutService } from '../../../../services/refactor-checkout.
 export class RefactorCheckoutCartComponent implements OnInit {
   hide:boolean=true ;
   submitted:boolean=false;
- @Output()slide = new EventEmitter<any>();
+  @Output()slide = new EventEmitter<any>();
   @Output()deleteCart = new EventEmitter<any>();
   @Input() data:any;
   public code:any='';
@@ -112,7 +112,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
           gift_box_id:this.gift_box_id ||  null,
           gift_card_id : this.gift_card_id ||  null  
         }
-        this.cartCalculations(form)
+        // this.cartCalculations(form)
       }
      
     })
@@ -218,7 +218,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
           gift_box_id:this.gift_box_id ||  null,
           gift_card_id : this.gift_card_id ||  null  
         }
-        this.cartCalculations(form)
+        // this.cartCalculations(form)
       //   this.cart_items.forEach((cart:any) => {
          
       //   this.subtotal_price += (Number(cart?.cart_item_total_after_discount)* Number(cart?.quantity));
@@ -248,7 +248,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
 
     
   }
-
+ 
   editItem(item :any,cart_item_id:any ,quantity:any ,type:any) {
     this.router.navigate([`/${type}`,item?.id],{queryParams: {quantity:quantity , cart_item_id:cart_item_id}})  
     this.cart.setRefreshSelectedList({list:item.lists ,in_cart:true , cart_item_id:cart_item_id  , quantity:quantity})
@@ -303,22 +303,22 @@ export class RefactorCheckoutCartComponent implements OnInit {
             gift_box_id:this.gift_box_id ||  null,
             gift_card_id : this.gift_card_id ||  null  
           }
-          this.cartCalculations(form)
+          // this.cartCalculations(form)
         }
        })
     }
   }
  
-  cartCalculations(form:any) {
-    this.cart.cartCalculate(form).subscribe((res:any)=>{
-     //console.log("form checkout ",res)
-      this.subtotal_price = res?.data?.total_before
-      this.discount= res?.data?.discount_total
-      this.total_price= res?.data?.total_after
-      this.shipping_fee=res?.data?.shipping_fee
-      this.packaging_fee = res?.data?.packaging_fee
-    })
-  }
+  // cartCalculations(form:any) {
+  //   this.cart.cartCalculate(form).subscribe((res:any)=>{
+  //    //console.log("form checkout ",res)
+  //     this.subtotal_price = res?.data?.total_before
+  //     this.discount= res?.data?.discount_total
+  //     this.total_price= res?.data?.total_after
+  //     this.shipping_fee=res?.data?.shipping_fee
+  //     this.packaging_fee = res?.data?.packaging_fee
+  //   })
+  // }
 
   cartCalculationInstant(form:any) {
     this.cart.cartInstantCalculate(form).subscribe((res:any)=>{
@@ -422,7 +422,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
           gift_box_id:this.gift_box_id ||  null,
           gift_card_id : this.gift_card_id ||  null   
         }
-        this.cartCalculations(form)
+        // this.cartCalculations(form)
       }
       else { 
         //console.log("data",this.data)

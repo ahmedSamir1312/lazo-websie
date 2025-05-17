@@ -33,14 +33,14 @@
                                     <h2 class="fw-bold pt-3 px-1 mb-0"> {{'CART.WRAP_GIFT'|translate}} </h2>
                                 
                                     <owl-carousel-o [options]="giftOptions">
-                                        @for(gift of gifts ;track gift.id) {
+                                        @for(gift of gifts ;track gift.id ; let index=$index) {
                                             <ng-template carouselSlide>  
-                                                <checkout-steps [data]="{gifts:gift}" (giftBox)="getGiftBox($event)"></checkout-steps>  
+                                                <checkout-steps [data]="{gifts:gift , index:index}" (giftBox)="getGiftBox($event)"></checkout-steps>  
                                             </ng-template>
                                         }
                                     </owl-carousel-o>
                                 
-                                    <h2 class="fw-bold pt-3 px-1 mb-0 d-inline-block"> {{'CART.CHOOSE_CARD'|translate}} </h2> <span class="text-secondary"> {{'PLACEHOLDERS.OPTIONAL'|translate}}</span> 
+                                    <!-- <h2 class="fw-bold pt-3 px-1 mb-0 d-inline-block"> {{'CART.CHOOSE_CARD'|translate}} </h2> <span class="text-secondary"> {{'PLACEHOLDERS.OPTIONAL'|translate}}</span> 
                                     
                                     <owl-carousel-o [options]="giftOptions">
                                         @for(card of cards ;track card) {
@@ -48,36 +48,38 @@
                                                 <checkout-steps [data]="{cards:card}" (giftCard)="getGiftCard($event)"></checkout-steps>   
                                             </ng-template>
                                         }
-                                    </owl-carousel-o>  
+                                    </owl-carousel-o>   -->
                                 </div> 
                             }
                             @loading (minimum 700ms){
                                 @for(item  of [].constructor(2) ;track item) { 
-                                    <h2 class="fw-bold pt-3 px-1"> {{(($index==0) ?('CART.WRAP_GIFT') :('CART.CHOOSE_CARD'))|translate}} </h2>
-                                    <owl-carousel-o [options]="giftOptions" class="gift_placeholder">
-                                        @for(card of [].constructor(5) ;track card) { 
-                                            <ng-template carouselSlide> 
-                                                <div class="ph-item">
-                                                    <div class="ph-col-12">
-                                                        <div class="ph-picture"></div>
-                                                        <div class="ph-row">
-                                                            <div class="ph-col-6 big"></div>
-                                                            <div class="ph-col-6 empty"></div>
-                                                        
+                                    <div  class="gift_placeholder">
+                                        <h2 class="fw-bold pt-3 px-1"> {{(($index==0) ?('CART.WRAP_GIFT') :('CART.CHOOSE_CARD'))|translate}} </h2>
+                                        <owl-carousel-o [options]="giftOptions">
+                                            @for(card of [].constructor(5) ;track card) { 
+                                                <ng-template carouselSlide> 
+                                                    <div class="ph-item">
+                                                        <div class="ph-col-12">
+                                                            <div class="ph-picture"></div>
+                                                            <div class="ph-row">
+                                                                <div class="ph-col-6 big"></div>
+                                                                <div class="ph-col-6 empty"></div>
+                                                            
+                                                            </div>
+                                                        </div>
+                                                    
+                                                        <div>
+                                                            <div class="ph-row">
+                                                                <div class="ph-col-12"></div>
+                                                                <div class="ph-col-12"></div>
+                                                            
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                
-                                                    <div>
-                                                        <div class="ph-row">
-                                                            <div class="ph-col-12"></div>
-                                                            <div class="ph-col-12"></div>
-                                                        
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </ng-template>
-                                        }
-                                    </owl-carousel-o>  
+                                                </ng-template>
+                                            }
+                                        </owl-carousel-o> 
+                                    </div> 
                                 }
                             }
                             </mat-step>

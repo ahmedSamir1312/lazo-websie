@@ -4,22 +4,25 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 // import { NgxMaterialTimepickerModule } from 'ngx-material-timepicker';
-import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatNativeDateModule } from '@angular/material/core';
-import { MatInputModule } from '@angular/material/input';
+// import { MatDatepickerModule } from '@angular/material/datepicker';
+// import { MatFormFieldModule } from '@angular/material/form-field';
+// import { MatNativeDateModule } from '@angular/material/core';
+// import { MatInputModule } from '@angular/material/input';
+// import moment from 'moment';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { MapComponent } from '../../../../shared/map/map.component';
 import { RefactorCheckoutService } from '../../../../services/refactor-checkout.service';
 import { TranslateModule } from '@ngx-translate/core';
-import moment from 'moment';
+ 
 import { AuthService } from '../../../../services/auth.service';
+import { TimeDateCalenderComponent } from '../time-date-calender/time-date-calender.component';
+import { ProfileService } from '../../../../services/profile.service';
  
 @Component({
   selector: 'hard-checkout-form',
   standalone: true,
-  imports: [CommonModule,TranslateModule, FormsModule ,ReactiveFormsModule ,CarouselModule ,NgSelectModule ,MatDatepickerModule , MatFormFieldModule ,MatNativeDateModule ,MatInputModule ,MatSlideToggleModule],
+  imports: [CommonModule,TranslateModule, FormsModule ,ReactiveFormsModule ,CarouselModule ,NgSelectModule ,MatSlideToggleModule],
   templateUrl: './hard-checkout-form.component.html',
   styleUrl: './hard-checkout-form.component.scss'
 })
@@ -30,12 +33,12 @@ export class HardCheckoutFormComponent implements OnInit {
   order_types:any=['self_order','receiver_order'];
   show_time_range:boolean=false ; 
   public modalRef?: BsModalRef;
+  addresses:any=[]
   @Output()hard = new EventEmitter<any>();
-  public minDate :any ; 
-  public maxDate:any;
-  user:any
-  constructor(private refactor_service:RefactorCheckoutService , private auth:AuthService  ,private formBuilder:FormBuilder ,public modalService: BsModalService ) {
-    
+  // public minDate :any ; 
+  // public maxDate:any;
+  user:any 
+  constructor(private profile_service:ProfileService,private refactor_service:RefactorCheckoutService , private auth:AuthService  ,private formBuilder:FormBuilder ,public modalService: BsModalService ) {
     this.auth.currentUser.subscribe((currentUserSubject:any) => {
       this.user = currentUserSubject ; 
       //console.log("userrrr",this.user)
@@ -44,9 +47,9 @@ export class HardCheckoutFormComponent implements OnInit {
     this.form = this.formBuilder.group({
       // payment_method:['Credit Card'],
       // promocode:[null], 
-      order_type:[null, Validators.required ],
+      order_type:[null, Validators.required ], //'self_order'
       receiver_name:[null, Validators.required ],
-      receiver_phone:[null,[Validators.required , Validators.pattern("^(5)([0-9]){8,10}$") ]],
+      receiver_phone:[null,[Validators.required , Validators.pattern("^(5)([0-9]){8,10}$")]], 
       card_to:[null], 
       card_from:[null], //name
       card_message :[null, Validators.required], 
@@ -58,14 +61,22 @@ export class HardCheckoutFormComponent implements OnInit {
       is_identity_secret:[0],
     })
     
-    this.refactor_service.getFormValidation().subscribe((res:any)=>{
-    
+    this.refactor_service.getFormValidation().subscribe((res:any)=>{  
       if(res==false) {
         this.submitted=true;
       } 
     })
+ 
+    const home_adresses =JSON.parse(localStorage.getItem('selected_countries')|| '{}')
+    if(Object.keys(home_adresses).length!=0) {
+      console.log("selected_countries",home_adresses)
+       this.form.patchValue({
+         receiver_address:home_adresses?.name || null  ,
+         lat_lng:home_adresses?.lat +','+home_adresses?.lng || null  ,
+       })
+    }
 
-    let hard=JSON.parse(localStorage.getItem('checkout_hard_form')||'{}')
+    const hard=JSON.parse(localStorage.getItem('checkout_hard_form')||'{}')
     if(Object.keys(hard).length!=0) {
       this.form.patchValue({
         order_type:hard?.order_type || null  ,
@@ -81,18 +92,19 @@ export class HardCheckoutFormComponent implements OnInit {
         delivery_date:hard?.delivery_date || null  ,
         is_identity_secret:hard?.is_identity_secret || null  ,
       })
-
+      this.selected_date_time=hard?.delivery_date +' , '+ hard?.delivery_time;
       if(hard?.receiver_address==null && hard?.order_type=="receiver_order") { 
         this.showMap=true;
       }
     //  this.hard.emit({form:hard,status:true})
     }
 
-    let expected_processing_time = sessionStorage.getItem('expected_processing_time') 
-    if(expected_processing_time) {
-      this.minDate = moment().toDate();
-      this.maxDate=this.getDateAfterDays(expected_processing_time)
-    }
+    // const expected_processing_time = sessionStorage.getItem('expected_processing_time') 
+    // if(expected_processing_time) {
+    //   this.minDate = moment().toDate();
+    //   this.maxDate=this.getDateAfterDays(expected_processing_time)
+    // }
+    this.allAddresses();
   }
    
   ngOnInit(): void {
@@ -102,48 +114,48 @@ export class HardCheckoutFormComponent implements OnInit {
     });
   }
 
-  getDateAfterDays(daysString: string): any {
-    // Extract the number of days from the string (assuming format "2 days")
-    const days = parseInt(daysString.split(' ')[0], 10);
+  // getDateAfterDays(daysString: string): any {
+  //   // Extract the number of days from the string (assuming format "2 days")
+  //   const days = parseInt(daysString.split(' ')[0], 10);
 
-    // Get the date after the extracted number of days
-    const futureDate = moment().add(days, 'days');
-    futureDate.format('YYYY-MM-DD'); // Example: "2025-02-20"
+  //   // Get the date after the extracted number of days
+  //   const futureDate = moment().add(days, 'days');
+  //   futureDate.format('YYYY-MM-DD'); // Example: "2025-02-20"
     
-    // Format the date as needed
-    return   moment(futureDate, "YYYY-MM-DD").toDate();
-  }
+  //   // Format the date as needed
+  //   return   moment(futureDate, "YYYY-MM-DD").toDate();
+  // }
 
+  // // dateRangeFilter = (date: Date | null): boolean => {
+  // //   if (!date) return false;  
+  // //   this.maxDate=this.getDateAfterDays('2 days')
+  // //   return date >= this.minDate && date <= this.maxDate;
+  // // };
+
+  // // dateRangeFilter = (d: Date | null): boolean => {
+  // //   if (!d) return false; // Ensure d is not null
+
+  // //   const date = new Date(d);
+  // //   this.maxDate=this.getDateAfterDays('2 days')
+  // //   // Disable dates within the range (10 Feb - 20 Feb 2024)
+  // //   if (date >= this.minDate && date <= this.maxDate) {
+  // //     return false;
+  // //   }
+
+  // //   return true; // Enable dates before and after the range
+  // // };
   // dateRangeFilter = (date: Date | null): boolean => {
-  //   if (!date) return false;  
-  //   this.maxDate=this.getDateAfterDays('2 days')
-  //   return date >= this.minDate && date <= this.maxDate;
-  // };
+  //   if (!date) return false; // التأكد أن التاريخ موجود
 
-  // dateRangeFilter = (d: Date | null): boolean => {
-  //   if (!d) return false; // Ensure d is not null
-
-  //   const date = new Date(d);
-  //   this.maxDate=this.getDateAfterDays('2 days')
-  //   // Disable dates within the range (10 Feb - 20 Feb 2024)
-  //   if (date >= this.minDate && date <= this.maxDate) {
-  //     return false;
-  //   }
-
-  //   return true; // Enable dates before and after the range
-  // };
-  dateRangeFilter = (date: Date | null): boolean => {
-    if (!date) return false; // التأكد أن التاريخ موجود
-
-    const time = date.getTime();
-    // this.maxDate=this.getDateAfterDays('2 days')
+  //   const time = date.getTime();
+  //   // this.maxDate=this.getDateAfterDays('2 days')
   
-    const disabledStartTime = new Date(this.minDate).setHours(0, 0, 0, 0);
-    const disabledEndTime = new Date(this.maxDate).setHours(23, 59, 59, 999);
+  //   const disabledStartTime = new Date(this.minDate).setHours(0, 0, 0, 0);
+  //   const disabledEndTime = new Date(this.maxDate).setHours(23, 59, 59, 999);
 
-    // السماح فقط إذا كان التاريخ بعد `minDate` وليس داخل النطاق المعطل
-    return time >= this.minDate && !(time >= disabledStartTime && time <= disabledEndTime);
-  };
+  //   // السماح فقط إذا كان التاريخ بعد `minDate` وليس داخل النطاق المعطل
+  //   return time >= this.minDate && !(time >= disabledStartTime && time <= disabledEndTime);
+  // };
 
   openMapModel() {
     const initialState :any= {
@@ -151,12 +163,12 @@ export class HardCheckoutFormComponent implements OnInit {
     };
     this.modalRef = this.modalService.show(MapComponent, {initialState,class:'modal-lg modal-dialog-centered'}); //,backdrop:'static' ,keyboard:false
     this.modalRef.content.event.subscribe((address:any) => {
-      
-      this.form.patchValue({
-        receiver_address:address?.location,
-        lat_lng:address?.lat+','+address?.long
-      })
-     
+      if(address!=null){
+        this.form.patchValue({
+          receiver_address:address?.location,
+          lat_lng:address?.lat+','+address?.long
+        })
+      }
     });
   }
  
@@ -176,8 +188,18 @@ export class HardCheckoutFormComponent implements OnInit {
       this.f['receiver_name'].updateValueAndValidity();
 
       this.form.patchValue({
+        receiver_name:this.user?.client?.name || null,
         receiver_phone: this.user?.client?.phone || null
       })
+
+    const home_adresses =JSON.parse(localStorage.getItem('selected_countries')|| '{}')
+    if(Object.keys(home_adresses).length!=0) {
+      console.log("selected_countries",home_adresses)
+       this.form.patchValue({
+         receiver_address:home_adresses?.name || null  ,
+         lat_lng:home_adresses?.lat +','+home_adresses?.lng || null  ,
+       })
+    }
     }
     else {
       this.f['card_message'].setValidators([Validators.required]);
@@ -186,8 +208,9 @@ export class HardCheckoutFormComponent implements OnInit {
       this.f['receiver_name'].setValidators([Validators.required]);
       this.f['receiver_name'].updateValueAndValidity();
 
-      this.form.patchValue({
-        receiver_phone:null
+      this.form.patchValue({ 
+        receiver_name:null,
+        receiver_phone:null 
       })
     }
     
@@ -227,6 +250,44 @@ export class HardCheckoutFormComponent implements OnInit {
  
   changeDeliveryDate(event:any){
    
+  }
+
+  selected_date_time:any =''
+  openCalenderModel(){
+  // const initialState :any= {
+  //     data:{location:this.form.value.receiver_address, latlong:this.form.value.lat_lng}
+  //   };
+
+  //initialState,
+    this.modalRef = this.modalService.show(TimeDateCalenderComponent, { class:'modal-md modal-dialog-centered'}); //,backdrop:'static' ,keyboard:false
+    this.modalRef.content.dateEvent.subscribe((date:any) => {
+      console.log("date",date)
+      if(date && Object.keys(date).length!=0){
+        this.form.patchValue({
+          delivery_time: date?.time,
+          delivery_date: date?.date
+        })
+        this.selected_date_time=date?.date +' , '+ date?.time
+        // this.hard.emit({form:this.form.value,status:this.form.valid})
+      }
+    });
+  } 
+   allAddresses() {
+    this.profile_service.showAddresses().subscribe((res:any)=>{
+      this.addresses=res['data'];
+    })
+  }
+ 
+  addess_id:any=0
+  selectAddress(address:any) {
+    this.addess_id =address?.id
+    console.log("add",address)
+    this.form.patchValue({
+      receiver_name:address?.recipient_name   ,
+      receiver_phone:address?.recipient_phone  ,
+      lat_lng:address?.lat +','+ address?.lng   ,
+      receiver_address:address?.recipient_address || null  ,
+    })
   }
 
   get f():any {return this.form.controls}

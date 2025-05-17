@@ -8,6 +8,8 @@ import { MatInputModule } from '@angular/material/input';
 import { TranslateModule } from '@ngx-translate/core';
 import { RefactorCheckoutService } from '../../../../services/refactor-checkout.service';
 import moment from 'moment';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { TimeDateCalenderComponent } from '../time-date-calender/time-date-calender.component';
 @Component({
   selector: 'soft-checkout-form',
   standalone: true,
@@ -26,7 +28,7 @@ export class SoftCheckoutFormComponent implements OnInit {
   public endTime=moment("03:00 PM", "hh:mm A");
   am_time:boolean=false;
   pm_time:boolean=false
-  constructor(private formBuilder:FormBuilder ,private refactor_service:RefactorCheckoutService) {
+  constructor(private formBuilder:FormBuilder ,private refactor_service:RefactorCheckoutService ,public modalService: BsModalService) {
     this.form = this.formBuilder.group({
       delivery_time:[null, Validators.required],
       delivery_date:[null, Validators.required],
@@ -56,8 +58,8 @@ export class SoftCheckoutFormComponent implements OnInit {
       } 
     })
  
-    this.today = moment().toDate();
-    this.dateRangeFilter(this.today)
+    // this.today = moment().toDate();
+    // this.dateRangeFilter(this.today)
   
  
     // this.currentTimePeriod =  moment() 
@@ -72,45 +74,45 @@ export class SoftCheckoutFormComponent implements OnInit {
     });
   }
  
-  dateRangeFilter = (d: Date | null): boolean => {
-    // this.currentTimePeriod =  moment() 
-    if(this.currentTimePeriod.isBetween(moment("15:00 PM", "hh:mm A"), moment("24:00 AM", "hh:mm A"))){
-      if (!d) return false;
-      this.am_time=true
-      this.pm_time=true
-      return d > this.today; // Only allow future dates
+  // dateRangeFilter = (d: Date | null): boolean => {
+  //   // this.currentTimePeriod =  moment() 
+  //   if(this.currentTimePeriod.isBetween(moment("15:00 PM", "hh:mm A"), moment("24:00 AM", "hh:mm A"))){
+  //     if (!d) return false;
+  //     this.am_time=true
+  //     this.pm_time=true
+  //     return d > this.today; // Only allow future dates
      
-    }else {
-      if (!d) return false; // If no date is selected, return false
-      const today = new Date(); // Get today's date
-      today.setHours(0, 0, 0, 0); // Normalize to 00:00:00 to ignore time comparison
-      return d >= today; 
-    }
-  };
+  //   }else {
+  //     if (!d) return false; // If no date is selected, return false
+  //     const today = new Date(); // Get today's date
+  //     today.setHours(0, 0, 0, 0); // Normalize to 00:00:00 to ignore time comparison
+  //     return d >= today; 
+  //   }
+  // };
 
-  dateChange(event:any){
-    // console.log("event",moment(event.value).format('YYYY-MM-DD') ,moment(this.today).format('YYYY-MM-DD'))
-    if(moment(event.value).format('YYYY-MM-DD')==moment(this.today).format('YYYY-MM-DD')) {
-      // this.currentTimePeriod =  moment() 
-      // console.log("currentTimePeriod",this.currentTimePeriod)
-      if (this.currentTimePeriod.isBetween(moment("09:00 AM", "hh:mm A"), moment("15:00 PM", "hh:mm A"))) {
-        this.am_time=true;
-        // console.log("first Current time is between start and end time.",this.am_time);
+  // dateChange(event:any){
+  //   // console.log("event",moment(event.value).format('YYYY-MM-DD') ,moment(this.today).format('YYYY-MM-DD'))
+  //   if(moment(event.value).format('YYYY-MM-DD')==moment(this.today).format('YYYY-MM-DD')) {
+  //     // this.currentTimePeriod =  moment() 
+  //     // console.log("currentTimePeriod",this.currentTimePeriod)
+  //     if (this.currentTimePeriod.isBetween(moment("09:00 AM", "hh:mm A"), moment("15:00 PM", "hh:mm A"))) {
+  //       this.am_time=true;
+  //       // console.log("first Current time is between start and end time.",this.am_time);
       
-      } else if(this.currentTimePeriod.isBetween(moment("15:00 PM", "hh:mm A"), moment("24:00 AM", "hh:mm A"))){
-        this.pm_time=true;
-        // console.log("second Current time is between start and end time.",this.pm_time);
-      } else {
-        this.am_time=false;
-        this.pm_time=false;
-        // console.log("third Current time is between start and end time." );
-      }
-    } else {
-      this.am_time=false;
-      this.pm_time=false;
-      // console.log("third Current time is between start and end time." );
-    }
-  }
+  //     } else if(this.currentTimePeriod.isBetween(moment("15:00 PM", "hh:mm A"), moment("24:00 AM", "hh:mm A"))){
+  //       this.pm_time=true;
+  //       // console.log("second Current time is between start and end time.",this.pm_time);
+  //     } else {
+  //       this.am_time=false;
+  //       this.pm_time=false;
+  //       // console.log("third Current time is between start and end time." );
+  //     }
+  //   } else {
+  //     this.am_time=false;
+  //     this.pm_time=false;
+  //     // console.log("third Current time is between start and end time." );
+  //   }
+  // }
    
   // isTimeInRange(currentTime: string, startTime: string, endTime: string): boolean {
   //   const current = moment(currentTime, "hh:A");
@@ -119,6 +121,26 @@ export class SoftCheckoutFormComponent implements OnInit {
 
   //   return current.isBetween(start, end, null, '[]');
   // }
+  public modalRef?: BsModalRef;
+  selected_date_time:any =''
+  openCalenderModel(){
+  // const initialState :any= {
+  //     data:{location:this.form.value.receiver_address, latlong:this.form.value.lat_lng}
+  //   };
 
+  //initialState,
+    this.modalRef = this.modalService.show(TimeDateCalenderComponent, { class:'modal-md modal-dialog-centered'}); //,backdrop:'static' ,keyboard:false
+    this.modalRef.content.dateEvent.subscribe((date:any) => {
+      console.log("date",date)
+      if(date && Object.keys(date).length!=0){
+        this.form.patchValue({
+          delivery_time: date?.time,
+          delivery_date: date?.date
+        })
+        this.selected_date_time=date?.date +' , '+ date?.time
+        // this.hard.emit({form:this.form.value,status:this.form.valid})
+      }
+    });
+  }
   get f():any {return this.form.controls}
 }

@@ -152,7 +152,7 @@ input::-webkit-inner-spin-button {
     color:$dark ;
   }
 //////////////////////Owl-Carousel///////////////////////////
-  .banners ,.product_banner , .seller_carousel ,.gift_carousel { 
+  .banners ,.product_banner , .seller_carousel   { //,.gift_carousel
 
     .owl-carousel .owl-stage-outer { 
       z-index: 2;
@@ -288,7 +288,7 @@ input::-webkit-inner-spin-button {
 
   }
  
-  .gift_carousel{ // .seller_carousel ,
+  .gift_carousel ,.gift_placeholder {  
     .owl-nav {
       display:none !important;
     }

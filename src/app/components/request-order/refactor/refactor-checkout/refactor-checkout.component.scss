@@ -1,22 +1,13 @@
 .checkout {
     .stick_row {
         background-color: #fff; 
-     
-       
         border-radius: 5px; 
-        // position: sticky;
-        // top:30%;
-
         .gift_carousel {
             background-color: #fff; 
-            border-radius: 10px;
+            border-radius: 5px;
         }
     }
-
-//    .custom_error{
-//        bottom: 25px;
-//        position: relative;
-//     }
+ 
 
     ::ng-deep { 
         .ng-select {
@@ -121,12 +112,6 @@
         .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-text-field__input { 
             text-indent: 12px !important;
         }
-
-        .gift_placeholder {
-            .owl-nav {
-                display: none !important;
-            }
-        }
     }
    
     .toggle-example {
@@ -151,7 +136,7 @@
 .form-group {
     input.form-control {
         position: relative;
-        height: 55px;
+        // height: 55px;
         &::placeholder {
             font-size: 14px;
             color:#a5abbf;
@@ -160,8 +145,8 @@
      
     img {
         position: relative;
-        bottom: 38px;
-        right: 10px ;
+        // bottom: 38px;
+        // right: 10px ;
         z-index: 99;
     }
 }
@@ -176,7 +161,7 @@
         position: absolute;
         width: 88%;
         height: 1px;
-        background-color: #f4f5f7 ; //#E9EAEF;
+        background-color: #f4f5f7 ; 
         bottom: 78px;
         left: 55px;
       }
@@ -184,7 +169,6 @@
       span.span_radio {
         position: relative;
         bottom: 5px;
-        // font-weight: 500;
         color :#8088A4;
       }
   

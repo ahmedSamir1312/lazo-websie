@@ -1,9 +1,10 @@
- .gift {
+@import '../../../../../assets/variables.scss';
+ .gift,.selected_gift{
     border:1px solid #eee ;
-    border-radius:8px;
+    border-radius:5px;
  
   .name , .price{
-    line-height:30px;
+    line-height:25px;
     text-overflow: ellipsis;
     cursor: pointer;
     word-break:keep-all;
@@ -38,6 +39,10 @@
       animation: flash 1.5s;
   }
 }
+
+.selected_gift {
+  border: 1px solid $danger;
+}
   @-webkit-keyframes flash {
       0% {
           opacity: .5;
@@ -58,17 +63,10 @@
   
 
   ::ng-deep {
-    
-
     .owl-carousel .owl-item img[alt="right"] {
       width: 20px !important;
     }
- 
-    
-    //  .mat-step-body {
-    //   height: auto !important;
-    //   overflow: visible !important;
-    // }
+  
   }
 
  

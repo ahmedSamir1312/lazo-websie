@@ -5,8 +5,8 @@ import { HttpClient, HttpClientJsonpModule, HttpClientModule } from '@angular/co
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { GoogleMap, GoogleMapsModule } from '@angular/google-maps';
-import { Loader } from '@googlemaps/js-api-loader';
 import { timer } from 'rxjs';
+
 @Component({
   selector: 'map',
   standalone: true,
@@ -44,30 +44,33 @@ export class MapComponent implements OnInit{
   }
  
   ngAfterViewInit() {
-    if(this.data?.location) { // from checkout
+    if(this.data) { // from checkout
       this.address=this.data.location;
+      console.log("from checkout",this.data)
       const lat=Number(this.data.latlong.split(',')[0]);
       const lng=Number(this.data.latlong.split(',')[1]);
       this.position={lat:lat,lng:lng}
       this.markerPositions[0]={lat:lat,lng:lng} ;  
-      this.options.center={lat ,lng };
+      this.options.center= this.position;
       this.options.zoom = 4;
     }
 
     if(this.address_data) { // from addresses
+     console.log("from address",this.data)
      this.position= {lat:Number(this.address_data.lat),lng:Number(this.address_data.lng)} ;
       this.markerPositions[0]= this.position;
       this.options.center=this.position ;
       this.options.zoom = 4;
-    
-      timer(1000).subscribe(()=>{
+    }
+
+    timer(1500).subscribe(()=>{
       const geocoder  = new google.maps.Geocoder() ;
       if (!geocoder) {
         return;
       }
       else {
         const geocoder = new google.maps.Geocoder();
-        const latlng = { lat: +this.address_data.lat, lng: +this.address_data.lng };
+        const latlng = { lat: +this.position.lat, lng: +this.position.lng };
         
         geocoder.geocode({ location: latlng }).then((response) => {
           const results = response.results;
@@ -80,8 +83,8 @@ export class MapComponent implements OnInit{
           }
         });
       }
-     })
-    }
+    })
+     
   }
   
   getLocationName(latLng: google.maps.LatLngLiteral): void {
@@ -91,9 +94,9 @@ export class MapComponent implements OnInit{
     }
  
     geocoder.geocode({ location: latLng }).then((response) => {
-      if (response.results[1]) {
-        this.address=response.results[1].formatted_address
-        const addressComponents = response.results[1].address_components;
+      if (response.results[0]) {
+        this.address=response.results[0].formatted_address
+        const addressComponents = response.results[0].address_components;
         const isInRegion = addressComponents.some(component => {
         const typeMatch = component.types.includes("locality") || component.types.includes("administrative_area_level_1");
         const nameMatch =
@@ -112,6 +115,8 @@ export class MapComponent implements OnInit{
         } 
         else {
           this.is_available_address=false;
+          this.event.emit(null)
+        
           this.address=`Sorry! We currently deliver in ${this.governorate} only. Stay tuned for more cities soon!`;
         }
       } 
@@ -201,5 +206,8 @@ export class MapComponent implements OnInit{
     this.addressEvent.emit(form)
     this.event.emit(form) ;
     this.modalRef.content = form;
+    timer(500).subscribe(()=>{
+      this.modalRef.hide()
+    })
   }
 }

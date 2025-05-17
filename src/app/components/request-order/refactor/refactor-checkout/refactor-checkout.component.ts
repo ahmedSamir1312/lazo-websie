@@ -46,7 +46,8 @@ export class RefactorCheckoutComponent implements OnInit {
   
   //  @ViewChild('stepper') stepper!: MatStepper;
   @ViewChild('stepper', { static: false }) stepper!: MatStepper;
-    giftOptions: OwlOptions = {
+  // navText: ['<img src="https://d1ycj7j4cqq4r8.cloudfront.net/20bd4ea61b53e89f4d8c6531d59f19ab.svg" />','<img src="https://d1ycj7j4cqq4r8.cloudfront.net/bbb447994b253bea1bb81b002e3413b2.svg" />'],
+  giftOptions: OwlOptions = {
       rtl:false,
       loop: false,
       rewind: true,
@@ -56,7 +57,7 @@ export class RefactorCheckoutComponent implements OnInit {
       pullDrag: true,
       margin:12,
       navSpeed: 700,
-      navText: ['<img src="https://d1ycj7j4cqq4r8.cloudfront.net/20bd4ea61b53e89f4d8c6531d59f19ab.svg" />','<img src="https://d1ycj7j4cqq4r8.cloudfront.net/bbb447994b253bea1bb81b002e3413b2.svg" />'],
+      navText: ['',''],
       dots: false,
       autoHeight: true,
       autoWidth: true,
@@ -241,13 +242,13 @@ export class RefactorCheckoutComponent implements OnInit {
     getSoftForm(event:any){
       this.soft_cart_output_form=event.form
       this.form_status=event.status
-     // console.log("getSoftForm",event)
+      console.log("getSoftForm",event)
     }
  
     gethardForm(event:any){
       this.hard_cart_output_form=event.form
       this.form_status=event.status
-      //console.log("gethardForm",event)
+      console.log("gethardForm",event)
     }
    
     ngOnInit(): void {
@@ -407,7 +408,7 @@ export class RefactorCheckoutComponent implements OnInit {
    
     slideStepper(event:any,stepper:MatStepper) {
       let send_form :any;
- 
+      console.log("slideStepper" ,event ,this.form_status)
       this.form.patchValue({
         promocode:(event?.code) ? event.code :null, 
       })
@@ -425,25 +426,27 @@ export class RefactorCheckoutComponent implements OnInit {
         }
         
         switch(this.type){
+
           case 'ready_made': {
+
             if(!event?.type) {
               return ;
             }
+
             send_form = {
               promocode:this.form.value.promocode,
               payment_method:this.form.value.payment_method,
               ...this.hard_cart_output_form
             }
-            //console.log("Here",(this.form_status==false && (Object.keys(this.hard_storage).length==0)))
+           
             if((this.form_status==false && (Object.keys(this.hard_storage).length==0))) {
               this.refactor_service.setFormValidation(this.form_status)
             }
             else {
-            //  console.log("type====>ready-made") 
               this.order_service.makeOrder(send_form).subscribe((res:any)=>{
-               
+                console.log("type====>ready-made" , send_form, res) 
                 localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
-                window.location.href = res?.data?.payment_link;
+               // window.location.href = res?.data?.payment_link;
               },(err:any)=>{
                 this.toastr.error(err?.error?.errors[0],'Error')
               })
@@ -457,7 +460,7 @@ export class RefactorCheckoutComponent implements OnInit {
               stepper.next();
             }
             else if(this.counter>1&& stepper.selectedIndex==1){
-             // console.log("type====>unready-made",this.form_status)
+             
               send_form = {
                 promocode:this.form.value.promocode,
                 payment_method:this.form.value.payment_method,
@@ -470,7 +473,7 @@ export class RefactorCheckoutComponent implements OnInit {
               }
               else {
                 this.order_service.makeOrder(send_form).subscribe((res:any)=>{
-                 
+                  console.log("type====>unready-made",send_form,res)
                   localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
                   window.location.href = res?.data?.payment_link;
                 },(err:any)=>{
