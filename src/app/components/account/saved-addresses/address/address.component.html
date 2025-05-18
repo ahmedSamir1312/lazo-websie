@@ -68,9 +68,8 @@
                         </form>
                     </div>
                 </mat-step>
-                <mat-step   label="Fill out your address">  
-                   
-                    <map (addressEvent)="getUserLocation($event)" [address_data]="selected_countries"></map>
+                <mat-step label="Fill out your address">  
+                   <map (addressEvent)="getUserLocation($event)" [address_data]="selected_countries"></map>
                 <!-- <form [formGroup]="secondFormGroup">
                     <mat-form-field>
                     <mat-label>Address</mat-label>

@@ -62,8 +62,8 @@ export class CountriesComponent implements OnInit {
     })?.flag
 
  
-    this.public_service.setCountriesRefresh({name:city?.name ,lat:city?.lat , lng:city?.lng, flag:countries_flag})
-    localStorage.setItem('selected_countries',JSON.stringify({name:city?.name ,lat:city?.lat , lng:city?.lng,flag:countries_flag}))
+    this.public_service.setCountriesRefresh({name:city?.name ,lat:city?.lat , lng:city?.lng, flag:countries_flag, city_id:city?.id})
+    localStorage.setItem('selected_countries',JSON.stringify({name:city?.name ,lat:city?.lat , lng:city?.lng,flag:countries_flag , city_id:city?.id}))
   }
 
   countryList() {

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, ElementRef, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { CarouselModule } from 'ngx-owl-carousel-o';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -18,6 +18,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { AuthService } from '../../../../services/auth.service';
 import { TimeDateCalenderComponent } from '../time-date-calender/time-date-calender.component';
 import { ProfileService } from '../../../../services/profile.service';
+import { ToastrService } from 'ngx-toastr';
  
 @Component({
   selector: 'hard-checkout-form',
@@ -38,7 +39,7 @@ export class HardCheckoutFormComponent implements OnInit {
   // public minDate :any ; 
   // public maxDate:any;
   user:any 
-  constructor(private profile_service:ProfileService,private refactor_service:RefactorCheckoutService , private auth:AuthService  ,private formBuilder:FormBuilder ,public modalService: BsModalService ) {
+  constructor(private profile_service:ProfileService,private refactor_service:RefactorCheckoutService , private auth:AuthService ,private toastr:ToastrService ,private formBuilder:FormBuilder ,public modalService: BsModalService ) {
     this.auth.currentUser.subscribe((currentUserSubject:any) => {
       this.user = currentUserSubject ; 
       //console.log("userrrr",this.user)
@@ -187,19 +188,19 @@ export class HardCheckoutFormComponent implements OnInit {
       this.f['receiver_name'].setValidators([]);
       this.f['receiver_name'].updateValueAndValidity();
 
-      this.form.patchValue({
-        receiver_name:this.user?.client?.name || null,
-        receiver_phone: this.user?.client?.phone || null
-      })
+      // this.form.patchValue({
+      //   receiver_name:this.user?.client?.name || null,
+      //   receiver_phone: this.user?.client?.phone || null
+      // })
 
-    const home_adresses =JSON.parse(localStorage.getItem('selected_countries')|| '{}')
-    if(Object.keys(home_adresses).length!=0) {
-      console.log("selected_countries",home_adresses)
-       this.form.patchValue({
-         receiver_address:home_adresses?.name || null  ,
-         lat_lng:home_adresses?.lat +','+home_adresses?.lng || null  ,
-       })
-    }
+    // const home_adresses =JSON.parse(localStorage.getItem('selected_countries')|| '{}')
+    // if(Object.keys(home_adresses).length!=0) {
+    //   console.log("selected_countries",home_adresses)
+    //    this.form.patchValue({
+    //      receiver_address:home_adresses?.name || null  ,
+    //      lat_lng:home_adresses?.lat +','+home_adresses?.lng || null  ,
+    //    })
+    // }
     }
     else {
       this.f['card_message'].setValidators([Validators.required]);
@@ -208,10 +209,10 @@ export class HardCheckoutFormComponent implements OnInit {
       this.f['receiver_name'].setValidators([Validators.required]);
       this.f['receiver_name'].updateValueAndValidity();
 
-      this.form.patchValue({ 
-        receiver_name:null,
-        receiver_phone:null 
-      })
+      // this.form.patchValue({ 
+      //   receiver_name:null,
+      //   receiver_phone:null 
+      // })
     }
     
   }
@@ -291,6 +292,50 @@ export class HardCheckoutFormComponent implements OnInit {
   }
 
   get f():any {return this.form.controls}
+  @ViewChild('checkbox',{static:false}) checkbox!:ElementRef;
+  saveAddress(event:any) {
+    console.log("event",event.target.checked)
+    if(event.target.checked) {
+      console.log(this.form.value) 
+    }
+ 
+    const form:any = {
+      recipient_name:this.form.value.receiver_name,
+      recipient_phone:(this.form.value.receiver_phone)?.replace(/\s+/g, '').replace(/^0/, ''),
+      recipient_landmark:this.form.value.receiver_address_details,
+      recipient_address:this.form.value.receiver_address,
+      lat:this.form.value.lat_lng?.split(',')[0],
+      lng:this.form.value.lat_lng?.split(',')[1],
+      city_id:null
+    }
+    if(Object.keys(JSON.parse(localStorage.getItem('selected_countries') || '{}')).length!=0){ 
+      const selected_address =JSON.parse(localStorage.getItem('selected_countries')|| '{}');
+      form.city_id=selected_address?.city_id
+    }
+    const errors:any = []
+    Object.entries(form).forEach((obj:any)=>{
+      if(!obj[1]){
+        errors.push(obj[0])
+      }
+    })
   
+    if(errors.length!=0) {
+       
+      this.checkbox.nativeElement.checked=false
+      this.toastr.error(`To save address you have to enter ${errors}` ,'error')
+    }
+    else{
+      
+
+      this.profile_service.addAddress(form).subscribe((res:any)=>{
+        console.log("RES",res)
+        this.toastr.success(res?.message ,'success')
+      })
+    }
+ 
+ 
+    
+
+  }
 }
 

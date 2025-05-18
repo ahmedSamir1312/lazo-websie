@@ -144,5 +144,9 @@ export class CartService {
   emptyCollection(collection_id:number) {
     return this.http.get(`${environment.endpoint}/client/wishlist/collection/reset?collection_id=${collection_id}`)
   }
+
+  resetCart() {
+    return this.http.post(`${environment.endpoint}/cart/delete`,null)
+  }
   
 }

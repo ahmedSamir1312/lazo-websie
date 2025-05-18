@@ -22,9 +22,12 @@
           </div>
       </div>
 
-      <div class="col-12 form-group my-3">
+      <div class="col-6 form-group my-3">
          <button class="w-100 btn btn-danger" [disabled]="!is_available_address" (click)="sendAddress()" > Confirm Location </button>
       </div>
+      <div class="col-6 form-group my-3">
+        <button class="w-100 btn btn-outline-danger" (click)="modalRef.hide()" > Cancel </button>
+     </div>
     </div>
   </div>  
 </section>

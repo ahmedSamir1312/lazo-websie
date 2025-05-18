@@ -5,8 +5,8 @@
                 <li class="nav-item active"> 
                     <a class="nav-link" href="javascript:void(0);" role="button" (click)="addLocation()">
                         <img class="logo" src="assets/icons/location.svg" alt="logo" loading="lazy"> 
-                        <span class="text-dark mx-1">{{'APP.LOCATION'|translate}}
-                        <img [src]="selected_city?.flag" class="rounded" width="30px" height="20px">
+                        <span class="text-dark mx-1">{{'APP.LOCATION'|translate}} 
+                        <img [src]="selected_city?.flag" class="rounded" width="30px" height="20px"> <!--onerror='this.src="https://flagcdn.com/w40/sa.png"'-->
                         {{selected_city?.name|titlecase }}
                         </span>
                         <img src="assets/menu/down_arrow.svg"  alt="down_arrow" loading="lazy">

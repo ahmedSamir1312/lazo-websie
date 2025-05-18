@@ -60,14 +60,14 @@ export class NavbarComponent implements OnInit {
      else if(Object.keys(JSON.parse(localStorage.getItem('selected_countries') || '{}')).length!=0){
      this.selected_city=JSON.parse(localStorage.getItem('selected_countries') || '{}')
      } 
-     else {
-      this.selected_city = {
-        name:'Riyadh',
-        flag:'https://flagcdn.com/w40/sa.png',
-        lat: 24.7136,
-        lng: 46.6753
-      }
-     }
+    //  else {
+    //   this.selected_city = {
+    //     name:'Riyadh',
+    //     flag:'https://flagcdn.com/w40/sa.png',
+    //     lat: 24.7136,
+    //     lng: 46.6753
+    //   }
+    //  }
       
     }) 
 
@@ -125,6 +125,10 @@ export class NavbarComponent implements OnInit {
   ngOnInit() {
     if(this.user && Object.keys(this.user).length!=0){
       this.collectionList();
+    }
+
+    if(Object.keys(JSON.parse(localStorage.getItem('selected_countries') || '{}')).length==0){
+      this.addLocation()
     }
   }
 

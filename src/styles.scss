@@ -101,7 +101,7 @@ input::-webkit-inner-spin-button {
       padding: 12px ;
     
       &::placeholder {
-        color :$secondary;
+        color :#999;
       }
 
       &:focus {

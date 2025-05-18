@@ -4,8 +4,8 @@ import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 import { MatStepperModule ,MatStepper} from '@angular/material/stepper';
 import { timer } from 'rxjs';
 import { MapComponent } from '../../../../shared/map/map.component';
- import { CountryISO ,NgxIntlTelInputComponent,NgxIntlTelInputModule } from 'ngx-intl-tel-input'
-import { ProfileComponent } from '../../profile/profile/profile.component';
+import { CountryISO ,NgxIntlTelInputComponent,NgxIntlTelInputModule } from 'ngx-intl-tel-input'
+// import { ProfileComponent } from '../../profile/profile/profile.component';
 import { ProfileService } from '../../../../services/profile.service';
 import { BsModalService } from 'ngx-bootstrap/modal';
 

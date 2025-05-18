@@ -36,6 +36,7 @@ export class MapComponent implements OnInit{
     disableDefaultUI: false, 
   };
  
+  map_target:any;
   constructor(private http:HttpClient , public modalRef: BsModalRef) {
     this.loadGoogleMapsAPI();
   }
@@ -53,6 +54,7 @@ export class MapComponent implements OnInit{
       this.markerPositions[0]={lat:lat,lng:lng} ;  
       this.options.center= this.position;
       this.options.zoom = 4;
+      this.map_target='checkout'
     }
 
     if(this.address_data) { // from addresses
@@ -61,6 +63,7 @@ export class MapComponent implements OnInit{
       this.markerPositions[0]= this.position;
       this.options.center=this.position ;
       this.options.zoom = 4;
+      this.map_target='addresses'  
     }
 
     timer(1500).subscribe(()=>{
@@ -206,8 +209,12 @@ export class MapComponent implements OnInit{
     this.addressEvent.emit(form)
     this.event.emit(form) ;
     this.modalRef.content = form;
-    timer(500).subscribe(()=>{
-      this.modalRef.hide()
-    })
+    if(this.map_target=='checkout') {
+      timer(500).subscribe(()=>{
+        this.modalRef.hide()
+      })
+    }
+    
+     
   }
 }
