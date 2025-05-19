@@ -1113,9 +1113,13 @@ input::-webkit-inner-spin-button {
   border-bottom: 1px solid #e9eaef !important;
 }
  
+.mat-horizontal-content-container {
+  padding: 0px !important;
+}
+
 .modal-body {
   .mat-horizontal-content-container {
     overflow-y: auto !important;
-    
   }
 }
+ 

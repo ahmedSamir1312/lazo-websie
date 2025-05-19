@@ -61,7 +61,7 @@
                             </div>
 
                             <div class="row justify-content-between"> 
-                                <div class="col-md-8 col-9 align-self-center">
+                                <div class="col-lg-8 col-md-6 col-7 align-self-center">
                                     <div class="qty-container">
                                         <a class="qty-btn-minus mr-1" role="button" (click)="updateItem(item?.id,item?.quantity,false,'product',item?.product?.amount)"> <!-- [disabled]="item?.quantity==1" -->
                                          <img src="assets/icons/minus.svg" alt="minus" loading="lazy">
@@ -73,8 +73,11 @@
                                     </div>
                                 </div>
 
-                                <div class="col-md-4 col-3 align-self-center text-end edit">
-                                    <a class="" role="button" (click)="deleteCartItem(item?.id)"> 
+                                <div class="col-lg-4 col-md-6 col-5 align-self-center text-end edit">
+                                    <a role="button" (click)=" $event.stopPropagation() ; addWishlistItem('product',item?.product?.id ,item?.product?.in_wishlist , item?.product?.wishlist_collection_id, provider?.id)">
+                                        <img class="delete mx-3"  src="assets/icons/{{(item?.product?.in_wishlist)?('wishlist'):('selected_wishlist')}}.svg"  alt="wishlist" loading="lazy" > 
+                                    </a>
+                                    <a role="button" (click)="deleteCartItem(item?.id)"> 
                                         <img class="delete" src="assets/icons/delete_cart.svg"  alt="delete" loading="lazy" >   
                                     </a>
                                 </div>
@@ -125,7 +128,7 @@
                             </div>
 
                             <div class="row justify-content-between"> 
-                                <div class="col-md-8 col-9 align-self-center">
+                                <div class="col-lg-8 col-md-6 col-7 align-self-center">
                                     <div class="qty-container">
                                         <a class="qty-btn-minus mr-1" role="button" (click)="updateItem(item?.id,item?.quantity,false,'service','')"> <!--[disabled]="item?.quantity==1"-->
                                             <img src="assets/icons/minus.svg" alt="minus" loading="lazy"> 
@@ -137,8 +140,11 @@
                                     </div>
                                 </div>
 
-                                <div class="col-md-4 col-3 align-self-center text-end edit">
-                                   <a class="" role="button" (click)="deleteCartItem(item?.id)"> 
+                                <div class="col-lg-4 col-md-6 col-5 align-self-center text-end edit">
+                                    <a role="button" (click)=" $event.stopPropagation() ; addWishlistItem('service',item?.service?.id ,item?.service?.in_wishlist , item?.service?.wishlist_collection_id, provider?.id)">
+                                        <img class="delete mx-3"  src="assets/icons/{{(item?.service?.in_wishlist)?('wishlist'):('selected_wishlist')}}.svg"  alt="wishlist" loading="lazy" > 
+                                    </a>
+                                    <a role="button" (click)="deleteCartItem(item?.id)"> 
                                         <img class="delete"  src="assets/icons/delete_cart.svg"  alt="delete" loading="lazy" >  
                                     </a>
                                 </div>
@@ -163,7 +169,7 @@
                                         <div class="col-12 align-self-center">
                                             <div class="row"> 
                                                 <div class="col-xl-12 col-12 align-self-center"> 
-                                                    <h2 class="text-danger fs-6 mb-0"> {{gift_item?.price}} {{'APP.SHORT_SAR'|translate}} </h2>
+                                                    <h2 class="text-danger fs-6 mb-0"> {{gift_item?.price==0 ? 'Free' :gift_item?.price +' '+('APP.SHORT_SAR'|translate) }}   </h2>
                                                 </div>
                                                 <!-- <div class="col-xl-6 col-4 align-self-center text-end">  
                                                     <a class=" " role="button" (click)="deleteItem('gift')"> 

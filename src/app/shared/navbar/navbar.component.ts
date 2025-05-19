@@ -231,7 +231,6 @@ export class NavbarComponent implements OnInit {
   addLocation() {
     this.modalRef =this.modalService.show(CountriesComponent, {class:'modal-lg'}); // modal-dialog-centered
   }
- 
   
   collection_id:any ;
   is_empty_collection:boolean=false;

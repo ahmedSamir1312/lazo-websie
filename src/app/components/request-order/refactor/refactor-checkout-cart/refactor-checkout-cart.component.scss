@@ -89,7 +89,7 @@
     .qty-container .input-qty{
         text-align: center;
         border: none;
-        max-width:55px;
+        max-width:85px;
         margin: 0 5px; 
         background-color: transparent;
         font-weight: 600;
@@ -100,11 +100,15 @@
         }
 
         @media (max-width:1024px) {  
-            max-width:42px;
+            max-width:65px;
         }
 
         @media (max-width:768px) {  
-            max-width:60px;
+            max-width: 46px;
+            margin: 0px; 
+        }
+        @media (max-width:500px) {  
+            max-width:55px;  
             margin: 0px; 
         }
     }

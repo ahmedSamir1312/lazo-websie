@@ -70,7 +70,7 @@ export class HardCheckoutFormComponent implements OnInit {
  
     const home_adresses =JSON.parse(localStorage.getItem('selected_countries')|| '{}')
     if(Object.keys(home_adresses).length!=0) {
-      console.log("selected_countries",home_adresses)
+      //console.log("selected_countries",home_adresses)
        this.form.patchValue({
          receiver_address:home_adresses?.name || null  ,
          lat_lng:home_adresses?.lat +','+home_adresses?.lng || null  ,
@@ -262,7 +262,7 @@ export class HardCheckoutFormComponent implements OnInit {
   //initialState,
     this.modalRef = this.modalService.show(TimeDateCalenderComponent, { class:'modal-md modal-dialog-centered'}); //,backdrop:'static' ,keyboard:false
     this.modalRef.content.dateEvent.subscribe((date:any) => {
-      console.log("date",date)
+      //console.log("date",date)
       if(date && Object.keys(date).length!=0){
         this.form.patchValue({
           delivery_time: date?.time,
@@ -282,7 +282,7 @@ export class HardCheckoutFormComponent implements OnInit {
   addess_id:any=0
   selectAddress(address:any) {
     this.addess_id =address?.id
-    console.log("add",address)
+   // console.log("add",address)
     this.form.patchValue({
       receiver_name:address?.recipient_name   ,
       receiver_phone:address?.recipient_phone  ,
@@ -294,9 +294,9 @@ export class HardCheckoutFormComponent implements OnInit {
   get f():any {return this.form.controls}
   @ViewChild('checkbox',{static:false}) checkbox!:ElementRef;
   saveAddress(event:any) {
-    console.log("event",event.target.checked)
+    //.log("event",event.target.checked)
     if(event.target.checked) {
-      console.log(this.form.value) 
+     // console.log(this.form.value) 
     }
  
     const form:any = {
@@ -328,7 +328,7 @@ export class HardCheckoutFormComponent implements OnInit {
       
 
       this.profile_service.addAddress(form).subscribe((res:any)=>{
-        console.log("RES",res)
+       // console.log("RES",res)
         this.toastr.success(res?.message ,'success')
       })
     }

@@ -1,15 +1,19 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
- 
 import { ActivatedRoute, Router, RouterModule  } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
- 
 import { ToastrService } from 'ngx-toastr';
 import { CartService } from '../../../services/cart.service';
 import { OrdersService } from '../../../services/orders.service';
 import { Location } from '@angular/common';
 import { PublicService } from '../../../services/public.service';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { UnauthWishlistComponent } from '../../../shared/unauth-wishlist/unauth-wishlist.component';
+import { NewWishlistFolderComponent } from '../../account/wishlist-collections/new-wishlist-folder/new-wishlist-folder.component';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import {DetailsService} from '../../../services/details.service'
+import { timer } from 'rxjs';
 @Component({
   selector: 'cart',
   standalone: true,
@@ -36,7 +40,10 @@ export class CartComponent implements OnInit {
   public item_id:any;
   public packaging_fee:any ;
   toggle:boolean=false;
-  constructor(private cart:CartService ,private location: Location, private router:Router ,private route :ActivatedRoute , private spinner:NgxSpinnerService, private translate:TranslateService ,private public_service:PublicService,private service:OrdersService , private toastr:ToastrService){
+  modalRef!:BsModalRef ;
+ 
+  constructor(private cart:CartService ,private product_service:DetailsService
+     ,private snackBar:MatSnackBar, private modalService:BsModalService,private location: Location, private router:Router ,private route :ActivatedRoute , private spinner:NgxSpinnerService, private translate:TranslateService ,private public_service:PublicService,private service:OrdersService , private toastr:ToastrService ){
     // sessionStorage.removeItem('cart_count')
     const urlTree = this.router.parseUrl(this.router.url);
     const segmentGroup = urlTree.root.children['primary'];  
@@ -74,7 +81,7 @@ export class CartComponent implements OnInit {
       this.service.setRefreshDiscount({page:'checkout',cart_items:this.cart_items ,subtotal_price:this.subtotal_price ,total_price:this.total_price , shipping_fee:this.shipping_fee , discount:this.discount})
     }
   }
-
+  cart_item:any;
   goCheckout(){
     this.hide==true
     this.cartMenuToggle(false) ; 
@@ -83,6 +90,7 @@ export class CartComponent implements OnInit {
       // if(this.cart_type=="ready_made") {
         // this.router.navigate(['/checkout'], {queryParams: { 'type': "packaged"}});
       this.router.navigate([`/${this.cart_type}`]);
+     this.cart.setRefreshGift({is_deleted:true,gift:{},card:{},cart_item_id:this.cart_item})
       // }
       // else { //collective cart so user should select gift 
        // this.router.navigate(['/checkout']);
@@ -101,6 +109,7 @@ export class CartComponent implements OnInit {
       this.toggle=false;
       if(res?.data.length!=0){
           this.cart_type=res?.data?.shipment_type ;
+          this.cart_item=res?.data?.id
           sessionStorage.setItem('expected_processing_time',res?.data?.expected_processing_time)
           this.cart_items=res['data']['cart_items']
           total = this.cart_items.reduce((total:any, item:any) => total + item.items.length, 0)
@@ -108,7 +117,7 @@ export class CartComponent implements OnInit {
           this.public_service.setCartNotificationRefresh(total)
 
            
-          console.log("cart_items",this.cart_items)
+          //console.log("cart_items",this.cart_items)
           //   this.cart_items.forEach((cart:any) => {
           //   this.quantity=cart?.quantity
           //   this.subtotal_price += (Number(cart?.cart_item_total_after_discount)* Number(cart?.quantity))  ; 
@@ -122,13 +131,13 @@ export class CartComponent implements OnInit {
           //   this.total_price=this.subtotal_price + this.shipping_fee-this.discount  ;
          // });
       
-        // let form :any = {
-        //   cart_id : res?.data?.id ,
-        //   promocode: this.code || null ,
-        //   gift_box_id: null ,
-        //   gift_card_id : null
-        // }
-        // this.cartCalculations(form)
+        let form :any = {
+          cart_id : res?.data?.id ,
+          promocode: this.code || null ,
+          gift_box_id: null ,
+          gift_card_id : null
+        }
+       this.cartCalculations(form)
       }
       else {
         this.cart_items=[]
@@ -235,14 +244,14 @@ export class CartComponent implements OnInit {
              this.cart.setRefreshSelectedList({list:lists ,in_cart:true, id:id , cart_item_id:cart_item_id, quantity:this.quantity}) // to change details button from add to cart to save change in case of change cart item quantity
             
             });
-
-            // let form :any = {
-            //   cart_id : res?.data?.id ,
-            //   promocode: this.code || null ,
-            //   gift_box_id: null ,
-            //   gift_card_id : null
-            // }
-            // this.cartCalculations(form)
+           
+            let form :any = {
+              cart_id : res?.data?.id ,
+              promocode: this.code || null ,
+              gift_box_id: null ,
+              gift_card_id : null
+            }
+            this.cartCalculations(form)
           }
         },(err:any)=>{
           this.spinner.hide();
@@ -250,8 +259,63 @@ export class CartComponent implements OnInit {
       }
     
   }
-  addWishlistItem(cart_item_id:any , id:any ,type:any) {
-
+  addWishlistItem( type:any , id:any , in_wishlist:any , collection_id:any , provider_id:any) {
+    if(localStorage.getItem('token')) {
+      this.cart.addToWishList(type,id,(in_wishlist== false ) ? (null) :(collection_id)).subscribe((res:any)=>{
+        if(res?.status) {
+         //console.log("addToWishList",res)
+          if(!res?.data?.in_wishlist) {
+            this.snackBar.open('Added to Default!', 'Close', {
+              duration:1000,
+              horizontalPosition:'start',
+              verticalPosition: 'bottom',
+            })
+          }else {
+            this.snackBar.open('Remove Wishlist Item!', 'Close', {
+              duration:1000,
+              horizontalPosition:'start',
+              verticalPosition: 'bottom',
+            })
+          }
+          switch (type) {
+            case 'product' : { 
+              this.cart_items.forEach((providers:any,index:any) => {
+                if(provider_id == providers?.id) {
+                  this.cart_items[index].items.forEach((item:any)=>{
+                    if(item.product) { 
+                      item.product.in_wishlist=res?.data?.in_wishlist;
+                      item.product.wishlist_collection_id =res?.data?.collection_id;
+                    }
+                  })
+                }
+              }) 
+              break; 
+            }
+            case 'service' : {
+              this.cart_items.forEach((providers:any,index:any) => {
+                if(provider_id == providers?.id) {
+                  this.cart_items[index].items.forEach((item:any)=>{
+                    if(item.service) { 
+                      item.service.in_wishlist=res?.data?.in_wishlist;
+                      item.service.wishlist_collection_id =res?.data?.collection_id;
+                    }
+                  })
+                }
+              }) 
+              break; 
+            }
+          }
+        }
+        else {
+          this.toastr.error(res?.errors[0],'Error');
+        }
+      },(err:any)=>{
+        this.toastr.error(err?.error?.errors[0],'Error'); 
+      })
+    }
+    else {
+      this.modalRef = this.modalService.show(UnauthWishlistComponent, {class:'modal-md modal-dialog-centered'});
+    }
   }
 
   deleteItem(cart_item_id:any , id:any ,type:any){
@@ -278,15 +342,15 @@ export class CartComponent implements OnInit {
     })
   }
 
-  // cartCalculations(form:any) {
-  //   this.cart.cartCalculate(form).subscribe((res:any)=>{
-  //     this.subtotal_price = res?.data?.total_before
-  //     this.discount= res?.data?.discount_total
-  //     this.total_price= res?.data?.total_after
-  //     this.shipping_fee=res?.data?.shipping_fee
-  //     this.packaging_fee = res?.data?.packaging_fee
-  //   })
-  // }
+  cartCalculations(form:any) {
+    this.cart.cartCalculate(form).subscribe((res:any)=>{
+      this.subtotal_price = res?.data?.total_before
+      this.discount= res?.data?.discount_total
+      this.total_price= res?.data?.total_after
+      this.shipping_fee=res?.data?.shipping_fee
+      this.packaging_fee = res?.data?.packaging_fee
+    })
+  }
 
   removeQueryParam(paramKey: string) {
     const currentUrl = this.location.path(); // Get the current URL with query params

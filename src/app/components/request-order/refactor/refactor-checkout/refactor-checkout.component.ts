@@ -242,13 +242,13 @@ export class RefactorCheckoutComponent implements OnInit {
     getSoftForm(event:any){
       this.soft_cart_output_form=event.form
       this.form_status=event.status
-      console.log("getSoftForm",event)
+      //console.log("getSoftForm",event)
     }
  
     gethardForm(event:any){
       this.hard_cart_output_form=event.form
       this.form_status=event.status
-      console.log("gethardForm",event)
+      //console.log("gethardForm",event)
     }
    
     ngOnInit(): void {
@@ -408,7 +408,7 @@ export class RefactorCheckoutComponent implements OnInit {
    
     slideStepper(event:any,stepper:MatStepper) {
       let send_form :any;
-      console.log("slideStepper" ,event ,this.form_status)
+      //console.log("slideStepper" ,event ,this.form_status)
       this.form.patchValue({
         promocode:(event?.code) ? event.code :null, 
       })
@@ -444,7 +444,7 @@ export class RefactorCheckoutComponent implements OnInit {
             }
             else {
               this.order_service.makeOrder(send_form).subscribe((res:any)=>{
-                console.log("type====>ready-made" , send_form, res) 
+                //console.log("type====>ready-made" , send_form, res) 
                 localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
                // window.location.href = res?.data?.payment_link;
               },(err:any)=>{
@@ -473,7 +473,7 @@ export class RefactorCheckoutComponent implements OnInit {
               }
               else {
                 this.order_service.makeOrder(send_form).subscribe((res:any)=>{
-                  console.log("type====>unready-made",send_form,res)
+                  //console.log("type====>unready-made",send_form,res)
                   localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
                   window.location.href = res?.data?.payment_link;
                 },(err:any)=>{

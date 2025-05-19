@@ -131,7 +131,7 @@ export class SoftCheckoutFormComponent implements OnInit {
   //initialState,
     this.modalRef = this.modalService.show(TimeDateCalenderComponent, { class:'modal-md modal-dialog-centered'}); //,backdrop:'static' ,keyboard:false
     this.modalRef.content.dateEvent.subscribe((date:any) => {
-      console.log("date",date)
+     // console.log("date",date)
       if(date && Object.keys(date).length!=0){
         this.form.patchValue({
           delivery_time: date?.time,

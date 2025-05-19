@@ -20,7 +20,7 @@ export class CountriesComponent implements OnInit {
   countries:any =[];
   form!:FormGroup;
   @Output() selectCountryEvent = new EventEmitter<any>();
-  constructor(private public_service:PublicService , private formBuilder:FormBuilder , private spinner:NgxSpinnerService , private bsModalRef:BsModalRef) {
+  constructor(private public_service:PublicService , private formBuilder:FormBuilder , private spinner:NgxSpinnerService , public bsModalRef:BsModalRef) {
     this.form =this.formBuilder.group({
       country_id:['',Validators.required],
       city_id:['',Validators.required]

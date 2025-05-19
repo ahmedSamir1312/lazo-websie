@@ -41,7 +41,10 @@ export class FilterService {
         }
       }
     }
- 
+    const selected_countries= JSON.parse(localStorage.getItem('selected_countries')||'{}')
+    if(Object.keys(selected_countries).length!=0 && selected_countries?.city_id) { 
+      formData.append('city_id',selected_countries?.city_id)
+    }
     return this.http.post(`${environment.endpoint}/top-sellers/filter`,formData)
     
   }
@@ -59,6 +62,10 @@ export class FilterService {
           }
         }
       }
+    }
+    const selected_countries= JSON.parse(localStorage.getItem('selected_countries')||'{}')
+    if(Object.keys(selected_countries).length!=0 && selected_countries?.city_id) { 
+      formData.append( 'city_id' ,selected_countries?.city_id)
     }
    
     return this.http.post(`${environment.endpoint}/top-products-services/filter`,formData)

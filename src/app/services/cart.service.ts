@@ -146,7 +146,16 @@ export class CartService {
   }
 
   resetCart() {
-    return this.http.post(`${environment.endpoint}/cart/delete`,null)
-  }
-  
+    const session_id=  localStorage.getItem('session_id') 
+      if(session_id) { 
+        const formData:any = new FormData()
+        formData.append('session_id',session_id)
+        return this.http.post(`${environment.endpoint}/cart/delete`,formData)
+      }
+      else {
+        return this.http.post(`${environment.endpoint}/cart/delete`,null)
+      }
+      
+    }
+ 
 }

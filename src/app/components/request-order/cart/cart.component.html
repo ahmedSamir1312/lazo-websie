@@ -13,7 +13,7 @@
                     <div class="p-3">  <!--mb-2 -->
                     @if(item?.product) {  
                         <div class="row" (click)="goDetails(item?.product?.id,'product')"> 
-                            <div class="col-lg-4 col-md-4 col-12 align-self-center mb-2">
+                            <div class="col-xxl-3 col-lg-4 col-md-4 col-12 align-self-center mb-2">
                                 <div class="items_image position-relative" [style.background-image]="'url('+item?.product?.imagePath+')'"> 
                                     @if(item?.product?.type == 'ready_made_gifts') {
                                         <div class="overlay"> <img src="assets/shared/gift.svg" alt="gift" loading="lazy"> Ready Gift </div>
@@ -21,7 +21,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-lg-8 col-md-8 col-12 align-self-start mb-2">
+                            <div class="col-xxl-9 col-lg-8 col-md-8 col-12 align-self-start mb-2">
                                 <div class="items_description">
                                     <div class="row justify-content-between">
                                         <div class="col-xl-9 col-md-8 col-10"> 
@@ -65,8 +65,8 @@
                             </div>
                             <div class="col-md-5 col-5 align-self-center text-end edit"> 
                                 <!--[disabled]="item?.product?.lists.length==0"  -->
-                                <a  (click)=" $event.stopPropagation() ; addWishlistItem(item?.id ,item?.product?.id ,'product')">
-                                    <img class="delete mx-3"  src="assets/icons/wishlist.svg"  alt="wishlist" loading="lazy" > 
+                                <a  (click)=" $event.stopPropagation() ; addWishlistItem('product',item?.product?.id ,item?.product?.in_wishlist , item?.product?.wishlist_collection_id , provider?.id)">
+                                    <img class="delete mx-3"  src="assets/icons/{{(item?.product?.in_wishlist)?('wishlist'):('selected_wishlist')}}.svg"  alt="wishlist" loading="lazy" > 
                                 </a>
 
                                  <a  (click)=" $event.stopPropagation() ; deleteItem(item?.id ,item?.product?.id ,'product')">
@@ -77,11 +77,11 @@
                     } 
                     @else { 
                         <div class="row" (click)="goDetails(item?.service?.id,'service')"> 
-                            <div class="col-lg-4 col-md-4 col-12 align-self-center mb-2">
+                            <div class="col-xxl-3 col-lg-4 col-md-4 col-12 align-self-center mb-2">
                                 <div class="items_image" [style.background-image]="'url('+item?.service?.imagePath+')'"> </div>
                             </div>
 
-                            <div class="col-lg-8 col-md-8 col-12 align-self-start mb-2">
+                            <div class="col-xxl-9 col-lg-8 col-md-8 col-12 align-self-start mb-2">
                                 <div class="items_description">
                                     <div class="row justify-content-between">
                                         <div class="col-xl-9 col-md-8 col-10"> 
@@ -118,8 +118,8 @@
                             </div>
                             
                             <div class="col-md-5 col-5 align-self-center text-end edit">
-                                <a  (click)=" $event.stopPropagation() ; addWishlistItem(item?.id ,item?.service?.id ,'service')">
-                                    <img class="delete mx-3"  src="assets/icons/wishlist.svg"  alt="wishlist" loading="lazy" > 
+                                <a  (click)=" $event.stopPropagation() ; addWishlistItem('service',item?.service?.id ,item?.service?.in_wishlist , item?.service?.wishlist_collection_id, provider?.id)">
+                                    <img class="delete mx-3"  src="assets/icons/{{(item?.service?.in_wishlist)?('wishlist'):('selected_wishlist')}}.svg"  alt="wishlist" loading="lazy" > 
                                 </a>
                                 <a (click)="$event.stopPropagation() ;deleteItem(item?.id,item?.service?.id ,'service')">
                                     <img class="delete " src="assets/icons/delete_cart.svg" alt="delete" loading="lazy">  
@@ -170,10 +170,10 @@
                 </div> -->
                 <div class="col-12"> 
                     <div class="px-3 mb-3">
-                        <button class="btn btn-danger w-100" (click)="goCheckout()"> {{'CART.CHECKOUT'|translate}} </button>
+                        <button class="btn btn-danger w-100" type="submit" (click)="goCheckout()"> {{'CART.CHECKOUT'|translate}} </button>
                     </div>
                     <div class="px-3 mb-5">
-                        <button class="btn btn-outline-danger w-100" (click)="cartMenuToggle(false)"> {{'CART.CONTINUE_SHOPPING'|translate}} </button>
+                        <button class="btn btn-outline-danger w-100" type="button" (click)="cartMenuToggle(false)"> {{'CART.CONTINUE_SHOPPING'|translate}} </button>
                     </div>
                 </div>
             </div>

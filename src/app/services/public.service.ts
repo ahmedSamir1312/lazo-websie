@@ -34,8 +34,14 @@ export class PublicService {
  
  }
  
-    Home(){
-      return this.http.get(`${environment.endpoint}/home?from_web=${1}`) 
+    Home():any{
+      const selected_countries= JSON.parse(localStorage.getItem('selected_countries')||'{}')
+      if(Object.keys(selected_countries).length==0) { 
+        return this.http.get(`${environment.endpoint}/home?from_web=${1}`) 
+      }
+      else if(selected_countries?.city_id) {
+        return this.http.get(`${environment.endpoint}/home?from_web=${1}&city_id=${selected_countries?.city_id}`) 
+      }
     }
 
     allCategoris() {
