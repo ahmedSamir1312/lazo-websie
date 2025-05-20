@@ -15,10 +15,18 @@
                     </div>
                 }
             </div>
-
-             <div class="form-group text-end col-12">
-                <input autocomplete="off"  type="text" class="form-control" id="date_calender" placeholder="Delivery Date & Time" [value]="selected_date_time" readonly>
-                <img  src="assets/icons/date_calender.svg" (click)="openCalenderModel()" alt="date_calender" loading="lazy">   
+ 
+            <div class="mat_inpt position-relative col-12 mb-3"> 
+                <mat-form-field>
+                    <mat-label>Delivery Date & Time </mat-label> 
+                    <input  matInput autocomplete="off" [value]="selected_date_time" readonly>
+                </mat-form-field>
+                <img  src="assets/icons/date_calender.svg" (click)="openCalenderModel()" alt="date_calender" loading="lazy" style="position: absolute;top: 15px; right: 10px;">    
+                @if(submitted && selected_date_time.length==0) { 
+                    <div class="errors">
+                       <p class="text-danger mt-2"> {{'VALIDATION.REQUIRED_MESSAGE' |translate}} </p>
+                    </div>
+                }
             </div>
 
             @if(form.value.order_type=='receiver_order'){
@@ -37,8 +45,9 @@
                     </div>
                 </div>
             }
-                @if(addresses.length!=0) { 
-                <div class="col-12 mb-2"> 
+
+            @if(addresses.length!=0) { 
+                <div class="col-12"> 
                     <div class="scroll-container ">
                     @for( address of addresses ; track address) { 
                         <div class="item align-self-center" (click)="selectAddress(address)" [ngStyle]="{'border': (address.id == addess_id) ? ' 1px solid #A00400' : ' 1px solid #D4D4D4' } ">
@@ -52,37 +61,37 @@
                     </div>
                </div>
             }
-          
-            <!-- @if(form.value.order_type != 'self_order'){  -->
-            <div class="form-floating col-md-6 col-12 mb-3">
-                <input autocomplete="off" type="text" class="form-control" id="name" placeholder="{{'CART.RECIEVER_NAME'|translate}}" formControlName="receiver_name">
-                <label for="name">{{'CART.RECIEVER_NAME'|translate}}</label>
-
+           
+            <div class="mat_inpt col-md-6 col-12 mb-3"> 
+                <mat-form-field>
+                    <mat-label [ngClass]="{'is-invalid':submitted && f?.receiver_name?.errors}">{{'CART.RECIEVER_NAME'|translate}}  </mat-label>
+                    <input id="receiver_name" matInput formControlName="receiver_name" autocomplete="off"> 
+                </mat-form-field>
                 @if(submitted && f?.receiver_name?.errors?.required) { 
                     <div class="errors">
-                    <p class="text-danger mt-2"> {{'VALIDATION.REQUIRED_MESSAGE' |translate}} </p>
+                       <p class="text-danger mt-2"> {{'VALIDATION.REQUIRED_MESSAGE' |translate}} </p>
                     </div>
                 }
             </div>
-            <!-- } -->
 
-            <div class="form-floating mb-3 col-md-6 col-12 mb-3"> <!--[ngClass] = "{'col-6': form.value.order_type == 'self_order'  , 'col-12': form.value.order_type != 'self_order'  }"-->
-                <input autocomplete="off" type="text"  class="form-control" id="phone" placeholder="{{'ORDERS.RECIPIENT_PHONE'|translate}}" formControlName="receiver_phone">
-                <label for="phone"> {{'ORDERS.RECIPIENT_PHONE'|translate}}</label>
-
+            <div class="mat_inpt col-md-6 col-12 mb-3"> 
+                <mat-form-field>
+                    <mat-label [ngClass]="{'is-invalid':submitted && f?.receiver_phone?.errors}">{{'ORDERS.RECIPIENT_PHONE'|translate}}  </mat-label>
+                    <input id="receiver_phone" matInput formControlName="receiver_phone" autocomplete="off"> 
+                </mat-form-field>
                 @if(submitted &&f?.receiver_phone?.errors) { 
                     <div class="errors">
                         @if(f?.receiver_phone?.errors?.required) { 
-                        <p class="text-danger mt-2">{{'VALIDATION.REQUIRED_MESSAGE' |translate}}</p>
+                           <p class="text-danger mt-2">{{'VALIDATION.REQUIRED_MESSAGE' |translate}}</p>
                         }
                         @else if(f?.receiver_phone?.errors?.pattern) { 
-                        <p class="text-danger mt-2"> {{'VALIDATION.PHONE_PATTERN' |translate}} </p>
+                           <p class="text-danger mt-2"> {{'VALIDATION.PHONE_PATTERN' |translate}} </p>
                         }
                     </div>
                 }
             </div>
-            <!-- <h2 class="fw-bold mx-2">{{'ORDERS.RECIPIENT_LOCATION'|translate}}</h2> -->
-           <div class="col-12 mb-3">
+ 
+            <div class="col-12 mb-3">
                 <div class="go-map position-relative">
                     <img src="assets/shared/map.png" class="rounded" alt="map" loading="lazy" height="100%" width="100%"/> 
                     <div class="go-map-btn row justify-content-center">
@@ -90,107 +99,74 @@
                     </div>
                 </div>
             </div>
-
-            <div class="form-group text-end col-12 mb-3">
-                <input autocomplete="off" type="text" class="form-control" id="location" placeholder="{{'CART.SELECT_LOCATION'|translate}}" formControlName="receiver_address">
+ 
+            <div class="mat_inpt col-12 mb-3"> 
+                <mat-form-field>
+                    <mat-label [ngClass]="{'is-invalid':submitted && f?.receiver_address?.errors}">{{'CART.SELECT_LOCATION'|translate}}  </mat-label>
+                    <input id="receiver_address" matInput formControlName="receiver_address" autocomplete="off"> 
+                </mat-form-field>
+                @if(submitted && f?.receiver_address?.errors?.required ) {  
+                    <div class="errors"> 
+                      <p class="text-danger mt-2"> {{'VALIDATION.REQUIRED_MESSAGE'|translate}}</p>
+                    </div>
+                }
             </div>
-        
-            @if(submitted && f?.receiver_address?.errors?.required ) {  
-                <div class="errors" style="position: relative; top: -25px;">
-                <p class="text-danger mt-2"> {{'VALIDATION.REQUIRED_MESSAGE' |translate}}</p>
-                </div>
-            }
-         
-            <div class="form-floating col-12 mb-3">
-                <input autocomplete="off" type="text" class="form-control" id="address_details" placeholder="{{'PLACEHOLDERS.ADDRESS_DETAILS'|translate}}" formControlName="receiver_address_details"> <!--Address Details (optional)-->
-                <label for="address_details">{{'PLACEHOLDERS.ADDRESS_DETAILS'|translate}} {{'PLACEHOLDERS.OPTIONAL'|translate}} </label>
+ 
+            <div class="mat_inpt col-12 mb-3"> 
+                <mat-form-field>
+                    <mat-label [ngClass]="{'is-invalid':submitted && f?.receiver_address_details?.errors}">{{'PLACEHOLDERS.ADDRESS_DETAILS'|translate}}  </mat-label>
+                    <textarea cdkTextareaAutosize #autosize="cdkTextareaAutosize" cdkAutosizeMinRows="1" cdkAutosizeMaxRows="5" id="receiver_address_details" matInput formControlName="receiver_address_details" autocomplete="off"></textarea>
+                    @if(submitted && f?.receiver_address_details?.errors?.required) { 
+                        <div class="errors">
+                          <p class="text-danger">{{'PLACEHOLDERS.ADDRESS_DETAILS' |translate}}</p>
+                        </div>
+                    }
+                </mat-form-field>
             </div>
 
             <div class="col-12 mb-3 mt-2 checkbox">
                 <input id="save_address" type="checkbox" (change)="saveAddress($event)" #checkbox>  
-                <label for="save_address" class="fs-6 checkbox col-12">
+                <label for="save_address" class="checkbox col-12">
                     <span></span>
                     <span class="text-dark"> Save this address for future orders </span>
                 </label>
             </div>
+
             @if(form.value.order_type!='self_order'){ 
            
             <div class="col-12">
-                <div class="row">
-                    <div class="col-12"> <h2 class="fw-bold mx-2">{{'CART.ADD_MESAGE'|translate}}</h2> </div>
-                    <!-- <div class="col-4 text-end"> {{'PLACEHOLDERS.OPTIONAL'|translate}}</div> -->
-                </div>
+                <h2 class="fw-bold">{{'CART.ADD_MESAGE'|translate}}</h2> 
             </div>
            
-            <div class="form-floating col-12 mb-3">
-                <input autocomplete="off" type="text" class="form-control" id="card_from" placeholder="{{'PLACEHOLDERS.FROM_OPTIONAL'|translate}}" formControlName="card_from">
-                <label for="card_from">{{'PLACEHOLDERS.FROM_OPTIONAL'|translate}}</label>
-            </div>
-
-            <div class="form-floating col-12 mb-3">
-                <input autocomplete="off" type="text" class="form-control" id="card_to" placeholder="{{'PLACEHOLDERS.TO_OPTIONAL'|translate}}" formControlName="card_to">
-                <label for="card_to">{{'PLACEHOLDERS.TO_OPTIONAL'|translate}}</label>
-            </div>
-
-            <div class="form-floating col-12 mb-3">
-                <textarea rows="6" class="form-control" id="card_message" placeholder="{{'PLACEHOLDERS.COMMENT'|translate}}" formControlName="card_message" autocomplete="off"></textarea>
-                <label for="card_message">  {{'PLACEHOLDERS.MESSAGE'|translate}} </label>
-                @if(submitted && f?.card_message?.errors?.required) { 
-                    <div class="errors">
-                    <p class="text-danger mt-2">{{'VALIDATION.REQUIRED_MESSAGE' |translate}}</p>
-                    </div>
-                }
-            </div>
-            }
-
- 
-            <!-- <div class="col-12">   
+            <div class="mat_inpt col-12 mb-3"> 
                 <mat-form-field>
-                    <mat-label>{{'ORDERS.DATE'|translate}}</mat-label>
-                    <input matInput [matDatepicker]="picker" formControlName="delivery_date" (dateChange)="changeDeliveryDate($event)" [matDatepickerFilter]="dateRangeFilter">
-                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-                    <mat-datepicker #picker [startAt]="minDate"></mat-datepicker>
-               </mat-form-field>
-                
-                @if(submitted && f?.delivery_date?.errors?.required) { 
-                    <div class="errors custom_error" >
-                        <p class="text-danger mt-2"> {{'VALIDATION.REQUIRED_MESSAGE' |translate}}</p> 
-                    </div>
-                }  
-              
+                    <mat-label [ngClass]="{'is-invalid':submitted && f?.card_from?.errors}">{{'PLACEHOLDERS.FROM_OPTIONAL'|translate}}  </mat-label>
+                    <input id="card_from" matInput formControlName="card_from" autocomplete="off"> 
+                </mat-form-field>
+            </div>
+           
+            <div class="mat_inpt col-12 mb-3"> 
+                <mat-form-field>
+                    <mat-label [ngClass]="{'is-invalid':submitted && f?.card_to?.errors}">{{'PLACEHOLDERS.TO_OPTIONAL'|translate}}  </mat-label>
+                    <input id="card_to" matInput formControlName="card_to" autocomplete="off"> 
+                </mat-form-field>
             </div>
 
-            <div class="col-12 position-relative">  
-               
-                <div class="form-group text-end mb-0 mt-4" (click)="show_time_range=!show_time_range"    >
-                    <input type="text" class="form-control" id="delivery_time" placeholder="{{'PLACEHOLDERS.FROM'|translate}}" readonly [value]="form.value.delivery_time">
-                    <img class="promo_submit"src="assets/icons/time_circle.svg" alt="time" loading="lazy">   
-                </div>
-            
-                <div class="time_range mb-4" [ngClass]="{'hide':!show_time_range , 'show':show_time_range}"> 
-                    <div class="radio">
-                        <label for="item1">  
-                            <input type="radio" class="input-radio" id="item1" value="9:00 AM to 3:00 PM" name="delivery_time" formControlName="delivery_time" (change)="show_time_range=false">
-                            <span class="span_radio item_name"> {{'PLACEHOLDERS.TIME_FROM'|translate}}</span> 
-                        </label>
-                    </div> 
-                    <div class="radio">
-                        <label for="item2">  
-                            <input type="radio" class="input-radio" id="item2" value="3:00 PM to 12:00 AM" name="delivery_time" formControlName="delivery_time" (change)="show_time_range=false">
-                            <span class="span_radio item_name"> {{'PLACEHOLDERS.TIME_TO'|translate}}</span> 
-                        </label>
+            <div class="mat_inpt col-12"> 
+                <mat-form-field>
+                    <mat-label [ngClass]="{'is-invalid':submitted && f?.card_message?.errors}">{{'PLACEHOLDERS.MESSAGE'|translate}}  </mat-label>
+                    <textarea cdkTextareaAutosize #autosize="cdkTextareaAutosize" cdkAutosizeMinRows="1" cdkAutosizeMaxRows="5" id="card_message" matInput formControlName="card_message" autocomplete="off"></textarea>
+                </mat-form-field>
+                 @if(submitted && f?.card_message?.errors?.required) { 
+                    <div class="errors">
+                      <p class="text-danger mt-2">{{'VALIDATION.REQUIRED_MESSAGE' |translate}}</p>
                     </div>
-                </div>
-                
-                @if(submitted && f?.delivery_time?.errors?.required) { 
-                    <div class="errors custom_error">
-                    <p class="text-danger mt-2"> {{'VALIDATION.REQUIRED_MESSAGE' |translate}}</p>
-                    </div> 
                 }
-            
-            </div> -->
+            </div>
 
-            @if(form.value.order_type =='self_order'){ 
+            }
+ 
+            @if(form.value.order_type !='self_order'){ 
             <div class="col-12 ">
                 <div class="recipient p-3 mb-3" style="background-color:#F9F9F9;border:1px solid #E9EAEF ;border-radius: 5px; "> 
                     <div class="row"> 
@@ -208,3 +184,5 @@
         </div>
     </div>
 </form>
+
+ 

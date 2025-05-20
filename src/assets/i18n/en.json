@@ -147,7 +147,7 @@
       "TO_OPTIONAL":"To: (optional)",
       "MESSAGE":"Message",
       "ORDER_TYPE":"Choose Order Type",
-      "ADDRESS_DETAILS":"Address Details",
+      "ADDRESS_DETAILS":"Additional Address Details",
       "SEARCH_IN_RESULT":"Search in filter result"
      },
 
@@ -253,7 +253,7 @@
       "ASK_DESCRIPTION":"We'll collect the recipient's address. Delivery may be delayed if they're unreachable.",
       "SELF_ORDER":"Self Order",
       "RECIEVER_ORDER":"Someone",
-      "SELECT_LOCATION":"Select Location on map",
+      "SELECT_LOCATION":"Recipient Address*",
       "SECRET_IDENTITY":"Keep my identity secret",
       "SECRET_IDENTITY_DETAILS":"By checking this box, we will not share any of your personal details with the recipient even if they call to ask.",
       "AVAILABLE_QUANITY":"The available quantity in store is"

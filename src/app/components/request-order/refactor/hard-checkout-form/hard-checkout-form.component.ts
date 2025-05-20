@@ -20,10 +20,13 @@ import { TimeDateCalenderComponent } from '../time-date-calender/time-date-calen
 import { ProfileService } from '../../../../services/profile.service';
 import { ToastrService } from 'ngx-toastr';
  
+import {MatInputModule} from '@angular/material/input';
+import {MatFormFieldModule} from '@angular/material/form-field';
+
 @Component({
   selector: 'hard-checkout-form',
   standalone: true,
-  imports: [CommonModule,TranslateModule, FormsModule ,ReactiveFormsModule ,CarouselModule ,NgSelectModule ,MatSlideToggleModule],
+  imports: [CommonModule,TranslateModule, FormsModule ,ReactiveFormsModule ,CarouselModule ,NgSelectModule ,MatSlideToggleModule , MatInputModule ,MatFormFieldModule],
   templateUrl: './hard-checkout-form.component.html',
   styleUrl: './hard-checkout-form.component.scss'
 })
@@ -206,8 +209,8 @@ export class HardCheckoutFormComponent implements OnInit {
       this.f['card_message'].setValidators([Validators.required]);
       this.f['card_message'].updateValueAndValidity();
 
-      this.f['receiver_name'].setValidators([Validators.required]);
-      this.f['receiver_name'].updateValueAndValidity();
+      // this.f['receiver_name'].setValidators([Validators.required]);
+      // this.f['receiver_name'].updateValueAndValidity();
 
       // this.form.patchValue({ 
       //   receiver_name:null,
@@ -320,22 +323,15 @@ export class HardCheckoutFormComponent implements OnInit {
     })
   
     if(errors.length!=0) {
-       
       this.checkbox.nativeElement.checked=false
       this.toastr.error(`To save address you have to enter ${errors}` ,'error')
     }
     else{
-      
-
       this.profile_service.addAddress(form).subscribe((res:any)=>{
        // console.log("RES",res)
         this.toastr.success(res?.message ,'success')
       })
     }
- 
- 
-    
-
   }
 }
 

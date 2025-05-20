@@ -28,9 +28,14 @@ export class ProfileService {
   }
 
   ////////////////////////Addresses//////////////////////
-  
-  showAddresses(){
-    return this.http.get(`${environment.endpoint}/client/addresses`)
+   showAddresses():any{
+    const selected_countries= JSON.parse(localStorage.getItem('selected_countries')||'{}')
+    if(Object.keys(selected_countries).length!=0 && selected_countries?.city_id) { 
+      return this.http.get(`${environment.endpoint}/client/addresses?city_id=${selected_countries?.city_id}`)
+    }
+    else {
+      return this.http.get(`${environment.endpoint}/client/addresses}`)
+    }
   }
 
   addAddress(form:any) {

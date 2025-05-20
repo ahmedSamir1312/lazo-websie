@@ -38,11 +38,20 @@
         }
         
         .ng-select.ng-select-single .ng-select-container {
-            background: #FCFCFD  ;
-            border-color:#f4f5f7 ;
             color:#000  ;
             height: 58px;
-            border-radius:5px;
+            background-color: transparent !important;
+            border:none !important; 
+            border-bottom: 1px solid #ebebeb !important; 
+            border-radius: 0px;
+            .ng-value-container {
+              padding: 5px;
+              .ng-placeholder {
+                font-size: 15px;
+                color: #717171;
+                font-weight:300;
+              }
+            }
         }
     
         .ng-select.ng-select-opened.ng-select-bottom > .ng-select-container {
@@ -283,7 +292,7 @@
     display: flex;  
     gap: 10px; 
     margin-bottom: 20px;
-    padding: 10px;
+    padding:10px 0px;
     background-color: $white;
     &::-webkit-scrollbar {
       width:5px !important ;
@@ -339,6 +348,7 @@
         justify-content: center;
         border: 2px solid #707070;
         margin-right: 8px;
+        // margin-left: 8px;
         border-radius: 3px;
         transition: all .3s;
       }
@@ -425,4 +435,6 @@
         transform: scale(1);
       }
     }
-  }
+}
+
+ 

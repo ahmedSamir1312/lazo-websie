@@ -101,11 +101,15 @@ export class MapComponent implements OnInit{
         this.address=response.results[0].formatted_address
         const addressComponents = response.results[0].address_components;
         const isInRegion = addressComponents.some(component => {
+     
         const typeMatch = component.types.includes("locality") || component.types.includes("administrative_area_level_1");
         const nameMatch =
           component.long_name.includes(this.governorate) 
+          // console.log("isInRegion",component.long_name)
           return typeMatch && nameMatch;
         });
+  
+     
         if (isInRegion) {
           let form ={
             lat:this.position.lat ,

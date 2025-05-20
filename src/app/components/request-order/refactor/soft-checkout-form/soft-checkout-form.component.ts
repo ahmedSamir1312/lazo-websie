@@ -13,7 +13,7 @@ import { TimeDateCalenderComponent } from '../time-date-calender/time-date-calen
 @Component({
   selector: 'soft-checkout-form',
   standalone: true,
-  imports: [CommonModule,TranslateModule, FormsModule ,ReactiveFormsModule,MatDatepickerModule, MatFormFieldModule ,MatNativeDateModule ,MatInputModule],
+  imports: [CommonModule,TranslateModule, FormsModule ,ReactiveFormsModule,MatDatepickerModule,  MatNativeDateModule , MatInputModule ,MatFormFieldModule],
   templateUrl: './soft-checkout-form.component.html',
   styleUrl: './soft-checkout-form.component.scss'
 })
