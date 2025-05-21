@@ -32,7 +32,7 @@ export class ProfileEditComponent implements OnInit{
     this.form = this.formBuilder.group({ 
      // image:[null,Validators.required],
       name:[null,Validators.required],
-      email:[null,Validators.required],
+      email:[null,[Validators.required,Validators.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.com$/)]],
       city_id:[null,Validators.required],
     }) 
   }

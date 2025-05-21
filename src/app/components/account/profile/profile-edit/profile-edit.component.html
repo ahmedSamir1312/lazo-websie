@@ -17,6 +17,16 @@
                         <div class="form-floating col-12 mb-3">
                             <input autocomplete="off" type="email" class="form-control" id="email" placeholder="{{'PLACEHOLDERS.REQUIRED_EMAIL'|translate}}" formControlName="email">
                             <label for="email">{{'PLACEHOLDERS.REQUIRED_EMAIL'|translate}}</label>
+                            <!-- @if(submitted && f.email?.errors) { 
+                                <div class="errors">
+                                    @if(f.email.errors.required) { 
+                                    <p class="text-danger mt-2"> {{'VALIDATION.REQUIRED_MESSAGE' |translate}}</p>
+                                    }
+                                    @else if(f?.email.errors?.pattern) { 
+                                        <p class="text-danger mt-2"> *Ex : myAccount&#64;gmail.com </p>
+                                    }
+                                </div>
+                            } -->
                         </div>
 
                         <div class="form-floating col-12 mb-3">

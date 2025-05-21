@@ -73,10 +73,13 @@
 
         <div class="form-group col-md-12 mt-4 mb-3">
             <input type="text" class="form-control" placeholder="{{'PLACEHOLDERS.EMAIL' |translate}}" formControlName='email' [ngClass]="{'is-invalid':submitted && f.email.errors}">
-            @if(submitted && f.email.errors) { 
+            @if(submitted && f.email?.errors) { 
                 <div class="errors">
                     @if(f.email.errors.required) { 
-                      <p class="text-danger mt-2">{{'VALIDATION.REQUIRED_MESSAGE' |translate}}d</p>
+                      <p class="text-danger mt-2"> {{'VALIDATION.REQUIRED_MESSAGE' |translate}}</p>
+                    }
+                    @else if(f?.email.errors?.pattern) { 
+                        <p class="text-danger mt-2"> *Ex : myAccount&#64;gmail.com </p>
                     }
                 </div>
             }

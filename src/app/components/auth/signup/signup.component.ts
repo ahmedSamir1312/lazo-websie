@@ -58,7 +58,7 @@ export class SignupComponent implements OnInit {
       intl_phone:[null,  Validators.required ],
       // phone:[(this.phone ? this.phone :null) , [ Validators.required , Validators.pattern("^(5)([0-9]){8}$") ]], // 9 numbers start with 5
       city_id:[null,Validators.required] ,
-      email:[null] ,
+      email:[null,Validators.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.com$/)] ,
       // session_id:[this.session_id ? this.session_id : null] 
     })
     

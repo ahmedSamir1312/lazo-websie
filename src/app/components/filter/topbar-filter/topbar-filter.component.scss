@@ -242,6 +242,10 @@ a{
     padding-top: 8px !important;
   }
 
+
+  .mdc-text-field--no-label:not(.mdc-text-field--textarea) .mat-mdc-form-field-input-control.mdc-text-field__input, .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
+    text-indent:30px !important;
+  }
   // .mat-mdc-form-field {
   //   width: 78% !important;
 
