@@ -114,6 +114,8 @@ export class MobileNavbarComponent implements OnInit {
       this.router.navigate(['/'])
     } 
     else {
+      // this.service.Home().subscribe((res:any)=>{
+     
       this.service.Home().subscribe((res:any)=>{
         this.service.setPublicHomeRefresh(res)
      })

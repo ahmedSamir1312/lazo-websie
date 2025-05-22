@@ -1,5 +1,5 @@
 import { ApplicationConfig, importProvidersFrom } from '@angular/core';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { provideRouter, withComponentInputBinding, withRouterConfig } from '@angular/router';
 import { routes } from './app.routes';
 import { provideClientHydration } from '@angular/platform-browser';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
@@ -36,7 +36,7 @@ export function HttpLoaderFactory(httpClient: HttpClient) {
 export const appConfig: ApplicationConfig = { 
    providers: [
      importProvidersFrom(HttpClientModule),
-     provideRouter(routes),
+    
      provideClientHydration(), 
      provideAnimationsAsync() ,
     //  importProvidersFrom(FeatherModule.pick(icons)) ,
@@ -44,7 +44,8 @@ export const appConfig: ApplicationConfig = {
      provideAnimations(),
      provideToastr({timeOut: 10000, positionClass: 'toast-bottom-left',  preventDuplicates: true, closeButton: true,  progressBar: true}),
      provideHttpClient(withInterceptors([jwtInterceptor ,errorInterceptor])  ) ,
-     provideRouter(routes, withComponentInputBinding()),
+    //  provideRouter(routes),
+     provideRouter(routes,  withRouterConfig({ onSameUrlNavigation: 'reload' })),
  
     NgxSpinnerModule  ,
     //  FontAwesomeModule,

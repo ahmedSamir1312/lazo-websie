@@ -80,7 +80,9 @@ export class AppComponent implements OnInit {
   
   HomeData() { 
     this.spinner.show()
-    this.service.Home().subscribe((res:any)=>{ 
+    
+    this.service.Home().subscribe((res:any)=>{
+     
       this.data=res['data']
       this.spinner.hide()
       //console.log("Home",this.data)

@@ -4,9 +4,11 @@ import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 import { NgSelectModule } from '@ng-select/ng-select';
 import { TranslateModule } from '@ngx-translate/core';
 import EventEmitter from 'events';
-import { BsModalRef } from 'ngx-bootstrap/modal';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { PublicService } from '../../services/public.service';
+import { timer } from 'rxjs';
+import { ResetCartComponent } from '../reset-cart/reset-cart.component';
 
 @Component({
   selector: 'app-countries',
@@ -19,8 +21,9 @@ export class CountriesComponent implements OnInit {
   cities:any =[];
   countries:any =[];
   form!:FormGroup;
+  bsModalRef!:BsModalRef 
   @Output() selectCountryEvent = new EventEmitter<any>();
-  constructor(private public_service:PublicService , private formBuilder:FormBuilder , private spinner:NgxSpinnerService , public bsModalRef:BsModalRef) {
+  constructor(private public_service:PublicService , private formBuilder:FormBuilder , private spinner:NgxSpinnerService , public modalService:BsModalService) {
     this.form =this.formBuilder.group({
       country_id:['',Validators.required],
       city_id:['',Validators.required]
@@ -29,7 +32,7 @@ export class CountriesComponent implements OnInit {
   }
  
   ngOnInit(): void {
-  
+    
   //  this.bsModalRef.onHidden?.subscribe(() => { 
   //   const city_name= this.cities.find((city:any,index:any)=>{
   //     if(this.form.value.city_id == this.cities[index]?.id) {
@@ -48,27 +51,18 @@ export class CountriesComponent implements OnInit {
   //  })
   }
 
-  ngOnDestroy(){
-    const city = this.cities.find((city:any,index:any)=>{
-      if(this.form.value.city_id == this.cities[index]?.id) {
-        return city  ;
-      }
-    }) 
+  // ngAfterViewInit() {
+  //    this.selectCountryEvent.emit(true)
+  // }
 
-    const countries_flag= this.countries.find((country:any,index:any)=>{
-      if(this.form.value.country_id == this.countries[index]?.id) {
-        return country  ;
-      }
-    })?.flag
-
- 
-    this.public_service.setCountriesRefresh({name:city?.name ,lat:city?.lat , lng:city?.lng, flag:countries_flag, city_id:city?.id})
-    localStorage.setItem('selected_countries',JSON.stringify({name:city?.name ,lat:city?.lat , lng:city?.lng,flag:countries_flag , city_id:city?.id}))
-  }
+  // ngOnDestroy(){
+  //   this.submit();
+  // }
 
   countryList() {
     this.public_service.allCountries().subscribe((res:any)=>{
       this.countries=res['data']
+      console.log("countries",this.countries)
       this.cityList(this.countries[0]?.id)
       this.form.patchValue({
         country_id:this.countries[0]?.id ,
@@ -81,6 +75,7 @@ export class CountriesComponent implements OnInit {
     this.public_service.getCityByCountryId(country_id).subscribe((res:any)=>{
       this.spinner.hide();
       this.cities=res['data'];
+      console.log("cities",this.cities)
       this.form.patchValue({
         city_id:this.cities[0]?.id
       })
@@ -88,13 +83,23 @@ export class CountriesComponent implements OnInit {
       this.spinner.hide();
     })
   }
-
+ 
+  modalRef!:BsModalRef
   changeCountry(event:any) {
     this.form.patchValue({
       country_id:event,
     })
 
     this.cityList(event)
+  //   const cart_city_id=localStorage.getItem('cart_city_id')
+  //   const selected_countries= JSON.parse(localStorage.getItem('selected_countries')||'{}')
+  //   if(Object.keys(selected_countries).length!=0) {
+  //      if(cart_city_id && (cart_city_id != selected_countries?.city_id)) {
+  //        this.modalRef = this.modalService.show(ResetCartComponent, {class:'modal-md modal-dialog-centered'})
+  //   } 
+  // }
+  
+
   }
 
   changeCity(event:any) {
@@ -103,4 +108,27 @@ export class CountriesComponent implements OnInit {
     })
   }
  
+  Submit(){
+      const city = this.cities.find((city:any,index:any)=>{
+      if(this.form.value.city_id == this.cities[index]?.id) {
+        return city  ;
+      }
+    }) 
+
+    const countries_flag= this.countries.find((country:any,index:any)=>{
+      if(this.form.value.country_id == this.countries[index]?.id) {
+        return country  ;
+      }
+    })?.flag
+
+ 
+   localStorage.setItem('selected_countries',JSON.stringify({name:city?.name ,lat:city?.lat , lng:city?.lng,flag:countries_flag , city_id:city?.id}))
+   this.public_service.setCountriesRefresh({name:city?.name ,lat:city?.lat , lng:city?.lng, flag:countries_flag, city_id:city?.id})
+    timer(500).subscribe(()=>{
+      this.modalService.hide()
+    })
+    
+
+   
+  }
 }

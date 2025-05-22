@@ -8,11 +8,14 @@ import { CountryISO ,NgxIntlTelInputComponent,NgxIntlTelInputModule } from 'ngx-
 // import { ProfileComponent } from '../../profile/profile/profile.component';
 import { ProfileService } from '../../../../services/profile.service';
 import { BsModalService } from 'ngx-bootstrap/modal';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-address',
   standalone: true,
-  imports: [CommonModule ,FormsModule ,ReactiveFormsModule ,MatStepperModule , MapComponent ,NgxIntlTelInputModule],
+  imports: [CommonModule ,FormsModule ,ReactiveFormsModule ,MatStepperModule ,TranslateModule, MapComponent ,MatInputModule,MatFormFieldModule ,NgxIntlTelInputModule],
   templateUrl: './address.component.html',
   styleUrl: './address.component.scss'
 })
@@ -39,7 +42,7 @@ export class AddressComponent implements OnInit {
       recipient_name:['',Validators.required],
       intl_phone:['',Validators.required],
       recipient_phone:['',Validators.required],
-      recipient_landmark:['',Validators.required],
+      recipient_landmark:[''],
       recipient_address:['',Validators.required],
       lat:['',Validators.required],
       lng:['',Validators.required],
@@ -91,7 +94,9 @@ export class AddressComponent implements OnInit {
    
   resultData:any
   saveAddress() {
-    this.submitted=true
+    this.submitted=true;
+    const selected_countries= JSON.parse(localStorage.getItem('selected_countries')||'{}')
+  
     if(this.f.invalid) {
       return ;
     }
@@ -103,6 +108,7 @@ export class AddressComponent implements OnInit {
       recipient_address:this.form.value.recipient_address,
       lat:this.form.value.lat,
       lng:this.form.value.lng,
+      city_id:(Object.keys(selected_countries).length!=0) ? selected_countries?.city_id :null
     }
     this.service.addAddress(form).subscribe((res:any)=>{
      this.modalService.hide()

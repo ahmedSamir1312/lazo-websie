@@ -16,6 +16,7 @@ import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import {MatSnackBar} from '@angular/material/snack-bar';
 import { NewWishlistFolderComponent } from '../../components/account/wishlist-collections/new-wishlist-folder/new-wishlist-folder.component';
 import { ResetCartComponent } from '../reset-cart/reset-cart.component';
+import { timer } from 'rxjs';
 @Component({
   selector: 'vertical-gallery',
   standalone: true,
@@ -207,58 +208,70 @@ export class VerticalGalleryComponent  implements OnInit{
     const selected_countries= JSON.parse(localStorage.getItem('selected_countries')||'{}')
     if(Object.keys(selected_countries).length!=0) {
       if(cart_city_id && (cart_city_id != selected_countries?.city_id)) {
-       //show popup
-      //  alert("show popup")
-       this.modalRef = this.modalService.show(ResetCartComponent, {class:'modal-md modal-dialog-centered'})
-     }
+        this.modalRef = this.modalService.show(ResetCartComponent, {class:'modal-md modal-dialog-centered'})
+        timer(1000).subscribe(()=> { 
+          this.modalRef?.content?.resetCartEvent.subscribe((res:any)=>{
+            if(res==true) {
+               this.addCart(form ,selected_countries?.city_id)
+            }
+            else {
+              timer(300).subscribe(()=>{
+                this.router.navigate(['/'])
+              })
+            }
+          })
+        })
+      }
       else {
         //add item
-        localStorage.setItem('cart_city_id',selected_countries?.city_id)
-        this.cart.addItemToCart(form).subscribe((res:any)=>{
-          if(res?.status) {
-            this.count=Number(this.count)+1;
-            sessionStorage.setItem('cart_count',this.count)
-            this.public_service.setCartNotificationRefresh(this.count)
-            this.addedToCart =1;
-            this.cart.setRefreshSelectedList({list:{ product_selected_list_ids :form?.product_selected_list_ids , product_selected_list_items_ids : form?.product_selected_list_items_ids} , in_cart:true , btn_status:1 ,id:this.id})
-        
-            if(res?.data?.session_id){
-              localStorage.setItem("session_id",res?.data?.session_id) 
+        this.addCart(form ,selected_countries?.city_id)
+      }
+    }
+  }
+
+  addCart(form:any , city:any) {
+    this.cart.addItemToCart(form).subscribe((res:any)=>{
+      if(res?.status) {
+          localStorage.setItem('cart_city_id',city)
+        this.count=Number(this.count)+1;
+        sessionStorage.setItem('cart_count',this.count)
+        this.public_service.setCartNotificationRefresh(this.count)
+        this.addedToCart =1;
+        this.cart.setRefreshSelectedList({list:{ product_selected_list_ids :form?.product_selected_list_ids , product_selected_list_items_ids : form?.product_selected_list_items_ids} , in_cart:true , btn_status:1 ,id:this.id})
+    
+        if(res?.data?.session_id){
+          localStorage.setItem("session_id",res?.data?.session_id) 
+        }
+
+        //this.toastr.success(res?.message ,'Success');
+
+        res?.data?.cart_items.forEach((item:any) => { 
+          switch(this.type) {
+          case 'product': {
+            if(item.product_id==this.id) {
+              this.cart_item_id=item?.product?.cart_item_id ;
+              this.cart_item_quantity=item?.product?.cart_item_quantity
             }
-
-            //this.toastr.success(res?.message ,'Success');
-
-            res?.data?.cart_items.forEach((item:any) => { 
-              switch(this.type) {
-              case 'product': {
-                if(item.product_id==this.id) {
-                  this.cart_item_id=item?.product?.cart_item_id ;
-                  this.cart_item_quantity=item?.product?.cart_item_quantity
-                }
-                break ;
-              }
-              case 'service': {
-                if(item.service_id==this.id) {
-                  this.cart_item_id=item?.service?.cart_item_id ;
-                  this.cart_item_quantity=item?.service?.cart_item_quantity
-                }
-                break ;
-              }
-              }
-              
-            });
-
-
-            
+            break ;
           }
-          else {
-            this.toastr.error(res?.errors[0],'Error');
+          case 'service': {
+            if(item.service_id==this.id) {
+              this.cart_item_id=item?.service?.cart_item_id ;
+              this.cart_item_quantity=item?.service?.cart_item_quantity
+            }
+            break ;
           }
-        },(err:any)=>{
-          this.toastr.error(err?.error?.errors[0],'Error');
-        })
-     }
-   }
+          }
+          
+        });
+  
+      }
+      else {
+        this.toastr.error(res?.errors[0],'Error');
+      }
+    },(err:any)=>{
+      this.toastr.error(err?.error?.errors[0],'Error');
+    })
   }
 
   updateItem(form:any) {

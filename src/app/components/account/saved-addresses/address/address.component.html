@@ -12,12 +12,24 @@
                     <div class="address p-4">
                         <p>Please ensure all the below details are accurate.</p>
                         <form [formGroup]="form">  
-                            <div class="form-floating col-12 mb-3">
+                            <!-- <div class="form-floating col-12 mb-3">
                                 <input autocomplete="off" type="text" class="form-control" id="recipient_name" placeholder="Recipient Name" formControlName="recipient_name">
                                 <label for="recipient_name">Recipient Name </label>
+                            </div> -->
+
+                            <div class="mat_inpt col-12 mb-3"> 
+                                <mat-form-field>
+                                    <mat-label [ngClass]="{'is-invalid':submitted && f?.recipient_name?.errors}"> Recipient Name  </mat-label>
+                                    <input id="recipient_name" matInput formControlName="recipient_name" autocomplete="off"> 
+                                </mat-form-field>
+                                @if(submitted && f?.recipient_name?.errors?.required) { 
+                                    <div class="errors">
+                                      <p class="text-danger mt-2"> {{'VALIDATION.REQUIRED_MESSAGE' |translate}} </p>
+                                    </div>
+                                }
                             </div>
 
-                            <div class="form-group col-md-12 mb-3">
+                            <div class=" intl_input  col-md-12 mb-3">
                                 <ngx-intl-tel-input autocomplete="off" 
                                 [enablePlaceholder]="true"  
                                 [cssClass]="'form-control'" 
@@ -42,7 +54,7 @@
                                     </div>
                                 }
                             </div>
-
+   
                             <div class="col-12 mb-3">
                                 <div class="go-map position-relative">
                                     <img src="assets/shared/map.png" class="rounded" alt="map" loading="lazy" height="100%" width="100%"/> 
@@ -52,14 +64,38 @@
                                 </div>
                             </div>
  
-                            <div class="form-floating col-12 mb-3">
+                            <!-- <div class="form-floating col-12 mb-3">
                                 <input autocomplete="off" type="text" class="form-control" id="recipient_address" placeholder="Recipient Address" formControlName="recipient_address" [readOnly]="true">
                                 <label for="recipient_address">Recipient Address </label>
+                            </div> -->
+                            <div class="mat_inpt col-12 mb-3"> 
+                                <mat-form-field>
+                                    <mat-label [ngClass]="{'is-invalid':submitted && f?.recipient_address?.errors}"> Recipient Address </mat-label>
+                                    <input id="recipient_address" matInput formControlName="recipient_address" autocomplete="off"> 
+                                </mat-form-field>
+                                @if(submitted && f?.recipient_address?.errors?.required) { 
+                                    <div class="errors">
+                                      <p class="text-danger mt-2"> {{'VALIDATION.REQUIRED_MESSAGE' |translate}} </p>
+                                    </div>
+                                }
                             </div>
 
-                            <div class="form-floating col-12 mb-3">
+
+                            <!-- <div class="form-floating col-12 mb-3">
                                 <input autocomplete="off" type="text" class="form-control" id="recipient_landmark" placeholder="Recipient Landmark" formControlName="recipient_landmark">
                                 <label for="recipient_landmark">Recipient Landmark </label>
+                            </div> -->
+
+                             <div class="mat_inpt col-12 mb-3"> 
+                                <mat-form-field>
+                                    <mat-label [ngClass]="{'is-invalid':submitted && f?.recipient_landmark?.errors}">Recipient Landmark </mat-label>
+                                    <input id="recipient_landmark" matInput formControlName="recipient_landmark" autocomplete="off"> 
+                                </mat-form-field>
+                                @if(submitted && f?.recipient_landmark?.errors?.required) { 
+                                    <div class="errors">
+                                      <p class="text-danger mt-2"> {{'VALIDATION.REQUIRED_MESSAGE' |translate}} </p>
+                                    </div>
+                                }
                             </div>
                             
                             <div class="col-12">

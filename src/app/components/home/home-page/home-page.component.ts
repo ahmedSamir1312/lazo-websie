@@ -136,7 +136,7 @@ export class HomePageComponent implements OnInit{
     },
     nav: true ,
   }
-   
+  city_id=null;
   banners_arr:any=[];
   public seller_arr:any=[];
   public product_arr:any=[];
@@ -145,7 +145,11 @@ export class HomePageComponent implements OnInit{
   disablePrev = true; // Initially disable the "Previous" button
   disableNext = false;
   constructor(private public_service:PublicService , private cdRef: ChangeDetectorRef , public element:ElementRef ,private translate:TranslateService ,private observer: BreakpointObserver) {  
- 
+    const selected_countries= JSON.parse(localStorage.getItem('selected_countries')||'{}')
+    if(Object.keys(selected_countries).length==0) {  
+      this.city_id=selected_countries?.city_id  
+    }
+
     window.scrollTo({
       top:  0,
       behavior: 'smooth',
@@ -168,6 +172,8 @@ export class HomePageComponent implements OnInit{
      }
     })
     
+    
+
     this.observer.observe(['(max-width:800px)']).subscribe((screenSizes: any) => {
       if (screenSizes.matches) {
        this.mob_toggle=true
@@ -181,6 +187,17 @@ export class HomePageComponent implements OnInit{
 //  const image =   openai.images.generate({ prompt: "A cute baby sea otter" });
 
 //  console.log("imageimageimage",image )
+   this.public_service.getCountriesRefresh().subscribe((data:any)=>{
+     if(data) {
+      this.public_service.Home().subscribe((res:any)=>{
+      this.list_show=false;
+      // console.log("topHomeData" ,res)
+      this.product_arr=res?.data['top_rated_products']
+      this.service_arr=res?.data['top_rated_services']
+      this.seller_arr=res?.data['top_rated_providers']
+    })
+     }
+    })
   }
   
   ngOnInit(): void {
@@ -224,9 +241,10 @@ export class HomePageComponent implements OnInit{
 
   topHomeData() {
    this.list_show=true;
+   
     this.public_service.Home().subscribe((res:any)=>{
       this.list_show=false;
-      // console.log("Home Home Home Home" ,res?.data['top_rated_products'] ,res?.data['top_rated_services']  )
+      // console.log("topHomeData" ,res)
       this.product_arr=res?.data['top_rated_products']
       this.service_arr=res?.data['top_rated_services']
       this.seller_arr=res?.data['top_rated_providers']

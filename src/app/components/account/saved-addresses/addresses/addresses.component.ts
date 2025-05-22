@@ -15,11 +15,17 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 export class AddressesComponent implements OnInit {
   modalRef!: BsModalRef;
   addresses:any=[];
-
-  constructor(private service:ProfileService ,public modalService: BsModalService) {}
+  city_name:any;
+  constructor(private service:ProfileService ,public modalService: BsModalService) {
+    const selected_countries= JSON.parse(localStorage.getItem('selected_countries')||'{}')
+    if(Object.keys(selected_countries).length!=0) {
+      this.city_name=selected_countries?.name
+    }
+  }
 
   ngOnInit(): void {
     this.allAddresses();
+    
   }
 
   allAddresses() {
@@ -39,8 +45,7 @@ export class AddressesComponent implements OnInit {
      
     }); 
   }
-
-  
+ 
   updateAddress(address:any) {
    const initialState:any = {
       data : address 

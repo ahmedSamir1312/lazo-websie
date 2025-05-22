@@ -1,8 +1,18 @@
+@import '../../../../../assets/variables.scss';
 ::ng-deep {
     .mat-stepper-vertical, .mat-stepper-horizontal { 
         padding: 0px !important;
         .mat-horizontal-content-container {
             padding: 0px !important;
+        }
+    }
+
+    .intl_input  {
+        input.form-control {
+            border: none !important; 
+            border-bottom: 1px solid #ebebeb !important; 
+            border-radius: 0px !important; 
+            caret-color: $danger !important; 
         }
     }
 }
@@ -25,3 +35,5 @@
        left: 0px;
     }
 }
+
+ 

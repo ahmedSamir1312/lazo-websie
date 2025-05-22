@@ -1,4 +1,4 @@
-import { Component,  EventEmitter,  HostListener,  Input, OnInit, Output, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component,  HostListener,  Input, OnInit,  ViewChild, ViewEncapsulation } from '@angular/core';
 import { SideFilterComponent } from '../side-filter/side-filter.component';
 import { FilterService } from '../../../services/filter.service';
 import { CommonModule, ViewportScroller } from '@angular/common';
@@ -8,15 +8,16 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { TopService } from '../../../services/top.service';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { ToastrModule, ToastrService } from 'ngx-toastr';
-import { debounceTime, Subject, timer } from 'rxjs';
+import { filter, take, timer } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import { EmptyProductComponent } from '../../../shared/empty-product/empty-product.component';
  // import { InfiniteScrollModule } from 'ngx-infinite-scroll';
  import Aos from 'aos';
 import { TranslateModule } from '@ngx-translate/core';
-import { EventEmitterService } from '../../../services/event-emitter.service';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { PublicService } from '../../../services/public.service';
+ 
 // import { NgxSpinnerService } from '@hardpool/ngx-spinner/src/app/ngx-spinner/ngx-spinner/ngx-spinner.service';
  
 
@@ -59,9 +60,10 @@ export class FilterPageComponent  implements OnInit {
   public shipment_type:any;
   toggle:boolean=false;
   mob_toggle_filter:boolean=false ;
-  hide_clear_btn:boolean = false;
+  hide_clear_btn:boolean = false; 
+  refreshing = false;
   // private changeSubject = new Subject<any>();
-  constructor(private observer: BreakpointObserver  , private eventEmitterService: EventEmitterService ,private filter_service:FilterService ,private spinner:NgxSpinnerService ,private top_service:TopService , private router:Router ,private route:ActivatedRoute , private toastr: ToastrService ,private viewPortScroller:ViewportScroller){ //, private toastr: ToastrService
+  constructor(private observer: BreakpointObserver  , private public_service: PublicService ,private filter_service:FilterService ,private spinner:NgxSpinnerService ,private top_service:TopService , private router:Router ,private route:ActivatedRoute , private toastr: ToastrService ,private viewPortScroller:ViewportScroller){ //, private toastr: ToastrService
     this.observer.observe([ Breakpoints.XSmall, Breakpoints.Small , Breakpoints.Medium  , Breakpoints.Medium , Breakpoints.Large ,Breakpoints.XLarge ] ).subscribe((screenSizes: any) => { // ['(max-width:800px)']
       if (screenSizes.matches) {
        
@@ -322,7 +324,6 @@ export class FilterPageComponent  implements OnInit {
   
   ngOnInit(): void {
     Aos.init();  
-   
   } 
  
   filterSellers(form:any) {

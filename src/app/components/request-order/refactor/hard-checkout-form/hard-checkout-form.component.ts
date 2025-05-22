@@ -317,7 +317,7 @@ export class HardCheckoutFormComponent implements OnInit {
     }
     const errors:any = []
     Object.entries(form).forEach((obj:any)=>{
-      if(!obj[1]){
+      if(!obj[1] && obj[0]!='recipient_landmark'){
         errors.push(obj[0])
       }
     })

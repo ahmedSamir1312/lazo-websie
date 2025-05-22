@@ -14,6 +14,8 @@ import { TopService } from "../../services/top.service";
 import { BsModalRef, BsModalService } from "ngx-bootstrap/modal";
 import { TopbarFilterComponent } from "../../components/filter/topbar-filter/topbar-filter.component";
 import { CountriesComponent } from "../countries/countries.component";
+import { timer } from "rxjs";
+import { ResetCartComponent } from "../reset-cart/reset-cart.component";
  
 @Component({
   selector: 'app-navbar', 
@@ -171,6 +173,7 @@ export class NavbarComponent implements OnInit {
     this.user={}
     sessionStorage.removeItem('cart_count');
     localStorage.removeItem("current_admin");
+    localStorage.removeItem("selected_countries");
     localStorage.removeItem("token") ;
     sessionStorage.removeItem('list')
     sessionStorage.removeItem('web')
@@ -182,7 +185,7 @@ export class NavbarComponent implements OnInit {
       this.router.navigate(['/'])
     } 
     else {
-      this.service.Home().subscribe((res:any)=>{
+       this.service.Home().subscribe((res:any)=>{
         this.service.setPublicHomeRefresh(res)
      })
     }
@@ -229,7 +232,16 @@ export class NavbarComponent implements OnInit {
   }
  
   addLocation() {
-    this.modalRef =this.modalService.show(CountriesComponent, {class:'modal-lg'}); // modal-dialog-centered
+   
+   this.modalRef =this.modalService.show(CountriesComponent, {class:'modal-lg' ,backdrop: 'static', keyboard: false}); // modal-dialog-centered
+    
+   this.modalRef.onHidden?.subscribe(() => {
+    timer(1000).subscribe(()=>{
+       this.router.navigate(['/'])
+    })
+   })
+    
+   
   }
   
   collection_id:any ;
