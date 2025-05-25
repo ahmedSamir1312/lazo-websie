@@ -47,7 +47,6 @@ export class MapComponent implements OnInit{
   ngAfterViewInit() {
     if(this.data) { // from checkout
       this.address=this.data.location;
-      console.log("from checkout",this.data)
       const lat=Number(this.data.latlong.split(',')[0]);
       const lng=Number(this.data.latlong.split(',')[1]);
       this.position={lat:lat,lng:lng}
@@ -58,7 +57,6 @@ export class MapComponent implements OnInit{
     }
 
     if(this.address_data) { // from addresses
-     console.log("from address",this.data)
      this.position= {lat:Number(this.address_data.lat),lng:Number(this.address_data.lng)} ;
       this.markerPositions[0]= this.position;
       this.options.center=this.position ;
@@ -105,7 +103,6 @@ export class MapComponent implements OnInit{
         const typeMatch = component.types.includes("locality") || component.types.includes("administrative_area_level_1");
         const nameMatch =
           component.long_name.includes(this.governorate) 
-          // console.log("isInRegion",component.long_name)
           return typeMatch && nameMatch;
         });
   
@@ -118,7 +115,6 @@ export class MapComponent implements OnInit{
           }
           this.event.emit(form) ;
           this.is_available_address=true;
-          // console.log("address",this.address)
         } 
         else {
           this.is_available_address=false;
@@ -157,16 +153,17 @@ export class MapComponent implements OnInit{
     this.markerPositions[0]={ lat, lng } ;  
     this.map.panTo({ lat, lng });
     this.map.zoom = 4;
-    this.address=response.display_name
-    this.position={lat:lat,lng:lng}
+   // this.address=response.display_name
+   // this.position={lat:lat,lng:lng}
 
-    let form ={
-      lat: lat ,
-      long: lng,
-      location:this.address
-    }
-    this.modalRef.content = form
-    this.event.emit(form) ;
+    // let form ={
+    //   lat: lat ,
+    //   long: lng,
+    //   location:this.address
+    // }
+   this.getLocationName({lat:lat , lng:lng})
+    // this.modalRef.content = form
+    // this.event.emit(form) ;
     }, (error:any) => {
     });
   }

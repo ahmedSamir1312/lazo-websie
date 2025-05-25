@@ -10,7 +10,7 @@ export const routes: Routes = [
   // },
   {
     path: 'auth',
-    component: AuthLayoutComponent, 
+    component: AuthLayoutComponent,  
     loadChildren: () => import('./components/auth/auth-routing-module').then((m) => m.AuthRoutingModule)
   },
   { 
@@ -48,5 +48,5 @@ export const routes: Routes = [
   
 ];
  
-  
+   
  

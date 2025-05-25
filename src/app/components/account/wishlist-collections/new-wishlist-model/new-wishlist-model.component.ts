@@ -1,6 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule,ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { CartService } from '../../../../services/cart.service';
@@ -9,7 +11,7 @@ import { CartService } from '../../../../services/cart.service';
 @Component({
   selector:  'new-wishlist-model',
   standalone: true,
-  imports: [CommonModule,FormsModule,ReactiveFormsModule], 
+  imports: [CommonModule,FormsModule,ReactiveFormsModule,MatInputModule,MatFormFieldModule], 
   templateUrl: './new-wishlist-model.component.html',
   styleUrl: './new-wishlist-model.component.scss'
 })

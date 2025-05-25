@@ -55,12 +55,14 @@ export class PaymentSuccessComponent implements OnInit{
         sessionStorage.removeItem("soft_list_ids")
         sessionStorage.removeItem("soft_list_prices")
 
+        sessionStorage.removeItem('cart_count')
         this.public_service.setCartNotificationRefresh(0)
-        this.public_service.setCartNotificationRefresh(0)
+     
         break ;
       };
       case 'Rejected' : {
         this.status=false;
+        this.public_service.setCartNotificationRefresh(sessionStorage.getItem('cart_count'))
         // sessionStorage.removeItem("soft_list_names")
         // sessionStorage.removeItem("soft_list_ids")
         // sessionStorage.removeItem("soft_list_prices")

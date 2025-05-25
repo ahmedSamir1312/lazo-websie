@@ -33,7 +33,7 @@ export class AddressComponent implements OnInit {
   constructor(private formBuilder:FormBuilder , private service:ProfileService ,public modalService: BsModalService) {
     this.selected_countries =JSON.parse(localStorage.getItem('selected_countries')|| '{}')
     if(Object.keys(this.selected_countries).length!=0) {
-      console.log("selected_countries",this.selected_countries)
+      //console.log("selected_countries",this.selected_countries)
     }
    }
 
@@ -51,7 +51,6 @@ export class AddressComponent implements OnInit {
   
   ngAfterViewInit() {
    if(this.data) {
-    
       timer(1000).subscribe(()=>{
         this.form.patchValue({
           recipient_name :this.data?.recipient_name ,
@@ -63,13 +62,10 @@ export class AddressComponent implements OnInit {
           lng:this.data?.lng ,
         })
       })
-    
     }
-    console.log("FFFFF",this.data)
   }
 
   getUserLocation(event:any ) {
- 
     if(Object.keys(event).length!=0) {
       this.form.patchValue({
         recipient_address:event.location,
@@ -114,6 +110,5 @@ export class AddressComponent implements OnInit {
      this.modalService.hide()
      this.locationEvent.emit({type:this.data?'edit':'add',data:res?.data})
     })
-
   }
 }

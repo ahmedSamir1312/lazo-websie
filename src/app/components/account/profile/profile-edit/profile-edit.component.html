@@ -14,33 +14,57 @@
                 <form [formGroup]="form" class="profile p-2">    
                     <div class="row">
                         
-                        <div class="form-floating col-12 mb-3">
+                        <!-- <div class="form-floating col-12 mb-3">
                             <input autocomplete="off" type="email" class="form-control" id="email" placeholder="{{'PLACEHOLDERS.REQUIRED_EMAIL'|translate}}" formControlName="email">
                             <label for="email">{{'PLACEHOLDERS.REQUIRED_EMAIL'|translate}}</label>
-                            <!-- @if(submitted && f.email?.errors) { 
-                                <div class="errors">
-                                    @if(f.email.errors.required) { 
-                                    <p class="text-danger mt-2"> {{'VALIDATION.REQUIRED_MESSAGE' |translate}}</p>
-                                    }
-                                    @else if(f?.email.errors?.pattern) { 
-                                        <p class="text-danger mt-2"> *Ex : myAccount&#64;gmail.com </p>
-                                    }
-                                </div>
-                            } -->
                         </div>
 
                         <div class="form-floating col-12 mb-3">
                             <input autocomplete="off" type="text" class="form-control" id="name" placeholder="{{'PLACEHOLDERS.FULL_NAME'|translate}}" formControlName="name">
                             <label for="name"> {{'PLACEHOLDERS.FULL_NAME'|translate}}</label>
+                        </div> -->
+
+                        <div class="mat_inpt col-12 mb-3"> 
+                            <mat-form-field>
+                                <mat-label [ngClass]="{'is-invalid':submitted && f?.email?.errors}"> {{'PLACEHOLDERS.REQUIRED_EMAIL'|translate}} </mat-label>
+                                <input id="email" matInput formControlName="email" autocomplete="off"> 
+                            </mat-form-field>
+                            <!-- @if(submitted && f?.email?.errors?.required) { 
+                                <div class="errors">
+                                  <p class="text-danger mt-2"> {{'PLACEHOLDERS.REQUIRED_EMAIL' |translate}} </p>
+                                </div>
+                            } -->
                         </div>
-                
-                        <div class="col-12 form-group ">
+
+                        <div class="mat_inpt col-12 mb-3"> 
+                            <mat-form-field>
+                                <mat-label [ngClass]="{'is-invalid':submitted && f?.name?.errors}"> {{'PLACEHOLDERS.FULL_NAME'|translate}} </mat-label>
+                                <input id="name" matInput formControlName="name" autocomplete="off"> 
+                            </mat-form-field>
+                            <!-- @if(submitted && f?.name?.errors?.required) { 
+                                <div class="errors">
+                                  <p class="text-danger mt-2"> {{'PLACEHOLDERS.FULL_NAME' |translate}} </p>
+                                </div>
+                            } -->
+                        </div>
+                        <div class="mat_inpt col-12 mb-3"> 
+                            <mat-form-field>
+                                <mat-label>{{'PLACEHOLDERS.CITY'|translate}}</mat-label>
+                                <mat-select formControlName="city_id">
+                                @for(city of cities ; track city){  
+                                    <mat-option [value]="city?.id"> {{city?.name}} </mat-option>
+                                }
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                           
+                       <!-- <div class="col-12 form-group ">
                             <ng-select  class="mt-1" placeholder="{{'PLACEHOLDERS.CITY'|translate}}"  formControlName="city_id"  [multiple]="false">
                                 @for(city of cities ; track city){  
                                     <ng-option [value]="city?.id"> {{city?.name}} </ng-option>
                                 }
                             </ng-select>
-                        </div>
+                        </div> -->
 
                         <div class="col-12">
                             <div class="row">
@@ -52,11 +76,10 @@
                                 </div>
                             </div>
                         </div>
-                       
-                         
+                        
 
                         <a class="text-danger my-3" (click)="deleteAccount()">
-                            <img src="assets/icons/trash_can.svg" alt="trash_can" loading="lazy">
+                            <img src="assets/icons/trash_can.svg" alt="trash_can" loading="lazy" style="vertical-align: sub;">
                             Delete Account </a>
                     </div>
                 </form>

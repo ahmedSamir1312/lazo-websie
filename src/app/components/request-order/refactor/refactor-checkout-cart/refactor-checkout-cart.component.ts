@@ -5,13 +5,11 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { BsComponentRef } from 'ngx-bootstrap/component-loader';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { ToastrService } from 'ngx-toastr';
 import { map } from 'rxjs';
 import { CartService } from '../../../../services/cart.service';
 import { OrdersService } from '../../../../services/orders.service';
-import { RefactorCheckoutService } from '../../../../services/refactor-checkout.service';
 import { UnauthWishlistComponent } from '../../../../shared/unauth-wishlist/unauth-wishlist.component';
  
 @Component({
@@ -49,7 +47,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
   public refactor_type:any = this.route.snapshot.params['type'];
   public cart_id:number=0;
   public modalRef!:BsModalRef;
-  constructor(private refactor_service:RefactorCheckoutService ,private snackBar:MatSnackBar ,private modalService:BsModalService,private cart:CartService , private service:OrdersService  ,private translate:TranslateService,private toastr: ToastrService ,private router:Router , private route:ActivatedRoute){
+  constructor(private snackBar:MatSnackBar ,private modalService:BsModalService,private cart:CartService , private service:OrdersService  ,private translate:TranslateService,private toastr: ToastrService ,private router:Router , private route:ActivatedRoute){
    // console.log("refactor_type",this.refactor_type !='instant')
     if(localStorage.getItem('session_id')){
       this.session_id=localStorage.getItem('session_id')
@@ -109,9 +107,9 @@ export class RefactorCheckoutCartComponent implements OnInit {
            }
         })
       }
-      
+     
       if(this.refactor_type !='instant') {
-        if(res?.cart_item_id) { 
+        if(res?.cart_item_id || this.cart_id ) { 
           let form :any = {
             cart_id :  res?.cart_item_id || this.cart_id ,
             promocode: this.code || null ,

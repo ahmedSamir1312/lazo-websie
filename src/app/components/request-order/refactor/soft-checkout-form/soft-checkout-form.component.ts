@@ -33,7 +33,7 @@ export class SoftCheckoutFormComponent implements OnInit {
       delivery_time:[null, Validators.required],
       delivery_date:[null, Validators.required],
       receiver_name:[null, Validators.required ],
-      receiver_phone_number:[null,[Validators.required , Validators.pattern("^(5)([0-9]){8,10}$") ]],
+      receiver_phone_number:[null,Validators.required ], //[Validators.pattern("^(5)([0-9]){8,10}$") ]
       card_to:[null], 
       card_from:[null],  
       card_message :[null], 

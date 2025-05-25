@@ -132,13 +132,15 @@
 
                 @if(type=='product') {   <!-- Product Details--> 
                   <ul class="list-unstyled mb-0">
-                    <li class="position-relative"> 
-                      <span> Type : </span>
-                      <span class="text-secondary multi text-decoration-underline cutsome_tooltip"> {{(details?.type=='various_gifts') ? 'Unready Gift' : 'Ready Gift'}} 
+                    <li class=" "> 
+                      <span> Type : </span> 
+                      <span class="position-relative text-danger multi text-decoration-underline cutsome_tooltip"> 
+                        {{(details?.type=='various_gifts') ? 'Unready Gift' : 'Ready Gift'}} 
                         <a class="fw-semibold" href="javascript:void(0);" role="button" attr.data-bubble="{{(details?.type=='various_gifts') ? ('These gift will be delivered with packaging.') :  ('These gift will be delivered with no packaging.')}}">      
                           <img src="assets/shared/gift.svg" alt="cutsome_tooltip"  loading="lazy"/> 
                         </a>
                       </span>
+                      
                     </li>
 
                 
@@ -191,7 +193,7 @@
                       <span class="text-secondary"> {{details?.duration}}</span>
                     </li>
 
-                    <li> 
+                    <!-- <li> 
 
                       <span>{{'PRODUCT_DETAILS.CARD_TYPE'|translate}}</span>
                       <ng-container [ngSwitch]="details?.card_type">
@@ -205,7 +207,7 @@
                     <li> 
                       <span>{{'PRODUCT_DETAILS.HARD_PRICE'|translate}}</span>
                       <span class="text-secondary"> {{ details?.card_price || 0}} {{'APP.SAR'|translate}}</span>
-                    </li>
+                    </li> -->
         
                     <li class="position-relative"> 
                       <!-- <span>{{'PRODUCT_DETAILS.CARD_DATE'|translate}}</span> 

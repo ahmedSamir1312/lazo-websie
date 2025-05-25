@@ -3,18 +3,20 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
  
 import { ToastrService } from 'ngx-toastr';
- 
+import {MatSelectModule} from '@angular/material/select';
 import { PublicService } from '../../../../services/public.service';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ProfileService } from '../../../../services/profile.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
  
 
 @Component({
   selector: 'app-profile-edit',
   standalone: true,
-  imports: [CommonModule , FormsModule , ReactiveFormsModule ,TranslateModule, NgSelectModule , RouterModule ],
+  imports: [CommonModule , FormsModule , ReactiveFormsModule ,TranslateModule, NgSelectModule , RouterModule,MatSelectModule ,MatInputModule,MatFormFieldModule],
   templateUrl: './profile-edit.component.html',
   styleUrl: './profile-edit.component.scss'
 })
@@ -26,7 +28,7 @@ export class ProfileEditComponent implements OnInit{
   public cities:any=[];
   public details:any ;
   public form!:FormGroup ;
-  
+  submitted:boolean=false;
  
   constructor( private formBuilder:FormBuilder  ,  private service:ProfileService , private public_service:PublicService,private toastr:ToastrService , private router:Router , private route:ActivatedRoute ,private translate:TranslateService) {
     this.form = this.formBuilder.group({ 
@@ -49,6 +51,7 @@ export class ProfileEditComponent implements OnInit{
   }
 
   saveProfile() {
+    this.submitted=true;
     this.service.editProfile(this.form.value).subscribe((res:any)=>{
       if(res?.status) {
       //  this.toastr.success(res?.message ,'Success');
@@ -125,7 +128,9 @@ export class ProfileEditComponent implements OnInit{
   //   }
   // }
 
-
+  get f():any {
+    return this.form.controls;
+  }
   deleteAccount(){ 
     this.service.deleteUserAccount().subscribe((res:any)=>{
        this.toastr.success(res?.message , 'success')

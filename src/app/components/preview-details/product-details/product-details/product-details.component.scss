@@ -122,14 +122,13 @@
 .cutsome_tooltip{ 
 a   {
   position: absolute;
-  z-index: 9;
-  left: 140px;
-  top: 20px;
-  display: block;
+  z-index: 9;  
+  right: -30px;
+  top: 12px;
   min-height: 40px;
-  width: 20px;
   text-align: center;
   color: #424141;
+  
   transform: translate3d(-50%, -50%, 30px);
   &:before,
   &:after {
@@ -170,7 +169,8 @@ a   {
 
   img {
     vertical-align: sub; 
-    filter: brightness(0) saturate(100%) invert(57%) sepia(0%) saturate(1087%) hue-rotate(149deg) brightness(101%) contrast(77%);
+    // filter: brightness(0) saturate(100%) invert(57%) sepia(0%) saturate(1087%) hue-rotate(149deg) brightness(101%) contrast(77%);
+    filter: brightness(0) saturate(100%) invert(13%) sepia(82%) saturate(4694%) hue-rotate(11deg) brightness(77%) contrast(119%);
   }
 
   }

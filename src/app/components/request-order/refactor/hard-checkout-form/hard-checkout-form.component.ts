@@ -53,7 +53,7 @@ export class HardCheckoutFormComponent implements OnInit {
       // promocode:[null], 
       order_type:[null, Validators.required ], //'self_order'
       receiver_name:[null, Validators.required ],
-      receiver_phone:[null,[Validators.required , Validators.pattern("^(5)([0-9]){8,10}$")]], 
+      receiver_phone:[null,Validators.required ], //[Validators.pattern("^(5)([0-9]){8,10}$") ]
       card_to:[null], 
       card_from:[null], //name
       card_message :[null, Validators.required], 

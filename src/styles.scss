@@ -18,7 +18,6 @@ html, body {
   // height: 100vh;  
   background-color:$grey;
   scroll-behavior: smooth;
- 
  // font-family: myFirstFont !important;
 }
 
@@ -878,7 +877,7 @@ input::-webkit-inner-spin-button {
  
 ////////////////////floating-label////////////////////
   .form-floating > label {
-    left: 10px;
+    // left: 10px;
     color:$secondary !important;
   }
 

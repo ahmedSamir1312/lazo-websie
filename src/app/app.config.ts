@@ -63,7 +63,7 @@ export const appConfig: ApplicationConfig = {
      RefactorCheckoutService,
      EventEmitterService,
      MatDialogModule,
-   importProvidersFrom(TranslateModule.forRoot({
+    importProvidersFrom(TranslateModule.forRoot({
     defaultLanguage: 'en',
         loader: {
             provide: TranslateLoader,
