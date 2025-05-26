@@ -22,11 +22,12 @@ import { ToastrService } from 'ngx-toastr';
  
 import {MatInputModule} from '@angular/material/input';
 import {MatFormFieldModule} from '@angular/material/form-field';
+import { CountryISO, NgxIntlTelInputModule } from 'ngx-intl-tel-input';
 
 @Component({
   selector: 'hard-checkout-form',
   standalone: true,
-  imports: [CommonModule,TranslateModule, FormsModule ,ReactiveFormsModule ,CarouselModule ,NgSelectModule ,MatSlideToggleModule , MatInputModule ,MatFormFieldModule],
+  imports: [CommonModule,TranslateModule, FormsModule ,ReactiveFormsModule ,CarouselModule ,NgSelectModule ,MatSlideToggleModule ,NgxIntlTelInputModule, MatInputModule ,MatFormFieldModule],
   templateUrl: './hard-checkout-form.component.html',
   styleUrl: './hard-checkout-form.component.scss'
 })
@@ -41,7 +42,8 @@ export class HardCheckoutFormComponent implements OnInit {
   @Output()hard = new EventEmitter<any>();
   // public minDate :any ; 
   // public maxDate:any;
-  user:any 
+  user:any;
+  CountryISO = CountryISO;
   constructor(private profile_service:ProfileService,private refactor_service:RefactorCheckoutService , private auth:AuthService ,private toastr:ToastrService ,private formBuilder:FormBuilder ,public modalService: BsModalService ) {
     this.auth.currentUser.subscribe((currentUserSubject:any) => {
       this.user = currentUserSubject ; 
@@ -54,6 +56,7 @@ export class HardCheckoutFormComponent implements OnInit {
       order_type:[null, Validators.required ], //'self_order'
       receiver_name:[null, Validators.required ],
       receiver_phone:[null,Validators.required ], //[Validators.pattern("^(5)([0-9]){8,10}$") ]
+      intl_phone:[null,Validators.required],
       card_to:[null], 
       card_from:[null], //name
       card_message :[null, Validators.required], 
@@ -85,6 +88,7 @@ export class HardCheckoutFormComponent implements OnInit {
       this.form.patchValue({
         order_type:hard?.order_type || null  ,
         receiver_name:hard?.receiver_name || null  ,
+        intl_phone:hard?.receiver_phone || null  ,
         receiver_phone:hard?.receiver_phone || null  ,
         card_to:hard?.card_to || null  , 
         card_from:hard?.card_from || null  ,
@@ -258,11 +262,7 @@ export class HardCheckoutFormComponent implements OnInit {
 
   selected_date_time:any =''
   openCalenderModel(){
-  // const initialState :any= {
-  //     data:{location:this.form.value.receiver_address, latlong:this.form.value.lat_lng}
-  //   };
-
-  //initialState,
+ 
     this.modalRef = this.modalService.show(TimeDateCalenderComponent, { class:'modal-md modal-dialog-centered'}); //,backdrop:'static' ,keyboard:false
     this.modalRef.content.dateEvent.subscribe((date:any) => {
       //console.log("date",date)
@@ -276,12 +276,17 @@ export class HardCheckoutFormComponent implements OnInit {
       }
     });
   } 
-   allAddresses() {
+  allAddresses() {
     this.profile_service.showAddresses().subscribe((res:any)=>{
       this.addresses=res['data'];
     })
   }
- 
+  getPhoneNumber() {
+    this.form.patchValue({
+      receiver_phone:this.form.value.intl_phone?.internationalNumber
+    }) 
+  }
+    
   addess_id:any=0
   selectAddress(address:any) {
     this.addess_id =address?.id

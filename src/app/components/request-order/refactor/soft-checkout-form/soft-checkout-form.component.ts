@@ -10,10 +10,11 @@ import { RefactorCheckoutService } from '../../../../services/refactor-checkout.
 import moment from 'moment';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { TimeDateCalenderComponent } from '../time-date-calender/time-date-calender.component';
+import { CountryISO, NgxIntlTelInputModule } from 'ngx-intl-tel-input';
 @Component({
   selector: 'soft-checkout-form',
   standalone: true,
-  imports: [CommonModule,TranslateModule, FormsModule ,ReactiveFormsModule,MatDatepickerModule,  MatNativeDateModule , MatInputModule ,MatFormFieldModule],
+  imports: [CommonModule,TranslateModule, FormsModule ,ReactiveFormsModule,MatDatepickerModule,NgxIntlTelInputModule,  MatNativeDateModule , MatInputModule ,MatFormFieldModule],
   templateUrl: './soft-checkout-form.component.html',
   styleUrl: './soft-checkout-form.component.scss'
 })
@@ -27,12 +28,14 @@ export class SoftCheckoutFormComponent implements OnInit {
   public startTime=moment("09:00 AM", "hh:mm A");
   public endTime=moment("03:00 PM", "hh:mm A");
   am_time:boolean=false;
-  pm_time:boolean=false
+  pm_time:boolean=false;
+  CountryISO = CountryISO;
   constructor(private formBuilder:FormBuilder ,private refactor_service:RefactorCheckoutService ,public modalService: BsModalService) {
     this.form = this.formBuilder.group({
       delivery_time:[null, Validators.required],
       delivery_date:[null, Validators.required],
       receiver_name:[null, Validators.required ],
+      intl_phone:[null,Validators.required],
       receiver_phone_number:[null,Validators.required ], //[Validators.pattern("^(5)([0-9]){8,10}$") ]
       card_to:[null], 
       card_from:[null],  
@@ -45,6 +48,7 @@ export class SoftCheckoutFormComponent implements OnInit {
         delivery_time: soft?.delivery_time || null ,
         delivery_date:soft?.delivery_date || null ,
         receiver_name:soft?.receiver_name || null ,
+        intl_phone:soft?.receiver_phone_number || null ,
         receiver_phone_number:soft?.receiver_phone_number || null ,
         card_to:soft?.card_to || null , 
         card_from:soft?.card_from || null ,  
@@ -65,7 +69,7 @@ export class SoftCheckoutFormComponent implements OnInit {
     // this.currentTimePeriod =  moment() 
      
   }
-  
+ 
   ngOnInit(): void {
     this.form.valueChanges.subscribe((value) => {
       // if(this.form.valid) {}
@@ -73,7 +77,13 @@ export class SoftCheckoutFormComponent implements OnInit {
       // console.log('soft Form value changed:', this.form.value);
     });
   }
- 
+  
+  getPhoneNumber() {
+    this.form.patchValue({
+      receiver_phone_number:this.form.value.intl_phone?.internationalNumber
+    }) 
+  }
+   
   // dateRangeFilter = (d: Date | null): boolean => {
   //   // this.currentTimePeriod =  moment() 
   //   if(this.currentTimePeriod.isBetween(moment("15:00 PM", "hh:mm A"), moment("24:00 AM", "hh:mm A"))){

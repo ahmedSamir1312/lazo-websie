@@ -432,7 +432,8 @@ export class RefactorCheckoutComponent implements OnInit {
             if(!event?.type) {
               return ;
             }
-
+            delete this.hard_cart_output_form['gift_box_id'];
+            delete this.hard_cart_output_form['intl_phone'];
             send_form = {
               promocode:this.form.value.promocode,
               payment_method:this.form.value.payment_method,
@@ -446,7 +447,7 @@ export class RefactorCheckoutComponent implements OnInit {
               this.order_service.makeOrder(send_form).subscribe((res:any)=>{
                 //console.log("type====>ready-made" , send_form, res) 
                 localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
-               // window.location.href = res?.data?.payment_link;
+                window.location.href = res?.data?.payment_link;
               },(err:any)=>{
                 this.toastr.error(err?.error?.errors[0],'Error')
               })
@@ -460,7 +461,7 @@ export class RefactorCheckoutComponent implements OnInit {
               stepper.next();
             }
             else if(this.counter>1&& stepper.selectedIndex==1){
-             
+              delete this.hard_cart_output_form['intl_phone'];
               send_form = {
                 promocode:this.form.value.promocode,
                 payment_method:this.form.value.payment_method,
@@ -485,6 +486,7 @@ export class RefactorCheckoutComponent implements OnInit {
           }
 
           case 'instant': {
+            delete this.soft_cart_output_form['intl_phone'];
             send_form = {
               promocode:this.form.value.promocode,
               payment_method:this.form.value.payment_method,

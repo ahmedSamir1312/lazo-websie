@@ -24,7 +24,7 @@ export class WishlistCaseTemplateComponent implements OnInit {
   }
 
   ngOnChanges(changes:SimpleChanges) { 
-    console.log("changes",changes)
+   // console.log("changes",changes)
     if(this.data.step!=0) {  
       this.show_item=this.data.show ;
       this.items =this.data.wishlist_items ;
@@ -39,9 +39,8 @@ export class WishlistCaseTemplateComponent implements OnInit {
       this.step =this.data.step ;
     } 
 
-  console.log("data",this.data)
-  // console.log("data",this.data)
-    
+  //console.log("data",this.data)
+   
   }
 
 }

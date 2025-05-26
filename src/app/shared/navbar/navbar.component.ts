@@ -57,7 +57,7 @@ export class NavbarComponent implements OnInit {
     this.service.getCountriesRefresh().subscribe((data:any)=>{
      if(data) {
       this.selected_city=data;
-      console.log("selected_city",this.selected_city)
+      //console.log("selected_city",this.selected_city)
      }
      else if(Object.keys(JSON.parse(localStorage.getItem('selected_countries') || '{}')).length!=0){
      this.selected_city=JSON.parse(localStorage.getItem('selected_countries') || '{}')

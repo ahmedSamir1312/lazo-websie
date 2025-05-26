@@ -154,7 +154,7 @@ export class FilterPageComponent  implements OnInit {
     // });
   
     this.top_service.getPublicSearchRefresh().subscribe((res)=>{
-    //console.log("REEEESASDASDSADASDASDSA",res)
+    //console.log("getPublicSearchRefresh",res)
       if(res) {
         this.searchInputValue=res;
       }
@@ -239,7 +239,7 @@ export class FilterPageComponent  implements OnInit {
               // let storedForm:any=JSON.parse(storedWeb)  
               
               if( Object.keys(storedForm).length !=0)  { 
-                console.log("DDFDFJJJJJJJJJJ",storedForm)
+                //console.log("storedForm",storedForm)
                 // let storedForm:any=JSON.parse(storedWeb)  
                 if( storedForm.type) { 
                   this.scroll_form= storedForm
@@ -506,7 +506,6 @@ export class FilterPageComponent  implements OnInit {
     sessionStorage.removeItem('SubSelectedForm')
     let storedWeb:any = sessionStorage.getItem('web');
     if(storedWeb) {  // incase of using sidebar 
-     //console.log("AAAAAAAAAAAAA")
       let storedForm=JSON.parse(storedWeb)  
        if(storedForm?.type) { 
         // if(this.searchInputValue) {
@@ -530,7 +529,7 @@ export class FilterPageComponent  implements OnInit {
       }
     }
     else { // incase of don't using sidebar (filter with category , occasions , products , services , stores )
-     // console.log("BBBBBBBBBBB" ,this.address_result)
+     // console.log("address_result" ,this.address_result)
       switch(this.address_result){
         case 'category': { 
           this.router.navigate(['/filter'], {queryParams: { 'type':'stores'}}); 

@@ -50,7 +50,7 @@ export class FilterStoreCategoriesComponent implements OnInit {
        
         }
         if(value?.selected && value?.selected.length!=0) {
-         console.log("ASSAD",value?.selected)
+         //console.log("selected",value?.selected)
            this.rolecategories=value?.selected//.map((item:any) => item.id)
           //  this.rolecategories=this.rolecategories.map((item:any) => item.id)
            timer(500).subscribe(()=>{

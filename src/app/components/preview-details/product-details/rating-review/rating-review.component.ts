@@ -33,11 +33,11 @@ public isMobile:boolean=false;
   }
 
   ngOnInit(): void {
-    console.log("data",this.data);
+    //console.log("data",this.data);
     
     this.feed_details=this.data ; 
     this.feeds=this.data?.ratings
-    console.log("ratingsratingsratingsratingsratings",this.feed_details)
+   //console.log("feed_details",this.feed_details)
   }
 
 }

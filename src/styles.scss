@@ -1082,6 +1082,7 @@ input::-webkit-inner-spin-button {
 /////////////////////////animated auth btn///////////////////////
    
   ::ng-deep {
+ 
 
     .star .star-half {
       background-color: #ffc107 !important;
@@ -1187,3 +1188,8 @@ input::-webkit-inner-spin-button {
   }
 }
  
+
+.mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover>.mat-calendar-body-cell-content:not(.mat-calendar-body-selected):not(.mat-calendar-body-comparison-identical) {
+  background-color: $soft-danger !important;
+       
+}

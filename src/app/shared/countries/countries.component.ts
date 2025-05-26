@@ -62,7 +62,7 @@ export class CountriesComponent implements OnInit {
   countryList() {
     this.public_service.allCountries().subscribe((res:any)=>{
       this.countries=res['data']
-      console.log("countries",this.countries)
+      //console.log("countries",this.countries)
       this.cityList(this.countries[0]?.id)
       this.form.patchValue({
         country_id:this.countries[0]?.id ,
@@ -75,7 +75,7 @@ export class CountriesComponent implements OnInit {
     this.public_service.getCityByCountryId(country_id).subscribe((res:any)=>{
       this.spinner.hide();
       this.cities=res['data'];
-      console.log("cities",this.cities)
+     // console.log("cities",this.cities)
       this.form.patchValue({
         city_id:this.cities[0]?.id
       })

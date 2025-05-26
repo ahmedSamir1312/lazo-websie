@@ -11,415 +11,400 @@
     </div>
     
 @if(!toogle_tabs) {  
-    <div class="card mt-4" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"> 
-        <div class="row justify-content-between"> 
-           
-            @if(order?.order_family == "ready_made") {   <!-- all items from one provider--> 
-                <div class="col-lg-1 col-md-2 col-12 text-center align-self-center"> 
-                    <div class="self_made_img" [style.background-image]="'url('+order?.order_items[0]?.provider?.imagePath+')'"></div>
-                </div>
-                <div class="col-lg-11 col-md-10 col-12 text-end align-self-center"> 
-                    <div class="row store">
-                        <div class="col-8 store_name align-self-center"> 
-                            <p class="text-secondary mb-1">{{'ORDERS.STORE_NAME'|translate}}</p>
-                            <h2 class="mb-0 fw-bold"> {{order?.order_items[0]?.provider?.name}}</h2>
+    <div class="row">  
+        <div class="col-xl-9 col-lg-7 col-12">
+            <div class="card">
+                <div class="row" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"> 
+                
+                    @if(order?.order_family == "ready_made") {   
+                    
+                        <div class=" col-12 text-end align-self-center"> 
+                            <div class="row store">
+                                <div class="col-auto text-center align-self-center"> 
+                                    <div class="self_made_img" [style.background-image]="'url('+order?.order_items[0]?.provider?.imagePath+')'"></div>
+                                </div>
+                                <div class="col-auto store_name align-self-center"> 
+                                    <h2 class="mb-0 fw-bold"> {{order?.order_items[0]?.provider?.name |titlecase}}</h2>
+                                </div>
+                            </div>
                         </div>
-
-                        <div class="col-md-4 col-12 order_details_link align-self-center text-end">  <!-- in case of md , lg screen--> 
-                            @if((order?.rejected_providers_ids==null) && (order?.rejected_order_items==null) &&  (tab_name=='new') && (order?.status_id==1)) {
-                                <button class="btn btn-danger" (click)="manageOrder(order?.id,14)">{{'BUTTONS.CANCEL_ORDER'|translate}} </button>   
-                            } 
-                            @else if(tab_name=='finished' && order?.status_id==8) {
-                                <button class="btn btn-danger" (click)="rateOrderProducts()"> {{((order?.rating==null) ? ('BUTTONS.RATE_ITEMS'):('BUTTONS.RATED'))|translate}} </button> 
-                            }
+                    }
+                    @else {    <!-- items from more than one provider--> 
+                        <div class="col-auto text-center align-self-center"> 
+                            <div class="collective_img">
+                                <img src="assets/auth/logo.svg" alt="logo" loading="lazy"> 
+                            </div>
                         </div>
-                    </div>
-                </div>
-            }
-            @else {    <!-- items from more than one provider--> 
-                <div class="col-lg-1 col-md-2 col-12 text-center align-self-center"> 
-                    <div class="collective_img">
-                        <img src="assets/auth/logo.svg" alt="logo" loading="lazy"> 
-                    </div>
-                </div>
-                <div class="col-lg-11 col-md-10 col-12 text-end align-self-center"> 
-                    <div class="row store">
-                        <div class="col-md-8 col-12 store_name">
-                            <p class="text-secondary mb-1">{{'ORDERS.STORE_NAME'|translate}}</p>
+                        <div class="col-auto align-self-center"> 
                             <h2 class="mb-0 fw-bold">{{'ORDERS.MULTIPLE_STORE'|translate}} </h2>
                         </div>
 
-                        <div class="col-md-4 col-12 order_details_link align-self-center text-end"> 
-                            @if((order?.rejected_providers_ids==null) && (order?.rejected_order_items==null) &&  (tab_name=='new') && (order?.status_id==1)) {
-                                <button class="btn btn-danger" (click)="manageOrder(order?.id,14)">{{'BUTTONS.CANCEL_ORDER'|translate}} </button>   
-                            } 
-                            @else if(tab_name=='finished' && order?.status_id==8) {
-                                <button class="btn btn-danger" (click)="rateOrderProducts()"> {{((order?.rating==null) ? ('BUTTONS.RATE_ITEMS'):('BUTTONS.RATED'))|translate}} </button>  
-                            }
-                        </div>
-                    </div>
-                </div>
-
-            }
-
-            <div class="col-12 order_details_btn my-2 align-self-center"> <!-- in case of sm screen--> 
-                @if(tab_name=='new' && order?.status_id==1) {
-                    <button class="btn btn-danger w-100" (click)="manageOrder(order?.id,14)">{{'BUTTONS.CANCEL_ORDER'|translate}} </button>   
-                } 
-                @else if(tab_name=='finished' && order?.status_id==8) {
-                    <button class="btn btn-danger w-100" (click)="rateOrderProducts()"> {{((order?.rating==null) ? ('BUTTONS.RATE_ITEMS'):('BUTTONS.RATED'))|translate}} </button>  
-                }
-            </div>
-
-            <div class="col-12 order_info align-self-center mt-4"> 
-                <h2 class="fw-bold mb-1 px-2"> {{'ORDERS.ORDER_INFO'|translate}} </h2>
-                <ul class="row list-unstyled mb-0 px-2 pt-3">
-                    <li class="col-xl-2 col-md-4 col-12"> 
-                        <img class="details_img" src="assets/orders/order_id.svg" alt="order_id" loading="lazy">  
-                        <h4 class="d-inline"> {{'ORDERS.ORDER_ID'|translate}} </h4>   
-                        <span class="text-secondary mx-1"> {{order?.id}} </span> 
-                    </li>
-
-                    <li class="col-xl-2 col-md-4 col-12"> 
-                        <img class="details_img" src="assets/orders/total_price.svg" alt="total_price" loading="lazy"> 
-                        <h4 class="d-inline"> {{'ORDERS.PRICE'|translate}} </h4>   
-                        <span class="text-secondary mx-1"> {{order?.total_with_shipping_fee}} {{'APP.SAR'|translate}}  </span> 
-                    </li>
-
-                    <li class="col-xl-2 col-md-4 col-12"> 
-                        <img class="details_img" src="assets/orders/items_num.svg" alt="num" loading="lazy">    
-                        <h4 class="d-inline"> {{'ORDERS.ITEMS'|translate}}</h4>   
-                        <span class="text-secondary mx-1"> {{order?.order_items.length}}  {{'ORDERS.ITEMS'|translate}} </span> 
-                    </li>
-
-                    <li class="col-xl-2 col-md-4 col-12"> 
-                        <img class="details_img" src="assets/orders/date.svg" alt="date" loading="lazy"> 
-                        <h4 class="d-inline"> {{'ORDERS.DATE'|translate}} </h4>  
-                        <span class="text-secondary mx-1"> {{(order?.created_at|moment:'YYYY-MM-DD')}}  </span>
-                        <!-- <span class="text-secondary mx-1"> {{order?.delivery_date}}</span>  -->
-                    </li> 
-                  
-                    <li class="col-xl-2 col-md-4 col-12"> 
-                        <img class="details_img" src="assets/orders/time.svg" alt="time" loading="lazy"> 
-                        <h4 class="d-inline"> {{'ORDERS.TIME'|translate}} </h4>  
-                        <span class="text-secondary"> {{order?.delivery_time}} </span> <!-- mx-1-->
-                    </li> 
-                   
-                    <li class="col-xl-2 col-md-4 col-12"> 
-                        <img class="details_img" src="assets/orders/order_status.svg" alt="status" loading="lazy"> 
-                        <h4 class="d-inline"> {{'ORDERS.STATUS'|translate}} </h4>
-                        <span class=" mx-1"> 
-                            @switch(order?.status_id) {
-
-                                @case ('1') {
-                                    <span class="text-yellow"> {{'ORDERS.PENDING'|translate}}</span>
-                                } 
-                                @case ('2') {
-                                    <span class="text-yellow"> {{'ORDERS.PENDING'|translate}}</span>
-                                } 
-                                @case ('3') {
-                                    <span class="text-yellow"> {{'ORDERS.PENDING'|translate}} </span>
-                                } 
-
-                                @case ('4') {
-                                    <span class="text-info"> {{'ORDERS.PREPARING'|translate}}</span>
-                                } 
-                                @case ('5') {
-                                    <span class="text-info"> {{'ORDERS.PREPARING'|translate}}</span>
-                                } 
-                                @case ('5.5') {
-                                    <span class="text-info"> {{'ORDERS.PREPARING'|translate}}</span>
-                                } 
-                                 
-                                @case ('8') {
-                                    <span class="text-success"> {{'ORDERS.FINISHED'|translate}}</span>
-                                } 
-
-                                @case ('10') {
-                                    <span class="text-danger"> {{'ORDERS.CANCELLED'|translate}} </span>
-                                } 
-                                @case ('11') {
-                                    <span class="text-danger"> {{'ORDERS.CANCELLED'|translate}} </span>
-                                } 
-                                @case ('12') {
-                                    <span class="text-danger"> {{'ORDERS.CANCELLED'|translate}}</span>
-                                } 
-                                @case ('14') {
-                                    <span class="text-danger"> {{'ORDERS.CANCELLED'|translate}}</span>
-                                } 
-                            }
-
-                            @if(order?.order_family=='collective') { 
-                                @switch(order?.status_id) {
-                                    @case ('6') {
-                                        <span class="text-info"> {{'ORDERS.PREPARING'|translate}}</span>
-                                    } 
-                                    @case ('6.5') {
-                                        <span class="text-info"> {{'ORDERS.PREPARING'|translate}}</span>
-                                    } 
-                                    @case ('7') {
-                                        <span class="text-warning"> {{'ORDERS.SHIPPED'|translate}}</span>
-                                    } 
-                                }
-                            }
-                         </span>
-                    </li>
-                </ul>
-            </div>
-             
-            @if((order?.rejected_providers_ids!=null) && (order?.rejected_order_items!=null) && (tab_name=='new')) { 
-                <div class="col-12 complete_order mt-3">
-                    <div class="row justify-content-between"> 
-                        <div class="col-xl-9 col-md-7 col-12 align-self-center">
-                        <p class="fw-bold mb-0">{{'ORDERS.ORDER_ITEM'|translate}} <span class="text-danger">{{order?.rejected_order_items|titlecase}}</span> {{'ORDERS.CANCEL_MESSAGE'|translate}} </p>
-                        </div>
-                        <div class="col-xl-3 col-md-5 col-12 align-self-center">
-                            <div class="row justify-content-center">
-                                <div class="col-6"> <!--send 13-->
-                                    <button class="btn btn-danger btn-sm my-2 w-100" (click)="manageOrder(order?.id ,13)"> {{'ORDERS.COMPLETE'|translate}} <span>{{'ORDERS.ORDER'|translate}}</span> </button>
-                                </div>
-
-                                <div class="col-6"> <!--send 12-->
-                                    <button class="btn btn-soft-danger btn-sm my-2  w-100" (click)="manageOrder(order?.id,12)"> {{'ORDERS.CANCEL'|translate}} <span>{{'ORDERS.ORDER'|translate}}</span> </button>
-                                </div>
-
-                            </div> 
-                        
-                        
-                        </div>
-                    </div>
-                </div>
-            }
-
-            <!-- @if( ((order?.rejected_providers_ids==null) && (order?.rejected_order_items==null) && (tab_name=='new')) && (order?.status_id=='1' || order?.status_id=='2' ||  order?.status_id=='3' || order?.status_id=='5'|| order?.status_id=='5.5' || order?.status_id=='6.5'|| order?.status_id=='7')) { 
-                <div class="col-12 complete_order mt-3">
-                    <p class="p-3 mb-0">{{order?.status}}</p>
-                </div>
-            } -->
- 
-        </div>
-    </div> 
+                    }
     
-    @if(order?.status_id=='10' || order?.status_id=='11' || order?.status_id=='12' || order?.status_id=='13' || order?.status_id=='14') {
-        <div class="card mt-4" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
-            <div class="col-12 order_info  align-self-center"> 
-                <h2 class="fw-bold px-2">{{'ORDERS.CANCELLED_ON'|translate}}</h2>
-                <ul class="row  cancelled list-unstyled recipient px-2 py-3 m-2">
-                    <li class="col-xl-2 col-md-6 col-12"> 
-                        <img class="details_img" src="assets/orders/date.svg" alt="date" loading="lazy"> 
-                        <h4 class="d-inline"> {{'ORDERS.DATE'|translate}} </h4>   
-                        <span class="text-secondary mx-1"> {{order?.delivery_date}}</span> 
-                    </li> 
-                  
-                    <li class="col-xl-3 col-md-6 col-12"> 
-                        <img class="details_img" src="assets/orders/time.svg" alt="time" loading="lazy"> 
-                        <h4 class="d-inline"> {{'ORDERS.TIME'|translate}} </h4>  
-                        <span class="text-secondary mx-1"> {{order?.delivery_time}} </span> <!-- mx-1-->
-                    </li> 
+                    <div class="col-12 order_info align-self-center mt-4"> 
+                        <div class="row">
+                            <div class="col-6">
+                                <h2 class="fw-bold mb-1 px-2"> {{'ORDERS.ORDER_INFO'|translate}} </h2>
+                            </div>
+                            <div class="col-6 text-end">
+                                <span class="px-2"> 
+                                    @switch(order?.status_id) {
+
+                                        @case ('1') {
+                                            <span class="text-yellow"> {{'ORDERS.PENDING'|translate}}</span>
+                                        } 
+                                        @case ('2') {
+                                            <span class="text-yellow"> {{'ORDERS.PENDING'|translate}}</span>
+                                        } 
+                                        @case ('3') {
+                                            <span class="text-yellow"> {{'ORDERS.PENDING'|translate}} </span>
+                                        } 
+
+                                        @case ('4') {
+                                            <span class="text-info"> {{'ORDERS.PREPARING'|translate}}</span>
+                                        } 
+                                        @case ('5') {
+                                            <span class="text-info"> {{'ORDERS.PREPARING'|translate}}</span>
+                                        } 
+                                        @case ('5.5') {
+                                            <span class="text-info"> {{'ORDERS.PREPARING'|translate}}</span>
+                                        } 
+                                        
+                                        @case ('8') {
+                                            <span class="text-success"> {{'ORDERS.FINISHED'|translate}}</span>
+                                        } 
+
+                                        @case ('10') {
+                                            <span class="text-danger"> {{'ORDERS.CANCELLED'|translate}} </span>
+                                        } 
+                                        @case ('11') {
+                                            <span class="text-danger"> {{'ORDERS.CANCELLED'|translate}} </span>
+                                        } 
+                                        @case ('12') {
+                                            <span class="text-danger"> {{'ORDERS.CANCELLED'|translate}}</span>
+                                        } 
+                                        @case ('14') {
+                                            <span class="text-danger"> {{'ORDERS.CANCELLED'|translate}}</span>
+                                        } 
+                                    }
+
+                                    @if(order?.order_family=='collective') { 
+                                        @switch(order?.status_id) {
+                                            @case ('6') {
+                                                <span class="text-info"> {{'ORDERS.PREPARING'|translate}}</span>
+                                            } 
+                                            @case ('6.5') {
+                                                <span class="text-info"> {{'ORDERS.PREPARING'|translate}}</span>
+                                            } 
+                                            @case ('7') {
+                                                <span class="text-warning"> {{'ORDERS.SHIPPED'|translate}}</span>
+                                            } 
+                                        }
+                                    }
+                                </span>
+                            </div>
+                        </div>
                     
-                    @if(order?.cancelled_by) { 
-                    <li class="col-xl-2 col-md-6 col-12"> 
-                        <img class="details_img" src="assets/orders/cancelled_by.svg" class="mb-1" alt="cancel" loading="lazy">    
-                        <h4 class="d-inline"> {{'ORDERS.CANCELLED_BY'|translate}}</h4> 
-                        <span class="text-secondary mx-1"> {{order?.cancelled_by}}</span> 
-                    </li>
-                    } 
-                    @if(order?.cancelled_by=='admin') { 
-                    <li class="col-xl-5 col-md-6 col-12"> 
-                        <img class="details_img" src="assets/orders/cancelled_by.svg"  class="mb-1" alt="cancel" loading="lazy">       
-                        <h4 class="d-inline">{{'ORDERS.CANCELLED_REASON'|translate}}  </h4>
-                        <span class="text-secondary mx-1"> {{order?.cancellation_reason}}</span> 
-                    </li>
+                        
+                        <ul class="row list-unstyled mb-0 px-2 pt-3">
+                            <li class="col-xl-2 col-md-4 col-12"> 
+                                <h4 class="d-inline"> {{'ORDERS.ORDER_ID'|translate}} </h4>   
+                                <span class="text-secondary mx-1"> {{order?.id}} </span> 
+                            </li>
+
+                            <li class="col-xl-2 col-md-4 col-12"> 
+                                <h4 class="d-inline"> {{'ORDERS.PRICE'|translate}} </h4>   
+                                <span class="text-secondary mx-1"> {{order?.total_with_shipping_fee}} {{'APP.SAR'|translate}}  </span> 
+                            </li>
+
+                            <li class="col-xl-2 col-md-4 col-12"> 
+                                <h4 class="d-inline"> {{'ORDERS.ITEMS'|translate}}</h4>   
+                                <span class="text-secondary mx-1"> {{order?.order_items.length}}  {{'ORDERS.ITEMS'|translate}} </span> 
+                            </li>
+
+                            <li class="col-xl-2 col-md-4 col-12"> 
+                                <h4 class="d-inline"> {{'ORDERS.DATE'|translate}} </h4>  
+                                <span class="text-secondary mx-1"> {{(order?.created_at|moment:'YYYY-MM-DD')}}  </span>
+                            </li> 
+                        
+                            <li class="col-xl-3 col-md-6 col-12"> 
+                                <h4 class="d-inline"> {{'ORDERS.TIME'|translate}} </h4>  
+                                <span class="text-secondary mx-1"> {{order?.delivery_time}} </span>  
+                            </li> 
+                        </ul>
+                    </div>
+                    
+                    @if((order?.rejected_providers_ids!=null) && (order?.rejected_order_items!=null) && (tab_name=='new')) { 
+                        <div class="col-12">
+                            <div class="complete_order px-2 m-2"> 
+                                <div class="row justify-content-between"> 
+                                    <div class="col-xl-8 col-md-7 col-12 align-self-center">
+                                    <p class="fw-bold mb-0">{{'ORDERS.ORDER_ITEM'|translate}} <span class="text-danger">{{order?.rejected_order_items|titlecase}}</span> {{'ORDERS.CANCEL_MESSAGE'|translate}} </p>
+                                    </div>
+                                    <div class="col-xl-4 col-md-5 col-12 align-self-center">
+                                        <div class="row justify-content-center">
+                                            <div class="col-6">  
+                                                <button class="btn btn-danger btn-sm my-2 w-100" (click)="manageOrder(order?.id ,13)"> {{'ORDERS.COMPLETE'|translate}} <span>{{'ORDERS.ORDER'|translate}}</span> </button>
+                                            </div>
+
+                                            <div class="col-6">  
+                                                <button class="btn btn-soft-danger btn-sm my-2  w-100" (click)="manageOrder(order?.id,12)"> {{'ORDERS.CANCEL'|translate}} <span>{{'ORDERS.ORDER'|translate}}</span> </button>
+                                            </div>
+
+                                        </div> 
+                                    
+                                    
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     }
-                </ul>
+
+                    @if( ((order?.rejected_providers_ids==null) && (order?.rejected_order_items==null) && (tab_name=='new')) && (order?.status_id=='1' || order?.status_id=='2' ||  order?.status_id=='3' || order?.status_id=='5'|| order?.status_id=='5.5' || order?.status_id=='6.5'|| order?.status_id=='7')) { 
+                        <div class="col-12 ">
+                            <div class="complete_order m-2"> 
+                                <p class="p-3 mb-0">{{order?.status}}</p>
+                            </div>
+                            
+                        </div>
+                    }
+        
+                </div>
             </div>
-        </div>
-    }
-   
-    <div class="card mt-4" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
-        <div class="col-12 order_info  align-self-center"> 
-            <h2 class="fw-bold px-2">{{'ORDERS.RECIPIENT_INFO'|translate}} </h2>
-            <ul class="row list-unstyled recipient px-2 py-3 m-2">
-                <li class="col-xl-4 col-12 px-0"> 
-                    <img class="details_img" src="assets/orders/order_id.svg" alt="order" loading="lazy">  
-                    <h4 class="d-inline"> {{'ORDERS.RECIPIENT_NAME'|translate}} </h4>   
-                    <span class="text-secondary mx-1">{{order?.receiver_name}} </span> 
-                </li>
-                <li class="col-xl-3 col-12 px-0"> 
-                    <img class="details_img" src="assets/orders/total_price.svg" alt="total" loading="lazy">  
-                    <h4 class="d-inline"> {{'ORDERS.RECIPIENT_PHONE'|translate}} </h4>
-                    <span class="text-secondary mx-1"> {{order?.receiver_phone_number}} </span> 
-                </li>
-                @if(order_type!='instant' && order?.receiver_address_details) { 
-                <li class="col-xl-5 col-12 px-0"> 
-                    <img class="details_img" src="assets/orders/items_num.svg" alt="num" loading="lazy">    
-                    <h4 class="d-inline"> {{'ORDERS.RECIPIENT_LOCATION'|translate}} </h4>
-                    <span class="text-secondary mx-1"> {{order?.receiver_address_details}}</span> 
-                </li>
-                }
-            </ul>
-        </div>
-    </div>
-
-    <div class="card mt-4" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
-        <div class="col-12 align-self-center"> 
-            <h2 class="fw-bold px-2"> {{((order_type!='instant')?('ORDERS.ORDER_ITEMS'):('BUTTONS.SERVICES'))|translate}} </h2>
-            @for(item of order?.order_items ; track order) { 
-                @if((tab_name!='cancelled' && item?.cancellation_reason==null) || (tab_name=='cancelled')){
-                    @if(item?.product!=null) { <!--product--> 
-                        <div class="row px-2 py-3 m-2 order">
+            @if(order?.status_id=='10' || order?.status_id=='11' || order?.status_id=='12' || order?.status_id=='13' || order?.status_id=='14') {
+                <div class="  mt-4" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
+                    <div class="col-12 order_info  align-self-center"> 
+                        <h2 class="fw-bold px-2">{{'ORDERS.CANCELLED_ON'|translate}}</h2>
+                        <ul class="row  cancelled list-unstyled recipient  py-3 px-2">
+                            <li class="col-xl-3 col-md-6 col-12"> 
+                                <h4 class="d-inline"> {{'ORDERS.DATE'|translate}} </h4>   
+                                <span class="text-secondary mx-1"> {{order?.delivery_date}}</span> 
+                            </li> 
+                        
+                            <li class="col-xl-3 col-md-6 col-12"> 
+                                <h4 class="d-inline"> {{'ORDERS.TIME'|translate}} </h4>  
+                                <span class="text-secondary mx-1"> {{order?.delivery_time}} </span> <!-- mx-1-->
+                            </li> 
                             
-                            <div class="col-xl-2 col-md-3 col-12  text-center align-self-center"> 
-                                <div class="order_items" [style.background-image]="'url('+item?.product?.imagePath+')'"></div>
-                            </div>
-                
-                            <div class="col-xl-10 col-md-9 col-12 align-self-center"> 
-                                <div class="row">
-                                    <div class="col-md-8 col-12 align-self-center"> 
-                                        <div class="store_name">
-                                            <h2 class="fw-bold mb-2"> {{item?.product?.name|titlecase}}  <small class="text-secondary"> ({{ (item?.product?.type == 'ready_made_gifts') ? 'Ready made' : 'Unready made' }}) </small> </h2>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-4 align-self-center"> 
-                                        <div class="refrence_num">
-                                            <span class="text-secondary"> #C561655 </span>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-12 align-self-center selected_items"> 
-                                    @if(item?.selected_products_list_items_names.length) {
-                                        <p class="text-secondary"> 
-                                            @for(name of item?.selected_products_list_items_names ; track name) {
-                                            <span class="list_name mx-1">{{name|titlecase}}</span>
-                                            }
-                                        </p>
-                                    }  
-                                    </div>
-                                    <div class="col-md-5 col-12 align-self-center price"> 
-                                        @if(item?.total_price_before_discount == item?.total_price_after_discount){
-                                            <h4 class="text-danger mb-0 fw-bold"> {{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} {{'APP.SAR'|translate}}</h4>
-                                        }
-                                        @else {
-                                            <h4 class="text-danger mb-0 fw-bold">
-                                                {{((item?.total_price_after_discount)*(item.quantity)).toFixed(2)}} {{'APP.SAR'|translate}}
-                                                <del class="text-secondary">{{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} {{'APP.SAR'|translate}} </del>
-                                            </h4>   
-                                        }
-                                    </div>
-
-                                    <div class="col-md-7 col-12 align-self-center sold_by">  
-                                        <h3 class="mb-0"> 
-                                            <span class="text-secondary"> {{'PRODUCT_DETAILS.SOLD_BY'|translate}}: </span> 
-                                            <p class="mb-0 d-inline-block fw-bold"> {{item?.provider?.name|titlecase}} </p> 
-                                        </h3>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                        </div> 
-                    }
-                    @else { <!--service--> 
-                        <div class="row px-2 py-3 m-2 order">
-                            
-                            <div class="col-xl-2 col-md-3 col-12  text-center align-self-center"> 
-                                <div class="order_items" [style.background-image]="'url('+item?.service.imagePath+')'"></div>
-                            </div>
-                
-                            <div class="col-xl-10 col-md-9 col-12 align-self-center"> 
-                                <div class="row">
-                                    <div class="col-md-8 col-12 align-self-center"> 
-                                        <div class="store_name">
-                                            <h2 class="fw-bold mb-2"> {{item?.service?.name|titlecase}}  </h2>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-4 align-self-center"> 
-                                        <div class="refrence_num">
-                                            <span class="text-secondary"> #{{item?.id}} </span>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-12 align-self-center selected_items"> 
-                                    @if(item?.selected_services_list_items_names.length) {
-                                        <p class="text-secondary"> 
-                                            @for(name of item?.selected_services_list_items_names ; track name) {
-                                            <span class="list_name mx-1">{{name|titlecase}}</span>
-                                            }
-                                        </p>
-                                    }  
-                                    </div>
-
-                                    <!-- <div class="col-md-5 col-12 align-self-center price"> 
-                                       <h4 class="text-danger mb-0 fw-bold"> {{(item?.lists_total_price!=null ? ((item?.lists_total_price+item?.price)*(item?.quantity)) : ((item?.price)*(item?.quantity))).toFixed(2)}} {{'APP.SAR'|translate}} </h4>
-                                    </div> -->
-
-                                    <div class="col-md-5 col-12 align-self-center price"> 
-                                        @if(item?.total_price_before_discount == item?.total_price_after_discount){
-                                            <h4 class="text-danger mb-0 fw-bold"> {{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} {{'APP.SAR'|translate}}</h4>
-                                        }
-                                        @else {
-                                            <h4 class="text-danger mb-0 fw-bold">
-                                                {{((item?.total_price_after_discount)*(item.quantity)).toFixed(2)}} {{'APP.SAR'|translate}}
-                                                <del class="text-secondary ">{{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} {{'APP.SAR'|translate}} </del>
-                                            </h4>   
-                                        }
-                                    </div>
-
-                                    <div class="col-md-7 col-12 align-self-center sold_by"> 
-                                        <h3 class="mb-0"> 
-                                           <span class="text-secondary"> {{'PRODUCT_DETAILS.SOLD_BY'|translate}}: </span>
-                                           <p class="mb-0 d-inline-block fw-bold"> {{item?.provider?.name|titlecase}} </p> 
-                                        </h3>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                        </div> 
-                    }
-                }
+                            @if(order?.cancelled_by) { 
+                            <li class="col-xl-3 col-md-6 col-12"> 
+                                <h4 class="d-inline"> {{'ORDERS.CANCELLED_BY'|translate}}</h4> 
+                                <span class="text-secondary mx-1"> {{order?.cancelled_by}}</span> 
+                            </li>
+                            } 
+                            @if(order?.cancelled_by=='admin') { 
+                            <li class="col-xl-3 col-md-6 col-12"> 
+                                <h4 class="d-inline">{{'ORDERS.CANCELLED_REASON'|translate}}  </h4>
+                                <span class="text-secondary mx-1"> {{order?.cancellation_reason}}</span> 
+                            </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
             }
-        </div>
-    </div>
 
-    <div class="card mt-4" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
-        <div class="col-12 align-self-center order_info"> 
-            <h2 class="fw-bold px-2"> {{'ORDERS.PAYMENT_DETAILS'|translate}} </h2>
-            <ul class="row list-unstyled payment px-2 py-3 m-2">
-                <li class="col-xl-3 col-12"> 
-                    <h4 class="d-inline">{{'ORDERS.PAYMENT_METHOD'|translate}}  </h4>   
-                    <span class="text-secondary mx-1"> {{order?.payment_method}} </span> 
-                </li>
-                <!-- @if(order_type!='instant' && (order?.total != order?.total_before_discount) ) {  -->
-                <li class="col-xl-2 col-12"> 
-                    <h4 class="d-inline"> {{'CART.ORDER_PRICE'|translate}} </h4> 
-                    <span class="text-secondary mx-1">{{order?.total}} {{'APP.SAR'|translate}} </span> 
-                </li>
-                <!-- } -->
-                @if(order_type!='instant'){  
-                <li class="col-xl-2 col-12"> 
-                    <h4 class="d-inline">{{'CART.SHIPPING_FEE'|translate}} </h4> 
-                    <span class="text-secondary mx-1">{{order?.shipping_fee}} {{'APP.SAR'|translate}} </span> 
-                </li>
-                }
-                @if(order?.discount!=0) {  
-                <li class="col-xl-2 col-12">  
-                    <h4 class="d-inline text-danger">{{'CART.DISCOUNT'|translate}} </h4> 
-                    <span class="text-danger mx-1">{{order?.discount}} {{'APP.SAR'|translate}} </span> 
-                </li>
-               }
-                <li class="col-xl-3 col-12"> 
-                    <h4 class="d-inline">{{'CART.TOTAL_PRICE'|translate}} </h4> 
-                    <span class="text-secondary mx-1">{{order?.total_with_shipping_fee}} {{'APP.SAR'|translate}} </span> 
-                </li>
-            </ul>
+            <div class="card p-2 mt-4" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
+                <div class="row"> 
+                    <div class="col-6 align-self-center ">
+                        <h2 class="fw-bold mb-0 px-2"> {{((order_type!='instant')?('ORDERS.ORDER_ITEMS'):('BUTTONS.SERVICES'))|translate}} </h2>
+                    </div> 
+                    
+                    <div class="col-6 align-self-center text-end">  <!-- order_details_link in case of md , lg screen--> 
+                        @if((order?.rejected_providers_ids==null) && (order?.rejected_order_items==null) &&  (tab_name=='new') && (order?.status_id==1)) {
+                            <button class="btn btn-soft-danger btn-sm" (click)="manageOrder(order?.id,14)">{{'BUTTONS.CANCEL_ORDER'|translate}}  </button>   
+                        } 
+                        @else if(tab_name=='finished' && order?.status_id==8) {
+                            <button class="btn btn-danger btn-sm" (click)="rateOrderProducts()"> {{((order?.rating==null) ? ('BUTTONS.RATE_ITEMS'):('BUTTONS.RATED'))|translate}} </button> 
+                        }
+                    </div>
+                </div> 
+                <div class="col-12 align-self-center"> 
+                    @for(item of order?.order_items ; track order) { 
+                        @if((tab_name!='cancelled' && item?.cancellation_reason==null) || (tab_name=='cancelled')){
+                            @if(item?.product!=null) { <!--product--> 
+                                <div class="row py-3 order">
+                                    
+                                    <div class="col-xl-2 col-md-3 col-12  text-center align-self-center"> 
+                                        <div class="order_items" [style.background-image]="'url('+item?.product?.imagePath+')'"></div>
+                                    </div>
+                        
+                                    <div class="col-xl-10 col-md-9 col-12 align-self-center"> 
+                                        <div class="row">
+                                            <!-- <div class="col-md-8 col-12 align-self-center"> 
+                                                <div class="store_name">
+                                                    <h2 class="fw-bold mb-2"> {{item?.product?.name|titlecase}}  <small class="text-secondary"> ({{ (item?.product?.type == 'ready_made_gifts') ? 'Ready made' : 'Unready made' }}) </small> </h2>
+                                                </div>
+                                            </div>
+        
+                                            <div class="col-md-4 align-self-center"> 
+                                                <div class="refrence_num">
+                                                    <span class="text-secondary"> #C561655 </span>
+                                                </div>
+                                            </div> -->
+        
+                                            <div class="col-md-12 align-self-center selected_items"> 
+                                                <div class="store_name">
+                                                    <h2 class="fw-bold mb-2"> {{item?.product?.name|titlecase}}  <small class="text-secondary"> ({{ (item?.product?.type == 'ready_made_gifts') ? 'Ready made' : 'Unready made' }}) </small> </h2>
+                                                </div>
+                                                @if(item?.selected_products_list_items_names.length) {
+                                                    <p class="text-secondary"> 
+                                                        @for(name of item?.selected_products_list_items_names ; track name) {
+                                                           <span class="list_name mx-1">{{name|titlecase}}</span>
+                                                        }
+                                                    </p>
+                                                }  
+                                            </div>
+                                            <div class="col-12 align-self-center price"> 
+                                                @if(item?.total_price_before_discount == item?.total_price_after_discount){
+                                                    <h4 class="text-danger mb-0 fw-bold"> {{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} {{'APP.SAR'|translate}}</h4>
+                                                }
+                                                @else {
+                                                    <h4 class="text-danger mb-0 fw-bold">
+                                                        {{((item?.total_price_after_discount)*(item.quantity)).toFixed(2)}} {{'APP.SAR'|translate}}
+                                                        <del class="text-secondary">{{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} {{'APP.SAR'|translate}} </del>
+                                                    </h4>   
+                                                }
+                                            </div>
+        
+                                            <div class="col-md-12 col-12 align-self-center sold_by">  
+                                                <h3 class="mb-0"> 
+                                                    <span class="text-secondary"> {{'PRODUCT_DETAILS.SOLD_BY'|translate}}: </span> 
+                                                    <p class="mb-0 d-inline-block fw-bold"> {{item?.provider?.name|titlecase}} </p> 
+                                                </h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                </div> 
+                            }
+                            @else { <!--service--> 
+                                <div class="row py-3 order">
+                                    
+                                    <div class="col-xl-2 col-md-3 col-12  text-center align-self-center"> 
+                                        <div class="order_items" [style.background-image]="'url('+item?.service.imagePath+')'"></div>
+                                    </div>
+                        
+                                    <div class="col-xl-10 col-md-9 col-12 align-self-center"> 
+                                        <div class="row">
+                                            <div class="col-md-8 col-12 align-self-center"> 
+                                                <div class="store_name">
+                                                    <h2 class="fw-bold mb-2"> {{item?.service?.name|titlecase}}  </h2>
+                                                </div>
+                                            </div>
+        
+                                            <div class="col-md-4 align-self-center"> 
+                                                <div class="refrence_num">
+                                                    <span class="text-secondary"> #{{item?.id}} </span>
+                                                </div>
+                                            </div>
+        
+                                            <div class="col-md-12 align-self-center selected_items"> 
+                                            @if(item?.selected_services_list_items_names.length) {
+                                                <p class="text-secondary"> 
+                                                    @for(name of item?.selected_services_list_items_names ; track name) {
+                                                    <span class="list_name mx-1">{{name|titlecase}}</span>
+                                                    }
+                                                </p>
+                                            }  
+                                            </div>
+        
+                                            <!-- <div class="col-md-5 col-12 align-self-center price"> 
+                                            <h4 class="text-danger mb-0 fw-bold"> {{(item?.lists_total_price!=null ? ((item?.lists_total_price+item?.price)*(item?.quantity)) : ((item?.price)*(item?.quantity))).toFixed(2)}} {{'APP.SAR'|translate}} </h4>
+                                            </div> -->
+        
+                                            <div class="col-md-5 col-12 align-self-center price"> 
+                                                @if(item?.total_price_before_discount == item?.total_price_after_discount){
+                                                    <h4 class="text-danger mb-0 fw-bold"> {{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} {{'APP.SAR'|translate}}</h4>
+                                                }
+                                                @else {
+                                                    <h4 class="text-danger mb-0 fw-bold">
+                                                        {{((item?.total_price_after_discount)*(item.quantity)).toFixed(2)}} {{'APP.SAR'|translate}}
+                                                        <del class="text-secondary ">{{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} {{'APP.SAR'|translate}} </del>
+                                                    </h4>   
+                                                }
+                                            </div>
+        
+                                            <div class="col-md-7 col-12 align-self-center sold_by"> 
+                                                <h3 class="mb-0"> 
+                                                <span class="text-secondary"> {{'PRODUCT_DETAILS.SOLD_BY'|translate}}: </span>
+                                                <p class="mb-0 d-inline-block fw-bold"> {{item?.provider?.name|titlecase}} </p> 
+                                                </h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                </div> 
+                            }
+                        }
+                    }
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-xl-3 col-lg-5 col-12">
+            
+            <div class="col-12 order_info align-self-center"> 
+                <div class="card">
+                    <h2 class="fw-bold mb-0 p-2">{{'ORDERS.RECIPIENT_INFO'|translate}} </h2>
+                    <ul class="row list-unstyled recipient p-2">
+                        <li class="col-12"> 
+                           <span class="text-secondary mx-1">{{order?.receiver_name}} </span> 
+                        </li>
+                        <li class="col-12"> 
+                           <span class="text-secondary mx-1"> {{order?.receiver_phone_number}} </span> 
+                        </li>
+                        <li class="col-12">
+                            <span class="text-secondary mx-1"> {{order?.receiver_address}}</span>
+                        </li>
+                        <!-- @if(order_type!='instant' && order?.receiver_address_details) { 
+                        <li class="col-12"> 
+                           <span class="text-secondary mx-1"> {{order?.receiver_address_details}}</span> 
+                        </li>
+                        } -->
+                    </ul>
+                </div>
+            </div>
+            <div class="col-12 align-self-center order_info"> 
+                <div class="card p-2 mt-4">
+                    <h2 class="fw-bold mb-0 p-2"> {{'ORDERS.PAYMENT_DETAILS'|translate}} </h2>
+                    <ul class="row list-unstyled payment p-2">
+                        <li class="col-12"> 
+                            <h4 class="d-inline">{{'ORDERS.PAYMENT_METHOD'|translate}}  </h4>   
+                            <span class="text-secondary float-end"> {{order?.payment_method}} </span> 
+                        </li>
+                        <!-- @if(order_type!='instant' && (order?.total != order?.total_before_discount) ) {  -->
+                        <li class="col-12"> 
+                            <h4 class="d-inline"> {{'CART.ORDER_PRICE'|translate}} </h4> 
+                            <span class="text-secondary float-end">{{order?.total}} {{'APP.SAR'|translate}} </span> 
+                        </li>
+                        <!-- } -->
+                        @if(order_type!='instant'){  
+                        <li class="col-12"> 
+                            <h4 class="d-inline">{{'CART.SHIPPING_FEE'|translate}} </h4> 
+                            <span class="text-secondary float-end">{{order?.shipping_fee}} {{'APP.SAR'|translate}} </span> 
+                        </li>
+                        }
+                        @if(order?.discount!=0) {  
+                        <li class="col-12">  
+                            <h4 class="d-inline text-danger">{{'CART.DISCOUNT'|translate}} </h4> 
+                            <span class="text-danger float-end">{{order?.discount}} {{'APP.SAR'|translate}} </span> 
+                        </li>
+                    }
+                        <li class="col-12"> 
+                            <h4 class="d-inline">{{'CART.TOTAL_PRICE'|translate}} </h4> 
+                            <span class="text-secondary float-end">{{order?.total_with_shipping_fee}} {{'APP.SAR'|translate}} </span> 
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </div>
     </div>
 }
 @else {
     <div class="ph-item mt-4">
         <div class="col-xl-1 col-md-2 col-12">
-            <div class="ph-avatar" style="width: 80px;"></div>
+            <div class="ph-avatar" style="width:80px;"></div>
         </div>
 
         <div class="col-xl-10 col-md-10 col-12 align-self-center">

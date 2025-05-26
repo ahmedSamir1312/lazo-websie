@@ -299,120 +299,16 @@
     }
 
     ::ng-deep { 
-        .ng-select {
-          bottom: 4px ;
-        }
-        
-        .ng-select.ng-select-single .ng-select-container {
-            color:#000  ;
-            height: 58px;
-            background-color: transparent !important;
-            border:none !important; 
+
+      .intl_input {
+        input.form-control {
+            border: none !important; 
             border-bottom: 1px solid #ebebeb !important; 
-            border-radius: 0px;
-            .ng-value-container {
-              padding: 5px;
-              .ng-placeholder {
-                font-size: 15px;
-                color: #717171;
-                font-weight:300;
-              }
-            }
+            border-radius: 0px !important; 
+            caret-color: $danger !important; 
         }
-    
-        .ng-select.ng-select-opened.ng-select-bottom > .ng-select-container {
-            border-radius: 5px ;
-        }
-
-        .ng-dropdown-panel {
-            right: 0px !important;
-        }
-
-        .ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
-            background-color: #FCFCFD  ;
-            margin-bottom: 0px !important ;
-            &:not(:last-of-type ){
-                border-bottom:1px solid #f4f5f7 ;
-            }
-            
-            &:hover {
-                font-weight: 400 !important;
-                background-color:#eff1f3 ;
-            }
-        }
-    
-        .ng-select .ng-select-container .ng-value-container .ng-placeholder {
-            color:#999 ;
-        }
-
-        .ng-dropdown-panel .scroll-host {
-          padding: 0px !important; 
-        }
-
-        .ng-dropdown-panel.ng-select-bottom {
-           margin-top: 0px !important; 
-        }
-
-        ///////////time picker/////////
-   
-        // ngx-material-timepicker-toggle {
-        //     border: 1px solid #f4f5f7;
-        //     /* height: 40px; */
-        //     display: block;
-        //     position: relative;
-        //     bottom: 4px;
-        //     z-index: 99;
-        //     height: 50px;
-        //     border-radius: 5px;
-
-        //     button {
-        //         float: right;
-        //         margin-top: 8px;
-        //         margin-right: 8px;
-        //         svg {
-        //             filter: brightness(0) saturate(100%) invert(17%) sepia(83%) saturate(4301%) hue-rotate(344deg) brightness(91%) contrast(94%);
-        //         }
-        //     }
-        // }
+      }
  
-        // ///////////datepicker/////////
-        // .mdc-text-field--filled:not(.mdc-text-field--disabled) {
-        //     border: 1px solid #e9eaef !important;
-        //     border-radius: 5px !important;
-        // }
-
-        // .mat-mdc-form-field {
-        //     position: relative;
-        //     top: 25px;
-        //     display: inline-flex !important; 
-        //     flex-direction: row !important;
-        // }
-       
-        // .mdc-floating-label {
-        //     font-size: 14px !important;
-        //     color:#a6abc0 !important;
-        //     font-weight: 500 !important; 
-        //     left: 10px !important;
-
-        //     span {
-        //         &::after {
-        //             display: none !important;
-        //         }
-        //     }
-        // }    
-        
-        // .mdc-floating-label--float-above {
-        //     font-size: 18px !important;
-        // }
-        
-        // .mat-mdc-form-field-infix {
-        //     pointer-events: none !important;
-        // }
-
-        // .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-text-field__input { 
-        //     text-indent: 12px !important;
-        // }
-
         .gift_placeholder {
             .owl-nav {
                 display: none !important;

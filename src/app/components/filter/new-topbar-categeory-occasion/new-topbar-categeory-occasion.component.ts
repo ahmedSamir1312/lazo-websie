@@ -65,12 +65,12 @@ export class NewTopbarCategeoryOccasionComponent implements OnInit {
   filterList(){
     this.public_service.homeCategories.pipe(map((response:any)=>response)).subscribe((categories:any)=>{
       this.categories=categories;
-      console.log("categories",this.categories)
+      //console.log("categories",this.categories)
     })
 
     this.public_service.homeOccasions.pipe(map((response:any)=>response)).subscribe((occasions:any)=>{
       this.occasions=occasions;
-      console.log("occasions",this.occasions)
+      //console.log("occasions",this.occasions)
     })
 
   }

@@ -74,7 +74,7 @@
                 }
             </div>
 
-            <div class="mat_inpt col-md-6 col-12 mb-3"> 
+            <!-- <div class="mat_inpt col-md-6 col-12 mb-3"> 
                 <mat-form-field>
                     <mat-label [ngClass]="{'is-invalid':submitted && f?.receiver_phone?.errors}">{{'ORDERS.RECIPIENT_PHONE'|translate}}  </mat-label>
                     <input id="receiver_phone" matInput formControlName="receiver_phone" autocomplete="off"> 
@@ -86,6 +86,31 @@
                         }
                         @else if(f?.receiver_phone?.errors?.pattern) { 
                            <p class="text-danger mt-2"> {{'VALIDATION.PHONE_PATTERN' |translate}} </p>
+                        }
+                    </div>
+                }
+            </div> -->
+            <div class="intl_input col-md-6 col-12 mt-2 mb-3">
+                <ngx-intl-tel-input autocomplete="off" 
+                [enablePlaceholder]="true"  
+                [cssClass]="'form-control'" 
+                [preferredCountries]="['sa','eg']" 
+                [enableAutoCountrySelect]="false" 
+                [searchCountryFlag]="true"   
+                [separateDialCode]="false" 
+                [selectedCountryISO]="CountryISO.SaudiArabia"  
+                [phoneValidation]="true" 
+                formControlName="intl_phone" (input)="getPhoneNumber()" #phoneInputWrapper> </ngx-intl-tel-input>
+        
+                @if( f.intl_phone.touched && f.intl_phone.errors) { 
+                    <div class="errors">
+                        @if(f.intl_phone.errors.required) { 
+                            <p class="text-danger mt-2">*This field is required</p>
+                        }
+                        @else if(f.intl_phone.errors?.validatePhoneNumber?.valid==false){
+                            <p class="text-danger validation_error_text">
+                               *This field is required with correct format
+                            </p> 
                         }
                     </div>
                 }

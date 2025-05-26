@@ -47,6 +47,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
   public refactor_type:any = this.route.snapshot.params['type'];
   public cart_id:number=0;
   public modalRef!:BsModalRef;
+  button_title:any ='Checkout';
   constructor(private snackBar:MatSnackBar ,private modalService:BsModalService,private cart:CartService , private service:OrdersService  ,private translate:TranslateService,private toastr: ToastrService ,private router:Router , private route:ActivatedRoute){
    // console.log("refactor_type",this.refactor_type !='instant')
     if(localStorage.getItem('session_id')){
@@ -152,14 +153,17 @@ export class RefactorCheckoutCartComponent implements OnInit {
     switch(this.refactor_type) {
       case 'ready_made' :{
         this.cart_type='ready_made';
+        this.button_title='Continue to payment';
         break; 
       }  
       case 'unready_made' :{
         this.cart_type='unready_made';
+        this.button_title='Continue to delivery';
         break; 
       }  
       case 'instant' :{
-        this.cart_type=''
+        this.cart_type='';
+        this.button_title='Continue to payment';
         break; 
       }  
     } 
@@ -201,11 +205,12 @@ export class RefactorCheckoutCartComponent implements OnInit {
       
       } 
    
+      
    
   }
 
   ngAfterViewInit(){
- 
+     
   }
  
   getCartItems(){
@@ -337,8 +342,10 @@ export class RefactorCheckoutCartComponent implements OnInit {
     })
   }
  
+  count:number=0;
+ 
   goNextStep(){
-
+    this.count++;
    if(!this.isEmptyObject(this.gift_item) && (this.refactor_type=='unready_made') ){
     this.toastr.error(this.translate.instant("CART.REQUIRED_GIFT"),'Error')
    }
@@ -351,6 +358,11 @@ export class RefactorCheckoutCartComponent implements OnInit {
     }
    } 
    
+   if(this.refactor_type=='unready_made' && this.count==0) {
+    this.button_title = 'Continue to delivery';
+   }else{
+    this.button_title = 'Continue to payment';
+   }
   }
  
   deleteItem(type:any) {

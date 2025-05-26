@@ -50,7 +50,9 @@ export class AddressComponent implements OnInit {
   }
   
   ngAfterViewInit() {
+    //console.log("this.data",this.data)
    if(this.data) {
+ 
       timer(1000).subscribe(()=>{
         this.form.patchValue({
           recipient_name :this.data?.recipient_name ,
@@ -104,11 +106,22 @@ export class AddressComponent implements OnInit {
       recipient_address:this.form.value.recipient_address,
       lat:this.form.value.lat,
       lng:this.form.value.lng,
-      city_id:(Object.keys(selected_countries).length!=0) ? selected_countries?.city_id :null
+      city_id:(Object.keys(selected_countries).length!=0) ? selected_countries?.city_id :null ,
+      address_id:null
     }
-    this.service.addAddress(form).subscribe((res:any)=>{
-     this.modalService.hide()
-     this.locationEvent.emit({type:this.data?'edit':'add',data:res?.data})
-    })
+   
+    if(this.data) {
+      form.address_id = this.data?.id
+      this.service.editAddress(form).subscribe((res:any)=>{
+        this.modalService.hide()
+        this.locationEvent.emit({type:'edit',data:res?.data})
+     })
+    }
+    else {
+      this.service.addAddress(form).subscribe((res:any)=>{
+        this.modalService.hide()
+        this.locationEvent.emit({type:'add',data:res?.data})
+      })
+    }
   }
 }
