@@ -1,0 +1,25 @@
+@import '../assets/variables.scss';
+svg {
+    font-family: auto;
+}
+
+svg text {
+	animation: stroke 2s ease-in-out infinite ; 
+	stroke-width:1;
+	stroke: $white ;
+	font-size:60px;
+    font-weight:500;
+    font-family: auto;
+   filter: brightness(0) saturate(100%) invert(99%) sepia(99%) saturate(0%) hue-rotate(223deg) brightness(104%) contrast(100%);
+}
+
+@keyframes stroke {
+	0%   {
+		fill: rgba(153, 61, 61, 0); stroke:  $white ;
+		stroke-dashoffset: 25%; stroke-dasharray: 0 50%; stroke-width: 2;
+	}
+   100% {
+		fill:  $white ; stroke: rgba(181, 135, 135, 0);
+		stroke-dashoffset: -25%; stroke-dasharray: 50% 0; stroke-width: 0;
+	}
+}

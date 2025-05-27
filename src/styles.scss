@@ -9,16 +9,37 @@
 @import "aos/dist/aos.css";
  
 @font-face { 
-  font-family: myFirstFont;
-  // src: url('assets/fonts/Open_Sans/OpenSans-Light.ttf'); 
-  src: url('assets/fonts/Open_Sans/static/OpenSans-Medium.ttf');
+  // font-family: myFirstFont;
+  // // src: url('assets/fonts/Open_Sans/OpenSans-Light.ttf'); 
+  // // src: url('assets/fonts/Open_Sans/static/OpenSans-Medium.ttf');
+
+  // src:url('assets/fonts/adelle-sans-extended/AdelleSansEXT-Semibold.ttf')  ;
+  // // src:url('assets/fonts/adelle-sans-extended/AdelleSansEXT-Regular.ttf') ;
+
+  font-family: 'myFirstFont';
+  src: url('assets/fonts/adelle-sans-extended/AdelleSansEXT-Semibold.woff2') format('woff2'),
+       url('assets/fonts/adelle-sans-extended/AdelleSansEXT-Semibold.woff') format('woff'),
+       url('assets/fonts/adelle-sans-extended/AdelleSansEXT-Semibold.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
 }
+ 
  
 html, body {
   // height: 100vh;  
   background-color:$grey;
   scroll-behavior: smooth;
- // font-family: myFirstFont !important;
+  font-family :myFirstFont !important; 
+}
+
+.mat-h1, .mat-headline-5, .mat-typography .mat-h1, .mat-typography .mat-headline-5, .mat-typography h1 ,
+.mat-h2, .mat-typography .mat-h2, .mat-typography h2 ,
+.mat-h3, .mat-typography .mat-h3, .mat-typography h3 ,
+.mat-h4, .mat-typography .mat-h4, .mat-typography h4 ,
+.mat-h5, .mat-typography .mat-h5, .mat-typography h5 ,
+.mat-h6, .mat-typography .mat-h6, .mat-typography h6  
+{
+  font-family : myFirstFont !important;
 }
 
 body { 
@@ -213,7 +234,7 @@ input::-webkit-inner-spin-button {
     .owl-carousel.owl-drag .owl-item {
        height: auto !important;
        display: inline !important ;
-    }
+     }
 
     .owl-carousel.owl-drag .owl-item { // for star rating image 
       img[title="product"]  {
@@ -221,7 +242,7 @@ input::-webkit-inner-spin-button {
          display: inline !important ;
       }
     }
-
+   
     .owl-carousel .owl-nav.disabled  { //, .owl-carousel .owl-dots.disabled
       display: block !important;
     }
@@ -408,7 +429,7 @@ input::-webkit-inner-spin-button {
   //   margin-left: 4px;
   // }
 }
-
+ 
 .fa-solid, .fas {
   font-weight: 900;
   margin-top: 8px;
@@ -727,11 +748,11 @@ input::-webkit-inner-spin-button {
   .mat-mdc-form-field {
     width: 100%;
   }
- 
-
+  
   .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-text-field__input {
     caret-color:$danger !important;
   }
+
   .mdc-text-field--filled:not(.mdc-text-field--disabled).mdc-text-field--focused .mdc-floating-label, .mdc-text-field--filled:not(.mdc-text-field--disabled).mdc-text-field--focused .mdc-floating-label--float-above { // label color 
    color:$secondary !important;
   }
@@ -1124,33 +1145,30 @@ input::-webkit-inner-spin-button {
   .btn-check:checked + .btn, :not(.btn-check) + .btn:active, .btn:first-child:active, .btn.active, .btn.show { //remove background in case account menu is active
     background-color: transparent !important;
   }
-
-  
-  .mat-horizontal-stepper-content:not(.mat-horizontal-stepper-content-inactive) {
+   .mat-horizontal-stepper-content:not(.mat-horizontal-stepper-content-inactive) {
     height: 100% !important;
-}
+  }
 
-.mat-mdc-snack-bar-actions {
+  .mat-mdc-snack-bar-actions {
+  
+    .mat-mdc-button:not(:disabled) { 
+      background-color: transparent !important;
+      color:$danger !important;
+    }
+
+    .mat-ripple .mat-mdc-button-ripple {
+      visibility: hidden !important;
+    }
+  }
  
-  .mat-mdc-button:not(:disabled) { 
-    background-color: transparent !important;
-    color:$danger !important;
+  .mat-mdc-snack-bar-container .mat-mdc-button.mat-mdc-snack-bar-action:not(:disabled) {
+    --mat-text-button-state-layer-color: transparent !important;
+    --mat-text-button-ripple-color: transparent !important; 
   }
 
-  .mat-ripple .mat-mdc-button-ripple {
-    visibility: hidden !important;
+  .cdk-overlay-container { // to make snack bar above model
+    z-index: 9999 !important;
   }
-}
-
-
-.mat-mdc-snack-bar-container .mat-mdc-button.mat-mdc-snack-bar-action:not(:disabled) {
-  --mat-text-button-state-layer-color: transparent !important;
-  --mat-text-button-ripple-color: transparent !important; 
-}
-
-.cdk-overlay-container { // to make snack bar above model
-  z-index: 9999 !important;
-}
 
 
 ///////////international phone////////////
@@ -1188,8 +1206,23 @@ input::-webkit-inner-spin-button {
   }
 }
  
-
 .mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover>.mat-calendar-body-cell-content:not(.mat-calendar-body-selected):not(.mat-calendar-body-comparison-identical) {
   background-color: $soft-danger !important;
        
 }
+
+
+.empty_carousel{
+  .owl-carousel {
+    .owl-stage-outer {
+      .owl-item {
+        max-width:249px; 
+      }
+      
+    }
+    .owl-nav.disabled {
+      display: none !important;
+    }
+  }
+}
+ 

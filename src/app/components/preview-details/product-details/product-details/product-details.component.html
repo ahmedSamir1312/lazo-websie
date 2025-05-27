@@ -227,7 +227,7 @@
                     <li class="position-relative"> 
                       <span>{{'PRODUCT_DETAILS.CARD_DATE'|translate}} </span>
                       <span class="text-secondary multi text-decoration-underline cutsome_tooltip">{{details?.card_expiration}} 
-                        <a class="fw-semibold" href="javascript:void(0);" role="button" attr.data-bubble="{{'PRODUCT_DETAILS.CARD_DATE_HINT'|translate}}" style="left: 195px;">      
+                        <a class="fw-semibold" href="javascript:void(0);" role="button" attr.data-bubble="{{'PRODUCT_DETAILS.CARD_DATE_HINT'|translate}}" style="left: 188px;top: 23px;">      
                           <img class="mb-1" src="assets/shared/note.svg" alt="cutsome_tooltip" loading="lazy"/> 
                         </a>
                       </span>
@@ -277,7 +277,7 @@
           <div class="col-12 align-self-center"> <h2 class="fw-bold mb-0"> {{'PRODUCT_DETAILS.RELATED_PRODUCTS'|translate}} {{type|translate}} </h2> </div> 
           <!-- <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" (click)="getAllRelatedProducts()"> See All </a> </div> [routerLink]= "['/filter']" [queryParams]=" { 'type' : type == 'service' ? 'services' : 'products' } " -->
       </div>
-      <div class="product_carousel mb-3"> 
+      <div class="product_carousel mb-3" [ngClass]="{'empty_carousel':related_data.length <= 5}"> 
           <owl-carousel-o [options]="ProductOptions">
               @for(product of related_data ; track product ) {
                 <ng-template carouselSlide>

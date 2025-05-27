@@ -171,9 +171,7 @@ export class HomePageComponent implements OnInit{
       this.service_arr=res['data']?.top_rated_services;
      }
     })
-    
-    
-
+     
     this.observer.observe(['(max-width:800px)']).subscribe((screenSizes: any) => {
       if (screenSizes.matches) {
        this.mob_toggle=true

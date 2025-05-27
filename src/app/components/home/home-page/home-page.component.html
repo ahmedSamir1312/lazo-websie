@@ -46,10 +46,6 @@
 </section>
 
 <section class="occasions">
-    <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
-        <div class="col-md-6 col-12 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.OCCAIONS'|translate}} </h1> </div>
-    </div>
-
     <div class="product_carousel"> 
         <mobile-categorty-occasion [type]="'occasion'"></mobile-categorty-occasion>  
     </div>
@@ -57,15 +53,12 @@
 
 
 <section class="sellers"> 
-    <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
-        <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.SELLERS'|translate}} </h1> </div>
-        @if(seller_arr.length!=0  && list_show == false ) {  
-            <div class="col-md-6 col-4 text-end align-self-center"> <a class=" text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'top_seller' }" href="javascript:void(0);" role="button">{{'BUTTONS.SEE_ALL'|translate}}</a> </div>
-        }
-    </div>
-
-    <div class="seller_carousel">  
-        @if(seller_arr.length!=0  && list_show == false ) {  
+    <div class="seller_carousel" [ngClass]="{'empty_carousel':seller_arr.length <= 5}" >   
+        @if(seller_arr.length!=0  && list_show == false ) { 
+            <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
+                <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.SELLERS'|translate}} </h1> </div>
+                <div class="col-md-6 col-4 text-end align-self-center"> <a class=" text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'top_seller' }" href="javascript:void(0);" role="button">{{'BUTTONS.SEE_ALL'|translate}}</a> </div>
+            </div> 
             <owl-carousel-o [options]="SellerOptions"> 
             @for(seller of seller_arr ; track seller) { 
                     <ng-template carouselSlide>
@@ -77,6 +70,10 @@
             </owl-carousel-o> 
         } 
         @else if (seller_arr.length == 0 && list_show == true) {
+            <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
+                <div class="col-12 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.SELLERS'|translate}} </h1> </div>
+               
+            </div>
             <owl-carousel-o [options]="SellerOptions"> 
                 @for (item of [].constructor(5); track $index) {
                     <ng-template carouselSlide>
@@ -85,14 +82,14 @@
                 }
             </owl-carousel-o> 
         }
-        @else if (seller_arr.length == 0 && list_show == false) { {{'HOME.NO_STORES'|translate}} }
+        <!-- @else if (seller_arr.length == 0 && list_show == false) { {{'HOME.NO_STORES'|translate}} } -->
     </div>
 </section>
  
 <section class="categories"> 
-    <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
+    <!-- <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
         <div class="col-md-6 col-12 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.CATEGORIES'|translate}} </h1> </div>
-    </div>
+    </div> -->
  
     <div class="product_carousel"> 
        <mobile-categorty-occasion [type]="'category'"></mobile-categorty-occasion> 
@@ -100,31 +97,28 @@
 </section>
 
 <section class="products">  
-    <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
-        <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.PRODUCTS'|translate}} </h1> </div>
-        @if(product_arr.length!=0  && list_show == false ) {  
-           <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'best_products' }" href="javascript:void(0);" role="button"> {{'BUTTONS.SEE_ALL'|translate}} </a> </div>
-        }
-    </div>
-    <div class="product_carousel"> 
+    <div class="product_carousel" [ngClass]="{'empty_carousel':product_arr.length <= 5}" > 
         @if(product_arr.length!=0 && list_show == false) { 
-            <!-- <button class="owl-prev" [class.disabled]="disablePrev" (click)="triggerPrev()">
-                <img src="https://d1ycj7j4cqq4r8.cloudfront.net/20bd4ea61b53e89f4d8c6531d59f19ab.svg"/>    
-             </button> -->
+            <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
+                <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.PRODUCTS'|translate}} </h1> </div>
+                <div class="col-md-6 col-4 text-end align-self-center"> 
+                   <a class="text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'best_products' }" href="javascript:void(0);" role="button"> {{'BUTTONS.SEE_ALL'|translate}} </a>
+                </div>
+            </div>
             <owl-carousel-o [options]="ProductOptions"  #owlElement (translated)="checkCarousel($event)"> 
                 @for(product of product_arr ; track product) {
                     <ng-template carouselSlide>
-                        <div class="card"> <!--data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"-->
+                        <div class="card">  
                             <app-product  (disableParentSlide)="handleParentSlide($event)" [data]="{type:'products',values:product}"> </app-product>
                         </div>
                     </ng-template> 
                 }
             </owl-carousel-o>
-            <!-- <button class="owl-next" [class.disabled]="disableNext" (click)="triggerNext()"> 
-                <img src="https://d1ycj7j4cqq4r8.cloudfront.net/bbb447994b253bea1bb81b002e3413b2.svg"/> 
-            </button> -->
         }
         @else if (product_arr.length==0 && list_show == true) {
+            <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
+                <div class="col-12 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.PRODUCTS'|translate}} </h1> </div>
+            </div>
             <owl-carousel-o [options]="ProductOptions">  
             @for (item of [].constructor(5); track $index) {
                 <ng-template carouselSlide>
@@ -133,25 +127,25 @@
             }
             </owl-carousel-o>
         }
-        @else if(product_arr.length==0 && list_show == false) { {{'HOME.NO_PRODUCTS'|translate}} }
+        <!-- @else if(product_arr.length==0 && list_show == false) { {{'HOME.NO_PRODUCTS'|translate}} } -->
     </div>  
 </section>
  
 <section class="services">  
-
-    <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
-        <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0">{{'HOME.SERVICES'|translate}} </h1> </div>
+    <div class="product_carousel" [ngClass]="{'empty_carousel':service_arr.length <= 5}">
         @if(service_arr.length!=0 && list_show == false) { 
-           <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'best_services' }" href="javascript:void(0);" role="button"> {{'BUTTONS.SEE_ALL'|translate}} </a> </div>
-        }
-    </div>
-
-    <div class="product_carousel">
-        @if(service_arr.length!=0 && list_show == false) { 
+            <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
+                <div class="col-md-6 col-8 align-self-center"> 
+                    <h1 class="fw-bold mb-0">{{'HOME.SERVICES'|translate}} </h1> 
+                </div>
+                <div class="col-md-6 col-4 text-end align-self-center"> 
+                    <a class="text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'best_services' }" href="javascript:void(0);" role="button"> {{'BUTTONS.SEE_ALL'|translate}} </a> 
+                </div>
+            </div>
             <owl-carousel-o [options]="ProductOptions">
             @for(service of service_arr ; track service ) {
                 <ng-template carouselSlide>
-                    <div class="card"  > <!--data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"-->
+                    <div class="card"> 
                         <app-product (disableParentSlide)="handleParentSlide($event)" [data]="{type:'services',values:service}" > </app-product>
                     </div>
                 </ng-template> 
@@ -159,6 +153,11 @@
             </owl-carousel-o>
         }
         @else if (service_arr.length==0 && list_show == true) {
+            <div class="row" [ngClass]="{' my-3' : mob_toggle ,'my-4' : !mob_toggle}"> 
+                <div class="col-12 align-self-center"> 
+                    <h1 class="fw-bold mb-0">{{'HOME.SERVICES'|translate}} </h1> 
+                </div>
+            </div>
             <owl-carousel-o [options]="ProductOptions">
                 @for (item of [].constructor(5); track $index) {
                     <ng-template carouselSlide>
@@ -167,7 +166,7 @@
                 }
             </owl-carousel-o>
         }
-        @else if(service_arr.length==0 && list_show == false) { {{'HOME.NO_SERVICES'|translate}} }
+        <!-- @else if(service_arr.length==0 && list_show == false) { {{'HOME.NO_SERVICES'|translate}} } -->
     </div> 
 
 </section>

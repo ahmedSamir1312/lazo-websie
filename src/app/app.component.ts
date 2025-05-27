@@ -80,11 +80,9 @@ export class AppComponent implements OnInit {
   
   HomeData() { 
     this.spinner.show()
-    
     this.service.Home().subscribe((res:any)=>{
-     
-      this.data=res['data']
-      this.spinner.hide()
+    this.data=res['data']
+    this.spinner.hide()
       //console.log("Home",this.data)
       this.service.homeBanners.next(res?.data?.banners)
       this.service.homeCategories.next(res?.data?.categories);

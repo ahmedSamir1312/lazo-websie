@@ -120,15 +120,15 @@
 
 
 .cutsome_tooltip{ 
-a   {
+  a {
   position: absolute;
   z-index: 9;  
   right: -30px;
-  top: 12px;
+  top:20px;
   min-height: 40px;
   text-align: center;
   color: #424141;
-  
+  line-height: 20px;
   transform: translate3d(-50%, -50%, 30px);
   &:before,
   &:after {

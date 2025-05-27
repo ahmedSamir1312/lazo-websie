@@ -1,4 +1,7 @@
 @if(type=='category' && smallCategories.length!=0) { 
+<div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
+    <div class="col-md-6 col-12 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.CATEGORIES'|translate}} </h1> </div>
+</div>
 <owl-carousel-o [options]="ProductOptions" (drag)="$event.preventDefault() ; $event.stopPropagation()" owlButtons> <!-- [owlCarousel]="owlCarouselInstance" (initialized)="onOwlInit(owlCarousel)"-->
    @for(category of smallCategories ; track category) { 
      <ng-template carouselSlide>
@@ -28,7 +31,11 @@
 </owl-carousel-o>
 }
 @else if(type=='occasion' && occasions.length!=0){
-    <owl-carousel-o [options]="ProductOptions" owlButtons>  <!--[owlCarousel]="owlCarouselInstance"   (initialized)="onOwlInit(owlCarousel)"-->
+    <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
+        <div class="col-md-6 col-12 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.OCCAIONS'|translate}} </h1> </div>
+    </div>
+
+    <owl-carousel-o [options]="ProductOptions" owlButtons> 
         @for(occasion of occasions ; track occasion) {
             <ng-template carouselSlide>
                 <div class="mobile_item" preventClickDrag (dragDetected)="onDragCheck($event)" (click)="filterOccaionHomePage($event,occasion)" [style.backgroundImage]="'url(' + occasion?.coverImagePath + ')'">  <!--(mousedown)="onMouseDown($event)" (mouseup)="onMouseMove($event)" -->

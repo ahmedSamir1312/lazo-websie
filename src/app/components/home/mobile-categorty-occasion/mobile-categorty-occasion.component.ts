@@ -10,6 +10,7 @@ import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { TranslateModule } from '@ngx-translate/core';
 import { OwlButtonsDirective } from '../../../directives/owl-buttons.directive';
 import { PreventClickDragDirective } from '../../../directives/prevent-click-drag.directive';
+import { BreakpointObserver } from '@angular/cdk/layout';
 // import { FontAwesomeModule } from '@fortawesome/angular-fontawesome'; 
 @Component({
   selector: 'mobile-categorty-occasion', 
@@ -26,6 +27,7 @@ export class MobileCategortyOccasionComponent implements OnInit {
   occasions:any=[];
   searchText:any;
   @Input('type') type:any ;
+  mob_toggle:boolean=false;
   ProductOptions: OwlOptions = {
     rtl:false,
     loop: false,
@@ -71,7 +73,15 @@ export class MobileCategortyOccasionComponent implements OnInit {
     } 
   }
   
-  constructor(private public_service:PublicService , private filter_service:FilterService ,private top_service:TopService , private router:Router) {}
+  constructor(private public_service:PublicService , private filter_service:FilterService ,private top_service:TopService , private router:Router , private observer:BreakpointObserver) {
+    this.observer.observe(['(max-width:800px)']).subscribe((screenSizes: any) => {
+      if (screenSizes.matches) {
+       this.mob_toggle=true
+      } else {
+       this.mob_toggle=false
+      }
+    });
+  }
   ngOnInit(): void {
 
    this.categoryList();
