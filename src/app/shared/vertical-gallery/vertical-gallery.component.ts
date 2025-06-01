@@ -15,8 +15,8 @@ import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
  
 import {MatSnackBar} from '@angular/material/snack-bar';
 import { NewWishlistFolderComponent } from '../../components/account/wishlist-collections/new-wishlist-folder/new-wishlist-folder.component';
-import { ResetCartComponent } from '../reset-cart/reset-cart.component';
-import { timer } from 'rxjs';
+// import { ResetCartComponent } from '../reset-cart/reset-cart.component';
+// import { timer } from 'rxjs';
 @Component({
   selector: 'vertical-gallery',
   standalone: true,
@@ -177,15 +177,21 @@ export class VerticalGalleryComponent  implements OnInit{
       }
     }
     else {
+    let city_id;
+    const selected_countries= JSON.parse(localStorage.getItem('selected_countries')||'{}')
+    if(Object.keys(selected_countries).length!=0) { 
+     city_id =selected_countries?.city_id;
+    }
       switch(this.type) {
         case 'product': {
           form = {
             ...this.list_form,
             product_id :this.id, 
             product_quantity:1,
-            session_id:session?session:null
+            session_id:session?session:null,
+            city_id:city_id
           }
-          this.addItem(form)
+          this.addCart(form)
           break ;
         }
         case 'service':{
@@ -193,9 +199,10 @@ export class VerticalGalleryComponent  implements OnInit{
             ...this.list_form,
             service_id :this.id, 
             service_quantity:1,
-            session_id:session?session:null
+            session_id:session?session:null,
+            city_id:city_id
           }
-          this.addItem(form)
+          this.addCart(form)
           break ;
         }
       }
@@ -203,36 +210,35 @@ export class VerticalGalleryComponent  implements OnInit{
  
   }
   
-  addItem(form:any) {
-    const cart_city_id=localStorage.getItem('cart_city_id')
-    const selected_countries= JSON.parse(localStorage.getItem('selected_countries')||'{}')
-    if(Object.keys(selected_countries).length!=0) {
-      if(cart_city_id && (cart_city_id != selected_countries?.city_id)) {
-        this.modalRef = this.modalService.show(ResetCartComponent, {class:'modal-md modal-dialog-centered'})
-        timer(1000).subscribe(()=> { 
-          this.modalRef?.content?.resetCartEvent.subscribe((res:any)=>{
-            if(res==true) {
-               this.addCart(form ,selected_countries?.city_id)
-            }
-            else {
-              timer(300).subscribe(()=>{
-                this.router.navigate(['/'])
-              })
-            }
-          })
-        })
-      }
-      else {
+  //addItem(form:any) {
+    // const cart_city_id=localStorage.getItem('cart_city_id')
+   
+    //   if(cart_city_id && (cart_city_id != selected_countries?.city_id)) {
+    //     this.modalRef = this.modalService.show(ResetCartComponent, {class:'modal-md modal-dialog-centered'})
+    //     timer(1000).subscribe(()=> { 
+    //       this.modalRef?.content?.resetCartEvent.subscribe((res:any)=>{
+    //         if(res==true) {
+    //            this.addCart(form ,selected_countries?.city_id)
+    //         }
+    //         else {
+    //           timer(300).subscribe(()=>{
+    //             this.router.navigate(['/'])
+    //           })
+    //         }
+    //       })
+    //     })
+    //   }
+    //   else {
         //add item
-        this.addCart(form ,selected_countries?.city_id)
-      }
-    }
-  }
+        // this.addCart(form ,selected_countries?.city_id)
+      // }
+    // }
+  //}
 
-  addCart(form:any , city:any) {
+  addCart(form:any) {
     this.cart.addItemToCart(form).subscribe((res:any)=>{
       if(res?.status) {
-          localStorage.setItem('cart_city_id',city)
+        // localStorage.setItem('cart_city_id',city)
         this.count=Number(this.count)+1;
         sessionStorage.setItem('cart_count',this.count)
         this.public_service.setCartNotificationRefresh(this.count)

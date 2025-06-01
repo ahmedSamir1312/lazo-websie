@@ -9,6 +9,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { PublicService } from '../../services/public.service';
 import { timer } from 'rxjs';
 import { ResetCartComponent } from '../reset-cart/reset-cart.component';
+import { CartService } from '../../services/cart.service';
 
 @Component({
   selector: 'app-countries',
@@ -21,9 +22,9 @@ export class CountriesComponent implements OnInit {
   cities:any =[];
   countries:any =[];
   form!:FormGroup;
-  bsModalRef!:BsModalRef 
-  @Output() selectCountryEvent = new EventEmitter<any>();
-  constructor(private public_service:PublicService , private formBuilder:FormBuilder , private spinner:NgxSpinnerService , public modalService:BsModalService) {
+  bsModalRef!:BsModalRef;
+  @Output() selectCountryEvent = new EventEmitter<any>()
+  constructor(private public_service:PublicService , private cart_service:CartService, private formBuilder:FormBuilder , private spinner:NgxSpinnerService , public modalService:BsModalService) {
     this.form =this.formBuilder.group({
       country_id:['',Validators.required],
       city_id:['',Validators.required]
@@ -71,8 +72,24 @@ export class CountriesComponent implements OnInit {
   }
 
   cityList(country_id:any) {
-    this.spinner.show();
-    this.public_service.getCityByCountryId(country_id).subscribe((res:any)=>{
+   let country_selected_id:any;
+   this.spinner.show();
+   const selected_countries= JSON.parse(localStorage.getItem('selected_countries')||'{}')
+   if(Object.keys(selected_countries).length!=0) { 
+     country_selected_id=selected_countries?.country_id
+      this.public_service.getCityByCountryId(country_selected_id).subscribe((res:any)=>{
+      this.spinner.hide();
+      this.cities=res['data'];
+      this.form.patchValue({
+        city_id:selected_countries?.city_id
+      })
+    },()=>{
+      this.spinner.hide();
+    })
+   }
+   else {
+    country_selected_id =country_id;
+     this.public_service.getCityByCountryId(country_selected_id).subscribe((res:any)=>{
       this.spinner.hide();
       this.cities=res['data'];
      // console.log("cities",this.cities)
@@ -82,6 +99,8 @@ export class CountriesComponent implements OnInit {
     },()=>{
       this.spinner.hide();
     })
+   }
+   
   }
  
   modalRef!:BsModalRef
@@ -115,20 +134,27 @@ export class CountriesComponent implements OnInit {
       }
     }) 
 
-    const countries_flag= this.countries.find((country:any,index:any)=>{
+    const countries= this.countries.find((country:any,index:any)=>{
       if(this.form.value.country_id == this.countries[index]?.id) {
         return country  ;
       }
-    })?.flag
+    })
 
- 
-   localStorage.setItem('selected_countries',JSON.stringify({name:city?.name ,lat:city?.lat , lng:city?.lng,flag:countries_flag , city_id:city?.id}))
-   this.public_service.setCountriesRefresh({name:city?.name ,lat:city?.lat , lng:city?.lng, flag:countries_flag, city_id:city?.id})
+  const session_id =localStorage.getItem('session_id') || null ;
+  this.cart_service.cartShow(session_id).subscribe((res:any)=>{
+    console.log("res",res)
+    if(res) {
+      console.log("cart_items",res,res?.data?.cart_items.length)
+      this.public_service.setCartNotificationRefresh(res?.data?.cart_items.length)
+    }
+  })
+   localStorage.setItem('selected_countries',JSON.stringify({name:city?.name ,lat:city?.lat , lng:city?.lng,flag:countries?.flag , city_id:city?.id , country_id:countries.id}))
+   this.public_service.setCountriesRefresh({name:city?.name ,lat:city?.lat , lng:city?.lng, flag:countries?.flag, city_id:city?.id ,country_id:countries.id})
     timer(500).subscribe(()=>{
       this.modalService.hide()
     })
     
-
+    
    
   }
 }

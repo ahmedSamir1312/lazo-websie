@@ -37,15 +37,36 @@ export class CartService {
     }
     return this.http.post(`${environment.endpoint}/cart/create`,formData)
   }
-
-  cartShow(session_id:any) {
-    if(session_id){
+  
+  resetCart() {
+    const session_id=  localStorage.getItem('session_id') 
+    if(session_id) { 
       const formData:any = new FormData()
       formData.append('session_id',session_id)
-      return this.http.post(`${environment.endpoint}/cart/show`,formData )
+      return this.http.post(`${environment.endpoint}/cart/delete`,formData)
     }
     else {
-      return this.http.post(`${environment.endpoint}/cart/show`,null )
+      return this.http.post(`${environment.endpoint}/cart/delete`,null)
+    }  
+  }
+ 
+  cartShow(session_id:any) {
+    let selected_city;
+     const formData:any = new FormData()
+    const city =JSON.parse(localStorage.getItem('selected_countries') || '{}')
+    if(Object.keys(city).length!=0){ 
+      selected_city =JSON.parse(localStorage.getItem('selected_countries')|| '{}');
+    }
+
+    if(session_id && selected_city){
+      formData.append('session_id',session_id)
+      formData.append('city_id',selected_city?.city_id)
+      return this.http.post(`${environment.endpoint}/cart/show`,formData )
+    }
+
+    else {
+      formData.append('city_id',selected_city?.city_id)
+      return this.http.post(`${environment.endpoint}/cart/show`,formData )
     }
   }
  
@@ -145,17 +166,5 @@ export class CartService {
     return this.http.get(`${environment.endpoint}/client/wishlist/collection/reset?collection_id=${collection_id}`)
   }
 
-  resetCart() {
-    const session_id=  localStorage.getItem('session_id') 
-      if(session_id) { 
-        const formData:any = new FormData()
-        formData.append('session_id',session_id)
-        return this.http.post(`${environment.endpoint}/cart/delete`,formData)
-      }
-      else {
-        return this.http.post(`${environment.endpoint}/cart/delete`,null)
-      }
-      
-    }
  
 }

@@ -209,7 +209,6 @@ export class ProductComponent implements OnInit {
     }
    this.isDragging=false
   } 
-
  
  @Output() disableParentSlide = new EventEmitter<boolean>();
 
@@ -237,6 +236,6 @@ export class ProductComponent implements OnInit {
  onDragDetected(isDragging: boolean) {
   // console.log("isDragging",isDragging)
   this.isDragging=isDragging
-}
+ }
  
 }
