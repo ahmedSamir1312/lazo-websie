@@ -1226,3 +1226,45 @@ input::-webkit-inner-spin-button {
   }
 }
  
+.gift_carousel {
+  // .owl-theme .owl-nav { display: block !important ;position: absolute; bottom:70px; width: 100%; }
+  .owl-carousel { 
+    .owl-nav {
+      display: block !important ;
+      position: absolute; 
+      bottom:70px; 
+      width: 100%;
+
+      .owl-next ,.owl-prev {
+        position: relative;
+        height: 70px !important;
+        width: 45px !important;
+        z-index: 999 !important;
+        border-radius: 0px;
+        background-color:#ffffffb0 !important ;
+        box-shadow: none !important;  
+        .fas {
+          color: #000000;
+          position: relative;
+          top: 30%;
+          left: 0%;
+        }
+      }
+    }
+    .owl-next {
+      left: 45% !important;
+      border-top-left-radius: 10px !important;
+      @media (max-width:1025px) { left: 41% !important;} 
+      @media (max-width:800px) { left: 35% !important;}
+      @media (max-width:350px) { left: 30% !important;}
+    }
+    .owl-prev {
+      right: 45% !important;
+      border-top-right-radius: 10px !important;
+      @media (max-width:1025px) { right: 41% !important;} 
+      @media (max-width:800px) { right: 37% !important;}
+      @media (max-width:350px) { right: 31% !important;}
+    }
+  }
+  
+}

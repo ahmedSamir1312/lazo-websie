@@ -104,7 +104,12 @@ export class CartComponent implements OnInit {
     let total:any=0 ;
     this.toggle=true;
     this.spinner.show()
-    this.cart.cartShow(this.session_id).subscribe((res:any) => { //.pipe(map((res:any)=>res['data']))
+    let selected_city ;
+    const city =JSON.parse(localStorage.getItem('selected_countries') || '{}')
+    if(Object.keys(city).length!=0){ 
+     selected_city =JSON.parse(localStorage.getItem('selected_countries')|| '{}');
+    }
+    this.cart.cartShow(this.session_id,selected_city?.city_id).subscribe((res:any) => { //.pipe(map((res:any)=>res['data']))
       this.spinner.hide()
       this.toggle=false;
       if(res?.data.length!=0){

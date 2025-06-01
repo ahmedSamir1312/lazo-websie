@@ -57,7 +57,7 @@ export class RefactorCheckoutComponent implements OnInit {
       pullDrag: true,
       margin:12,
       navSpeed: 700,
-      navText: ['',''],
+      navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
       dots: false,
       autoHeight: true,
       autoWidth: true,
@@ -83,7 +83,7 @@ export class RefactorCheckoutComponent implements OnInit {
           items: 6 
         },
       } 
-    }
+  }
   
     form!:FormGroup ;
  

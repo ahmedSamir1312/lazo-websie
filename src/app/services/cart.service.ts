@@ -50,22 +50,22 @@ export class CartService {
     }  
   }
  
-  cartShow(session_id:any) {
+  cartShow(session_id:any,city_id:any) {
     let selected_city;
      const formData:any = new FormData()
-    const city =JSON.parse(localStorage.getItem('selected_countries') || '{}')
-    if(Object.keys(city).length!=0){ 
-      selected_city =JSON.parse(localStorage.getItem('selected_countries')|| '{}');
-    }
+    // const city =JSON.parse(localStorage.getItem('selected_countries') || '{}')
+    // if(Object.keys(city).length!=0){ 
+    //   selected_city =JSON.parse(localStorage.getItem('selected_countries')|| '{}');
+    // }
 
-    if(session_id && selected_city){
+    if(session_id && city_id){
       formData.append('session_id',session_id)
-      formData.append('city_id',selected_city?.city_id)
+      formData.append('city_id',city_id)
       return this.http.post(`${environment.endpoint}/cart/show`,formData )
     }
 
     else {
-      formData.append('city_id',selected_city?.city_id)
+      formData.append('city_id',city_id)
       return this.http.post(`${environment.endpoint}/cart/show`,formData )
     }
   }

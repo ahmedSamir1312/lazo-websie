@@ -66,6 +66,8 @@ export class HardCheckoutFormComponent implements OnInit {
       delivery_time:[null, Validators.required],
       delivery_date:[null, Validators.required],
       is_identity_secret:[0],
+      city_id:[null , Validators.required],
+      save_address:[null]
     })
     
     this.refactor_service.getFormValidation().subscribe((res:any)=>{  
@@ -77,10 +79,11 @@ export class HardCheckoutFormComponent implements OnInit {
     const home_adresses =JSON.parse(localStorage.getItem('selected_countries')|| '{}')
     if(Object.keys(home_adresses).length!=0) {
       //console.log("selected_countries",home_adresses)
-       this.form.patchValue({
-         receiver_address:home_adresses?.name || null  ,
-         lat_lng:home_adresses?.lat +','+home_adresses?.lng || null  ,
-       })
+      this.form.patchValue({
+        receiver_address:home_adresses?.name || null  ,
+        lat_lng:home_adresses?.lat +','+home_adresses?.lng || null  ,
+        city_id:home_adresses?.city_id
+      })
     }
 
     const hard=JSON.parse(localStorage.getItem('checkout_hard_form')||'{}')
@@ -303,40 +306,47 @@ export class HardCheckoutFormComponent implements OnInit {
   @ViewChild('checkbox',{static:false}) checkbox!:ElementRef;
   saveAddress(event:any) {
     //.log("event",event.target.checked)
-    if(event.target.checked) {
+    if(event.target.checked == true) {
      // console.log(this.form.value) 
-    }
- 
-    const form:any = {
-      recipient_name:this.form.value.receiver_name,
-      recipient_phone:(this.form.value.receiver_phone)?.replace(/\s+/g, '').replace(/^0/, ''),
-      recipient_landmark:this.form.value.receiver_address_details,
-      recipient_address:this.form.value.receiver_address,
-      lat:this.form.value.lat_lng?.split(',')[0],
-      lng:this.form.value.lat_lng?.split(',')[1],
-      city_id:null
-    }
-    if(Object.keys(JSON.parse(localStorage.getItem('selected_countries') || '{}')).length!=0){ 
-      const selected_address =JSON.parse(localStorage.getItem('selected_countries')|| '{}');
-      form.city_id=selected_address?.city_id
-    }
-    const errors:any = []
-    Object.entries(form).forEach((obj:any)=>{
-      if(!obj[1] && obj[0]!='recipient_landmark'){
-        errors.push(obj[0])
-      }
-    })
-  
-    if(errors.length!=0) {
-      this.checkbox.nativeElement.checked=false
-      this.toastr.error(`To save address you have to enter ${errors}` ,'error')
-    }
-    else{
-      this.profile_service.addAddress(form).subscribe((res:any)=>{
-       // console.log("RES",res)
-        this.toastr.success(res?.message ,'success')
+     this.form.patchValue({
+      save_address:true
+     })
+    }else {
+      this.form.patchValue({
+        save_address:null
       })
     }
+ 
+    // const form:any = {
+    //   recipient_name:this.form.value.receiver_name,
+    //   recipient_phone:(this.form.value.receiver_phone)?.replace(/\s+/g, '').replace(/^0/, ''),
+    //   recipient_landmark:this.form.value.receiver_address_details,
+    //   recipient_address:this.form.value.receiver_address,
+    //   lat:this.form.value.lat_lng?.split(',')[0],
+    //   lng:this.form.value.lat_lng?.split(',')[1],
+    //   city_id:null
+    // }
+    // if(Object.keys(JSON.parse(localStorage.getItem('selected_countries') || '{}')).length!=0){ 
+    //   const selected_address =JSON.parse(localStorage.getItem('selected_countries')|| '{}');
+    //   form.city_id=selected_address?.city_id
+    // }
+    // const errors:any = []
+    // Object.entries(form).forEach((obj:any)=>{
+    //   if(!obj[1] && obj[0]!='recipient_landmark'){
+    //     errors.push(obj[0])
+    //   }
+    // })
+  
+    // if(errors.length!=0) {
+    //   this.checkbox.nativeElement.checked=false
+    //   this.toastr.error(`To save address you have to enter ${errors}` ,'error')
+    // }
+    // else{
+    //   this.profile_service.addAddress(form).subscribe((res:any)=>{
+    //    // console.log("RES",res)
+    //     this.toastr.success(res?.message ,'success')
+    //   })
+    // }
   }
 }
 

@@ -215,7 +215,12 @@ export class RefactorCheckoutCartComponent implements OnInit {
  
   getCartItems(){
     // this.total_price=0;
-    this.cart.cartShow(this.session_id).pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
+    let selected_city ;
+    const city =JSON.parse(localStorage.getItem('selected_countries') || '{}')
+    if(Object.keys(city).length!=0){ 
+     selected_city =JSON.parse(localStorage.getItem('selected_countries')|| '{}');
+    }
+    this.cart.cartShow(this.session_id,selected_city?.city_id).pipe(map((res:any)=>res['data'])).subscribe((items:any) => {
       if(items.length!=0){
         this.service.setdeleteRefresh(null)
         sessionStorage.setItem('expected_processing_time',items?.expected_processing_time)

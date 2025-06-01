@@ -141,11 +141,11 @@ export class CountriesComponent implements OnInit {
     })
 
   const session_id =localStorage.getItem('session_id') || null ;
-  this.cart_service.cartShow(session_id).subscribe((res:any)=>{
+  this.cart_service.cartShow(session_id,this.form.value.city_id).subscribe((res:any)=>{
     console.log("res",res)
     if(res) {
-      console.log("cart_items",res,res?.data?.cart_items.length)
-      this.public_service.setCartNotificationRefresh(res?.data?.cart_items.length)
+      console.log("cart_items",res,res?.data?.ccart_items_count)
+      this.public_service.setCartNotificationRefresh(res?.data?.cart_items_count)
     }
   })
    localStorage.setItem('selected_countries',JSON.stringify({name:city?.name ,lat:city?.lat , lng:city?.lng,flag:countries?.flag , city_id:city?.id , country_id:countries.id}))
