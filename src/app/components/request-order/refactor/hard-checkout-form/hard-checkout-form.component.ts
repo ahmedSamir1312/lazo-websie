@@ -14,14 +14,12 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { MapComponent } from '../../../../shared/map/map.component';
 import { RefactorCheckoutService } from '../../../../services/refactor-checkout.service';
 import { TranslateModule } from '@ngx-translate/core';
- 
 import { AuthService } from '../../../../services/auth.service';
 import { TimeDateCalenderComponent } from '../time-date-calender/time-date-calender.component';
 import { ProfileService } from '../../../../services/profile.service';
 import { ToastrService } from 'ngx-toastr';
- 
-import {MatInputModule} from '@angular/material/input';
-import {MatFormFieldModule} from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { CountryISO, NgxIntlTelInputModule } from 'ngx-intl-tel-input';
 
 @Component({
@@ -266,8 +264,13 @@ export class HardCheckoutFormComponent implements OnInit {
   selected_date_time:any =''
   openCalenderModel(){
  
-    this.modalRef = this.modalService.show(TimeDateCalenderComponent, { class:'modal-md modal-dialog-centered'}); //,backdrop:'static' ,keyboard:false
-    this.modalRef.content.dateEvent.subscribe((date:any) => {
+    this.modalRef = this.modalService.show(TimeDateCalenderComponent,
+      { 
+        class:'modal-md modal-dialog-centered' , 
+        initialState: { data:'hard'}
+      
+      })  //,backdrop:'static' ,keyboard:false
+      this.modalRef.content.dateEvent.subscribe((date:any) => {
       //console.log("date",date)
       if(date && Object.keys(date).length!=0){
         this.form.patchValue({
@@ -293,10 +296,11 @@ export class HardCheckoutFormComponent implements OnInit {
   addess_id:any=0
   selectAddress(address:any) {
     this.addess_id =address?.id
-   // console.log("add",address)
+    console.log("add",address)
     this.form.patchValue({
       receiver_name:address?.recipient_name   ,
       receiver_phone:address?.recipient_phone  ,
+      intl_phone:address?.recipient_phone  ,
       lat_lng:address?.lat +','+ address?.lng   ,
       receiver_address:address?.recipient_address || null  ,
     })

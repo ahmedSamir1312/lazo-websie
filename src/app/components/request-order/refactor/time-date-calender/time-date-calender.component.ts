@@ -79,13 +79,32 @@ export class TimeDateCalenderComponent implements OnInit {
   public shift_two:boolean =false;
 
   public available_date:any;
-  public minDate: Date;
-  public maxDate: Date;
+  public minDate!: Date;
+  public maxDate!: Date;
   public selectedDate: Date | null = null ; 
-  
+  data:any
+
+
+  public currentTimePeriod:any=  moment();
+  public startTime=moment("09:00 AM", "hh:mm A");
+  public endTime=moment("03:00 PM", "hh:mm A");
+  am_time:boolean=false;
+  pm_time:boolean=false;
+  public today:any;
   constructor(private modalService:BsModalService) {
 
-     const hard=JSON.parse(localStorage.getItem('checkout_hard_form')||'{}')
+    
+
+    
+  }
+
+  ngOnInit(): void {}
+
+  ngAfterViewInit() {
+    console.log("TimeDateCalenderComponent",this.data)
+    if(this.data=='hard') { 
+   
+    const hard=JSON.parse(localStorage.getItem('checkout_hard_form')||'{}')
     if(Object.keys(hard).length!=0) {
       if(this.shift_one) {
         this.dateEvent.emit({date:hard.delivery_date, time:hard.delivery_time})
@@ -94,7 +113,6 @@ export class TimeDateCalenderComponent implements OnInit {
         this.dateEvent.emit({date: hard.delivery_date  , time:hard.delivery_time})
       }
     }
-
     const expected_processing_time = sessionStorage.getItem('expected_processing_time');
  
     this.minDate = moment().toDate();
@@ -105,22 +123,103 @@ export class TimeDateCalenderComponent implements OnInit {
     else {
       this.maxDate = moment().add(2, 'days').toDate();  
     }
-  }
 
-  ngOnInit(): void {}
-
-  ngAfterViewInit() {
-    this.selectedDate = this.maxDate;
+    this.selectedDate = this.maxDate; 
     this.available_date=moment(this.maxDate).format('D MMM')
+    this.am_time=false;
+    this.pm_time=false;
+   }
+    else {
+      this.today = moment().toDate();
+      this.available_date=moment(this.today).format('D MMM');
+      this.selectedDate =this.today;
+      this.dateRangeFilter(this.today)
+      this.changeDeliveryDate(this.today)
+      // this.shift_one =false;
+      // this.shift_two =false;
+    }
   }
+  ////////////soft////////// 
+  dateRangeFilter = (d: Date | null): boolean => {
+    // this.currentTimePeriod =  moment() 
+    if(this.currentTimePeriod.isBetween(moment("15:00 PM", "hh:mm A"), moment("24:00 AM", "hh:mm A"))){
+      if (!d) return false;
+      this.am_time=true
+      this.pm_time=true
+      return d > this.today; // Only allow future dates
+     
+    }else {
+      if (!d) return false; // If no date is selected, return false
+      const today = new Date(); // Get today's date
+      today.setHours(0, 0, 0, 0); // Normalize to 00:00:00 to ignore time comparison
+      return d >= today; 
+    }
+  };
 
+  // dateChange(event:any){
+  //   // console.log("event",moment(event.value).format('YYYY-MM-DD') ,moment(this.today).format('YYYY-MM-DD'))
+  //   if(moment(event.value).format('YYYY-MM-DD')==moment(this.today).format('YYYY-MM-DD')) {
+  //     // this.currentTimePeriod =  moment() 
+  //     // console.log("currentTimePeriod",this.currentTimePeriod)
+  //     if (this.currentTimePeriod.isBetween(moment("09:00 AM", "hh:mm A"), moment("15:00 PM", "hh:mm A"))) {
+  //       this.am_time=true;
+  //       // console.log("first Current time is between start and end time.",this.am_time);
+      
+  //     } else if(this.currentTimePeriod.isBetween(moment("15:00 PM", "hh:mm A"), moment("24:00 AM", "hh:mm A"))){
+  //       this.pm_time=true;
+  //       // console.log("second Current time is between start and end time.",this.pm_time);
+  //     } else {
+  //       this.am_time=false;
+  //       this.pm_time=false;
+  //       // console.log("third Current time is between start and end time." );
+  //     }
+  //   } else {
+  //     this.am_time=false;
+  //     this.pm_time=false;
+  //     // console.log("third Current time is between start and end time." );
+  //   }
+  // }
+
+ //////////////////////////
   getDateAfterDays(daysString: string): Date {
-    const days = parseInt(daysString.split(' ')[0], 10);
+    const days = daysString//parseInt(daysString.split(' ')[0], 10);
     return moment().add(days, 'days').toDate();
   }
 
   changeDeliveryDate(date: Date) {
     this.selectedDate = date;
+    if(this.data=='soft'){
+      if(moment(date).format('YYYY-MM-DD')==moment(this.today).format('YYYY-MM-DD')) {
+        // this.currentTimePeriod =  moment() 
+        // console.log("currentTimePeriod",this.currentTimePeriod)
+        if (this.currentTimePeriod.isBetween(moment("09:00 AM", "hh:mm A"), moment("15:00 PM", "hh:mm A"))) {
+          this.am_time=true;
+          this.pm_time=false;
+          this.shift_one =false;
+          this.shift_two =true;
+          // console.log("first Current time is between start and end time.",this.am_time);
+         
+        } else if(this.currentTimePeriod.isBetween(moment("15:00 PM", "hh:mm A"), moment("24:00 AM", "hh:mm A"))){
+          this.pm_time=true;
+          this.am_time=false;
+          this.shift_one =true;
+          this.shift_two =false;
+        //  console.log("second Current time is between start and end time.",this.pm_time);
+        } else {
+          this.am_time=false;
+          this.pm_time=false;
+          this.shift_one =false;
+          this.shift_two =false;
+        //  console.log("third Current time is between start and end time." );
+        }
+      } else {
+        this.am_time=false;
+        this.pm_time=false;
+        this.shift_one =false;
+        this.shift_two =false;
+        //console.log("fourth Current time is between start and end time." );
+      }
+    }
   }
 
   confirm() {

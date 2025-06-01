@@ -176,7 +176,7 @@ export class ProductDetailsComponent implements OnInit {
     this.route.data.subscribe((res:any)=>{ 
     //     this.details= res?.data?.a?.data;
        this.feedBack=res?.data?.data;
-       console.log("DSDSFSDFSDFSDFSDFSDFF222222222",this.feedBack)
+      //  console.log("feedBack",this.feedBack)
     // console.log("routerouteroute",res?.data)
     //     if(this.details?.categories) {  
     //       this.category_ids =this.details?.categories.map((category:any)=>{

@@ -366,6 +366,10 @@ export class RefactorCheckoutCartComponent implements OnInit {
    if(this.refactor_type=='unready_made' && this.count==0) {
     this.button_title = 'Continue to delivery';
    }else{
+    window.scrollTo({
+      top:  0,
+      behavior: 'smooth',
+    }) ;
     this.button_title = 'Continue to payment';
    }
   }

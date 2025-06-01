@@ -9,11 +9,11 @@ import { Location } from '@angular/common';
 import { PublicService } from '../../../services/public.service';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { UnauthWishlistComponent } from '../../../shared/unauth-wishlist/unauth-wishlist.component';
-import { NewWishlistFolderComponent } from '../../account/wishlist-collections/new-wishlist-folder/new-wishlist-folder.component';
+// import { NewWishlistFolderComponent } from '../../account/wishlist-collections/new-wishlist-folder/new-wishlist-folder.component';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import {DetailsService} from '../../../services/details.service'
-import { timer } from 'rxjs';
+// import { timer } from 'rxjs';
 @Component({
   selector: 'cart',
   standalone: true,
@@ -89,7 +89,8 @@ export class CartComponent implements OnInit {
     // if(this.route_id!='checkout'){
       // if(this.cart_type=="ready_made") {
         // this.router.navigate(['/checkout'], {queryParams: { 'type': "packaged"}});
-      this.router.navigate([`/${this.cart_type}`]);
+     console.log("cart_type",this.cart_type)
+     this.router.navigate([`/${this.cart_type}`]);
      this.cart.setRefreshGift({is_deleted:true,gift:{},card:{},cart_item_id:this.cart_item})
       // }
       // else { //collective cart so user should select gift 

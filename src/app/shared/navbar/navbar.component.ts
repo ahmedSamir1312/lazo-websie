@@ -173,7 +173,7 @@ export class NavbarComponent implements OnInit {
     this.user={}
     sessionStorage.removeItem('cart_count');
     localStorage.removeItem("current_admin");
-    localStorage.removeItem("selected_countries");
+  //localStorage.removeItem("selected_countries");
     localStorage.removeItem("token") ;
     sessionStorage.removeItem('list')
     sessionStorage.removeItem('web')

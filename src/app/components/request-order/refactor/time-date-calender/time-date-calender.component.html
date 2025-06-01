@@ -32,8 +32,7 @@
                                 [minDate]="minDate"
                                 [maxDate]="maxDate">
                             </mat-calendar> -->
-
-                       <mat-calendar
+                        <mat-calendar
                             [selected]="selectedDate"
                             (selectedChange)="changeDeliveryDate($event)"
                             [minDate]="maxDate">
@@ -44,15 +43,15 @@
                      <p class="text-secondary">Select a delivery time </p> 
 
                      <div class="row">
-                        <div class="col-md-6 col-12 my-1">
-                            <div class="text-center" [ngClass]="{'time_selected':shift_one , 'time':!shift_one}" (click)="shift_two=false ; shift_one=true">
+                        <div class="col-md-6 col-12 my-1" [ngStyle]= "{'cursor':am_time?'not-allowed':'pointer'}" > 
+                            <button class="text-center btn w-100" [ngClass]="{'btn-outline-danger':shift_one , 'btn-outline-secondary':!shift_one}" (click)="shift_two=false ; shift_one=true" [disabled]="am_time">
                                9:00 AM to 3:00 PM
-                            </div>
+                            </button>
                         </div>
-                         <div class="col-md-6 col-12 my-1">
-                            <div class="text-center" [ngClass]="{'time_selected':shift_two , 'time':!shift_two}" (click)="shift_two=true ; shift_one=false">
+                         <div class="col-md-6 col-12 my-1" [ngStyle]= "{'cursor':pm_time?'not-allowed':'pointer'}" >
+                            <button class="text-center  btn w-100 " [ngClass]="{'btn-outline-danger':shift_two , 'btn-outline-secondary':!shift_two}" (click)="shift_two=true ; shift_one=false" [disabled]="pm_time">
                                 3:00 PM to 12:00 AM 
-                            </div>
+                            </button>
                         </div>
                      </div>
                 </div>

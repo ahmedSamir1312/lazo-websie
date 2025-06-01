@@ -74,6 +74,12 @@ body {
   border:1px solid $soft-danger !important;
   background-color:$soft-danger !important;
 }
+
+.btn-outline-secondary {
+  color:$secondary !important;
+  border:1px solid $secondary !important;
+  background-color:$white !important;
+}
  
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {

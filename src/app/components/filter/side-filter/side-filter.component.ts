@@ -296,7 +296,7 @@ export class SideFilterComponent implements OnInit {
               break ;
             }
             case 'shipment_type' :{
-             console.log("res.shipment_type[0]",res.shipment_type )
+              // console.log("res.shipment_type[0]",res.shipment_type )
               if(res.shipment_type.length!=0 && res.shipment_type!='all') { //res.shipment_type[0]
                 this.form.patchValue({
                   shipment_type:res.shipment_type 
@@ -333,7 +333,7 @@ export class SideFilterComponent implements OnInit {
 
                   case 'shipment_type' :{
                    
-                    if((res.shipment_type.length!=0 ) ) { //  && res.shipment_type!='all' && res.shipment_type[0]!='all'
+                    if((res?.shipment_type.length!=0 ) ) { //  && res.shipment_type!='all' && res.shipment_type[0]!='all'
                       this.form.patchValue({
                         shipment_type:new_web_form.shipment_type
                       })
