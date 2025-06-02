@@ -4,11 +4,12 @@ import { RouterModule } from '@angular/router';
 import { ProfileService } from '../../../../services/profile.service';
 import { AddressComponent } from '../address/address.component';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { TranslateModule } from '@ngx-translate/core';
  
 @Component({
   selector: 'app-addresses',
   standalone: true,
-  imports: [CommonModule , RouterModule],
+  imports: [CommonModule , RouterModule , TranslateModule], 
   templateUrl: './addresses.component.html',
   styleUrl: './addresses.component.scss'
 })

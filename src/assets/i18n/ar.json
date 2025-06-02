@@ -16,7 +16,8 @@
       "TERMS_CONDITIONS": "الشروط والأحكام",
       "PRIVACY_POLICY": "سياسة الخصوصية",
       "SAR":"ريال سعودي" ,
-      "SHORT_SAR": "ر.س" 
+      "SHORT_SAR": "ر.س" ,
+      "FREE":"مجاني"
     },
   
     "AUTH_SLIDER": {
@@ -54,9 +55,16 @@
       
       "RESEND": "إعادة إرسال رمز التحقق",
       "SEND": "إرسال"
-    },
-  
+    }, 
+     
     "BUTTONS": {
+      "FILTERS": "التصفية",
+      "RESET_BTN":"إعاده تعيين",
+     "CONFIRM": "تأكيد الموقع",
+     "VIEW_MORE":"المزيد",
+      "VIEW_LESS":"أقل",
+      "Clear":"حذف",
+      "CLEAR_ALL":"حذف",
       "LOGIN": "تسجيل الدخول",
       "SIGN_OUT": "تسجيل الخروج",
       "ACCOUNT": "الحساب",
@@ -108,11 +116,14 @@
       "SET_LOCATION": "تحديد الموقع",
       "SUBMIT": "إرسال",
       "REVIEW":"المراجعات",
-      "READY_MADE":"Ready made gifts",
-      "VARIOUS_MADE":"Various gifts"
-
-    },
-  
+      "ALL":"الكل",
+      "READY_MADE": "هدايا جاهزة",
+      "VARIOUS_MADE": "هدايا متنوعة",
+      "CONTINUE_PAYMENT": "المتابعة إلى الدفع",
+      "CONTINUE_DELIVERY": "المتابعة إلى التوصيل"
+       
+    }, 
+ 
     "MAP": {
       "UNKNOWN_LOCATION": "موقع غير معروف",
       "SEARCH_ERROR": "خطأ في البحث الجغرافي:",
@@ -123,10 +134,19 @@
     "VALIDATION": {
       "REQUIRED_MESSAGE": "*هذا الحقل مطلوب",
       "PHONE_PATTERN": "*يجب أن يتكون هذا الحقل من 9 أرقام ويبدأ بالرقم 5",
-      "IMAGE_SIZE": "يجب أن يكون حجم الصورة أقل من 600 كيلوبايت"
+      "IMAGE_SIZE": "يجب أن يكون حجم الصورة أقل من 600 كيلوبايت",
+      "PHONE_VALIDATION": "*هذا الحقل مطلوب ويجب أن يكون بالتنسيق الصحيح",
+      "NO_DATA": "عذرًا، لم يتم العثور على بيانات"
+
     },
-     
+    
     "PLACEHOLDERS": {
+      "TYPE":"نوع المنتج :",
+      "PACKAGE": "سيتم توصيل هذه الهدية مع التغليف.",
+      "NO_PACKAGE": "سيتم توصيل هذه الهدية بدون تغليف.",
+      "FILTER_NO_RESULT_ONE": "عذرًا! جرّب كلمات مفتاحية مختلفة",
+      "FILTER_NO_RESULT_TWO": "لعرض المزيد من النتائج.",
+      "MENU":"القائمة",
       "FULL_NAME": "الاسم الكامل",
       "PHONE": "رقم الهاتف",
       "PHONE_EX": "536******",
@@ -134,12 +154,13 @@
       "EMAIL": "البريد الإلكتروني (اختياري)",
       "CITY": "المدينة",
       "SEARCH_BY": "البحث بواسطة",
+      "SEARCH":"بحث",
       "FROM": "من",
       "TO": "إلى",
       "WRITE_MESSAGE": "اكتب رسالتك",
       "COMMENT": "اكتب رسالتك وعبر عن مشاعرك",
       "CODE": "أدخل رمز القسيمة",
-      "OPTIONAL": "(اختياري)",
+      "OPTIONAL": "اختياري",
       "TIME_FROM": "9:00 صباحًا إلى 3:00 مساءً",
       "TIME_TO": "3:00 مساءً إلى 12:00 صباحًا",
       "FROM_OPTIONAL": "من: (اختياري)",
@@ -166,12 +187,24 @@
   
     "PROFILE": {
       "TITLE": "الملف الشخصي",
-      "EDIT_PROFILE": "تعديل الملف الشخصي"
+      "EDIT_PROFILE": "تعديل الملف الشخصي",
+      "DELETE_ACCOUNT":"حذف الملف الشخصي",
+      "MY_PROFILE": "ملفي الشخصي",
+      "FULL_NAME": "الاسم الكامل",
+      "EMAIL": "البريد الإلكتروني",
+      "PHONE": "رقم الهاتف",
+      "CHANGE": "تغيير",
+      "CITY": "المدينة",
+      "EDIT": "تعديل",
+      "EDIT_PHONE_NUMBER": "تعديل رقم الهاتف",
+      "CONTINUE": "متابعة",
+      "VERIFY": "التحقق"
     },
    
     "ADDRESSES" : {
       "TITLE":"العناوين"
-    } ,
+    },
+
     "ORDERS": {
       "TITLE": "الطلبات",
       "ORDER": "طلب",
@@ -192,6 +225,7 @@
       "ORDER_ID": "رقم الطلب",
       "PRICE": "السعر",
       "ITEMS": "العناصر",
+      "ITEM":"عنصر",
       "DATE": "التاريخ",
       "TIME": "الوقت",
       "STATUS": "الحالة",
@@ -256,9 +290,13 @@
       "SELECT_LOCATION": "حدد الموقع على الخريطة",
       "SECRET_IDENTITY": "إبقاء هويتي سرية",
       "SECRET_IDENTITY_DETAILS": "من خلال تحديد هذا المربع، لن نشارك أي من تفاصيلك الشخصية مع المستلم حتى إذا اتصلوا للسؤال.",
-      "AVAILABLE_QUANITY":"الكمية المتاحة في المخزن هي"
+      "AVAILABLE_QUANITY":"الكمية المتاحة في المخزن هي",
+      "HINT": "نود التنويه بأن الهدايا الجاهزة ستُسلَّم دون تغليف أو بطاقة إهداء",
+      "VIEW_CART": "عرض السلة",
+      "TIME_DATE":"تاريخ و وقت التسليم",
+      "RESET_CART":"تغيير دولتك أو مدينتك سيؤدي إلى مسح محتويات سلة التسوق."
     },
-  
+     
     "WHISHLIST": {
       "TITLE": "قائمة الرغبات",
       "NO_MATCH": "لا توجد عناصر تتطابق مع الفلاتر الخاصة بك",
@@ -270,10 +308,13 @@
     },
   
     "NOTIFICATIONS": {
-      "TITLE": "الإشعارات"
+      "TITLE": "الإشعارات",
+      "EMPTY_MESSAGE": "أنت على اطلاع كامل! لا توجد إشعارات حالياً."
     },
-  
+   
     "PRODUCT_DETAILS": {
+      "OVERALL_RATES": "التقييم العام",
+      "BY":"بواسطه",
       "DETAILS": "التفاصيل",
       "HINT": "جميع الأسعار تشمل ضريبة القيمة المضافة",
       "DESCRIPTION": "الوصف",
@@ -301,20 +342,100 @@
       "RELATED_PRODUCTS": "منتجات مشابهة",
       "RATE": "التقييمات",
   
-      "REVIEWS": "المراجعات",
+      "REVIEWS": "مراجعات",
       "VIEW": "عرض",
   
       "RADIO_ITEM": "اختر عنصرًا واحدًا فقط",
       "CHECK_ITEM": "اختر أكثر من عنصر"
     },
-  
+     
     "STORE_DETAILS": {
       "ABOUT": "عن المتجر",
       "FILTER": "تصفية حسب الفئة",
       "RATING_REVIEWS": "تقييمات ومراجعات المتجر",
+      "NO_PRODUCT_REVIEWS": "لا توجد مراجعات متاحة في الوقت الحالي!",
       "NO_REVIEWS": "عذرًا، لا توجد تقييمات لهذا المتجر",
       "NO_TYPE": "عذرًا، لا توجد",
       "NO_STORE": "لهذا المتجر"
+    },
+ 
+    "ADDRESS": {
+      "SELECT_LOCATION": "اختر الموقع",
+     "SAVE_CHECKOUT_ADDRESS": "احفظ هذا العنوان للطلبات المستقبلية",
+
+     "MY_ADDRESSES": "عناويني",
+     "RECIPIENTS_DETAILS": "تفاصيل المستلم",
+     "ADD_NEW_ADDRESS": "إضافة عنوان جديد",
+     "NO_ADDRESSES": "لا توجد عناوين متاحة",
+     "EDIT": "تعديل",
+     "DELETE": "حذف",
+     "NAME": "الاسم",
+     "PHONE": "رقم الهاتف",
+
+     "ACCURACY_HINT": "يرجى التأكد من صحة جميع التفاصيل أدناه.",
+     "RECIPIENT_NAME": "اسم المستلم",
+     "RECIPIENT_ADDRESS": "عنوان المستلم",
+     "RECIPIENT_LANDMARK": "علامة مميزة بالقرب",
+     "SAVE_ADDRESS": "حفظ العنوان",
+     "FILL_ADDRESS": "أدخل عنوانك"
+    },
+    
+    "FOOTER" : {
+      "ABOUT": "نبذة",
+      "ABOUT_US": "من نحن",
+      "PARTNER_WITH_US": "شارك معنا",
+      "PRIVACY_POLICY": "سياسة الخصوصية",
+      "TERMS_CONDITIONS": "الشروط والأحكام",
+      "MY_ACCOUNT": "حسابي",
+      "LOGIN": "تسجيل الدخول",
+      "BASKET": "سلة المشتريات",
+      "MY_ORDERS": "طلباتي",
+      "WISHLIST": "قائمة الأمنيات",
+      "NAVIGATION": "التنقل",
+      "PRODUCTS": "المنتجات",
+      "SERVICES": "الخدمات",
+      "SELLERS": "البائعون",
+      "CUSTOMER_SERVICE": "خدمة العملاء",
+      "CONTACT_US": "اتصل بنا",
+      "FAQ": "الأسئلة المتكررة",
+      "FOLLOW_US": "تابعنا",
+      "DOWNLOAD_APP": "تحميل التطبيق",
+      "PAYMENT_METHODS": "طرق الدفع"
+    },
+    "WISHLIST": {
+      "EDIT_COLLECTIONS": "تعديل المجموعات",
+      "EMPTY_HINT": "قائمة الأمنيات فارغة. أضف شيئًا مميزًا!",
+      "ITEM": "عنصر", 
+      "NEW_COLLECTION": "مجموعة جديدة",
+      "GO_TO_WISHLIST": "اذهب إلى قائمة الأمنيات",
+      "SAVE": "حفظ",
+      "NEW_COLLECTIONS": "مجموعة جديدة",
+      "COLLECTION_NAME": "اسم المجموعة",
+      "DONE": "تم",
+      "TITLE": "قائمة الرغبات",
+      "CREATE_COLLECTION": "إنشاء مجموعة",
+      "MORE": "المزيد",
+      "DELETE": "حذف قائمة الرغبات",
+      "EDIT_TITLE": "تعديل الاسم",
+      "EMPTY": "إفراغ قائمة الرغبات",
+      "ALL": "الكل",
+      "READY": "الهدايا الجاهزة",
+      "UNREADY": "الهدايا غير الجاهزة",
+      "EMPTY_MESSAGE": "قائمة الرغبات فارغة. أضف شيئًا مميزًا!"
+    },
+
+    "COUNTRIES": {
+      "SELECT_DELIVERY_AREA": "اختر منطقة التوصيل",
+      "PLACEHOLDER_COUNTRY": "اختر الدولة",
+      "PLACEHOLDER_CITY": "اختر المدينة",
+      "BUTTON_CONFIRM": "تأكيد"
+    },
+
+    "RATING": {
+      "EXTRA": "إضافي",
+      "HOW_DO_YOU_RATE_THIS_PRODUCT": "كيف تقيم هذا المنتج؟",
+      "WHAT_WOULD_YOU_LIKE_TO_HIGHLIGHT": "ما الذي تودّ أن تبرزه؟"
     }
+
   }
-  
+ 

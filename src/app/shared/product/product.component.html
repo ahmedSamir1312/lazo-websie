@@ -15,7 +15,7 @@
                             
                             <div class="type" [hidden]="items?.type != 'ready_made_gifts'" >
                                 <img src="assets/shared/gift.svg"  height="20px" width="20px" title="product" alt="product" loading="lazy"> 
-                                <span class="mx-1 mb-1">Ready Gifts</span>
+                                <span class="mx-1 mb-1">{{'BUTTONS.READY_MADE'|translate}}</span>
                             </div>
                           
                             <div  [ngClass]="{'rating':(items?.type == 'ready_made_gifts') ,'mobile_rating':(items?.type != 'ready_made_gifts')}" >
@@ -35,7 +35,7 @@
        
         <div class="details mt-2"  (click)="viewItemsDetails($event,items?.id)"> 
             <h2 class="mb-1 name"> {{items?.name |titlecase}}</h2>
-            <h3 class="text-secondary name mb-1"> By {{items?.provider_name|titlecase}} </h3>
+            <h3 class="text-secondary name mb-1"> {{'PRODUCT_DETAILS.BY'|translate}} {{items?.provider_name|titlecase}} </h3>
             <h3 class="text-danger mb-1 price">
                 @if((items?.price && !items?.price_after_discount) || items?.price == items?.price_after_discount){ 
                     <span class="fw-bold"> {{items?.price}} {{'APP.SHORT_SAR'|translate}}</span>
@@ -72,7 +72,7 @@
 
 @else {
     <section class="row">
-        <p class="col-12 text-danger"> Sorry , No Data Found</p>
+        <p class="col-12 text-danger">{{'VALIDATION.NO_DATA'|translate}}</p>
     </section>     
 }
  

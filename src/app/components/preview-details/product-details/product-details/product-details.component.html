@@ -85,9 +85,9 @@
                 <img class="me-1" src="assets/icons/empty_star.svg" height="15px" alt="star" loading="lazy">
                 }
 
-              ({{details?.ratings_count}})  <a class="text-decoration-underline text-secondary" (click)="scrollToSection()" href="javascript:void(0);" role="button"> Reviews </a> 
+              ({{details?.ratings_count}})  <a class="text-decoration-underline text-secondary" (click)="scrollToSection()" href="javascript:void(0);" role="button"> {{'PRODUCT_DETAILS.REVIEWS'|translate}} </a> 
               </span>
-              <a class="d-block mt-2" [routerLink]="['/store',0,details?.provider?.id]" href="javascript:void(0);" role="button"> by <span class="text-danger"> {{details?.provider?.name |titlecase}} </span></a>
+              <a class="d-block mt-2" [routerLink]="['/store',0,details?.provider?.id]" href="javascript:void(0);" role="button"> {{'PRODUCT_DETAILS.BY'|translate}}  <span class="text-danger"> {{details?.provider?.name |titlecase}} </span></a>
             </div>    
         
             <div class="col-lg-4 col-12 align-self-baseline">
@@ -133,10 +133,10 @@
                 @if(type=='product') {   <!-- Product Details--> 
                   <ul class="list-unstyled mb-0">
                     <li class=" "> 
-                      <span> Type : </span> 
+                      <span> {{'PLACEHOLDERS.TYPE'|translate}} </span> 
                       <span class="position-relative text-danger multi text-decoration-underline cutsome_tooltip"> 
-                        {{(details?.type=='various_gifts') ? 'Unready Gift' : 'Ready Gift'}} 
-                        <a class="fw-semibold" href="javascript:void(0);" role="button" attr.data-bubble="{{(details?.type=='various_gifts') ? ('These gift will be delivered with packaging.') :  ('These gift will be delivered with no packaging.')}}">      
+                        {{(details?.type=='various_gifts' ? 'BUTTONS.VARIOUS_MADE' : 'BUTTONS.READY_MADE') |translate}} 
+                        <a class="fw-semibold" href="javascript:void(0);" role="button" attr.data-bubble = " {{ ( details?.type == 'various_gifts' ? 'PLACEHOLDERS.PACKAGE' : 'PLACEHOLDERS.NO_PACKAGE') | translate }}">      
                           <img src="assets/shared/gift.svg" alt="cutsome_tooltip"  loading="lazy"/> 
                         </a>
                       </span>
@@ -224,7 +224,7 @@
                     </li>
 
 
-                    <li class="position-relative"> 
+                    <li class="position-relative service_tooltip"> 
                       <span>{{'PRODUCT_DETAILS.CARD_DATE'|translate}} </span>
                       <span class="text-secondary multi text-decoration-underline cutsome_tooltip">{{details?.card_expiration}} 
                         <a class="fw-semibold" href="javascript:void(0);" role="button" attr.data-bubble="{{'PRODUCT_DETAILS.CARD_DATE_HINT'|translate}}" style="left: 188px;top: 23px;">      

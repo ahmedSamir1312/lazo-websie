@@ -1,11 +1,12 @@
 import { Component, OnInit } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { FilterStoreCategoriesComponent } from '../../components/preview-details/store-details/filter-store-categories/filter-store-categories.component';
 import { DetailsService } from '../../services/details.service';
 
 @Component({
   selector: 'category-filter',
   standalone: true,
-  imports: [FilterStoreCategoriesComponent],
+  imports: [FilterStoreCategoriesComponent,TranslateModule],
   templateUrl: './mobile-category-filter.component.html',
   styleUrl: './mobile-category-filter.component.scss'
 })

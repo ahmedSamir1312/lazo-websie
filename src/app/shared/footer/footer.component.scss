@@ -23,10 +23,13 @@
     }
 
     .social_list {
-        li {
-            display: inline-block;
-            margin-right: 15px;
-        }
+        display:flex;
+        gap: 10px;
+        // li {
+        //     display: inline-block;
+        //     margin-right: 15px;
+        //     margin-left:auto ;
+        // }
     }
 
     .payment {

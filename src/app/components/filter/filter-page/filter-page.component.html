@@ -15,10 +15,10 @@
               <small class="text-secondary fs-6 fw-normal">
                 / {{total}} 
                 @if(total ==1 ) {
-                  Item
+                  {{'ORDERS.ITEM'|translate}}
                 }
                 @else {
-                  Items
+                  {{'ORDERS.ITEMS'|translate}}
                 }
               </small>
             }
@@ -47,7 +47,7 @@
             <div class="scroll-container mb-2">
               @if(hide_clear_btn) { 
                 <div class="item clear align-self-center" (click)="resetForm()"> 
-                  <p class="d-inline mx-1"> Clear All </p>
+                  <p class="d-inline mx-1"> {{'BUTTONS.CLEAR_ALL'|translate}} </p>
                 </div>
               }
           
@@ -64,10 +64,12 @@
                       @else {
                       
                         @if (item =='ready_made_gifts') { 
-                          {{'Ready Gifts'|titlecase}}
+                          <!-- {{'Ready Gifts'|titlecase}}  -->
+                           {{'BUTTONS.READY_MADE'|translate}}
                         }
                         @else if (item =='various_gifts') {
-                          {{'Various Gifts'|titlecase}}
+                          <!-- {{'Various Gifts'|titlecase}} -->
+                          {{'BUTTONS.VARIOUS_MADE'|translate}}
                         }
                         <!-- @else if( !item){
                           {{'All Gifts'|titlecase}}
@@ -120,7 +122,7 @@
           <div class="col-12 my-5">
               <div class="text-center m-auto h-100">
                   <img src="assets/shared/no-search-image.svg" alt="search" loading="lazy"> 
-                   <h4 class="text-secondary mt-3"> Oops! Use different keywords to <br/>see more results. </h4>
+                   <h4 class="text-secondary mt-3">{{'PLACEHOLDERS.FILTER_NO_RESULT_ONE'|translate}} <br/> {{'PLACEHOLDERS.FILTER_NO_RESULT_TWO'|translate}} </h4>
               </div>
           </div>
         </div> 

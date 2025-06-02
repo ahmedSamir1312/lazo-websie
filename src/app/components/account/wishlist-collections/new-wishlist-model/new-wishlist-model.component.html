@@ -1,5 +1,4 @@
- 
-
+<!--  
 <section>  
     <div class="container-fluid">
         <div class="row justify-content-center">
@@ -17,13 +16,7 @@
 
             <div class="col-12 text-center my-4">
                 <form [formGroup]="form">     
-                    <!-- <div class="form-floating col-12 mb-3">
-                        <input autocomplete="off" type="text" class="form-control" id="name" placeholder="Collection name" formControlName="name" [ngClass]="{'is-invalid':submitted && f.name?.errors}">
-                        <label for="name">Collection name </label>
-                    </div>
-                    @if(submitted&&f.name?.errors?.required) { 
-                        <p class="text-start text-danger mt-2">*This field is required</p>
-                      } -->
+                   
                       <mat-form-field>
                         <mat-label [ngClass]="{'is-invalid':submitted && f.name?.errors}"> Collection name </mat-label>
                         <input id="name" matInput formControlName="name" autocomplete="off"> 
@@ -39,4 +32,45 @@
         </div>
     </div>
 </section>
- 
+  -->
+
+  <section>  
+    <div class="container-fluid">
+      <div class="row justify-content-center">
+  
+        <div class="col-12 text-center">
+          <div class="row justify-content-between mt-3">
+            <div class="col-9 title align-self-center">
+              <h2 class="fw-semibold mb-0 me-3">
+                {{ title == 'add' ? ('WISHLIST.NEW_COLLECTIONS' | translate) : ('WISHLIST.EDIT_COLLECTIONS' | translate) }}
+              </h2>
+            </div>
+            <div class="col-2 text-end align-self-center" (click)="modalService.hide()"> 
+              <img src="assets/shared/close_icon.svg" alt="close" loading="lazy"> 
+            </div>
+          </div>
+        </div>
+  
+        <div class="col-12 text-center my-4">
+          <form [formGroup]="form">     
+            <mat-form-field>
+              <mat-label [ngClass]="{'is-invalid':submitted && f.name?.errors}">
+                {{ 'WISHLIST.COLLECTION_NAME' | translate }}
+              </mat-label>
+              <input id="name" matInput formControlName="name" autocomplete="off"> 
+            </mat-form-field>
+          </form>  
+        </div>
+  
+        <div class="col-12 text-start mb-3"> 
+          <div class="w-100">
+            <button class="w-100 btn btn-danger" (click)="submit()">
+              {{ 'WISHLIST.DONE' | translate }}
+            </button>
+          </div>
+        </div>   
+  
+      </div>
+    </div>
+  </section>
+  

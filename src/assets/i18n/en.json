@@ -16,7 +16,8 @@
       "TERMS_CONDITIONS":"Terms & Conditions",
       "PRIVACY_POLICY":"Privacy Policy",
       "SAR":"SAR",
-      "SHORT_SAR":"SAR"   
+      "SHORT_SAR":"SAR",
+      "FREE":"Free"   
     },
   
     "AUTH_SLIDER": {
@@ -57,8 +58,15 @@
          "RESEND":"Resend code",
         "SEND":"Send"
     },
-     
-    "BUTTONS": {
+ 
+    "BUTTONS": { 
+      "FILTERS":"Filters",
+      "RESET_BTN":"Reset",
+      "CONFIRM":"Confirm Location",
+      "VIEW_MORE":"View More",
+      "VIEW_LESS":"View Less",
+      "Clear":"Clear",
+      "CLEAR_ALL":"Clear All",
       "LOGIN":"Login",
       "SIGN_OUT":"Sign Out",
       "ACCOUNT":"Account",
@@ -110,24 +118,35 @@
       "SET_LOCATION":"Set Location",
       "SUBMIT":"Apply",
       "REVIEW":"Reviews",
+      "ALL":"All",
       "READY_MADE":"Ready Gifts",
-      "VARIOUS_MADE":"Various Gifts"
-    },
-     
+      "VARIOUS_MADE":"Various Gifts",
+      "CONTINUE_PAYMENT":"Continue to payment",
+      "CONTINUE_DELIVERY":"Continue to delivery"
+    }, 
+    
     "MAP":{
      "UNKNOWN_LOCATION":"Unknown location",
      "SEARCH_ERROR":"Error in geocoding search :",
      "SEARCH":"Search for a location ...",
      "GEOCODE_ERROR":"Error in geocoding :"
     },
-
+     
     "VALIDATION": {
         "REQUIRED_MESSAGE":"*This field is required",
         "PHONE_PATTERN":"*This field must be 9 number and start with 5",
-        "IMAGE_SIZE":"Image size must be less than 600KB" 
+        "IMAGE_SIZE":"Image size must be less than 600KB",
+        "PHONE_VALIDATION":"*This field is required with correct format",
+        "NO_DATA":"Sorry , No Data Found"
     },
-     
+ 
     "PLACEHOLDERS": {
+      "TYPE":"Type :",
+      "PACKAGE":"These gift will be delivered with packaging.",
+      "NO_PACKAGE":"These gift will be delivered with no packaging.",
+      "FILTER_NO_RESULT_ONE":"Oops! Use different keywords to",
+      "FILTER_NO_RESULT_TWO":"see more results.",
+      "MENU":"Menu",
       "FULL_NAME":"Full Name",
       "PHONE":"Phone Number",
       "PHONE_EX":"536******",
@@ -135,12 +154,13 @@
       "EMAIL":"Email Address (optional)",
       "CITY":"City",
       "SEARCH_BY":"Search by",
+      "SEARCH":"Search",
       "FROM":"From",
       "TO":"To",
       "WRITE_MESSAGE":"Write your review",
       "COMMENT":"Type your message and express your feeling",
       "CODE":"Enter Voucher code",
-      "OPTIONAL":"(Optional)",
+      "OPTIONAL":"Optional",
       "TIME_FROM":"9:00 AM to 3:00 PM",
       "TIME_TO":"3:00 PM to 12:00 AM",
       "FROM_OPTIONAL":"From: (optional)",
@@ -167,11 +187,24 @@
     
     "PROFILE": {
      "TITLE":"Profile",
-     "EDIT_PROFILE":"Edit Profile"
+     "EDIT_PROFILE":"Edit Profile",
+     "DELETE_ACCOUNT":"Delete Account",
+     "MY_PROFILE": "My Profile",
+     "FULL_NAME": "Full Name",
+     "EMAIL": "Email",
+     "PHONE": "Phone",
+     "CHANGE": "Change",
+     "CITY": "City",
+     "EDIT": "Edit",
+     "EDIT_PHONE_NUMBER": "Edit Phone Number",
+     "CONTINUE": "Continue",
+     "VERIFY": "Verify"
     },
+
     "ADDRESSES" : {
       "TITLE":"Addresses"
-    } ,
+    },
+    
     "ORDERS": {
      "TITLE":"Orders",
      "ORDER":"Order",
@@ -192,10 +225,11 @@
      "ORDER_ID":"Order ID",
      "PRICE":"Price",
      "ITEMS":"Items",
+     "ITEM":"Item",
      "DATE":"Date",
      "TIME":"Time",
      "STATUS":"Status",
-     
+    
      "COMPLETE":"Complete",
      "CANCEL":"Cancel",
 
@@ -256,7 +290,11 @@
       "SELECT_LOCATION":"Recipient Address*",
       "SECRET_IDENTITY":"Keep my identity secret",
       "SECRET_IDENTITY_DETAILS":"By checking this box, we will not share any of your personal details with the recipient even if they call to ask.",
-      "AVAILABLE_QUANITY":"The available quantity in store is"
+      "AVAILABLE_QUANITY":"The available quantity in store is",
+      "HINT":"Please note that ready gift items will be delivered with no Wrap or card",
+      "VIEW_CART":"View Cart",
+      "TIME_DATE":"Delivery Date & Time",
+      "RESET_CART":"Changing your country or city will clear your cart."
     },
 
     "WHISHLIST" : {
@@ -270,10 +308,13 @@
     },
 
     "NOTIFICATIONS":{
-      "TITLE":"Notifications"
+      "TITLE":"Notifications",
+      "EMPTY_MESSAGE": "You're all caught up! No notifications for now."
     },
-
+    
     "PRODUCT_DETAILS" : {
+      "OVERALL_RATES":"Overall rating",
+      "BY":"By",
       "DETAILS":"Details",
       "HINT":"price include vat.",
       "DESCRIPTION":"Description",
@@ -306,17 +347,99 @@
       "VIEW":"View",
  
       "RADIO_ITEM":"Choose one item only",
-      "CHECK_ITEM":"Choose more than one item"
+      "CHECK_ITEM":"Choose more than one item" 
+   
     }, 
-
+     
     "STORE_DETAILS": {
       "ABOUT":"About Store",
       "FILTER":"Filter by Category",
       "RATING_REVIEWS":"Ratings & Reviews",
-      "NO_REVIEWS":"Sorry , No Reviews For This Store",
+      "NO_REVIEWS":"Sorry , No Reviews For This Store", 
+      "NO_PRODUCT_REVIEWS":"No available reviews right now!",
       "NO_TYPE":"Sorry , No",
       "NO_STORE":"For This Store"
+    },
+    
+    "ADDRESS":{
+      "SELECT_LOCATION":"Select Location",
+      "SAVE_CHECKOUT_ADDRESS":"Save this address for future orders",
+
+      "MY_ADDRESSES": "My Addresses",
+      "RECIPIENTS_DETAILS": "Recipients details",
+      "ADD_NEW_ADDRESS": "Add New Address",
+      "NO_ADDRESSES": "No addresses available",
+      "EDIT": "Edit",
+      "DELETE": "Delete",
+      "NAME": "Name",
+      "PHONE": "Phone",
+ 
+      "ACCURACY_HINT": "Please ensure all the below details are accurate.",
+      "RECIPIENT_NAME": "Recipient Name",
+      "RECIPIENT_ADDRESS": "Recipient Address",
+      "RECIPIENT_LANDMARK": "Recipient Landmark",
+      "SAVE_ADDRESS": "Save Address",
+      "FILL_ADDRESS": "Fill out your address"
+    },
+
+    "FOOTER" : { 
+      "ABOUT": "About",
+      "ABOUT_US": "About Us",
+      "PARTNER_WITH_US": "Partner With Us",
+      "PRIVACY_POLICY": "Privacy & Policy",
+      "TERMS_CONDITIONS": "Terms & Conditions",
+      "MY_ACCOUNT": "My Account",
+      "LOGIN": "Login",
+      "BASKET": "Basket",
+      "MY_ORDERS": "My Orders",
+      "WISHLIST": "Wishlist",
+      "NAVIGATION": "Navigation",
+      "PRODUCTS": "Products",
+      "SERVICES": "Services",
+      "SELLERS": "Sellers",
+      "CUSTOMER_SERVICE": "Customer Service",
+      "CONTACT_US": "Contact Us",
+      "FAQ": "FAQ",
+      "FOLLOW_US": "Follow Us",
+      "DOWNLOAD_APP": "Download App",
+      "PAYMENT_METHODS": "Payment Methods"
+    },
+    "WISHLIST": {
+      "EDIT_COLLECTIONS": "Edit Collections",
+      "EMPTY_HINT": "Your wishlist is empty. Add something special!",
+      "ITEM": "Item",
+      "NEW_COLLECTION": "New Collection",
+      "GO_TO_WISHLIST": "Go to wishlist",
+      "SAVE": "Save",
+      "NEW_COLLECTIONS": "New Collections",
+      "COLLECTION_NAME": "Collection name",
+      "DONE": "Done",
+      "TITLE": "Wishlist",
+      "CREATE_COLLECTION": "Create Collection",
+      "MORE": "More",
+      "DELETE": "Delete Wishlist",
+      "EDIT_TITLE": "Edit title",
+      "EMPTY": "Empty Wishlist",
+      "ALL": "All",
+      "READY": "Ready Gifts",
+      "UNREADY": "Unready Gifts",
+      "EMPTY_MESSAGE": "Your wishlist is empty. Add something special!"
+    },
+
+    "COUNTRIES": {
+      "SELECT_DELIVERY_AREA": "Select delivery area",
+      "PLACEHOLDER_COUNTRY": "Select country",
+      "PLACEHOLDER_CITY": "Select city",
+      "BUTTON_CONFIRM": "Confirm"
+    },
+    "RATING": {
+      "EXTRA": "Extra",
+      "HOW_DO_YOU_RATE_THIS_PRODUCT": "How do you rate this product?",
+      "WHAT_WOULD_YOU_LIKE_TO_HIGHLIGHT": "What would you like to highlight?"
     }
+    
+    
+   
 
 }
 

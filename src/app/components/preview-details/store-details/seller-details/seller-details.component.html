@@ -5,7 +5,7 @@
             <div class="bg-box row" [style.background-image]="'url('+details?.coverImagePath+')'">
                 <div class="col-md-8 col-10 content">
                     <img [src]="details?.imagePath" class="store_logo" height="80px" width="80px" alt="store_logo" loading="lazy"/>
-                    <p class=" fs-3 fw-semibold mt-3">   {{details?.name}}</p>
+                    <p class=" fs-3 fw-semibold mt-3 mb-2">   {{details?.name}}</p>
                     @for(item of [].constructor(details?.overall_rating) ; track item) {
                         <img class="me-1" src="assets/icons/Star.svg" height="13px" width="13px" alt="star" loading="lazy"> 
                     }
@@ -14,7 +14,7 @@
                         <span>({{details?.ratings_count}})</span> 
                     } 
                     <div class="about_store text-start mt-2">
-                        <h2 class="mb-0">{{'STORE_DETAILS.ABOUT'|translate}}</h2>
+                        <h2 class="mb-1">{{'STORE_DETAILS.ABOUT'|translate}}</h2>
                         @if(details?.bio) {  
                           <read-more-description [data]="details?.bio"></read-more-description>
                         }
@@ -36,7 +36,7 @@
         
         @if(categories.length!=0 && isMobile) {
         <div class="col-xl-8 col-md-4 col-12"> 
-            <button class="btn btn-outline-danger mobile_filter p-2 my-2 w-100 d-block d-lg-none" (click)="filterMenuToggle($event)"> <img src="assets/menu/filter.svg" height="20px"/> Filter By Category </button>
+            <button class="btn btn-outline-danger mobile_filter p-2 my-2 w-100 d-block d-lg-none" (click)="filterMenuToggle($event)"> <img src="assets/menu/filter.svg" height="20px"/>  {{'STORE_DETAILS.FILTER'|translate}} </button>
         </div>
         }
         
@@ -71,7 +71,7 @@
                     </div>
                 }
                 @else { -->
-                   <h2 class="fw-bold text-start my-4">{{'STORE_DETAILS.RATING_REVIEWS'|translate}} </h2>
+                   <h2 class="fw-bold text-start review_title my-4">{{'STORE_DETAILS.RATING_REVIEWS'|translate}} </h2>
                    <rating-review [data]="feedBack"> </rating-review>
                 <!-- } -->
             </div>

@@ -1,7 +1,7 @@
 
 <section>
   <div class="form-group search_input">
-    <input #searchBoxInput class="form-control" type="text" placeholder="{{'HOME.SEARCH_LOCATION'|translate}}" (keyup)="initializeSearchBox()" style="    padding: 8px;
+    <input #searchBoxInput class="form-control" type="text" placeholder="{{'HOME.SEARCH_LOCATION'|translate}}" (keyup)="initializeSearchBox()" style="padding: 8px;
     border-radius: 0px;"/>
   </div>
 
@@ -16,17 +16,17 @@
     <div class="row">
       <div class="col-12 form-group position-relative mt-3">
         <input class="form-control location_input" type="text" [value]="address" placeholder="{{'HOME.SEARCH_LOCATION'|translate}}" readonly/>
-         <a class="text-danger locate_user" (click)="locateUser()"> Locate Me </a>
+         <a class="text-danger locate_user" (click)="locateUser()">{{'BUTTONS.LOCATE_ME'|translate}} </a>
           <div class="location_icon"> 
              <img src="assets/icons/location.svg" alt="location" loading="lazy" width="25px" height="100%"> 
           </div>
       </div>
 
       <div class="col-6 form-group my-3">
-         <button class="w-100 btn btn-danger" [disabled]="!is_available_address" (click)="sendAddress()" > Confirm Location </button>
+         <button class="w-100 btn btn-danger" [disabled]="!is_available_address" (click)="sendAddress()" >{{'BUTTONS.CONFIRM'|translate}} </button>
       </div>
       <div class="col-6 form-group my-3">
-        <button class="w-100 btn btn-outline-danger" (click)="modalRef.hide()" > Cancel </button>
+        <button class="w-100 btn btn-outline-danger" (click)="modalRef.hide()"> {{'ORDERS.CANCEL'|translate}}</button>
      </div>
     </div>
   </div>  

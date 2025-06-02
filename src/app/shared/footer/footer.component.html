@@ -2,55 +2,55 @@
     <div class="container"> 
         <div class="row"> 
             <div class="col-lg-2 col-md-4 col-6"> 
-                <h3 class="mb-0 fw-semibold"> About</h3>
+                <h3 class="mb-0 fw-semibold"> {{ 'FOOTER.ABOUT' | translate }}</h3> 
                 <ul class="about_list list-unstyled d-inline-block">
                     <li> 
-                        <a href="javascript:void(0);" role="button"> About Us </a>
+                        <a href="javascript:void(0);" role="button"> {{ 'FOOTER.ABOUT_US' | translate }} </a>
                     </li>
                     <li>
-                        <a href="javascript:void(0);" role="button"> Partner With Us</a>  
+                        <a href="javascript:void(0);" role="button"> {{ 'FOOTER.PARTNER_WITH_US' | translate }}</a>  
                     </li>
                     <li>
-                        <a href="javascript:void(0);" role="button"> Privacy & Policy </a>  
+                        <a href="javascript:void(0);" role="button"> {{ 'FOOTER.PRIVACY_POLICY' | translate }} </a>  
                     </li>
                     <li>
-                        <a href="javascript:void(0);" role="button"> Terms & Conditions </a>  
+                        <a href="javascript:void(0);" role="button"> {{ 'FOOTER.TERMS_CONDITIONS' | translate }} </a>  
                     </li>
                 </ul> 
             </div>
 
             <div class="col-lg-2 col-md-4 col-6"> 
-                <h3 class="mb-0 fw-semibold"> My Account</h3>
+                <h3 class="mb-0 fw-semibold"> {{ 'FOOTER.MY_ACCOUNT' | translate }} </h3>
                 <ul class="about_list list-unstyled d-inline-block">
                     <li [routerLink]="['/auth']">  
-                        <a href="javascript:void(0);" role="button"> Login</a>
+                        <a href="javascript:void(0);" role="button"> {{ 'FOOTER.LOGIN' | translate }}</a>
                     </li>
                     <li [routerLink]="['/profile']">  
-                        <a href="javascript:void(0);" role="button"> My Account </a>  
+                        <a href="javascript:void(0);" role="button">{{ 'FOOTER.MY_ACCOUNT' | translate }} </a>  
                     </li>
                     <li>
-                        <a href="javascript:void(0);" role="button">Basket </a>  
+                        <a href="javascript:void(0);" role="button">{{ 'FOOTER.BASKET' | translate }} </a>  
                     </li>
                     <li  [routerLink]="['/orders']">
-                        <a href="javascript:void(0);" role="button"> My Orders </a>  
+                        <a href="javascript:void(0);" role="button"> {{ 'FOOTER.MY_ORDERS' | translate }} </a>  
                     </li>
                     <li  [routerLink]="['/wishlist']">
-                        <a href="javascript:void(0);" role="button">Wishlist </a>  
+                        <a href="javascript:void(0);" role="button">{{ 'FOOTER.WISHLIST' | translate }} </a>  
                     </li>
                 </ul> 
             </div>
 
             <div class="col-lg-2 col-md-4 col-5"> 
-                <h3 class="mb-0 fw-semibold"> Navigation</h3>
+                <h3 class="mb-0 fw-semibold"> {{ 'FOOTER.NAVIGATION' | translate }}</h3>
                 <ul class="about_list list-unstyled d-inline-block">
                     <li [routerLink]="['/filter']" [queryParams]="{ type:'products'}"> 
-                        <a href="javascript:void(0);" role="button">Products </a>
+                        <a href="javascript:void(0);" role="button">{{ 'FOOTER.PRODUCTS' | translate }} </a>
                     </li>
                     <li [routerLink]="['/filter']" [queryParams]="{ type:'services'}">
-                       <a href="javascript:void(0);" role="button"> Services</a>  
+                       <a href="javascript:void(0);" role="button"> {{ 'FOOTER.SERVICES' | translate }}</a>  
                     </li>
                     <li [routerLink]="['/filter']" [queryParams]="{ type:'stores'}">
-                        <a href="javascript:void(0);" role="button"> Sellers </a>  
+                        <a href="javascript:void(0);" role="button"> {{ 'FOOTER.SELLERS' | translate }} </a>  
                     </li>
                 </ul> 
             </div>
@@ -58,17 +58,17 @@
             <div class="col-lg-6 col-md-12 col-7"> 
                 <div class="row">
                     <div class="col-lg-6 col-md-6 col-12"> 
-                        <h3 class="mb-0 fw-semibold"> Customer Service</h3>
+                        <h3 class="mb-0 fw-semibold">  {{ 'FOOTER.CUSTOMER_SERVICE' | translate }} </h3>
                         <ul class="about_list list-unstyled">
                             <li> 
-                                <a href="javascript:void(0);" role="button">Contact Us </a>
+                                <a href="javascript:void(0);" role="button"> {{ 'FOOTER.CONTACT_US' | translate }} </a>
                             </li>
                             <li>
-                               <a href="javascript:void(0);" role="button"> FAQ</a>  
+                               <a href="javascript:void(0);" role="button"> {{ 'FOOTER.FAQ' | translate }}</a>  
                             </li>
                         </ul> 
                         <div class="follow_us" >
-                            <h3 class="mb-0 fw-semibold">Follow Us</h3>
+                            <h3 class="mb-0 fw-semibold">{{ 'FOOTER.FOLLOW_US' | translate }}</h3>
                             <ul class="social_list list-unstyled">
                                 <li> <img src="assets/social_media/facebook.svg" width="auto" loading="lazy" alt="facebook"> </li>
                                 <li> <img src="assets/social_media/instagram.svg" width="auto" loading="lazy" alt="instagram"> </li>
@@ -79,7 +79,7 @@
                     </div>
                    
                     <div class="col-lg-6 col-md-6 col-12 download_app"> 
-                        <h3 class="mb-0 fw-semibold"> Download App</h3>
+                        <h3 class="mb-0 fw-semibold"> {{ 'FOOTER.DOWNLOAD_APP' | translate }} </h3>
                         <div class="row my-1 apps">
                             <div class="col-md-6 col-3">
                                 <a href="javascript:void(0);" role="button" class="w-100"> <img src="assets/shared/google.png" width="auto" loading="lazy" alt="google"> </a>
@@ -88,7 +88,7 @@
                                 <a href="javascript:void(0);" role="button" class="w-100"> <img src="assets/shared/apple.png" width="auto" loading="lazy" alt="apple"> </a>
                              </div>
                         </div>
-                        <h3 class="mb-0 fw-semibold mt-3">Payment Methods</h3>
+                        <h3 class="mb-0 fw-semibold mt-3">{{ 'FOOTER.PAYMENT_METHODS' | translate }}</h3>
                         <ul class="payment list-unstyled">
                             <li> <img src="assets/payment/mastercard.svg" width="auto" loading="lazy" alt="mastercard">  </li>
                             <li> <img src="assets/payment/visa.svg"  width="auto" loading="lazy" alt="visa">  </li>
@@ -99,7 +99,7 @@
             </div>
 
             <div class="col-12 mobile_download_app"> 
-                <h3 class="mb-0 fw-semibold"> Download App</h3>
+                <h3 class="mb-0 fw-semibold"> {{ 'FOOTER.DOWNLOAD_APP' | translate }}</h3>
                 <div class="row my-1 apps">
                     <div class="col-6">
                         <a href="javascript:void(0);" role="button" class="w-100"> <img src="assets/shared/google.png" width="auto" loading="lazy" alt="google"> </a>
@@ -108,7 +108,7 @@
                         <a href="javascript:void(0);" role="button" class="w-100"> <img src="assets/shared/apple.png" width="auto" loading="lazy" alt="apple"> </a>
                      </div>
                 </div>
-                <h3 class="mb-0 fw-semibold mt-3">Payment Methods</h3>
+                <h3 class="mb-0 fw-semibold mt-3">{{ 'FOOTER.PAYMENT_METHODS' | translate }}</h3>
                 <ul class="payment list-unstyled">
                     <li> <img src="assets/payment/mastercard.svg" width="auto" loading="lazy" alt="mastercard">  </li>
                     <li> <img src="assets/payment/visa.svg"  width="auto" loading="lazy" alt="visa">  </li>
@@ -116,7 +116,7 @@
                 </ul>
 
                 <div class="">
-                    <h3 class="mb-0 fw-semibold">Follow Us</h3>
+                    <h3 class="mb-0 fw-semibold">{{ 'FOOTER.FOLLOW_US' | translate }}</h3>
                     <ul class="social_list list-unstyled">
                         <li> <img src="assets/social_media/facebook.svg" width="auto" loading="lazy"  alt="facebook">  </li>
                         <li> <img src="assets/social_media/instagram.svg" width="auto" loading="lazy"  alt="instagram"> </li>

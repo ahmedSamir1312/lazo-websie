@@ -4,6 +4,7 @@ import { FormBuilder, FormGroup, FormsModule,ReactiveFormsModule, Validators } f
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { TranslateModule } from '@ngx-translate/core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { CartService } from '../../../../services/cart.service';
 
@@ -11,7 +12,7 @@ import { CartService } from '../../../../services/cart.service';
 @Component({
   selector:  'new-wishlist-model',
   standalone: true,
-  imports: [CommonModule,FormsModule,ReactiveFormsModule,MatInputModule,MatFormFieldModule], 
+  imports: [CommonModule,TranslateModule,FormsModule,ReactiveFormsModule,MatInputModule,MatFormFieldModule], 
   templateUrl: './new-wishlist-model.component.html',
   styleUrl: './new-wishlist-model.component.scss'
 })

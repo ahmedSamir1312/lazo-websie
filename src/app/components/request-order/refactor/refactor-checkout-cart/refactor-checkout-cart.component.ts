@@ -47,8 +47,8 @@ export class RefactorCheckoutCartComponent implements OnInit {
   public refactor_type:any = this.route.snapshot.params['type'];
   public cart_id:number=0;
   public modalRef!:BsModalRef;
-  button_title:any ='Checkout';
-  constructor(private snackBar:MatSnackBar ,private modalService:BsModalService,private cart:CartService , private service:OrdersService  ,private translate:TranslateService,private toastr: ToastrService ,private router:Router , private route:ActivatedRoute){
+  button_title:any ='Checkout'; 
+  constructor( private snackBar:MatSnackBar ,private modalService:BsModalService,private cart:CartService , private service:OrdersService  ,private translate:TranslateService,private toastr: ToastrService ,private router:Router , private route:ActivatedRoute){
    // console.log("refactor_type",this.refactor_type !='instant')
     if(localStorage.getItem('session_id')){
       this.session_id=localStorage.getItem('session_id')
@@ -148,22 +148,22 @@ export class RefactorCheckoutCartComponent implements OnInit {
         }
       }
     })
-
+   
     /////////refactor/////////
     switch(this.refactor_type) {
       case 'ready_made' :{
         this.cart_type='ready_made';
-        this.button_title='Continue to payment';
+        this.button_title=this.translate.instant('BUTTONS.CONTINUE_PAYMENT');  
         break; 
       }  
       case 'unready_made' :{
         this.cart_type='unready_made';
-        this.button_title='Continue to delivery';
+        this.button_title=this.translate.instant('BUTTONS.CONTINUE_DELIVERY'); 
         break; 
       }  
       case 'instant' :{
         this.cart_type='';
-        this.button_title='Continue to payment';
+        this.button_title=this.translate.instant('BUTTONS.CONTINUE_PAYMENT'); 
         break; 
       }  
     } 
@@ -364,13 +364,13 @@ export class RefactorCheckoutCartComponent implements OnInit {
    } 
    
    if(this.refactor_type=='unready_made' && this.count==0) {
-    this.button_title = 'Continue to delivery';
+    this.button_title = this.translate.instant('BUTTONS.CONTINUE_DELIVERY'); 
    }else{
     window.scrollTo({
       top:  0,
       behavior: 'smooth',
     }) ;
-    this.button_title = 'Continue to payment';
+    this.button_title = this.translate.instant('BUTTONS.CONTINUE_PAYMENT'); 
    }
   }
  

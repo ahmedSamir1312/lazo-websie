@@ -2,13 +2,13 @@ import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PublicService } from '../../../services/public.service';
 import { MomentPipe } from '../../../pipes/moment.pipe';
-import { environment } from '../../../../environments/environment';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { TranslateModule } from '@ngx-translate/core';
  
 @Component({
   selector: 'notification',
   standalone: true,
-  imports: [CommonModule ,MomentPipe],
+  imports: [CommonModule ,MomentPipe ,TranslateModule],
   templateUrl: './notification.component.html',
   styleUrl: './notification.component.scss'
 })

@@ -1,8 +1,6 @@
 <div class="row mb-2"> 
     @for(category of data?.categories ; track category ; let index=$index) {  
-     
         <div class="row my-3">
-        
             <h2 class="col-auto mx-1 fw-bold"> {{category?.name | titlecase}}</h2> 
             
             <div class="product_carousel">   
@@ -27,7 +25,6 @@
                     }
                  </owl-carousel-o>
             </div>
-        </div>
-        
+        </div> 
     }
 </div>

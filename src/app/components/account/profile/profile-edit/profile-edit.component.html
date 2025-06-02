@@ -26,7 +26,7 @@
 
                         <div class="mat_inpt col-12 mb-3"> 
                             <mat-form-field>
-                                <mat-label [ngClass]="{'is-invalid':submitted && f?.email?.errors}"> {{'PLACEHOLDERS.REQUIRED_EMAIL'|translate}} </mat-label>
+                                <mat-label [ngClass]="{'is-invalid':submitted && f?.email?.errors}">{{'PLACEHOLDERS.REQUIRED_EMAIL'|translate}}</mat-label>
                                 <input id="email" matInput formControlName="email" autocomplete="off"> 
                             </mat-form-field>
                             <!-- @if(submitted && f?.email?.errors?.required) { 
@@ -38,7 +38,7 @@
 
                         <div class="mat_inpt col-12 mb-3"> 
                             <mat-form-field>
-                                <mat-label [ngClass]="{'is-invalid':submitted && f?.name?.errors}"> {{'PLACEHOLDERS.FULL_NAME'|translate}} </mat-label>
+                                <mat-label [ngClass]="{'is-invalid':submitted && f?.name?.errors}">{{'PLACEHOLDERS.FULL_NAME'|translate}}</mat-label>
                                 <input id="name" matInput formControlName="name" autocomplete="off"> 
                             </mat-form-field>
                             <!-- @if(submitted && f?.name?.errors?.required) { 
@@ -69,7 +69,7 @@
                         <div class="col-12">
                             <div class="row">
                                 <div class="col-lg-3 col-md-4 col-12 align-self-center mt-2"> 
-                                    <button class="btn btn-soft-danger w-100" style="padding: 10px 40px !important" [routerLink]="['/profile']"> Cancel </button> 
+                                    <button class="btn btn-soft-danger w-100" style="padding: 10px 40px !important" [routerLink]="['/profile']">   {{'ORDERS.CANCEL'|translate}} </button> 
                                 </div>
                                 <div class="col-lg-9 col-md-8 col-12 align-self-center mt-2"> 
                                     <button class="btn btn-danger w-100" style="padding: 10px 40px !important" (click)="saveProfile()"> {{'BUTTONS.SAVE'|translate}}  </button> 
@@ -80,7 +80,7 @@
 
                         <a class="text-danger my-3" (click)="deleteAccount()">
                             <img src="assets/icons/trash_can.svg" alt="trash_can" loading="lazy" style="vertical-align: sub;">
-                            Delete Account </a>
+                           {{'PROFILE.DELETE_ACCOUNT'|translate}} </a>
                     </div>
                 </form>
             </div>

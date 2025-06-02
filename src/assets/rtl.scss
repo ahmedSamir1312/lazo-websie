@@ -60,6 +60,17 @@ body:lang(ar){
     transform: scale(0.85) translateY(-0.5rem) translateX(6.75rem) !important ;
   }
  
+  .gift_carousel {
+    .owl-carousel { 
+      .owl-next {
+        left: 50% !important;
+      }
+      .owl-prev {
+        right: 52% !important;
+      }
+    }
+    
+  }
  //////////////Top Filter /////////////////
  
   .hide-on-med-and-down .navy .search {
@@ -152,14 +163,13 @@ body:lang(ar){
     margin-right: 0 !important;
     margin-left: -3px !important;
   }
- 
-
+  
   .checkbox:has(.stars) label > span  {
      margin-left: 0px !important;
   }
 
   .radio label input.input-radio {
-    margin-right: 0 !important;
+    margin-right: 5px !important; 
     margin-left: 12px !important;
   }
 
@@ -168,6 +178,9 @@ body:lang(ar){
     right: 10px !important;
   }
   
+  .about_store , .review_title{
+    text-align: right !important;
+  }
 //////////////Product Pages/////////////////
   
   .product {
@@ -228,6 +241,41 @@ body:lang(ar){
     right: 10px !important;
     left:auto !important;
   }
+  .order_details .mdc-floating-label.mdc-floating-label--float-above {
+    right: -33px !important;
+  }
+
+  .user_profile .mdc-floating-label {
+    right:  0px !important;
+    left:auto !important;
+  }
+  .user_profile .mdc-floating-label.mdc-floating-label--float-above {
+    right: -20px !important;
+  }
+
+  .iti--allow-dropdown .iti__flag-container, .iti--separate-dial-code .iti__flag-container  {
+    right: 0px !important;
+    left: auto  !important;
+    width: 100%  !important;
+ }
+
+ .iti__selected-flag {
+  width: 50px;
+ }
+ 
+.iti--allow-dropdown input, .iti--allow-dropdown input[type=tel] {
+  text-indent: 0 !important;
+  padding: 12px;
+  &::placeholder {
+    text-align: right;
+    margin-right: 30px !important;
+  }
+}
+
+.date_calender {
+  right: auto !important;
+  left: 10px !important;
+}
 
 //////////////product details//////////////////
   .go {
@@ -246,7 +294,11 @@ body:lang(ar){
     .order_item {
       order:3;
     }
-   
+  }
+ 
+  .sold_by .rating_img , .total_rates .rating_img {
+    margin-right: -5px !important;
+    margin-left: 10px !important;
   }
 
 //////////////////////Orders///////////////////////
@@ -293,4 +345,42 @@ body:lang(ar){
      opacity: 1;
      }
   }
+
+
+  .cart img.edit , .checkout_cart img.edit{
+    transform: rotate(175deg) !important;
+  }
+  
+  .nav-link { 
+    .cart {
+      .cart_badge {
+        span {
+          left:-2px !important; 
+          right: -2px !important; 
+        }
+      }
+    }  
+  }
+
+  .cutsome_tooltip a {
+    position: absolute;
+    z-index: 9;
+    left: -15px;
+    right:auto;
+  }
+
+  ////////////map////////////
+  .locate_user  {
+    left: 20px !important;
+    right: auto !important;
+  }
+
+  .location_icon  {
+    right: 20px !important;
+    left: auto !important;
 }
+}
+
+ 
+
+ 

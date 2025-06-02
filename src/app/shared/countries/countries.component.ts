@@ -8,12 +8,11 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { PublicService } from '../../services/public.service';
 import { timer } from 'rxjs';
-import { ResetCartComponent } from '../reset-cart/reset-cart.component';
 import { CartService } from '../../services/cart.service';
 
 @Component({
   selector: 'app-countries',
-  standalone: true,
+  standalone: true, 
   imports: [CommonModule ,ReactiveFormsModule , FormsModule , TranslateModule ,NgSelectModule],
   templateUrl: './countries.component.html',
   styleUrl: './countries.component.scss'

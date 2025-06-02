@@ -1,4 +1,4 @@
-<section class="h-100">  
+<!-- <section class="h-100">  
     <div class="row justify-content-between mt-2 mb-3">
         <div class="ccol-xl-10 col-lg-9 col-md-8 col-4 align-self-center">
            <h1 class="fw-bold mb-0"> {{'WHISHLIST.TITLE'|translate}} </h1>
@@ -13,8 +13,7 @@
             </div>
         </div>
     </div>
-    
-    <!-- @if(is_empty_collection == false) { -->
+     
     <div class="row justify-content-end">
         
         <div [ngClass]="{'d-none':mob_toggle ,'col-xl-3 col-lg-3 col-md-4':!mob_toggle }"> 
@@ -153,20 +152,158 @@
             }
         </div>
     </div>
-    <!-- }
-    @else {
-        <div class="row justify-content-center empty_card">
-            <div class="col-12 align-self-center align-self-center">
-                <div class="text-center m-auto">  
-                    <img src="assets/shared/no-wishlist.svg" alt="wishlist" loading="lazy">
-                    <h3 class="text-secondary">Your wishlist is empty. Add something special! </h3>
-                </div>
-            </div>
-        </div>
-    } -->
-</section>
-
- 
-   
   
+</section>
+-->
+<section class="h-100">  
+    <div class="row justify-content-between mt-2 mb-3">
+      <div class="col-xl-10 col-lg-9 col-md-8 col-4 align-self-center">
+        <h1 class="fw-bold mb-0">{{ 'WISHLIST.TITLE' | translate }}</h1>
+      </div>
+  
+      <div class="col-xl-2 col-lg-3 col-md-4 col-8 align-self-center">
+        <div class="text-end">
+          <button class="btn btn-soft-danger w-100" (click)="createNewCollection('add')"> 
+            <img src="assets/shared/plus.svg" alt="add" loading="lazy">
+            {{ 'WISHLIST.CREATE_COLLECTION' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
      
+    <div class="row justify-content-end">
+      <div [ngClass]="{'d-none':mob_toggle ,'col-xl-3 col-lg-3 col-md-4':!mob_toggle }"> 
+        <div class="row">
+          @if(collections.length!=0) {
+            @for(collection of collections ; track collection) {
+              <div class="col-12">
+                <div class="card folder mb-3" [class.active]="selectedIndex === $index" (click)="selectCollection($index ,collection)"> 
+                  <p class="fw-semibold">{{ collection?.name | titlecase }}</p>  
+                  <span class="text-secondary">{{ collection?.items_count }} items</span>
+                </div>
+              </div>
+            } 
+          }
+          @else { 
+            <div class="col-12">
+              @for(collection of [].constructor(5) ; track collection) {
+                <div class="ph-item my-2">
+                  <div class="ph-col-12">
+                    <div class="ph-picture" style="height:55px;"></div> 
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+  
+      <div [ngClass]="{'col-12':mob_toggle ,'col-xl-9 col-lg-9 col-md-8':!mob_toggle }">
+        @if(mob_toggle) { 
+          <div class="scroll-container mb-4">
+            @for(collection of collections ; track collection) {
+              <div class="item">
+                <div class="card folder mb-3" [class.active]="selectedIndex === $index" (click)="selectCollection($index ,collection)"> 
+                  <p class="fw-semibold">{{ collection?.name | titlecase }}</p>  
+                  <span class="text-secondary">{{ collection?.items_count }} items</span>
+                </div>
+              </div>
+            } 
+          </div>   
+        }
+  
+        <div class="row justify-content-between">
+          <div class="col-xl-10 col-lg-9 col-md-8 col-6 align-self-center">
+            <h1 class="fw-bold mb-0">{{ collection_name | titlecase }}</h1>
+          </div>
+  
+          <div class="col-xl-2 col-lg-3 col-md-4 col-6 align-self-center">
+            <div class="text-end">
+              <button mat-button [matMenuTriggerFor]="accountMenu" class="more">
+                <img src="assets/shared/dots.svg" alt="dots" loading="lazy"> 
+                {{ 'WISHLIST.MORE' | translate }}
+              </button>  
+              <mat-menu #accountMenu="matMenu" class="user_account" style="border: 1px solid #D4D4D4;">
+                <button class="btn btn-danger p-3" mat-menu-item>   
+                  <ul class="list-unstyled mb-0 more_list">
+                    <li class="p-2 text-danger" style="border-bottom: 1px solid #D4D4D4;" (click)="deleteCollection()"> 
+                      <a href="javascript:void(0);" role="button"></a>
+                      {{ 'WISHLIST.DELETE' | translate }}
+                    </li>
+                    <li class="p-2" style="border-bottom: 1px solid #D4D4D4;" (click)="createNewCollection('edit')">
+                      <a href="javascript:void(0);" role="button"></a>
+                      {{ 'WISHLIST.EDIT_TITLE' | translate }}
+                    </li>
+                    <li class="p-2" (click)="emptyCollection()">  
+                      <a href="javascript:void(0);" role="button"></a>
+                      {{ 'WISHLIST.EMPTY' | translate }}
+                    </li>
+                  </ul>
+                </button>
+              </mat-menu>
+            </div>
+          </div>
+        </div>
+  
+        <mat-tab-group (selectedTabChange)="resetShowItem($event)" [(selectedIndex)]="matTabGroup" #tabGroup>  
+          <mat-tab label="{{ 'WISHLIST.ALL' | translate }}"></mat-tab>
+          <mat-tab label="{{ 'WISHLIST.READY' | translate }}"></mat-tab>
+          <mat-tab label="{{ 'WISHLIST.UNREADY' | translate }}"></mat-tab>
+          <mat-tab label="{{ 'BUTTONS.SERVICES' | translate }}"></mat-tab>
+        </mat-tab-group>
+  
+        @if(  
+          (((statusIndex==0) && (products.length!=0) && (show_products == false)) || (statusIndex==0) && (services.length!=0) && (show_service == false)) ||
+          ((statusIndex==1) && (ready_made.length!=0) && (show_products == false)) ||  
+          ((statusIndex==2) && (unready_made.length!=0) && (show_products == false))  ||
+          ((statusIndex==3) && (services.length!=0) && (show_service == false))  
+        ) { 
+          @switch(statusIndex) {
+            @case (0) { 
+              @if((products.length!=0) || (services.length!=0)) {  
+                <wishlist-case-template [data]="{ wishlist_items:products, wishlist_services:services, show:(show_products && show_service), step:0 }"></wishlist-case-template>
+              }
+            }
+            @case (1) { 
+              @if(ready_made.length!=0) {  
+                <wishlist-case-template [data]="{ type:'products', wishlist_items:ready_made, show:show_products, step:1 }"></wishlist-case-template>
+              }
+            }
+            @case (2) {  
+              @if(unready_made.length!=0) {  
+                <wishlist-case-template [data]="{ type:'products', wishlist_items:unready_made, show:show_products, step:2 }"></wishlist-case-template>
+              }
+            }
+            @case (3) { 
+              @if(services.length!=0) {  
+                <wishlist-case-template [data]="{ type:'services', wishlist_items:services, show:show_service, step:3 }"></wishlist-case-template>
+              }
+            }
+          }
+        }
+        @else if (  
+          (((statusIndex==0) && (products.length==0) && (show_products == true)) || ((statusIndex==0) && (services.length==0) && (show_service == true))) ||
+          ((statusIndex==1) && (ready_made.length==0) && (show_products == true)) ||
+          ((statusIndex==2) && (unready_made.length==0) && (show_products == true)) || 
+          ((statusIndex==3) && (services.length==0) && (show_service == true))
+        ) {              
+          <div class="row">
+            @for(item of [].constructor(6); track $index) {
+              <div class="col-xl-3 col-lg-4 col-md-6 col-6 mt-4 mb-2">
+                <empty-product></empty-product>
+              </div>
+            } 
+          </div>
+        }
+        @else {    
+          <div class="row justify-content-center empty_card">
+            <div class="col-12 align-self-center text-center m-auto">
+              <img src="assets/shared/no-wishlist.svg" alt="wishlist" loading="lazy">
+              <h3 class="text-secondary">{{ 'WISHLIST.EMPTY_MESSAGE' | translate }}</h3>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+  

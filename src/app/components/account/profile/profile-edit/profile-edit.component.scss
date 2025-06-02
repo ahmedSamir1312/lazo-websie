@@ -1,71 +1,4 @@
 @import '../../../../../assets/variables.scss';
- 
-
-    // .eye  {
-    //   position: relative;
-    //   float: right;
-    //   top: -37px;
-    //   right: 10px;
-    //   img {
-    //       filter: brightness(0) saturate(100%) invert(30%) sepia(97%) saturate(5457%) hue-rotate(342deg) brightness(88%) contrast(100%);
-    //   }
-    // }
-    
-    // .eye_edit {
-    //   top: -41px;
-    // }
-    
-    // #photo_parent {
-    //   width: 100px;
-    //   height: 100px;
-    //   position: relative;
-    //   border-radius: 50%;  
-    //   img {
-    //     border-radius: 50%;
-    //   }
-    
-    //   @media (max-width:1024px){
-    //    width:70px;
-    //    height: 70px;
-    //   }
-    // }
-     
-    // #photo_child {
-    //   width: 100%;
-    //   height: 100%;
-    //   position: absolute;
-    //   top: 0;
-    //   left: 0;
-    //   border-radius:  50%;
-    //   img {
-    //     display: none;
-    //   }
-    
-    //   &:hover {
-    //     background:rgb(40 34 34 / 42%);
-    
-    //     img {
-    //       border-radius: 0;
-    //       display: inline;
-    //       position: relative;
-    //       display: inline;
-    //       position: relative;
-    //       left: 34%;
-    //       top: 34%;
-    //       height: 30px;
-    //       width: 30px;
-    //       @media (max-width:1024px){
-    //         left: 30%;
-    //         top: 30%;
-    //       }
-    //     }
-    //   }
-    // }
-     
-    // input[type="file"]{ 
-    //   display: none;
-    // }
- 
   .user_profile { 
     min-height:330px;
     .profile {
@@ -74,51 +7,11 @@
       @media (min-width:768px){ 
         padding: 30px !important;
       }
-      
-      // ::ng-deep { 
-        // .ng-select {
-        //   bottom: 4px ;
-        // }
-        
-        // .ng-select.ng-select-single .ng-select-container {
-        //     background: $white  ;
-        //     border-color:$light ;
-        //     color:#000  ;
-        //     height: 58px;
-        //     border-radius:5px;
-        // }
-    
-        // .ng-select.ng-select-opened.ng-select-bottom > .ng-select-container {
-        //     border-radius: 5px ;
-        // }
-     
-        // .ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
-        //     background-color: $white  ;
-        //     margin-bottom: 0px !important ;
-        //     &:not(:last-of-type ){
-        //         border-bottom:1px solid $light ;
-        //     }
-            
-        //     &:hover {
-        //         background-color:$light ;
-        //         font-weight: 400 !important;
-        //     }
-        // }
-
-        // .ng-dropdown-panel.ng-select-bottom {
-        //   margin-top: 10px;
-        // }
-    
-        // .ng-select .ng-select-container .ng-value-container .ng-placeholder {
-        //     color: $secondary ;
-        // }
-
-
-       
-      // }
     }
   }
+
 ::ng-deep {
+
   .mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled) .mdc-list-item__primary-text { 
     color: $danger !important;
   }
@@ -131,9 +24,8 @@
     border-left: 2px solid rgb(160 6 3) !important; 
   }
 
- .mat-mdc-select-arrow svg {
-  fill: rgb(160 6 3)  !important; 
- }
-
+  .mat-mdc-select-arrow svg {
+    fill: rgb(160 6 3)  !important; 
+  }
  
 }

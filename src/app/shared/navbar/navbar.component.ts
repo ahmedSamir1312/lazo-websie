@@ -6,7 +6,7 @@ import { FormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatMenuModule } from "@angular/material/menu";
 import { Router, RouterModule } from "@angular/router";
-import { TranslateModule } from "@ngx-translate/core";
+import { TranslateModule, TranslateService } from "@ngx-translate/core";
 import { AuthService } from "../../services/auth.service";
 import { CartService } from "../../services/cart.service";
 import { PublicService } from "../../services/public.service";
@@ -46,7 +46,7 @@ export class NavbarComponent implements OnInit {
   count:number=0
   modalRef!: BsModalRef;
   public selected_city:any;
-  constructor(private auth:AuthService ,private cart:CartService , private top_service:TopService, public service:PublicService,private router:Router ,public modalService: BsModalService) { 
+  constructor(private auth:AuthService ,private cart:CartService , private top_service:TopService, public service:PublicService,private router:Router ,public modalService: BsModalService , private translate:TranslateService) { 
    
     this.auth.currentUser.subscribe((currentUserSubject:any) => {
       this.user = currentUserSubject ; 
@@ -74,39 +74,39 @@ export class NavbarComponent implements OnInit {
     }) 
 
     this.service.getCartNotificationRefresh().subscribe((res:any)=>{
-    if(res) {
-      this.count=res
-    }else {
-      this.count=0
-    }
-     
+      if(res) {
+        this.count=res
+      }
+      else {
+        this.count=0
+      }
     })
 
-    // this.service.getLanguage().subscribe((lang:any)=>{
+    this.service.getLanguage().subscribe((lang:any)=>{
      
-    //  if(lang) {
-    //     this.lang=lang
-    //  }
-    //  else {
-    //     if(localStorage.getItem('lang')=='ar') {
-    //       this.lang='ar';
-    //     }
-    //     else {
-    //       this.lang='en';
-    //     }
-    //  }
+     if(lang) {
+        this.lang=lang
+     }
+     else {
+        if(localStorage.getItem('lang')=='ar') {
+          this.lang='ar';
+        }
+        else {
+          this.lang='en';
+        }
+     }
     
-    // if(this.lang=='ar'){
-    //   document.body.setAttribute('lang','ar')
-    //   console.log("lang",this.lang=='ar')
-    // }
-    // else {
-    //  document.body.setAttribute('lang','en')
-    // }
+    if(this.lang=='ar'){
+      document.body.setAttribute('lang','ar')
+      console.log("lang",this.lang=='ar')
+    }
+    else {
+     document.body.setAttribute('lang','en')
+    }
 
-    // this.translate.setDefaultLang(this.lang);
-    // this.translate.use(this.lang);
-    // })
+    this.translate.setDefaultLang(this.lang);
+    this.translate.use(this.lang);
+    })
 
     
     
@@ -158,8 +158,7 @@ export class NavbarComponent implements OnInit {
   goHome() {
     this.top_service.setPublicSearchRefresh(null) 
     if(this.router.url!='/') {
-       this.router.navigate(['/'])
- 
+      this.router.navigate(['/'])
     } 
     else {
       // this.service.Home().subscribe((res:any)=>{

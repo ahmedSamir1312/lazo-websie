@@ -8,11 +8,12 @@ import { RouterModule } from '@angular/router';
 import { timer } from 'rxjs';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CartService } from '../../../../services/cart.service';
+import { TranslateModule } from '@ngx-translate/core';
  
 @Component({
   selector: 'new-wishlist-folder',
   standalone: true, 
-  imports: [CommonModule ,RouterModule ,FormsModule ,ReactiveFormsModule ,MatStepperModule ,NewWishlistModelComponent],
+  imports: [CommonModule ,RouterModule ,FormsModule ,TranslateModule,ReactiveFormsModule ,MatStepperModule ,NewWishlistModelComponent],
   templateUrl: './new-wishlist-folder.component.html',
   styleUrl: './new-wishlist-folder.component.scss'
 })

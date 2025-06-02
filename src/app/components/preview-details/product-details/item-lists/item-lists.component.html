@@ -10,7 +10,7 @@
                                 <span class="text-secondary"> ({{ ( (detail_lists[parent_index]?.is_multi_selectable=='1') ? ('PRODUCT_DETAILS.CHECK_ITEM') : ('PRODUCT_DETAILS.RADIO_ITEM') )|translate }})  </span>
                            </div>
                            <div class="col-4 text-end align-self-center"> 
-                            <span class="badge bg-soft-danger text-dark"> Optional </span>
+                            <span class="badge bg-soft-danger text-dark"> {{'PLACEHOLDERS.OPTIONAL'|translate}} </span>
                             <!-- @if(detail_lists[parent_index]?.is_multi_selectable=='0' && f['lists']['controls'][parent_index]['controls']['radios'].value.includes(true)) {
                                 <input type="button" class="text-danger text-end" (click)="resetList(parent_index)" [name]="parent_index" value="reset">   
                             }    -->

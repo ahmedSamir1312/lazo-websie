@@ -407,6 +407,7 @@ input::-webkit-inner-spin-button {
 }
 
 .owl-carousel .owl-nav .owl-prev {
+  direction: ltr;
   position: relative;
   right: 50%;
   height: 38px;
@@ -776,9 +777,8 @@ input::-webkit-inner-spin-button {
   // }
 
   // .mdc-line-ripple {
-  //     background-color: #ebebeb !important; 
-  //     border-bottom:1px solid #ebebeb !important; 
-     
+  // background-color: #ebebeb !important; 
+  // border-bottom:1px solid #ebebeb !important; 
   // }
 
   .mdc-line-ripple {
@@ -813,10 +813,10 @@ input::-webkit-inner-spin-button {
     color:$secondary; 
   }
   
- 
-//   .mdc-line-ripple { 
-//     border-bottom:#ebebeb !important; 
+// .mdc-line-ripple { 
+//  border-bottom:#ebebeb !important; 
 // }
+
  ////////////////////////////PH ITEMS/////////////////////////////
 
   .ph-item {
@@ -1274,3 +1274,7 @@ input::-webkit-inner-spin-button {
   }
   
 }
+
+// owl-carousel-o {
+//   direction: ltr !important;
+// }

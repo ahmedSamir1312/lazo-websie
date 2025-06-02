@@ -1,9 +1,12 @@
 @import '../../../assets/variables.scss';
 .layout {
-    position: relative;
+    // position: relative;
+    // z-index: 1;
+    // top:82px;
+    position: absolute;
     z-index: 1;
-    top:82px;
-    
+    top: 82px;
+    width: 100%;
 }
 
 .btn-menu-custom {

@@ -1,4 +1,6 @@
+import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { timer } from 'rxjs';
 import { CartService } from '../../services/cart.service';
@@ -7,7 +9,7 @@ import { PublicService } from '../../services/public.service';
 @Component({
   selector: 'app-reset-cart',
   standalone: true,
-  imports: [],
+  imports: [CommonModule,TranslateModule],
   templateUrl: './reset-cart.component.html',
   styleUrl: './reset-cart.component.scss'
 })

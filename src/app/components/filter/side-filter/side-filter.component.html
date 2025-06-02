@@ -17,19 +17,19 @@
                 <div class="radio">
                     <label class="fs-6">
                         <input type="radio" class="input-radio off " name="shipment_type" formControlName="shipment_type" [value]="'all'" (change)="changeFilter()">  
-                        <span class="span_radio"> All </span>
+                        <span class="span_radio"> {{'BUTTONS.ALL'|translate}} </span>
                     </label>
                 </div>
                 <div class="radio">
                     <label class="fs-6">
                         <input type="radio" class="input-radio off " name="shipment_type" formControlName="shipment_type" [value]="'ready_made_gifts'"(change)="changeFilter()">  
-                        <span class="span_radio"> Ready Gifts </span>
+                        <span class="span_radio">  {{'BUTTONS.READY_MADE'|translate}}  </span>
                     </label>
                 </div>
                 <div class="radio">
                     <label class="fs-6">
                         <input type="radio" class="input-radio off " name="shipment_type" formControlName="shipment_type" [value]="'various_gifts'" (change)="changeFilter()">  
-                        <span class="span_radio"> Various Gifts </span>
+                        <span class="span_radio">{{'BUTTONS.VARIOUS_MADE'|translate}}  </span>
                     </label>
                 </div>
             </accordion-group>
@@ -53,7 +53,9 @@
                         </ng-container>
                     }
                     <label>
-                        <a class="mt-3 text-secondary text-decoration-underline" (click)="toggleShowCategory=!toggleShowCategory" href="javascript:void(0);" role="button">  {{toggleShowCategory ? 'View More': 'View Less'}} </a>
+                        <a class="mt-3 text-secondary text-decoration-underline" (click)="toggleShowCategory=!toggleShowCategory" href="javascript:void(0);" role="button">  
+                            {{(toggleShowCategory ? 'BUTTONS.VIEW_MORE' : 'BUTTONS.VIEW_LESS') |translate}} 
+                        </a>
                      </label>
                 </div>
             </accordion-group>
@@ -75,7 +77,7 @@
                         </ng-container>
                     }
                    <label>
-                      <a class="mt-3 text-secondary text-decoration-underline" (click)="toggleShowOccasion=!toggleShowOccasion" href="javascript:void(0);" role="button"> {{toggleShowOccasion ? 'View More': 'View Less'}} </a>
+                      <a class="mt-3 text-secondary text-decoration-underline" (click)="toggleShowOccasion=!toggleShowOccasion" href="javascript:void(0);" role="button"> {{(toggleShowOccasion ? 'BUTTONS.VIEW_MORE' : 'BUTTONS.VIEW_LESS') |translate}} </a>
                    </label>
                 </div>
             </accordion-group>

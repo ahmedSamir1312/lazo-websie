@@ -28,11 +28,11 @@
                 @if( f.intl_phone.touched && f.intl_phone.errors) { 
                     <div class="errors">
                         @if(f.intl_phone.errors.required) { 
-                            <p class="text-danger mt-2">*This field is required</p>
+                            <p class="text-danger mt-2">{{'VALIDATION.REQUIRED_MESSAGE' |translate}}</p>
                         }
                         @else if(f.intl_phone.errors?.validatePhoneNumber?.valid==false){
                             <p class="text-danger validation_error_text">
-                               *This field is required with correct format
+                                {{'VALIDATION.PHONE_VALIDATION' |translate}}
                             </p> 
                         }
                     </div>
@@ -90,10 +90,10 @@
 
             <div class="mat_inpt position-relative col-12 mb-3"> 
                 <mat-form-field>
-                    <mat-label>Delivery Date & Time </mat-label> 
+                    <mat-label> {{'CART.TIME_DATE'|translate}} </mat-label> 
                     <input  matInput autocomplete="off" [value]="selected_date_time" readonly>
                 </mat-form-field>
-                <img  src="assets/icons/date_calender.svg" (click)="openCalenderModel()" alt="date_calender" loading="lazy" style="position: absolute;top: 15px; right: 10px;">    
+                <img class="date_calender" src="assets/icons/date_calender.svg" (click)="openCalenderModel()" alt="date_calender" loading="lazy">    
                 @if(submitted && selected_date_time.length==0) { 
                     <div class="errors">
                        <p class="text-danger mt-2"> {{'VALIDATION.REQUIRED_MESSAGE'|translate}} </p>
