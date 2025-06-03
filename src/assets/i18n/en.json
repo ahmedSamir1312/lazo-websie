@@ -206,24 +206,27 @@
     },
     
     "ORDERS": {
+    
      "TITLE":"Orders",
      "ORDER":"Order",
      "DETAILS":"Order details",
   
      "NEW":"New",
      "CURRENT":"Current",
-     "FINISHED":"Finished",
+     "FINISHED":"Delivered",
      "CANCELLED":"Cancelled",
-     
+     "COMPLETED":"Completed",
      "PENDING":"Pending",
      "PREPARING":"Preparing",
      "SHIPPED":"Shipped",
 
-     "ORDER_INFO":"Order Info",
+     "ORDER_INFO":"Order Details",
      "STORE_NAME":"Store Name",
      "MULTIPLE_STORE":"More than store",
      "ORDER_ID":"Order ID",
      "PRICE":"Price",
+     "TOTAL_PRICE":"Total Price",
+     "ITEMS_NO":"No. of Items",
      "ITEMS":"Items",
      "ITEM":"Item",
      "DATE":"Date",
@@ -237,7 +240,7 @@
      "CANCELLED_BY":"Cancelled By ",
      "CANCELLED_REASON":"Reason for Cancelation",
 
-     "RECIPIENT_INFO":"Recipient Info",
+     "RECIPIENT_INFO":"Recipient Details",
      "RECIPIENT_NAME":"Recipient Name",
      "RECIPIENT_PHONE":"Recipient Phone",
      "RECIPIENT_LOCATION":"Location",
@@ -246,7 +249,7 @@
      "PAYMENT_METHOD":"Payment Method",
 
      "ORDER_ITEM":"Order item",
-     "ORDER_ITEMS":"Order Items",
+     "ORDER_ITEMS":"Order Summary",
      "CANCEL_MESSAGE":"is cancelled . Keep other items & complete order, or cancel?",
 
      "TRACK_ORDER":"Now you can track your order from",

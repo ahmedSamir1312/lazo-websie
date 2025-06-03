@@ -1,81 +1,137 @@
 @if(orders.length!=0 && !toogle_tabs) {  
     <section class="dashboard">  
         @for(order of orders ; track order) { 
-            <div class="card mt-4" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"> 
+            <div class="card p-2 mt-4" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"> 
                 <div class="row justify-content-between"> 
-                   
                     @if(order?.order_family == "ready_made") {   <!-- all items from one provider--> 
-                        <div class="col-lg-1 col-md-2 col-12 text-center align-self-center"> 
-                            <div class="self_made_img" [style.background-image]="'url('+order?.order_items[0]?.provider?.imagePath+')'"></div>
-                        </div>
-                        <div class="col-lg-11 col-md-10 col-12 text-end align-self-center"> 
-                            <div class="row">
-                                <div class="col-md-6 col-12 align-self-center"> 
-                                    <div class="store_name"> 
-                                        <p class="text-secondary mb-1">{{'ORDERS.STORE_NAME'|translate}}</p>
-                                        <h2 class="mb-0 fw-bold"> {{order?.order_items[0]?.provider?.name|titlecase}}</h2>
-                                    </div>
-                                </div>
-                                @if(order?.type== "instant_order"){  <!-- for soft services only -->
-                                    <div class="col-md-6 order_details_link align-self-center" [routerLink]="['/',tab_name,'instant',order?.id]"> <!--[queryParams]="{id:order?.id , instant:true}"--> 
-                                        <img src="assets/icons/Arrow-Up.svg" alt="arrow" loading="lazy">  
-                                    </div>
-                                }
-                                @else { <!-- for products and hard services -->
-                                    <div class="col-md-6 order_details_link align-self-center" [routerLink]="['/',tab_name,'hard',order?.id]"> <!--[queryParams]="{id:order?.id}"--> 
-                                        <img src="assets/icons/Arrow-Up.svg" alt="arrow" loading="lazy"> 
-                                    </div>
-                                }
+                    <div class="col-md-9 col-12 align-self-center">
+                        <div class="row">
+                            <div class="col-xl-1 col-md-2 col-12 text-center align-self-center"> 
+                                <div class="self_made_img" [style.background-image]="'url('+order?.order_items[0]?.provider?.imagePath+')'"></div>
                             </div>
+                            <div class="col-xl-11 col-md-10 col-12 text-end align-self-center px-0"> 
+                                <div class="store_name "> 
+                                    <h2 class="mb-0 fw-bold"> {{order?.order_items[0]?.provider?.name|titlecase}}</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @if(order?.type== "instant_order") {  <!-- for soft services only -->
+                        <div class="col-md-3 order_details_link align-self-center text-end" [routerLink]="['/',tab_name,'instant',order?.id]"> <!--[queryParams]="{id:order?.id , instant:true}"--> 
+                            <img src="assets/icons/Arrow-Up.svg" alt="arrow" loading="lazy">  
                         </div>
                     }
-                    @else {    <!-- items from more than one provider--> 
-                        <div class="col-lg-1 col-md-2 col-12 text-center align-self-center"> 
-                            <div class="collective_img">
-                                <img src="assets/auth/logo.svg" alt="logo" loading="lazy"> 
-                            </div>
+                    @else { <!-- for products and hard services -->
+                        <div class="col-md-3 order_details_link align-self-center text-end" [routerLink]="['/',tab_name,'hard',order?.id]"> <!--[queryParams]="{id:order?.id}"--> 
+                            <img src="assets/icons/Arrow-Up.svg" alt="arrow" loading="lazy"> 
                         </div>
-                        <div class="col-lg-11 col-md-10 col-12 text-end align-self-center"> 
+                    }
+                    }
+                    @else {    <!-- items from more than one provider--> 
+                        <div class="col-md-9 col-12 align-self-center">
                             <div class="row">
-                                <div class="col-md-6 col-12 align-self-center"> 
+                                <div class="col-xl-1 col-md-2 col-12 text-center align-self-center"> 
+                                    <div class="collective_img">
+                                        <img src="assets/auth/logo.svg" alt="logo" loading="lazy"> 
+                                    </div>
+                                </div>
+                                <div class="col-xl-11 col-md-10 col-12 text-end align-self-center px-0"> 
                                     <div class="store_name">
-                                        <p class="text-secondary mb-1">{{'ORDERS.STORE_NAME'|translate}}</p>
                                         <h2 class="mb-0 fw-bold">{{'ORDERS.MULTIPLE_STORE'|translate}}</h2>  
                                     </div>
                                 </div>
-                              
-                                <div class="col-md-6 order_details_link align-self-center" [routerLink]="['/',tab_name,'collective',order?.id]"> <!--[queryParams]="{id:order?.id ,collective:true}"--> 
-                                   <img src="assets/icons/Arrow-Up.svg" alt="arrow" loading="lazy"> 
-                                </div>
                             </div>
                         </div>
- 
+                        <div class="col-md-3 order_details_link align-self-center text-end" [routerLink]="['/',tab_name,'collective',order?.id]">
+                            <img src="assets/icons/Arrow-Up.svg" alt="arrow" loading="lazy"> 
+                        </div>
                     }
 
                     <div class="col-12 order_info align-self-center mt-4"> 
                         <!-- <h2 class="fw-bold mb-1 px-2"> Order Info </h2> -->
                         <ul class="row list-unstyled mb-0 px-2 ">
                             <li class="col-xl-2 col-md-4 col-12"> 
-                                <img class="details_img" src="assets/orders/order_id.svg" alt="order" loading="lazy">  
+                                <!-- <img class="details_img" src="assets/orders/order_status.svg" alt="status" loading="lazy">  -->
+                                <h4 class="d-inline"> {{'ORDERS.STATUS'|translate}} </h4>
+                                <span class=" mx-1"> 
+
+                                    @switch(order?.status_id) {
+
+                                        @case ('1') {
+                                            <span class="badge bg-soft-yellow"> {{'ORDERS.PENDING'|translate}}</span>
+                                        } 
+                                        @case ('2') {
+                                            <span class="tbadge bg-soft-yellow"> {{'ORDERS.PENDING'|translate}}</span>
+                                        } 
+                                        @case ('3') {
+                                            <span class="badge bg-soft-yellow"> {{'ORDERS.PENDING'|translate}}</span>
+                                        } 
+
+                                        @case ('4') {
+                                            <span class="badge bg-soft-info"> {{'ORDERS.PREPARING'|translate}}</span>
+                                        } 
+                                        @case ('5') {
+                                            <span class="badge bg-soft-info"> {{'ORDERS.PREPARING'|translate}}</span>
+                                        } 
+                                        @case ('5.5') {
+                                            <span class="badge bg-soft-info"> {{'ORDERS.PREPARING'|translate}}</span>
+                                        } 
+                                         
+                                        @case ('8') {
+                                            <span class="badge bg-soft-success"> {{'ORDERS.FINISHED'|translate}}</span>
+                                        } 
+
+                                        @case ('10') {
+                                            <span class="badge bg-soft-danger"> {{'ORDERS.CANCELLED'|translate}} </span>
+                                        } 
+                                        @case ('11') {
+                                            <span class="badge bg-soft-danger"> {{'ORDERS.CANCELLED'|translate}} </span>
+                                        } 
+                                        @case ('12') {
+                                            <span class="badge bg-soft-danger"> {{'ORDERS.CANCELLED'|translate}}</span>
+                                        } 
+                                        @case ('14') {
+                                            <span class="badge bg-soft-danger"> {{'ORDERS.CANCELLED'|translate}}</span>
+                                        } 
+                                    }
+    
+                                    @if(order?.order_family=='collective') { 
+                                        @switch(order?.status_id) {
+                                            @case ('6') {
+                                                <span class="badge bg-soft-info"> {{'ORDERS.PREPARING'|translate}}</span>
+                                            } 
+                                            @case ('6.5') {
+                                                <span class="badge bg-soft-info"> {{'ORDERS.PREPARING'|translate}}</span>
+                                            } 
+                                            @case ('7') {
+                                                <span class="badge bg-soft-success"> {{'ORDERS.SHIPPED'|translate}}</span>
+                                            } 
+                                        }
+                                    }
+                                    
+                                </span>
+                            </li>
+                            <li class="col-xl-2 col-md-4 col-12"> 
+                                <!-- <img class="details_img" src="assets/orders/order_id.svg" alt="order" loading="lazy">   -->
                                 <h4 class="d-inline"> {{'ORDERS.ORDER_ID'|translate}} </h4>   
                                 <span class="text-secondary mx-1"> {{order?.id}} </span> 
                             </li>
 
                             <li class="col-xl-2 col-md-4 col-12"> 
-                                <img class="details_img" src="assets/orders/total_price.svg" alt="price" loading="lazy"> 
-                                <h4 class="d-inline"> {{'ORDERS.PRICE'|translate}} </h4>   
+                                <!-- <img class="details_img" src="assets/orders/total_price.svg" alt="price" loading="lazy">  -->
+                                <h4 class="d-inline"> {{'ORDERS.TOTAL_PRICE'|translate}} </h4>   
                                 <span class="text-secondary mx-1"> {{order?.total_with_shipping_fee}} {{'APP.SAR'|translate}} </span> 
                             </li>
 
                            <li class="col-xl-2 col-md-4 col-12"> 
-                                <img class="details_img" src="assets/orders/items_num.svg" alt="details" loading="lazy">    
-                                <h4 class="d-inline"> {{'ORDERS.ITEMS'|translate}} </h4>   
+                                <!-- <img class="details_img" src="assets/orders/items_num.svg" alt="details" loading="lazy">     -->
+                                <h4 class="d-inline"> {{'ORDERS.ITEMS_NO'|translate}} </h4>   
                                 <span class="text-secondary mx-1"> {{order?.order_items.length}} {{'ORDERS.ITEMS'|translate}} </span> 
                             </li>
 
                             <!-- @if(order?.delivery_date) {  -->
                             <li class="col-xl-2 col-md-4 col-12"> 
-                                <img class="details_img" src="assets/orders/date.svg" alt="date" loading="lazy"> 
+                                <!-- <img class="details_img" src="assets/orders/date.svg" alt="date" loading="lazy">  -->
                                 <h4 class="d-inline"> {{'ORDERS.DATE'|translate}} </h4>   
                                 <span class="text-secondary mx-1"> {{(order?.created_at|moment:'YYYY-MM-DD')}}</span> 
                             </li> 
@@ -83,77 +139,15 @@
 
                             <!-- @if(order?.delivery_time) {   -->
                             <li class="col-xl-2 col-md-4 col-12"> 
-                                <img class="details_img" src="assets/orders/time.svg" alt="time" loading="lazy"> 
+                                <!-- <img class="details_img" src="assets/orders/time.svg" alt="time" loading="lazy">  -->
                                 <h4 class="d-inline"> {{'ORDERS.TIME'|translate}} </h4>  
                                 <span class="text-secondary"> {{order?.delivery_time}} </span> <!-- mx-1-->
                             </li> 
                             <!-- } -->
-
-                            <li class="col-xl-2 col-md-4 col-12"> 
-                                <img class="details_img" src="assets/orders/order_status.svg" alt="status" loading="lazy"> 
-                                <h4 class="d-inline"> {{'ORDERS.STATUS'|translate}} </h4>
-                                <span class=" mx-1"> 
-
-                                    @switch(order?.status_id) {
-
-                                        @case ('1') {
-                                            <span class="text-yellow"> {{'ORDERS.PENDING'|translate}}</span>
-                                        } 
-                                        @case ('2') {
-                                            <span class="text-yellow"> {{'ORDERS.PENDING'|translate}}</span>
-                                        } 
-                                        @case ('3') {
-                                            <span class="text-yellow"> {{'ORDERS.PENDING'|translate}}</span>
-                                        } 
-
-                                        @case ('4') {
-                                            <span class="text-info"> {{'ORDERS.PREPARING'|translate}}</span>
-                                        } 
-                                        @case ('5') {
-                                            <span class="text-info"> {{'ORDERS.PREPARING'|translate}}</span>
-                                        } 
-                                        @case ('5.5') {
-                                            <span class="text-info"> {{'ORDERS.PREPARING'|translate}}</span>
-                                        } 
-                                         
-                                        @case ('8') {
-                                            <span class="text-success"> {{'ORDERS.FINISHED'|translate}}</span>
-                                        } 
-
-                                        @case ('10') {
-                                            <span class="text-danger"> {{'ORDERS.CANCELLED'|translate}} </span>
-                                        } 
-                                        @case ('11') {
-                                            <span class="text-danger"> {{'ORDERS.CANCELLED'|translate}} </span>
-                                        } 
-                                        @case ('12') {
-                                            <span class="text-danger"> {{'ORDERS.CANCELLED'|translate}}</span>
-                                        } 
-                                        @case ('14') {
-                                            <span class="text-danger"> {{'ORDERS.CANCELLED'|translate}}</span>
-                                        } 
-                                    }
-    
-                                    @if(order?.order_family=='collective') { 
-                                        @switch(order?.status_id) {
-                                            @case ('6') {
-                                                <span class="text-info"> {{'ORDERS.PREPARING'|translate}}</span>
-                                            } 
-                                            @case ('6.5') {
-                                                <span class="text-info"> {{'ORDERS.PREPARING'|translate}}</span>
-                                            } 
-                                            @case ('7') {
-                                                <span class="text-warning"> {{'ORDERS.SHIPPED'|translate}}</span>
-                                            } 
-                                        }
-                                    }
-                                    
-                                </span>
-                            </li>
                         </ul>
                     </div>
                
-                    @if((order?.rejected_providers_ids!=null) && (order?.rejected_order_items!=null) && (tab_name=='new')) { 
+                    @if((order?.rejected_providers_ids!=null) && (order?.rejected_order_items!=null) && (tab_name=='pending')) {   <!-- if user deside cancel or complete -->
                         <div class="col-12 complete_order mt-3">
                             <div class="row justify-content-between"> 
                                 <div class="col-xl-9 col-md-7 col-12 align-self-center">
@@ -161,18 +155,14 @@
                                 </div>
                                 <div class="col-xl-3 col-md-5 col-12 align-self-center">
                                     <div class="row justify-content-center">
-                                        <div class="col-6"> <!--send 13-->
-                                            <button class="btn btn-danger btn-sm my-2 w-100" (click)="manageOrder(order?.id ,13)"> {{'ORDERS.COMPLETE'|translate}} <span>{{'ORDERS.ORDER'|translate}}</span> </button>
-                                        </div>
-
                                         <div class="col-6"> <!--send 12-->
-                                            <button class="btn btn-soft-danger btn-sm my-2  w-100" (click)="manageOrder(order?.id,12)">{{'ORDERS.CANCEL'|translate}} <span>{{'ORDERS.ORDER'|translate}}</span> </button>
+                                            <button class="btn btn-outline-danger btn-sm my-2  w-100" (click)="manageOrder(order?.id,12)">{{'ORDERS.CANCEL'|translate}} <span>{{'ORDERS.ORDER'|translate}}</span> </button>
                                         </div>
-
+                                        <div class="col-6"> <!--send 13-->
+                                            <button class="btn btn-soft-danger btn-sm my-2 w-100" (click)="manageOrder(order?.id ,13)"> {{'ORDERS.COMPLETE'|translate}} <span>{{'ORDERS.ORDER'|translate}}</span> </button>
+                                        </div>
                                     </div> 
-                                
-                                
-                                </div>
+                               </div>
                             </div>
                         </div>
                     }
@@ -189,6 +179,14 @@
             </div> 
         }
     </section>
+
+    <!-- @if(total>=5) { -->
+        <mat-paginator [length]="total"
+        [pageSize]="5"
+        [pageIndex]="pageIndex - 1"
+        aria-label="Select page" (page)="onPaginateChange($event)" #paginator>
+       </mat-paginator>
+    <!-- } -->
 }
 @else if(toogle_tabs) {
 

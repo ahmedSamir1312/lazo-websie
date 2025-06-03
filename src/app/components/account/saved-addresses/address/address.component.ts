@@ -52,7 +52,6 @@ export class AddressComponent implements OnInit {
   ngAfterViewInit() {
     //console.log("this.data",this.data)
    if(this.data) {
- 
       timer(1000).subscribe(()=>{
         this.form.patchValue({
           recipient_name :this.data?.recipient_name ,
@@ -88,6 +87,7 @@ export class AddressComponent implements OnInit {
     this.form.patchValue({
       recipient_phone:this.form.value.intl_phone?.internationalNumber
     }) 
+    console.log("DDD",this.form.value.intl_phone)
   }
    
   resultData:any
@@ -101,7 +101,9 @@ export class AddressComponent implements OnInit {
 
     let form = {
       recipient_name:this.form.value.recipient_name,
-      recipient_phone:(this.form.value.recipient_phone).replace(/\s+/g, '').replace(/^0/, ''),
+      recipient_phone: (this.form.value.recipient_phone).replace(/^[+0]/, '').replace(/\s+/g, ' ').replace(/^(\d+)\s+(.+)$/, (_:any, code:any, rest:any) => {
+        return code + ' ' + rest.replace(/\s+/g, '');  
+      }),
       recipient_landmark:this.form.value.recipient_landmark,
       recipient_address:this.form.value.recipient_address,
       lat:this.form.value.lat,

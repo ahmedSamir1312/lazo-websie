@@ -8,7 +8,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { TopService } from '../../../services/top.service';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { ToastrModule, ToastrService } from 'ngx-toastr';
-import { filter, take, timer } from 'rxjs';
+import { timer } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import { EmptyProductComponent } from '../../../shared/empty-product/empty-product.component';
  // import { InfiniteScrollModule } from 'ngx-infinite-scroll';

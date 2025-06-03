@@ -65,9 +65,10 @@ body {
 }
 
 .badge {
-  padding:4px !important;
-  border-radius: 5px !important;
-} 
+  padding: 8px 10px !important;
+  border-radius: 15px !important;
+  font-size: 0.75rem;
+}
 
 .btn-soft-danger {
   color:$danger !important;

@@ -209,7 +209,7 @@
       "TITLE": "الطلبات",
       "ORDER": "طلب",
       "DETAILS": "تفاصيل الطلب",
-  
+      "COMPLETED":"منتهي",
       "NEW": "جديد",
       "CURRENT": "جاري",
       "FINISHED": "منتهي",
@@ -224,6 +224,8 @@
       "MULTIPLE_STORE": "أكثر من متجر",
       "ORDER_ID": "رقم الطلب",
       "PRICE": "السعر",
+      "TOTAL_PRICE":"السعر",
+      "ITEMS_NO":"عدد العناصر",
       "ITEMS": "العناصر",
       "ITEM":"عنصر",
       "DATE": "التاريخ",

@@ -52,7 +52,7 @@ export class OrderDetailsComponent implements OnInit {
       data :{order_id: order_id,status_id:status_id}
     };
 
-    this.modalRef = this.modalService.show(CancelOrderComponent, { initialState, class: 'modal-lg modal-dialog-centered'});
+    this.modalRef = this.modalService.show(CancelOrderComponent, { initialState, class: 'modal-md modal-dialog-centered'});
     this.modalRef.content.event.subscribe((id:any) => {
     this.getOrderDetails();
    // console.log("event_emmited")

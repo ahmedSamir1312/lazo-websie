@@ -53,8 +53,8 @@ export class OrdersService {
      
   }
  
-  ordersList(status:any){
-    return this.http.get(`${environment.endpoint}/client/orders?status=${status}`)
+  ordersList(status:any,page:any){
+    return this.http.get(`${environment.endpoint}/client/orders?page=${page}&status=${status}`) 
   }
 
   orderDetails(order_id:any){

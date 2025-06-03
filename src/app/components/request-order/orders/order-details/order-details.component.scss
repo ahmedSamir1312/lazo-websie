@@ -6,7 +6,7 @@
 .order_info {  
     ul  {
         li {
-            line-height: 30px;
+            line-height: 35px;
             @media (max-width:1024px) {
                 line-height: 40px;
             }
@@ -35,6 +35,18 @@
         background-size: cover ;
         object-fit: cover; 
         // background-image:url('../../../../../assets/test/no-image.svg') ;
+
+        .overlay {
+            position: absolute;
+            height: 30px;
+            width: fit-content;
+            background: #00000085;
+            top: 5px;
+            left: 5px;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 15px;
+        }
     }
 }
 

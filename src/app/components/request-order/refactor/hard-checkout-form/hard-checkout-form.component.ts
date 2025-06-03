@@ -289,7 +289,9 @@ export class HardCheckoutFormComponent implements OnInit {
   }
   getPhoneNumber() {
     this.form.patchValue({
-      receiver_phone:this.form.value.intl_phone?.internationalNumber
+      receiver_phone:this.form.value.intl_phone?.internationalNumber.replace(/^[+0]/, '').replace(/\s+/g, ' ').replace(/^(\d+)\s+(.+)$/, (_:any, code:any, rest:any) => {
+        return code + ' ' + rest.replace(/\s+/g, '');  
+      }),
     }) 
   }
     
@@ -303,6 +305,7 @@ export class HardCheckoutFormComponent implements OnInit {
       intl_phone:address?.recipient_phone  ,
       lat_lng:address?.lat +','+ address?.lng   ,
       receiver_address:address?.recipient_address || null  ,
+      receiver_address_details :address?.recipient_landmark || null ,
     })
   }
 

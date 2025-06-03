@@ -1,6 +1,6 @@
 @import "../../../../../assets/variables.scss";
 .card { 
-    
+    border:none;
     .order_info {  
         ul {
             li {
@@ -8,11 +8,11 @@
             @media (max-width:1024px) {
                 line-height: 40px;
             }
-            &:nth-last-of-type(1) { //return
-                    @media (min-width:1440px) { 
-                    text-align: end;
-                    }
-            }
+            // &:nth-last-of-type(1) {  
+            //     @media (min-width:1440px) { 
+            //         text-align: end;
+            //     }
+            // }
             }
 
             &:nth-of-type(1) { //return
@@ -88,11 +88,11 @@
 }
 
 .self_made_img {
-    height:70px;
-    width:70px;
+    height: 50px;
+    width: 50px;
     background-color:$danger;
     margin: auto;
-    border-radius: 50% ;
+    border-radius: 10px;  
     background-position: center center ; 
     background-repeat: no-repeat ;
     background-size: cover ; 
@@ -101,9 +101,9 @@
 }
 
 .collective_img {
-    height: 70px;
-    width: 70px;
-    border-radius: 50%;
+    height: 50px;
+    width: 50px;
+    border-radius:10px;
     background-color:$danger;
     margin: auto;
     padding: 8px 5px 0px 5px;
@@ -122,10 +122,11 @@
 
     img {
         padding:10px; 
-        background-color: #fde9eb;
         height:40px;
         width: 40px; 
-        border-radius: 5px;
+        cursor: pointer;
+        // background-color: #fde9eb;
+        // border-radius: 5px;
     }
 }
 
@@ -163,3 +164,6 @@ li {
         height: 90px !important;
     }
 }
+
+
+ 

@@ -17,7 +17,6 @@
                 <div class="row" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"> 
                 
                     @if(order?.order_family == "ready_made") {   
-                    
                         <div class=" col-12 text-end align-self-center"> 
                             <div class="row store">
                                 <div class="col-auto text-center align-self-center"> 
@@ -29,7 +28,7 @@
                             </div>
                         </div>
                     }
-                    @else {    <!-- items from more than one provider--> 
+                    @else { <!-- items from more than one provider--> 
                         <div class="col-auto text-center align-self-center"> 
                             <div class="collective_img">
                                 <img src="assets/auth/logo.svg" alt="logo" loading="lazy"> 
@@ -38,7 +37,6 @@
                         <div class="col-auto align-self-center"> 
                             <h2 class="mb-0 fw-bold">{{'ORDERS.MULTIPLE_STORE'|translate}} </h2>
                         </div>
-
                     }
     
                     <div class="col-12 order_info align-self-center mt-4"> 
@@ -51,61 +49,60 @@
                                     @switch(order?.status_id) {
 
                                         @case ('1') {
-                                            <span class="text-yellow"> {{'ORDERS.PENDING'|translate}}</span>
+                                            <span class="badge bg-soft-yellow"> {{'ORDERS.PENDING'|translate}}</span>
                                         } 
                                         @case ('2') {
-                                            <span class="text-yellow"> {{'ORDERS.PENDING'|translate}}</span>
+                                            <span class="badge bg-soft-yellow"> {{'ORDERS.PENDING'|translate}}</span>
                                         } 
                                         @case ('3') {
-                                            <span class="text-yellow"> {{'ORDERS.PENDING'|translate}} </span>
+                                            <span class="badge bg-soft-yellow"> {{'ORDERS.PENDING'|translate}} </span>
                                         } 
 
                                         @case ('4') {
-                                            <span class="text-info"> {{'ORDERS.PREPARING'|translate}}</span>
+                                            <span class="badge bg-soft-info"> {{'ORDERS.PREPARING'|translate}}</span>
                                         } 
                                         @case ('5') {
-                                            <span class="text-info"> {{'ORDERS.PREPARING'|translate}}</span>
+                                            <span class="badge bg-soft-info"> {{'ORDERS.PREPARING'|translate}}</span>
                                         } 
                                         @case ('5.5') {
-                                            <span class="text-info"> {{'ORDERS.PREPARING'|translate}}</span>
+                                            <span class="badge bg-soft-info"> {{'ORDERS.PREPARING'|translate}}</span>
                                         } 
                                         
                                         @case ('8') {
-                                            <span class="text-success"> {{'ORDERS.FINISHED'|translate}}</span>
+                                            <span class="badge bg-soft-success"> {{'ORDERS.FINISHED'|translate}}</span>
                                         } 
 
                                         @case ('10') {
-                                            <span class="text-danger"> {{'ORDERS.CANCELLED'|translate}} </span>
+                                            <span class="badge bg-soft-danger"> {{'ORDERS.CANCELLED'|translate}} </span>
                                         } 
                                         @case ('11') {
-                                            <span class="text-danger"> {{'ORDERS.CANCELLED'|translate}} </span>
+                                            <span class="badge bg-soft-danger"> {{'ORDERS.CANCELLED'|translate}} </span>
                                         } 
                                         @case ('12') {
-                                            <span class="text-danger"> {{'ORDERS.CANCELLED'|translate}}</span>
+                                            <span class="badge bg-soft-danger"> {{'ORDERS.CANCELLED'|translate}}</span>
                                         } 
                                         @case ('14') {
-                                            <span class="text-danger"> {{'ORDERS.CANCELLED'|translate}}</span>
+                                            <span class="badge bg-soft-danger"> {{'ORDERS.CANCELLED'|translate}}</span>
                                         } 
                                     }
 
                                     @if(order?.order_family=='collective') { 
                                         @switch(order?.status_id) {
                                             @case ('6') {
-                                                <span class="text-info"> {{'ORDERS.PREPARING'|translate}}</span>
+                                                <span class="badge bg-soft-info"> {{'ORDERS.PREPARING'|translate}}</span>
                                             } 
                                             @case ('6.5') {
-                                                <span class="text-info"> {{'ORDERS.PREPARING'|translate}}</span>
+                                                <span class="badge bg-soft-info"> {{'ORDERS.PREPARING'|translate}}</span>
                                             } 
                                             @case ('7') {
-                                                <span class="text-warning"> {{'ORDERS.SHIPPED'|translate}}</span>
+                                                <span class="badge bg-soft-success"> {{'ORDERS.SHIPPED'|translate}}</span>
                                             } 
                                         }
                                     }
                                 </span>
                             </div>
                         </div>
-                    
-                        
+                     
                         <ul class="row list-unstyled mb-0 px-2 pt-3">
                             <li class="col-xl-2 col-md-4 col-12"> 
                                 <h4 class="d-inline"> {{'ORDERS.ORDER_ID'|translate}} </h4>   
@@ -133,8 +130,8 @@
                             </li> 
                         </ul>
                     </div>
-                    
-                    @if((order?.rejected_providers_ids!=null) && (order?.rejected_order_items!=null) && (tab_name=='new')) { 
+                    <!-- if user deside cancel or complete -->
+                    @if((order?.rejected_providers_ids!=null) && (order?.rejected_order_items!=null) && (tab_name=='pending')) {  
                         <div class="col-12">
                             <div class="complete_order px-2 m-2"> 
                                 <div class="row justify-content-between"> 
@@ -144,38 +141,35 @@
                                     <div class="col-xl-4 col-md-5 col-12 align-self-center">
                                         <div class="row justify-content-center">
                                             <div class="col-6">  
-                                                <button class="btn btn-danger btn-sm my-2 w-100" (click)="manageOrder(order?.id ,13)"> {{'ORDERS.COMPLETE'|translate}} <span>{{'ORDERS.ORDER'|translate}}</span> </button>
+                                                <button class="btn btn-outline-danger btn-sm my-2  w-100" (click)="manageOrder(order?.id,12)"> {{'ORDERS.CANCEL'|translate}} <span>{{'ORDERS.ORDER'|translate}}</span> </button>
                                             </div>
-
                                             <div class="col-6">  
-                                                <button class="btn btn-soft-danger btn-sm my-2  w-100" (click)="manageOrder(order?.id,12)"> {{'ORDERS.CANCEL'|translate}} <span>{{'ORDERS.ORDER'|translate}}</span> </button>
+                                                <button class="btn btn-soft-danger btn-sm my-2 w-100" (click)="manageOrder(order?.id ,13)"> {{'ORDERS.COMPLETE'|translate}} <span>{{'ORDERS.ORDER'|translate}}</span> </button>
                                             </div>
-
-                                        </div> 
-                                    
-                                    
+                                         </div> 
                                     </div>
                                 </div>
                             </div>
                         </div>
                     }
 
-                    @if( ((order?.rejected_providers_ids==null) && (order?.rejected_order_items==null) && (tab_name=='new')) && (order?.status_id=='1' || order?.status_id=='2' ||  order?.status_id=='3' || order?.status_id=='5'|| order?.status_id=='5.5' || order?.status_id=='6.5'|| order?.status_id=='7')) { 
-                        <div class="col-12 ">
+                    @if( ((order?.rejected_providers_ids==null) && (order?.rejected_order_items==null) && (tab_name=='pending')) && (order?.status_id=='1' || order?.status_id=='2' ||  order?.status_id=='3' || order?.status_id=='5'|| order?.status_id=='5.5' || order?.status_id=='6.5'|| order?.status_id=='7')) { 
+                        <div class="col-12">
                             <div class="complete_order m-2"> 
                                 <p class="p-3 mb-0">{{order?.status}}</p>
                             </div>
-                            
                         </div>
                     }
         
                 </div>
             </div>
+
+            <!--Cancelled Reasons-->
             @if(order?.status_id=='10' || order?.status_id=='11' || order?.status_id=='12' || order?.status_id=='13' || order?.status_id=='14') {
-                <div class="  mt-4" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
-                    <div class="col-12 order_info  align-self-center"> 
+                <div class="mt-4" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
+                    <div class="col-12 order_info  align-self-center" style="background-color:#fff;"> 
                         <h2 class="fw-bold px-2">{{'ORDERS.CANCELLED_ON'|translate}}</h2>
-                        <ul class="row  cancelled list-unstyled recipient  py-3 px-2">
+                        <ul class="row  cancelled list-unstyled recipient  py-2 px-2">
                             <li class="col-xl-3 col-md-6 col-12"> 
                                 <h4 class="d-inline"> {{'ORDERS.DATE'|translate}} </h4>   
                                 <span class="text-secondary mx-1"> {{order?.delivery_date}}</span> 
@@ -183,7 +177,7 @@
                         
                             <li class="col-xl-3 col-md-6 col-12"> 
                                 <h4 class="d-inline"> {{'ORDERS.TIME'|translate}} </h4>  
-                                <span class="text-secondary mx-1"> {{order?.delivery_time}} </span> <!-- mx-1-->
+                                <span class="text-secondary mx-1"> {{order?.delivery_time}} </span>  
                             </li> 
                             
                             @if(order?.cancelled_by) { 
@@ -210,22 +204,28 @@
                     </div> 
                     
                     <div class="col-6 align-self-center text-end">  <!-- order_details_link in case of md , lg screen--> 
-                        @if((order?.rejected_providers_ids==null) && (order?.rejected_order_items==null) &&  (tab_name=='new') && (order?.status_id==1)) {
+                        @if((order?.rejected_providers_ids==null) && (order?.rejected_order_items==null) && (tab_name=='pending') && (order?.status_id==1)) { <!--(tab_name=='pending') && -->
                             <button class="btn btn-soft-danger btn-sm" (click)="manageOrder(order?.id,14)">{{'BUTTONS.CANCEL_ORDER'|translate}}  </button>   
                         } 
-                        @else if(tab_name=='finished' && order?.status_id==8) {
-                            <button class="btn btn-danger btn-sm" (click)="rateOrderProducts()"> {{((order?.rating==null) ? ('BUTTONS.RATE_ITEMS'):('BUTTONS.RATED'))|translate}} </button> 
+                        @else if(tab_name=='completed' && order?.status_id==8) {
+                            <button class="btn btn-soft-danger btn-sm" (click)="rateOrderProducts()"> 
+                                <img src="assets/icons/rate_order.svg">
+                                {{((order?.rating==null) ? ('BUTTONS.RATE_ITEMS'):('BUTTONS.RATED'))|translate}} </button> 
                         }
                     </div>
                 </div> 
                 <div class="col-12 align-self-center"> 
                     @for(item of order?.order_items ; track order) { 
-                        @if((tab_name!='cancelled' && item?.cancellation_reason==null) || (tab_name=='cancelled')){
+                        <!-- @if((tab_name!='pending' && item?.cancellation_reason==null) || (tab_name=='completed')){ -->
                             @if(item?.product!=null) { <!--product--> 
                                 <div class="row py-3 order">
                                     
                                     <div class="col-xl-2 col-md-3 col-12  text-center align-self-center"> 
-                                        <div class="order_items" [style.background-image]="'url('+item?.product?.imagePath+')'"></div>
+                                        <div class="order_items position-relative" [style.background-image]="'url('+item?.product?.imagePath+')'"> 
+                                        @if(item?.product?.type == 'ready_made_gifts') { 
+                                            <div class="overlay"> <img src="assets/shared/gift.svg" alt="gift" loading="lazy"> {{'BUTTONS.READY_MADE'|translate}} </div>
+                                        }
+                                        </div>
                                     </div>
                         
                                     <div class="col-xl-10 col-md-9 col-12 align-self-center"> 
@@ -244,17 +244,17 @@
         
                                             <div class="col-md-12 align-self-center selected_items"> 
                                                 <div class="store_name">
-                                                    <h2 class="fw-bold mb-2"> {{item?.product?.name|titlecase}}  <small class="text-secondary"> ({{ (item?.product?.type == 'ready_made_gifts') ? 'Ready made' : 'Unready made' }}) </small> </h2>
+                                                    <h2 class="fw-bold mb-0"> {{item?.product?.name|titlecase}} </h2>
                                                 </div>
                                                 @if(item?.selected_products_list_items_names.length) {
-                                                    <p class="text-secondary"> 
+                                                    <p class="text-secondary mt-1 mb-0">  
                                                         @for(name of item?.selected_products_list_items_names ; track name) {
-                                                           <span class="list_name mx-1">{{name|titlecase}}</span>
+                                                           <span class="list_name mx-1">{{name|titlecase}}</span> 
                                                         }
                                                     </p>
                                                 }  
                                             </div>
-                                            <div class="col-12 align-self-center price"> 
+                                            <div class="col-12 align-self-center price my-1"> 
                                                 @if(item?.total_price_before_discount == item?.total_price_after_discount){
                                                     <h4 class="text-danger mb-0 fw-bold"> {{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} {{'APP.SAR'|translate}}</h4>
                                                 }
@@ -268,8 +268,8 @@
         
                                             <div class="col-md-12 col-12 align-self-center sold_by">  
                                                 <h3 class="mb-0"> 
-                                                    <span class="text-secondary"> {{'PRODUCT_DETAILS.SOLD_BY'|translate}}: </span> 
-                                                    <p class="mb-0 d-inline-block fw-bold"> {{item?.provider?.name|titlecase}} </p> 
+                                                    <span class="text-secondary"> {{'PRODUCT_DETAILS.SOLD_BY'|translate}} : </span> 
+                                                    <p class="mb-0 d-inline-block fw-normal text-secondary"> {{item?.provider?.name|titlecase}} </p> 
                                                 </h3>
                                             </div>
                                         </div>
@@ -286,17 +286,17 @@
                         
                                     <div class="col-xl-10 col-md-9 col-12 align-self-center"> 
                                         <div class="row">
-                                            <div class="col-md-8 col-12 align-self-center"> 
+                                            <div class="col-md-12 col-12 align-self-center"> 
                                                 <div class="store_name">
-                                                    <h2 class="fw-bold mb-2"> {{item?.service?.name|titlecase}}  </h2>
+                                                    <h2 class="fw-bold mb-0"> {{item?.service?.name|titlecase}}  </h2>
                                                 </div>
                                             </div>
         
-                                            <div class="col-md-4 align-self-center"> 
+                                            <!-- <div class="col-md-4 align-self-center"> 
                                                 <div class="refrence_num">
                                                     <span class="text-secondary"> #{{item?.id}} </span>
                                                 </div>
-                                            </div>
+                                            </div> -->
         
                                             <div class="col-md-12 align-self-center selected_items"> 
                                             @if(item?.selected_services_list_items_names.length) {
@@ -312,7 +312,7 @@
                                             <h4 class="text-danger mb-0 fw-bold"> {{(item?.lists_total_price!=null ? ((item?.lists_total_price+item?.price)*(item?.quantity)) : ((item?.price)*(item?.quantity))).toFixed(2)}} {{'APP.SAR'|translate}} </h4>
                                             </div> -->
         
-                                            <div class="col-md-5 col-12 align-self-center price"> 
+                                            <div class="col-md-12 col-12 align-self-center price"> 
                                                 @if(item?.total_price_before_discount == item?.total_price_after_discount){
                                                     <h4 class="text-danger mb-0 fw-bold"> {{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} {{'APP.SAR'|translate}}</h4>
                                                 }
@@ -324,10 +324,10 @@
                                                 }
                                             </div>
         
-                                            <div class="col-md-7 col-12 align-self-center sold_by"> 
+                                            <div class="col-md-12 col-12 align-self-center sold_by"> 
                                                 <h3 class="mb-0"> 
-                                                <span class="text-secondary"> {{'PRODUCT_DETAILS.SOLD_BY'|translate}}: </span>
-                                                <p class="mb-0 d-inline-block fw-bold"> {{item?.provider?.name|titlecase}} </p> 
+                                                <span class="text-secondary"> {{'PRODUCT_DETAILS.SOLD_BY'|translate}} : </span>
+                                                <p class="mb-0 d-inline-block fw-normal text-secondary"> {{item?.provider?.name|titlecase}} </p> 
                                                 </h3>
                                             </div>
                                         </div>
@@ -335,7 +335,7 @@
                                     
                                 </div> 
                             }
-                        }
+                        <!-- } -->
                     }
                 </div>
             </div>
@@ -349,7 +349,7 @@
                     <h2 class="fw-bold mb-0 p-2">{{'ORDERS.RECIPIENT_INFO'|translate}} </h2>
                     <ul class="row list-unstyled recipient p-2">
                         <li class="col-12"> 
-                           <span class="text-secondary mx-1">{{order?.receiver_name}} </span> 
+                           <span class="text-secondary mx-1">{{order?.receiver_name || 'No Data'}} </span> 
                         </li>
                         <li class="col-12"> 
                            <span class="text-secondary mx-1"> {{order?.receiver_phone_number}} </span> 
@@ -387,12 +387,12 @@
                         }
                         @if(order?.discount!=0) {  
                         <li class="col-12">  
-                            <h4 class="d-inline text-danger">{{'CART.DISCOUNT'|translate}} </h4> 
-                            <span class="text-danger float-end">{{order?.discount}} {{'APP.SAR'|translate}} </span> 
+                            <h4 class="d-inline text-success">{{'CART.DISCOUNT'|translate}} </h4> 
+                            <span class="text-success float-end">- {{order?.discount || 0}} {{'APP.SAR'|translate}} </span> 
                         </li>
-                    }
-                        <li class="col-12"> 
-                            <h4 class="d-inline">{{'CART.TOTAL_PRICE'|translate}} </h4> 
+                        }
+                        <li class="col-12" style="border-top: 1px solid #D9D9D9;"> 
+                            <h4 class="d-inline">{{'CART.TOTAL_PRICE'|translate}} <sup class="text-secondary">(Incl. VAT) </sup></h4> 
                             <span class="text-secondary float-end">{{order?.total_with_shipping_fee}} {{'APP.SAR'|translate}} </span> 
                         </li>
                     </ul>

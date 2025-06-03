@@ -2,10 +2,8 @@
     <div class="row">  
         <div class="tabs col-12">
         <mat-tab-group (selectedTabChange)="resetShowItem($event)" [(selectedIndex)]="matTabGroup">  
-          <mat-tab label="{{'ORDERS.NEW'|translate}}"></mat-tab>
-          <mat-tab label="{{'ORDERS.CURRENT'|translate}}"></mat-tab>
-          <mat-tab label="{{'ORDERS.FINISHED'|translate}}"></mat-tab>  
-          <mat-tab label="{{'ORDERS.CANCELLED'|translate}}"></mat-tab>
+          <mat-tab label="{{'ORDERS.PENDING'|translate}}"></mat-tab>
+          <mat-tab label="{{'ORDERS.COMPLETED'|translate}}"></mat-tab>
         </mat-tab-group>
            <order-list ></order-list>
         </div>
