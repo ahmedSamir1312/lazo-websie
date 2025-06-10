@@ -210,7 +210,7 @@
      "TITLE":"Orders",
      "ORDER":"Order",
      "DETAILS":"Order details",
-  
+     "PROGRESS":"In Progress",
      "NEW":"New",
      "CURRENT":"Current",
      "FINISHED":"Delivered",

@@ -1,6 +1,23 @@
-body:lang(ar){
+@font-face { 
+  font-family: arabicFont;
+  src: url('../assets/fonts/tajawal/Tajawal-Medium.ttf'); 
+   font-weight: normal;
+   font-style: normal;
+}
 
- direction: rtl;
+.mat-h1, .mat-headline-5, .mat-typography .mat-h1, .mat-typography .mat-headline-5, .mat-typography h1 ,
+.mat-h2, .mat-typography .mat-h2, .mat-typography h2 ,
+.mat-h3, .mat-typography .mat-h3, .mat-typography h3 ,
+.mat-h4, .mat-typography .mat-h4, .mat-typography h4 ,
+.mat-h5, .mat-typography .mat-h5, .mat-typography h5 ,
+.mat-h6, .mat-typography .mat-h6, .mat-typography h6  
+{
+  font-family : arabicFont !important;
+}
+
+body:lang(ar){
+   direction: rtl;
+   font-family :arabicFont !important; 
  
  /////////////bootstrap//////////////
   .navbar-nav {
@@ -355,8 +372,9 @@ body:lang(ar){
     .cart {
       .cart_badge {
         span {
+          bottom: 7px !important;
           left:-2px !important; 
-          right: -1px !important; 
+          right: -2px !important; 
         }
       }
     }  

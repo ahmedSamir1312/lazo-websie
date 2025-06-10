@@ -9,17 +9,17 @@
 @import "aos/dist/aos.css";
  
 @font-face { 
-  // font-family: myFirstFont;
-  // // src: url('assets/fonts/Open_Sans/OpenSans-Light.ttf'); 
+ font-family: englishFont;
+ src: url('assets/fonts/montserrat-alternates/MontserratAlternates-Medium.ttf'); 
   // // src: url('assets/fonts/Open_Sans/static/OpenSans-Medium.ttf');
 
   // src:url('assets/fonts/adelle-sans-extended/AdelleSansEXT-Semibold.ttf')  ;
   // // src:url('assets/fonts/adelle-sans-extended/AdelleSansEXT-Regular.ttf') ;
 
-  font-family: 'myFirstFont';
-  src: url('assets/fonts/adelle-sans-extended/AdelleSansEXT-Semibold.woff2') format('woff2'),
-       url('assets/fonts/adelle-sans-extended/AdelleSansEXT-Semibold.woff') format('woff'),
-       url('assets/fonts/adelle-sans-extended/AdelleSansEXT-Semibold.ttf') format('truetype');
+  // font-family: 'myFirstFont';
+  // src: url('assets/fonts/adelle-sans-extended/AdelleSansEXT-Semibold.woff2') format('woff2'),
+  //      url('assets/fonts/adelle-sans-extended/AdelleSansEXT-Semibold.woff') format('woff'),
+  //      url('assets/fonts/adelle-sans-extended/AdelleSansEXT-Semibold.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
 }
@@ -29,7 +29,7 @@ html, body {
   // height: 100vh;  
   background-color:$grey;
   scroll-behavior: smooth;
-  font-family :myFirstFont !important; 
+  font-family :englishFont !important; 
 }
 
 .mat-h1, .mat-headline-5, .mat-typography .mat-h1, .mat-typography .mat-headline-5, .mat-typography h1 ,
@@ -39,7 +39,7 @@ html, body {
 .mat-h5, .mat-typography .mat-h5, .mat-typography h5 ,
 .mat-h6, .mat-typography .mat-h6, .mat-typography h6  
 {
-  font-family : myFirstFont !important;
+  font-family : englishFont !important;
 }
 
 body { 
