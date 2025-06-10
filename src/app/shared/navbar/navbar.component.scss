@@ -29,8 +29,12 @@
       display: inline-block;
       
       img {
-         vertical-align: bottom;
+         vertical-align: middle;
       }
+
+      // span {
+      //    vertical-align: text-top;
+      // }
       .cart {
          bottom :0px;
          .cart_badge {
