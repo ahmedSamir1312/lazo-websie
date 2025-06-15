@@ -1,3 +1,4 @@
+// #region imports
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule  } from '@angular/router';
@@ -14,6 +15,7 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import {DetailsService} from '../../../services/details.service'
 // import { timer } from 'rxjs';
+// #endregion
 @Component({
   selector: 'cart',
   standalone: true,
