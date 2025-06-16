@@ -479,9 +479,9 @@ export class FilterPageComponent  implements OnInit {
     sessionStorage.setItem('SubSelectedForm', JSON.stringify(this.send_object))
       // this.send_object['shipment_type'] ="all";
       this.filter_service.setSideFilterRefresh(this.send_object)
-      form.categories_ids=this.send_object?.categories_ids.map((item:any) => item.id);
-      form.occasions_ids=this.send_object?.occasions_ids.map((item:any) => item.id);
-      form.ratings=this.send_object?.ratings.map((item:any) => item.value);
+      form.categories_ids=this.send_object?.categories_ids?.map((item:any) => item.id);
+      form.occasions_ids=this.send_object?.occasions_ids?.map((item:any) => item.id);
+      form.ratings=this.send_object?.ratings?.map((item:any) => item.value);
       form.shipment_type=this.send_object?.shipment_type;//[0]; 
       sessionStorage.setItem('web',JSON.stringify(form))
     if(Object.keys(form).length!=0) {
