@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, ElementRef, OnInit, SimpleChanges, ViewChild, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, OnInit,  ViewChild, ViewEncapsulation } from '@angular/core';
 import {  RouterModule } from '@angular/router';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
  
@@ -16,6 +16,7 @@ import Aos from 'aos';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MobileCategortyOccasionComponent } from '../mobile-categorty-occasion/mobile-categorty-occasion.component';
 import { BreakpointObserver } from '@angular/cdk/layout';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 // import OpenAI from "openai";
   
@@ -63,6 +64,7 @@ export class HomePageComponent implements OnInit{
   }
 
   parentSlideDisabled = false;
+
   ProductOptions: OwlOptions = {
     rtl:false,
     loop: false,
@@ -144,7 +146,7 @@ export class HomePageComponent implements OnInit{
   public list_show:boolean=false ;
   disablePrev = true; // Initially disable the "Previous" button
   disableNext = false;
-  constructor(private public_service:PublicService , private cdRef: ChangeDetectorRef , public element:ElementRef ,private translate:TranslateService ,private observer: BreakpointObserver) {  
+  constructor(private public_service:PublicService , private cdRef: ChangeDetectorRef ,private spinner:NgxSpinnerService, public element:ElementRef ,private translate:TranslateService ,private observer: BreakpointObserver) {  
     const selected_countries= JSON.parse(localStorage.getItem('selected_countries')||'{}')
     if(Object.keys(selected_countries).length==0) {  
       this.city_id=selected_countries?.city_id  
@@ -161,6 +163,22 @@ export class HomePageComponent implements OnInit{
       this.customOptions.rtl = (this.lang=='en') ? false : true  ;
       this.SellerOptions.rtl= (this.lang=='en') ? false : true  ;
       this.ProductOptions.rtl= (this.lang=='en') ? false : true  ;
+      // this.spinner.show();
+      // this.public_service.Home().subscribe((res:any)=>{
+      //   this.list_show=false;
+      //   this.spinner.hide();
+      //   console.log("topHomeData" ,lang,res)
+      //   if(res){
+      //   this.public_service.homeBanners.next(res?.data?.banners)
+      //   this.public_service.homeCategories.next(res?.data?.categories);
+      //   this.public_service.homeOccasions.next(res?.data?.occasions)
+      //     this.product_arr=res?.data['top_rated_products']
+      //     this.service_arr=res?.data['top_rated_services']
+      //     this.seller_arr=res?.data['top_rated_providers']
+      //   }
+      // },(err:any)=>{
+      //   this.spinner.hide();
+      // })
       }
    
     })
@@ -180,7 +198,7 @@ export class HomePageComponent implements OnInit{
       }
     });
 
-//     const openai = new OpenAI();
+// const openai = new OpenAI();
 
 //  const image =   openai.images.generate({ prompt: "A cute baby sea otter" });
 
@@ -189,22 +207,22 @@ export class HomePageComponent implements OnInit{
      if(data) {
       this.public_service.Home().subscribe((res:any)=>{
       this.list_show=false;
-      // console.log("topHomeData" ,res)
+      //console.log("topHomeData" ,res)
       this.product_arr=res?.data['top_rated_products']
       this.service_arr=res?.data['top_rated_services']
       this.seller_arr=res?.data['top_rated_providers']
     })
-     }
+    }
     })
   }
   
   ngOnInit(): void {
    Aos.init();  
-   this.topHomeData() ;
+  //  this.topHomeData() ;
    this.homeBanners();
-  //  this.topSeller();
-  //  this.topProducts();
-  //  this.topServices();
+   this.topSeller();
+    this.topProducts();
+  this.topServices();
   }
 
   ngAfterViewInit() {
@@ -237,39 +255,38 @@ export class HomePageComponent implements OnInit{
     })
   }
 
-  topHomeData() {
-   this.list_show=true;
+  // topHomeData() {
+  //  this.list_show=true;
    
-    this.public_service.Home().subscribe((res:any)=>{
-      this.list_show=false;
-      // console.log("topHomeData" ,res)
-      this.product_arr=res?.data['top_rated_products']
-      this.service_arr=res?.data['top_rated_services']
-      this.seller_arr=res?.data['top_rated_providers']
+  //   this.public_service.Home().subscribe((res:any)=>{
+  //     this.list_show=false;
+  //     // console.log("topHomeData" ,res)
+  //     this.product_arr=res?.data['top_rated_products']
+  //     this.service_arr=res?.data['top_rated_services']
+  //     this.seller_arr=res?.data['top_rated_providers']
+  //   })
+  // }
+  
+  topProducts(){
+    this.public_service.homeTopRatedProducts.pipe(map((response:any)=>response)).subscribe((products:any)=>{
+      this.product_arr=products;
+    //  console.log("homeTopRatedProducts",this.product_arr)
     })
   }
-  
-  // topProducts(){
-  //   this.public_service.homeTopRatedProducts.pipe(map((response:any)=>response)).subscribe((products:any)=>{
-  //     this.product_arr=products;
-  //   //  console.log("homeTopRatedProducts",this.product_arr)
-  //   })
-  // }
 
-  // topServices(){
-  //   this.public_service.homeTopRatedServices.pipe(map((response:any)=>response)).subscribe((services:any)=>{
-  //     this.service_arr=services;
-  //    // console.log("homeTopRatedServices",this.service_arr)
-  //   })
-  // }
+  topServices(){
+    this.public_service.homeTopRatedServices.pipe(map((response:any)=>response)).subscribe((services:any)=>{
+      this.service_arr=services;
+     // console.log("homeTopRatedServices",this.service_arr)
+    })
+  }
 
-  // topSeller(){
-  //   this.public_service.homeTopRatedProviders.pipe(map((response:any)=>response)).subscribe((sellers:any)=>{
-  //     this.seller_arr=sellers;
-  //    // console.log("homeTopRatedProviders",this.seller_arr)
-  //   })
-  // }
-
+  topSeller(){
+    this.public_service.homeTopRatedProviders.pipe(map((response:any)=>response)).subscribe((sellers:any)=>{
+      this.seller_arr=sellers;
+     // console.log("homeTopRatedProviders",this.seller_arr)
+    })
+  }
  
   checkCarousel(event: any) {
     // const currentIndex = event.startPosition;

@@ -85,7 +85,7 @@ export class NavbarComponent implements OnInit {
     this.service.getLanguage().subscribe((lang:any)=>{
      
      if(lang) {
-        this.lang=lang
+        this.lang=lang;
      }
      else {
         if(localStorage.getItem('lang')=='ar') {
@@ -98,18 +98,15 @@ export class NavbarComponent implements OnInit {
     
     if(this.lang=='ar'){
       document.body.setAttribute('lang','ar')
-      console.log("lang",this.lang=='ar')
     }
     else {
      document.body.setAttribute('lang','en')
     }
-
+    localStorage.setItem('lang',this.lang)
     this.translate.setDefaultLang(this.lang);
     this.translate.use(this.lang);
     })
 
-    
-    
     // this.router.events.subscribe((event:any) => {  
     //   if((event instanceof NavigationEnd)) { //to hide cart icon in checkout page
     //     console.log("event")  
@@ -143,6 +140,9 @@ export class NavbarComponent implements OnInit {
     }
     this.service.setLanguage(this.lang)
     sessionStorage.setItem('lang',this.lang)
+    // this.service.Home().subscribe((res:any)=>{
+    //   this.service.setPublicHomeRefresh(res)
+    // })    
   }
  
   isEmptyObject(obj:any) {
@@ -184,9 +184,9 @@ export class NavbarComponent implements OnInit {
       this.router.navigate(['/'])
     } 
     else {
-       this.service.Home().subscribe((res:any)=>{
+      this.service.Home().subscribe((res:any)=>{
         this.service.setPublicHomeRefresh(res)
-     })
+      })
     }
   }
  

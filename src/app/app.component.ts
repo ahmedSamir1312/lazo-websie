@@ -1,14 +1,12 @@
-import { Component,HostListener,OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { PublicService } from './services/public.service';
-import { Location, LocationStrategy } from '@angular/common';
+import {  LocationStrategy } from '@angular/common';
  
 import { NgxSpinnerModule, NgxSpinnerService } from 'ngx-spinner';
 
 import { CommonModule } from '@angular/common';
-import { timer } from 'rxjs';
- 
  
 
 @Component({
@@ -32,13 +30,13 @@ export class AppComponent implements OnInit {
   //  this.backToHome();
     
      this.service.getLanguage().subscribe((lang:any)=>{
-     
+      console.log("SSSSSSSSS",lang)
       if(lang) {
         this.lang=lang;
-        this.HomeData();
+       this.HomeData();
       }
       else {
-        if(sessionStorage.getItem('lang')=='ar') {
+        if(localStorage.getItem('lang')=='ar') {
           this.lang='ar';
         }
         else {
@@ -49,41 +47,34 @@ export class AppComponent implements OnInit {
       
       if(this.lang=='ar'){
         document.body.setAttribute('lang','ar')
+        this.translate.setDefaultLang('ar');
+        this.translate.use('ar');
       }
       else {
         document.body.setAttribute('lang','en')
+        this.translate.setDefaultLang('en');
+        this.translate.use('en');
       }
- 
-      this.translate.setDefaultLang(this.lang);
-      this.translate.use(this.lang);
- 
-      if(lang) {
-        this.lang=lang;
-      }
-      else if(localStorage.getItem('lang')) {
-        this.lang=JSON.stringify(localStorage.getItem('lang'));
-      }
-      else {
-        this.lang='en';
-        localStorage.setItem('lang',this.lang)
-      }
-
-      document.body.setAttribute('lang',this.lang)
-  
-       
+     
+    
     })
  
-   // this.HomeData();
+   
   }
 
   ngOnInit(): void { this.HomeData(); }
   
   HomeData() { 
-    this.spinner.show()
+    this.spinner.show();
     this.service.Home().subscribe((res:any)=>{
-    this.data=res['data']
-    this.spinner.hide()
+    this.data=res['data'];
+    this.spinner.hide();
       //console.log("Home",this.data)
+      this.service.homeTopRatedProviders.next(res?.data?.top_rated_providers)
+      this.service.homeTopRatedProducts.next(res?.data?.top_rated_products)
+      this.service.homeTopRatedServices.next(res?.data?.top_rated_services)
+     
+
       this.service.homeBanners.next(res?.data?.banners)
       this.service.homeCategories.next(res?.data?.categories);
       this.service.homeOccasions.next(res?.data?.occasions)

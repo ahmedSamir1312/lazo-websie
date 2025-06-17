@@ -19,11 +19,11 @@ export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
       }else if (JSON.stringify(localStorage.getItem('lang')).length!=0) {
        lang=JSON.stringify(localStorage.getItem('lang'))
       }
-      // else {
-      //   lang="en"
-      // }
+      else {
+        lang="en"
+      }
   })
- 
+ console.log("DDDDD",lang)
   //console.log("JwtInterceptor" ,isLoggedInToken ,isLoggedInSession)
   // || (isLoggedInSession && isApiUrl)
     req = req.clone({
@@ -32,7 +32,7 @@ export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
         'Pragma': 'no-cache',
         Accept: "application/json",
         "Access-Control-Allow-Origin": "*",
-        lang:'en',
+        lang:lang,
       },
      headers: isLoggedInSession ? req.headers.set('session_id', `${isLoggedInSession}`) : req.headers.set('Authorization', `Bearer ${isLoggedInToken}`)
      

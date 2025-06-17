@@ -81,6 +81,14 @@ export class MobileCategortyOccasionComponent implements OnInit {
        this.mob_toggle=false
       }
     });
+
+
+    this.public_service.getLanguage().subscribe((lang:any)=>{ 
+      if(lang) {
+        this.categoryList();
+        this.occasionsList();
+      }
+    })
   }
   ngOnInit(): void {
 
