@@ -123,7 +123,7 @@
   position: absolute;
   z-index: 9;  
   right: -30px;
-  top:20px;
+  top:18px;
   min-height: 40px;
   text-align: center;
   color: #424141;
@@ -172,5 +172,13 @@
     filter: brightness(0) saturate(100%) invert(13%) sepia(82%) saturate(4694%) hue-rotate(11deg) brightness(77%) contrast(119%);
   }
 
+  }
+}
+
+.service_tooltip {
+  a {
+    left : 208px;
+    right: inherit;
+    top: 23px;
   }
 }

@@ -3,14 +3,14 @@
 <form [formGroup]="form" class="mb-3 position-relative" style="border:1px solid#D9D9D9; border-radius: 5px;" >  
     <accordion>  
         @if(mob_toggle_filter) {  
-        <p class=" reset">  
+        <p class="reset">  
             <a class="text-danger w-100 mt-2" (click)="resetForm()" href="javascript:void(0);" role="button"> {{'BUTTONS.RESET'|translate}} </a>
         </p> 
     }
         <accordion-group [heading]="'BUTTONS.FILTER'|translate" [isOpen]="true" class="filter_title" [attr.name]="'Filter'" >  
           
             @if ((searchSelection=='products') || (type_field=='occasion')) {  
-            <accordion-group [heading]="'Product Type'" class="accordion-child" [isOpen]="true" accordionRotateImage>
+            <accordion-group [heading]="'BUTTONS.PRODUCT_TYPE'|translate" class="accordion-child" [isOpen]="true" accordionRotateImage>
                 <span accordion-heading>
                     <img src="assets/icons/down-arrow.svg" alt="arrow" loading="lazy"> 
                 </span>

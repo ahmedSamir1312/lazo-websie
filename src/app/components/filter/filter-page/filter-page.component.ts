@@ -32,11 +32,9 @@ import { PublicService } from '../../../services/public.service';
 
 export class FilterPageComponent  implements OnInit {
   // @Output() filterEvent = new EventEmitter<boolean>();
- 
   statusLabel:any;
   statusIndex:any =0;
   matTabGroup!: any;
-
   @ViewChild('paginator') paginator!:MatPaginator;
   @Input() pageIndex:number =1;
   public total:any=0;
@@ -66,20 +64,17 @@ export class FilterPageComponent  implements OnInit {
   constructor(private observer: BreakpointObserver  , private public_service: PublicService ,private filter_service:FilterService ,private spinner:NgxSpinnerService ,private top_service:TopService , private router:Router ,private route:ActivatedRoute , private toastr: ToastrService ,private viewPortScroller:ViewportScroller){ //, private toastr: ToastrService
     this.observer.observe([ Breakpoints.XSmall, Breakpoints.Small , Breakpoints.Medium  , Breakpoints.Medium , Breakpoints.Large ,Breakpoints.XLarge ] ).subscribe((screenSizes: any) => { // ['(max-width:800px)']
       if (screenSizes.matches) {
-       
+        this.viewPortScroller.scrollToPosition([0, 0]);
         if (screenSizes.breakpoints[Breakpoints.Small] || screenSizes.breakpoints[Breakpoints.XSmall]) { // mobile and tablet
-          this.mob_toggle_filter=true
+          this.mob_toggle_filter=true;
         }
-        else if (screenSizes.breakpoints[Breakpoints.Medium] ||  screenSizes.breakpoints[Breakpoints.Large]  || screenSizes.breakpoints[Breakpoints.XLarge]  ) { 
-          this.viewPortScroller.scrollToPosition([0, 0]);
-          // this.eventEmitterService.emitEvent(false);
+        else if (screenSizes.breakpoints[Breakpoints.Medium] || screenSizes.breakpoints[Breakpoints.Large] || screenSizes.breakpoints[Breakpoints.XLarge]  ) { 
+          //this.eventEmitterService.emitEvent(false);
          this.filter_service.setRefreshSideFilter(false)
          this.mob_toggle_filter=false
         }
       }  
-      
     });
-    // this.viewPortScroller.scrollToPosition([0, 0]);
     // sessionStorage.setItem('tab','0')
     this.filter_service.getRefreshTitle().subscribe((data:any)=>{
       this.address_result=data?.title ;
@@ -88,7 +83,7 @@ export class FilterPageComponent  implements OnInit {
         this.address =new_title[0]+' '+(new_title[1] ? new_title[1] : '')
         this.sub_address='';
       }
-      else if ( this.address_result=='search_results' || this.address_result=='filter_result') {
+      else if (this.address_result=='search_results' || this.address_result=='filter_result') {
         let new_title=this.address_result.split('_')
         this.address =new_title[0]+' '+(new_title[1] ? new_title[1] : '')
         if(data?.value) {
@@ -96,9 +91,8 @@ export class FilterPageComponent  implements OnInit {
         }else {
           this.sub_address='';
         }
-      
       }
-       else {
+      else {
         this.address=this.address_result;
         this.sub_address=data?.value ;
       }
@@ -449,11 +443,13 @@ export class FilterPageComponent  implements OnInit {
     this.selected_values = Object.values(event).flat();
    
     if( this.selected_values.length!=0&& this.selected_values[0]!='all'&& this.selected_values[0]!=null) {
-      this.hide_clear_btn = true 
+      this.hide_clear_btn = true ;
+    
     }
-    // else if(this.selected_values.length==0) {
-    //   this.resetForm()
-    // }
+    // console.log("selected_values",this.selected_values)
+    if(this.selected_values.length==0) {
+      this.resetForm()
+    }
   }
   
   removeItems(item:any) {
@@ -500,7 +496,6 @@ export class FilterPageComponent  implements OnInit {
   }
 
   resetForm() {
-    
     this.hide_clear_btn = false 
     this.selected_values =[]
     sessionStorage.removeItem('SubSelectedForm')
@@ -514,7 +509,6 @@ export class FilterPageComponent  implements OnInit {
         // else {
           this.router.navigate(['/filter'], {queryParams: { type : storedForm?.type}}) 
         // }
-       
         sessionStorage.removeItem('web');
       }
       else { 
@@ -524,7 +518,6 @@ export class FilterPageComponent  implements OnInit {
         // else {
           this.router.navigate(['/filter'], {queryParams: { type:'stores' } }) 
         // }
-        
         sessionStorage.removeItem('web');
       }
     }

@@ -30,10 +30,9 @@ export class AppComponent implements OnInit {
   //  this.backToHome();
     
      this.service.getLanguage().subscribe((lang:any)=>{
-      console.log("SSSSSSSSS",lang)
+    
       if(lang) {
         this.lang=lang;
-       this.HomeData();
       }
       else {
         if(localStorage.getItem('lang')=='ar') {
@@ -55,26 +54,24 @@ export class AppComponent implements OnInit {
         this.translate.setDefaultLang('en');
         this.translate.use('en');
       }
-     
-    
+     this.HomeData();
     })
- 
-   
   }
 
-  ngOnInit(): void { this.HomeData(); }
+  ngOnInit(): void { 
+  // this.HomeData();
+  }
   
   HomeData() { 
     this.spinner.show();
     this.service.Home().subscribe((res:any)=>{
     this.data=res['data'];
     this.spinner.hide();
-      //console.log("Home",this.data)
+      console.log("Home",this.data)
       this.service.homeTopRatedProviders.next(res?.data?.top_rated_providers)
       this.service.homeTopRatedProducts.next(res?.data?.top_rated_products)
       this.service.homeTopRatedServices.next(res?.data?.top_rated_services)
-     
-
+      
       this.service.homeBanners.next(res?.data?.banners)
       this.service.homeCategories.next(res?.data?.categories);
       this.service.homeOccasions.next(res?.data?.occasions)

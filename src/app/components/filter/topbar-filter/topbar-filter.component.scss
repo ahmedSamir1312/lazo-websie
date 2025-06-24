@@ -295,25 +295,11 @@ a{
 
 
 .search {
-  
-  // max-height: 70px;
-  // width: 45%;
-    // position: absolute;
-  // right: 10px;
-  // z-index: 1004;
-  // @media (max-width:768px) {   
-  //   width:50%;
-  // }
-  // @media (max-width:500px) {  
-  //   top: 60px;
-  //   left: 1%;
-  //   width: 100%;
-  // }
-
   .icon {
     position: relative;
     top: 23px;
     left: 7px;
+    right: inherit;
     z-index: 1006;
 
     @media (max-width: 350px) {top:65px;} 
@@ -327,13 +313,9 @@ a{
   }
 
   .filter {
-    // position: relative;
-    // z-index: 1006;
-    // right: 8px;
-    // float: inline-end;
-    // top: 16px;
-    position: absolute;
+     position: absolute;
      right: 0px;
+     left: inherit;
      top: 14px;
      width: 165px;
 

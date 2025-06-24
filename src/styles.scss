@@ -7,41 +7,27 @@
 @import '../node_modules/bootstrap/scss/bootstrap.scss';
  
 @import "aos/dist/aos.css";
+
+@font-face { 
+  font-family: arabicFont;
+  src: url('assets/fonts/tajawal/Tajawal-Medium.ttf'); 
+   font-weight: normal;
+   font-style: normal;
+}
  
 @font-face { 
- font-family: englishFont;
- src: url('assets/fonts/montserrat-alternates/MontserratAlternates-Medium.ttf'); 
-  // // src: url('assets/fonts/Open_Sans/static/OpenSans-Medium.ttf');
-
-  // src:url('assets/fonts/adelle-sans-extended/AdelleSansEXT-Semibold.ttf')  ;
-  // // src:url('assets/fonts/adelle-sans-extended/AdelleSansEXT-Regular.ttf') ;
-
-  // font-family: 'myFirstFont';
-  // src: url('assets/fonts/adelle-sans-extended/AdelleSansEXT-Semibold.woff2') format('woff2'),
-  //      url('assets/fonts/adelle-sans-extended/AdelleSansEXT-Semibold.woff') format('woff'),
-  //      url('assets/fonts/adelle-sans-extended/AdelleSansEXT-Semibold.ttf') format('truetype');
+  font-family: englishFont;
+  src: url('assets/fonts/montserrat-alternates/MontserratAlternates-Medium.ttf'); 
   font-weight: normal;
   font-style: normal;
 }
- 
  
 html, body {
   // height: 100vh;  
   background-color:$grey;
   scroll-behavior: smooth;
-  font-family :englishFont !important; 
 }
-
-.mat-h1, .mat-headline-5, .mat-typography .mat-h1, .mat-typography .mat-headline-5, .mat-typography h1 ,
-.mat-h2, .mat-typography .mat-h2, .mat-typography h2 ,
-.mat-h3, .mat-typography .mat-h3, .mat-typography h3 ,
-.mat-h4, .mat-typography .mat-h4, .mat-typography h4 ,
-.mat-h5, .mat-typography .mat-h5, .mat-typography h5 ,
-.mat-h6, .mat-typography .mat-h6, .mat-typography h6  
-{
-  font-family : englishFont !important;
-}
-
+ 
 body { 
    margin: 0;
 
@@ -1276,6 +1262,23 @@ input::-webkit-inner-spin-button {
   
 }
 
-// owl-carousel-o {
-//   direction: ltr !important;
-// }
+body:lang(en){
+  *:not(.fa-classic, .fa-regular, .fa-solid, .far, .fas) { 
+    font-family : englishFont  !important;  
+  }
+} 
+
+body:lang(ar){
+  *:not(.fa-classic, .fa-regular, .fa-solid, .far, .fas) { 
+    font-family : arabicFont !important;
+  }
+}  
+
+.fa-classic, .fa-regular, .fa-solid, .far, .fas {
+  font-family: "Font Awesome 6 Free" !important;
+}
+
+owl-carousel-o {
+  direction: ltr !important;
+}
+ 

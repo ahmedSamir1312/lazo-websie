@@ -71,6 +71,7 @@
       "SIGN_OUT":"Sign Out",
       "ACCOUNT":"Account",
       "SEE_ALL":"View All",
+      "PRODUCT_TYPE":"Product Type",
       "CATEGORIES":"Categories",
       "OCCAIONS":"Occasions",
       "PRODUCTS":"Products",
@@ -133,11 +134,11 @@
     },
      
     "VALIDATION": {
-        "REQUIRED_MESSAGE":"*This field is required",
-        "PHONE_PATTERN":"*This field must be 9 number and start with 5",
-        "IMAGE_SIZE":"Image size must be less than 600KB",
-        "PHONE_VALIDATION":"*This field is required with correct format",
-        "NO_DATA":"Sorry , No Data Found"
+      "REQUIRED_MESSAGE":"*This field is required",
+      "PHONE_PATTERN":"*This field must be 9 number and start with 5",
+      "IMAGE_SIZE":"Image size must be less than 600KB",
+      "PHONE_VALIDATION":"*This field is required with correct format",
+      "NO_DATA":"Sorry , No Data Found"
     },
  
     "PLACEHOLDERS": {
@@ -407,6 +408,7 @@
       "DOWNLOAD_APP": "Download App",
       "PAYMENT_METHODS": "Payment Methods"
     },
+
     "WISHLIST": {
       "EDIT_COLLECTIONS": "Edit Collections",
       "EMPTY_HINT": "Your wishlist is empty. Add something special!",
@@ -435,6 +437,7 @@
       "PLACEHOLDER_CITY": "Select city",
       "BUTTON_CONFIRM": "Confirm"
     },
+
     "RATING": {
       "EXTRA": "Extra",
       "HOW_DO_YOU_RATE_THIS_PRODUCT": "How do you rate this product?",

@@ -163,24 +163,11 @@ export class HomePageComponent implements OnInit{
       this.customOptions.rtl = (this.lang=='en') ? false : true  ;
       this.SellerOptions.rtl= (this.lang=='en') ? false : true  ;
       this.ProductOptions.rtl= (this.lang=='en') ? false : true  ;
-      // this.spinner.show();
-      // this.public_service.Home().subscribe((res:any)=>{
-      //   this.list_show=false;
-      //   this.spinner.hide();
-      //   console.log("topHomeData" ,lang,res)
-      //   if(res){
-      //   this.public_service.homeBanners.next(res?.data?.banners)
-      //   this.public_service.homeCategories.next(res?.data?.categories);
-      //   this.public_service.homeOccasions.next(res?.data?.occasions)
-      //     this.product_arr=res?.data['top_rated_products']
-      //     this.service_arr=res?.data['top_rated_services']
-      //     this.seller_arr=res?.data['top_rated_providers']
-      //   }
-      // },(err:any)=>{
-      //   this.spinner.hide();
-      // })
       }
-   
+      this.homeBanners();
+      this.topSeller();
+      this.topProducts();
+      this.topServices();
     })
 
     this.public_service.getPublicHomeRefresh().subscribe((res:any)=>{
@@ -219,10 +206,11 @@ export class HomePageComponent implements OnInit{
   ngOnInit(): void {
    Aos.init();  
   //  this.topHomeData() ;
-   this.homeBanners();
-   this.topSeller();
-    this.topProducts();
-  this.topServices();
+  //  this.homeBanners();
+  //  this.topSeller();
+  //  this.topProducts();
+  //  this.topServices();
+  //  console.log("HOOOOOMMMMMEEEEEEE222222" )
   }
 
   ngAfterViewInit() {

@@ -1,45 +1,39 @@
-import {  HttpInterceptorFn } from '@angular/common/http';
+import { HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
- 
 import { environment } from '../../environments/environment';
 import { PublicService } from '../services/public.service';
 
 export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
-  let isLoggedInToken:any  , isLoggedInSession:any 
-    let lang='en';
-    const isApiUrl = req.url.startsWith(environment.endpoint);
-    const service =inject(PublicService)
- 
-    isLoggedInToken = localStorage.getItem('token')
-    isLoggedInSession = localStorage.getItem('session_id')  
+  const isApiUrl = req.url.startsWith(environment.endpoint);
+  if (!isApiUrl) return next(req);
 
-    service.getLanguage().subscribe((res:any)=>{
-      if(res) {
-       lang=res
-      }else if (JSON.stringify(localStorage.getItem('lang')).length!=0) {
-       lang=JSON.stringify(localStorage.getItem('lang'))
-      }
-      else {
-        lang="en"
-      }
+  const service = inject(PublicService);
+
+  const isLoggedInToken = localStorage.getItem('token');
+  const isLoggedInSession = localStorage.getItem('session_id');
+  let lang :any= localStorage.getItem('lang') || 'en';
+  service.getLanguage().subscribe((res:any)=>{
+    if(res) {
+      lang=res
+    }
   })
- console.log("DDDDD",lang)
-  //console.log("JwtInterceptor" ,isLoggedInToken ,isLoggedInSession)
-  // || (isLoggedInSession && isApiUrl)
-    req = req.clone({
-      setHeaders: {
-        'Cache-Control': 'no-cache',
-        'Pragma': 'no-cache',
-        Accept: "application/json",
-        "Access-Control-Allow-Origin": "*",
-        lang:lang,
-      },
-     headers: isLoggedInSession ? req.headers.set('session_id', `${isLoggedInSession}`) : req.headers.set('Authorization', `Bearer ${isLoggedInToken}`)
-     
-    });
-  
+  //console.log('Interceptor LANG:', lang);
+
+  const headers: Record<string, string> = {
+    'Cache-Control': 'no-cache',
+    'Pragma': 'no-cache',
+    Accept: 'application/json',
+    'Access-Control-Allow-Origin': '*',
+    lang: lang,
+  };
+
+  if (isLoggedInSession) {
+    headers['session_id'] = isLoggedInSession;
+  } else if (isLoggedInToken) {
+    headers['Authorization'] = `Bearer ${isLoggedInToken}`;
+  }
+
+  req = req.clone({ setHeaders: headers });
+
   return next(req);
 };
- 
- 
-    

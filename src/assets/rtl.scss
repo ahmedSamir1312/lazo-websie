@@ -1,25 +1,6 @@
-@font-face { 
-  font-family: arabicFont;
-  src: url('../assets/fonts/tajawal/Tajawal-Medium.ttf'); 
-   font-weight: normal;
-   font-style: normal;
-}
-
-.mat-h1, .mat-headline-5, .mat-typography .mat-h1, .mat-typography .mat-headline-5, .mat-typography h1 ,
-.mat-h2, .mat-typography .mat-h2, .mat-typography h2 ,
-.mat-h3, .mat-typography .mat-h3, .mat-typography h3 ,
-.mat-h4, .mat-typography .mat-h4, .mat-typography h4 ,
-.mat-h5, .mat-typography .mat-h5, .mat-typography h5 ,
-.mat-h6, .mat-typography .mat-h6, .mat-typography h6  
-{
-  font-family : arabicFont !important;
-}
-
 body:lang(ar){
-   direction: rtl;
-   font-family :arabicFont !important; 
- 
- /////////////bootstrap//////////////
+  direction: rtl;
+  /////////////bootstrap//////////////
   .navbar-nav {
     padding-right: 0 !important;
   }
@@ -170,7 +151,23 @@ body:lang(ar){
  }
 
  //////////////Side Filter Pages/////////////////
- 
+ .reset {
+    text-align: left !important;
+    top: 14px !important;
+  }
+
+  .search {
+    .filter {
+      left: 0px !important;
+      right: inherit !important;
+    }
+
+    .icon {
+      right: 7px !important;
+      left: inherit !important;
+    }
+  }
+
   .checkbox:not(.stars) label > span  {
     margin-right: 0 !important;
     margin-left: 15px !important;
@@ -219,6 +216,18 @@ body:lang(ar){
     direction: ltr !important;
   }
 
+  .service_tooltip {
+    a {
+      right: 148px !important; 
+      left: inherit !important; 
+      top: 23px !important;  
+    }
+  }
+
+  .cutsome_tooltip a {
+    top: 15px !important;   
+  }
+
   //////////////////////cart///////////////////////
   .cart {
    right: auto !important;
@@ -258,6 +267,7 @@ body:lang(ar){
     right: 10px !important;
     left:auto !important;
   }
+  
   .order_details .mdc-floating-label.mdc-floating-label--float-above {
     right: -33px !important;
   }
@@ -266,6 +276,7 @@ body:lang(ar){
     right:  0px !important;
     left:auto !important;
   }
+
   .user_profile .mdc-floating-label.mdc-floating-label--float-above {
     right: -20px !important;
   }
@@ -274,25 +285,25 @@ body:lang(ar){
     right: 0px !important;
     left: auto  !important;
     width: 100%  !important;
- }
-
- .iti__selected-flag {
-  width: 50px;
- }
- 
-.iti--allow-dropdown input, .iti--allow-dropdown input[type=tel] {
-  text-indent: 0 !important;
-  padding: 12px;
-  &::placeholder {
-    text-align: right;
-    margin-right: 30px !important;
   }
-}
 
-.date_calender {
-  right: auto !important;
-  left: 10px !important;
-}
+  .iti__selected-flag {
+    width: 50px;
+  }
+ 
+  .iti--allow-dropdown input, .iti--allow-dropdown input[type=tel] {
+    text-indent: 0 !important;
+    padding: 12px;
+    &::placeholder {
+      text-align: right;
+      margin-right: 30px !important;
+    }
+  }
+
+  .date_calender {
+    right: auto !important;
+    left: 10px !important;
+  }
 
 //////////////product details//////////////////
   .go {
@@ -362,8 +373,7 @@ body:lang(ar){
      opacity: 1;
      }
   }
-
-
+ 
   .cart img.edit , .checkout_cart img.edit{
     transform: rotate(175deg) !important;
   }
@@ -388,12 +398,12 @@ body:lang(ar){
   }
 
   ////////////map////////////
-  .locate_user  {
+  .locate_user {
     left: 20px !important;
     right: auto !important;
   }
 
-  .location_icon  {
+  .location_icon {
     right: 20px !important;
     left: auto !important;
 }
