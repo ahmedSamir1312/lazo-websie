@@ -1,13 +1,10 @@
 import { CommonModule, ViewportScroller } from '@angular/common';
 import { Component, ElementRef, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
 import { FormsModule } from '@angular/forms';
- 
 import { ActivatedRoute, NavigationEnd, Router, RouterModule } from '@angular/router';
 import { RatingReviewComponent } from '../rating-review/rating-review.component';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
- 
 import { ItemListsComponent } from '../item-lists/item-lists.component';
- 
 import { filter} from 'rxjs';
 import { VerticalGalleryComponent } from '../../../../shared/vertical-gallery/vertical-gallery.component';
 import { ReadMoreDescriptionComponent } from '../../../../shared/read-more-description/read-more-description.component';
@@ -23,7 +20,6 @@ import { LazyBackgroundDirective } from '../../../../directives/lazy-background.
 import { ProductDetailsPlaceholderComponent } from '../../../../shared/product-details-placeholder/product-details-placeholder.component';
 import { NgxSpinnerService } from 'ngx-spinner';
  
-
 @Component({
   selector: 'app-product-details',
   standalone: true,
@@ -136,10 +132,10 @@ export class ProductDetailsComponent implements OnInit {
         this.service.productDetails(this.id).subscribe((res:any)=>{
           this.details= res?.data  ;
           this.spinner.hide()
-          // console.log("DSDSFSDFSDFSDFSDFSDFF11111111111",this.details)
+          // console.log("details",this.details)
           this.details.in_cart= this.quantityParam ?true:false;
           this.cart.setRefreshSelectedList({list:{} , in_cart:this.details?.in_cart , id:this.details?.id  }) // to confirm empty lists 
-        //console.log("details",res?.data)
+         //console.log("details",res?.data)
           if(this.details?.categories) {  
             this.category_ids =this.details?.categories.map((category:any)=>{
                 return category?.id
@@ -156,7 +152,7 @@ export class ProductDetailsComponent implements OnInit {
         this.service.serviceDetails(this.id).subscribe((res:any)=>{
           this.spinner.hide()
           this.details= res?.data  ;
-          // console.log("DSDSFSDFSDFSDFSDFSDFF11111111111",this.details)
+          // console.log("details",this.details)
           this.details.in_cart= this.quantityParam ?true:false;
           this.cart.setRefreshSelectedList({list:{} , in_cart:this.details?.in_cart , id:this.details?.id  }) // to confirm empty lists 
          // console.log("details",res?.data)
@@ -174,16 +170,16 @@ export class ProductDetailsComponent implements OnInit {
     }
    
     this.route.data.subscribe((res:any)=>{ 
-    //     this.details= res?.data?.a?.data;
-       this.feedBack=res?.data?.data;
-      //  console.log("feedBack",this.feedBack)
+    // this.details= res?.data?.a?.data;
+      this.feedBack=res?.data?.data;
+    // console.log("feedBack",this.feedBack)
     // console.log("routerouteroute",res?.data)
-    //     if(this.details?.categories) {  
-    //       this.category_ids =this.details?.categories.map((category:any)=>{
-    //           return category?.id
-    //       })   
-    //       this.relatedProducts({categories_ids:this.category_ids , form_web:1 , type:this.type=='product'?'products':'services'})
-    //     }
+    //  if(this.details?.categories) {  
+    //   this.category_ids =this.details?.categories.map((category:any)=>{
+    //     return category?.id
+    //   })   
+    //  this.relatedProducts({categories_ids:this.category_ids , form_web:1 , type:this.type=='product'?'products':'services'})
+    // }
     })
    
     this.public_service.getLanguage().subscribe((lang:any)=>{ 
@@ -201,7 +197,7 @@ export class ProductDetailsComponent implements OnInit {
   //     this.selected_data=[]
   //   }
     
-    // console.log("ddddddddd", this.selected_data)
+    // console.log("selected_data", this.selected_data)
 
     // if(this.quantityParam) {
     //  this.selected_data=res.list
@@ -258,7 +254,6 @@ export class ProductDetailsComponent implements OnInit {
 
   scrollToSection(): void {
     this.review.nativeElement.scrollIntoView({ behavior: 'smooth' });
-
   //   const element = document.getElementById('smooth');
   // if (element) {
   //   element.scrollIntoView({ behavior: 'smooth' });

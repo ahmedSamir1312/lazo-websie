@@ -448,7 +448,7 @@ export class FilterPageComponent  implements OnInit {
     }
     // console.log("selected_values",this.selected_values)
     if(this.selected_values.length==0) {
-      this.resetForm()
+      this.resetForm();
     }
   }
   
@@ -546,13 +546,13 @@ export class FilterPageComponent  implements OnInit {
   }
 
   ngOnDestroy() { 
-  
+    this.hide_clear_btn = false 
+    this.selected_values =[]
+    sessionStorage.removeItem('SubSelectedForm')
     // sessionStorage.removeItem('web')
     // sessionStorage.removeItem('SubSelectedForm')
     this.top_service.setPublicSearchRefresh(null) 
     //this.filter_service.setRefreshSideFilter(null)
     this.filter_service.setSideFilterRefresh(null) //here
   }
-
-   
 }   

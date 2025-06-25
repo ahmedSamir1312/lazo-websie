@@ -406,7 +406,12 @@ body:lang(ar){
   .location_icon {
     right: 20px !important;
     left: auto !important;
-}
+  }
+
+  ////////////Calender////////////
+  .mat-calendar-controls {
+    direction: ltr !important;
+  }
 }
 
  

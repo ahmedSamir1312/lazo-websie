@@ -122,7 +122,7 @@
         &:hover {
          background-color: #FDE9EB;
          a{
-            img{
+            img:not([alt='flag']){
               filter: brightness(0) saturate(100%) invert(9%) sepia(69%) saturate(7129%) hue-rotate(4deg) brightness(89%) contrast(108%);
               //  filter: brightness(0) saturate(100%) invert(19%) sepia(42%) saturate(7029%) hue-rotate(343deg) brightness(90%) contrast(96%) !important;
             } 

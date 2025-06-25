@@ -7,12 +7,13 @@ import { MatButtonModule } from "@angular/material/button";
 import { MatMenuModule } from "@angular/material/menu";
 import { Router, RouterModule } from "@angular/router";
 import { TranslateModule } from "@ngx-translate/core";
-import { BsModalService } from "ngx-bootstrap/modal";
+import { BsModalRef, BsModalService } from "ngx-bootstrap/modal";
 import { timer } from "rxjs";
 import { TopbarFilterComponent } from "../../components/filter/topbar-filter/topbar-filter.component";
 import { AuthService } from "../../services/auth.service";
 import { CartService } from "../../services/cart.service";
 import { PublicService } from "../../services/public.service";
+import { CountriesComponent } from "../countries/countries.component";
  
  
 
@@ -35,6 +36,8 @@ export class MobileNavbarComponent implements OnInit {
   showCart:boolean=true;
   showMenu:boolean=false
   lang:any='en';
+  modalRef!: BsModalRef;
+  public selected_city:any;
   constructor(private auth:AuthService ,private cart:CartService , public service:PublicService,private router:Router ,public modalService: BsModalService) { 
     this.auth.currentUser.subscribe((currentUserSubject:any) => {
       this.user = currentUserSubject ; 
@@ -45,6 +48,10 @@ export class MobileNavbarComponent implements OnInit {
     if(this.user && Object.keys(this.user).length!=0){
       this.collectionList();
     }
+
+    if(Object.keys(JSON.parse(localStorage.getItem('selected_countries') || '{}')).length==0){
+      this.addLocation()
+    }
   }
 
   @Output() categoryMenuEvent = new EventEmitter<boolean>();
@@ -54,7 +61,16 @@ export class MobileNavbarComponent implements OnInit {
     this.categoryMenuEvent.emit(status)
   }
 
-
+  addLocation() {
+   
+    this.modalRef =this.modalService.show(CountriesComponent, {class:'modal-lg' ,backdrop: 'static', keyboard: false}); // modal-dialog-centered
+     
+    this.modalRef.onHidden?.subscribe(() => {
+     timer(1000).subscribe(()=>{
+        this.router.navigate(['/'])
+     })
+    })
+   }
   changeLanguage(lang:any){
     if(lang=='ar') {
       this.lang='en';

@@ -239,8 +239,6 @@ export class NavbarComponent implements OnInit {
        this.router.navigate(['/'])
     })
    })
-    
-   
   }
   
   collection_id:any ;

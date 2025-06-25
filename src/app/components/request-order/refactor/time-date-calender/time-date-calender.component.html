@@ -1,132 +1,68 @@
 <section> 
     <form> 
-         
-            <div class=" justify-content-between pb-0 modal-header">
-            <h2 class="modal-title pull-left mb-0 d-inline fw-semibold"> Delivery Date & Time  </h2> <!--pull-left-->
-             <a role="button" class="close pull-right" aria-label="Close">
+        <div class="justify-content-between pb-0 modal-header">
+            <h2 class="modal-title pull-left mb-0 d-inline fw-semibold"> {{'ORDERS.CALENDER_TITLE'|translate}} </h2>  
+            <a role="button" class="close pull-right" aria-label="Close" (click)="modalService.hide()">
                 <span aria-hidden="true">&times;</span>
             </a>
+        </div>
+        
+        <div class="row modal-body"> 
+            <div class="col-12">
+                <p class="text-secondary"> {{'ORDERS.SELECT_DATE'|translate}}</p>
             </div>
-           
-            <div class=" row modal-body"> 
-                <div class="col-12">
-                   <p class="text-secondary"> Select a delivery date</p>
+            <div class="col-md-5 col-6 mb-3 align-self-center">
+                <div class="justify-content-center d-flex px-1 py-3" [ngClass]="{'selected_dates':pick_date , 'pick_dates':!pick_date}" (click)="available=false ; pick_date=true">
+                    <p class="m-auto"> {{available_date}}</p>
                 </div>
-                <div class="col-md-5 col-6 mb-3 align-self-center">
-                    <div class="justify-content-center d-flex px-1 py-3" [ngClass]="{'selected_dates':pick_date , 'pick_dates':!pick_date}" (click)="available=false ; pick_date=true">
-                        <p class="m-auto"> {{available_date}}</p>
-                    </div>
+            </div>
+            <div class="col-md-5 col-6 mb-3">
+                <div class="text-center px-1 py-3" [ngClass]="{'selected_dates':available , 'pick_dates':!available}" (click)="available=true ; pick_date=false">
+                    <img src="assets/icons/calendar.svg">
+                    <p class="mb-0 mt-2"> {{'ORDERS.PICK_DATE'|translate}}</p>
                 </div>
-                <div class="col-md-5 col-6 mb-3">
-                    <div class="text-center px-1 py-3" [ngClass]="{'selected_dates':available , 'pick_dates':!available}" (click)="available=true ; pick_date=false">
-                        <img src="assets/icons/calendar.svg">
-                        <p class="mb-0 mt-2"> Pick a date</p>
-                    </div>
-                </div>
-                <div class="col-12">
-                    
-                    <div class="calender">
-                            <!-- <mat-calendar
-                                [selected]="selectedDate"
-                                (selectedChange)="changeDeliveryDate($event)"
-                                [minDate]="minDate"
-                                [maxDate]="maxDate">
-                            </mat-calendar> -->
-                        <mat-calendar
-                            [selected]="selectedDate"
-                            (selectedChange)="changeDeliveryDate($event)"
-                            [minDate]="maxDate">
-                        </mat-calendar> 
-                    </div> 
-                </div>
-                <div class="col-12 mt-3">
-                     <p class="text-secondary">Select a delivery time </p> 
+            </div>
+            <div class="col-12">
+                
+                <div class="calender">
+                    <mat-calendar
+                        [selected]="selectedDate"
+                        (selectedChange)="changeDeliveryDate($event)"
+                        [minDate]="maxDate">
+                    </mat-calendar> 
+                </div> 
+            </div>
+            <div class="col-12 mt-3">
+                    <p class="text-secondary"> {{'ORDERS.DELIVERY_TIME'|translate}}</p> 
 
-                     <div class="row">
-                        <div class="col-md-6 col-12 my-1" [ngStyle]= "{'cursor':am_time?'not-allowed':'pointer'}" > 
-                            <button class="text-center btn w-100" [ngClass]="{'btn-outline-danger':shift_one , 'btn-outline-secondary':!shift_one}" (click)="shift_two=false ; shift_one=true" [disabled]="am_time">
-                               9:00 AM to 3:00 PM
-                            </button>
-                        </div>
-                         <div class="col-md-6 col-12 my-1" [ngStyle]= "{'cursor':pm_time?'not-allowed':'pointer'}" >
-                            <button class="text-center  btn w-100 " [ngClass]="{'btn-outline-danger':shift_two , 'btn-outline-secondary':!shift_two}" (click)="shift_two=true ; shift_one=false" [disabled]="pm_time">
-                                3:00 PM to 12:00 AM 
-                            </button>
-                        </div>
-                     </div>
-                </div>
+                    <div class="row">
+                    <div class="col-md-6 col-12 my-1" [ngStyle]= "{'cursor':am_time?'not-allowed':'pointer'}" > 
+                        <button class="text-center btn w-100" [ngClass]="{'btn-outline-danger':shift_one , 'btn-outline-secondary':!shift_one}" (click)="shift_two=false ; shift_one=true" [disabled]="am_time">
+                            {{'ORDERS.AM_SHIFT'|translate}}   
+                        </button>
+                    </div>
+                        <div class="col-md-6 col-12 my-1" [ngStyle]= "{'cursor':pm_time?'not-allowed':'pointer'}" >
+                        <button class="text-center  btn w-100 " [ngClass]="{'btn-outline-danger':shift_two , 'btn-outline-secondary':!shift_two}" (click)="shift_two=true ; shift_one=false" [disabled]="pm_time">
+                            {{'ORDERS.PM_SHIFT'|translate}}    
+                        </button>
+                    </div>
+                    </div>
             </div>
-            
-            <div class="modal-footer px-0">
-                <div class="row w-100">
+        </div>
+        
+        <div class="modal-footer px-0">
+            <div class="row w-100">
+                <div class="col-6">
+                    <button class="btn btn-outline-danger w-100" (click)="cancel()">
+                        {{'BUTTONS.CANCEL_BTN'|translate}}   
+                    </button>
+                </div>
                     <div class="col-6">
-                        <button class="btn btn-outline-danger w-100" (click)="cancel()">
-                            Cancel
-                        </button>
-                    </div>
-                     <div class="col-6">
-                        <button class="btn btn-danger w-100" (click)="confirm()">
-                            Confirm
-                        </button>
-                    </div>
+                    <button class="btn btn-danger w-100" (click)="confirm()">
+                        {{'BUTTONS.CONFIRM_BTN'|translate}}   
+                    </button>
                 </div>
             </div>
-                <!-- <mat-form-field>
-                    
-                    <input matInput [matDatepicker]="picker" (dateChange)="changeDeliveryDate($event)" [matDatepickerFilter]="dateRangeFilter">  
-                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-                    <mat-datepicker #picker [startAt]="minDate"></mat-datepicker>
-                </mat-form-field> -->
-
-                <!-- <mat-form-field style="display: none;">  
-                <input
-                    matInput
-                    [matDatepicker]="picker"
-                    (dateChange)="changeDeliveryDate($event)"
-                    [matDatepickerFilter]="dateRangeFilter"
-                />
-                </mat-form-field>
-
-                
-                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-
-                <mat-datepicker #picker [startAt]="minDate"></mat-datepicker> -->
- 
-                <!-- @if(submitted && f?.delivery_date?.errors?.required) { 
-                    <div class="errors custom_error" >
-                        <p class="text-danger mt-2"> {{'VALIDATION.REQUIRED_MESSAGE' |translate}}</p> 
-                    </div>
-                }   -->
-            
-            <!-- <div class="col-12 position-relative">  
-               
-                <div class="form-group text-end mb-0 mt-4" (click)="show_time_range=!show_time_range"    >
-                    <input type="text" class="form-control" id="delivery_time" placeholder="{{'PLACEHOLDERS.FROM'|translate}}" readonly [value]="form.value.delivery_time">
-                    <img class="promo_submit"src="assets/icons/time_circle.svg" alt="time" loading="lazy">   
-                </div>
-            
-                <div class="time_range mb-4" [ngClass]="{'hide':!show_time_range , 'show':show_time_range}"> 
-                    <div class="radio">
-                        <label for="item1">  
-                            <input type="radio" class="input-radio" id="item1" value="9:00 AM to 3:00 PM" name="delivery_time" formControlName="delivery_time" (change)="show_time_range=false">
-                            <span class="span_radio item_name"> {{'PLACEHOLDERS.TIME_FROM'|translate}}</span> 
-                        </label>
-                    </div> 
-                    <div class="radio">
-                        <label for="item2">  
-                            <input type="radio" class="input-radio" id="item2" value="3:00 PM to 12:00 AM" name="delivery_time" formControlName="delivery_time" (change)="show_time_range=false">
-                            <span class="span_radio item_name"> {{'PLACEHOLDERS.TIME_TO'|translate}}</span> 
-                        </label>
-                    </div>
-                </div>
-                
-                @if(submitted && f?.delivery_time?.errors?.required) { 
-                    <div class="errors custom_error">
-                    <p class="text-danger mt-2"> {{'VALIDATION.REQUIRED_MESSAGE' |translate}}</p>
-                    </div> 
-                }
-            
-            </div> -->
-         
-   </form> 
+        </div>
+    </form> 
 </section>

@@ -1,11 +1,10 @@
 <section class="mobile-nav" [ngStyle]="{'height': showMenu==true ? '100vh' : 'auto' ,'overflowY': showMenu==true ? 'scroll' : 'hidden' }">
     <div class="top-nav">
-        <div  class="d-flex w-100 text-dark" style="    width: calc(100% - 20px);justify-content: space-between;"> <!-- accountTogggle=true ;pofileToggle=true ; bellsToggle=true ; cartToggle=true"-->
+        <div  class="d-flex w-100 text-dark" style="width: calc(100% - 20px);justify-content: space-between;"> <!-- accountTogggle=true ;pofileToggle=true ; bellsToggle=true ; cartToggle=true"-->
           <img src="assets/shared/logo.svg" alt="logo"  loading="lazy" height="35px" (click)="goHome()"> 
-          <!-- <p class="d-block">fsdfds</p> -->
             <div class="align-self-center"> 
                 <a class="nav_mobile_icons" (click)="categoryMenuToggle(menuToggle)" href="javascript:void(0);" role="button">
-                <img class="icon" src="assets/icons/tabler_menu.svg" alt="top_filter" loading="lazy">  
+                   <img class="icon" src="assets/icons/tabler_menu.svg" alt="top_filter" loading="lazy">  
                 </a>
                 <a class="mx-2" (click)="openSearch()" href="javascript:void(0);" role="button">
                     <img class="ms-2 me-1 icon" src="assets/icons/public_search.svg" alt="search" loading="lazy" height="20px"  width="20px">  
@@ -29,7 +28,16 @@
                     </div>
                 </li>
             }
-         
+           <li (click)="addLocation()">
+            <a href="javascript:void(0);" role="button"> 
+                <img class="logo" src="assets/icons/location.svg" alt="logo" loading="lazy" > 
+                <span class="text-dark mx-1">{{'APP.LOCATION'|translate}} 
+                <img [src]="selected_city?.flag" class="rounded" width="30px" height="20px" alt="flag" onerror="this.src='assets/flags/su.svg'">  
+                {{selected_city?.name|titlecase }}
+                </span>
+                <img src="assets/menu/down_arrow.svg"  alt="down_arrow" loading="lazy">
+            </a> 
+           </li>
             <li (click)="cartMenuToggle(cartToggle)"> 
                 <a href="javascript:void(0);" role="button">  
                     <img class="ms-2 me-1 icon" src="assets/icons/cart.svg" alt="cart"  loading="lazy" height="18px" width="18px"> {{'CART.TITLE'|translate}}
@@ -37,12 +45,17 @@
             </li>
 
             @if(isEmptyObject(user)) {
-                
                 <li [routerLink]="['/profile']">  
                     <a href="javascript:void(0);" role="button"> 
                     <img class="ms-2 me-1" src="assets/menu/profile.svg" alt="profile" loading="lazy"> {{'PROFILE.TITLE'|translate}} 
                     </a> 
                 </li>
+
+                <li [routerLink]="['/address']">  
+                    <a href="javascript:void(0);" role="button"> 
+                        <img class="mx-2" src="assets/menu/address.svg"  alt="profile" loading="lazy"> <span> {{'ADDRESSES.TITLE'|translate}} </span> 
+                    </a> 
+                 </li>
     
                 <li [routerLink]="['/orders']" (click)="setOrderTab()"> 
                     <a href="javascript:void(0);" role="button"> 

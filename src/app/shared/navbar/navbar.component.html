@@ -87,7 +87,7 @@
                         <button mat-button [matMenuTriggerFor]="accountMenu" class="account" (click)="accountTogggle=!accountTogggle  ; bellsToggle=true ; cartToggle=true ; refreshCollection()">
                             <img src="assets/menu/user.svg"  alt="user" loading="lazy" />
                             {{'BUTTONS.ACCOUNT'|translate}} 
-                            <img src="assets/menu/down_arrow.svg"  alt="down_arrow" loading="lazy"> 
+                            <img src="assets/menu/down_arrow.svg" alt="down_arrow" loading="lazy"> 
                         </button>  
                         <mat-menu #accountMenu="matMenu" class="user_account">
                             <button class="btn btn-danger p-3" mat-menu-item>   
@@ -97,8 +97,7 @@
                                     </li>
                                     <li [routerLink]="['/address']"> <!--(click)="openAddress()"-->
                                         <a href="javascript:void(0);" role="button"> <img class="mx-2" src="assets/menu/address.svg"  alt="profile" loading="lazy"> <span> {{'ADDRESSES.TITLE'|translate}} </span> </a> 
-                                     </li>
-                                     
+                                    </li>
                                     <li [routerLink]="['/orders']" (click)="setOrderTab()"> 
                                        <a href="javascript:void(0);" role="button"> <img class="mx-2" src="assets/menu/order.svg"  alt="order" loading="lazy"> <span> {{'ORDERS.TITLE'|translate}} </span> </a>
                                     </li> 

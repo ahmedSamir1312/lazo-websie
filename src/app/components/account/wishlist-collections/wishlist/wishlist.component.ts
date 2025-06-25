@@ -15,6 +15,7 @@ import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { EmptyProductComponent } from '../../../../shared/empty-product/empty-product.component';
 import { CartService } from '../../../../services/cart.service';
+import { timer } from 'rxjs';
  
  
 @Component({
@@ -107,7 +108,7 @@ export class WishlistComponent implements OnInit {
     })
 
     this.route.queryParams.subscribe(params => {
-       
+      this.collectionList();
       if(params['collection_id']) {
         this.products=[];
         this.services=[];
@@ -127,9 +128,20 @@ export class WishlistComponent implements OnInit {
           this.products=[];
           this.services=[];
           // this.is_empty_collection=true
-        
+          timer(1500).subscribe(()=>{
+            
+            this.collections.forEach((collection:any) => {
+              if(collection.tag_id==0) {
+               this.collection_id = collection.id
+              //  this.router.navigate(['/wishlist'], {queryParams: {collection_id:this.collection_id}});  
+              this.wishlistShow(this.collection_id)
+              } 
+              // console.log("this.collection_id", this.collection_id)
+            }) 
+          })
+      
        }
-       this.collectionList();
+     
     })
   
      
@@ -305,6 +317,31 @@ export class WishlistComponent implements OnInit {
       })
     })
   }
+
+  // collectionList() {
+  //   this.service.collectionShow().subscribe(
+  //     (res: any) => {
+  //       this.collections = res['data'];
+  
+  //       this.collection_name = this.collections.find((element: any, index: any) => {
+  //         if (element?.id == this.collection_id && element?.tag_id == 0) {
+  //           this.selectedIndex = index;
+            
+  //           return true;
+  //         }
+  //         return false;
+  //       })?.name;
+  
+  //     },
+  //     (err: any) => {
+  //       this.snackBar.open(err.error.errors[0], 'Close', {
+  //         duration: 5000,
+  //         horizontalPosition: 'start',
+  //         verticalPosition: 'bottom',
+  //       });
+  //     }
+  //   );
+  // }
   
   getCollectionWishlist(collection_id:number){
     this.service.collectionWishlist(collection_id).subscribe((res:any)=>{

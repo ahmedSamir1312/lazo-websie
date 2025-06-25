@@ -91,12 +91,7 @@ export class TimeDateCalenderComponent implements OnInit {
   am_time:boolean=false;
   pm_time:boolean=false;
   public today:any;
-  constructor(private modalService:BsModalService) {
-
-    
-
-    
-  }
+  constructor(public modalService:BsModalService) { }
 
   ngOnInit(): void {}
 

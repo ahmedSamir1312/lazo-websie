@@ -58,8 +58,10 @@
          "RESEND":"Resend code",
         "SEND":"Send"
     },
- 
+    
     "BUTTONS": { 
+      "CANCEL_BTN":"Cancel",
+      "CONFIRM_BTN":"Confirm",
       "FILTERS":"Filters",
       "RESET_BTN":"Reset",
       "CONFIRM":"Confirm Location",
@@ -207,7 +209,6 @@
     },
     
     "ORDERS": {
-    
      "TITLE":"Orders",
      "ORDER":"Order",
      "DETAILS":"Order details",
@@ -259,7 +260,14 @@
      "RATE_PRODUCT":"Rate Products",
 
      "CANCEL_ORDER":"Cancel Order?",
-     "CONFIRM_CANCEL_ORDER":"Are you sure you want to cancel order?"
+     "CONFIRM_CANCEL_ORDER":"Are you sure you want to cancel order?",
+     
+     "CALENDER_TITLE":"Delivery Date & Time ",
+     "SELECT_DATE":"Select a delivery date",
+     "PICK_DATE":"Pick a date",
+     "DELIVERY_TIME":"Select a delivery time",
+     "AM_SHIFT":"9:00AM to 3:00PM",
+     "PM_SHIFT":"3:00 PM to 12:00 AM"
     },
      
     "CART":{
