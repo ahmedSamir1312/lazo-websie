@@ -39,14 +39,14 @@
                                     <p class="text-secondary">{{'CART.ASK_DESCRIPTION'|translate}} </p>
                                 </div>
                                 <div class="col-1 text-end align-self-center">
-                                    <mat-slide-toggle class="example-margin" [checked]="showMap" (change)="showMap=!showMap ;changeRecipientStatus($event)"></mat-slide-toggle>
+                                    <mat-slide-toggle class="example-margin" [checked]="showMap" (change)="changeRecipientStatus($event)"></mat-slide-toggle>
                                 </div>
                             </div>
                     </div>
                 </div>
             }
 
-            @if(addresses.length!=0) { 
+            @if(!showMap && addresses.length!=0) { 
                 <div class="col-12"> 
                     <div class="scroll-container ">
                     @for( address of addresses ; track address) { 
@@ -116,6 +116,7 @@
                 }
             </div>
  
+            @if(!showMap){ 
             <div class="col-12 mb-3">
                 <div class="go-map position-relative">
                     <img src="assets/shared/map.png" class="rounded" alt="map" loading="lazy" height="100%" width="100%"/> 
@@ -136,6 +137,7 @@
                     </div>
                 }
             </div>
+        }
  
             <div class="mat_inpt col-12 mb-3"> 
                 <mat-form-field>
@@ -148,7 +150,7 @@
                     }
                 </mat-form-field>
             </div>
-
+            @if(!showMap){ 
             <div class="col-12 mb-3 mt-2 checkbox">
                 <input id="save_address" type="checkbox" (change)="saveAddress($event)" #checkbox>  
                 <label for="save_address" class="checkbox col-12">
@@ -156,8 +158,8 @@
                     <span class="text-dark">  {{'ADDRESS.SAVE_CHECKOUT_ADDRESS'|translate}}</span>
                 </label>
             </div>
-
-            @if(form.value.order_type!='self_order'){ 
+            }   
+            <!-- @if(form.value.order_type!='self_order'){  -->
            
             <div class="col-12">
                 <h2 class="fw-bold">{{'CART.ADD_MESAGE'|translate}}</h2> 
@@ -189,7 +191,7 @@
                 }
             </div>
 
-            }
+            <!-- } -->
  
             @if(form.value.order_type !='self_order'){  
             <div class="col-12 ">

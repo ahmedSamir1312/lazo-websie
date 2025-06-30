@@ -7,7 +7,9 @@
                     <h3 class="mb-0 name fs-6 text-secondary"> {{ items?.name|titlecase}} </h3> 
                     <h2 class="mb-0 price text-danger">
                         @if(items?.price!=0) {
-                          {{items?.price || 0}} {{'APP.SAR'|translate}} 
+                          {{items?.price || 0}} 
+                          <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                          <!-- {{'APP.SAR'|translate}}  -->
                         } 
                         @else {
                            {{'APP.FREE'|translate}}

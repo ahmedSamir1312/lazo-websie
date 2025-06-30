@@ -190,8 +190,8 @@ export class HardCheckoutFormComponent implements OnInit {
       this.f['lat_lng'].setValidators([Validators.required]);
       this.f['lat_lng'].updateValueAndValidity();
 
-      this.f['card_message'].setValidators([]);
-      this.f['card_message'].updateValueAndValidity();
+      // this.f['card_message'].setValidators([]);
+      // this.f['card_message'].updateValueAndValidity();
 
       this.f['receiver_name'].setValidators([]);
       this.f['receiver_name'].updateValueAndValidity();
@@ -211,8 +211,8 @@ export class HardCheckoutFormComponent implements OnInit {
     // }
     }
     else {
-      this.f['card_message'].setValidators([Validators.required]);
-      this.f['card_message'].updateValueAndValidity();
+      // this.f['card_message'].setValidators([Validators.required]);
+      // this.f['card_message'].updateValueAndValidity();
 
       // this.f['receiver_name'].setValidators([Validators.required]);
       // this.f['receiver_name'].updateValueAndValidity();
@@ -226,7 +226,7 @@ export class HardCheckoutFormComponent implements OnInit {
   }
 
   changeRecipientStatus(event:any) {
-    
+    this.showMap=!this.showMap ;
     if(((this.form.value?.order_type == 'receiver_order') && (this.showMap == false))) {  
       this.f['receiver_address'].setValidators([Validators.required]);
       this.f['receiver_address'].updateValueAndValidity();

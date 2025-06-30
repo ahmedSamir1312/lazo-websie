@@ -111,7 +111,10 @@
 
                             <li class="col-xl-2 col-md-4 col-12"> 
                                 <h4 class="d-inline"> {{'ORDERS.PRICE'|translate}} </h4>   
-                                <span class="text-secondary mx-1"> {{order?.total_with_shipping_fee}} {{'APP.SHORT_SAR'|translate}}  </span> 
+                                <span class="text-secondary mx-1"> {{order?.total_with_shipping_fee}} 
+                                    <!-- {{'APP.SHORT_SAR'|translate}}   -->
+                                    <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                </span> 
                             </li>
 
                             <li class="col-xl-2 col-md-4 col-12"> 
@@ -261,12 +264,20 @@
                                             </div>
                                             <div class="col-12 align-self-center price my-1"> 
                                                 @if(item?.total_price_before_discount == item?.total_price_after_discount){
-                                                    <h4 class="text-danger mb-0 fw-bold"> {{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} {{'APP.SHORT_SAR'|translate}}</h4>
-                                                }
-                                                @else {
+                                                    <h4 class="text-danger mb-0 fw-bold"> {{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} 
+                                                        <!-- {{'APP.SHORT_SAR'|translate}} -->
+                                                         <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                    </h4>
+                                                } 
+                                                @else {  
                                                     <h4 class="text-danger mb-0 fw-bold">
-                                                        {{((item?.total_price_after_discount)*(item.quantity)).toFixed(2)}} {{'APP.SHORT_SAR'|translate}}
-                                                        <del class="text-secondary">{{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} {{'APP.SHORT_SAR'|translate}} </del>
+                                                        {{((item?.total_price_after_discount)*(item.quantity)).toFixed(2)}} 
+                                                        <!-- {{'APP.SHORT_SAR'|translate}} -->
+                                                        <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                        <del class="text-secondary">{{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} 
+                                                            <!-- {{'APP.SHORT_SAR'|translate}}  -->
+                                                            <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                        </del>
                                                     </h4>   
                                                 }
                                             </div>
@@ -319,17 +330,26 @@
         
                                             <div class="col-md-12 col-12 align-self-center price"> 
                                                 @if(item?.total_price_before_discount == item?.total_price_after_discount){
-                                                    <h4 class="text-danger mb-0 fw-bold"> {{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} {{'APP.SHORT_SAR'|translate}}</h4>
+                                                    <h4 class="text-danger mb-0 fw-bold"> {{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} 
+                                                        <!-- {{'APP.SHORT_SAR'|translate}} -->
+                                                        <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                    </h4>
                                                 }
                                                 @else {
                                                     <h4 class="text-danger mb-0 fw-bold">
-                                                        {{((item?.total_price_after_discount)*(item.quantity)).toFixed(2)}} {{'APP.SHORT_SAR'|translate}}
-                                                        <del class="text-secondary ">{{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} {{'APP.SHORT_SAR'|translate}} </del>
+                                                        {{((item?.total_price_after_discount)*(item.quantity)).toFixed(2)}} 
+                                                        <!-- {{'APP.SHORT_SAR'|translate}} -->
+                                                        <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                        <del class="text-secondary ">{{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} 
+                                                            <!-- {{'APP.SHORT_SAR'|translate}}  -->
+                                                            <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                        </del>
                                                     </h4>   
                                                 }
                                             </div>
         
                                             <!-- <div class="col-md-12 col-12 align-self-center sold_by"> 
+
                                                 <h3 class="mb-0"> 
                                                 <span class="text-secondary"> {{'PRODUCT_DETAILS.SOLD_BY'|translate}} : </span>
                                                 <p class="mb-0 d-inline-block fw-normal text-secondary"> {{item?.provider?.name|titlecase}} </p> 
@@ -382,24 +402,36 @@
                         <!-- @if(order_type!='instant' && (order?.total != order?.total_before_discount) ) {  -->
                         <li class="col-12"> 
                             <h4 class="d-inline"> {{'CART.ORDER_PRICE'|translate}} </h4> 
-                            <span class="text-secondary float-end">{{order?.total}} {{'APP.SHORT_SAR'|translate}} </span> 
+                            <span class="text-secondary float-end">{{order?.total}} 
+                                <!-- {{'APP.SHORT_SAR'|translate}}  -->
+                                <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                            </span> 
                         </li>
                         <!-- } -->
                         @if(order_type!='instant'){  
                         <li class="col-12"> 
                             <h4 class="d-inline">{{'CART.SHIPPING_FEE'|translate}} </h4> 
-                            <span class="text-secondary float-end">{{order?.shipping_fee}} {{'APP.SHORT_SAR'|translate}} </span> 
+                            <span class="text-secondary float-end">{{order?.shipping_fee}} 
+                                <!-- {{'APP.SHORT_SAR'|translate}} -->
+                                <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                             </span> 
                         </li>
                         }
                         @if(order?.discount!=0) {  
                         <li class="col-12">  
                             <h4 class="d-inline text-success">{{'CART.DISCOUNT'|translate}} </h4> 
-                            <span class="text-success float-end">- {{order?.discount || 0}} {{'APP.SHORT_SAR'|translate}} </span> 
+                            <span class="text-success float-end">- {{order?.discount || 0}} 
+                                <!-- {{'APP.SHORT_SAR'|translate}}  -->
+                                <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                            </span> 
                         </li>
                         }
                         <li class="col-12" style="border-top: 1px solid #D9D9D9;"> 
                             <h4 class="d-inline">{{'CART.TOTAL_PRICE'|translate}} <sup class="text-secondary">(Incl. VAT) </sup></h4> 
-                            <span class="text-secondary float-end">{{order?.total_with_shipping_fee}} {{'APP.SHORT_SAR'|translate}} </span>  
+                            <span class="text-secondary float-end">{{order?.total_with_shipping_fee}} 
+                                <!-- {{'APP.SHORT_SAR'|translate}} -->
+                                <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                            </span>  
                         </li>
                     </ul>
                 </div>

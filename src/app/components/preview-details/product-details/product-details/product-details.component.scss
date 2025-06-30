@@ -103,67 +103,134 @@
   }
   }
   
-  .cutsome_tooltip{ 
-    a {
-    position: absolute;
-    z-index: 9;  
-    right: -30px;
-    top:18px;
-    min-height: 40px;
-    text-align: center;
-    color: #424141;
-    line-height: 20px;
-    transform: translate3d(-50%, -50%, 30px);
-    &:before,
-    &:after {
-      content: "";
-      position: absolute;
-    }
+  // .cutsome_tooltip ,  .service_tooltip{ 
+  //   a {
+  //   position: absolute;
+  //   z-index: 9;  
+  //   right: -30px;
+  //   top:18px;
+  //   min-height: 40px;
+  //   text-align: center;
+  //   color: #424141;
+  //   line-height: 20px;
+  //   transform: translate3d(-50%, -50%, 30px);
+  //   &:before,
+  //   &:after {
+  //     content: "";
+  //     position: absolute;
+  //   }
   
-    &:hover {
-      overflow: visible;
-      &:after {
-        width: 20px;
-        height: 20px;
-        top: -23px;
-        left: 50%;
-        background:rgb(225 225 225);
-        opacity: 1;
-        box-shadow: 3px 3px 3px #919191;
-        transform: translateX(-50%) rotate(0deg) rotate(44deg) translateY(0px);
-        transition: width 0.8s ease-in-out, height 0.8s ease-in-out,
-      }
-      &:before {
-      content: attr(data-bubble);
-      background:  rgb(220 220 220 / 85%);  
-      width: 200px;
-      height: 85px;
-      top: -115px;
-      left: 50%;
-      opacity: 1;
-      display: flex;
-      box-shadow: 3px 3px 3px #847a7a;
-      flex-direction: column;
-      justify-content: center;
-      align-content: center;
-      border-radius: 10px;
-      transform: translateX(-50%) scale(1) translateY(21%);
-      }
-    } 
+  //   &:hover {
+  //     overflow: visible;
+  //     &:after {
+  //       width: 20px;
+  //       height: 20px;
+  //       top: -23px;
+  //       left: 50%;
+  //       background:rgb(225 225 225);
+  //       opacity: 1;
+  //       box-shadow: 3px 3px 3px #919191;
+  //       transform: translateX(-50%) rotate(0deg) rotate(44deg) translateY(0px);
+  //       transition: width 0.8s ease-in-out, height 0.8s ease-in-out,
+  //     }
+  //     &:before {
+  //     content: attr(data-bubble);
+  //     background:  rgb(220 220 220 / 85%);  
+  //     width: 200px;
+  //     height: 85px;
+  //     top: -115px;
+  //     left: 50%;
+  //     opacity: 1;
+  //     display: flex;
+  //     box-shadow: 3px 3px 3px #847a7a;
+  //     flex-direction: column;
+  //     justify-content: center;
+  //     align-content: center;
+  //     border-radius: 10px;
+  //     transform: translateX(-50%) scale(1) translateY(21%);
+  //     }
+  //   } 
 
-    img {
-      vertical-align: sub; 
-      // filter: brightness(0) saturate(100%) invert(57%) sepia(0%) saturate(1087%) hue-rotate(149deg) brightness(101%) contrast(77%);
-      filter: brightness(0) saturate(100%) invert(13%) sepia(82%) saturate(4694%) hue-rotate(11deg) brightness(77%) contrast(119%);
-    }
+  //   img {
+  //     vertical-align: sub; 
+  //     filter: brightness(0) saturate(100%) invert(13%) sepia(82%) saturate(4694%) hue-rotate(11deg) brightness(77%) contrast(119%);
+  //   }
 
+  //   }
+  // }
+
+  // .service_tooltip {
+  //   a {
+  //     left : 208px;
+  //     right: inherit;
+  //     top: 23px;
+  //   }
+  // }
+
+  .tooltip-wrapper {
+    // display: flex;
+    // flex-direction: column;
+    // gap: 5px;
+  
+    .tooltip-content {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px; // مسافة بين النص والصورة
+      position: relative;
+  
+      a.tooltip-icon {
+        position: relative;
+        display: inline-block;
+        z-index: 10;
+  
+        img {
+          vertical-align: middle;
+          width: 16px;
+          height: 16px;
+          filter: brightness(0) saturate(100%) invert(13%) sepia(82%) saturate(4694%) hue-rotate(11deg) brightness(77%) contrast(119%);
+        }
+  
+        &::before,
+        &::after {
+          content: "";
+          position: absolute;
+          opacity: 0;
+          pointer-events: none;
+          transition: all 0.3s ease;
+        }
+  
+        &:hover::after {
+          content: "";
+          width: 12px;
+          height: 12px;
+          background: rgb(225 225 225);
+          top: -10px;
+          left: 50%;
+          transform: translateX(-50%) rotate(45deg);
+          box-shadow: 2px 2px 5px #aaa;
+          opacity: 1;
+        }
+  
+        &:hover::before {
+          content: attr(data-bubble);
+          background: rgba(220, 220, 220, 0.9);
+          top: -60px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: max-content;
+          max-width: 250px;
+          padding: 8px 12px;
+          border-radius: 8px;
+          color: #333;
+          font-size: 13px;
+          line-height: 1.4;
+          display: block;
+          opacity: 1;
+          box-shadow: 2px 2px 6px #aaa;
+          text-align: center;
+          white-space: normal;
+        }
+      }
     }
   }
-
-  .service_tooltip {
-    a {
-      left : 208px;
-      right: inherit;
-      top: 23px;
-    }
-  }
+  

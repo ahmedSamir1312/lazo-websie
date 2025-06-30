@@ -1,7 +1,7 @@
 @if(categories.length!=0) {  
     <form [formGroup]="form"> 
         @for(category of Categories.controls ; track category){  
-            <div class="checkbox mb-2" style=" position: relative; width: 95%;"  [ngClass]="{'mobile_category':isMobile ,'category':!isMobile }"> <!-- [ngClass]="{'mobile_category':isMobile ,'category':!isMobile }"-->   
+            <div class="checkbox mb-2 d-flex" style=" position: relative; width: 95%;"  [ngClass]="{'mobile_category':isMobile ,'category':!isMobile }"> <!-- [ngClass]="{'mobile_category':isMobile ,'category':!isMobile }"-->   
                 <ng-container formArrayName="categories_ids"> 
                     <input [id]="'category'+$index" type="checkbox" [formControlName]="$index" (change)="getCheckedValues($event)">
                     <label [for]="'category'+$index" class="checkbox col-12">

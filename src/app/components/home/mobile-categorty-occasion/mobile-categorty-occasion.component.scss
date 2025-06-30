@@ -3,7 +3,8 @@
    border:1px solid #E9EAEF ;
    border-radius: 12px;
    cursor: pointer;
-   min-height: 135px;
+  //  min-height: 135px;
+   min-height: 112px; 
    position: relative;
    background-size: cover;
    background-repeat: no-repeat;
@@ -30,7 +31,7 @@
   }
 
   @media (max-width:425px) { 
-    min-height:100px;
+    min-height:85px;
   }
 }
  

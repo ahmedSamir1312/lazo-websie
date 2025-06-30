@@ -16,7 +16,7 @@
     <div class="col-xl-4 col-lg-5 col-md-6 col-12 pb-0 mt-3" [ngClass]="{'p-0': isMobile }">   
       @if(isMobile) {  
         @if(details?.images.length!=0 ) {
-          <owl-carousel-o [options]="customOptions" class="product_banner">
+          <owl-carousel-o [options]="customOptions" class="product_banner" [ngClass]="{'empty_carousel': details?.images.length}">
               @for( image of details?.images ; track image ) {
                   <ng-template carouselSlide>
                       <div class="banner">  
@@ -99,12 +99,21 @@
             <div class="col-12 mt-3 mx-auto">  
               <h1 class="price fw-semibold mb-0"> 
                 @if( ( !details?.price_after_discount ) || (details?.price == details?.price_after_discount) ) {
-                  <span class="text-danger ">{{details?.price}} {{'APP.SAR'|translate}}</span>
+                  <span class="text-danger">{{details?.price}} 
+                    <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="22px">
+                    <!-- {{'APP.SAR'|translate}} -->
+                  </span>
                 }
                 @else {
-                  <span class="text-danger "> {{details?.price_after_discount}} {{'APP.SAR'|translate}} </span>
+                  <span class="text-danger "> {{details?.price_after_discount}} 
+                    <!-- {{'APP.SAR'|translate}}  -->
+                    <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="22px">
+                  </span>
                   <span class="text-secondary"> 
-                    <del> {{details?.price}} {{'APP.SAR'|translate}} </del> 
+                    <del> {{details?.price}} 
+                      <!-- {{'APP.SAR'|translate}}  -->
+                      <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="22px">
+                    </del> 
                 </span> 
                 }
                 <sub class="fw-normal fs-6 mx-1"> <small class="w-100 text-secondary ">({{'PRODUCT_DETAILS.HINT'|translate}})</small> </sub> 
@@ -132,45 +141,38 @@
 
                 @if(type=='product') {   <!-- Product Details--> 
                   <ul class="list-unstyled mb-0">
-                    <li class=" "> 
-                      <span> {{'PLACEHOLDERS.TYPE'|translate}} </span> 
-                      <span class="position-relative text-danger multi text-decoration-underline cutsome_tooltip"> 
-                        {{(details?.type=='various_gifts' ? 'BUTTONS.VARIOUS_MADE' : 'BUTTONS.READY_MADE') |translate}} 
-                        <a class="fw-semibold" href="javascript:void(0);" role="button" attr.data-bubble = " {{ ( details?.type == 'various_gifts' ? 'PLACEHOLDERS.PACKAGE' : 'PLACEHOLDERS.NO_PACKAGE') | translate }}">      
-                          <img src="assets/shared/gift.svg" alt="cutsome_tooltip"  loading="lazy"/> 
+                    
+                    <li class="position-relative tooltip-wrapper">
+                      <span>{{ 'PLACEHOLDERS.TYPE' | translate }}</span>
+                      <span class="text-danger multi text-decoration-underline tooltip-content">
+                        {{ (details?.type == 'various_gifts' ? 'BUTTONS.VARIOUS_MADE' : 'BUTTONS.READY_MADE') | translate }}
+                        <a class="tooltip-icon" href="javascript:void(0);" role="button"
+                           attr.data-bubble="{{ (details?.type == 'various_gifts' ? 'PLACEHOLDERS.PACKAGE' : 'PLACEHOLDERS.NO_PACKAGE') | translate }}">
+                          <img src="assets/shared/gift.svg" alt="tooltip" loading="lazy" />
                         </a>
                       </span>
-                      
                     </li>
+                    @if(details?.colors && details?.colors.length!=0) {
+                      <li> 
+                        <span> {{'PRODUCT_DETAILS.COLOR'|translate}} </span> 
+                          @for(color of details?.colors ; track color) {  
+                            <span class="text-secondary multi">  
+                              {{color?.name|titlecase}} 
+                            </span>
+                          } 
+                      </li>
+                    } 
 
-                
-                    <li> 
-                      <span> {{'PRODUCT_DETAILS.COLOR'|translate}} </span> 
-                      @if(details?.colors && details?.colors.length!=0) {
-                        @for(color of details?.colors ; track color) {  
-                          <span class="text-secondary multi">  
-                            {{color?.name|titlecase}} 
-                          </span>
-                        } 
-                      }
-                      @else {
-                        <span class="text-secondary">{{'PRODUCT_DETAILS.NO_AVAILABLE_COLOR'|translate}} </span>
-                      }
-                    </li>
-                  
-                    
-                    <li> 
+                    @if(details?.sizes && details?.sizes.length!=0) {   
+                      <li> 
                         <span>{{'PRODUCT_DETAILS.SIZE'|translate}} </span>
-                        @if(details?.sizes && details?.sizes.length!=0) {   
-                          @for(size of details?.sizes ; track size) {  
-                            <span class="text-secondary multi"> {{size?.name|titlecase}} </span>
-                          }
-                      }
-                      @else {
-                        <span class="text-secondary">{{'PRODUCT_DETAILS.NO_AVAILABLE_SIZE'|translate}} </span>
-                       }
-                    </li>
                     
+                        @for(size of details?.sizes ; track size) {  
+                          <span class="text-secondary multi"> {{size?.name|titlecase}} </span>
+                        }
+                      </li>
+                    }
+
                     <li> 
                       @if(details.expected_processing_time) {
                         <span> {{'PRODUCT_DETAILS.EXPECTED_TIME'|translate}}</span>
@@ -209,7 +211,7 @@
                       <span class="text-secondary"> {{ details?.card_price || 0}} {{'APP.SAR'|translate}}</span>
                     </li> -->
         
-                    <li class="position-relative"> 
+                    <!-- <li class="position-relative">  -->
                       <!-- <span>{{'PRODUCT_DETAILS.CARD_DATE'|translate}}</span> 
                       <span class="text-secondary"> {{details?.card_expiration}}</span> 
                       
@@ -221,18 +223,19 @@
                       </a> -->
                       
                      
-                    </li>
-
-
-                    <li class="position-relative service_tooltip"> 
-                      <span>{{'PRODUCT_DETAILS.CARD_DATE'|translate}} </span>
-                      <span class="text-secondary multi text-decoration-underline cutsome_tooltip">{{details?.card_expiration}} 
-                        <a class="fw-semibold" href="javascript:void(0);" role="button" attr.data-bubble="{{'PRODUCT_DETAILS.CARD_DATE_HINT'|translate}}" >      
-                          <img class="mb-1" src="assets/shared/note.svg" alt="cutsome_tooltip" loading="lazy"/> 
+                    <!-- </li> -->
+ 
+                    <li class="position-relative  tooltip-wrapper" > 
+                      <span>{{ 'PRODUCT_DETAILS.CARD_DATE' | translate }}</span>
+                      <span class="text-secondary multi text-decoration-underline  tooltip-content">
+                        {{ details?.card_expiration }} 
+                        <a class="fw-semibold tooltip-icon" href="javascript:void(0);" role="button"
+                           attr.data-bubble="{{ 'PRODUCT_DETAILS.CARD_DATE_HINT' | translate }}">
+                          <img class="mb-1" src="assets/shared/note.svg" alt="tooltip icon" loading="lazy"/> 
                         </a>
                       </span>
                     </li>
-
+                    
 
                     <li> 
                       <span>{{'PRODUCT_DETAILS.ONLINE_STORE'|translate}}</span>
@@ -246,8 +249,8 @@
             </div>
             <div class="col-12"> 
           
-            @if(isEmptyObject(details)) { 
-              <item-lists [data]="{data:details?.lists  , in_cart:details?.in_cart , item_id:details?.id , cart_item_id: details?.cart_item_id}"></item-lists>   
+            @if(isEmptyObject(details)) { <!-- item_id:details?.id -->
+              <item-lists [data]="{data:details?.lists  , in_cart:details?.in_cart , item:details , cart_item_id: details?.cart_item_id}"></item-lists>   
             }  
             </div>
           
@@ -277,7 +280,7 @@
           <div class="col-12 align-self-center"> <h2 class="fw-bold mb-0"> {{'PRODUCT_DETAILS.RELATED_PRODUCTS'|translate}} {{type|translate}} </h2> </div> 
           <!-- <div class="col-md-6 col-4 text-end align-self-center"> <a class="text-danger fw-bold" (click)="getAllRelatedProducts()"> See All </a> </div> [routerLink]= "['/filter']" [queryParams]=" { 'type' : type == 'service' ? 'services' : 'products' } " -->
       </div>
-      <div class="product_carousel mb-3" [ngClass]="{'empty_carousel':related_data.length <= 5}"> 
+      <div class=" mb-3" [ngClass]="{'empty_carousel':related_data.length <= 5}"> 
           <owl-carousel-o [options]="ProductOptions">
               @for(product of related_data ; track product ) {
                 <ng-template carouselSlide>

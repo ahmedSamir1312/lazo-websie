@@ -52,7 +52,7 @@
                                 </div> 
                             }
                             @loading (minimum 700ms){
-                                @for(item  of [].constructor(2) ;track item) { 
+                                @for(item  of [].constructor(1) ;track item) { 
                                     <div  class="gift_placeholder">
                                         <h2 class="fw-bold pt-3 px-1"> {{(($index==0) ?('CART.WRAP_GIFT') :('CART.CHOOSE_CARD'))|translate}} </h2>
                                         <owl-carousel-o [options]="giftOptions">

@@ -38,17 +38,24 @@
             <ng-container *ngSwitchCase="true">
                 <ng-container [ngSwitch]="addedToCart">
                   <ng-container *ngSwitchCase="1"> 
-                    <button class="btn btn-danger w-100"> {{'BUTTONS.ADDED'|translate}} </button>
+                    <button class="btn btn-danger w-100"> {{'BUTTONS.ADDED'|translate}} ({{public_service.count()}} 
+                      
+                      <!-- {{'APP.SHORT_SAR'|translate }} -->
+                      <img class="img-white-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                      ) </button>
                   </ng-container>
                   <ng-container *ngSwitchCase="2">  
-                      <button class="btn btn-danger w-100" (click)="prepareCartItem()" [disabled]="type=='product'&&product_amout==0"> {{( (type=='product'&&product_amout==0) ? ('BUTTONS.OUT_STOCK') : ('BUTTONS.SAVE_CHANGES') ) |translate}}    </button>
+                      <button class="btn btn-danger w-100" (click)="prepareCartItem()" [disabled]="type=='product'&&product_amout==0"> {{( (type=='product'&&product_amout==0) ? ('BUTTONS.OUT_STOCK') : ('BUTTONS.SAVE_CHANGES') ) |translate}} ({{public_service.count()}} <img class="img-white-filter" src="assets/icons/sar.svg" alt="sar" height="16px">)   </button>
                   </ng-container>
                   <ng-container *ngSwitchCase="3">
                       <button class="btn btn-danger w-100"> 
                       @if((cart_status | showForMs:100 | async)) {
                         <span class="spinner-border spinner-border-sm mx-1" role="status" aria-hidden="true"></span>
                       }
-                      {{'BUTTONS.SAVED'|translate}}
+                      {{'BUTTONS.SAVED'|translate}} ({{public_service.count()}} 
+                      <!-- {{'APP.SHORT_SAR'|translate}} -->
+                      <img class="img-white-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                      )
                     </button>
                   </ng-container>
                 </ng-container>
@@ -57,10 +64,13 @@
             <ng-container *ngSwitchCase="false">
               <ng-container [ngSwitch]="addedToCart">
                   <ng-container *ngSwitchCase="0"> 
-                    <button class="btn btn-danger w-100" (click)="prepareCartItem() " [disabled]="type=='product'&&product_amout==0"> {{( (type=='product'&&product_amout==0) ? ('BUTTONS.OUT_STOCK') : ('BUTTONS.ADD_TO_CART') ) |translate}} </button>
+                    <button class="btn btn-danger w-100" (click)="prepareCartItem() " [disabled]="type=='product'&&product_amout==0"> {{( (type=='product'&&product_amout==0) ? ('BUTTONS.OUT_STOCK') : ('BUTTONS.ADD_TO_CART') ) |translate}} ({{public_service.count()}} <img class="img-white-filter" src="assets/icons/sar.svg" alt="sar" height="16px">) </button>
                   </ng-container>
                   <ng-container *ngSwitchCase="1"> 
-                    <button class="btn btn-danger w-100"> {{'BUTTONS.ADDED'|translate}} </button>
+                    <button class="btn btn-danger w-100"> {{'BUTTONS.ADDED'|translate}} ({{public_service.count()}} 
+                      <!-- {{'APP.SHORT_SAR'|translate}} -->
+                      <img class="img-white-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                      ) </button>
                   </ng-container>
               </ng-container>
             </ng-container>

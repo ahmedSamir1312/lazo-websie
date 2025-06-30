@@ -109,13 +109,27 @@
           }
      
         @if(total>16) {
-          <mat-paginator [length]="total"
+          <!-- <mat-paginator [length]="total"
           [pageSize]="16"
           aria-label="Select page" (page)="onPaginateChange($event)" #paginator>
-         </mat-paginator>
-        }
-        
+         </mat-paginator> -->
+         <!-- [(ngModel)]="currentPage" -->
+         <!-- [maxSize]="5" -->
+        <div class="col-12">
+          <pagination
+          [totalItems]="total"  
+          [itemsPerPage]="16"
+          [boundaryLinks]="true"
+          [directionLinks]="true"
+          class="justify-content-end"
+          previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"
+          name="currentPage"
+          (pageChanged)="onPaginateChange($event)"
+          (pageBoundsCorrection)="onPaginateChange($event)">
+          </pagination>
         </div>
+        }
+       </div>
         <!-- </div> -->
       
         <div class="row" [hidden]="!(filter_result.length==0 && !showList)">  
@@ -126,7 +140,6 @@
               </div>
           </div>
         </div> 
-       
       </div>
   </div> 
 </section>

@@ -47,10 +47,18 @@
                                                
                                                 <h2 class="text-danger fs-6 mb-1"> 
                                                     @if(item?.cart_item_total_after_discount && (item?.cart_item_total_after_discount != item?.cart_item_total_before_discount ) ){
-                                                    {{item?.cart_item_total_after_discount}} {{'APP.SHORT_SAR'|translate}}  <span class="text-secondary"> <del class="fs-6">{{item?.cart_item_total_before_discount}} {{'APP.SHORT_SAR'|translate}} </del> </span> 
+                                                    {{item?.cart_item_total_after_discount}} 
+                                                    <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                    <!-- {{'APP.SHORT_SAR'|translate}}  -->
+                                                     <span class="text-secondary"> <del class="fs-6">{{item?.cart_item_total_before_discount}} 
+                                                        <!-- {{'APP.SHORT_SAR'|translate}} -->
+                                                        <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                     </del> </span> 
                                                     }
                                                     @else {
-                                                    {{item?.cart_item_total_before_discount}} {{'APP.SHORT_SAR'|translate}}  
+                                                    {{item?.cart_item_total_before_discount}}
+                                                     <!-- {{'APP.SHORT_SAR'|translate}}   -->
+                                                     <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                                     }
                                                 </h2>
                                             </div>
@@ -113,10 +121,20 @@
                                                 
                                                 <h2 class="text-danger fs-6 mb-1"> 
                                                     @if(item?.cart_item_total_after_discount && (item?.cart_item_total_after_discount != item?.cart_item_total_before_discount ) ){
-                                                    {{item?.cart_item_total_after_discount}} {{'APP.SHORT_SAR'|translate}} <span class="text-secondary"> <del class="fs-6">{{item?.cart_item_total_before_discount}} {{'APP.SHORT_SAR'|translate}} </del> </span> 
+                                                    {{item?.cart_item_total_after_discount}} 
+                                                    <!-- {{'APP.SHORT_SAR'|translate}}  -->
+                                                    <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                    <span class="text-secondary"> 
+                                                        <del class="fs-6">{{item?.cart_item_total_before_discount}} 
+                                                            <!-- {{'APP.SHORT_SAR'|translate}}  -->
+                                                            <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                        </del> 
+                                                    </span> 
                                                     }
                                                     @else {
-                                                    {{item?.cart_item_total_before_discount}} {{'APP.SHORT_SAR'|translate}} 
+                                                    {{item?.cart_item_total_before_discount}} 
+                                                    <!-- {{'APP.SHORT_SAR'|translate}}  -->
+                                                    <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                                     }
                                                 </h2>
                                             </div>
@@ -169,7 +187,11 @@
                                         <div class="col-12 align-self-center">
                                             <div class="row"> 
                                                 <div class="col-xl-12 col-12 align-self-center"> 
-                                                    <h2 class="text-danger fs-6 mb-0"> {{gift_item?.price==0 ? ('APP.FREE'|translate)  :gift_item?.price +' '+('APP.SHORT_SAR'|translate) }}   </h2>
+                                                    <h2 class="text-danger fs-6 mb-0"> {{gift_item?.price==0 ? ('APP.FREE'|translate)  :gift_item?.price }}  
+                                                     @if(gift_item.price!=0) {
+                                                        <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                     }
+                                                    </h2>
                                                 </div>
                                                 <!-- <div class="col-xl-6 col-4 align-self-center text-end">  
                                                     <a class=" " role="button" (click)="deleteItem('gift')"> 
@@ -239,10 +261,20 @@
                                 <div class="col-12">   
                                     <h3 class="text-danger"> 
                                         @if(data?.detail?.price_after_discount && (data?.detail?.price_after_discount != data?.detail?.price)){
-                                         {{data?.detail?.price_after_discount + item_price}} {{'APP.SAR'|translate}} <span class="text-secondary"> <del> {{data?.detail?.price + item_price}} {{'APP.SAR'|translate}} </del> </span> 
+                                         {{data?.detail?.price_after_discount + item_price}} 
+                                         <!-- {{'APP.SAR'|translate}}  -->
+                                         <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                         <span class="text-secondary"> 
+                                            <del> {{data?.detail?.price + item_price}} 
+                                                <!-- {{'APP.SAR'|translate}}  -->
+                                                <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                            </del> 
+                                        </span> 
                                         }
                                         @else {
-                                        {{data?.detail?.price +item_price}} {{'APP.SAR'|translate}} 
+                                        {{data?.detail?.price +item_price}}
+                                         <!-- {{'APP.SAR'|translate}}  -->
+                                         <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                         }
                                         
                                     </h3>
@@ -274,25 +306,37 @@
                             @if(packaging_fee!=0) {  
                             <li class="row">
                                 <h3 class="col-md-8 col-8"> {{'CART.PACKAGE_FEE'|translate}} </h3>
-                                <h3 class="col-md-4 col-4 text-end text-secondary"> {{packaging_fee}} {{'APP.SAR'|translate}} </h3>
+                                <h3 class="col-md-4 col-4 text-end text-secondary"> {{packaging_fee}} 
+                                    <!-- {{'APP.SAR'|translate}} -->
+                                    <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                </h3>
                             </li>
                             }
                            } 
                             @if(shipping_fee!=0){ <!-- no shipping fee for instant order-->
                             <li class="row">
                                 <h3 class="col-lg-5 col-md-8 col-8">{{'CART.SHIPPING_FEE'|translate}} </h3>
-                                <h3 class="col-lg-7 col-md-4 col-4 text-end text-secondary">{{shipping_fee}}  {{'APP.SAR'|translate}} </h3>
+                                <h3 class="col-lg-7 col-md-4 col-4 text-end text-secondary">{{shipping_fee}}  
+                                    <!-- {{'APP.SAR'|translate}} -->
+                                    <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                </h3>
                             </li>
                            }
                             @if(discount!=0){ <!-- show discount in case of its existense -->
                                 <li class="row">
                                     <h3 class="col-lg-4 col-md-5 col-6 text-danger"> {{'CART.DISCOUNT'|translate}} </h3>
-                                    <h3 class="col-lg-8 col-md-7 col-6 text-end text-danger">{{discount}}  {{'APP.SAR'|translate}}  </h3>
+                                    <h3 class="col-lg-8 col-md-7 col-6 text-end text-danger">{{discount}} 
+                                        <!-- {{'APP.SAR'|translate}}  -->
+                                        <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                    </h3>
                                 </li>
                             }
                             <li class="row">
                                 <h3 class="col-md-6 col-6 fw-bold mb-0">{{'CART.TOTAL_PRICE'|translate}} </h3>
-                                <h3 class="col-md-6 col-6 text-end fw-bold mb-0"> {{total_price }} {{'APP.SAR'|translate}} </h3>
+                                <h3 class="col-md-6 col-6 text-end fw-bold mb-0"> {{total_price }} 
+                                    <!-- {{'APP.SAR'|translate}}  -->
+                                    <img src="assets/icons/sar.svg" alt="sar" height="16px">
+                                </h3>
                             </li>
                         </ul>
                     </div>

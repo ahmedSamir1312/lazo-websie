@@ -1,4 +1,4 @@
-import { Component,  HostListener,  Input, OnInit,  ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component,  HostListener,OnInit, ViewEncapsulation } from '@angular/core';
 import { SideFilterComponent } from '../side-filter/side-filter.component';
 import { FilterService } from '../../../services/filter.service';
 import { CommonModule, ViewportScroller } from '@angular/common';
@@ -6,7 +6,7 @@ import { ProductComponent } from '../../../shared/product/product.component';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatTabsModule } from '@angular/material/tabs';
 import { TopService } from '../../../services/top.service';
-import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+// import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { ToastrModule, ToastrService } from 'ngx-toastr';
 import { timer } from 'rxjs';
 import { FormsModule } from '@angular/forms';
@@ -17,14 +17,14 @@ import { TranslateModule } from '@ngx-translate/core';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { PublicService } from '../../../services/public.service';
- 
+import { PaginationModule } from 'ngx-bootstrap/pagination';
 // import { NgxSpinnerService } from '@hardpool/ngx-spinner/src/app/ngx-spinner/ngx-spinner/ngx-spinner.service';
  
 
 @Component({
   selector: 'app-filter-page',
   standalone: true, 
-  imports: [CommonModule ,  RouterModule ,FormsModule ,TranslateModule,SideFilterComponent ,ProductComponent , MatPaginatorModule  ,EmptyProductComponent,MatTabsModule , ToastrModule],   //InfiniteScrollModule
+  imports: [CommonModule ,  RouterModule ,FormsModule ,TranslateModule,SideFilterComponent ,ProductComponent ,PaginationModule  ,EmptyProductComponent,MatTabsModule , ToastrModule],   //InfiniteScrollModule
   templateUrl: './filter-page.component.html',
   styleUrl: './filter-page.component.scss',
   encapsulation: ViewEncapsulation.None
@@ -35,8 +35,9 @@ export class FilterPageComponent  implements OnInit {
   statusLabel:any;
   statusIndex:any =0;
   matTabGroup!: any;
-  @ViewChild('paginator') paginator!:MatPaginator;
-  @Input() pageIndex:number =1;
+  // @ViewChild('paginator') paginator!:MatPaginator;
+  // @Input() pageIndex:number =1;
+  pageIndex:number =1;
   public total:any=0;
   public address:any='';
   public sub_address:any='';
@@ -168,11 +169,11 @@ export class FilterPageComponent  implements OnInit {
 
     this.route.queryParams.subscribe((params:any) => {  
       this.managePagination =true ;
-      timer(400).subscribe(()=>{
-        if(this.paginator) {
-          this.paginator.firstPage();
-        }
-      })
+      // timer(400).subscribe(()=>{
+      //   if(this.paginator) {
+      //     this.paginator.firstPage();
+      //   }
+      // })
      
       if(Object.keys(params).length==0) { //in case of no query params 
         // this.filter_service.setRefreshTitle({title:'products',value:null})
@@ -240,7 +241,7 @@ export class FilterPageComponent  implements OnInit {
                   if(storedForm.type!='products') {
                     this.scroll_form.shipment_type=null
                   } 
-                  // this.tabValue='products'; //here
+                  // this.tabValue='products';  
                   this.category_value = this.scroll_form.categories_ids || null ;
                   this.occaion_value = this.scroll_form.occasions_ids || null ; 
                
@@ -248,7 +249,7 @@ export class FilterPageComponent  implements OnInit {
                 }
                 else {
                   this.scroll_form=storedForm
-                  // this.tabValue='services'; //here
+                  // this.tabValue='services';  
                   this.filterSellers(storedForm) 
                 }
               }
@@ -405,18 +406,31 @@ export class FilterPageComponent  implements OnInit {
     
   }
   
-  onPaginateChange(event:any){
-     
-    this.pageIndex=event.pageIndex+1
-    this.scroll_form.page=this.pageIndex ;
+  // onPaginateChange(event:any){
+  //   this.pageIndex=event.pageIndex+1
+  //   this.scroll_form.page=this.pageIndex ;
    
-    if(this.scroll_form?.type &&  this.managePagination==false ) { //    if(this.filterType=='product' &&  this.managePagination==false ) {
-      this.filterProductService(this.scroll_form)
-    }
-    else if(!this.scroll_form?.type &&  this.managePagination==false ) {
-      this.filterSellers(this.scroll_form)
-    }
-  }  
+  //   if(this.scroll_form?.type &&  this.managePagination==false ) { //    if(this.filterType=='product' &&  this.managePagination==false ) {
+  //     this.filterProductService(this.scroll_form)
+  //   }
+  //   else if(!this.scroll_form?.type &&  this.managePagination==false ) {
+  //     this.filterSellers(this.scroll_form)
+  //   }
+  // }  
+
+  onPaginateChange(event:any){
+   this.viewPortScroller.scrollToPosition([0, 0]);
+   this.pageIndex=event.page 
+   this.scroll_form.page=this.pageIndex ;
+   console.log(this.pageIndex)
+   if(this.scroll_form?.type &&  this.managePagination==false ) { //if(this.filterType=='product' &&  this.managePagination==false ) {
+     this.filterProductService(this.scroll_form)
+   }
+   else if(!this.scroll_form?.type &&  this.managePagination==false ) {
+     this.filterSellers(this.scroll_form)
+   }
+ }  
+
 
   localSearchValue(value:any) {
     if(value) {
@@ -447,7 +461,7 @@ export class FilterPageComponent  implements OnInit {
     
     }
     // console.log("selected_values",this.selected_values)
-    if(this.selected_values.length==0) {
+    if(this.selected_values.length==0 && this.mob_toggle_filter==true) { //here
       this.resetForm();
     }
   }
@@ -553,6 +567,6 @@ export class FilterPageComponent  implements OnInit {
     // sessionStorage.removeItem('SubSelectedForm')
     this.top_service.setPublicSearchRefresh(null) 
     //this.filter_service.setRefreshSideFilter(null)
-    this.filter_service.setSideFilterRefresh(null) //here
+    this.filter_service.setSideFilterRefresh(null)  
   }
 }   

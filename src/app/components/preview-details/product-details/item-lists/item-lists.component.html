@@ -33,7 +33,11 @@
                                                 <input [id]="'rate'+parent_index+child_index" type="checkbox" [formControlName]="child_index" (change)="checkValue()"  [checked]="f['lists']['controls'][parent_index]['controls']['items']['controls'][child_index].value==true" > 
                                                 <label [for]="'rate'+parent_index+child_index" class="checkbox justify-content-end" style=" position: absolute;z-index:8;right: 0px;  top:0px; ">    
                                                     <span></span>
-                                                    <span class="text-secondary">&#43; ({{detail_lists[parent_index].items[child_index]?.price}} {{'APP.SAR'|translate}})</span>
+                                                    <span class="text-secondary">&#43; ({{detail_lists[parent_index].items[child_index]?.price}} 
+                                                        <!-- {{'APP.SAR'|translate}}  -->
+                                                        <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                        )
+                                                    </span>
                                                 </label>
                                             </div> 
                                         </div> 
@@ -57,7 +61,11 @@
                                         <div class="col-lg-4 col-md-6 col-6  item_price align-self-center"> 
                                             <div class="radio">
                                                 <label>   <!--  [checked]="f['lists']['controls'][parent_index]['controls']['radios']['controls'][radio_child_index].value==true"  [formControlName]="$any(radio_child_index)" --> <!-- here radio button behaviour-->
-                                                    <span class="text-secondary">&#43; ({{detail_lists[parent_index].items[radio_child_index]?.price}} {{'APP.SAR'|translate}})</span>
+                                                    <span class="text-secondary">&#43; ({{detail_lists[parent_index].items[radio_child_index]?.price}} 
+                                                        <!-- {{'APP.SAR'|translate}} -->
+                                                          <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                        )  
+                                                    </span>
                                                     <input type="radio" class="input-radio" 
                                                     [checked]="f['lists']['controls'][parent_index]['controls']['radios']['controls'][radio_child_index].value === true"
                                                     [name]="$any(radio_child_index)" 

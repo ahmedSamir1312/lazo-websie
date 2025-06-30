@@ -1282,3 +1282,36 @@ owl-carousel-o {
   direction: ltr !important;
 }
  
+.pagination {
+  .active > .page-link {
+    z-index: 3;
+    background-color: $danger !important;
+    border-color: $danger !important;
+  }
+  
+  .page-link:focus {
+    background-color:$soft-danger !important;
+    color: $danger !important;
+    box-shadow: none !important;
+  }
+// .pagination-prev.page-item.disabled{
+//   background-color: $soft-danger !important;
+//   border-color: $soft-danger !important;
+// }
+}
+
+.img-seconday-filter {
+  filter: brightness(0) saturate(100%) invert(62%) sepia(1%) saturate(0%) hue-rotate(168deg) brightness(95%) contrast(85%);
+}
+
+.img-danger-filter {
+  filter: brightness(0) saturate(100%) invert(12%) sepia(79%) saturate(5306%) hue-rotate(9deg) brightness(77%) contrast(113%);
+}
+
+.img-white-filter {
+  filter: brightness(0) saturate(100%) invert(100%) sepia(100%) saturate(1%) hue-rotate(111deg) brightness(108%) contrast(101%);
+
+  // &:hover , &:active {
+  //   filter: brightness(0) saturate(100%) invert(12%) sepia(79%) saturate(5306%) hue-rotate(9deg) brightness(77%) contrast(113%);
+  // }
+}

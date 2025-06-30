@@ -6,6 +6,7 @@ import { ActivatedRoute } from '@angular/router';
 import { timer } from 'rxjs';
 import { CartService } from '../../../../services/cart.service';
 import { TranslateModule } from '@ngx-translate/core';
+import { PublicService } from '../../../../services/public.service';
  
 @Component({
   selector: 'item-lists',
@@ -29,16 +30,17 @@ export class ItemListsComponent implements OnInit {
   public selected_list_items_ids:any
   public selected_list_ids:any
 
-  constructor(private formBuilder:FormBuilder ,private cart:CartService  ,private route:ActivatedRoute) {
+  constructor(private formBuilder:FormBuilder ,private public_service:PublicService,private cart:CartService  ,private route:ActivatedRoute) {
     this.form = this.formBuilder.group({ 
       lists: new FormArray([]) 
     })
   }
-  observable_lists:any=[]
+  observable_lists:any=[];
+  product_price:any;
   ngOnInit(): void {
      this.detail_lists=this.data?.data ;
     // this.item_in_cart=this.data?.in_cart ;
-    // console.log(" item ",this.data ,this.data.cart_item_id ,this.detail_lists)
+     console.log(" item ",this.data ,this.data.cart_item_id ,this.detail_lists)
     
     if( this.detail_lists && this.detail_lists.length != 0 ) {    
       for(let i=0 ; i<this.detail_lists.length ; i++) {
@@ -94,18 +96,19 @@ export class ItemListsComponent implements OnInit {
          }
        }
     })
-
-    
   }
   
 
   ngAfterViewInit(){
+    this.product_price =this.data.item.price_after_discount ? this.data.item.price_after_discount : this.data.item.price 
+    //console.log("product_price", this.product_price )
+    this.public_service.setCount(this.product_price)
     this.cart.getRefreshSelectedList().subscribe((res:any)=>{  
       this.item_in_cart=res?.in_cart;
       
       if(Object.keys(res?.list).length==0 ) {
         // this.data.in_cart=false ;
-        if(this.data.item_id==res.id){
+        if(this.data.item?.id==res.id){
           this.form.reset()
         }
         
@@ -219,69 +222,175 @@ export class ItemListsComponent implements OnInit {
 
   list_name:any = []
   soft_prices:any=[];
-  checkValue() {
-    this.selected_checks=[]
-    this.selected_radios = [];
-    this.list_name=[]
-    this.soft_prices=[];
-    if(this.form.value?.lists.length!=0) {
-      this.form.value?.lists.forEach((list:any ,i:any ) => { 
-        list.items.forEach((item:any , e:any)=>{
-          if(item==true) {
-            this.selected_checks.push({list:this.detail_lists[i]?.id,items:this.detail_lists[i]?.items[e]?.id})
+  // checkValue() {
+  //   this.selected_checks=[]
+  //   this.selected_radios = [];
+  //   this.list_name=[]
+  //   this.soft_prices=[];
+  //   if(this.form.value?.lists.length!=0) {
+  //     this.form.value?.lists.forEach((list:any ,i:any ) => { 
+  //       list.items.forEach((item:any , e:any)=>{
+  //         if(item==true) {
+  //           this.selected_checks.push({list:this.detail_lists[i]?.id,items:this.detail_lists[i]?.items[e]?.id})
           
-            this.list_name.push(this.detail_lists[i]?.items[e]?.name)
-            this.soft_prices.push(this.detail_lists[i]?.items[e]?.price)
-          }
-        })
+  //           this.list_name.push(this.detail_lists[i]?.items[e]?.name)
+  //           this.soft_prices.push(this.detail_lists[i]?.items[e]?.price)
+  //         }else {
+  //           console.log("check item")
+  //         }
+  //       })
 
-        list.radios.forEach((rad:any , e:any)=>{
-          if(rad==true) {
-            this.selected_radios.push({list:this.detail_lists[i]?.id,items:this.detail_lists[i]?.items[e]?.id})
+  //       list.radios.forEach((rad:any , e:any)=>{
+  //         if(rad==true) {
+  //           this.selected_radios.push({list:this.detail_lists[i]?.id,items:this.detail_lists[i]?.items[e]?.id})
            
-            this.list_name.push(this.detail_lists[i]?.items[e]?.name)
-            this.soft_prices.push(Number(this.detail_lists[i]?.items[e]?.price))
+  //           this.list_name.push(this.detail_lists[i]?.items[e]?.name)
+  //           this.soft_prices.push(Number(this.detail_lists[i]?.items[e]?.price))
+  //         }else {
+  //           console.log("radio item")
+  //         }
+  //       })
+  //     })
+  //     this.choices = [...this.selected_checks , ...this.selected_radios] // collect radio and check value in one array 
+  //     let form:any ;
+  //     if(this.choices.length!=0) {
+  //      this.selected_list_items_ids=this.convertArrayOfObjToStr(this.choices) // send to api 
+  //       let lists = this.storedLists.map((x:any) =>  x.list ); //get list ids
+  //       let simpleArray:any = lists.filter((element:any, i:any) => i === lists.indexOf(element)); // remove redundant from list ids
+  //       this.selected_list_ids = simpleArray.join(','); // send to api 
+  //       this.item_in_cart=false ;
+  //      // console.log("SSASADSAD",this.item_in_cart)
+  //       switch(this.type) {
+  //         case 'product': {
+  //           form = {
+  //              product_selected_list_ids :this.selected_list_ids ,
+  //              product_selected_list_items_ids :this.selected_list_items_ids ,
+  //            }
+  //           this.cart.setRefreshSelectedList({list:form , in_cart:this.item_in_cart , id:this.data?.data[0]?.product_id})
+  //           break ;
+  //         }
+  //         case 'service':{
+  //            form = {
+  //              service_selected_list_ids :this.selected_list_ids ,
+  //              service_selected_list_items_ids :this.selected_list_items_ids ,
+  //            }
+  //           sessionStorage.setItem("soft_service_id",this.data?.data[0]?.service_id)
+  //           sessionStorage.setItem("soft_list_names",JSON.stringify(this.list_name))
+  //           sessionStorage.setItem("soft_list_prices",JSON.stringify(this.soft_prices))
+  //           sessionStorage.setItem("soft_list_ids",JSON.stringify(form))
+  //           this.cart.setRefreshSelectedList({list:form , in_cart:this.item_in_cart  , id:this.data?.data[0]?.service_id})
+  //           break ;
+  //         }
+  //       }
+  //       console.log("soft_prices",this.soft_prices)
+  //     }
+  //     else {
+  //       form = {} 
+  //       this.public_service.setCount(0)
+  //       this.cart.setRefreshSelectedList({list:{} , in_cart:this.item_in_cart, id:(this.type=='product') ? this.data?.data[0]?.product_id : this.data?.data[0]?.service_id })
+  //     }
+  //   }
+  // }
+
+  checkValue() {
+    // 1. Reset all selected values
+    this.selected_checks = [];
+    this.selected_radios = [];
+    this.list_name = [];
+    this.soft_prices = [];
+  
+    // 2. Safeguard: form lists موجودة؟
+    if (this.form.value?.lists?.length != 0) {
+      this.form.value.lists.forEach((list: any, i: number) => {
+        // Process checkboxes
+        list.items.forEach((item: boolean, j: number) => {
+          if (item === true) {
+            const currentItem = this.detail_lists[i]?.items[j];
+            this.selected_checks.push({
+              list: this.detail_lists[i]?.id,
+              items: currentItem?.id
+            });
+            this.list_name.push(currentItem?.name);
+            this.soft_prices.push(currentItem?.price);
           }
-        })
-      })
-      this.choices = [...this.selected_checks , ...this.selected_radios] // collect radio and check value in one array 
-      let form:any ;
-      if(this.choices.length!=0) {
-       this.selected_list_items_ids=this.convertArrayOfObjToStr(this.choices) // send to api 
-        let lists = this.storedLists.map((x:any) =>  x.list ); //get list ids
-        let simpleArray:any = lists.filter((element:any, i:any) => i === lists.indexOf(element)); // remove redundant from list ids
-        this.selected_list_ids = simpleArray.join(','); // send to api 
-        this.item_in_cart=false ;
-       // console.log("SSASADSAD",this.item_in_cart)
-        switch(this.type) {
+        });
+  
+        // Process radios
+        list.radios.forEach((rad: boolean, j: number) => {
+          if (rad === true) {
+            const currentItem = this.detail_lists[i]?.items[j];
+            this.selected_radios.push({
+              list: this.detail_lists[i]?.id,
+              items: currentItem?.id
+            });
+            this.list_name.push(currentItem?.name);
+            this.soft_prices.push(Number(currentItem?.price));
+          }
+        });
+      });
+  
+      // 3. Combine selections
+      this.choices = [...this.selected_checks, ...this.selected_radios];
+  
+      // 4. Build form object if choices exist
+      let form: any = {};
+      if (this.choices.length !== 0) {
+        this.selected_list_items_ids = this.convertArrayOfObjToStr(this.choices);
+  
+        const lists = this.choices.map((x: any) => x.list);
+        const uniqueListIds = [...new Set(lists)];
+        this.selected_list_ids = uniqueListIds.join(',');
+  
+        switch (this.type) {
           case 'product': {
             form = {
-               product_selected_list_ids :this.selected_list_ids ,
-               product_selected_list_items_ids :this.selected_list_items_ids ,
-             }
-            this.cart.setRefreshSelectedList({list:form , in_cart:this.item_in_cart , id:this.data?.data[0]?.product_id})
-            break ;
+              product_selected_list_ids: this.selected_list_ids,
+              product_selected_list_items_ids: this.selected_list_items_ids
+            };
+            break;
           }
-          case 'service':{
-             form = {
-               service_selected_list_ids :this.selected_list_ids ,
-               service_selected_list_items_ids :this.selected_list_items_ids ,
-             }
-            sessionStorage.setItem("soft_service_id",this.data?.data[0]?.service_id)
-            sessionStorage.setItem("soft_list_names",JSON.stringify(this.list_name))
-            sessionStorage.setItem("soft_list_prices",JSON.stringify(this.soft_prices))
-            sessionStorage.setItem("soft_list_ids",JSON.stringify(form))
-            this.cart.setRefreshSelectedList({list:form , in_cart:this.item_in_cart  , id:this.data?.data[0]?.service_id})
-            break ;
+          case 'service': {
+            form = {
+              service_selected_list_ids: this.selected_list_ids,
+              service_selected_list_items_ids: this.selected_list_items_ids
+            };
+            sessionStorage.setItem('soft_service_id', this.data?.data[0]?.service_id);
+            sessionStorage.setItem('soft_list_names', JSON.stringify(this.list_name));
+            sessionStorage.setItem('soft_list_prices', JSON.stringify(this.soft_prices));
+            sessionStorage.setItem('soft_list_ids', JSON.stringify(form));
+            break;
           }
         }
+  
+        this.item_in_cart = false;
+        this.cart.setRefreshSelectedList({
+          list: form,
+          in_cart: this.item_in_cart,
+          id: this.data?.data[0]?.[this.type === 'product' ? 'product_id' : 'service_id']
+        });
+  
+       
+      } else {
+        // 5. No choices selected → clear everything
+        this.public_service.setCount(0);
+        this.soft_prices=[]
+        sessionStorage.removeItem("soft_service_id");
+        sessionStorage.removeItem("soft_list_names");
+        sessionStorage.removeItem("soft_list_prices");
+        sessionStorage.removeItem("soft_list_ids");
+  
+        this.cart.setRefreshSelectedList({
+          list: {},
+          in_cart: this.item_in_cart,
+          id: this.data?.data[0]?.[this.type === 'product' ? 'product_id' : 'service_id']
+        });
       }
-      else {
-        form = {} 
-        this.cart.setRefreshSelectedList({list:{} , in_cart:this.item_in_cart, id:(this.type=='product') ? this.data?.data[0]?.product_id : this.data?.data[0]?.service_id })
-      }
+     
+      this.public_service.setCount(this.soft_prices.reduce((a:any, b:any) => a + b, this.product_price))
+     // console.log("soft_prices", this.product_price,this.soft_prices , this.soft_prices.reduce((a:any, b:any) => a + b, this.product_price));
     }
   }
+  
 
   get f():any {return this.form.controls}
  

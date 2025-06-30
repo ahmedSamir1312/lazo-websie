@@ -168,4 +168,16 @@ input {
   .mat-mdc-menu-content , .mat-mdc-menu-item {
     padding: 0px !important;
   }
+
+ .mat-mdc-menu-item {
+  //  min-height: 55px !important;
+  //line-height: 30px !important;
+ }
+
+  .custom-menu-width.mat-mdc-menu-panel {
+    min-width: 200px !important;
+  width: auto !important;
+  max-width: 400px !important;
+  }
+ 
 }

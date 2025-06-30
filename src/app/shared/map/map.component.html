@@ -1,8 +1,9 @@
 
 <section>
-  <div class="form-group search_input">
+  <div class="form-group search_input position-relative">
     <input #searchBoxInput class="form-control" type="text" placeholder="{{'HOME.SEARCH_LOCATION'|translate}}" (keyup)="initializeSearchBox()" style="padding: 8px;
     border-radius: 0px;"/>
+     <a class="text-danger" (click)="locateUser()" style="position: absolute ; top: 10px  ;right:10px"> {{'BUTTONS.LOCATE_ME'|translate}} </a> 
   </div>
 
   @if(apiLoaded) {  
@@ -14,18 +15,18 @@
   }
   <div class="container-fluid">  
     <div class="row">
-      <div class="col-12 form-group position-relative mt-3">
+      <div class="col-12 form-group position-relative mt-3 mb-1">
         <input class="form-control location_input" type="text" [value]="address" placeholder="{{'HOME.SEARCH_LOCATION'|translate}}" readonly/>
-         <a class="text-danger locate_user" (click)="locateUser()">{{'BUTTONS.LOCATE_ME'|translate}} </a>
+         <!-- <a class="text-danger locate_user" (click)="locateUser()">{{'BUTTONS.LOCATE_ME'|translate}} </a> -->
           <div class="location_icon"> 
              <img src="assets/icons/location.svg" alt="location" loading="lazy" width="25px" height="100%"> 
           </div>
       </div>
 
-      <div class="col-6 form-group my-3">
+      <div class="col-md-6 col-12 form-group my-1">
          <button class="w-100 btn btn-danger" [disabled]="!is_available_address" (click)="sendAddress()" >{{'BUTTONS.CONFIRM'|translate}} </button>
       </div>
-      <div class="col-6 form-group my-3">
+      <div class="col-md-6 col-12 form-group my-1">
         <button class="w-100 btn btn-outline-danger" (click)="modalRef.hide()"> {{'ORDERS.CANCEL'|translate}}</button>
      </div>
     </div>

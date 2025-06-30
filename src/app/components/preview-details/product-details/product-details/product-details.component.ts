@@ -77,7 +77,7 @@ export class ProductDetailsComponent implements OnInit {
   } 
  }
  quantityParam:any;
- isMobile:boolean=false;
+ isMobile:boolean=false;  
  customOptions: OwlOptions = {
   rtl:false,
   loop: false,
@@ -103,6 +103,7 @@ export class ProductDetailsComponent implements OnInit {
   },
   nav: false
 }
+ 
   constructor(private route:ActivatedRoute , private observer:BreakpointObserver ,private public_service:PublicService,private service:DetailsService , private cart:CartService, private router:Router , private filter_service:FilterService,  private urlService:UrlService,private viewPortScroller:ViewportScroller ,private spinner:NgxSpinnerService   ){ 
     this.observer.observe([Breakpoints.XSmall] ).subscribe((screenSizes: any) => { //['(max-width:800px)'] // , Breakpoints.Small , Breakpoints.Medium , Breakpoints.Large ,Breakpoints.XLarge 
       if (screenSizes.matches) { 
@@ -168,7 +169,7 @@ export class ProductDetailsComponent implements OnInit {
         break ;
       };
     }
-   
+      
     this.route.data.subscribe((res:any)=>{ 
     // this.details= res?.data?.a?.data;
       this.feedBack=res?.data?.data;
@@ -231,6 +232,17 @@ export class ProductDetailsComponent implements OnInit {
         break ; 
       }
      }
+
+     if(this.related_data.length <6) {
+      this.ProductOptions = {
+      ...this.ProductOptions,
+      navText:['',''] ,
+      dots:false,
+      nav :false,
+      loop:false,
+      rewind:false,
+     }
+    }
     })
   }
  

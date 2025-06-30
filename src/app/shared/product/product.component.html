@@ -33,16 +33,33 @@
         </div> 
        
        
-        <div class="details mt-2"  (click)="viewItemsDetails($event,items?.id)"> 
+        <div class="details mt-2" (click)="viewItemsDetails($event,items?.id)"> 
             <h2 class="mb-1 name"> {{items?.name |titlecase}}</h2>
             <h3 class="text-secondary name mb-1"> {{'PRODUCT_DETAILS.BY'|translate}} {{items?.provider_name|titlecase}} </h3>
             <h3 class="text-danger mb-1 price">
-                @if((items?.price && !items?.price_after_discount) || items?.price == items?.price_after_discount){ 
-                    <span class="fw-bold"> {{items?.price}} {{'APP.SHORT_SAR'|translate}}</span>
+                 
+                @if(items?.amount!=0) {  
+                    @if((items?.price && !items?.price_after_discount) || items?.price == items?.price_after_discount){ 
+                        <span class="fw-bold"> {{items?.price}} 
+                            <!-- {{'APP.SHORT_SAR'|translate}} -->
+                            <img  src="assets/icons/sar.svg" alt="sar" height="16px" title="product">
+                        </span>
+                    }
+                    @else if(items?.price != items?.price_after_discount){
+                        <span class="fw-bold"> {{items?.price_after_discount}}
+                             <!-- {{'APP.SHORT_SAR'|translate}} -->
+                             <img src="assets/icons/sar.svg" alt="sar" height="16px" title="product">
+                        </span>
+                        <span class="mx-1"> 
+                            <del class="text-secondary" style="font-size :14px">{{items?.price}}
+                             <!-- {{'APP.SHORT_SAR'|translate}} -->
+                             <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px" title="product">
+                            </del>
+                        </span> 
+                    }
                 }
-                @else if(items?.price != items?.price_after_discount){
-                    <span class="fw-bold"> {{items?.price_after_discount}} {{'APP.SHORT_SAR'|translate}}</span>
-                    <span class="mx-1"> <del class="text-secondary" style="font-size :14px">{{items?.price}} {{'APP.SHORT_SAR'|translate}}</del></span> 
+                @else {
+                    <span class="fw-bold">  {{'BUTTONS.OUT_STOCK'|translate}} </span>
                 }
             </h3> 
         </div>
@@ -75,7 +92,6 @@
         <p class="col-12 text-danger">{{'VALIDATION.NO_DATA'|translate}}</p>
     </section>     
 }
- 
  
 <!--      
       <div class="card-item">

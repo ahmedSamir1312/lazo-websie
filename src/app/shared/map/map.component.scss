@@ -3,17 +3,19 @@
 }
  
 .search_input {
-  position: absolute;
-  top: 10px;
-  left: 208px;
-  z-index: 9;
-  width: 65%;
+  // position: absolute;
+  // top: 10px;
+  // left: 208px;
+  // z-index: 9;
+  // width: 65%;
+ // position: relative;
+  width: 100%;
   margin: auto;
-  @media (max-width:800px) { 
-    top: 55px;
-    left: 11px;
-    width: 96%;
-  }  
+  // @media (max-width:800px) { 
+  //   top: 55px;
+  //   left: 11px;
+  //   width: 96%;
+  // }  
 }
 
 .location_input {

@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { BehaviorSubject, Observable} from 'rxjs';
 import { environment } from '../../environments/environment';
 @Injectable({
@@ -32,8 +32,14 @@ export class PublicService {
  public homeTopRatedProviders= new BehaviorSubject<Array<any>>([]);
  public homeTopRatedServices= new BehaviorSubject<Array<any>>([]);
 
+ public count = signal(0);
+ 
  constructor(private http:HttpClient) {
  
+ }
+
+ setCount(cart_items_sum:any) {
+  this.count.set(cart_items_sum.toFixed(2)); 
  }
  
     Home():any{

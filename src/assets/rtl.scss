@@ -312,15 +312,15 @@ body:lang(ar){
     }
   }
 
-  .sticky {
+  .sticky_col {
     .main_gallery {
-      order:1;
+      order:1 !important;
     }
     .small_gallery {
-       order:2;
+       order:2 !important;
     }
     .order_item {
-      order:3;
+      order:3 !important;
     }
   }
  
@@ -414,6 +414,6 @@ body:lang(ar){
   }
 }
 
- 
+// small_gallery. main_gallery. order_item
 
  

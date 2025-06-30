@@ -62,7 +62,7 @@ export class VerticalGalleryComponent  implements OnInit{
   isMobile:boolean=false ;
   count:any=0;
   collection_id:any=0; 
- constructor(private route:ActivatedRoute ,private router:Router ,private observer: BreakpointObserver ,  private snackBar: MatSnackBar, private cart:CartService , private toastr:ToastrService ,private public_service:PublicService,private service:DetailsService ,public modalService: BsModalService ) {
+ constructor(private route:ActivatedRoute ,private router:Router ,private observer: BreakpointObserver ,  private snackBar: MatSnackBar, private cart:CartService , private toastr:ToastrService ,public public_service:PublicService,private service:DetailsService ,public modalService: BsModalService ) {
   this.observer.observe([ Breakpoints.XSmall] ).subscribe((screenSizes: any) => { //['(max-width:800px)'] // , Breakpoints.Small , Breakpoints.Medium , Breakpoints.Large ,Breakpoints.XLarge 
     if (screenSizes.matches) { 
       if (screenSizes.breakpoints[Breakpoints.XSmall] ) { // mobile and tablet

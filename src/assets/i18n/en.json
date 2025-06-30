@@ -108,9 +108,7 @@
       "PROMOT":"Promoted",
       "NOT_PROMOT":"Not Promoted",
       "CANCEL_ORDER":"Cancel Order",
-      "NO_ORDERS":" No Orders Added",
-      "NO_ORDERS_DESCRIPTION":"When you make any order, it will appears here",
-
+       
       "RATE_ITEMS":"Rate Items",
       "RATED":"Rated",
       "SAVE_RATING":"Save Rating",
@@ -267,7 +265,10 @@
      "PICK_DATE":"Pick a date",
      "DELIVERY_TIME":"Select a delivery time",
      "AM_SHIFT":"9:00AM to 3:00PM",
-     "PM_SHIFT":"3:00 PM to 12:00 AM"
+     "PM_SHIFT":"3:00 PM to 12:00 AM",
+
+     "NO_ORDERS":" No Orders Added",
+     "NO_ORDERS_DESCRIPTION":"When you make any order, it will appears here" 
     },
      
     "CART":{
