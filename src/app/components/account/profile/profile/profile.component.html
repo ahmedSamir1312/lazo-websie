@@ -1,197 +1,99 @@
-<!-- 
 <section class="user_profile"> 
-<div class="row justify-content-center"> 
+  <div class="row justify-content-center"> 
     <div class="col-xl-6 col-md-8 col-12 align-self-center mt-3 mb-4"> 
-       <div class="row">
+      <div class="row">
 
-        <h1 class="col-12 fw-bold mb-0"> My Profile </h1>
+        <h1 class="col-12 fw-bold mb-0">{{ 'PROFILE.MY_PROFILE' | translate }}</h1>
 
         <div class="col-12 mt-3">  
-             
-            <ul class="list-unstyled profile_info mb-0 p-2"> 
-                <li class="row">
-                <span class="col-6 text-secondary">{{'PLACEHOLDERS.FULL_NAME'|translate}} </span>
-                <span class="col-6 text-end"> {{details?.name}} </span>
-                </li>
-                <li class="row">
-                    <span class="col-6 text-secondary">{{'PLACEHOLDERS.REQUIRED_EMAIL'|translate}}</span>
-                    <span class="col-6 text-end"> {{details?.email}} </span>
-                </li>
-                <li class="row">
-                    <span class="col-5 text-secondary">{{'PLACEHOLDERS.PHONE'|translate}} </span>
-                    <span class="col-7 text-end"> <a class="mx-1 text-danger" (click)="openEditModel(edit)">(Change)</a> {{details?.phone}} </span>
-                </li>
-                <li class="row">
-                    <span class="col-6 text-secondary">{{'PLACEHOLDERS.CITY'|translate}}</span>
-                    <span class="col-6 text-end"> {{details?.city?.name}} </span>
-                </li>
-                <li> 
-                  <a class="text-danger" [routerLink]="['/profile-edit']"  href="javascript:void(0);" role="button"> <img src="assets/icons/updateprofile.svg" alt="updateprofile" loading="lazy"/> <span class="mx-2">Edit</span> </a>
-                </li>
-            </ul>
+          <ul class="list-unstyled profile_info mb-0 p-2"> 
+            <li class="row">
+              <span class="col-6 text-secondary">{{ 'PROFILE.FULL_NAME' | translate }}</span>
+              <span class="col-6 text-end">{{ details?.name }}</span>
+            </li>
+            <li class="row">
+              <span class="col-6 text-secondary">{{ 'PROFILE.EMAIL' | translate }}</span>
+              <span class="col-6 text-end">{{ details?.email }}</span>
+            </li>
+            <li class="row">
+              <span class="col-5 text-secondary">{{ 'PROFILE.PHONE' | translate }}</span>
+              <span class="col-7 text-end">
+                <a class="mx-1 text-danger" (click)="openEditModel(edit)">{{ 'PROFILE.CHANGE' | translate }}</a>
+                {{ details?.phone }}
+              </span>
+            </li>
+            <li class="row">
+              <span class="col-6 text-secondary">{{ 'PROFILE.CITY' | translate }}</span>
+              <span class="col-6 text-end">{{ details?.city?.name }}</span>
+            </li>
+            <li> 
+              <a class="text-danger" [routerLink]="['/profile-edit']" href="javascript:void(0);" role="button">
+                <img src="assets/icons/updateprofile.svg" alt="updateprofile" loading="lazy" />
+                <span class="mx-2">{{ 'PROFILE.EDIT' | translate }}</span>
+              </a>
+            </li>
+          </ul>
         </div>
-       </div>
-    </div>
 
- 
-</div>
+      </div>
+    </div>
+  </div>
 </section>
- 
- 
+
 <form [formGroup]="form" class="profile"> 
-    <ng-template #edit>
-        
-        <div class="modal-header pb-0 px-3"  [ngClass]="{'justify-content-between' : verify_back , 'justify-content-end' : !verify_back}">   
-            @if(verify_back) {
-                <a href="javascript:void(0);" role="button" (click)="stepper.previous();verify_back=false">
-                    <img src="assets/icons/back.png" height="20px" width="auto" alt="back_icon" loading="lazy">
-                </a>
-            }
-            <a href="javascript:void(0);" role="button" (click)="modalService.hide()"> 
-                <img src="assets/icons/close_square.svg" alt="close" loading="lazy">
-            </a> 
-        </div>
-
-        <div class="modal-body p-0">  
-            <mat-stepper labelPosition="bottom" #stepper linear>   
-                <mat-step label="phone" aria-selected="true">
-                    <div class="show_profile">
-                        <div class="container">
-                            <div class="row justify-content-center">
-                                <div class="col-12 text-center">
-                                    <h2 class="fw-bold">Edit Phone Number</h2>
-                                </div>
-                            
-                                <div class="form-floating mb-3">
-                                    <ngx-intl-tel-input autocomplete="off" 
-                                    [enablePlaceholder]="true"  
-                                    [cssClass]="'form-control'" 
-                                    [preferredCountries]="['sa','eg']" 
-                                    [enableAutoCountrySelect]="false"  
-                                    [searchCountryFlag]="true"   
-                                    [separateDialCode]="false" 
-                                    [selectedCountryISO]="CountryISO.SaudiArabia"  
-                                    [phoneValidation]="true" 
-                                    formControlName="edit_phone" (change)="getPhoneValue($event)" #elem> </ngx-intl-tel-input>
-                                </div>
-
-                                <div class="col-12 mt-3 mb-2 text-center">
-                                    <button class="btn btn-danger w-100" style="padding:12px" (click)="this.SendOtp(stepper);verify_back=true">Continue</button> 
-                                </div>
-                            </div>
-                        </div>
-                    </div> 
-                </mat-step>
-                <mat-step  label="verify" aria-selected="true">
-                    @if(verify_back) { 
-                        <div>
-                            <app-verify [data]="{'phone': form.value.edit_phone?.internationalNumber}" (verify)="closeVerify($event)"></app-verify> 
-                        </div>
-                    }
-                </mat-step>
-            </mat-stepper>
-        </div>
-    
-    </ng-template>
-</form>
-   -->
-
-   <section class="user_profile"> 
-    <div class="row justify-content-center"> 
-      <div class="col-xl-6 col-md-8 col-12 align-self-center mt-3 mb-4"> 
-        <div class="row">
-  
-          <h1 class="col-12 fw-bold mb-0">{{ 'PROFILE.MY_PROFILE' | translate }}</h1>
-  
-          <div class="col-12 mt-3">  
-            <ul class="list-unstyled profile_info mb-0 p-2"> 
-              <li class="row">
-                <span class="col-6 text-secondary">{{ 'PROFILE.FULL_NAME' | translate }}</span>
-                <span class="col-6 text-end">{{ details?.name }}</span>
-              </li>
-              <li class="row">
-                <span class="col-6 text-secondary">{{ 'PROFILE.EMAIL' | translate }}</span>
-                <span class="col-6 text-end">{{ details?.email }}</span>
-              </li>
-              <li class="row">
-                <span class="col-5 text-secondary">{{ 'PROFILE.PHONE' | translate }}</span>
-                <span class="col-7 text-end">
-                  <a class="mx-1 text-danger" (click)="openEditModel(edit)">{{ 'PROFILE.CHANGE' | translate }}</a>
-                  {{ details?.phone }}
-                </span>
-              </li>
-              <li class="row">
-                <span class="col-6 text-secondary">{{ 'PROFILE.CITY' | translate }}</span>
-                <span class="col-6 text-end">{{ details?.city?.name }}</span>
-              </li>
-              <li> 
-                <a class="text-danger" [routerLink]="['/profile-edit']" href="javascript:void(0);" role="button">
-                  <img src="assets/icons/updateprofile.svg" alt="updateprofile" loading="lazy" />
-                  <span class="mx-2">{{ 'PROFILE.EDIT' | translate }}</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-  
-        </div>
-      </div>
+  <ng-template #edit>
+    <div class="modal-header pb-0 px-3" [ngClass]="{'justify-content-between': verify_back, 'justify-content-end': !verify_back}">   
+      <ng-container *ngIf="verify_back">
+        <a href="javascript:void(0);" role="button" (click)="stepper.previous(); verify_back=false">
+          <img src="assets/icons/back.png" height="20px" width="auto" alt="back_icon" loading="lazy" />
+        </a>
+      </ng-container>
+      <a href="javascript:void(0);" role="button" (click)="modalService.hide()"> 
+        <img src="assets/icons/close_square.svg" alt="close" loading="lazy" />
+      </a> 
     </div>
-  </section>
-  
-  <form [formGroup]="form" class="profile"> 
-    <ng-template #edit>
-      <div class="modal-header pb-0 px-3" [ngClass]="{'justify-content-between': verify_back, 'justify-content-end': !verify_back}">   
-        <ng-container *ngIf="verify_back">
-          <a href="javascript:void(0);" role="button" (click)="stepper.previous(); verify_back=false">
-            <img src="assets/icons/back.png" height="20px" width="auto" alt="back_icon" loading="lazy" />
-          </a>
-        </ng-container>
-        <a href="javascript:void(0);" role="button" (click)="modalService.hide()"> 
-          <img src="assets/icons/close_square.svg" alt="close" loading="lazy" />
-        </a> 
-      </div>
-  
-      <div class="modal-body p-0">  
-        <mat-stepper labelPosition="bottom" #stepper linear>   
-          <mat-step label="{{ 'PROFILE.PHONE' | translate }}" aria-selected="true">
-            <div class="show_profile">
-              <div class="container">
-                <div class="row justify-content-center">
-                  <div class="col-12 text-center">
-                    <h2 class="fw-bold">{{ 'PROFILE.EDIT_PHONE_NUMBER' | translate }}</h2>
-                  </div>
-  
-                  <div class="form-floating mb-3">
-                    <ngx-intl-tel-input autocomplete="off" 
-                      [enablePlaceholder]="true"  
-                      [cssClass]="'form-control'" 
-                      [preferredCountries]="['sa','eg']" 
-                      [enableAutoCountrySelect]="false"  
-                      [searchCountryFlag]="true"   
-                      [separateDialCode]="false" 
-                      [selectedCountryISO]="CountryISO.SaudiArabia"  
-                      [phoneValidation]="true" 
-                      formControlName="edit_phone" (change)="getPhoneValue($event)" #elem>
-                    </ngx-intl-tel-input>
-                  </div>
-  
-                  <div class="col-12 mt-3 mb-2 text-center">
-                    <button class="btn btn-danger w-100" style="padding:12px" (click)="this.SendOtp(stepper); verify_back=true">
-                      {{ 'PROFILE.CONTINUE' | translate }}
-                    </button> 
-                  </div>
+
+    <div class="modal-body p-0">  
+      <mat-stepper labelPosition="bottom" #stepper linear>   
+        <mat-step label="{{ 'PROFILE.PHONE' | translate }}" aria-selected="true">
+          <div class="show_profile">
+            <div class="container">
+              <div class="row justify-content-center">
+                <div class="col-12 text-center">
+                  <h2 class="fw-bold">{{ 'PROFILE.EDIT_PHONE_NUMBER' | translate }}</h2>
+                </div>
+
+                <div class="form-floating mb-3">
+                  <ngx-intl-tel-input autocomplete="off" 
+                    [enablePlaceholder]="true"  
+                    [cssClass]="'form-control'" 
+                    [preferredCountries]="['sa','eg']" 
+                    [enableAutoCountrySelect]="false"  
+                    [searchCountryFlag]="true"   
+                    [separateDialCode]="false" 
+                    [selectedCountryISO]="CountryISO.SaudiArabia"  
+                    [phoneValidation]="true" 
+                    formControlName="edit_phone" (change)="getPhoneValue($event)" #elem>
+                  </ngx-intl-tel-input>
+                </div>
+
+                <div class="col-12 mt-3 mb-2 text-center">
+                  <button class="btn btn-danger w-100" (click)="this.SendOtp(stepper); verify_back=true">
+                    {{ 'PROFILE.CONTINUE' | translate }}
+                  </button> 
                 </div>
               </div>
-            </div> 
-          </mat-step>
-  
-          <mat-step label="{{ 'PROFILE.VERIFY' | translate }}" aria-selected="true">
-            <ng-container *ngIf="verify_back">
-              <app-verify [data]="{'phone': form.value.edit_phone?.internationalNumber}" (verify)="closeVerify($event)"></app-verify> 
-            </ng-container>
-          </mat-step>
-        </mat-stepper>
-      </div>
-    </ng-template>
-  </form>
+            </div>
+          </div> 
+        </mat-step>
+
+        <mat-step label="{{ 'PROFILE.VERIFY' | translate }}" aria-selected="true">
+          <ng-container *ngIf="verify_back">
+            <app-verify [data]="{'phone': form.value.edit_phone?.internationalNumber}" (verify)="closeVerify($event)"></app-verify> 
+          </ng-container>
+        </mat-step>
+      </mat-stepper>
+    </div>
+  </ng-template>
+</form>
   

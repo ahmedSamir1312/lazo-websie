@@ -3,11 +3,11 @@
     <div class="container-fluid">  
         @defer{   
             @if(refactor_type!='instant') { 
-            <div class="py-3 m-3 mt-0" style="border-top: 1px solid #D9D9D9; border-bottom: 1px solid #D9D9D9;"> 
-                <span class="" style="color:#606060">{{'CART.HINT'|translate}}</span>
+            <div class="py-3 m-3 mt-0 cart_hint"> 
+                <span>{{'CART.HINT'|translate}}</span>
             </div>
                 @for(provider of cart_items; track provider) {  
-                    <div class="provider_name mb-3" style="border-bottom: 1px solid #D9D9D9;">  
+                    <div class="provider_name mb-3">  
                     <h2 class="fw-bold mx-3 fs-5 mb-0"> {{provider?.name|titlecase}}</h2>
                     
                     @for(item of provider?.items; track item) {   
@@ -50,7 +50,7 @@
                                                     {{item?.cart_item_total_after_discount}} 
                                                     <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                                     <!-- {{'APP.SHORT_SAR'|translate}}  -->
-                                                     <span class="text-secondary"> <del class="fs-6">{{item?.cart_item_total_before_discount}} 
+                                                     <span class="text-secondary mx-1"> <del class="fs-6">{{item?.cart_item_total_before_discount}} 
                                                         <!-- {{'APP.SHORT_SAR'|translate}} -->
                                                         <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                                      </del> </span> 
@@ -124,7 +124,7 @@
                                                     {{item?.cart_item_total_after_discount}} 
                                                     <!-- {{'APP.SHORT_SAR'|translate}}  -->
                                                     <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
-                                                    <span class="text-secondary"> 
+                                                    <span class="text-secondary mx-1"> 
                                                         <del class="fs-6">{{item?.cart_item_total_before_discount}} 
                                                             <!-- {{'APP.SHORT_SAR'|translate}}  -->
                                                             <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
@@ -264,7 +264,7 @@
                                          {{data?.detail?.price_after_discount + item_price}} 
                                          <!-- {{'APP.SAR'|translate}}  -->
                                          <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
-                                         <span class="text-secondary"> 
+                                         <span class="text-secondary mx-1"> 
                                             <del> {{data?.detail?.price + item_price}} 
                                                 <!-- {{'APP.SAR'|translate}}  -->
                                                 <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
@@ -289,7 +289,7 @@
                     <h2 class="fw-bold mb-0 pt-3">{{'CART.SAVE_ORDER'|translate}}</h2>
                     <div class="form-group mb-0" > 
                         <!-- <img src="assets/icons/promo_code.svg" alt="promo" loading="lazy" class="promo_icon" height="25px" [ngStyle]= "{'filter': codeError ? 'brightness(0) saturate(100%) invert(18%) sepia(75%) saturate(6306%) hue-rotate(346deg) brightness(93%) contrast(91%)':''}">   -->
-                        <input type="text" class="form-control" id="promocode" placeholder="{{'PLACEHOLDERS.CODE'|translate}}" [(ngModel)]="code" [ngClass]="{'is-invalid':codeError}"  (keyup)="getPromoCode($event)"> <!--style="text-indent:25px;" -->
+                        <input type="text" class="form-control" id="promocode" placeholder="{{'PLACEHOLDERS.CODE'|translate}}" [(ngModel)]="code" [ngClass]="{'is-invalid':codeError}"  (keyup)="getPromoCode($event)">  
                         <a class="text-danger promo_submit" (click)="checkPromoCode()" [ngStyle]="{'right': codeError ? '30px' : '20px' }" href="javascript:void(0);" role="button"> {{'BUTTONS.SUBMIT'|translate}} </a>
                     </div>
                 </div>
@@ -301,7 +301,10 @@
                             @if(( refactor_type!='instant') || (refactor_type=='instant' && discount != 0)){  <!-- hide order price in case no discount because order_price==total_price -->
                             <li class="row">
                                 <h3 class="col-lg-4 col-md-6 col-6"> {{'CART.ORDER_PRICE'|translate}} </h3>
-                                <h3 class="col-lg-8 col-md-6 col-6 text-end text-secondary">{{ subtotal_price }} {{'APP.SAR'|translate}} </h3>
+                                <h3 class="col-lg-8 col-md-6 col-6 text-end text-secondary">{{ subtotal_price }}
+                                    <!-- {{'APP.SAR'|translate}} -->
+                                    <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                </h3>
                             </li>
                             @if(packaging_fee!=0) {  
                             <li class="row">

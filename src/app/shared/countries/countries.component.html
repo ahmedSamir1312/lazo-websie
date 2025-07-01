@@ -1,37 +1,3 @@
-<!-- <section class="add_address my-4">  
-    <div class="container-fluid">
-        <div class="row justify-content-center">
-            <div class="col-12 text-center">
-               <h2 class="fw-semibold p-3 mb-0">Select delivery area</h2>
-            </div>
-        </div>
-        <form [formGroup]="form">  
-            <div class="row">
-                <div class="col-12 mb-3">
-                    <ng-select  class="mt-1" placeholder="countries"  formControlName="country_id" [multiple]="false" (change)="changeCountry($event)">
-                        @for(country of countries ; track country){  
-                            <ng-option [value]="country?.id"> 
-                                <img [src]="country?.flag" [alt]="country?.flag" loading="lazy" height="18px" width="25px" style="vertical-align: middle; border-radius:3px;"/>
-                                {{country?.name}} 
-                            </ng-option>
-                        }
-                    </ng-select>
-                </div>
-                <div class="col-12">
-                    <ng-select  class="mt-1" placeholder="{{'PLACEHOLDERS.CITY'|translate}}"  formControlName="city_id"  [multiple]="false" (change)="changeCity($event)">
-                        @for(city of cities ; track city){  
-                            <ng-option [value]="city?.id"> {{city?.name}} </ng-option>
-                        }
-                    </ng-select>
-                </div>
-            </div>
-        </form>
-        <div class="col-12 mt-3">
-            <button class="btn btn-outline-danger w-100" (click)="Submit()"> Confirm </button>
-        </div>
-    </div>
-</section> -->
-
 <section class="add_address my-4">  
     <div class="container-fluid">
       <div class="row justify-content-center">
@@ -50,8 +16,7 @@
               [placeholder]="'COUNTRIES.PLACEHOLDER_COUNTRY' | translate" 
               formControlName="country_id" 
               [multiple]="false" 
-              (change)="changeCountry($event)"
-            >
+              (change)="changeCountry($event)">
               @for(country of countries ; track country){  
                 <ng-option [value]="country?.id"> 
                   <img 
@@ -60,7 +25,7 @@
                     loading="lazy" 
                     height="18px" 
                     width="25px" 
-                    style="vertical-align: middle; border-radius:3px;"
+                    class="country_img"
                   />
                   {{country?.name}} 
                 </ng-option>
@@ -92,5 +57,5 @@
         </button>
       </div>
     </div>
-  </section>
+</section>
   

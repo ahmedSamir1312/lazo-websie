@@ -36,14 +36,20 @@ body:lang(ar){
     float: left !important;
   }
  /////////////bootstrap//////////////
+ .owl-carousel.owl-rtl {
+  // direction: rtl !important;
+
+  .owl-item { 
+    direction: rtl !important;
+    }
+ } 
   
-  .owl-carousel .owl-item { 
-    float: right !important;
-  }
  
-  .product_carousel button.owl-prev, .product_carousel button.owl-next, .seller_carousel button.owl-prev, .seller_carousel button.owl-next, .gift_carousel button.owl-prev, .gift_carousel button.owl-next  {
-    display: none !important;
-  }
+  // .product_carousel button.owl-prev, .product_carousel button.owl-next, 
+  // .seller_carousel button.owl-prev, .seller_carousel button.owl-next, 
+  // .gift_carousel button.owl-prev, .gift_carousel button.owl-next  {
+  //   display: none !important;
+  // } 
 
   .form-floating > label {
     right: 10px !important;
@@ -170,7 +176,7 @@ body:lang(ar){
 
   .checkbox:not(.stars) label > span  {
     margin-right: 0 !important;
-    margin-left: 15px !important;
+    margin-left: 10px !important;
   } 
 
   .checkbox.category label > span  {
@@ -329,6 +335,12 @@ body:lang(ar){
     margin-left: 10px !important;
   }
 
+  .total_rates {
+    .review_border {
+      border-left: 1px solid #D9D9D9 !important;
+      border-right: inherit !important;
+    }
+  }
 //////////////////////Orders///////////////////////
   
   .order_details_link  img  {
@@ -382,9 +394,7 @@ body:lang(ar){
     .cart {
       .cart_badge {
         span {
-          bottom: 7px !important;
-          left:-2px !important; 
-          right: -2px !important; 
+          transform: translateY(0.5px);
         }
       }
     }  

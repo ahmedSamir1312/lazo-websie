@@ -170,7 +170,7 @@
             <!--Cancelled Reasons-->
             @if(order?.status_id=='10' || order?.status_id=='11' || order?.status_id=='12' || order?.status_id=='13' || order?.status_id=='14') {
                 <div class="mt-4" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
-                    <div class="col-12 order_info  align-self-center" style="background-color:#fff;"> 
+                    <div class="col-12 order_info bg-white align-self-center"> 
                         <h2 class="fw-bold px-2">{{'ORDERS.CANCELLED_ON'|translate}}</h2>
                         <ul class="row  cancelled list-unstyled recipient  py-2 px-2">
                             <li class="col-xl-3 col-md-6 col-12"> 
@@ -426,7 +426,7 @@
                             </span> 
                         </li>
                         }
-                        <li class="col-12" style="border-top: 1px solid #D9D9D9;"> 
+                        <li class="col-12 total_vat"> 
                             <h4 class="d-inline">{{'CART.TOTAL_PRICE'|translate}} <sup class="text-secondary">(Incl. VAT) </sup></h4> 
                             <span class="text-secondary float-end">{{order?.total_with_shipping_fee}} 
                                 <!-- {{'APP.SHORT_SAR'|translate}} -->
@@ -442,7 +442,7 @@
 @else {
     <div class="ph-item mt-4">
         <div class="col-xl-1 col-md-2 col-12">
-            <div class="ph-avatar" style="width:80px;"></div>
+            <div class="ph-avatar"></div>
         </div>
 
         <div class="col-xl-10 col-md-10 col-12 align-self-center">

@@ -3,19 +3,12 @@
 }
  
 .search_input {
-  // position: absolute;
-  // top: 10px;
-  // left: 208px;
-  // z-index: 9;
-  // width: 65%;
- // position: relative;
   width: 100%;
   margin: auto;
-  // @media (max-width:800px) { 
-  //   top: 55px;
-  //   left: 11px;
-  //   width: 96%;
-  // }  
+  .search_box {
+    padding: 8px;
+    border-radius: 0px;
+  }
 }
 
 .location_input {
@@ -24,9 +17,13 @@
 }
 
 .locate_user {
-  position: absolute;
-  right: 20px;
-  bottom: 15px;
+  // position: absolute;
+  // right: 20px;
+  // bottom: 15px;
+
+  position: absolute ; 
+  top: 10px ;
+  right:10px ;
 }
 
 .location_icon {

@@ -493,8 +493,10 @@ export class RefactorCheckoutCartComponent implements OnInit {
             case 'product' : { 
               this.cart_items.forEach((providers:any,index:any) => {
                 if(provider_id == providers?.id) {
-                  this.cart_items[index].items.forEach((item:any)=>{
-                    if(item.product) { 
+                  this.cart_items[index].items.forEach((item:any ,i:any)=>{
+                    console.log("productproductproduct",item?.product== id ,item?.product , id)
+                    if(item.product?.id == id) { 
+                      console.log("resss",res)
                       item.product.in_wishlist=res?.data?.in_wishlist;
                       item.product.wishlist_collection_id =res?.data?.collection_id;
                     }
@@ -506,8 +508,8 @@ export class RefactorCheckoutCartComponent implements OnInit {
             case 'service' : {
               this.cart_items.forEach((providers:any,index:any) => {
                 if(provider_id == providers?.id) {
-                  this.cart_items[index].items.forEach((item:any)=>{
-                    if(item.service) { 
+                  this.cart_items[index].items.forEach((item:any ,i:any)=>{
+                    if(item.service?.id == id) { 
                       item.service.in_wishlist=res?.data?.in_wishlist;
                       item.service.wishlist_collection_id =res?.data?.collection_id;
                     }

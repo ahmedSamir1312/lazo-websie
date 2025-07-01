@@ -148,16 +148,16 @@ export class ProductComponent implements OnInit {
           this.cart.setWishlistDeleteItem({type:this.sent_type , id:this.items?.id , in_wishlist:res?.data?.in_wishlist})
          // console.log("in_wishlist",res?.data)
           if(res?.data?.in_wishlist) {
-            this.snackBar.open('Added to Default!', 'Edit', {
-              duration: 5000,
-              horizontalPosition:'start',
-              verticalPosition: 'bottom',
-            }).onAction().subscribe(() => {
+            // this.snackBar.open('Added to Default!', 'Edit', {
+            //   duration: 5000,
+            //   horizontalPosition:'start',
+            //   verticalPosition: 'bottom',
+            // }).onAction().subscribe(() => {
               this.modalRef = this.modalService.show(NewWishlistFolderComponent, {class:'modal-md modal-dialog-centered',
                 initialState: {
                   data:{type:this.sent_type ,item_id:this.items?.id , collection_id:res?.data?.collection_id}
                 } 
-              });
+              // });
             });
           }else {
             this.snackBar.open(res?.message,'', {

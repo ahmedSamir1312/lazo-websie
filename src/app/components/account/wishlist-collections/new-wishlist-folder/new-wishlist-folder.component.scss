@@ -62,6 +62,16 @@ form {
     }
 }
 
+.empty_collection {
+  border-radius: 8px;
+}
+
+.add_address {
+  background-color: #F8F5F5;
+  padding: 14px;
+  border-radius: 10px;
+}
+
 ::ng-deep { 
   .mat-horizontal-content-container {
     padding: 24px !important;

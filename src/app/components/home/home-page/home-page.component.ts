@@ -103,7 +103,7 @@ export class HomePageComponent implements OnInit{
   }
 
   SellerOptions: OwlOptions = {
-    rtl:false,
+    rtl:true,
     loop: false,
     rewind: false,
     center:false,

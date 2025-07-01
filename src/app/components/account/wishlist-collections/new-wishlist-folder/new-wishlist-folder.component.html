@@ -1,173 +1,88 @@
-<!--  
-
 <section>  
-    <div class="container-fluid">
-        <mat-stepper [linear]="isLinear" #stepper> 
-            <mat-step>  
-                <div class="row justify-content-center">
-                    <div class="col-12 text-center mb-3">
-                        <div class="row justify-content-between">
-                            <div class="col-9 title align-self-center">
-                                <h2 class="fw-semibold mb-0 me-2">Edit Collections</h2>
-                            </div>
-                            <div class="col-2 text-end align-self-center">
-                                <img src="assets/shared/close_icon.svg" alt="close" loading="lazy"  (click)="modalService.hide()"> 
-                            </div>
-                        </div>
-                    </div>
-        
-                    <div class="col-12 text-center" [hidden]="true">
-                        <div class="no-image p-4 pt-0">
-                            <img src="assets/shared/no-wishlist.svg" alt="no-address" loading="lazy" height="100px">
-                            <p class="text-secondary mt-2"> Your wishlist is empty. Add something special! </p> 
-                        </div>
-                    </div>
-                
+  <div class="container-fluid">
+    <mat-stepper [linear]="isLinear" #stepper> 
+      <mat-step>  
+        <div class="row justify-content-center">
 
-                    <div class="col-12"> 
-                        @if(collections.length!=0) { 
-                            <form [formGroup]="form">     
-                                @for(collection of collections; track collection) {
-                                    <div class="radio mb-3">
-                                        <label class="fs-6 p-1 w-100 rounded-1">  
-                                            <div class="span_radio"> 
-                                            <div class="d-flex">
-                                                <div> 
-                                                    <img [src]="collection?.items[0]?.imagePath ? (collection?.items[0]?.imagePath) : 'assets/icons/empty_collection.svg'"   height="50px" width="50px" style="border-radius: 8px;">
-                                                </div>
-                                                <div class="mx-2">
-                                                    <p class="fw-bold mb-1"> {{collection?.name}} </p>
-                                                    <span class="text-secondary">  {{collection?. items_count}} Item </span>
-                                                </div>
-                                            </div>    
-                                            </div>
-                                            <input type="radio" class="input-radio off" name="collections" [value]="collection?.id" [checked]="collection?.status" (change)="changeFilter($event,collection)">  
-                                        </label>
-                                    </div>
-                                }
-                            </form>
-                       }
-                       @else {  
-                        <div class="text-center my-2">  
-                            <img src="assets/shared/no-wishlist.svg" alt="wishlist" loading="lazy">
-                          
-                        </div>
-                       }
-                    </div>
-
-                    <div class="col-12 text-start mb-3" (click)="stepper.next()" >  
-                        <div class="add_address " style="background-color: #F8F5F5; padding: 14px; border-radius: 10px;"> 
-                            <a href="javascript:void(0);" role="button" class="w-100"> 
-                                <img src="assets/icons/add.svg" alt="add_collection" loading="lazy" height="auto"> 
-                                <span class="mx-2"> New Collection </span>
-                            </a>
-                        </div>
-                    </div>   
-                    
-                </div>
-
-                <div class="row mb-3">
-                    <div class="col-6">
-                        <button class="w-100 btn btn-outline-danger" (click)="modalService.hide()" [routerLink]="['/wishlist']" [queryParams]="{collection_id:collection_id}"> Go to wishlist </button>
-                    </div>
-                    <div class="col-6">
-                        <button class="w-100 btn btn-danger" (click)="saveSelectedFolder()"> Save </button>
-                    </div>
-                </div> 
- 
-            </mat-step>
-            <mat-step>
-               <new-wishlist-model [type]="'add'" (onClose)="backCollectionList($event,stepper)"></new-wishlist-model>
-            </mat-step>
-        </mat-stepper>
-    </div>
-</section>
-  -->
-  <section>  
-    <div class="container-fluid">
-      <mat-stepper [linear]="isLinear" #stepper> 
-        <mat-step>  
-          <div class="row justify-content-center">
-  
-            <div class="col-12 text-center mb-3">
-              <div class="row justify-content-between">
-                <div class="col-9 title align-self-center">
-                  <h2 class="fw-semibold mb-0 me-2">{{ 'WISHLIST.EDIT_COLLECTIONS' | translate }}</h2>
-                </div>
-                <div class="col-2 text-end align-self-center">
-                  <img src="assets/shared/close_icon.svg" alt="close" loading="lazy" (click)="modalService.hide()"> 
-                </div>
+          <div class="col-12 text-center mb-3">
+            <div class="row justify-content-between">
+              <div class="col-9 title align-self-center">
+                <h2 class="fw-semibold mb-0 me-2">{{ 'WISHLIST.EDIT_COLLECTIONS' | translate }}</h2>
+              </div>
+              <div class="col-2 text-end align-self-center">
+                <img src="assets/shared/close_icon.svg" alt="close" loading="lazy" (click)="modalService.hide()"> 
               </div>
             </div>
-  
-            <div class="col-12 text-center" [hidden]="true">
-              <div class="no-image p-4 pt-0">
-                <img src="assets/shared/no-wishlist.svg" alt="no-address" loading="lazy" height="100px">
-                <p class="text-secondary mt-2">{{ 'WISHLIST.EMPTY_HINT' | translate }}</p> 
-              </div>
-            </div>
-  
-            <div class="col-12"> 
-              @if(collections.length!=0) { 
-                <form [formGroup]="form">     
-                  @for(collection of collections; track collection) {
-                    <div class="radio mb-3">
-                      <label class="fs-6 p-1 w-100 rounded-1">
-                        <div class="span_radio"> 
-                          <div class="d-flex">
-                            <div> 
-                              <img [src]="collection?.items[0]?.imagePath ? (collection?.items[0]?.imagePath) : 'assets/icons/empty_collection.svg'" height="50px" width="50px" style="border-radius: 8px;">
-                            </div>
-                            <div class="mx-2">
-                              <p class="fw-bold mb-1">{{ collection?.name }}</p>
-                              <span class="text-secondary"> {{ collection?.items_count }} {{ 'WISHLIST.ITEM' | translate }} </span>
-                            </div>
-                          </div>    
-                        </div>
-                        <input type="radio" class="input-radio off" name="collections" [value]="collection?.id" [checked]="collection?.status" (change)="changeFilter($event,collection)">  
-                      </label>
-                    </div>
-                  }
-                </form>
-              }
-              @else {  
-                <div class="text-center my-2">  
-                  <img src="assets/shared/no-wishlist.svg" alt="wishlist" loading="lazy">
-                  <!-- <h3 class="text-secondary">{{ 'WISHLIST.NO_COLLECTIONS' | translate }}</h3> -->
-                </div>
-              }
-            </div>
-  
-            <div class="col-12 text-start mb-3" (click)="stepper.next()"> 
-              <div class="add_address" style="background-color: #F8F5F5; padding: 14px; border-radius: 10px;">
-                <a href="javascript:void(0);" role="button" class="w-100"> 
-                  <img src="assets/icons/add.svg" alt="add_collection" loading="lazy" height="auto"> 
-                  <span class="mx-2">{{ 'WISHLIST.NEW_COLLECTION' | translate }}</span>
-                </a>
-              </div>
-            </div>   
-  
           </div>
-  
-          <div class="row mb-3">
-            <div class="col-6">
-              <button class="w-100 btn btn-outline-danger" (click)="modalService.hide()" [routerLink]="['/wishlist']" [queryParams]="{collection_id:collection_id}">
-                {{ 'WISHLIST.GO_TO_WISHLIST' | translate }}
-              </button>
+
+          <div class="col-12 text-center" [hidden]="true">
+            <div class="no-image p-4 pt-0">
+              <img src="assets/shared/no-wishlist.svg" alt="no-address" loading="lazy" height="100px">
+              <p class="text-secondary mt-2">{{ 'WISHLIST.EMPTY_HINT' | translate }}</p> 
             </div>
-            <div class="col-6">
-              <button class="w-100 btn btn-danger" (click)="saveSelectedFolder()">
-                {{ 'WISHLIST.SAVE' | translate }}
-              </button>
+          </div>
+
+          <div class="col-12"> 
+            @if(collections.length!=0) { 
+              <form [formGroup]="form">     
+                @for(collection of collections; track collection) {
+                  <div class="radio mb-3">
+                    <label class="fs-6 p-1 w-100 rounded-1">
+                      <div class="span_radio"> 
+                        <div class="d-flex">
+                          <div> 
+                            <img class="empty_collection" [src]="collection?.items[0]?.imagePath ? (collection?.items[0]?.imagePath) : 'assets/icons/empty_collection.svg'" height="50px" width="50px">
+                          </div>
+                          <div class="mx-2">
+                            <p class="fw-bold mb-1">{{ collection?.name }}</p>
+                            <span class="text-secondary"> {{ collection?.items_count }} {{ 'WISHLIST.ITEM' | translate }} </span>
+                          </div>
+                        </div>    
+                      </div>
+                      <input type="radio" class="input-radio off" name="collections" [value]="collection?.id" [checked]="collection?.status" (change)="changeFilter($event,collection)">  
+                    </label>
+                  </div>
+                }
+              </form>
+            }
+            @else {  
+              <div class="text-center my-2">  
+                <img src="assets/shared/no-wishlist.svg" alt="wishlist" loading="lazy">
+                <!-- <h3 class="text-secondary">{{ 'WISHLIST.NO_COLLECTIONS' | translate }}</h3> -->
+              </div>
+            }
+          </div>
+
+          <div class="col-12 text-start mb-3" (click)="stepper.next()"> 
+            <div class="add_address">
+              <a href="javascript:void(0);" role="button" class="w-100"> 
+                <img src="assets/icons/add.svg" alt="add_collection" loading="lazy" height="auto"> 
+                <span class="mx-2">{{ 'WISHLIST.NEW_COLLECTION' | translate }}</span>
+              </a>
             </div>
-          </div> 
-  
-        </mat-step>
-  
-        <mat-step>
-          <new-wishlist-model [type]="'add'" (onClose)="backCollectionList($event,stepper)"></new-wishlist-model>
-        </mat-step>
-      </mat-stepper>
-    </div>
-  </section>
+          </div>   
+
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-6">
+            <button class="w-100 btn btn-outline-danger" (click)="modalService.hide()" [routerLink]="['/wishlist']" [queryParams]="{collection_id:collection_id}">
+              {{ 'WISHLIST.GO_TO_WISHLIST' | translate }}
+            </button>
+          </div>
+          <div class="col-6">
+            <button class="w-100 btn btn-danger" (click)="saveSelectedFolder()">
+              {{ 'WISHLIST.SAVE' | translate }}
+            </button>
+          </div>
+        </div> 
+
+      </mat-step>
+
+      <mat-step>
+        <new-wishlist-model [type]="'add'" (onClose)="backCollectionList($event,stepper)"></new-wishlist-model>
+      </mat-step>
+    </mat-stepper>
+  </div>
+</section>
   

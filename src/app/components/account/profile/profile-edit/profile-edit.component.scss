@@ -8,6 +8,14 @@
         padding: 30px !important;
       }
     }
+
+    button {
+      padding: 10px 40px !important
+    }
+
+    .delete {
+      vertical-align: sub;
+    }
   }
 
 ::ng-deep {

@@ -1,9 +1,8 @@
 
 <section>
   <div class="form-group search_input position-relative">
-    <input #searchBoxInput class="form-control" type="text" placeholder="{{'HOME.SEARCH_LOCATION'|translate}}" (keyup)="initializeSearchBox()" style="padding: 8px;
-    border-radius: 0px;"/>
-     <a class="text-danger" (click)="locateUser()" style="position: absolute ; top: 10px  ;right:10px"> {{'BUTTONS.LOCATE_ME'|translate}} </a> 
+    <input #searchBoxInput class="form-control search_box" type="text" placeholder="{{'HOME.SEARCH_LOCATION'|translate}}" (keyup)="initializeSearchBox()"/>
+     <a class="text-danger locate_user" (click)="locateUser()"> {{'BUTTONS.LOCATE_ME'|translate}} </a> 
   </div>
 
   @if(apiLoaded) {  

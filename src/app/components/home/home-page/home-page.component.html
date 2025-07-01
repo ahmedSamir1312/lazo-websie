@@ -1,23 +1,4 @@
-<!-- <section class="logo">  -->
-    <!-- <div class="waviy">
-        <span style="--i:1">L</span>
-        <span style="--i:2">a</span>
-        <span style="--i:3">z</span>
-        <span style="--i:4">o</span>
-      
-       </div> -->
- 
-       <!-- <div class="container">
-        <div class="row">
-          <div class="col-md-12 text-center">
-            <h3 class="animate-charcter"> LAZO</h3>
-          </div>
-        </div>
-      </div> -->
-<!-- </section> -->
- 
 <section class="banners"> 
- 
     @if(banners_arr.length!=0) {
         <!--[style.background-image]="'url('+banner?.imagePath+')'"-->
     <owl-carousel-o [options]="customOptions">
@@ -34,9 +15,9 @@
     <owl-carousel-o  [options]="customOptions" >
         @for(banner of [].constructor(2); track banner ) {
             <ng-template carouselSlide >
-                <div class="banner ph-item col-12" style="height:400px ;margin-bottom:0px; ">
+                <div class="banner ph-item col-12">
                     <div class="ph-col-12">
-                        <div class="ph-picture" style="height: 100%;"></div>
+                        <div class="ph-picture h-100"></div>
                     </div>
                 </div>
             </ng-template> 
@@ -97,9 +78,9 @@
 </section>
 
 <section class="products">  
-    <div class="product_carousel" [ngClass]="{'empty_carousel':product_arr.length <= 5}" > 
+    <div class="product_carousel" [ngClass]="{'empty_carousel':product_arr.length < 5}" > 
         @if(product_arr.length!=0 && list_show == false) { 
-            <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
+            <div class="row" [ngClass]="{' my-3' : mob_toggle , 'my-4' : !mob_toggle}"> 
                 <div class="col-md-6 col-8 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.PRODUCTS'|translate}} </h1> </div>
                 <div class="col-md-6 col-4 text-end align-self-center"> 
                    <a class="text-danger fw-bold" [routerLink]="['/filter']" [queryParams]="{ type: 'best_products' }" href="javascript:void(0);" role="button"> {{'BUTTONS.SEE_ALL'|translate}} </a>
@@ -131,10 +112,10 @@
     </div>  
 </section>
  
-<section class="services">  
-    <div class="product_carousel" [ngClass]="{'empty_carousel':service_arr.length <= 5}">
+<section class="products">  
+    <div class="product_carousel" [ngClass]="{'empty_carousel':service_arr.length <5}">
         @if(service_arr.length!=0 && list_show == false) { 
-            <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
+            <div class="row" [ngClass]="{' my-3' : mob_toggle , 'my-4' : !mob_toggle}"> 
                 <div class="col-md-6 col-8 align-self-center"> 
                     <h1 class="fw-bold mb-0">{{'HOME.SERVICES'|translate}} </h1> 
                 </div>

@@ -17,6 +17,7 @@
         
     </div>
     }
+    <form (ngSubmit)="confirmCode()">  
     <div class=" " [ngClass]="{'space_right':!verify_profile , 'space_right_profile': verify_profile}">
         <div class="text-center my-3" >
           <h1 class="text-default fw-bold mb-3"> {{'VERIFY.TITLE' |translate}}</h1>
@@ -26,11 +27,11 @@
            ({{'+'+country_code}}) {{phone}}</a>
         </div>
     
-        <ngx-otp-input [options]="otpOptions" (otpChange)="onOtpChange($event)"></ngx-otp-input>   
+        <ngx-otp-input [options]="otpOptions" (otpChange)="onOtpChange($event)"  (keydown.enter)="confirmCode()"></ngx-otp-input>   
 
         <div class="form-group text-center mt-3 mb-5 pt-1">
             <div class="col-md-12 col-sm-12 reset">
-                <button class="animated-button my-3" (click)="confirmCode()">
+                <button class="animated-button my-3" type="submit"> <!--(click)="confirmCode()"-->
                     <span>{{'VERIFY.SEND' |translate}}</span>
                     <div class="liquid"></div>
                 </button>
@@ -41,5 +42,6 @@
             </div>
         </div>  
     </div>
+    </form>
   </section>
      

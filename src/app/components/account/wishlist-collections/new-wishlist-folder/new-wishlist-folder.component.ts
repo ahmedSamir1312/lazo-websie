@@ -63,7 +63,12 @@ export class NewWishlistFolderComponent implements OnInit {
 
   changeCollection(){
     this.service.addToWishList(this.data.type,this.data.item_id,this.collection_id).subscribe((res:any)=>{
-     // console.log("addToWishList",res)
+     console.log("addToWishList 11",res)
+      this.snackBar.open(res?.message, 'Close', {
+        duration: 5000,
+        horizontalPosition:'start',
+        verticalPosition: 'bottom',
+      })
     },(err:any)=>{
       this.snackBar.open(err.error.errors[0], 'Close', {
         duration:5000,
@@ -78,7 +83,12 @@ export class NewWishlistFolderComponent implements OnInit {
      if(event.target.checked==true) {
       this.collection_id=collection?.id;
       this.service.addToWishList(this.data.type,this.data.item_id, this.collection_id).subscribe((res:any)=>{
-       // console.log("addToWishList",res)
+       console.log("addToWishList 222",res)
+       this.snackBar.open(res?.message, 'Close', {
+        duration: 5000,
+        horizontalPosition:'start',
+        verticalPosition: 'bottom',
+      })
       },(err:any)=>{
         this.snackBar.open(err.error.errors[0], 'Close', {
           duration:5000,
@@ -91,7 +101,12 @@ export class NewWishlistFolderComponent implements OnInit {
 
   saveSelectedFolder(){ 
     timer(100).subscribe(()=>{
-      this.modalService.hide() ;
+      this.modalService.hide();
+      this.snackBar.open('Item was successfully added to the selected collection', 'Close', {
+        duration: 5000,
+        horizontalPosition:'start',
+        verticalPosition: 'bottom',
+      })
      }) 
   }
 

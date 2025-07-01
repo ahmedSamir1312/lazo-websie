@@ -1,12 +1,12 @@
 @if(categories.length!=0) {  
     <form [formGroup]="form"> 
         @for(category of Categories.controls ; track category){  
-            <div class="checkbox mb-2 d-flex" style=" position: relative; width: 95%;"  [ngClass]="{'mobile_category':isMobile ,'category':!isMobile }"> <!-- [ngClass]="{'mobile_category':isMobile ,'category':!isMobile }"-->   
+            <div class="checkbox category_checkbox mb-2 d-flex" [ngClass]="{'mobile_category':isMobile ,'category':!isMobile }"> <!-- [ngClass]="{'mobile_category':isMobile ,'category':!isMobile }"-->   
                 <ng-container formArrayName="categories_ids"> 
                     <input [id]="'category'+$index" type="checkbox" [formControlName]="$index" (change)="getCheckedValues($event)">
                     <label [for]="'category'+$index" class="checkbox col-12">
                         <span></span>
-                        <p class="d-inline mx-2 mb-0" style="width: calc(100% - 40px);">{{categories[$index]?.name}}</p>
+                        <p class="d-inline mx-2 mb-0 category_name">{{categories[$index]?.name}}</p>
                         <span> ({{categories[$index]?.products_count + categories[$index]?.services_count}}) </span>
                     </label>
                 </ng-container>

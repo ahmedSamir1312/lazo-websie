@@ -13,7 +13,7 @@
       }
     </div> 
   
-    <div class="main_gallery col-lg-10 col-md-9 col-9 m-auto align-self-center px-1" style="border-radius:5px;"> 
+    <div class="main_gallery col-lg-10 col-md-9 col-9 m-auto align-self-center px-1"> 
         <owl-carousel-o [options]="sliderOptions" #slider (dragging)="isDragging($event)"> 
           @for( big_image of productImages  ; track big_image; let index=$index) { 
             <ng-container> 

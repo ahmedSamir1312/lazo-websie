@@ -107,9 +107,12 @@ export class MobileNavbarComponent implements OnInit {
       timer(100).subscribe((res:any)=>{
         this.showMenu=false; 
         (<HTMLInputElement>document.getElementById('menu-toggle')).checked=false;
-        this.router.navigate(['/'])
+        this.router.navigate(['/']).then(()=>{
+          this.service.Home().subscribe((res:any)=>{
+            this.service.setPublicHomeRefresh(res);
+          });
       })
-     
+    })
     } 
     // else {
     //   // this.service.Home().subscribe((res:any)=>{

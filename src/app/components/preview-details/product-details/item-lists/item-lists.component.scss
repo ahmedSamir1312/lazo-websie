@@ -196,6 +196,13 @@
     //   margin-left: 32px;
     // } 
   }
+  
+  .parent_checkbox {
+    position: absolute;
+    z-index:8;
+    right: 0px;  
+    top:0px;
+  }
 
   input[type="button"] {
     background-color:transparent ; 

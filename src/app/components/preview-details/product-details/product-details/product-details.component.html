@@ -1,7 +1,7 @@
 <section class="product_details" [ngClass]="{'p-0': isMobile }"> 
 
   <div class="row"> 
-      <div class="col-12 align-self-center " [ngClass]="{'my-2': isMobile , ' mt-3 mb-4':!isMobile}"> 
+      <div class="col-12 align-self-center " [ngClass]="{'my-2': isMobile , 'mt-3 mb-4':!isMobile}"> 
         <h1 class="fw-bold mb-0">   
           <a class="lazo_title" (click)="back()" href="javascript:void(0);" role="button"> <!--[routerLink]="['/']"   [routerLink]="['/filter']" [queryParams]="{ type:type+'s' }"-->    
             <img src="assets/icons/Arrow_Left.svg" alt="arrow" loading="lazy">  
@@ -20,13 +20,7 @@
               @for( image of details?.images ; track image ) {
                   <ng-template carouselSlide>
                       <div class="banner">  
-                          <div class="bannerPhoto" [lazyBackground]="image?.imagePath" style="   
-                          background-position: center;
-                          background-repeat: no-repeat;
-                          background-size: cover;
-                          min-height: 250px;
-                          margin-top:10px 
-                          "> </div>  
+                          <div class="bannerPhoto" [lazyBackground]="image?.imagePath"> </div>  
                       </div>
                   </ng-template> 
               }
@@ -36,9 +30,9 @@
           <owl-carousel-o  [options]="customOptions" >
               @for(banner of [].constructor(2); track banner ) {
                   <ng-template carouselSlide >
-                      <div class="banner ph-item col-12" style="height:400px ;margin-bottom:0px; ">
+                      <div class="banner ph-item col-12">
                           <div class="ph-col-12">
-                              <div class="ph-picture" style="height: 100%;"></div>
+                              <div class="ph-picture h-100"></div>
                           </div>
                       </div>
                   </ng-template> 
@@ -55,9 +49,9 @@
         <owl-carousel-o  [options]="customOptions" >
           @for(banner of [].constructor(2); track banner ) {
               <ng-template carouselSlide >
-                  <div class="banner ph-item col-12" style="height:400px ;margin-bottom:0px; ">
+                  <div class="banner ph-item col-12">
                       <div class="ph-col-12">
-                          <div class="ph-picture" style="height: 100%;"></div>
+                          <div class="ph-picture h-100"></div>
                       </div>
                   </div>
               </ng-template> 
@@ -284,9 +278,9 @@
           <owl-carousel-o [options]="ProductOptions">
               @for(product of related_data ; track product ) {
                 <ng-template carouselSlide>
-                    <div class="card">
+                    <!-- <div class="card"> -->
                         <app-product [data]="{type:type,values:product}"> </app-product> 
-                    </div>
+                    <!-- </div> -->
                 </ng-template> 
               }
           </owl-carousel-o>

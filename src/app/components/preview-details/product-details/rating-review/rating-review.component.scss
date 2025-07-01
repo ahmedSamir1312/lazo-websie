@@ -1,5 +1,8 @@
 .sold_by , .total_rates {
-
+    .review_border {
+      border-right: 1px solid #D9D9D9;
+      border-left: inherit;
+    }
     // background-color: #fff;
     // padding: 15px ;
     border-radius: 5px ;
@@ -47,5 +50,9 @@
         }
     }
  
+}
+
+.sold_by {
+  background-color:#f8f8f8;
 }
  

@@ -42,16 +42,17 @@
                     @if((items?.price && !items?.price_after_discount) || items?.price == items?.price_after_discount){ 
                         <span class="fw-bold"> {{items?.price}} 
                             <!-- {{'APP.SHORT_SAR'|translate}} -->
-                            <img  src="assets/icons/sar.svg" alt="sar" height="16px" title="product">
+                            <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px" title="product">
                         </span>
                     }
                     @else if(items?.price != items?.price_after_discount){
                         <span class="fw-bold"> {{items?.price_after_discount}}
                              <!-- {{'APP.SHORT_SAR'|translate}} -->
-                             <img src="assets/icons/sar.svg" alt="sar" height="16px" title="product">
+                             <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px" title="product">
                         </span>
                         <span class="mx-1"> 
-                            <del class="text-secondary" style="font-size :14px">{{items?.price}}
+                            <del class="text-secondary">
+                             {{items?.price}}
                              <!-- {{'APP.SHORT_SAR'|translate}} -->
                              <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px" title="product">
                             </del>

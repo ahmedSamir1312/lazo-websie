@@ -156,16 +156,22 @@ export class NavbarComponent implements OnInit {
   }
 
   goHome() {
-    this.top_service.setPublicSearchRefresh(null) 
-    if(this.router.url!='/') {
-      this.router.navigate(['/'])
-    } 
-    else {
-      // this.service.Home().subscribe((res:any)=>{
-      //   this.service.setPublicHomeRefresh(res)
+    this.top_service.setPublicSearchRefresh(null) ;
+ 
+   
+    // if(this.router.url!='/') { 
+      this.router.navigate(['/']).then(()=>{
+        this.service.Home().subscribe((res:any)=>{
+          this.service.setPublicHomeRefresh(res);
+        });  
+      })
+
+    // }  
+    // else {
+     // this.service.Home().subscribe((res:any)=>{
+       // this.service.setPublicHomeRefresh(res)
       // })
-    }
-  
+    // }
   }
 
   Logout() {

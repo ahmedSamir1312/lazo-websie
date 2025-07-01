@@ -40,31 +40,24 @@
         color:$danger;
        
         & > span:nth-of-type(1) {
-            border: 10px solid  $danger;
-            animation: bounce 250ms;
-            &::before {
-              content: '';
-              position: absolute;
-             // top: 8px;
-              // left: 3px;
+          border: 10px solid  $danger;
+          animation: bounce 250ms;
+          &::before {
+            content: '';
+            // position: absolute;
+            // top: 8px;
+            // left: 2px;
 
-              top:20px;
-              left: 2px;
-              padding: 5px 2px;
-              border-right: 3px solid transparent;
-              border-bottom: 3px solid transparent;
-              transform: rotate(45deg);
-              transform-origin: 0% 100%;
-              animation: checked-box 125ms 250ms forwards;
-              filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(7500%) hue-rotate(142deg) brightness(102%) contrast(102%);
-
-              @media (max-width:768px) {  
-                top:6px;
-              }
-              @media (max-width:375px) {  
-                top:15px;
-              }
-            }
+            // left: 3px;
+            // top:20px;
+            padding: 5px 2px;
+            border-right: 3px solid transparent;
+            border-bottom: 3px solid transparent;
+            transform: rotate(45deg);
+            // transform-origin: 0% 100%;
+            animation: checked-box 125ms 250ms forwards;
+            filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(7500%) hue-rotate(142deg) brightness(102%) contrast(102%);
+          }
         }
       }
     }
@@ -103,6 +96,15 @@
     }
   }
   
+  .category_checkbox {
+    position: relative; 
+    width: 95%;
+  }
+
+  .category_name {
+    width: calc(100% - 40px);
+  }
+
   input {
     text-indent: 20px;
   }

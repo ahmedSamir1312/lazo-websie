@@ -32,13 +32,13 @@
             @if(form.value.order_type=='receiver_order'){
                 <h2 class="fw-bold mx-2">{{'ORDERS.RECIPIENT_INFO'|translate}}</h2>
                 <div class="col-12">
-                    <div class="recipient mb-3 p-3" style="background-color:#F9F9F9;border:1px solid #E9EAEF ;border-radius: 5px;"> 
+                    <div class="recipient mb-3 p-3" > 
                             <div class="row"> 
-                                <div class="col-11 align-self-center">
+                                <div class="col-lg-11 col-md-10 col-9 align-self-center">
                                     <h3 class="mb-1">{{'CART.ASK_ADDRESS'|translate}}</h3>
                                     <p class="text-secondary">{{'CART.ASK_DESCRIPTION'|translate}} </p>
                                 </div>
-                                <div class="col-1 text-end align-self-center">
+                                <div class="col-lg-1 col-md-2 col-3 text-end align-self-center">
                                     <mat-slide-toggle class="example-margin" [checked]="showMap" (change)="changeRecipientStatus($event)"></mat-slide-toggle>
                                 </div>
                             </div>
@@ -137,8 +137,7 @@
                     </div>
                 }
             </div>
-        }
- 
+        
             <div class="mat_inpt col-12 mb-3"> 
                 <mat-form-field>
                     <mat-label [ngClass]="{'is-invalid':submitted && f?.receiver_address_details?.errors}">{{'PLACEHOLDERS.ADDRESS_DETAILS'|translate}}  </mat-label>
@@ -150,7 +149,7 @@
                     }
                 </mat-form-field>
             </div>
-            @if(!showMap){ 
+             
             <div class="col-12 mb-3 mt-2 checkbox">
                 <input id="save_address" type="checkbox" (change)="saveAddress($event)" #checkbox>  
                 <label for="save_address" class="checkbox col-12">
@@ -195,13 +194,13 @@
  
             @if(form.value.order_type !='self_order'){  
             <div class="col-12 ">
-                <div class="recipient p-3 mb-3" style="background-color:#F9F9F9;border:1px solid #E9EAEF ;border-radius: 5px; "> 
+                <div class="recipient p-3 mb-3"> 
                     <div class="row"> 
-                        <div class="col-lg-11 col-md-10 col-10  align-self-center">
+                        <div class="col-lg-11 col-md-10 col-9  align-self-center">
                             <h3 class="mb-1"> {{'CART.SECRET_IDENTITY'|translate}}</h3>
                             <p class="text-secondary"> {{'CART.SECRET_IDENTITY_DETAILS'|translate}} </p>
                         </div>
-                        <div class="col-lg-1 col-md-2 col-2 text-end align-self-center">
+                        <div class="col-lg-1 col-md-2 col-3 text-end align-self-center">
                             <mat-slide-toggle class="example-margin" formControlName="is_identity_secret" (change)="identityChange($event)"></mat-slide-toggle>
                         </div>
                     </div>

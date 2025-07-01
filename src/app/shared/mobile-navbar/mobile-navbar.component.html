@@ -1,6 +1,6 @@
 <section class="mobile-nav" [ngStyle]="{'height': showMenu==true ? '100vh' : 'auto' ,'overflowY': showMenu==true ? 'scroll' : 'hidden' }">
     <div class="top-nav">
-        <div  class="d-flex w-100 text-dark" style="width: calc(100% - 20px);justify-content: space-between;"> <!-- accountTogggle=true ;pofileToggle=true ; bellsToggle=true ; cartToggle=true"-->
+        <div class="d-flex w-100 text-dark back_home"> <!-- accountTogggle=true ;pofileToggle=true ; bellsToggle=true ; cartToggle=true"-->
           <img src="assets/shared/logo.svg" alt="logo"  loading="lazy" height="35px" (click)="goHome()"> 
             <div class="align-self-center"> 
                 <a class="nav_mobile_icons" (click)="categoryMenuToggle(menuToggle)" href="javascript:void(0);" role="button">

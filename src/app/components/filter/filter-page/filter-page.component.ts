@@ -430,8 +430,7 @@ export class FilterPageComponent  implements OnInit {
      this.filterSellers(this.scroll_form)
    }
  }  
-
-
+ 
   localSearchValue(value:any) {
     if(value) {
       // this.top_service.setLocalSearchRefresh(value)
@@ -460,7 +459,7 @@ export class FilterPageComponent  implements OnInit {
       this.hide_clear_btn = true ;
     
     }
-    // console.log("selected_values",this.selected_values)
+   // console.log("selected_values ",this.selected_values ,this.mob_toggle_filter)
     if(this.selected_values.length==0 && this.mob_toggle_filter==true) { //here
       this.resetForm();
     }

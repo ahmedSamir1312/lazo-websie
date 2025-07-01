@@ -272,7 +272,7 @@ export class CartComponent implements OnInit {
       this.cart.addToWishList(type,id,(in_wishlist== false ) ? (null) :(collection_id)).subscribe((res:any)=>{
         if(res?.status) {
          //console.log("addToWishList",res)
-          if(!res?.data?.in_wishlist) {
+          if(res?.data?.in_wishlist) {
             this.snackBar.open('Added to Default!', 'Close', {
               duration:1000,
               horizontalPosition:'start',
@@ -290,7 +290,7 @@ export class CartComponent implements OnInit {
               this.cart_items.forEach((providers:any,index:any) => {
                 if(provider_id == providers?.id) {
                   this.cart_items[index].items.forEach((item:any)=>{
-                    if(item.product) { 
+                    if(item?.product?.id == id) { 
                       item.product.in_wishlist=res?.data?.in_wishlist;
                       item.product.wishlist_collection_id =res?.data?.collection_id;
                     }
@@ -303,7 +303,7 @@ export class CartComponent implements OnInit {
               this.cart_items.forEach((providers:any,index:any) => {
                 if(provider_id == providers?.id) {
                   this.cart_items[index].items.forEach((item:any)=>{
-                    if(item.service) { 
+                    if(item.service?.id == id) { 
                       item.service.in_wishlist=res?.data?.in_wishlist;
                       item.service.wishlist_collection_id =res?.data?.collection_id;
                     }
