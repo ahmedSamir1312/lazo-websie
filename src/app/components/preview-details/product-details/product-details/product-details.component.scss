@@ -73,17 +73,38 @@
     }
   }
   
+  // .item_border {
+  //   &::after {
+  //     content: '';
+  //     position: relative;
+  //     top:10px ;
+  //     background-color:#D9D9D9;
+  //     height:2px;
+  //     width: 100%;
+  //     margin-bottom: 10px;
+  //   }
+  // }
   .item_border {
+    position: relative;
+    padding-bottom: 15px;
+  
     &::after {
       content: '';
-      position: relative;
-      top:10px ;
-      background-color:#D9D9D9;
-      height:2px;
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
       width: 100%;
-      margin-bottom: 10px;
+      background-color: #D9D9D9;
+    }
+ 
+    p {
+      white-space: normal; 
+      word-break: break-word;
     }
   }
+  
+  
   
   ::ng-deep {
   .product_carousel .owl-carousel .owl-nav.disabled {
@@ -171,7 +192,7 @@
     // display: flex;
     // flex-direction: column;
     // gap: 5px;
-  
+    
     .tooltip-content {
       display: inline-flex;
       align-items: center;

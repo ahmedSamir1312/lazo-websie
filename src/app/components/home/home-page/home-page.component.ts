@@ -10,17 +10,18 @@ import { HttpClientModule } from '@angular/common/http';
  
 import { CommonModule } from '@angular/common';
 import { EmptyProductComponent } from '../../../shared/empty-product/empty-product.component';
-import { LazyBackgroundDirective } from '../../../directives/lazy-background.directive';
+ 
 import Aos from 'aos';
  
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MobileCategortyOccasionComponent } from '../mobile-categorty-occasion/mobile-categorty-occasion.component';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { NgxSpinnerService } from 'ngx-spinner';
-
+ 
+import { LazyBackgroundDirective } from '../../../directives/lazy-background.directive';
 // import OpenAI from "openai";
-  
-@Component({
+ 
+@Component({  
   selector: 'app-home-page', 
   standalone: true,
   imports:[HttpClientModule , TranslateModule,  RouterModule ,CommonModule, CarouselModule ,ProductComponent ,LazyBackgroundDirective,EmptyProductComponent , MobileCategortyOccasionComponent  ],    
@@ -31,6 +32,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 export class HomePageComponent implements OnInit{
   mob_toggle:boolean=false;
   lang:any='en';
+   
   slidesStore:any = [
     {path:'assets/main_banner.svg' ,id:'1' ,alt:'1' ,title:'test'} ,
     {path:'assets/main_banner.svg' ,id:'2' ,alt:'2',title:'test'} ,
@@ -183,6 +185,7 @@ export class HomePageComponent implements OnInit{
       } else {
        this.mob_toggle=false
       }
+   
     });
 
 // const openai = new OpenAI();
@@ -205,12 +208,7 @@ export class HomePageComponent implements OnInit{
   
   ngOnInit(): void {
    Aos.init();  
-  //  this.topHomeData() ;
-  //  this.homeBanners();
-  //  this.topSeller();
-  //  this.topProducts();
-  //  this.topServices();
-  //  console.log("HOOOOOMMMMMEEEEEEE222222" )
+ 
   }
 
   ngAfterViewInit() {
@@ -235,11 +233,10 @@ export class HomePageComponent implements OnInit{
       }
     });
   }
-
+ 
   homeBanners(){
     this.public_service.homeBanners.pipe(map((response:any)=>response)).subscribe((banners:any)=>{
       this.banners_arr=banners ;
-    //  console.log("homeBanners",this.banners_arr)
     })
   }
 

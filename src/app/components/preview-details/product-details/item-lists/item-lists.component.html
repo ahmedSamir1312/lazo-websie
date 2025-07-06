@@ -30,7 +30,7 @@
                                     
                                         <div class="col-lg-4 col-md-6 col-6  item_price align-self-center">    
                                             <div class="checkbox position-relative"> 
-                                                <input [id]="'rate'+parent_index+child_index" type="checkbox" [formControlName]="child_index" (change)="checkValue()"  [checked]="f['lists']['controls'][parent_index]['controls']['items']['controls'][child_index].value==true" > 
+                                                <input [id]="'rate'+parent_index+child_index" class="position-absolute" type="checkbox" [formControlName]="child_index" (change)="checkValue()"  [checked]="f['lists']['controls'][parent_index]['controls']['items']['controls'][child_index].value==true" > 
                                                 <label [for]="'rate'+parent_index+child_index" class="checkbox parent_checkbox w-100 justify-content-end">    
                                                     <span></span>
                                                     <span class="text-secondary">&#43; ({{detail_lists[parent_index].items[child_index]?.price}} 

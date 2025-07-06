@@ -1,5 +1,5 @@
 import { ApplicationConfig, importProvidersFrom } from '@angular/core';
-import { provideRouter, withComponentInputBinding, withRouterConfig } from '@angular/router';
+import { provideRouter, withRouterConfig } from '@angular/router';
 import { routes } from './app.routes';
 import { provideClientHydration } from '@angular/platform-browser';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
@@ -29,25 +29,20 @@ import { EventEmitterService } from './services/event-emitter.service';
 //   ChevronLeft,
 // };
 import { NgxSpinnerModule } from 'ngx-spinner';
+
 export function HttpLoaderFactory(httpClient: HttpClient) {
   return  new  TranslateHttpLoader(httpClient, './assets/i18n/', '.json');
 }
 
 export const appConfig: ApplicationConfig = { 
    providers: [
-     importProvidersFrom(HttpClientModule),
-    
-     provideClientHydration(), 
+    provideClientHydration(), 
      provideAnimationsAsync() ,
-    //  importProvidersFrom(FeatherModule.pick(icons)) ,
-    // importProvidersFrom( FeatherModule.pick({ ChevronRight, ChevronLeft })) ,
      provideAnimations(),
      provideToastr({timeOut: 10000, positionClass: 'toast-bottom-left',  preventDuplicates: true, closeButton: true,  progressBar: true}),
      provideHttpClient(withInterceptors([jwtInterceptor ,errorInterceptor])  ) ,
-    //  provideRouter(routes),
-     provideRouter(routes,  withRouterConfig({ onSameUrlNavigation: 'reload' })),
- 
-    NgxSpinnerModule  ,
+     provideRouter(routes,  withRouterConfig({ onSameUrlNavigation: 'reload' })), 
+     NgxSpinnerModule  ,
     //  FontAwesomeModule,
      BrowserAnimationsModule,
      BsModalService,
@@ -63,7 +58,7 @@ export const appConfig: ApplicationConfig = {
      RefactorCheckoutService,
      EventEmitterService,
      MatDialogModule,
-    importProvidersFrom(TranslateModule.forRoot({
+    importProvidersFrom(HttpClientModule ,TranslateModule.forRoot({
     defaultLanguage: 'en',
         loader: {
             provide: TranslateLoader,

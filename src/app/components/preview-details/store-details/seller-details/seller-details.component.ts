@@ -1,27 +1,27 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ViewEncapsulation } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatTabsModule } from '@angular/material/tabs';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { StoreCategoriesProductsComponent } from '../store-categories-products/store-categories-products.component';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
-import { SearchByNamePipe } from '../../../../pipes/search-by-name.pipe';
-import { ReadMoreDescriptionComponent } from '../../../../shared/read-more-description/read-more-description.component';
+// import { SearchByNamePipe } from '../../../../pipes/search-by-name.pipe';
+// import { ReadMoreDescriptionComponent } from '../../../../shared/read-more-description/read-more-description.component';
 import { RatingReviewComponent } from '../../product-details/rating-review/rating-review.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { FilterStoreCategoriesComponent } from '../filter-store-categories/filter-store-categories.component';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
-import { FilterService } from '../../../../services/filter.service';
+// import { FilterService } from '../../../../services/filter.service';
 import { DetailsService } from '../../../../services/details.service';
-import { NgxSpinnerService } from 'ngx-spinner';
+// import { NgxSpinnerService } from 'ngx-spinner';
   
  
 @Component({
   selector: 'app-seller-details',
   standalone: true,
-  imports: [CommonModule ,TranslateModule,RouterModule ,FormsModule, MatButtonModule, MatMenuModule , ReactiveFormsModule ,NgSelectModule,MatTabsModule,StoreCategoriesProductsComponent ,ReadMoreDescriptionComponent ,RatingReviewComponent , FilterStoreCategoriesComponent],
+  imports: [CommonModule ,TranslateModule,RouterModule ,FormsModule, MatButtonModule, MatMenuModule , ReactiveFormsModule ,NgSelectModule,MatTabsModule,StoreCategoriesProductsComponent ,RatingReviewComponent , FilterStoreCategoriesComponent],
   templateUrl: './seller-details.component.html',
   styleUrl: './seller-details.component.scss',
  

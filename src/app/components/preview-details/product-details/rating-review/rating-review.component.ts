@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
-import { ReadMoreDescriptionComponent } from '../../../../shared/read-more-description/read-more-description.component';
+// import { ReadMoreDescriptionComponent } from '../../../../shared/read-more-description/read-more-description.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { CeilPipe } from '../../../../pipes/ceil.pipe';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
@@ -9,7 +9,7 @@ import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 @Component({
   selector: 'rating-review',
   standalone: true,
-  imports: [CommonModule ,TranslateModule, ReadMoreDescriptionComponent,CeilPipe],
+  imports: [CommonModule ,TranslateModule, CeilPipe],
   templateUrl: './rating-review.component.html',
   styleUrl: './rating-review.component.scss'
 })

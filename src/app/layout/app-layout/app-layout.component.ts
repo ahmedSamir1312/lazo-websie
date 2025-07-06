@@ -43,13 +43,7 @@ export class AppLayoutComponent implements OnInit{
       behavior: 'smooth',
     }) ;
     
-    if((this.router.url.split('/')[1] == 'product') || this.router.url.split('/')[1] == 'service') {
-      this.isDetailsPage=true
-    }
-    else {
-      this.isDetailsPage=false
-    }
-
+     
     // this.observer.observe(['(max-width:500px)']).subscribe((screenSizes: any) => {
     //   if (screenSizes.matches) {
     //    this.mob_toggle=true
@@ -63,31 +57,30 @@ export class AppLayoutComponent implements OnInit{
           if (screenSizes.breakpoints[Breakpoints.XSmall] ) { // mobile and tablet
             this.mob_toggle_filter=true
             this.mob_toggle=true
-            
+            if((this.router.url.split('/')[1] == 'product') || this.router.url.split('/')[1] == 'service') {
+              this.isDetailsPage=true
+            }
+            else {
+              this.isDetailsPage=false
+            }
           } 
           else if( screenSizes.breakpoints[Breakpoints.Small]) {
             this.mob_toggle_filter=true
             this.mob_toggle=true //here
+            this.isDetailsPage=false
             // document.body.style.overflowY = 'auto';
           }
           else if( screenSizes.breakpoints[Breakpoints.Medium] ||  screenSizes.breakpoints[Breakpoints.Large]  || screenSizes.breakpoints[Breakpoints.XLarge]  ) {
             this.mob_toggle_filter=false
             this.mob_toggle=false
             this.filterHide=false;
-            
+            this.isDetailsPage=false
           }
         }
-        //console.log("screenSizes.matches",screenSizes.matches)
     });
-
-    // this.observer.observe(['(max-width:425px)'] ).subscribe((screenSizes: any) => { 
-    //   if (screenSizes.matches) { 
-
-    //   }
-    // })
-
+  
     this.filter_service.getRefreshSideFilter().subscribe((value:any)=>{
-      // console.log("SSSSSSSS",typeof(value))
+      // console.log("getRefreshSideFilter",typeof(value))
       if(typeof(value)=='boolean') {  
         this.filterHide = value;
         if(this.filterHide) {

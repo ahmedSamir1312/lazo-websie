@@ -94,9 +94,11 @@ export class MobileNavbarComponent implements OnInit {
   }
   
   toggleNavbar(event:any) {
-    if(event.target.checked==true){
-      this.showMenu=true
-      this.collectionList()
+    if(event.target.checked==true){ 
+      this.showMenu=true;
+      if(this.user && Object.keys(this.user).length!=0){
+        this.collectionList();
+      }
     }else {
       this.showMenu=false 
     }

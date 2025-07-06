@@ -7,7 +7,7 @@ import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { ItemListsComponent } from '../item-lists/item-lists.component';
 import { filter} from 'rxjs';
 import { VerticalGalleryComponent } from '../../../../shared/vertical-gallery/vertical-gallery.component';
-import { ReadMoreDescriptionComponent } from '../../../../shared/read-more-description/read-more-description.component';
+// import { ReadMoreDescriptionComponent } from '../../../../shared/read-more-description/read-more-description.component';
 import { ProductComponent } from '../../../../shared/product/product.component';
 import { UrlService } from '../../../../services/url.service';
 import { FilterService } from '../../../../services/filter.service';
@@ -23,7 +23,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 @Component({
   selector: 'app-product-details',
   standalone: true,
-  imports: [ CommonModule,RouterModule ,TranslateModule ,CarouselModule,FormsModule ,VerticalGalleryComponent ,RatingReviewComponent ,LazyBackgroundDirective,ReadMoreDescriptionComponent ,ProductDetailsPlaceholderComponent ,ProductComponent ,ItemListsComponent], 
+  imports: [ CommonModule,RouterModule ,TranslateModule ,CarouselModule,FormsModule ,VerticalGalleryComponent ,RatingReviewComponent ,LazyBackgroundDirective ,ProductDetailsPlaceholderComponent ,ProductComponent ,ItemListsComponent], 
   templateUrl: './product-details.component.html',
   styleUrl: './product-details.component.scss',
   encapsulation: ViewEncapsulation.None

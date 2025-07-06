@@ -15,11 +15,12 @@ import { StopParentOndragDirective } from '../../directives/stop-parent-ondrag.d
  
 import {MatSnackBar, MatSnackBarModule} from '@angular/material/snack-bar';
 import { NewWishlistFolderComponent } from '../../components/account/wishlist-collections/new-wishlist-folder/new-wishlist-folder.component';
+import { NgxImageSwiperModule, NgxSwiperConfig } from 'ngx-image-swiper';
 // import Aos from 'aos';
 @Component({
   selector: 'app-product',
   standalone: true,
-  imports: [CommonModule ,HttpClientModule , RouterModule ,TranslateModule ,MatSnackBarModule,CarouselModule ,LazyBackgroundDirective ,StopParentOndragDirective] ,  
+  imports: [CommonModule ,HttpClientModule , RouterModule ,TranslateModule ,NgxImageSwiperModule,MatSnackBarModule,CarouselModule ,LazyBackgroundDirective ,StopParentOndragDirective] ,  
   templateUrl: './product.component.html',
   styleUrl: './product.component.scss'
 })
@@ -33,6 +34,16 @@ export class ProductComponent implements OnInit {
   sent_type:any ;
   customOptions : OwlOptions ;
   isDragging:boolean=false
+
+  swiperConfig: NgxSwiperConfig = {
+    navigation:false,
+    navigationPlacement: 'inside',
+    pagination: true,
+    paginationPlacement: 'outside',
+    loop:true,
+    keyboardNavigation:true
+  };
+  
   constructor(private observer:BreakpointObserver , private snackBar: MatSnackBar, public router:Router , private cart:CartService  ,public modalService: BsModalService, public service:PublicService, private toastr:ToastrService) {
     this.observer.observe([ Breakpoints.XSmall, Breakpoints.Small , Breakpoints.Medium  ]).subscribe((screenSizes: any) => {  //['(max-width:500px)']
       if (screenSizes.matches) {

@@ -16,7 +16,8 @@
                     <div class="about_store text-start mt-2">
                         <h2 class="mb-1">{{'STORE_DETAILS.ABOUT'|translate}}</h2>
                         @if(details?.bio) {  
-                          <read-more-description [data]="details?.bio"></read-more-description>
+                          <!-- <read-more-description [data]="details?.bio"></read-more-description> -->
+                         <p class="mb-0">{{details?.bio}}</p> 
                         }
                     </div>
                 </div>

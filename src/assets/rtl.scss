@@ -1,5 +1,14 @@
 body:lang(ar){
   direction: rtl;
+
+
+  ngx-image-swiper {
+    direction: ltr !important;
+
+  //  .swiper-wrapper {
+  //     flex-direction: row-reverse !important; 
+  //   }
+  }
   /////////////bootstrap//////////////
   .navbar-nav {
     padding-right: 0 !important;
@@ -192,12 +201,7 @@ body:lang(ar){
     margin-right: 5px !important; 
     margin-left: 12px !important;
   }
-
-  .checkbox input:checked + label > span::before {
-    left: 0px !important;
-    right: 10px !important;
-  }
-  
+ 
   .about_store , .review_title{
     text-align: right !important;
   }
@@ -339,6 +343,14 @@ body:lang(ar){
     .review_border {
       border-left: 1px solid #D9D9D9 !important;
       border-right: inherit !important;
+    }
+  }
+
+  .tooltip-content {
+    a.tooltip-icon {
+      &:hover::before {
+        top: -45px !important;
+      }
     }
   }
 //////////////////////Orders///////////////////////

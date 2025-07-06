@@ -26,7 +26,8 @@
                     <div class="row sold_by mb-3 py-3 px-2">  <!-- mx-1 -->
                         @if(feed?.rating_comment) {  
                             <div class="col-12 prevent-column-overflow">  
-                                <read-more-description [data]="feed?.rating_comment"></read-more-description>
+                                <!-- <read-more-description [data]="feed?.rating_comment"></read-more-description> -->
+                                <p class="mb-0"> {{feed?.rating_comment}}</p>
                             </div>
                         }
                         <div class="col-md-12"> 
@@ -53,9 +54,9 @@
                 }
             
                 @if(feeds.length>3) {  
-                    <div class="row justify-content-end my-3" > 
-                        <div class="col-md-4 col-12 px-0 " [ngClass]="{' text-center': isMobile , ' text-end':!isMobile}">
-                            <button class="btn btn-outline-danger" (click)="toggleShow=!toggleShow"> {{'PRODUCT_DETAILS.VIEW'|translate}} {{( (toggleShow) ? ('BUTTONS.LESS') : ('BUTTONS.MORE') ) |translate}}  {{'PRODUCT_DETAILS.REVIEWS'|translate}}   </button>
+                    <div class="row my-3"  [ngClass]="{'justify-content-center': isMobile , 'justify-content-end':!isMobile}"> 
+                        <div class="col-xl-3 col-lg-4 col-md-5 col-11 px-0" [ngClass]="{' text-center': isMobile , ' text-end':!isMobile}">
+                            <button class="btn btn-outline-danger w-100" (click)="toggleShow=!toggleShow"> {{'PRODUCT_DETAILS.VIEW'|translate}} {{( (toggleShow) ? ('BUTTONS.LESS') : ('BUTTONS.MORE') ) |translate}}  {{'PRODUCT_DETAILS.REVIEWS'|translate}}   </button>
                         </div> 
                     </div>
                 }

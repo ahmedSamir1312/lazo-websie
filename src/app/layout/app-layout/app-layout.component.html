@@ -6,13 +6,14 @@
     <mobile-navbar (cartEvent)="cartMenuToggle($event)" (notificationEvent)="bellMenuToggle($event)"  (categoryMenuEvent)="menuToggle($event)"></mobile-navbar>
   }
     <!-- <app-topbar-filter></app-topbar-filter>  -->
- 
+    <div class="content position-relative"  [ngStyle]="{'bottom' : isDetailsPage==true ? '70px' : '0px'}"  > 
     <div class="container" >
-        <div class="content"  [ngStyle]="{'bottom' :( mob_toggle==true && isDetailsPage==true )? '70px' : '0'}"  >   <!--position-relative-->
+        
            <router-outlet></router-outlet> 
         </div>
-    </div>
+    
     <app-footer></app-footer>
+  </div>
 </section>
  
 <!--[@slideInOut]="menuState" -->

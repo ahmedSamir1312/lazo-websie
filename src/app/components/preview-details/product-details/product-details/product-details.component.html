@@ -1,5 +1,5 @@
 <section class="product_details" [ngClass]="{'p-0': isMobile }"> 
-
+ 
   <div class="row"> 
       <div class="col-12 align-self-center " [ngClass]="{'my-2': isMobile , 'mt-3 mb-4':!isMobile}"> 
         <h1 class="fw-bold mb-0">   
@@ -116,18 +116,19 @@
             </div>
 
           </div>
-            
+          
             <div class="row item_border"> 
             @if(details?.description) {  
               <div class="col-lg-12 col-12 m-auto">
                 <h2 class="mb-0 mt-2 fw-bold">{{'PRODUCT_DETAILS.DESCRIPTION'|translate}}</h2>
-                <div class="text-secondary">
-                  <read-more-description [data]="details?.description"></read-more-description>
-                </div>
+                <!-- <div class="text-secondary"> -->
+                  <p class="mb-0 text-secondary"> {{details?.description}}</p>
+                  <!-- <read-more-description [data]="details?.description"></read-more-description> -->
+                <!-- </div> -->
               </div>
             }
             </div> 
-  
+           
             <div class="row item_border"> 
               <div class="col-lg-12 col-12 mt-3 m-auto ">
                 
@@ -243,12 +244,11 @@
             </div>
             <div class="col-12"> 
           
-            @if(isEmptyObject(details)) { <!-- item_id:details?.id -->
+            @if(isEmptyObject(details)) { 
               <item-lists [data]="{data:details?.lists  , in_cart:details?.in_cart , item:details , cart_item_id: details?.cart_item_id}"></item-lists>   
             }  
             </div>
           
-          <!--here-->
         </div>
       </div>
     } 
@@ -287,7 +287,7 @@
       </div>  
     </div>
   }
-
+ 
 </section>
 
 
