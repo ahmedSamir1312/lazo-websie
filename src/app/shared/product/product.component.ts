@@ -32,7 +32,7 @@ export class ProductComponent implements OnInit {
   items:any=[];
   type:any=''; 
   sent_type:any ;
-  customOptions : OwlOptions ;
+  customOptions !: OwlOptions ;
   isDragging:boolean=false
 
   swiperConfig: NgxSwiperConfig = {
@@ -52,33 +52,37 @@ export class ProductComponent implements OnInit {
       } else {
         this.isMobile = false;
       }
+      this.customOptions  = {
+        rtl:false,
+        loop: false,
+        rewind: false,
+        mouseDrag: (this.isMobile ? false: true),
+        touchDrag: (this.isMobile ? false: true),
+        pullDrag: (this.isMobile ? false: true),
+        // mouseDrag: true ,
+        // touchDrag:  true ,
+        // pullDrag: true ,
+        navSpeed: 700,
+        navText: ['',''],
+        dots: true,
+        autoHeight: true,
+        autoWidth: true,
+        responsive: {
+          0: {
+            items: 1,
+          },
+          600: {
+            items: 1,
+          },
+          1000: {
+            items: 1,
+          }
+        },
+        nav: false
+      }
     })
 
-    this.customOptions  = {
-      rtl:false,
-      loop: false,
-      rewind: false,
-      mouseDrag: (this.isMobile ? false: true),
-      touchDrag: (this.isMobile ? false: true),
-      pullDrag: (this.isMobile ? false: true),
-      navSpeed: 700,
-      navText: ['',''],
-      dots: true,
-      autoHeight: true,
-      autoWidth: true,
-      responsive: {
-        0: {
-          items: 1,
-        },
-        600: {
-          items: 1,
-        },
-        1000: {
-          items: 1,
-        }
-      },
-      nav: false
-    }
+   
   } 
   ngOnInit(): void {
     // Aos.init();  
@@ -203,7 +207,7 @@ export class ProductComponent implements OnInit {
   }
 
   viewItemsDetails(event:MouseEvent ,item_id:any) {
-     if (!this.isDragging ) {
+     if (this.isDragging ) {
        event.preventDefault(); 
      }
      else { 

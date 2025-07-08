@@ -25,7 +25,7 @@ import { CountriesComponent } from "../countries/countries.component";
   styleUrl: './mobile-navbar.component.scss'
 })
 export class MobileNavbarComponent implements OnInit {
- 
+  count:number=0;
   @Output() cartEvent = new EventEmitter<boolean>();
   @Output() notificationEvent = new EventEmitter<boolean>();
   cartToggle:boolean=true ;
@@ -41,6 +41,16 @@ export class MobileNavbarComponent implements OnInit {
   constructor(private auth:AuthService ,private cart:CartService , public service:PublicService,private router:Router ,public modalService: BsModalService) { 
     this.auth.currentUser.subscribe((currentUserSubject:any) => {
       this.user = currentUserSubject ; 
+    })
+
+
+    this.service.getCartNotificationRefresh().subscribe((res:any)=>{
+      if(res) {
+        this.count=res
+      }
+      else {
+        this.count=0
+      }
     })
   }
  
@@ -125,9 +135,11 @@ export class MobileNavbarComponent implements OnInit {
   }
 
   Logout() {
-    this.user={}
+    this.user={};
+    sessionStorage.removeItem('cart_count');
     localStorage.removeItem("current_admin") ;
     localStorage.removeItem("token") ;
+    this.service.setCartNotificationRefresh(0) 
     this.cart.setRefreshSelectedList({list:{} , in_cart:false})
     this.auth.logout();
     // this.auth.currentUserSubject.next(null);

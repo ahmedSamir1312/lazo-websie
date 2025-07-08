@@ -16,7 +16,7 @@
     <div class="col-xl-4 col-lg-5 col-md-6 col-12 pb-0 mt-3" [ngClass]="{'p-0': isMobile }">   
       @if(isMobile) {  
         @if(details?.images.length!=0 ) {
-          <owl-carousel-o [options]="customOptions" class="product_banner" [ngClass]="{'empty_carousel': details?.images.length}">
+          <owl-carousel-o [options]="customOptions" class="product_banner" > <!-- [ngClass]="{'empty_carousel': details?.images.length < 3}"-->
               @for( image of details?.images ; track image ) {
                   <ng-template carouselSlide>
                       <div class="banner">  

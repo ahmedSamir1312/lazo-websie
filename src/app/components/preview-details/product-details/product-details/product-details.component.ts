@@ -42,8 +42,8 @@ export class ProductDetailsComponent implements OnInit {
  selected_data:any=null
  ProductOptions: OwlOptions = {
   rtl:false,
-  loop: false,
-  rewind: false,
+  loop: true,
+  rewind: true,
   center:false,
   mouseDrag: false,
   touchDrag: true,

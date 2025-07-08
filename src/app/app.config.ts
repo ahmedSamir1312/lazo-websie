@@ -41,7 +41,7 @@ export const appConfig: ApplicationConfig = {
      provideAnimations(),
      provideToastr({timeOut: 10000, positionClass: 'toast-bottom-left',  preventDuplicates: true, closeButton: true,  progressBar: true}),
      provideHttpClient(withInterceptors([jwtInterceptor ,errorInterceptor])  ) ,
-     provideRouter(routes,  withRouterConfig({ onSameUrlNavigation: 'reload' })), 
+     provideRouter(routes, withRouterConfig({ onSameUrlNavigation: 'reload'})), 
      NgxSpinnerModule  ,
     //  FontAwesomeModule,
      BrowserAnimationsModule,

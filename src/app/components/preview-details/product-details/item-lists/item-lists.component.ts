@@ -292,74 +292,173 @@ export class ItemListsComponent implements OnInit {
   //   }
   // }
 
+  // checkValue() {
+  //   // 1. Reset all selected values
+  //   this.selected_checks = [];
+  //   this.selected_radios = [];
+  //   this.list_name = [];
+  //   this.soft_prices = [];
+  
+  //   // 2. Safeguard: form lists موجودة؟
+  //   if (this.form.value?.lists?.length != 0) {
+  //     this.form.value.lists.forEach((list: any, i: number) => {
+  //       // Process checkboxes
+  //       list.items.forEach((item: boolean, j: number) => {
+  //         if (item === true) {
+  //           const currentItem = this.detail_lists[i]?.items[j];
+  //           this.selected_checks.push({
+  //             list: this.detail_lists[i]?.id,
+  //             items: currentItem?.id
+  //           });
+  //           this.list_name.push(currentItem?.name);
+  //           this.soft_prices.push(currentItem?.price);
+  //         }
+  //       });
+  
+  //       // Process radios
+  //       list.radios.forEach((rad: boolean, j: number) => {
+  //         if (rad === true) {
+  //           const currentItem = this.detail_lists[i]?.items[j];
+  //           this.selected_radios.push({
+  //             list: this.detail_lists[i]?.id,
+  //             items: currentItem?.id
+  //           });
+  //           this.list_name.push(currentItem?.name);
+  //           this.soft_prices.push(Number(currentItem?.price));
+  //         }
+  //       });
+  //     });
+  
+  //     // 3. Combine selections
+  //     this.choices = [...this.selected_checks, ...this.selected_radios];
+  
+  //     // 4. Build form object if choices exist
+  //     let form: any = {};
+  //     if (this.choices.length !== 0) {
+  //       this.selected_list_items_ids = this.convertArrayOfObjToStr(this.choices);
+  
+  //       const lists = this.choices.map((x: any) => x.list);
+  //       const uniqueListIds = [...new Set(lists)];
+  //       this.selected_list_ids = uniqueListIds.join(',');
+  
+  //       switch (this.type) {
+  //         case 'product': {
+  //           form = {
+  //             product_selected_list_ids: this.selected_list_ids,
+  //             product_selected_list_items_ids: this.selected_list_items_ids
+  //           };
+  //           break;
+  //         }
+  //         case 'service': {
+  //           form = {
+  //             service_selected_list_ids: this.selected_list_ids,
+  //             service_selected_list_items_ids: this.selected_list_items_ids
+  //           };
+  //           sessionStorage.setItem('soft_service_id', this.data?.data[0]?.service_id);
+  //           sessionStorage.setItem('soft_list_names', JSON.stringify(this.list_name));
+  //           sessionStorage.setItem('soft_list_prices', JSON.stringify(this.soft_prices));
+  //           sessionStorage.setItem('soft_list_ids', JSON.stringify(form));
+  //           break;
+  //         }
+  //       }
+  
+  //       this.item_in_cart = false;
+  //       this.cart.setRefreshSelectedList({
+  //         list: form,
+  //         in_cart: this.item_in_cart,
+  //         id: this.data?.data[0]?.[this.type === 'product' ? 'product_id' : 'service_id']
+  //       });
+  
+       
+  //     }
+  //     else {
+  //       // 5. No choices selected → clear everything
+  //       this.public_service.setCount(0);
+  //       this.soft_prices=[]
+  //       sessionStorage.removeItem("soft_service_id");
+  //       sessionStorage.removeItem("soft_list_names");
+  //       sessionStorage.removeItem("soft_list_prices");
+  //       sessionStorage.removeItem("soft_list_ids");
+  
+  //       this.cart.setRefreshSelectedList({
+  //         list: {},
+  //         in_cart: this.item_in_cart,
+  //         id: this.data?.data[0]?.[this.type === 'product' ? 'product_id' : 'service_id']
+  //       });
+  //     }
+     
+  //     this.public_service.setCount(this.soft_prices.reduce((a:any, b:any) => a + b, this.product_price))
+  //    // console.log("soft_prices", this.product_price,this.soft_prices , this.soft_prices.reduce((a:any, b:any) => a + b, this.product_price));
+  //   }
+  // }
+  
   checkValue() {
-    // 1. Reset all selected values
     this.selected_checks = [];
     this.selected_radios = [];
     this.list_name = [];
     this.soft_prices = [];
   
-    // 2. Safeguard: form lists موجودة؟
-    if (this.form.value?.lists?.length != 0) {
+    const listItemsMap: { [key: string]: string[] } = {};  
+  
+    if (this.form.value?.lists?.length !== 0) {
       this.form.value.lists.forEach((list: any, i: number) => {
-        // Process checkboxes
-        list.items.forEach((item: boolean, j: number) => {
-          if (item === true) {
-            const currentItem = this.detail_lists[i]?.items[j];
-            this.selected_checks.push({
-              list: this.detail_lists[i]?.id,
-              items: currentItem?.id
-            });
-            this.list_name.push(currentItem?.name);
-            this.soft_prices.push(currentItem?.price);
-          }
-        });
+        const detailList = this.detail_lists[i];
+        const listId = detailList?.id;
+        if (!listId) return;
   
-        // Process radios
-        list.radios.forEach((rad: boolean, j: number) => {
-          if (rad === true) {
-            const currentItem = this.detail_lists[i]?.items[j];
-            this.selected_radios.push({
-              list: this.detail_lists[i]?.id,
-              items: currentItem?.id
-            });
-            this.list_name.push(currentItem?.name);
-            this.soft_prices.push(Number(currentItem?.price));
-          }
-        });
+        // Checkbox
+        if (list?.items?.length) {
+          list.items.forEach((checked: boolean, j: number) => {
+            if (checked) {
+              const item = detailList.items[j];
+              this.selected_checks.push({ list: listId, items: item.id });
+              this.list_name.push(item.name);
+              this.soft_prices.push(Number(item.price));
+  
+              if (!listItemsMap[listId]) listItemsMap[listId] = [];
+              listItemsMap[listId].push(item.id.toString());
+            }
+          });
+        }
+  
+        // Radio
+        if (list?.radios?.length) {
+          list.radios.forEach((selected: boolean, j: number) => {
+            if (selected) {
+              const item = detailList.items[j];
+              this.selected_radios.push({ list: listId, items: item.id });
+              this.list_name.push(item.name);
+              this.soft_prices.push(Number(item.price));
+  
+              if (!listItemsMap[listId]) listItemsMap[listId] = [];
+              listItemsMap[listId].push(item.id.toString());
+            }
+          });
+        }
       });
+      const selectedListIds = Object.keys(listItemsMap);
+      const selectedItemsGrouped = selectedListIds.map(id => listItemsMap[id].join(',')).join('|');
   
-      // 3. Combine selections
-      this.choices = [...this.selected_checks, ...this.selected_radios];
+      this.selected_list_ids = selectedListIds.join(',');
+      this.selected_list_items_ids = selectedItemsGrouped;
   
-      // 4. Build form object if choices exist
       let form: any = {};
-      if (this.choices.length !== 0) {
-        this.selected_list_items_ids = this.convertArrayOfObjToStr(this.choices);
-  
-        const lists = this.choices.map((x: any) => x.list);
-        const uniqueListIds = [...new Set(lists)];
-        this.selected_list_ids = uniqueListIds.join(',');
-  
-        switch (this.type) {
-          case 'product': {
-            form = {
+      if (selectedListIds.length) {
+        form = this.type === 'product'
+          ? {
               product_selected_list_ids: this.selected_list_ids,
               product_selected_list_items_ids: this.selected_list_items_ids
-            };
-            break;
-          }
-          case 'service': {
-            form = {
+            }
+          : {
               service_selected_list_ids: this.selected_list_ids,
               service_selected_list_items_ids: this.selected_list_items_ids
             };
-            sessionStorage.setItem('soft_service_id', this.data?.data[0]?.service_id);
-            sessionStorage.setItem('soft_list_names', JSON.stringify(this.list_name));
-            sessionStorage.setItem('soft_list_prices', JSON.stringify(this.soft_prices));
-            sessionStorage.setItem('soft_list_ids', JSON.stringify(form));
-            break;
-          }
+  
+        if (this.type === 'service') {
+          sessionStorage.setItem('soft_service_id', this.data?.data[0]?.service_id);
+          sessionStorage.setItem('soft_list_names', JSON.stringify(this.list_name));
+          sessionStorage.setItem('soft_list_prices', JSON.stringify(this.soft_prices));
+          sessionStorage.setItem('soft_list_ids', JSON.stringify(form));
         }
   
         this.item_in_cart = false;
@@ -368,16 +467,14 @@ export class ItemListsComponent implements OnInit {
           in_cart: this.item_in_cart,
           id: this.data?.data[0]?.[this.type === 'product' ? 'product_id' : 'service_id']
         });
-  
-       
       } else {
-        // 5. No choices selected → clear everything
+        // Reset
         this.public_service.setCount(0);
-        this.soft_prices=[]
-        sessionStorage.removeItem("soft_service_id");
-        sessionStorage.removeItem("soft_list_names");
-        sessionStorage.removeItem("soft_list_prices");
-        sessionStorage.removeItem("soft_list_ids");
+        this.soft_prices = [];
+        sessionStorage.removeItem('soft_service_id');
+        sessionStorage.removeItem('soft_list_names');
+        sessionStorage.removeItem('soft_list_prices');
+        sessionStorage.removeItem('soft_list_ids');
   
         this.cart.setRefreshSelectedList({
           list: {},
@@ -385,9 +482,9 @@ export class ItemListsComponent implements OnInit {
           id: this.data?.data[0]?.[this.type === 'product' ? 'product_id' : 'service_id']
         });
       }
-     
-      this.public_service.setCount(this.soft_prices.reduce((a:any, b:any) => a + b, this.product_price))
-     // console.log("soft_prices", this.product_price,this.soft_prices , this.soft_prices.reduce((a:any, b:any) => a + b, this.product_price));
+  
+      // Count total
+      this.public_service.setCount(this.soft_prices.reduce((a: any, b: any) => a + b, this.product_price));
     }
   }
   

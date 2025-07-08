@@ -43,7 +43,7 @@ export class NavbarComponent implements OnInit {
   showCart:boolean=true;
   showNotification:boolean=true;
   lang:any='en';
-  count:number=0
+  count:number=0;
   modalRef!: BsModalRef;
   public selected_city:any;
   constructor(private auth:AuthService ,private cart:CartService , private top_service:TopService, public service:PublicService,private router:Router ,public modalService: BsModalService , private translate:TranslateService) { 

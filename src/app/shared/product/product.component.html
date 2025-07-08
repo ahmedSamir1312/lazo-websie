@@ -4,7 +4,9 @@
         <!-- <ng-container  (click)="viewItemsDetails($event,items?.id)">  -->
         <div class="product_banner"  stopParentOndrag   (dragDetected)="onDragDetected($event)" > 
             <owl-carousel-o [options]="customOptions" >
-                @for(banner of items?.images ; track banner ) {
+                <!-- @for(banner of items?.images ; track banner ) {   -->
+                     @for(banner of isMobile ?items?.images.slice(0, 1) :items?.images ; track banner ) {  
+                     
                     <ng-template carouselSlide>
                         <div (click)="viewItemsDetails($event,items?.id)" (dragStarted)="!isMobile ? pauseParentCarousel() : ''" (dragEnded)="!isMobile ? resumeParentCarousel() :'' "> 
                         <div class="overlay"></div>  

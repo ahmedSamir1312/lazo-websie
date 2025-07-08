@@ -3,11 +3,22 @@
         <div class="d-flex w-100 text-dark back_home"> <!-- accountTogggle=true ;pofileToggle=true ; bellsToggle=true ; cartToggle=true"-->
           <img src="assets/shared/logo.svg" alt="logo"  loading="lazy" height="35px" (click)="goHome()"> 
             <div class="align-self-center"> 
+               
                 <a class="nav_mobile_icons" (click)="categoryMenuToggle(menuToggle)" href="javascript:void(0);" role="button">
-                   <img class="icon" src="assets/icons/tabler_menu.svg" alt="top_filter" loading="lazy">  
+                   <img class="icon" src="assets/icons/tabler_menu.svg" alt="top_filter" loading="lazy" height="28px">  
                 </a>
-                <a class="mx-2" (click)="openSearch()" href="javascript:void(0);" role="button">
+                <a (click)="openSearch()" href="javascript:void(0);" role="button">
                     <img class="ms-2 me-1 icon" src="assets/icons/public_search.svg" alt="search" loading="lazy" height="20px"  width="20px">  
+                </a>
+                <a class="mx-2 d-inline-block" (click)="cartMenuToggle(cartToggle)" href="javascript:void(0);" role="button">
+                    <div class="position-relative cart"  [ngClass]="{'default':cartToggle  , 'active':!cartToggle}">  
+                        <img src="assets/menu/cart.svg" alt="cart" height="22px"  width="22px" loading="lazy"> 
+                       @if(isEmptyObject(user)) {
+                            <span class="cart_badge"> 
+                                <span>{{count}}</span>   
+                            </span> 
+                         }
+                    </div>
                 </a>
             </div>
         </div>
@@ -38,12 +49,11 @@
                 <img src="assets/menu/down_arrow.svg"  alt="down_arrow" loading="lazy">
             </a> 
            </li>
-            <li (click)="cartMenuToggle(cartToggle)"> 
+            <!-- <li (click)="cartMenuToggle(cartToggle)"> 
                 <a href="javascript:void(0);" role="button">  
                     <img class="ms-2 me-1 icon" src="assets/icons/cart.svg" alt="cart"  loading="lazy" height="18px" width="18px"> {{'CART.TITLE'|translate}}
                 </a>
-            </li>
-
+            </li> -->
             @if(isEmptyObject(user)) {
                 <li [routerLink]="['/profile']">  
                     <a href="javascript:void(0);" role="button"> 
