@@ -3,12 +3,6 @@ import { CarouselModule } from 'ngx-owl-carousel-o';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
-// import { NgxMaterialTimepickerModule } from 'ngx-material-timepicker';
-// import { MatDatepickerModule } from '@angular/material/datepicker';
-// import { MatFormFieldModule } from '@angular/material/form-field';
-// import { MatNativeDateModule } from '@angular/material/core';
-// import { MatInputModule } from '@angular/material/input';
-// import moment from 'moment';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { MapComponent } from '../../../../shared/map/map.component';
@@ -38,14 +32,12 @@ export class HardCheckoutFormComponent implements OnInit {
   public modalRef?: BsModalRef;
   addresses:any=[]
   @Output()hard = new EventEmitter<any>();
-  // public minDate :any ; 
-  // public maxDate:any;
+ 
   user:any;
   CountryISO = CountryISO;
   constructor(private profile_service:ProfileService,private refactor_service:RefactorCheckoutService , private auth:AuthService ,private toastr:ToastrService ,private formBuilder:FormBuilder ,public modalService: BsModalService ) {
     this.auth.currentUser.subscribe((currentUserSubject:any) => {
       this.user = currentUserSubject ; 
-      //console.log("userrrr",this.user)
     })
 
     this.form = this.formBuilder.group({
@@ -105,14 +97,7 @@ export class HardCheckoutFormComponent implements OnInit {
       if(hard?.receiver_address==null && hard?.order_type=="receiver_order") { 
         this.showMap=true;
       }
-    //  this.hard.emit({form:hard,status:true})
     }
-
-    // const expected_processing_time = sessionStorage.getItem('expected_processing_time') 
-    // if(expected_processing_time) {
-    //   this.minDate = moment().toDate();
-    //   this.maxDate=this.getDateAfterDays(expected_processing_time)
-    // }
     this.allAddresses();
   }
    
@@ -122,50 +107,7 @@ export class HardCheckoutFormComponent implements OnInit {
      // console.log('hard Form value changed:',{form:this.form.value,status:this.form.valid});
     });
   }
-
-  // getDateAfterDays(daysString: string): any {
-  //   // Extract the number of days from the string (assuming format "2 days")
-  //   const days = parseInt(daysString.split(' ')[0], 10);
-
-  //   // Get the date after the extracted number of days
-  //   const futureDate = moment().add(days, 'days');
-  //   futureDate.format('YYYY-MM-DD'); // Example: "2025-02-20"
-    
-  //   // Format the date as needed
-  //   return   moment(futureDate, "YYYY-MM-DD").toDate();
-  // }
-
-  // // dateRangeFilter = (date: Date | null): boolean => {
-  // //   if (!date) return false;  
-  // //   this.maxDate=this.getDateAfterDays('2 days')
-  // //   return date >= this.minDate && date <= this.maxDate;
-  // // };
-
-  // // dateRangeFilter = (d: Date | null): boolean => {
-  // //   if (!d) return false; // Ensure d is not null
-
-  // //   const date = new Date(d);
-  // //   this.maxDate=this.getDateAfterDays('2 days')
-  // //   // Disable dates within the range (10 Feb - 20 Feb 2024)
-  // //   if (date >= this.minDate && date <= this.maxDate) {
-  // //     return false;
-  // //   }
-
-  // //   return true; // Enable dates before and after the range
-  // // };
-  // dateRangeFilter = (date: Date | null): boolean => {
-  //   if (!date) return false; // التأكد أن التاريخ موجود
-
-  //   const time = date.getTime();
-  //   // this.maxDate=this.getDateAfterDays('2 days')
-  
-  //   const disabledStartTime = new Date(this.minDate).setHours(0, 0, 0, 0);
-  //   const disabledEndTime = new Date(this.maxDate).setHours(23, 59, 59, 999);
-
-  //   // السماح فقط إذا كان التاريخ بعد `minDate` وليس داخل النطاق المعطل
-  //   return time >= this.minDate && !(time >= disabledStartTime && time <= disabledEndTime);
-  // };
-
+ 
   openMapModel() {
     const initialState :any= {
       data:{location:this.form.value.receiver_address, latlong:this.form.value.lat_lng}
@@ -195,20 +137,7 @@ export class HardCheckoutFormComponent implements OnInit {
 
       this.f['receiver_name'].setValidators([]);
       this.f['receiver_name'].updateValueAndValidity();
-
-      // this.form.patchValue({
-      //   receiver_name:this.user?.client?.name || null,
-      //   receiver_phone: this.user?.client?.phone || null
-      // })
-
-    // const home_adresses =JSON.parse(localStorage.getItem('selected_countries')|| '{}')
-    // if(Object.keys(home_adresses).length!=0) {
-    //   console.log("selected_countries",home_adresses)
-    //    this.form.patchValue({
-    //      receiver_address:home_adresses?.name || null  ,
-    //      lat_lng:home_adresses?.lat +','+home_adresses?.lng || null  ,
-    //    })
-    // }
+     
     }
     else {
       // this.f['card_message'].setValidators([Validators.required]);
@@ -323,37 +252,7 @@ export class HardCheckoutFormComponent implements OnInit {
         save_address:null
       })
     }
- 
-    // const form:any = {
-    //   recipient_name:this.form.value.receiver_name,
-    //   recipient_phone:(this.form.value.receiver_phone)?.replace(/\s+/g, '').replace(/^0/, ''),
-    //   recipient_landmark:this.form.value.receiver_address_details,
-    //   recipient_address:this.form.value.receiver_address,
-    //   lat:this.form.value.lat_lng?.split(',')[0],
-    //   lng:this.form.value.lat_lng?.split(',')[1],
-    //   city_id:null
-    // }
-    // if(Object.keys(JSON.parse(localStorage.getItem('selected_countries') || '{}')).length!=0){ 
-    //   const selected_address =JSON.parse(localStorage.getItem('selected_countries')|| '{}');
-    //   form.city_id=selected_address?.city_id
-    // }
-    // const errors:any = []
-    // Object.entries(form).forEach((obj:any)=>{
-    //   if(!obj[1] && obj[0]!='recipient_landmark'){
-    //     errors.push(obj[0])
-    //   }
-    // })
-  
-    // if(errors.length!=0) {
-    //   this.checkbox.nativeElement.checked=false
-    //   this.toastr.error(`To save address you have to enter ${errors}` ,'error')
-    // }
-    // else{
-    //   this.profile_service.addAddress(form).subscribe((res:any)=>{
-    //    // console.log("RES",res)
-    //     this.toastr.success(res?.message ,'success')
-    //   })
-    // }
+    
   }
 }
 

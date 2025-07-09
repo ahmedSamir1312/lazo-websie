@@ -7,7 +7,10 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { TranslateModule } from '@ngx-translate/core';
 import { RefactorCheckoutService } from '../../../../services/refactor-checkout.service';
-import moment from 'moment';
+import dayjs from 'dayjs';
+import customParseFormat from 'dayjs/plugin/customParseFormat';
+dayjs.extend(customParseFormat);
+ 
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { TimeDateCalenderComponent } from '../time-date-calender/time-date-calender.component';
 import { CountryISO, NgxIntlTelInputModule } from 'ngx-intl-tel-input';
@@ -24,9 +27,10 @@ export class SoftCheckoutFormComponent implements OnInit {
   @Output()soft = new EventEmitter<any>();
   submitted:boolean=false;
   public today:any;
-  public currentTimePeriod:any=  moment()
-  public startTime=moment("09:00 AM", "hh:mm A");
-  public endTime=moment("03:00 PM", "hh:mm A");
+  public currentTimePeriod: any = dayjs();
+  public startTime = dayjs("09:00 AM", "hh:mm A");
+  public endTime   = dayjs("03:00 PM", "hh:mm A");
+
   am_time:boolean=false;
   pm_time:boolean=false;
   CountryISO = CountryISO;
@@ -61,13 +65,7 @@ export class SoftCheckoutFormComponent implements OnInit {
         this.submitted=true;
       } 
     })
- 
-    // this.today = moment().toDate();
-    // this.dateRangeFilter(this.today)
   
- 
-    // this.currentTimePeriod =  moment() 
-     
   }
  
   ngOnInit(): void {
@@ -84,61 +82,10 @@ export class SoftCheckoutFormComponent implements OnInit {
     }) 
   }
    
-  // dateRangeFilter = (d: Date | null): boolean => {
-  //   // this.currentTimePeriod =  moment() 
-  //   if(this.currentTimePeriod.isBetween(moment("15:00 PM", "hh:mm A"), moment("24:00 AM", "hh:mm A"))){
-  //     if (!d) return false;
-  //     this.am_time=true
-  //     this.pm_time=true
-  //     return d > this.today; // Only allow future dates
-     
-  //   }else {
-  //     if (!d) return false; // If no date is selected, return false
-  //     const today = new Date(); // Get today's date
-  //     today.setHours(0, 0, 0, 0); // Normalize to 00:00:00 to ignore time comparison
-  //     return d >= today; 
-  //   }
-  // };
-
-  // dateChange(event:any){
-  //   // console.log("event",moment(event.value).format('YYYY-MM-DD') ,moment(this.today).format('YYYY-MM-DD'))
-  //   if(moment(event.value).format('YYYY-MM-DD')==moment(this.today).format('YYYY-MM-DD')) {
-  //     // this.currentTimePeriod =  moment() 
-  //     // console.log("currentTimePeriod",this.currentTimePeriod)
-  //     if (this.currentTimePeriod.isBetween(moment("09:00 AM", "hh:mm A"), moment("15:00 PM", "hh:mm A"))) {
-  //       this.am_time=true;
-  //       // console.log("first Current time is between start and end time.",this.am_time);
-      
-  //     } else if(this.currentTimePeriod.isBetween(moment("15:00 PM", "hh:mm A"), moment("24:00 AM", "hh:mm A"))){
-  //       this.pm_time=true;
-  //       // console.log("second Current time is between start and end time.",this.pm_time);
-  //     } else {
-  //       this.am_time=false;
-  //       this.pm_time=false;
-  //       // console.log("third Current time is between start and end time." );
-  //     }
-  //   } else {
-  //     this.am_time=false;
-  //     this.pm_time=false;
-  //     // console.log("third Current time is between start and end time." );
-  //   }
-  // }
-   
-  // isTimeInRange(currentTime: string, startTime: string, endTime: string): boolean {
-  //   const current = moment(currentTime, "hh:A");
-  //   const start = moment(startTime, "hh:A");
-  //   const end = moment(endTime, "hh:A");
-
-  //   return current.isBetween(start, end, null, '[]');
-  // }
+  
   public modalRef?: BsModalRef;
   selected_date_time:any =''
   openCalenderModel(){
-  // const initialState :any= {
-  //     data:{location:this.form.value.receiver_address, latlong:this.form.value.lat_lng}
-  //   };
-
-  //initialState,
     this.modalRef = this.modalService.show(TimeDateCalenderComponent, { class:'modal-md modal-dialog-centered' , initialState: { data:'soft'}}); //,backdrop:'static' ,keyboard:false
     this.modalRef.content.dateEvent.subscribe((date:any) => {
      // console.log("date",date)

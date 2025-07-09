@@ -5,10 +5,10 @@ import { BsModalRef, BsModalService, ModalModule } from 'ngx-bootstrap/modal';
 import { OrdersService } from '../../../../services/orders.service';
 import { RateOrderProductsComponent } from '../../../../shared/rate-order-products/rate-order-products.component';
 import { CancelOrderComponent } from '../../../../shared/cancel-order/cancel-order.component';
-import Aos from 'aos';
 import { MomentPipe } from '../../../../pipes/moment.pipe';
 import { TranslateModule } from '@ngx-translate/core';
 import { NgxSpinnerService } from 'ngx-spinner';
+import Aos from 'aos';
 @Component({
   selector: 'app-order-details',
   standalone: true,

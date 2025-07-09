@@ -34,11 +34,10 @@
     "angular-password-strength-meter": "^12.0.0",
     "aos": "^2.3.4",
     "bootstrap": "^5.3.3",
+    "dayjs": "^1.11.13",
     "express": "^4.18.2",
     "google-libphonenumber": "^3.2.40",
-    "moment": "^2.30.1",
     "ngx-bootstrap": "^18.0.0",
-    "ngx-image-swiper": "^1.2.3",
     "ngx-intl-tel-input": "^17.0.0",
     "ngx-material-timepicker": "^13.1.1",
     "ngx-otp-input": "^1.1.0",
@@ -49,7 +48,6 @@
     "placeholder-loading": "^0.6.0",
     "popper.js": "^1.16.1",
     "rxjs": "~7.8.0",
-    "swiper": "^10.3.1",
     "tslib": "^2.3.0",
     "zone.js": "~0.14.3"
   },
@@ -71,4 +69,3 @@
     "typescript": "~5.4.2"
   }
 }
- 

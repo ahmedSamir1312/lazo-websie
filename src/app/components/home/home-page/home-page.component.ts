@@ -1,35 +1,30 @@
 import { ChangeDetectorRef, Component, ElementRef, OnInit,  ViewChild, ViewEncapsulation } from '@angular/core';
 import {  RouterModule } from '@angular/router';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
- 
 import { ProductComponent } from '../../../shared/product/product.component';
- 
 import { map, timer } from 'rxjs';
 import { PublicService } from '../../../services/public.service';
 import { HttpClientModule } from '@angular/common/http';
- 
 import { CommonModule } from '@angular/common';
 import { EmptyProductComponent } from '../../../shared/empty-product/empty-product.component';
- 
-import Aos from 'aos';
- 
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MobileCategortyOccasionComponent } from '../mobile-categorty-occasion/mobile-categorty-occasion.component';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { NgxSpinnerService } from 'ngx-spinner';
- 
 import { LazyBackgroundDirective } from '../../../directives/lazy-background.directive';
-// import OpenAI from "openai";
+import Aos from 'aos';
  
 @Component({  
   selector: 'app-home-page', 
   standalone: true,
-  imports:[HttpClientModule , TranslateModule,  RouterModule ,CommonModule, CarouselModule ,ProductComponent ,LazyBackgroundDirective,EmptyProductComponent , MobileCategortyOccasionComponent  ],    
+  imports:[HttpClientModule , TranslateModule,  RouterModule ,CommonModule, CarouselModule ,ProductComponent ,LazyBackgroundDirective,EmptyProductComponent , MobileCategortyOccasionComponent ],    
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.scss',
   encapsulation: ViewEncapsulation.None
 })
-export class HomePageComponent implements OnInit{
+export class HomePageComponent implements OnInit {
+  @ViewChild('animate',{static:false}) animate!: ElementRef;
+
   mob_toggle:boolean=false;
   lang:any='en';
   parentSlideDisabled = false;
@@ -38,7 +33,7 @@ export class HomePageComponent implements OnInit{
     {path:'assets/main_banner.svg' ,id:'2' ,alt:'2',title:'test'} ,
     {path:'assets/main_banner.svg' ,id:'3' ,alt:'3',title:'test'} ,
   ]
-
+ 
   customOptions: OwlOptions = {
     rtl:false,
     loop: false,
@@ -64,9 +59,7 @@ export class HomePageComponent implements OnInit{
     },
     nav: false
   }
-
  
-
   ProductOptions: OwlOptions = {
     rtl:false,
     loop: false,

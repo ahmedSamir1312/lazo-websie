@@ -29,7 +29,7 @@ import { EventEmitterService } from './services/event-emitter.service';
 //   ChevronLeft,
 // };
 import { NgxSpinnerModule } from 'ngx-spinner';
-
+ 
 export function HttpLoaderFactory(httpClient: HttpClient) {
   return  new  TranslateHttpLoader(httpClient, './assets/i18n/', '.json');
 }
@@ -58,14 +58,18 @@ export const appConfig: ApplicationConfig = {
      RefactorCheckoutService,
      EventEmitterService,
      MatDialogModule,
-    importProvidersFrom(HttpClientModule ,TranslateModule.forRoot({
-    defaultLanguage: 'en',
+    importProvidersFrom(
+      HttpClientModule ,
+      TranslateModule.forRoot({
+      defaultLanguage: 'en',
         loader: {
             provide: TranslateLoader,
             useFactory: (HttpLoaderFactory),
             deps: [HttpClient]
         },
-   }))
+    }),
+    
+    )
   ] 
 };
    
