@@ -8,7 +8,7 @@
                    <img class="icon" src="assets/icons/tabler_menu.svg" alt="top_filter" loading="lazy" height="28px">  
                 </a>
                 <a (click)="openSearch()" href="javascript:void(0);" role="button">
-                    <img class="ms-2 me-1 icon" src="assets/icons/public_search.svg" alt="search" loading="lazy" height="20px"  width="20px">  
+                    <img class="ms-2 me-1 icon" src="assets/icons/public_search.svg" alt="search items" loading="lazy" height="20px"  width="20px">  
                 </a>
                 <a class="mx-2 d-inline-block" (click)="cartMenuToggle(cartToggle)" href="javascript:void(0);" role="button">
                     <div class="position-relative cart"  [ngClass]="{'default':cartToggle  , 'active':!cartToggle}">  
@@ -43,7 +43,7 @@
             <a href="javascript:void(0);" role="button"> 
                 <img class="logo" src="assets/icons/location.svg" alt="logo" loading="lazy" > 
                 <span class="text-dark mx-1">{{'APP.LOCATION'|translate}} 
-                <img [src]="selected_city?.flag" class="rounded" width="30px" height="20px" alt="" loading="lazy" onerror="this.src='assets/flags/su.svg'">  
+                <img [src]="selected_city?.flag" class="rounded" width="30px" height="20px" alt="country_flag" loading="lazy" onerror="this.src='assets/flags/su.svg'">  
                 {{selected_city?.name|titlecase }}
                 </span>
                 <img src="assets/menu/down_arrow.svg"  alt="down_arrow" loading="lazy">

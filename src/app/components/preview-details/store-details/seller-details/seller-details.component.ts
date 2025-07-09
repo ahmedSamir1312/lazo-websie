@@ -12,7 +12,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { RatingReviewComponent } from '../../product-details/rating-review/rating-review.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { FilterStoreCategoriesComponent } from '../filter-store-categories/filter-store-categories.component';
-import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { BreakpointObserver } from '@angular/cdk/layout';
 // import { FilterService } from '../../../../services/filter.service';
 import { DetailsService } from '../../../../services/details.service';
 // import { NgxSpinnerService } from 'ngx-spinner';
@@ -85,9 +85,8 @@ export class SellerDetailsComponent implements OnInit {
   }
  
   ngOnInit(): void {
-
     this.route.data.subscribe((res:any)=>{ 
-       this.reciever=false 
+      this.reciever=false 
       this.details= res?.data?.data ;
       this.categories=this.details?.categories ;
       
@@ -96,8 +95,7 @@ export class SellerDetailsComponent implements OnInit {
       }
     })  
   }
-  
-
+   
   isEmptyObject(obj:any) {
     return (obj && (Object.keys(obj).length!= 0));
   }
