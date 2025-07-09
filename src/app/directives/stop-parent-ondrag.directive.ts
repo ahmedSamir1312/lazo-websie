@@ -97,14 +97,14 @@ import { Directive, EventEmitter, HostListener, Output } from '@angular/core';
 export class StopParentOndragDirective {
   @Output() dragStarted = new EventEmitter<void>();
   @Output() dragEnded = new EventEmitter<void>();
-  @Output() dragDetected = new EventEmitter<boolean>(); // Emits true/false based on drag state
+  @Output() dragDetected = new EventEmitter<boolean>(); // Emits true/false
 
   private startX = 0;
   private startY = 0;
   private threshold = 10;
   private dragging = false;
 
- 
+  // 🖱️ Mouse Events
   @HostListener('mousedown', ['$event'])
   onMouseDown(event: MouseEvent) {
     this.startX = event.clientX;
@@ -119,15 +119,15 @@ export class StopParentOndragDirective {
     if (!this.dragging && (diffX > this.threshold || diffY > this.threshold)) {
       this.dragging = true;
       this.dragStarted.emit();
-      this.dragDetected.emit(true); // Emit drag detected
+      this.dragDetected.emit(true);
     }
   }
 
-  @HostListener('mouseup')
-  onMouseUp() {
+  @HostListener('mouseup', ['$event'])
+  onMouseUp(event: MouseEvent) {
+    this.dragDetected.emit(this.dragging);
     if (this.dragging) {
       this.dragEnded.emit();
-      this.dragDetected.emit(false); // Emit drag ended
     }
     this.dragging = false;
   }
@@ -157,15 +157,15 @@ export class StopParentOndragDirective {
     if (!this.dragging && (diffX > this.threshold || diffY > this.threshold)) {
       this.dragging = true;
       this.dragStarted.emit();
-      this.dragDetected.emit(true); // Emit drag detected
+      this.dragDetected.emit(true);
     }
   }
 
-  @HostListener('touchend')
-  onTouchEnd() {
+  @HostListener('touchend', ['$event'])
+  onTouchEnd(event: TouchEvent) {
+    this.dragDetected.emit(this.dragging);
     if (this.dragging) {
       this.dragEnded.emit();
-      this.dragDetected.emit(false); // Emit drag ended
     }
     this.dragging = false;
   }
@@ -173,6 +173,6 @@ export class StopParentOndragDirective {
   @HostListener('touchcancel')
   onTouchCancel() {
     this.dragging = false;
-    this.dragDetected.emit(false); // Emit drag ended
+    this.dragDetected.emit(false);
   }
 }

@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, ElementRef, OnInit,  ViewChild, ViewEncapsulation } from '@angular/core';
-import {  Router, RouterModule } from '@angular/router';
-import { CarouselComponent, CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
+import {  RouterModule } from '@angular/router';
+import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
  
 import { ProductComponent } from '../../../shared/product/product.component';
  
@@ -32,7 +32,7 @@ import { LazyBackgroundDirective } from '../../../directives/lazy-background.dir
 export class HomePageComponent implements OnInit{
   mob_toggle:boolean=false;
   lang:any='en';
-   
+  parentSlideDisabled = false;
   slidesStore:any = [
     {path:'assets/main_banner.svg' ,id:'1' ,alt:'1' ,title:'test'} ,
     {path:'assets/main_banner.svg' ,id:'2' ,alt:'2',title:'test'} ,
@@ -65,7 +65,7 @@ export class HomePageComponent implements OnInit{
     nav: false
   }
 
-  parentSlideDisabled = false;
+ 
 
   ProductOptions: OwlOptions = {
     rtl:false,
@@ -105,7 +105,7 @@ export class HomePageComponent implements OnInit{
   }
 
   SellerOptions: OwlOptions = {
-    rtl:true,
+    rtl:false,
     loop: false,
     rewind: false,
     center:false,
@@ -140,6 +140,7 @@ export class HomePageComponent implements OnInit{
     },
     nav: true ,
   }
+
   city_id=null;
   banners_arr:any=[];
   public seller_arr:any=[];
@@ -148,7 +149,8 @@ export class HomePageComponent implements OnInit{
   public list_show:boolean=false ;
   disablePrev = true; // Initially disable the "Previous" button
   disableNext = false;
-  constructor(private router:Router,private public_service:PublicService , private cdRef: ChangeDetectorRef ,private spinner:NgxSpinnerService, public element:ElementRef ,private translate:TranslateService ,private observer: BreakpointObserver) {  
+
+  constructor(private public_service:PublicService , private cdRef: ChangeDetectorRef ,private spinner:NgxSpinnerService, public element:ElementRef ,private translate:TranslateService ,private observer: BreakpointObserver) {  
     const selected_countries= JSON.parse(localStorage.getItem('selected_countries')||'{}')
     if(Object.keys(selected_countries).length==0) {  
       this.city_id=selected_countries?.city_id  
@@ -162,9 +164,9 @@ export class HomePageComponent implements OnInit{
     this.public_service.getLanguage().subscribe((lang:any)=>{ 
       if(lang) {
       this.lang=lang;
-      this.customOptions.rtl = (this.lang=='en') ? false : true  ;
-      this.SellerOptions.rtl= (this.lang=='en') ? false : true  ;
-      this.ProductOptions.rtl= (this.lang=='en') ? false : true  ;
+      // this.customOptions.rtl = (this.lang=='en') ? false : true  ;
+      // this.SellerOptions.rtl= (this.lang=='en') ? false : true  ;
+      // this.ProductOptions.rtl= (this.lang=='en') ? false : true  ;
       }
       this.homeBanners();
       this.topSeller();
@@ -215,7 +217,7 @@ export class HomePageComponent implements OnInit{
     this.cdRef.detectChanges();
   }
   
-  @ViewChild('owlElement', { static: false }) owlElement!:CarouselComponent;
+  @ViewChild('owlElement', { static: false }) owlElement:any;
    handleParentSlide(disable: boolean) {
     this.parentSlideDisabled =disable
     if (this.parentSlideDisabled) {
@@ -226,12 +228,12 @@ export class HomePageComponent implements OnInit{
    
     }
     this.cdRef.detectChanges();
-    // timer(100).subscribe(() => {
- 
-    //   if (this.owlElement) {
-    //     this.owlElement.refresh();
-    //   }
-    // });
+    timer(100).subscribe(() => {
+      // التأكد من إعادة تهيئة الكاروسيل بعد التغييرات
+      if (this.owlElement) {
+        this.owlElement.refresh();
+      }
+    });
   }
  
   homeBanners(){
@@ -299,9 +301,4 @@ export class HomePageComponent implements OnInit{
     // }
   }
  
-
-    navigateToFilter(page_name:any,type:any , value:any) {
-    this.router.navigate([`/${page_name}`], {queryParams: {[type]:value}});  
-  }
 }
-

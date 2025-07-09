@@ -1,7 +1,7 @@
 import { Component, EventEmitter , OnInit, Output, ViewEncapsulation } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AccordionModule } from 'ngx-bootstrap/accordion';
-import { debounceTime, map, Subject, timer } from 'rxjs';
+import { debounceTime, map, merge, Subject, switchMap, timer } from 'rxjs';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { AccordionRotateImageDirective } from '../../../directives/accordion-rotate-image';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
@@ -43,8 +43,17 @@ export class SideFilterComponent implements OnInit {
   public rate=[]
   public shipment_type:any;
   public tab:any;
-  mob_toggle_filter:boolean=false
+  mob_toggle_filter:boolean=false;
+
+  private changeSubject = new Subject<boolean>();
+  private priceChangeSubject = new Subject<boolean>();
+  subSelectedForm:any=[]
+  sendForm :any= {}
+  selectedCategoriesId:any = [] ;//this.rolecategories 
+  selectedOccasionsId:any = []//this.roleoccasions  
+  selectedRatingsId:any = []// this.rolerates
   constructor(private observer: BreakpointObserver ,private public_service:PublicService ,private filter_service:FilterService ,private top_service:TopService ,private formBuilder:FormBuilder , private route:ActivatedRoute ,private router:Router) {
+    
     this.observer.observe([ Breakpoints.XSmall, Breakpoints.Small   ] ).subscribe((screenSizes: any) => { // ['(max-width:800px)']
       if (screenSizes.matches) {
        
@@ -56,6 +65,7 @@ export class SideFilterComponent implements OnInit {
         }
       }
     })
+
     this.rate = this.rates.map((control:any) => this.formBuilder.control(false));
      
     this.form = this.formBuilder.group({ 
@@ -373,9 +383,19 @@ export class SideFilterComponent implements OnInit {
   } 
   
   ngOnInit(): void {
-    this.changeSubject.pipe(debounceTime(1000)).subscribe(value => {
-      this.applyForm() 
-    })
+   
+    merge(
+      this.changeSubject.pipe(map(() => ({ type: 'normal' }))),
+      this.priceChangeSubject.pipe(map(() => ({ type: 'price' })))
+    )
+    .pipe(switchMap((e:any) => {
+        const waitTime = e.type === 'price' ? 3000 : 1500;
+        return timer(waitTime).pipe(map(() => e.type));
+      })
+    )
+    .subscribe(() => {
+      this.applyForm();
+    });
   }
  
   ngAfterViewInit() {
@@ -446,13 +466,7 @@ export class SideFilterComponent implements OnInit {
       }
     })
   }
-
-  private changeSubject = new Subject<boolean>();
-  subSelectedForm:any=[]
-  sendForm :any= {}
-  selectedCategoriesId:any = []//this.rolecategories 
-  selectedOccasionsId:any = []//this.roleoccasions 
-  selectedRatingsId:any = []// this.rolerates
+ 
   applyForm() {
     this.filter_service.setRefreshTitle({title:'filter_result', value:this.searchInputValue})
     this.selectedCategoriesId= this.form.value.categories_ids.map((checked:any, i:any) => checked ? this.categories[i].id : null).filter((value:any) => value !== null);
@@ -620,7 +634,13 @@ export class SideFilterComponent implements OnInit {
  
   changeFilter() {
     this.changeSubject.next(true); 
-    this.getFormDate()  
+    this.getFormDate();
+  }
+ 
+  changePriceFilter(){
+    this.priceChangeSubject.next(true)
+    this.getFormDate();
+   
   }
 
   getFormDate(){   

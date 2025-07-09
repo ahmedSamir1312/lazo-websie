@@ -1,21 +1,14 @@
 body:lang(ar){
   direction: rtl;
 
-
-  // ngx-image-swiper {
-  //   direction: ltr !important;
-
-  // //  .swiper-wrapper {
-  // //     flex-direction: row-reverse !important; 
-  // //   }
-  // }
   /////////////bootstrap//////////////
   .navbar-nav {
     padding-right: 0 !important;
   }
  
   .text-start {
-    text-align: left !important;
+    // text-align: left !important;
+    text-align: right !important;
   }
 
   .text-end {
@@ -45,14 +38,28 @@ body:lang(ar){
     float: left !important;
   }
  /////////////bootstrap//////////////
- .owl-carousel.owl-rtl {
-  // direction: rtl !important;
+//  .owl-carousel.owl-rtl {
+//   // direction: rtl !important;
 
-  .owl-item { 
-    direction: rtl !important;
-    }
- } 
+//     .owl-item { 
+//       direction: rtl !important;
+//     }
+//  } 
   
+.owl-carousel.owl-rtl {
+  direction: rtl !important;
+
+  .owl-stage {
+    direction: rtl !important;
+
+    .owl-item {
+      float: right !important;
+    }
+  }
+}
+
+ 
+
  
   // .product_carousel button.owl-prev, .product_carousel button.owl-next, 
   // .seller_carousel button.owl-prev, .seller_carousel button.owl-next, 
@@ -353,7 +360,7 @@ body:lang(ar){
       }
     }
   }
-//////////////////////Orders///////////////////////
+  //////////////////////Orders///////////////////////
   
   .order_details_link  img  {
     transform: rotate(180deg) !important;
@@ -433,6 +440,12 @@ body:lang(ar){
   ////////////Calender////////////
   .mat-calendar-controls {
     direction: ltr !important;
+  }
+
+  .address_title {
+    .title {
+      text-align: right !important;
+    }
   }
 }
 

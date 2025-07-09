@@ -6,21 +6,19 @@ import { ProductComponent } from '../../../shared/product/product.component';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatTabsModule } from '@angular/material/tabs';
 import { TopService } from '../../../services/top.service';
-// import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { ToastrModule, ToastrService } from 'ngx-toastr';
-import { timer } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import { EmptyProductComponent } from '../../../shared/empty-product/empty-product.component';
- // import { InfiniteScrollModule } from 'ngx-infinite-scroll';
- import Aos from 'aos';
 import { TranslateModule } from '@ngx-translate/core';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { PublicService } from '../../../services/public.service';
 import { PaginationModule } from 'ngx-bootstrap/pagination';
+import { timer } from 'rxjs';
+import Aos from 'aos';
+// import { PublicService } from '../../../services/public.service';
 // import { NgxSpinnerService } from '@hardpool/ngx-spinner/src/app/ngx-spinner/ngx-spinner/ngx-spinner.service';
- 
-
+// import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+// import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 @Component({
   selector: 'app-filter-page',
   standalone: true, 
@@ -32,11 +30,11 @@ import { PaginationModule } from 'ngx-bootstrap/pagination';
 
 export class FilterPageComponent  implements OnInit {
   // @Output() filterEvent = new EventEmitter<boolean>();
+  // @ViewChild('paginator') paginator!:MatPaginator;
+  // @Input() pageIndex:number =1;
   statusLabel:any;
   statusIndex:any =0;
   matTabGroup!: any;
-  // @ViewChild('paginator') paginator!:MatPaginator;
-  // @Input() pageIndex:number =1;
   pageIndex:number =1;
   public total:any=0;
   public address:any='';
@@ -62,7 +60,7 @@ export class FilterPageComponent  implements OnInit {
   hide_clear_btn:boolean = false; 
   refreshing = false;
   // private changeSubject = new Subject<any>();
-  constructor(private observer: BreakpointObserver  , private public_service: PublicService ,private filter_service:FilterService ,private spinner:NgxSpinnerService ,private top_service:TopService , private router:Router ,private route:ActivatedRoute , private toastr: ToastrService ,private viewPortScroller:ViewportScroller){ //, private toastr: ToastrService
+  constructor(private observer: BreakpointObserver  ,private filter_service:FilterService ,private spinner:NgxSpinnerService ,private top_service:TopService , private router:Router ,private route:ActivatedRoute , private toastr: ToastrService ,private viewPortScroller:ViewportScroller){ //, private toastr: ToastrService
     this.observer.observe([ Breakpoints.XSmall, Breakpoints.Small , Breakpoints.Medium  , Breakpoints.Medium , Breakpoints.Large ,Breakpoints.XLarge ] ).subscribe((screenSizes: any) => { // ['(max-width:800px)']
       if (screenSizes.matches) {
         this.viewPortScroller.scrollToPosition([0, 0]);
@@ -346,12 +344,7 @@ export class FilterPageComponent  implements OnInit {
         this.filter_result=res?.data['data']
       }
     }
-
-    // else {
-    //   this.toastr.error( res?.message , 'error', { timeOut: 2000,positionClass: 'toast-bottom-right'});
-    // }
-
-   },(err:any)=>{
+    },(err:any)=>{
     this.spinner.hide()
     this.showList=false;
     this.toastr.error(err.error.errors[0] , 'Error', { timeOut: 2000,positionClass: 'toast-bottom-right'});
@@ -405,19 +398,7 @@ export class FilterPageComponent  implements OnInit {
     })
     
   }
-  
-  // onPaginateChange(event:any){
-  //   this.pageIndex=event.pageIndex+1
-  //   this.scroll_form.page=this.pageIndex ;
-   
-  //   if(this.scroll_form?.type &&  this.managePagination==false ) { //    if(this.filterType=='product' &&  this.managePagination==false ) {
-  //     this.filterProductService(this.scroll_form)
-  //   }
-  //   else if(!this.scroll_form?.type &&  this.managePagination==false ) {
-  //     this.filterSellers(this.scroll_form)
-  //   }
-  // }  
-
+ 
   onPaginateChange(event:any){
    this.viewPortScroller.scrollToPosition([0, 0]);
    this.pageIndex=event.page 
@@ -429,7 +410,7 @@ export class FilterPageComponent  implements OnInit {
    else if(!this.scroll_form?.type &&  this.managePagination==false ) {
      this.filterSellers(this.scroll_form)
    }
- }  
+  }  
  
   localSearchValue(value:any) {
     if(value) {
@@ -457,7 +438,6 @@ export class FilterPageComponent  implements OnInit {
    
     if( this.selected_values.length!=0&& this.selected_values[0]!='all'&& this.selected_values[0]!=null) {
       this.hide_clear_btn = true ;
-    
     }
    // console.log("selected_values ",this.selected_values ,this.mob_toggle_filter)
     if(this.selected_values.length==0 && this.mob_toggle_filter==true) { //here

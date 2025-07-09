@@ -5,7 +5,7 @@ import { ActivatedRoute, NavigationEnd, Router, RouterModule } from '@angular/ro
 import { RatingReviewComponent } from '../rating-review/rating-review.component';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { ItemListsComponent } from '../item-lists/item-lists.component';
-import { filter} from 'rxjs';
+import { filter, forkJoin} from 'rxjs';
 import { VerticalGalleryComponent } from '../../../../shared/vertical-gallery/vertical-gallery.component';
 // import { ReadMoreDescriptionComponent } from '../../../../shared/read-more-description/read-more-description.component';
 import { ProductComponent } from '../../../../shared/product/product.component';
@@ -38,8 +38,11 @@ export class ProductDetailsComponent implements OnInit {
  public previousUrl:any;
  public currentUrl:any
  public lang:any='en';
- show_hint:boolean=false
- selected_data:any=null
+ show_hint:boolean=false;
+ selected_data:any=null;
+ quantityParam:any;
+ isMobile:boolean=false;  
+
  ProductOptions: OwlOptions = {
   rtl:false,
   loop: true,
@@ -76,8 +79,7 @@ export class ProductDetailsComponent implements OnInit {
     },
   } 
  }
- quantityParam:any;
- isMobile:boolean=false;  
+ 
  customOptions: OwlOptions = {
   rtl:false,
   loop: false,
@@ -128,60 +130,103 @@ export class ProductDetailsComponent implements OnInit {
     });
     
     switch(this.type) {
-      case 'product' : {
-        this.spinner.show()
-        this.service.productDetails(this.id).subscribe((res:any)=>{
-          this.details= res?.data  ;
-          this.spinner.hide()
-          // console.log("details",this.details)
-          this.details.in_cart= this.quantityParam ?true:false;
-          this.cart.setRefreshSelectedList({list:{} , in_cart:this.details?.in_cart , id:this.details?.id  }) // to confirm empty lists 
-         //console.log("details",res?.data)
-          if(this.details?.categories) {  
-            this.category_ids =this.details?.categories.map((category:any)=>{
-                return category?.id
-            })   
-            this.relatedProducts({categories_ids:this.category_ids , form_web:1 , type:this.type=='product'?'products':'services'})
+      case 'product': {
+        this.spinner.show();
+      
+        const details$ = this.service.productDetails(this.id);
+        const reviews$ = this.service.productReviews(this.id);
+      
+        forkJoin([details$, reviews$]).subscribe({
+          next: ([detailsRes, reviewsRes]: any[]) => {
+            this.spinner.hide();
+      
+            this.details = detailsRes?.data;
+            this.details.in_cart = !!this.quantityParam;
+      
+            this.cart.setRefreshSelectedList({
+              list: {},
+              in_cart: this.details?.in_cart,
+              id: this.details?.id
+            });
+      
+            if (this.details?.categories) {
+              this.category_ids = this.details.categories.map((category: any) => category.id);
+      
+              const relatedType = this.type === 'product' ? 'products' : 'services';
+              this.relatedProducts({
+                categories_ids: this.category_ids,
+                form_web: 1,
+                type: relatedType
+              });
+            }
+      
+            this.feedBack = reviewsRes?.data;
+            // console.log('productReviews', this.feedBack?.ratings);
+          },
+          error: (err) => {
+            this.spinner.hide();
+            // console.error('Error fetching product data', err);
           }
-        },(err:any)=>{
-          this.spinner.hide()
-        })
-        break ;
-      };
-      case 'service' : {
-        this.spinner.show()
-        this.service.serviceDetails(this.id).subscribe((res:any)=>{
-          this.spinner.hide()
-          this.details= res?.data  ;
-          // console.log("details",this.details)
-          this.details.in_cart= this.quantityParam ?true:false;
-          this.cart.setRefreshSelectedList({list:{} , in_cart:this.details?.in_cart , id:this.details?.id  }) // to confirm empty lists 
-         // console.log("details",res?.data)
-          if(this.details?.categories) {  
-            this.category_ids =this.details?.categories.map((category:any)=>{
-                return category?.id
-            })   
-            this.relatedProducts({categories_ids:this.category_ids , form_web:1 , type:this.type=='product'?'products':'services'})
+        });
+        break;
+      }
+      
+      case 'service': {
+        this.spinner.show();
+      
+        const details$= this.service.serviceDetails(this.id);
+        const reviews$= this.service.serviceReviews(this.id);
+      
+        forkJoin([details$, reviews$]).subscribe({
+          next: ([detailsRes  , reviewsRes]: any[]) => {
+            this.spinner.hide(); 
+       
+            this.details = detailsRes?.data;
+            this.details.in_cart = !!this.quantityParam;
+      
+            this.cart.setRefreshSelectedList({
+              list: {},
+              in_cart: this.details?.in_cart,
+              id: this.details?.id
+            });
+      
+            if (this.details?.categories) {
+              this.category_ids = this.details.categories.map((c: any) => c?.id);
+              const relatedType = this.type === 'product' ? 'products' : 'services';
+      
+              this.relatedProducts({
+                categories_ids: this.category_ids,
+                form_web: 1,
+                type: relatedType
+              });
+            }
+      
+            this.feedBack = reviewsRes?.data;
+            console.log("serviceReviews", this.feedBack?.ratings);
+          },
+          error: (err:any) => {
+            this.spinner.hide();
+            console.error('Error loading service data', err);
           }
-        },(err:any)=>{
-          this.spinner.hide()
-        })
-        break ;
-      };
+        });
+      
+        break;
+      }
+      
     }
       
-    this.route.data.subscribe((res:any)=>{ 
-    // this.details= res?.data?.a?.data;
-      this.feedBack=res?.data?.data;
-    // console.log("feedBack",this.feedBack)
-    // console.log("routerouteroute",res?.data)
-    //  if(this.details?.categories) {  
-    //   this.category_ids =this.details?.categories.map((category:any)=>{
-    //     return category?.id
-    //   })   
-    //  this.relatedProducts({categories_ids:this.category_ids , form_web:1 , type:this.type=='product'?'products':'services'})
-    // }
-    })
+    // this.route.data.subscribe((res:any)=>{ 
+    // // this.details= res?.data?.a?.data;
+    //   this.feedBack=res?.data?.data;
+    // // console.log("feedBack",this.feedBack)
+    // // console.log("routerouteroute",res?.data)
+    // //  if(this.details?.categories) {  
+    // //   this.category_ids =this.details?.categories.map((category:any)=>{
+    // //     return category?.id
+    // //   })   
+    // //  this.relatedProducts({categories_ids:this.category_ids , form_web:1 , type:this.type=='product'?'products':'services'})
+    // // }
+    // })
    
     this.public_service.getLanguage().subscribe((lang:any)=>{ 
       if(lang) {
@@ -213,7 +258,6 @@ export class ProductDetailsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    
   }
   
   back(){
@@ -260,15 +304,9 @@ export class ProductDetailsComponent implements OnInit {
     })
     
   }
-
-  // @ViewChild('review') review!: ElementRef;
+ 
   @ViewChild('review', { static: false }) review!: ElementRef;
-
   scrollToSection(): void {
     this.review.nativeElement.scrollIntoView({ behavior: 'smooth' });
-  //   const element = document.getElementById('smooth');
-  // if (element) {
-  //   element.scrollIntoView({ behavior: 'smooth' });
-  // }
   }
 }

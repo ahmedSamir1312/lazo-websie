@@ -262,10 +262,10 @@
   </div>
  
   <div #review>  
-  <!-- @if( details?.overall_rating) {    -->
+  @if(feedBack) {   
     <h2 class="fw-bold my-3"> {{'PRODUCT_DETAILS.RATING_REVIEWS'|translate}}</h2>
     <rating-review [data]="feedBack"> </rating-review> 
-  <!-- }  -->
+  } 
   </div>  
 
   @if(related_data.length!=0) {  

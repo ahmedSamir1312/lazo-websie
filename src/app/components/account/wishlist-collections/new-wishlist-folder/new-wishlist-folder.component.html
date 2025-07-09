@@ -5,7 +5,7 @@
         <div class="row justify-content-center">
 
           <div class="col-12 text-center mb-3">
-            <div class="row justify-content-between">
+            <div class="row justify-content-between address_title">
               <div class="col-9 title align-self-center">
                 <h2 class="fw-semibold mb-0 me-2">{{ 'WISHLIST.EDIT_COLLECTIONS' | translate }}</h2>
               </div>
@@ -27,7 +27,7 @@
               <form [formGroup]="form">     
                 @for(collection of collections; track collection) {
                   <div class="radio mb-3">
-                    <label class="fs-6 p-1 w-100 rounded-1">
+                    <label class="fs-6 p-1 w-100 d-flex rounded-1">
                       <div class="span_radio"> 
                         <div class="d-flex">
                           <div> 

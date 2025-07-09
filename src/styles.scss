@@ -5,9 +5,9 @@
 @import 'ngx-toastr/toastr';
 @import "./assets/variables.scss";
 @import '../node_modules/bootstrap/scss/bootstrap.scss';
- 
 @import "aos/dist/aos.css";
 
+@import './assets/mat-custom.scss';
 @font-face { 
   font-family: arabicFont;
   src: url('assets/fonts/tajawal/Tajawal-Medium.ttf'); 
@@ -175,7 +175,7 @@ input::-webkit-inner-spin-button {
     text-decoration: none;
     color:$dark ;
   }
-//////////////////////Owl-Carousel///////////////////////////
+  //////////////////////Owl-Carousel///////////////////////////
   .banners ,.product_banner , .seller_carousel   { //,.gift_carousel
 
     .owl-carousel .owl-stage-outer { 

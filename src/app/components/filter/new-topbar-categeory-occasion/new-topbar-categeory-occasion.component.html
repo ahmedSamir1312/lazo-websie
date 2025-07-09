@@ -1,23 +1,23 @@
 <section class="dashboard">
   <div class="container-fluid" [ngClass]="{'show':hide ,'hide':!hide }">
-      <div class="category_occasion justify-content-center">   
-          <div class="col-10 align-self-center"> 
-            <h2 class="fw-bold p-3 text-center mb-0"> 
-              <span> {{'PLACEHOLDERS.MENU'|translate}}</span>
-         </h2> 
-          </div>
-          <div class="col-2 text-end align-self-center"> 
-            <a class="p-2" (click)="categoryMenuToggle(false)" href="javascript:void(0);" role="button">  
-              <img src="assets/icons/Arrow_Left.svg" alt="arrow"  loading="lazy">  
-             </a> 
-          </div>
+    <div class="category_occasion row justify-content-center">   
+      <div class="col-10 align-self-center"> 
+        <h2 class="fw-bold p-3 text-center mb-0"> 
+          <span> {{'PLACEHOLDERS.MENU'|translate}}</span>
+        </h2> 
       </div>
+      <div class="col-2 text-end align-self-center"> 
+        <a class="p-2" (click)="categoryMenuToggle(false)" href="javascript:void(0);" role="button">  
+          <img src="assets/icons/Arrow_Left.svg" alt="arrow"  loading="lazy">  
+        </a> 
+      </div>
+    </div>
 
-      <div class="category_filter p-2">  
+    <div class="category_filter p-2">  
 
       <div class="row mb-2"> 
         <div class="col-12 my-3">
-            <h2 class="fw-semibold mb-0">  {{'PRODUCT_DETAILS.OCCASIONS'|translate}}</h2>
+          <h2 class="fw-semibold mb-0">  {{'PRODUCT_DETAILS.OCCASIONS'|translate}}</h2>
         </div>
         @for( occasion of occasions ; track occasion) {
          <div class="col-md-4 col-6 mb-3">
@@ -44,5 +44,5 @@
       </div>
 
     </div> 
-    </div>
+  </div>
 </section>

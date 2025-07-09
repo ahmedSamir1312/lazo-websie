@@ -1,145 +1,141 @@
 <section class="main_filter"> 
   <div class="row"> 
-   <!-- {{selected_values|json}} -->
-      <div class="col-12 align-self-center"  [ngClass]="{'col-md-9':mob_toggle_filter ,'col-md-12':!mob_toggle_filter }"> 
-        <h1 class="fw-bold mb-0 title">   
-          @if(address){ 
-            <a class="lazo_title" href="javascript:void(0);" role="button">   
-              <img src="assets/icons/Arrow_Left.svg" [routerLink]="['/']" alt="arrow"  loading="lazy">  
-              <span>  {{address|titlecase}}  </span>
-              @if(sub_address) {
-                <span class="text-danger">{{sub_address|titlecase}}</span>  
-              }
-            </a> 
-            @if(total !=0) {
-              <small class="text-secondary fs-6 fw-normal">
-                / {{total}} 
-                @if(total ==1 ) {
-                  {{'ORDERS.ITEM'|translate}}
-                }
-                @else {
-                  {{'ORDERS.ITEMS'|translate}}
-                }
-              </small>
+    <div class="col-12 align-self-center"  [ngClass]="{'col-md-9':mob_toggle_filter ,'col-md-12':!mob_toggle_filter }"> 
+      <h1 class="fw-bold mb-0 title">   
+        @if(address){ 
+          <a class="lazo_title" href="javascript:void(0);" role="button">   
+            <img src="assets/icons/Arrow_Left.svg" [routerLink]="['/']" alt="arrow"  loading="lazy">  
+            <span>  {{address|titlecase}}  </span>
+            @if(sub_address) {
+              <span class="text-danger">{{sub_address|titlecase}}</span>  
             }
-         
+          </a> 
+          @if(total !=0) {
+            <small class="text-secondary fs-6 fw-normal">
+              / {{total}} 
+              @if(total ==1 ) {
+                {{'ORDERS.ITEM'|translate}}
+              }
+              @else {
+                {{'ORDERS.ITEMS'|translate}}
+              }
+            </small>
           }
-        </h1>
+        
+        }
+      </h1>
+    </div>
+    
+    @if(mob_toggle_filter) {
+      <div class="col-md-3 col-12">
+        <button class="btn btn-outline-danger filter my-2 w-100 d-block d-lg-none" (click)="filterMenuToggle($event)"> <img src="assets/menu/filter.svg" alt="filter"  loading="lazy"/> {{'BUTTONS.FILTER'|translate}} </button>
       </div>
-     
-      @if(mob_toggle_filter) {
-        <div class="col-md-3 col-12">
-          <button class="btn btn-outline-danger filter my-2 w-100 d-block d-lg-none" (click)="filterMenuToggle($event)"> <img src="assets/menu/filter.svg" alt="filter"  loading="lazy"/> {{'BUTTONS.FILTER'|translate}} </button>
-        </div>
-      }
-       
-      @if(!mob_toggle_filter) {
-      <div class="col-xl-3 col-lg-4 col-md-5 d-lg-block d-none" > <!--  data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"-->  
-          <side-filter (filterDateEvent)="showSubFilter($event)" ></side-filter>  
-       </div>
-      } 
+    }
       
+    @if(!mob_toggle_filter) {
+      <div class="col-xl-3 col-lg-4 col-md-5 d-lg-block d-none" > <!--  data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"-->  
+        <side-filter (filterDateEvent)="showSubFilter($event)" ></side-filter>  
+      </div>
+    } 
 
-      <div class="col-xl-9 col-lg-8 col-12" [ngClass]="{'col-md-12':mob_toggle_filter ,'col-md-7':!mob_toggle_filter }">
-         <div class="row">
-          <div class="col-12 align-self-center">
-            
-            <div class="scroll-container mb-2">
-              @if(hide_clear_btn) { 
-                <div class="item clear align-self-center" (click)="resetForm()"> 
-                  <p class="d-inline mx-1"> {{'BUTTONS.CLEAR_ALL'|translate}} </p>
+    <div class="col-xl-9 col-lg-8 col-12" [ngClass]="{'col-md-12':mob_toggle_filter ,'col-md-7':!mob_toggle_filter }">
+        <div class="row">
+        <div class="col-12 align-self-center">
+          <div class="scroll-container mb-2">
+            @if(hide_clear_btn) { 
+              <div class="item clear align-self-center" (click)="resetForm()"> 
+                <p class="d-inline mx-1"> {{'BUTTONS.CLEAR_ALL'|translate}} </p>
+              </div>
+            }
+        
+            @for(item of selected_values ; track item) { 
+              @if(item !='all' && item) {  
+                <div class="item align-self-center"  (click)="removeItems(item)">
+                  <p class="d-inline mx-1 text-danger"> 
+                    @if (item?.name) {
+                      {{item.name|titlecase}}
+                    }
+                    @else if(item?.value) {
+                      {{item.value|titlecase}}
+                    }
+                    @else {
+                      @if (item =='ready_made_gifts') { 
+                        <!-- {{'Ready Gifts'|titlecase}}  -->
+                          {{'BUTTONS.READY_MADE'|translate}}
+                      }
+                      @else if (item =='various_gifts') {
+                        <!-- {{'Various Gifts'|titlecase}} -->
+                        {{'BUTTONS.VARIOUS_MADE'|translate}}
+                      }
+                      <!-- @else if( !item){
+                        {{'All Gifts'|titlecase}}
+                      } -->
+                    }
+                  </p>
+                  <img src="assets/icons/wrong.svg" height="18px" alt="wrong"  loading="lazy"/>
                 </div>
               }
-          
-              @for(item of selected_values ; track item) { 
-                 @if(item !='all' && item) {  
-                  <div class="item align-self-center"  (click)="removeItems(item)">
-                    <p class="d-inline mx-1 text-danger"> 
-                      @if (item?.name) {
-                        {{item.name|titlecase}}
-                      }
-                      @else if(item?.value) {
-                        {{item.value|titlecase}}
-                      }
-                      @else {
-                      
-                        @if (item =='ready_made_gifts') { 
-                          <!-- {{'Ready Gifts'|titlecase}}  -->
-                           {{'BUTTONS.READY_MADE'|translate}}
-                        }
-                        @else if (item =='various_gifts') {
-                          <!-- {{'Various Gifts'|titlecase}} -->
-                          {{'BUTTONS.VARIOUS_MADE'|translate}}
-                        }
-                        <!-- @else if( !item){
-                          {{'All Gifts'|titlecase}}
-                        } -->
-                      }
-                    </p>
-                    <img src="assets/icons/wrong.svg" height="18px" alt="wrong"  loading="lazy"/>
-                  </div>
-                }
-              }
-            </div>
+            }
           </div>
         </div>
-    
-        <div class="row" [hidden]="!(filter_result.length==0 && showList)"> 
-          @for (item of [].constructor(8); track $index) {
-            <div class="col-xl-3 col-lg-4 col-12" [ngClass]="{'col-md-4':mob_toggle_filter ,'col-md-6':!mob_toggle_filter }"> <!-- data-aos="zoom-in"  data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"-->  
-              <empty-product></empty-product>
-            </div>
-          }
-        </div>   
-      
-        <!--  <div
-          infinite-scroll
-          [infiniteScrollDistance]="scrollDistance"
-          [infiniteScrollUpDistance]="scrollUpDistance"
-          [infiniteScrollThrottle]="throttle"
-          (scrolled)="onScrollDown($event)">  
-        --> 
-        <div class="row" [hidden]="!(filter_result.length!=0 && !showList)">  
-          @for(item of filter_result ; track item) {
-            <div class="col-xl-3 col-lg-4 col-6" [ngClass]="{'col-md-4':mob_toggle_filter ,'col-md-6':!mob_toggle_filter }"> <!--data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out "-->
-                <div class="card mb-4"> <!-- tabValue-->
-                  <app-product [data]="{type: (filterType == 'seller' ? 'seller' : scroll_form?.type), values:item } "> </app-product>  <!--type: tabValue filterType-->
-                </div>
-            </div>
-          }
-     
-        @if(total>16) {
-          <!-- <mat-paginator [length]="total"
-          [pageSize]="16"
-          aria-label="Select page" (page)="onPaginateChange($event)" #paginator>
-         </mat-paginator> -->
-         <!-- [(ngModel)]="currentPage" -->
-         <!-- [maxSize]="5" -->
-        <div class="col-12">
-          <pagination
-          [totalItems]="total"  
-          [itemsPerPage]="16"
-          [boundaryLinks]="true"
-          [directionLinks]="true"
-          class="justify-content-end"
-          previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"
-          name="currentPage"
-          (pageChanged)="onPaginateChange($event)"
-          (pageBoundsCorrection)="onPaginateChange($event)">
-          </pagination>
-        </div>
+      </div>
+  
+      <div class="row" [hidden]="!(filter_result.length==0 && showList)"> 
+        @for (item of [].constructor(8); track $index) {
+          <div class="col-xl-3 col-lg-4 col-12" [ngClass]="{'col-md-4':mob_toggle_filter ,'col-md-6':!mob_toggle_filter }"> <!-- data-aos="zoom-in"  data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"-->  
+            <empty-product></empty-product>
+          </div>
         }
-       </div>
-        <!-- </div> -->
-      
-        <div class="row" [hidden]="!(filter_result.length==0 && !showList)">  
-          <div class="col-12 my-5">
-              <div class="text-center m-auto h-100">
-                  <img src="assets/shared/no-search-image.svg" alt="search" loading="lazy"> 
-                   <h4 class="text-secondary mt-3">{{'PLACEHOLDERS.FILTER_NO_RESULT_ONE'|translate}} <br/> {{'PLACEHOLDERS.FILTER_NO_RESULT_TWO'|translate}} </h4>
+      </div>   
+    
+      <!--  <div
+        infinite-scroll
+        [infiniteScrollDistance]="scrollDistance"
+        [infiniteScrollUpDistance]="scrollUpDistance"
+        [infiniteScrollThrottle]="throttle"
+        (scrolled)="onScrollDown($event)">  
+      --> 
+      <div class="row" [hidden]="!(filter_result.length!=0 && !showList)">  
+        @for(item of filter_result ; track item) {
+          <div class="col-xl-3 col-lg-4 col-6" [ngClass]="{'col-md-4':mob_toggle_filter ,'col-md-6':!mob_toggle_filter }"> <!--data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out "-->
+              <div class="card mb-4"> <!-- tabValue-->
+                <app-product [data]="{type: (filterType == 'seller' ? 'seller' : scroll_form?.type), values:item } "> </app-product>  <!--type: tabValue filterType-->
               </div>
           </div>
-        </div> 
+        }
+    
+      @if(total>16) {
+        <!-- <mat-paginator [length]="total"
+        [pageSize]="16"
+        aria-label="Select page" (page)="onPaginateChange($event)" #paginator>
+        </mat-paginator> -->
+        <!-- [(ngModel)]="currentPage" -->
+        <!-- [maxSize]="5" -->
+      <div class="col-12">
+        <pagination
+        [totalItems]="total"  
+        [itemsPerPage]="16"
+        [boundaryLinks]="true"
+        [directionLinks]="true"
+        class="justify-content-end"
+        previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"
+        name="currentPage"
+        (pageChanged)="onPaginateChange($event)"
+        (pageBoundsCorrection)="onPaginateChange($event)">
+        </pagination>
       </div>
+      }
+      </div>
+      <!-- </div> -->
+    
+      <div class="row" [hidden]="!(filter_result.length==0 && !showList)">  
+        <div class="col-12 my-5">
+          <div class="text-center m-auto h-100">
+            <img src="assets/shared/no-search-image.svg" alt="search" loading="lazy"> 
+            <h4 class="text-secondary mt-3">{{'PLACEHOLDERS.FILTER_NO_RESULT_ONE'|translate}} <br/> {{'PLACEHOLDERS.FILTER_NO_RESULT_TWO'|translate}} </h4>
+          </div>
+        </div>
+      </div> 
+    </div>
   </div> 
 </section>

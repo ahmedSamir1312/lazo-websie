@@ -33,8 +33,7 @@ export class ProductComponent implements OnInit {
   type:any=''; 
   sent_type:any ;
   customOptions !: OwlOptions ;
-  isDragging:boolean=false
-
+  isDragging:boolean=false;
   swiperConfig: NgxSwiperConfig = {
     navigation:false,
     navigationPlacement: 'inside',
@@ -45,44 +44,42 @@ export class ProductComponent implements OnInit {
   };
   
   constructor(private observer:BreakpointObserver , private snackBar: MatSnackBar, public router:Router , private cart:CartService  ,public modalService: BsModalService, public service:PublicService, private toastr:ToastrService) {
-    this.observer.observe([ Breakpoints.XSmall, Breakpoints.Small , Breakpoints.Medium  ]).subscribe((screenSizes: any) => {  //['(max-width:500px)']
+    this.observer.observe([ Breakpoints.XSmall, Breakpoints.Small , Breakpoints.Medium  ]).subscribe((screenSizes: any) => {  //, Breakpoints.Medium   ['(max-width:500px)']
       if (screenSizes.matches) {
-        this.isDragging =true;
+        // this.isDragging =false;
         this.isMobile = true;
       } else {
         this.isMobile = false;
       }
-      this.customOptions  = {
-        rtl:false,
-        loop: false,
-        rewind: false,
-        mouseDrag: (this.isMobile ? false: true),
-        touchDrag: (this.isMobile ? false: true),
-        pullDrag: (this.isMobile ? false: true),
-        // mouseDrag: true ,
-        // touchDrag:  true ,
-        // pullDrag: true ,
-        navSpeed: 700,
-        navText: ['',''],
-        dots: true,
-        autoHeight: true,
-        autoWidth: true,
-        responsive: {
-          0: {
-            items: 1,
-          },
-          600: {
-            items: 1,
-          },
-          1000: {
-            items: 1,
-          }
-        },
-        nav: false
-      }
     })
-
-   
+    this.customOptions  = {
+      rtl:false,
+      loop: false,
+      rewind: false,
+      mouseDrag: (this.isMobile ? false: true),
+      touchDrag: (this.isMobile ? false: true),
+      pullDrag: (this.isMobile ? false: true),
+      // mouseDrag:true,
+      // touchDrag: true,
+      // pullDrag:true,
+      navSpeed: 700,
+      navText: ['',''],
+      dots: true,
+      autoHeight: true,
+      autoWidth: true,
+      responsive: {
+        0: {
+          items: 1,
+        },
+        600: {
+          items: 1,
+        },
+        1000: {
+          items: 1,
+        }
+      },
+      nav: false
+    }
   } 
   ngOnInit(): void {
     // Aos.init();  
@@ -103,57 +100,9 @@ export class ProductComponent implements OnInit {
         break; 
       }
     }
-   
-    // this.cart.getCartDeleteItem().subscribe((res:any)=>{
-    //   if(res[0]==true && this.items?.id==res[1]) {
-    //     this.items.in_cart=false;
-    //   }
-    // })
+    
   }
-  // prepareCartItem(id:any){
-  //  let form:any ;
-  //  let session:any =localStorage.getItem('session_id');
-
-  //  switch(this.sent_type) {
-    
-  //     case 'product' : {
-  //       form = {
-  //         product_id :id, 
-  //         product_quantity:1,
-  //         session_id:session?session:null
-  //       }
-  //       break ;
-  //     }
-      
-  //     case 'service':{
-  //       form = {
-  //         service_id :id, 
-  //         service_quantity:1,
-  //         session_id:session?session:null
-  //       }
-  //       break ;
-  //     }
-  //  }
-    
-  //  this.addItemCart(form)
-  // }
-
-  // addItemCart(form:any) {
-  //   this.cart.addItemToCart(form).subscribe((res:any)=>{
-  //     if(res?.status) {
-  //       if(res?.data?.session_id){
-  //         localStorage.setItem("session_id",res?.data?.session_id) 
-  //       }
-  //       this.items.in_cart= true//res?.data?.in_cart
-  //       this.toastr.success(res?.message ,'Success');
-  //     }
-  //     else {
-  //       this.toastr.error(res?.errors[0],'Error');
-  //     }
-  //   },(err:any)=>{
-  //     this.toastr.error(err?.error?.errors[0],'Error');
-  //   })
-  // }
+  
   addToWishList(collection_id:any) {
    // console.log("wishlist_collection_id",collection_id)
     if(localStorage.getItem('token')) { 
@@ -206,29 +155,44 @@ export class ProductComponent implements OnInit {
     })
   }
 
-  viewItemsDetails(event:MouseEvent ,item_id:any) {
-     if (this.isDragging ) {
-       event.preventDefault(); 
-     }
-     else { 
-    window.scrollTo({
-      top:  0,
-      behavior: 'smooth',
-    }) ; 
-   // console.log("sent_type",this.sent_type)
+  // viewItemsDetails(event:MouseEvent ,item_id:any) {
+  //    if (!this.isDragging ) {
+  //      event.preventDefault(); 
+  //    }
+  //    else { 
+  //   window.scrollTo({
+  //     top:  0,
+  //     behavior: 'smooth',
+  //   }); 
+   
+  //   this.router.navigate(['/'+`${this.sent_type}`,item_id])
+  //   this.router.routeReuseStrategy.shouldReuseRoute = function () {
+  //     return false;
+  //    };
+  //   }
+  //  this.isDragging=false
+  // } 
 
-    this.router.navigate(['/'+`${this.sent_type}`,item_id])
-    this.router.routeReuseStrategy.shouldReuseRoute = function () {
-      return false;
-     };
+  viewItemsDetails(event: MouseEvent, item_id: any) {
+    event.preventDefault();
+  
+    if (!this.isDragging) {
+      this.router.navigate(['/' + `${this.sent_type}`, item_id]).then(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      this.router.routeReuseStrategy.shouldReuseRoute = () => false;
     }
-   this.isDragging=false
-  } 
+  
+    this.isDragging = false;
+  }
+  
+  
  
  @Output() disableParentSlide = new EventEmitter<boolean>();
 
  pauseParentCarousel() {
   if(!this.isMobile) {
+    
     this.disableParentSlide.emit(true);
   } 
   else {
