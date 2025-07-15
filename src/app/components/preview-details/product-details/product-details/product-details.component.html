@@ -62,7 +62,7 @@
 
     @if(isEmptyObject(details)){  
       <div class="col-xl-8 col-lg-7 col-md-6 col-12 mt-3">  
-        <div class="ps-2">
+        <div class="ps-2 items">
           <div class="row item_border" >
 
             <div class="col-lg-8 col-12 align-self-center"> 
@@ -190,22 +190,23 @@
                       <span class="text-secondary"> {{details?.duration}}</span>
                     </li>
 
-                    <!-- <li> 
+                    <li> 
 
                       <span>{{'PRODUCT_DETAILS.CARD_TYPE'|translate}}</span>
                       <ng-container [ngSwitch]="details?.card_type">
                         <span class="text-secondary" *ngSwitchCase="'soft_card'">{{'soft card' | titlecase}}</span>
                         <span class="text-secondary" *ngSwitchCase="'hard_card'">{{'hard card' | titlecase}}</span>
-                        <span class="text-secondary" *ngSwitchCase="'both'">{{'both' | titlecase}}</span>
+                        <span class="text-secondary" *ngSwitchCase="'both'">{{'hard or soft card' | titlecase}}</span>
                       </ng-container>
 
                     </li>
-
+                   
+                    @if(details.card_type == 'hard_card'){ 
                     <li> 
                       <span>{{'PRODUCT_DETAILS.HARD_PRICE'|translate}}</span>
-                      <span class="text-secondary"> {{ details?.card_price || 0}} {{'APP.SAR'|translate}}</span>
-                    </li> -->
-        
+                      <span class="text-secondary"> {{ details?.card_price || 0}} <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px"> </span>
+                    </li>
+                    }
                     <!-- <li class="position-relative">  -->
                       <!-- <span>{{'PRODUCT_DETAILS.CARD_DATE'|translate}}</span> 
                       <span class="text-secondary"> {{details?.card_expiration}}</span> 
@@ -242,9 +243,9 @@
               
               </div>
             </div>
+ 
             <div class="col-12"> 
-          
-            @if(isEmptyObject(details)) { 
+           @if(isEmptyObject(details)) { 
               <item-lists [data]="{data:details?.lists  , in_cart:details?.in_cart , item:details , cart_item_id: details?.cart_item_id}"></item-lists>   
             }  
             </div>

@@ -1,4 +1,4 @@
-import { Component , EventEmitter, OnInit, Output } from '@angular/core';
+import { Component , OnInit} from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { NavbarComponent } from '../../shared/navbar/navbar.component';
 import { CommonModule } from '@angular/common';

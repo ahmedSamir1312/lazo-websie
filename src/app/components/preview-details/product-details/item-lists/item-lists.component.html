@@ -1,7 +1,66 @@
 @if(detail_lists && detail_lists.length!=0) {  
     <form [formGroup]="form">
-        <ng-container formArrayName="lists"> 
+         
+            <div class="row item">
+              <h2 class="fw-bold my-2">{{'Choose card type'|titlecase}} </h2> 
+              <div class="col-lg-8 col-md-6 col-6  align-self-center">
+                <span class="span_radio item_name fw-normal text-secondary">
+                Soft Card
+                </span>
+              </div>
+              <div class="col-lg-4 col-md-6 col-6  item_price align-self-center text-end">  
+                <div class="radio">
+                  <label>  
+                      <input type="radio" class="input-radio" formControlName="service_card_type" value="soft_card" (change)="checkValue()">
+                  </label>
+                </div> 
+              </div>
 
+              <div class="col-lg-8 col-md-6 col-6  align-self-center">
+                <span class="span_radio item_name fw-normal text-secondary"> Hard Card </span>
+              </div>
+              <div class="col-lg-4 col-md-6 col-6  item_price align-self-center text-end">  
+                <div class="radio">
+                  <label> 
+                    <span class="text-secondary"> 
+                      + ({{ data.item?.card_price}} <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">)
+                    </span> 
+                     <input type="radio" class="input-radio" formControlName="service_card_type" value="hard_card" (change)="checkValue()">
+                  </label>
+                </div> 
+              </div>
+            </div>
+            
+        <!-- <div class="row item">
+            <h2 class="fw-bold my-2">{{'Choose service location'|titlecase}} </h2> 
+            <div class="col-lg-8 col-md-6 col-6  align-self-center">
+              <span class="span_radio item_name fw-normal text-secondary">
+                Inside the store
+              </span>
+            </div>
+            <div class="col-lg-4 col-md-6 col-6  item_price align-self-center text-end">  
+              <div class="radio">
+                <label>  
+                    <input type="radio" class="input-radio" [name]="'service_location'" value="inside_store" checked="true"  (change)="changeServiceLocation($event)">
+                </label>
+              </div> 
+            </div>
+
+            <div class="col-lg-8 col-md-6 col-6  align-self-center">
+              <span class="span_radio item_name fw-normal text-secondary"> Outside the store </span>
+            </div>
+            <div class="col-lg-4 col-md-6 col-6  item_price align-self-center text-end">  
+              <div class="radio">
+                <label> 
+                  <span class="text-secondary"> 
+                    + ({{ 'dd'}} <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">)
+                  </span> 
+                   <input type="radio" class="input-radio" [name]="'service_location'" value="outside_store" (change)="changeServiceLocation($event)">
+                </label>
+              </div> 
+            </div>
+        </div> -->
+        <ng-container formArrayName="lists"> 
             @for(list of lists().controls ; track  list ;let parent_index= $index) { 
                 <ng-container  [formGroupName]="parent_index">
                     <div class="list row">
@@ -25,7 +84,7 @@
                                     <div class="row item mb-3"> 
                                     
                                         <div class="col-lg-8 col-md-6 col-6 align-self-center"> 
-                                            <p class="item_name text-secondary fw-normal  mb-0"> {{detail_lists[parent_index].items[child_index]?.name_en}} </p> 
+                                            <p class="item_name text-secondary fw-normal mb-0"> {{detail_lists[parent_index].items[child_index]?.name_en}} </p> 
                                         </div>
                                     
                                         <div class="col-lg-4 col-md-6 col-6  item_price align-self-center">    

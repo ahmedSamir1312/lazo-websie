@@ -34,13 +34,13 @@ export class PublicService {
 
  public count = signal(0);
  
- constructor(private http:HttpClient) {
- 
- }
+    constructor(private http:HttpClient) {
+    
+    }
 
- setCount(cart_items_sum:any) {
-  this.count.set(cart_items_sum.toFixed(2)); 
- }
+    setCount(cart_items_sum:any) {
+      this.count.set(cart_items_sum.toFixed(2)); 
+    }
  
     Home():any{
       const selected_countries= JSON.parse(localStorage.getItem('selected_countries')||'{}')
@@ -75,8 +75,7 @@ export class PublicService {
     allGiftCards(){
       return this.http.get(`${environment.endpoint}/gift-cards`)
     }
-
-   uploadFiles(files:any){
+    uploadFiles(files:any){
     const formData:any = new FormData()
      if(files.length!=0) {
        for(let i=0 ; i<files.length ; i++){
@@ -84,7 +83,7 @@ export class PublicService {
        }
      }
      return this.http.post(`${environment.endpoint}/upload/files`,formData)
-   }
+    }
 
    getLocationName(long: any,lat: any , accessToken:any){
     return this.http.get(`https://api.mapbox.com/geocoding/v5/mapbox.places/${long},${lat}.json?types=poi&access_token=${accessToken}`)

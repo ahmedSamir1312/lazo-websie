@@ -183,7 +183,6 @@ export class ProductDetailsComponent implements OnInit {
        
             this.details = detailsRes?.data;
             this.details.in_cart = !!this.quantityParam;
-      
             this.cart.setRefreshSelectedList({
               list: {},
               in_cart: this.details?.in_cart,
@@ -309,4 +308,5 @@ export class ProductDetailsComponent implements OnInit {
   scrollToSection(): void {
     this.review.nativeElement.scrollIntoView({ behavior: 'smooth' });
   }
+ 
 }
