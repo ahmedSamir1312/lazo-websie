@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatRadioModule } from '@angular/material/radio';
 import { ActivatedRoute } from '@angular/router';
 import { timer } from 'rxjs';
@@ -30,6 +30,11 @@ export class ItemListsComponent implements OnInit {
   public selected_checks:any=[]
   public selected_list_items_ids:any
   public selected_list_ids:any
+  selected_radios:any=[]
+  list_name:any = []
+  soft_prices:any=[];
+  observable_lists:any=[];
+  product_price:any;
 
   constructor(private formBuilder:FormBuilder ,private public_service:PublicService ,private service:DetailsService,private cart:CartService  ,private route:ActivatedRoute) {
     this.form = this.formBuilder.group({ 
@@ -38,9 +43,14 @@ export class ItemListsComponent implements OnInit {
       lists: new FormArray([]) 
     })
   }
-  observable_lists:any=[];
-  product_price:any;
+  
   ngOnInit(): void {
+    setTimeout(() => {
+      this.form.patchValue({
+        service_card_type: 'soft_card',
+        is_outside_delivery:0
+      });
+    });
      this.detail_lists=this.data?.data ;
    // console.log("item",this.data ,this.data.cart_item_id ,this.detail_lists)
     
@@ -74,24 +84,24 @@ export class ItemListsComponent implements OnInit {
        }
     })
 
-    // this.form.patchValue({
-    //   service_card_type:'soft_card'
-    // })
+   
   }
   
   ngAfterViewInit(){
     this.product_price =this.data.item.price_after_discount ? this.data.item.price_after_discount : this.data.item.price 
-    //console.log("product_price", this.product_price )
-   if(this.data.item.type=='service') { 
-    
-    switch(this.data.item.card_type){
+    // console.log("product_price", this.product_price )
+   
+   if(this.type=='service') { 
+    // console.log("card_type",this.data.item.card_type)
+    switch(this.data.item.card_type){ 
       case 'hard_card' :{
         this.public_service.setCount(this.product_price + this.data.item.card_price)
+        this.service.setServiceType({type:'hard_card',price: (this.data.item.card_price ? this.data.item.card_price : 0) })
         break;
       } 
       case 'soft_card' : 
       case 'both' : {
-      
+        this.service.setServiceType({type:'soft_card',price:  0 })
         this.public_service.setCount(this.product_price)
         break;
       }
@@ -101,16 +111,16 @@ export class ItemListsComponent implements OnInit {
     this.public_service.setCount(this.product_price)
   }
     
-    this.cart.getRefreshSelectedList().subscribe((res:any)=>{  
+    this.cart.getRefreshSelectedList().subscribe((res:any)=>{  //here last
       this.item_in_cart=res?.in_cart;
       
-      if(Object.keys(res?.list).length==0 ) {
-        // this.data.in_cart=false ;
-        if(this.data.item?.id==res.id){
-          this.form.reset()
-        }
+      // if(Object.keys(res?.list).length==0 ) {
+      //   // this.data.in_cart=false ;
+      //   if(this.data.item?.id==res.id){
+      //     this.form.reset()
+      //   }
         
-      }
+      // }
     })
   
     timer(500).subscribe((res:any)=>{
@@ -178,145 +188,24 @@ export class ItemListsComponent implements OnInit {
   addRadios(index:any)  {  
      this.radios(index).push(new FormControl(false))
   }
-  
-  selected_radios:any=[]
-  // radioValue(parent_index:any , child_index:any ) {  // radio button behaviour
-  //   this.form.value.lists[parent_index].radios.forEach((element:any ,index:any) => {
-  //     if (child_index!=index) {
-  //       this.form.value.lists[parent_index].radios[index]=false;
-  //       this.f['lists']['controls'][parent_index]['controls']['radios']['controls'][index].value=false 
-       
-  //    }else {
-  //      this.form.value.lists[parent_index].radios[index]=true;
-  //     this.f['lists']['controls'][parent_index]['controls']['radios']['controls'][index].value=true 
-  //    }
-  //   });  
-  //   console.log("this.form.value.lists[parent_index].radiosthis.form.value.lists[parent_index].radios",this.form.value.lists[parent_index].radios)
-  //   this.checkValue()
-  // }
+   
+ updateIsOutsideDelivery() {
+  const isOutside = Number(this.form.value.is_outside_delivery) === 1;
+  const deliveryPrice = isOutside ? Number(this.data.item?.delivery_price || 0) : 0;
 
-  radioValue(parent_index: number, child_index: number) { // radio button with checkbox behaviour
-    const radiosArray = this.f['lists']['controls'][parent_index]['controls']['radios'] as FormArray;
-  
-    const isSelected = radiosArray.at(child_index).value === true;
-  
-    // remove selected element
-    if (isSelected) {
-      radiosArray.at(child_index).patchValue(false);
-      this.form.value.lists[parent_index].radios[child_index] = false;
-    } else {
-      // remove all selected elements
-      radiosArray.controls.forEach((control, index) => {
-        control.patchValue(false);
-        this.form.value.lists[parent_index].radios[index] = false;
-      });
-      // select current element
-      radiosArray.at(child_index).patchValue(true);
-      this.form.value.lists[parent_index].radios[child_index] = true;
-    }
-    this.checkValue()
-  }
+  const basePrice = Number(this.product_price || 0);
+  const cardPrice = this.form.value.service_card_type === 'hard_card'
+    ? Number(this.data.item?.card_price || 0)
+    : 0;
 
-  list_name:any = []
-  soft_prices:any=[];
- 
-  checkValue() {
-    this.selected_checks = [];
-    this.selected_radios = [];
-    this.list_name = [];
-    this.soft_prices = [];
-  
-    const listItemsMap: { [key: string]: string[] } = {};  
-  
-    if (this.form.value?.lists?.length !== 0) {
-      this.form.value.lists.forEach((list: any, i: number) => {
-        const detailList = this.detail_lists[i];
-        const listId = detailList?.id;
-        if (!listId) return;
-  
-        // Checkbox
-        if (list?.items?.length) {
-          list.items.forEach((checked: boolean, j: number) => {
-            if (checked) {
-              const item = detailList.items[j];
-              this.selected_checks.push({ list: listId, items: item.id });
-              this.list_name.push(item.name);
-              this.soft_prices.push(Number(item.price));
-  
-              if (!listItemsMap[listId]) listItemsMap[listId] = [];
-              listItemsMap[listId].push(item.id.toString());
-            }
-          });
-        }
-  
-        // Radio
-        if (list?.radios?.length) {
-          list.radios.forEach((selected: boolean, j: number) => {
-            if (selected) {
-              const item = detailList.items[j];
-              this.selected_radios.push({ list: listId, items: item.id });
-              this.list_name.push(item.name);
-              this.soft_prices.push(Number(item.price));
-  
-              if (!listItemsMap[listId]) listItemsMap[listId] = [];
-              listItemsMap[listId].push(item.id.toString());
-            }
-          });
-        }
-      });
-      const selectedListIds = Object.keys(listItemsMap);
-      const selectedItemsGrouped = selectedListIds.map(id => listItemsMap[id].join(',')).join('|');
-  
-      this.selected_list_ids = selectedListIds.join(',');
-      this.selected_list_items_ids = selectedItemsGrouped;
-  
-      let form: any = {};
-      if (selectedListIds.length) {
-        form = this.type === 'product'
-          ? {
-              product_selected_list_ids: this.selected_list_ids,
-              product_selected_list_items_ids: this.selected_list_items_ids
-            }
-          : {
-              service_selected_list_ids: this.selected_list_ids,
-              service_selected_list_items_ids: this.selected_list_items_ids
-            };
-  
-        if (this.type === 'service') {
-          sessionStorage.setItem('soft_service_id', this.data?.data[0]?.service_id);
-          sessionStorage.setItem('soft_list_names', JSON.stringify(this.list_name));
-          sessionStorage.setItem('soft_list_prices', JSON.stringify(this.soft_prices));
-          sessionStorage.setItem('soft_list_ids', JSON.stringify(form));
-        }
-  
-        this.item_in_cart = false;
-        this.cart.setRefreshSelectedList({
-          list: form,
-          in_cart: this.item_in_cart,
-          id: this.data?.data[0]?.[this.type === 'product' ? 'product_id' : 'service_id']
-        });
-      } else {
-        // Reset
-        this.public_service.setCount(0);
-        this.soft_prices = [];
-        sessionStorage.removeItem('soft_service_id');
-        sessionStorage.removeItem('soft_list_names');
-        sessionStorage.removeItem('soft_list_prices');
-        sessionStorage.removeItem('soft_list_ids');
-  
-        this.cart.setRefreshSelectedList({
-          list: {},
-          in_cart: this.item_in_cart,
-          id: this.data?.data[0]?.[this.type === 'product' ? 'product_id' : 'service_id']
-        });
-      }
-  
-      // Count total
-      this.public_service.setCount(this.soft_prices.reduce((a: any, b: any) => a + b, (this.product_price + (this.data.item.card_price || 0))));
-    }
-  }
-  
+  const listTotal = this.soft_prices.reduce((sum: any, val: any) => sum + Number(val), 0);
 
+  const total = basePrice + cardPrice + listTotal + deliveryPrice;
+
+  this.public_service.setCount(total);
+  this.service.setServiceType({type:this.form.value.service_card_type,price:((this.form.value.service_card_type == 'hard_card') ? (this.data.item.card_price) : 0 )})
+}
+  
   get f():any {return this.form.controls}
  
   convertArrayOfObjToStr(arrOfobjs:any){
@@ -352,31 +241,202 @@ export class ItemListsComponent implements OnInit {
 
     return finalStr ;
   }
-
-  // resetList(parent_index:any) {
-  //   (this.f['lists']['controls'][parent_index]['controls']['radios']['controls']).forEach((rad:any , indx:any) => {
-  //   this.form.value.lists[parent_index].radios[indx]=false;
-  //    this.f['lists']['controls'][parent_index]['controls']['radios']['controls'][indx].patchValue(false)
-  //   });
-  //   sessionStorage.removeItem("soft_list_names")
-  //   sessionStorage.removeItem("soft_list_ids")
-  //   this.checkValue();
-  // } 
  
-
   changeServiceLocation(event:any){
     if(event.target.value) {}
   }
 
-  changeCardType(event:any){
-    this.service.setServiceType({type:event.target.value,price:((event.target.value == 'hard_card') ? (this.data.item.card_price) : 0 )})
-    const product_price:number= this.data.item.price_after_discount ?this.data.item.price_after_discount : this.data.item.price 
-    if(event.target.value == 'hard_card') {
-      this.public_service.setCount(product_price +this.data.item.card_price)
-    }else {
-      this.public_service.setCount(product_price)
+  // changeCardType(event:any){
+  //   this.service.setServiceType({type:event.target.value,price:((event.target.value == 'hard_card') ? (this.data.item.card_price) : 0 )})
+  //   const product_price:number= this.data.item.price_after_discount ?this.data.item.price_after_discount : this.data.item.price 
+  //   if(event.target.value == 'hard_card') {
+  //     this.public_service.setCount(product_price +this.data.item.card_price)
+  //   }else {
+  //     this.public_service.setCount(product_price)
+  //   }
+  // }
+ 
+  radioValue(parentIndex: number, childIndex: number) {
+    const radiosControl = this.f['lists']['controls'][parentIndex]['controls']['radios'] as FormArray;
+    const currentValue = radiosControl.at(childIndex).value;
+  
+    if (currentValue === true) {
+      radiosControl.at(childIndex).setValue(false, { emitEvent: false });
+    } else {
+      radiosControl.controls.forEach(ctrl => {
+        ctrl.setValue(false, { emitEvent: false });
+      });
+      radiosControl.at(childIndex).setValue(true, { emitEvent: false });
     }
+  
+    this.checkValue();
   }
+ 
+  // checkValue() {
+  //   this.selected_radios = [];
+  //   this.selected_checks = [];
+  //   this.soft_prices = [];
+  
+  //   const listsControls = this.f.lists.controls as FormGroup[];
+  
+  //   listsControls.forEach((listControl, listIndex) => {
+  //     const detailList = this.detail_lists[listIndex];
+  //     if (!detailList) return;
+  
+  //     // checkboxes
+  //     const itemsControls = listControl.get('items') as FormArray;
+  //     const items = itemsControls?.controls.map(c => c.value) || [];
+  
+  //     items.forEach((isChecked: boolean, itemIndex: number) => {
+  //       if (isChecked) {
+  //         const item = detailList.items[itemIndex];
+  //         if (item) {
+  //           this.selected_checks.push({ list: detailList.id, items: item.id });
+  //           this.soft_prices.push(Number(item.price));
+  //         }
+  //       }
+  //     });
+  
+  //     // radios
+  //     const radiosControls = listControl.get('radios') as FormArray;
+  //     const radios = radiosControls?.controls.map(c => c.value) || [];
+  
+  //     radios.forEach((isSelected: boolean, itemIndex: number) => {
+  //       if (isSelected) {
+  //         const item = detailList.items[itemIndex];
+  //         if (item) {
+  //           this.selected_radios.push({ list: detailList.id, items: item.id });
+  //           this.soft_prices.push(Number(item.price));
+  //         }
+  //       }
+  //     });
+  //   });
+  
+  //  // total
+  //   const basePrice = Number(this.product_price || 0);
+  //   const cardPrice = this.form.value.service_card_type === 'hard_card'
+  //     ? Number(this.data.item?.card_price || 0)
+  //     : 0;
+  
+  //   const deliveryPrice = this.form.value.is_outside_delivery == 1
+  //     ? Number(this.data.item?.delivery_price || 0)
+  //     : 0;
+  
+  //   const listTotal = this.soft_prices.reduce((a: number, b: number) => a + b, 0);
+  //   const total = basePrice + cardPrice + deliveryPrice + listTotal;
+  
+  //   this.public_service.setCount(total);
+  // }
+ 
+  checkValue() {
+    this.selected_radios = [];
+    this.selected_checks = [];
+    this.soft_prices = [];
+    this.list_name = [];
+  
+    const listsControls = this.f.lists.controls as FormGroup[];
+  
+    listsControls.forEach((listControl, listIndex) => {
+      const detailList = this.detail_lists[listIndex];
+      if (!detailList) return;
+  
+      const itemsControls = listControl.get('items') as FormArray;
+      const radiosControls = listControl.get('radios') as FormArray;
+  
+      const items = itemsControls?.controls.map(c => c.value) || [];
+      const radios = radiosControls?.controls.map(c => c.value) || [];
+  
+      // ✅ Checkboxes
+      items.forEach((isChecked: boolean, itemIndex: number) => {
+        const item = detailList.items[itemIndex];
+        if (isChecked && item) {
+          this.selected_checks.push({ list: detailList.id, items: item.id });
+          this.list_name.push(item.name);
+          this.soft_prices.push(Number(item.price));
+        }
+      });
+  
+      // ✅ Radios
+      radios.forEach((isSelected: boolean, itemIndex: number) => {
+        const item = detailList.items[itemIndex];
+        if (isSelected && item) {
+          this.selected_radios.push({ list: detailList.id, items: item.id });
+          this.list_name.push(item.name);
+          this.soft_prices.push(Number(item.price));
+        }
+      });
+    });
+  
+    // ✅ دمج checkboxes + radios
+    this.choices = [...this.selected_checks, ...this.selected_radios];
+  
+    if (this.choices.length > 0) {
+      // ✅ تجميع العناصر بنفس التنسيق المطلوب
+      const groupedItems: { [key: string]: string[] } = {};
+  
+      this.choices.forEach((choice: any) => {
+        if (!groupedItems[choice.list]) {
+          groupedItems[choice.list] = [];
+        }
+        groupedItems[choice.list].push(choice.items);
+      });
+  
+      const uniqueListIds  = [...new Set(this.choices.map((c: any) => c.list))];
+      this.selected_list_ids = uniqueListIds.join(',');
+  
+      this.selected_list_items_ids = uniqueListIds
+        .map((listId:any) => groupedItems[listId].join(','))
+        .join('|');
+  
+      const form = this.type === 'product'
+        ? {
+            product_selected_list_ids: this.selected_list_ids,
+            product_selected_list_items_ids: this.selected_list_items_ids,
+          }
+        : {
+            service_selected_list_ids: this.selected_list_ids,
+            service_selected_list_items_ids: this.selected_list_items_ids,
+            ...(this.data.item.is_service_deliverable_outside_store == 1 
+            ? { is_outside_delivery: this.form.value.is_outside_delivery }
+            : {})
+          };
+       console.log("item_listitem_listitem_listitem_listitem_list", (this.data.item.is_service_deliverable_outside_store )  )
+    
+      if (this.type === 'service') {
+        sessionStorage.setItem('soft_list_names', JSON.stringify(this.list_name));
+        sessionStorage.setItem('soft_list_prices', JSON.stringify(this.soft_prices));
+        sessionStorage.setItem('soft_list_ids', JSON.stringify(form));
+      }
+  
+      this.cart.setRefreshSelectedList({
+        list: form,
+        in_cart: this.item_in_cart,
+        id: this.data?.data[0]?.[this.type === 'product' ? 'product_id' : 'service_id'],
+      });
+    } else {
+      this.cart.setRefreshSelectedList({
+        list: {},
+        in_cart: this.item_in_cart,
+        id: this.data?.data[0]?.[this.type === 'product' ? 'product_id' : 'service_id'],
+      });
+    }
+  
+    // ✅ Final total
+    const basePrice = Number(this.product_price || 0);
+    const cardPrice = this.form.value.service_card_type === 'hard_card'
+      ? Number(this.data.item?.card_price || 0)
+      : 0;
+    const deliveryPrice = this.form.value.is_outside_delivery == 1
+      ? Number(this.data.item?.delivery_price || 0)
+      : 0;
+    const listTotal = this.soft_prices.reduce((a: number, b: number) => a + b, 0);
+    const total = basePrice + cardPrice + deliveryPrice + listTotal;
+  
+    this.public_service.setCount(total);
+  }
+  
+  
+  
 }
 
  

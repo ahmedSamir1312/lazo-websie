@@ -360,7 +360,14 @@
       "VIEW":"View",
  
       "RADIO_ITEM":"Choose one item only",
-      "CHECK_ITEM":"Choose more than one item" 
+      "CHECK_ITEM":"Choose more than one item",
+      
+      "CHOOSE_CARD":"Choose card type",
+      "SOFT_CARD":"Soft Card",
+      "HARD_CARD":"Hard Card",
+      "CHOOSE_LOCATION":"Choose service location",
+      "INSIDE_LOCATION":"Inside the store",
+      "OUTSIDE_LOCATION":"Outside the store"
    
     }, 
      

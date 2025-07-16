@@ -359,7 +359,14 @@
       "VIEW": "عرض",
   
       "RADIO_ITEM": "اختر عنصرًا واحدًا فقط",
-      "CHECK_ITEM": "اختر أكثر من عنصر"
+      "CHECK_ITEM": "اختر أكثر من عنصر",
+
+      "CHOOSE_CARD": "اختر نوع البطاقة",
+      "SOFT_CARD": "بطاقة رقمية",
+      "HARD_CARD": "بطاقة مطبوعة",
+      "CHOOSE_LOCATION": "اختر موقع الخدمة",
+      "INSIDE_LOCATION": "داخل المتجر",
+      "OUTSIDE_LOCATION": "خارج المتجر"
     },
      
     "STORE_DETAILS": {

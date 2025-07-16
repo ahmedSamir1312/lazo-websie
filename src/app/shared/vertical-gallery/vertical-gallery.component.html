@@ -31,7 +31,7 @@
   <div class="col-12 order_item" [ngClass]="{'mt-3': !isMobile}"> 
     <div class="row"> 
       <div class="col-12"> 
-        @if(service_type == "soft_card" && service.service_card_type().type == "soft_card"){
+        @if(service_type == "soft_card" && service.service_card_type().type == "soft_card"){ <!--service_type == "soft_card" && -->
           <button class="btn btn-danger w-100" (click)="softServiceInstantOrder()">{{'BUTTONS.ORDER_NOW'|translate}} ({{public_service.count()}}) </button> 
         }
         @else {

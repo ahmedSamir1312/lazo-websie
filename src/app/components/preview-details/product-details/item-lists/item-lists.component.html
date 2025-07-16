@@ -1,65 +1,87 @@
-@if(detail_lists && detail_lists.length!=0) {  
-    <form [formGroup]="form">
-         
-            <div class="row item">
-              <h2 class="fw-bold my-2">{{'Choose card type'|titlecase}} </h2> 
-              <div class="col-lg-8 col-md-6 col-6  align-self-center">
-                <span class="span_radio item_name fw-normal text-secondary">
-                Soft Card
-                </span>
-              </div>
-              <div class="col-lg-4 col-md-6 col-6  item_price align-self-center text-end">  
-                <div class="radio">
-                  <label>  
-                      <input type="radio" class="input-radio" formControlName="service_card_type" value="soft_card" (change)="checkValue()">
-                  </label>
-                </div> 
-              </div>
-
-              <div class="col-lg-8 col-md-6 col-6  align-self-center">
-                <span class="span_radio item_name fw-normal text-secondary"> Hard Card </span>
-              </div>
-              <div class="col-lg-4 col-md-6 col-6  item_price align-self-center text-end">  
-                <div class="radio">
-                  <label> 
-                    <span class="text-secondary"> 
-                      + ({{ data.item?.card_price}} <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">)
-                    </span> 
-                     <input type="radio" class="input-radio" formControlName="service_card_type" value="hard_card" (change)="checkValue()">
-                  </label>
-                </div> 
-              </div>
+ 
+    <form [formGroup]="form"> 
+      @if(type=='service') { 
+        @if(data?.item?.card_type == 'both' && this.item_in_cart==false){  
+        <div class="row item">
+          <h2 class="fw-bold my-2">{{ 'PRODUCT_DETAILS.CHOOSE_CARD' | translate }}</h2>
+          <div class="col-lg-8 col-md-6 col-6 align-self-center">
+            <span class="span_radio item_name fw-normal text-secondary">
+              {{ 'PRODUCT_DETAILS.SOFT_CARD' | translate }}
+            </span>
+          </div>
+          <div class="col-lg-4 col-md-6 col-6 item_price align-self-center text-end">
+            <div class="radio">
+              <label for="soft_card">
+                <input
+                  type="radio"
+                  class="input-radio"
+                  id="soft_card"
+                  value="soft_card"
+                  formControlName="service_card_type"
+                  (change)="updateIsOutsideDelivery()"
+                /> 
+              </label>
             </div>
-            
-        <!-- <div class="row item">
-            <h2 class="fw-bold my-2">{{'Choose service location'|titlecase}} </h2> 
-            <div class="col-lg-8 col-md-6 col-6  align-self-center">
+          </div>
+      
+          <!-- Hard Card -->
+          <div class="col-lg-8 col-md-6 col-6 align-self-center">
+            <span class="span_radio item_name fw-normal text-secondary"> 
+              {{ 'PRODUCT_DETAILS.HARD_CARD' | translate }}
+            </span>
+          </div>
+          <div class="col-lg-4 col-md-6 col-6 item_price align-self-center text-end">
+            <div class="radio">
+              <label for="hard_card">
+                <span class="text-secondary">
+                  + ({{ data.item?.card_price || 0 }}
+                  <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px"/>)
+                </span>
+                <input type="radio" class="input-radio" id="hard_card" value="hard_card" formControlName="service_card_type"   (change)="updateIsOutsideDelivery()" />
+              </label>
+            </div>
+          </div>
+        </div>
+        }
+        @if(data?.item?.is_service_deliverable_outside_store== 1){   
+          <div class="row item">
+            <h2 class="fw-bold my-2">  {{ 'PRODUCT_DETAILS.CHOOSE_LOCATION' | translate }}  </h2>
+            <div class="col-lg-8 col-md-6 col-6 align-self-center">
               <span class="span_radio item_name fw-normal text-secondary">
-                Inside the store
+                {{ 'PRODUCT_DETAILS.INSIDE_LOCATION' | translate }}   
               </span>
             </div>
-            <div class="col-lg-4 col-md-6 col-6  item_price align-self-center text-end">  
+            <div class="col-lg-4 col-md-6 col-6 item_price align-self-center text-end">
               <div class="radio">
-                <label>  
-                    <input type="radio" class="input-radio" [name]="'service_location'" value="inside_store" checked="true"  (change)="changeServiceLocation($event)">
+                <label for="inside_store">
+                  <input type="radio" class="input-radio" id="inside_store" [value]="0" formControlName="is_outside_delivery" (change)="updateIsOutsideDelivery()"/> 
                 </label>
-              </div> 
+              </div>
             </div>
-
-            <div class="col-lg-8 col-md-6 col-6  align-self-center">
-              <span class="span_radio item_name fw-normal text-secondary"> Outside the store </span>
+        
+            <!-- Hard Card -->
+            <div class="col-lg-8 col-md-6 col-6 align-self-center">
+              <span class="span_radio item_name fw-normal text-secondary">
+                {{ 'PRODUCT_DETAILS.OUTSIDE_LOCATION' | translate }}   
+              </span>
             </div>
-            <div class="col-lg-4 col-md-6 col-6  item_price align-self-center text-end">  
+            <div class="col-lg-4 col-md-6 col-6 item_price align-self-center text-end">
               <div class="radio">
-                <label> 
-                  <span class="text-secondary"> 
-                    + ({{ 'dd'}} <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">)
-                  </span> 
-                   <input type="radio" class="input-radio" [name]="'service_location'" value="outside_store" (change)="changeServiceLocation($event)">
-                </label>
-              </div> 
+                <label for="outside_store">
+                  <span class="text-secondary">
+                    + ({{ data.item?.delivery_price || 0 }}
+                    <img class="img-seconday-filter" src="assets/icons/sar.svg"  alt="sar"  height="16px"  />)
+                </span>
+                  <input
+                    type="radio" class="input-radio" id="outside_store" [value]="1" formControlName="is_outside_delivery"  (change)="updateIsOutsideDelivery()"  />
+              </label>
+              </div>
             </div>
-        </div> -->
+          </div>
+        }
+      }
+      @if(detail_lists && detail_lists.length!=0) {     
+     
         <ng-container formArrayName="lists"> 
             @for(list of lists().controls ; track  list ;let parent_index= $index) { 
                 <ng-container  [formGroupName]="parent_index">
@@ -70,38 +92,49 @@
                            </div>
                            <div class="col-4 text-end align-self-center"> 
                             <span class="badge bg-soft-danger text-dark"> {{'PLACEHOLDERS.OPTIONAL'|translate}} </span>
-                            <!-- @if(detail_lists[parent_index]?.is_multi_selectable=='0' && f['lists']['controls'][parent_index]['controls']['radios'].value.includes(true)) {
-                                <input type="button" class="text-danger text-end" (click)="resetList(parent_index)" [name]="parent_index" value="reset">   
-                            }    -->
                         </div>
                         <div class="items">  
                           
                             @if(detail_lists[parent_index]?.is_multi_selectable=='1') {  
                             <ng-container formArrayName="items"> 
-                               
-                                @for( item of items(parent_index).controls ; track item ;let child_index= $index) { 
-
-                                    <div class="row item mb-3"> 
-                                    
-                                        <div class="col-lg-8 col-md-6 col-6 align-self-center"> 
-                                            <p class="item_name text-secondary fw-normal mb-0"> {{detail_lists[parent_index].items[child_index]?.name_en}} </p> 
-                                        </div>
-                                    
-                                        <div class="col-lg-4 col-md-6 col-6  item_price align-self-center">    
-                                            <div class="checkbox position-relative"> 
-                                                <input [id]="'rate'+parent_index+child_index" class="position-absolute" type="checkbox" [formControlName]="child_index" (change)="checkValue()"  [checked]="f['lists']['controls'][parent_index]['controls']['items']['controls'][child_index].value==true" > 
-                                                <label [for]="'rate'+parent_index+child_index" class="checkbox parent_checkbox w-100 justify-content-end">    
-                                                    <span></span>
-                                                    <span class="text-secondary">&#43; ({{detail_lists[parent_index].items[child_index]?.price}} 
-                                                        <!-- {{'APP.SAR'|translate}}  -->
-                                                        <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
-                                                        )
-                                                    </span>
-                                                </label>
-                                            </div> 
-                                        </div> 
-                                    </div>
-                                }
+                              @for(item of items(parent_index).controls; track item; let child_index = $index) {
+                                <div class="row item mb-3"> 
+                                  <div class="col-lg-8 col-md-6 col-6 align-self-center"> 
+                                    <p class="item_name text-secondary fw-normal mb-0">
+                                      {{ detail_lists[parent_index].items[child_index]?.name_en }}
+                                    </p> 
+                                  </div>
+                                  <!-- {{detail_lists[parent_index]?.id }}
+                                  {{'here'+detail_lists[parent_index].items[child_index]?.id}} -->
+                                  <div class="col-lg-4 col-md-6 col-6 item_price align-self-center">    
+                                    <div class="checkbox position-relative"> 
+                                      <input
+                                        [id]="'rate' + parent_index + child_index"
+                                        class="position-absolute"
+                                        type="checkbox"
+                                        [formControlName]="child_index"
+                                        (change)="checkValue()"
+                                      /> 
+                                      <label
+                                        [for]="'rate' + parent_index + child_index"
+                                        class="checkbox parent_checkbox w-100 justify-content-end"
+                                      >    
+                                        <span></span>
+                                        <span class="text-secondary">
+                                          &#43; ({{ detail_lists[parent_index].items[child_index]?.price }}
+                                          <img
+                                            class="img-seconday-filter"
+                                            src="assets/icons/sar.svg"
+                                            alt="sar"
+                                            height="16px"
+                                          />
+                                          )
+                                        </span>
+                                      </label>
+                                    </div> 
+                                  </div> 
+                                </div>
+                              }
                             </ng-container>
                             }
                           
@@ -112,22 +145,23 @@
                                 @for( item of radios(parent_index).controls ; track item ;let radio_child_index= $index) { 
                                     
                                     <div class="row item ">
-                                    
+                                      <!-- {{detail_lists[parent_index]?.id }}
+                                      {{'here'+detail_lists[parent_index].items[radio_child_index]?.id}} -->
                                         <div class="col-lg-8 col-md-6 col-6  align-self-center">  
                                             <span class="span_radio item_name fw-normal text-secondary"> {{detail_lists[parent_index].items[radio_child_index]?.name_en}} </span>  
                                         </div>
                                      
                                         <div class="col-lg-4 col-md-6 col-6  item_price align-self-center"> 
                                             <div class="radio">
-                                                <label>   <!--  [checked]="f['lists']['controls'][parent_index]['controls']['radios']['controls'][radio_child_index].value==true"  [formControlName]="$any(radio_child_index)" --> <!-- here radio button behaviour-->
+                                                <label>  
                                                     <span class="text-secondary">&#43; ({{detail_lists[parent_index].items[radio_child_index]?.price}} 
-                                                        <!-- {{'APP.SAR'|translate}} -->
-                                                          <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
-                                                        )  
+                                                      <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">)  
                                                     </span>
+
+                                                     
                                                     <input type="radio" class="input-radio" 
                                                     [checked]="f['lists']['controls'][parent_index]['controls']['radios']['controls'][radio_child_index].value === true"
-                                                    [name]="$any(radio_child_index)" 
+                                                    [name]="$any('radio_group_' + parent_index)" 
                                                     (click)="radioValue(parent_index , radio_child_index)">
                                                 </label>
                                             </div> 
@@ -141,5 +175,5 @@
                 </ng-container>
             }
         </ng-container>
-    </form>
 }
+</form>

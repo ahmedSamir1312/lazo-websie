@@ -87,46 +87,151 @@
     }
   }
   
-  .radio {
-    label {
-      cursor: pointer;
-      padding: 5px 0px;
+  // .radio {
+  //   label {
+  //     cursor: pointer;
+  //     padding: 5px 0px;
      
-      span.span_radio {
-        position: relative;
-        bottom: 5px;
-        font-weight: 500;
-        color :$dark;
-      }
+  //     span.span_radio {
+  //       position: relative;
+  //       bottom: 5px;
+  //       font-weight: 500;
+  //       color :$dark;
+  //     }
   
-      input.input-radio {
-        position: relative;
-        top:3px;
-        opacity: 1;
-        box-shadow: 0px 0px 0px 1.5px $secondary;
-        background-color: $white;
-        font-size: 1em;
-        width: 15px;
-        height: 15px;
-        margin-left: 10px;
-        border:3px solid $white;
-        background-clip: border-box;
-        border-radius: 50%;
-        appearance: none;
-        transition: background-color 0.3s, box-shadow 0.3s;
-          &:checked  { 
-            box-shadow: 0px 0px 0px 1px $danger;
-            background-color: $danger;
-        }
+  //     input.input-radio {
+  //       position: relative;
+  //       top:3px;
+  //       opacity: 1;
+  //       box-shadow: 0px 0px 0px 1.5px $secondary;
+  //       background-color: $white;
+  //       font-size: 1em;
+  //       width: 15px;
+  //       height: 15px;
+  //       margin-left: 10px;
+  //       border:3px solid $white;
+  //       background-clip: border-box;
+  //       border-radius: 50%;
+  //       appearance: none;
+  //       transition: background-color 0.3s, box-shadow 0.3s;
+  //         &:checked  { 
+  //           box-shadow: 0px 0px 0px 1px $danger;
+  //           background-color: $danger;
+  //       }
          
-        &:checked + span.span_radio {
-          color: $danger !important;
-        }
-      }
+  //       &:checked + span.span_radio {
+  //         color: $danger !important;
+  //       }
+  //     }
+
+  //     input.input-radio:checked {
+  //       background-color: $danger;
+  //       box-shadow: 0 0 0 1px $danger;
+  //       background-image: radial-gradient($white 30%, transparent 31%);
+  //       background-repeat: no-repeat;
+  //       background-position: center;
+  //     }
+  //   }
+   
+  // }
+
+//   .radio {
+//   label.radio-label {
+//     cursor: pointer;
+//     padding: 5px 0px;
+//     display: flex;
+//     align-items: center;
+
+//     input.input-radio {
+//       appearance: none;
+//       width: 15px;
+//       height: 15px;
+//       border: 3px solid $white;
+//       border-radius: 50%;
+//       background-color: $white;
+//       box-shadow: 0 0 0 1.5px $secondary;
+//       transition: background-color 0.3s, box-shadow 0.3s;
+//       margin-left: 10px;
+//       position: relative;
+
+//       &:checked {
+//         background-color: $danger;
+//         box-shadow: 0 0 0 1px $danger;
+//         background-image: radial-gradient($white 30%, transparent 31%);
+//         background-repeat: no-repeat;
+//         background-position: center;
+//       }
+//     }
+
+//     .span_radio {
+//       margin-left: 8px;
+//       color: $dark;
+//       font-weight: 500;
+//     }
+
+//     input.input-radio:checked + .span_radio {
+//       color: $danger !important;
+//     }
+//   }
+// }
+
+.radio {
+  .radio-label {
+    cursor: pointer;
+    padding: 5px 0;
+    display: flex;
+    align-items: center;
+    
+/* إعادة تعيين كاملة للتأكد من عدم وجود تعارضات */
+.input-radio {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #ccc;
+  border-radius: 50%;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  margin-right: 8px;
+  
+  &:checked {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    &::after {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
     }
-   
   }
-   
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+.radio-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+    
+    .input-radio:checked + .span_radio {
+      color: $danger;
+    }
+  }
+}
   .items {
     .item {
       .item_name {

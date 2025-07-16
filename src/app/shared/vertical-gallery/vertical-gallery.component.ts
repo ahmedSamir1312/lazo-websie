@@ -77,6 +77,7 @@ export class VerticalGalleryComponent  implements OnInit{
   this.cart.getRefreshSelectedList().subscribe((res:any)=>{
     if(Object.keys(res?.list).length!=0) {
       this.list_form=res?.list;
+      console.log("list_form",this.list_form)
     }
     else {
       this.list_form={};
@@ -125,10 +126,20 @@ export class VerticalGalleryComponent  implements OnInit{
     this.service_type=this.data?.service_type ;
     this.product_amout =this.data?.amount ; 
     this.collection_id=this.data?.collection_id ;
+    console.log("SDSDSDSADsadasdasdsadasdsdsad",this.data  )
+    if(this.data.service_type&&this.data.service_type=='both') {
+      this.service_type='soft_card'
+    }
     this.route.queryParams.subscribe((params:any) => { 
       if( Object.keys(params).length!=0){
        this.cart_item_quantity =params['quantity']  
-       this.cart_item_id =params['cart_item_id']  
+       this.cart_item_id =params['cart_item_id'];
+       const cardType = {
+        type: 'hard_card',
+        price: this.data.card_price ? this.data.card_price : 0
+      };
+       this.service.setServiceType(cardType);
+       this.service_type='hard_card'
       }
       else {
         this.cart_item_quantity=this.data?.cart_item_quantity;
@@ -171,6 +182,7 @@ export class VerticalGalleryComponent  implements OnInit{
             quantity: this.cart_item_quantity   ,
             session_id:session?session:null
           }
+
           this.updateItem(form)
           break ;
         }

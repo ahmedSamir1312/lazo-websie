@@ -42,7 +42,7 @@
       }
 
       @if(isEmptyObject(details)){  
-        <vertical-gallery [data]="{images:details?.images , wishlist:details?.in_wishlist ,collection_id:details?.wishlist_collection_id, in_cart:details?.in_cart  , cart_item_id:details?.cart_item_id , cart_item_quantity:details?.cart_item_quantity , service_type:(type=='product'?null :details?.card_type ) , amount:(type=='product'?details?.amount :null)}"></vertical-gallery> 
+        <vertical-gallery [data]="{images:details?.images , wishlist:details?.in_wishlist ,collection_id:details?.wishlist_collection_id, in_cart:details?.in_cart  , cart_item_id:details?.cart_item_id , cart_item_quantity:details?.cart_item_quantity , service_type:(type=='product'?null :details?.card_type ) , amount:(type=='product'?details?.amount :null) ,card_price:(type=='product'?null :details?.card_price )}"></vertical-gallery> 
       } 
 
       @else {    
