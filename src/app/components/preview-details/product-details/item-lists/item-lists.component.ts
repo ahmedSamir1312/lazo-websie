@@ -35,8 +35,16 @@ export class ItemListsComponent implements OnInit {
   soft_prices:any=[];
   observable_lists:any=[];
   product_price:any;
-
+  is_edit:boolean=false
   constructor(private formBuilder:FormBuilder ,private public_service:PublicService ,private service:DetailsService,private cart:CartService  ,private route:ActivatedRoute) {
+   
+    this.route.queryParams.subscribe(params => {
+     if( params['quantity']) {
+      this.is_edit =true
+     }
+    
+    });
+
     this.form = this.formBuilder.group({ 
       service_card_type:['soft_card'] , 
       is_outside_delivery:[0],
@@ -204,6 +212,7 @@ export class ItemListsComponent implements OnInit {
 
   this.public_service.setCount(total);
   this.service.setServiceType({type:this.form.value.service_card_type,price:((this.form.value.service_card_type == 'hard_card') ? (this.data.item.card_price) : 0 )})
+  this.service.setServiceLocation({type:this.form.value.is_outside_delivery ,price:deliveryPrice})
 }
   
   get f():any {return this.form.controls}

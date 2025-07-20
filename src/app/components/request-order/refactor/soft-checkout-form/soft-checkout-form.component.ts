@@ -14,6 +14,7 @@ dayjs.extend(customParseFormat);
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { TimeDateCalenderComponent } from '../time-date-calender/time-date-calender.component';
 import { CountryISO, NgxIntlTelInputModule } from 'ngx-intl-tel-input';
+import { DetailsService } from '../../../../services/details.service';
 @Component({
   selector: 'soft-checkout-form',
   standalone: true,
@@ -29,12 +30,20 @@ export class SoftCheckoutFormComponent implements OnInit {
   public today:any;
   public currentTimePeriod: any = dayjs();
   public startTime = dayjs("09:00 AM", "hh:mm A");
-  public endTime   = dayjs("03:00 PM", "hh:mm A");
+  public endTime = dayjs("03:00 PM", "hh:mm A");
 
   am_time:boolean=false;
   pm_time:boolean=false;
   CountryISO = CountryISO;
-  constructor(private formBuilder:FormBuilder ,private refactor_service:RefactorCheckoutService ,public modalService: BsModalService) {
+  soft_list_id:any;
+  constructor(private formBuilder:FormBuilder ,private refactor_service:RefactorCheckoutService ,public modalService: BsModalService , private service:DetailsService) {
+
+    const parsed = JSON.parse(sessionStorage.getItem('soft_list_ids') || '{}');
+    if (Object.keys(parsed).length !== 0) {
+      this.soft_list_id = parsed;
+      console.log("soft_list_id", this.soft_list_id);
+    }
+
     this.form = this.formBuilder.group({
       delivery_time:[null, Validators.required],
       delivery_date:[null, Validators.required],
@@ -43,7 +52,10 @@ export class SoftCheckoutFormComponent implements OnInit {
       receiver_phone_number:[null,Validators.required ], //[Validators.pattern("^(5)([0-9]){8,10}$") ]
       card_to:[null], 
       card_from:[null],  
-      card_message :[null], 
+      card_message :[null],
+      service_selected_list_ids:[null],
+      service_selected_list_items_ids:[null],
+      is_outside_delivery:[null]
     })
  
     let soft=JSON.parse(localStorage.getItem('checkout_soft_form')||'{}')
@@ -57,8 +69,13 @@ export class SoftCheckoutFormComponent implements OnInit {
         card_to:soft?.card_to || null , 
         card_from:soft?.card_from || null ,  
         card_message :soft?.card_message || null ,
+        service_selected_list_ids:this.soft_list_id?.service_selected_list_ids || null,
+        service_selected_list_items_ids:this.soft_list_id?.service_selected_list_items_ids || null,
+        is_outside_delivery:this.service.service_in_out().type ?  this.service.service_in_out().type :0
       })
     }
+
+       
 
     this.refactor_service.getFormValidation().subscribe((res:any)=>{
       if(res==false) {

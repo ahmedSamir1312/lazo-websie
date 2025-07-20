@@ -14,12 +14,16 @@ export class DetailsService {
     public setRefreshSideCategoriesFilter(value: any):void { this.sideFilterResultRefresh.next(value)} //send
    
     public service_card_type = signal({type:'',price:0});
- 
+    public service_in_out = signal({type:'',price:0});
        
   constructor(private http:HttpClient) { }
 
   setServiceType(signal_type:any) {
     this.service_card_type.set(signal_type); 
+  }
+
+  setServiceLocation(signal_location:any) {
+    this.service_in_out.set(signal_location); 
   }
 
   productDetails(product_id:any){
