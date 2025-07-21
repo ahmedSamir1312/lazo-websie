@@ -493,7 +493,10 @@ export class RefactorCheckoutComponent implements OnInit {
               payment_method:this.form.value.payment_method,
               ...this.form.value.soft_cart,
               ...this.soft_cart_output_form,
+             is_outside_delivery: this.service_details.service_in_out().type
             }
+
+            console.log("SSDASDASdsdasdsadasd",this.service_details.service_in_out() )
             this.refactor_service.setFormValidation(this.form_status)
             //console.log("type====>instant",form)
             this.order_service.instantOrder(send_form).subscribe((res:any)=>{

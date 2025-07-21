@@ -61,7 +61,7 @@ export class ItemListsComponent implements OnInit {
     });
      this.detail_lists=this.data?.data ;
    // console.log("item",this.data ,this.data.cart_item_id ,this.detail_lists)
-    
+    this.service.setServiceLocation({type:0 ,price:Number(this.data.item?.delivery_price ? this.data.item?.delivery_price: 0)})
     if( this.detail_lists && this.detail_lists.length != 0 ) {    
       for(let i=0 ; i<this.detail_lists.length ; i++) {
         this.addList();
@@ -118,7 +118,7 @@ export class ItemListsComponent implements OnInit {
   else {
     this.public_service.setCount(this.product_price)
   }
-    
+ 
     this.cart.getRefreshSelectedList().subscribe((res:any)=>{  //here last
       this.item_in_cart=res?.in_cart;
       

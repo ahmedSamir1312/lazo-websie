@@ -176,8 +176,7 @@ export class ProductComponent implements OnInit {
     this.isDragging = false;
   }
   
-  
- 
+   
  @Output() disableParentSlide = new EventEmitter<boolean>();
 
  pauseParentCarousel() {
