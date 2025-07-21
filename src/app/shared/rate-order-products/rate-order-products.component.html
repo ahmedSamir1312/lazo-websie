@@ -1,121 +1,83 @@
-<div class="modal-header pb-0 px-3"  >   
+<div class="modal-header pb-0 px-3">   
     <a (click)="modalService.hide()" href="javascript:void(0);" role="button"> 
-        <img src="assets/icons/close_square.svg" alt="close" loading="lazy">
+      <img src="assets/icons/close_square.svg" alt="close" loading="lazy">
     </a> 
-</div>
-
-<div class="modal-body p-1">  
+  </div>
+  
+  <div class="modal-body p-1">  
     <div class="show_profile">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-12 text-center">
-                    <h2 class="fw-bold">{{'ORDERS.RATE_PRODUCT'|translate}}</h2>
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 text-center">
+            <h2 class="fw-bold">{{ 'ORDERS.RATE_PRODUCT' | translate }}</h2>
+          </div>
+  
+          <form [formGroup]="form" class="col-12" [ngClass]="{ 'my-4': is_rated == null, 'my-0': is_rated != null }">
+            <div class="p-3" formArrayName="lists" >
+            
+              @for (flatItem of flatOrderItems ;track flatItem ) { 
+              
+                <div [formGroupName]="$index" >
+                  <div class="row my-3">
+                    <div class="col-lg-2 col-md-12 col-12 align-self-center mb-3">
+                      <div class="items_image"
+                        [style.background-image]="'url(' + (flatItem.orderItem.product?.imagePath || flatItem.orderItem.service?.imagePath) + ')'">
+                      </div>
+                    </div>
+  
+                    <div class="col-lg-10 col-md-12 col-12 align-self-baseline mb-2">
+                      <div class="items_description">
+                        <div class="row">
+                          <div class="col-12 align-self-center">
+                            <h2 class="mb-1 fw-bold">{{ (flatItem.orderItem.product?.name || flatItem.orderItem.service?.name) | titlecase }}</h2>
+  
+                            @if (isEmptyObject(flatItem.orderItem.selected_products_list_items_names || flatItem.orderItem.selected_services_list_items_names)) {
+                              <p class="text-secondary">
+                                {{ 'RATING.EXTRA' | translate }}
+                                @for (selected of (flatItem.orderItem.selected_products_list_items_names || flatItem.orderItem.selected_services_list_items_names); track selected) {
+                                  (<span>{{ selected | titlecase }}</span>)
+                                }
+                              </p>
+                            }
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+  
+                    <div class="col-12 my-2">
+                      <h3>{{ 'RATING.HOW_DO_YOU_RATE_THIS_PRODUCT' | translate }}</h3>
+                      <ngx-stars
+                        [readonly]="is_rated != null"
+                        [color]="'#ffc107'"
+                        [size]="2"
+                        (ratingOutput)="onRatingSet($index, $event)"
+                        [initialStars]="flatItem.orderItem.rating">
+                      </ngx-stars>
+                    </div>
+  
+                    <div class="col-12 align-self-center">
+                      <h3>{{ 'RATING.WHAT_WOULD_YOU_LIKE_TO_HIGHLIGHT' | translate }}</h3>
+                      <div class="w-100 form-floating">
+                        <textarea rows="2" [readOnly]="is_rated != null" class="form-control" formControlName="comments"
+                          id="soft_card_message" placeholder="{{ 'PLACEHOLDERS.COMMENT' | translate }}" autocomplete="off"></textarea>
+                        <label for="soft_card_message">{{ 'PLACEHOLDERS.WRITE_MESSAGE' | translate }}</label>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                
-                <form [formGroup]="form" class="col-12" [ngClass]="{'my-4':is_rated==null ,'my-0':is_rated!=null }">
-                    <div class="p-3" formArrayName="lists">
-                    @for(item of lists().controls ; track item){ 
-                        <ng-container  [formGroupName]="$index">  
-                        @if(data.items[$index]?.product!=null) {  
-                            <div class="row my-2"> 
-                                <div class="col-lg-2 col-md-12 col-12 align-self-center mb-3">
-                                    <div class="items_image" [style.background-image]="'url('+data.items[$index]?.product?.imagePath+')'"> </div>  
-                                </div>
-
-                                <div class="col-lg-10 col-md-12 col-12 align-self-baseline mb-2">
-                                    <div class="items_description">
-                                        <div class="row">
-                                            <div class="col-12 align-self-center">
-                                                <div class="row"> 
-                                                    <div class="col-md-12 col-12 align-self-center"> 
-                                                        <h2 class="mb-1 fw-bold">{{data.items[$index]?.product?.name |titlecase}}</h2>
-                                                        @if(isEmptyObject(data.items[$index]?.selected_products_list_items_names)){  
-                                                            <p class="text-secondary">  
-                                                                {{'RATING.EXTRA' | translate}}
-                                                                @for(selected of data.items[$index]?.selected_products_list_items_names ; track selected){  
-                                                                (<span> {{selected|titlecase}}</span>)
-                                                                }
-                                                            </p>
-                                                        }
-                                                    </div>
-                                     
-                                                </div> 
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-12 my-2">
-                                    <h3 >{{'RATING.HOW_DO_YOU_RATE_THIS_PRODUCT' | translate}}</h3>
-                                    <ngx-stars [readonly]="is_rated!=null" [color]="'#ffc107'" [size]="2" (ratingOutput)="onRatingSet($index,$event)" [initialStars]="data.items[$index].rating"></ngx-stars> 
-                                </div>
-                            
-
-                                <div class="col-12  align-self-center">
-                                    <h3 >{{'RATING.WHAT_WOULD_YOU_LIKE_TO_HIGHLIGHT' | translate}}</h3>
-                                   <div class="w-100  form-floating">
-                                    <textarea rows="2" [readOnly]="is_rated!=null" class="form-control" formControlName="comments" id="soft_card_message" placeholder="{{'PLACEHOLDERS.COMMENT'|translate}}" autocomplete="off"></textarea>  
-                                    <label for="soft_card_message">{{'PLACEHOLDERS.WRITE_MESSAGE'|translate}} </label>
-                                   </div>
-                                 
-                                </div>
-                            </div>
-                        }
-                        @else {  
-                            <div class="row my-2"> 
-                                <div class="col-lg-2 col-md-12 col-12 align-self-center mb-3">
-                                    <div class="items_image" [style.background-image]="'url('+data.items[$index]?.service?.imagePath+')'"> </div>  
-                                </div>
-
-                                <div class="col-lg-10 col-md-12 col-12 align-self-baseline mb-2">
-                                    <div class="items_description">
-                                        <div class="row">
-                                            <div class="col-12 align-self-center">
-                                                <div class="row"> 
-                                                    <div class="col-md-12 col-12 align-self-center"> 
-                                                        <h2 class="mb-1 fw-bold">{{data.items[$index]?.service?.name |titlecase}}</h2>
-                                                        @if(isEmptyObject(data.items[$index]?.selected_services_list_items_names)){  
-                                                            <p class="text-secondary"> 
-                                                                {{'RATING.EXTRA' | translate}}
-                                                                @for(selected of data.items[$index]?.selected_services_list_items_names ; track selected){  
-                                                                (<span> {{selected|titlecase}}</span>)
-                                                                }
-                                                            </p>
-                                                        }
-                                                    </div>
-                                                 </div> 
-                                            </div>
-                                         </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-12 my-2">
-                                    <h3 >{{'RATING.HOW_DO_YOU_RATE_THIS_PRODUCT' | translate}}</h3>
-                                    <ngx-stars [readonly]="is_rated!=null" [color]="'#ffc107'" [size]="2" (ratingOutput)="onRatingSet($index,$event)" [initialStars]="data.items[$index].rating"></ngx-stars> 
-                                </div>
-                            
-                                <div class="col-12 align-self-center">
-                                    <h3 >{{'RATING.WHAT_WOULD_YOU_LIKE_TO_HIGHLIGHT' | translate}}</h3>
-                                    <div class="w-100  form-floating">
-                                        <textarea rows="2" class="form-control" formControlName="comments" id="soft_card_message" placeholder="{{'PLACEHOLDERS.COMMENT'|translate}}" autocomplete="off"></textarea>  
-                                        <label for="soft_card_message"> {{'PLACEHOLDERS.WRITE_MESSAGE'|translate}} </label>
-                                    </div>
-                                </div>
-                            </div>
-                        } 
-                       </ng-container>
-                    }
-                    </div>
-                </form>
-
-                @if(is_rated==null){
-                    <div class="col-12 my-3 text-center">
-                        <button class="btn btn-danger w-100 p-2" (click)="saveRating()" [disabled]="!form.valid">{{'BUTTONS.SAVE_RATING'|translate}} </button>   
-                    </div>
-                }
+              }
             </div>
+          </form>
+  
+          @if (is_rated == null) {
+            <div class="col-12 my-3 text-center">
+              <button class="btn btn-danger w-100 p-2" (click)="saveRating()" [disabled]="!form.valid">
+                {{ 'BUTTONS.SAVE_RATING' | translate }}
+              </button>
+            </div>
+          }
         </div>
+      </div>
     </div>  
-</div>
-
-
+  </div>
+  

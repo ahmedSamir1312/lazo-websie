@@ -9,6 +9,7 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { ToastrService } from 'ngx-toastr';
 import { map } from 'rxjs';
 import { CartService } from '../../../../services/cart.service';
+import { DetailsService } from '../../../../services/details.service';
 import { OrdersService } from '../../../../services/orders.service';
 import { UnauthWishlistComponent } from '../../../../shared/unauth-wishlist/unauth-wishlist.component';
  
@@ -48,7 +49,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
   public cart_id:number=0;
   public modalRef!:BsModalRef;
   button_title:any ='Checkout'; 
-  constructor( private snackBar:MatSnackBar ,private modalService:BsModalService,private cart:CartService , private service:OrdersService  ,private translate:TranslateService,private toastr: ToastrService ,private router:Router , private route:ActivatedRoute){
+  constructor( private snackBar:MatSnackBar ,private modalService:BsModalService,private cart:CartService , private service:OrdersService  ,private translate:TranslateService,private toastr: ToastrService ,private router:Router , private route:ActivatedRoute , public details_service:DetailsService){
    // console.log("refactor_type",this.refactor_type !='instant')
     if(localStorage.getItem('session_id')){
       this.session_id=localStorage.getItem('session_id')
@@ -201,9 +202,8 @@ export class RefactorCheckoutCartComponent implements OnInit {
     
         this.subtotal_price=Number(+this.data?.detail?.price_after_discount) + Number(+this.item_price);
         this.shipping_fee=0 ; 
-        this.total_price=this.subtotal_price + this.shipping_fee- this.discount;
-      
-      } 
+        this.total_price=(this.subtotal_price + this.shipping_fee - this.discount + (+(this.data?.detail?.delivery_price ||0))) ; 
+       } 
    
       
    
@@ -338,7 +338,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
 
   cartCalculationInstant(form:any) {
     this.cart.cartInstantCalculate(form).subscribe((res:any)=>{
-      //console.log("form instant checkout ",res)
+      console.log("form instant checkout ",res)
       this.subtotal_price = res?.data?.total_before_discount
       this.discount= res?.data?.discount
       this.total_price= res?.data?.total

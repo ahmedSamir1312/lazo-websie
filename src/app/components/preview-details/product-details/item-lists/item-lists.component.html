@@ -1,7 +1,7 @@
  
     <form [formGroup]="form"> 
       @if(type=='service') { 
-        @if(data?.item?.card_type == 'both' && this.item_in_cart==false){  
+        @if(data?.item?.card_type == 'both' &&  is_edit==false){  
         <div class="row item">
           <h2 class="fw-bold my-2">{{ 'PRODUCT_DETAILS.CHOOSE_CARD' | translate }}</h2>
           <div class="col-lg-8 col-md-6 col-6 align-self-center">

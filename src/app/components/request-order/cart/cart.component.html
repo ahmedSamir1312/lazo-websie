@@ -76,6 +76,7 @@
                         </div>
                     } 
                     @else { 
+                        {{item?.service.card_type}}  {{item?.service.is_outside_delivery}}
                         <div class="row" (click)="goDetails(item?.service?.id,'service')"> 
                             <div class="col-xxl-3 col-lg-4 col-md-4 col-12 align-self-center mb-2">
                                 <div class="items_image" [style.background-image]="'url('+item?.service?.imagePath+')'"> </div>
@@ -90,12 +91,28 @@
                                             <span> {{item.service_selected_list_items_names|titlecase}}</span>
                                             </p>    
                                             <h2 class="text-danger"> 
-                                                @if(item?.cart_item_total_after_discount && (item?.cart_item_total_after_discount != item?.cart_item_total_before_discount ) ){
+                                                <!-- @if(item?.cart_item_total_after_discount && (item?.cart_item_total_after_discount != item?.cart_item_total_before_discount ) ){
                                                     {{item?.cart_item_total_after_discount}} {{'APP.SHORT_SAR'|translate}} <span class="text-secondary"> <del>{{item?.cart_item_total_before_discount}} {{'APP.SHORT_SAR'|translate}}</del> </span> 
                                                 }
                                                 @else {
                                                     {{item?.cart_item_total_before_discount}} {{'APP.SHORT_SAR'|translate}} 
-                                                }
+                                                } -->
+                                                @if(item?.cart_item_total_after_discount && (item?.cart_item_total_after_discount != item?.cart_item_total_before_discount ) ){
+                                                    {{(+(item?.cart_item_total_after_discount)+ (+(item?.delivery_price) ||0 ) + (+(item?.card_price) || 0)).toFixed(2) }} 
+                                                    <!-- {{'APP.SHORT_SAR'|translate}}  -->
+                                                    <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                    <span class="text-secondary mx-1"> 
+                                                        <del class="fs-6">{{(+(item?.cart_item_total_before_discount) + (+(item?.delivery_price) ||0 ) + (+(item?.card_price) || 0)).toFixed(2) }} 
+                                                            <!-- {{'APP.SHORT_SAR'|translate}}  -->
+                                                            <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                        </del> 
+                                                    </span> 
+                                                    }
+                                                    @else {
+                                                    {{(+(item?.cart_item_total_before_discount )+ (+(item?.delivery_price) ||0 ) + (+(item?.card_price) || 0)).toFixed(2)}} 
+                                                    <!-- {{'APP.SHORT_SAR'|translate}}  -->
+                                                    <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                    }
                                             </h2>
                                         </div>
                                         <div class="col-xl-3 col-md-4 col-2 text-end"> 

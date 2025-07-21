@@ -242,7 +242,7 @@ export class RefactorCheckoutComponent implements OnInit {
     getSoftForm(event:any){
       this.soft_cart_output_form=event.form
       this.form_status=event.status
-      //console.log("getSoftForm",event)
+      console.log("getSoftForm",event.form)
     }
  
     gethardForm(event:any){
@@ -486,12 +486,13 @@ export class RefactorCheckoutComponent implements OnInit {
           }
 
           case 'instant': {
+           
             delete this.soft_cart_output_form['intl_phone'];
-            send_form = {
+             send_form = {
               promocode:this.form.value.promocode,
               payment_method:this.form.value.payment_method,
               ...this.form.value.soft_cart,
-              ...this.soft_cart_output_form
+              ...this.soft_cart_output_form,
             }
             this.refactor_service.setFormValidation(this.form_status)
             //console.log("type====>instant",form)

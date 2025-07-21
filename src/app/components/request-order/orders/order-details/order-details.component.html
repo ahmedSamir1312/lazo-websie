@@ -138,10 +138,10 @@
                         <div class="col-12">
                             <div class="complete_order px-2 m-2"> 
                                 <div class="row justify-content-between"> 
-                                    <div class="col-xl-8 col-md-7 col-12 align-self-center">
+                                    <div class="col-md-7 col-12 align-self-center">
                                     <p class="fw-bold mb-0">{{'ORDERS.ORDER_ITEM'|translate}} <span class="text-danger">{{order?.rejected_order_items|titlecase}}</span> {{'ORDERS.CANCEL_MESSAGE'|translate}} </p>
                                     </div>
-                                    <div class="col-xl-4 col-md-5 col-12 align-self-center">
+                                    <div class="col-md-5 col-12 align-self-center">
                                         <div class="row justify-content-center">
                                             <div class="col-6">  
                                                 <button class="btn btn-outline-danger btn-sm my-2  w-100" (click)="manageOrder(order?.id,12)"> {{'ORDERS.CANCEL'|translate}} <span>{{'ORDERS.ORDER'|translate}}</span> </button>
@@ -327,24 +327,80 @@
                                             <!-- <div class="col-md-5 col-12 align-self-center price"> 
                                             <h4 class="text-danger mb-0 fw-bold"> {{(item?.lists_total_price!=null ? ((item?.lists_total_price+item?.price)*(item?.quantity)) : ((item?.price)*(item?.quantity))).toFixed(2)}} {{'APP.SAR'|translate}} </h4>
                                             </div> -->
-        
+       
                                             <div class="col-md-12 col-12 align-self-center price"> 
-                                                @if(item?.total_price_before_discount == item?.total_price_after_discount){
-                                                    <h4 class="text-danger mb-0 fw-bold"> {{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} 
-                                                        <!-- {{'APP.SHORT_SAR'|translate}} -->
-                                                        <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
-                                                    </h4>
+                                                @if(item?.total_price_before_discount == item?.total_price_after_discount){ 
+                                                    @if(item?.card_type == 'hard_card' && item?.is_outside_delivery == 1) {
+                                                         <h4 class="text-danger mb-0 fw-bold"> 
+                                                            {{(((item?.total_price_before_discount)*(item.quantity)) + (+(item.service.card_price ||0)) + (+(item?.delivery_price || 0)) ).toFixed(2)}} 
+                                                            <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                        </h4>
+                                                    }
+                                                    @else if(item?.card_type == 'hard_card' && item?.is_outside_delivery == 0) {  
+                                                        <h4 class="text-danger mb-0 fw-bold"> 
+                                                           {{(((item?.total_price_before_discount)*(item.quantity)) + (+(item.service.card_price ||0)) ).toFixed(2)}} 
+                                                           <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                       </h4>
+                                                   }
+                                                    @else if(item?.card_type == 'soft_card' && item?.is_outside_delivery == 1) {  
+                                                        <h4 class="text-danger mb-0 fw-bold"> 
+                                                           {{(((item?.total_price_before_discount)*(item.quantity)) + (+(item?.delivery_price || 0)) ).toFixed(2)}} 
+                                                           <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                       </h4>
+                                                   }
+                                                   @else if(item?.card_type  == 'soft_card' && item?.is_outside_delivery == 0) {  
+                                                        <h4 class="text-danger mb-0 fw-bold"> 
+                                                            {{(((item?.total_price_before_discount)*(item.quantity))).toFixed(2)}} 
+                                                            <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                        </h4>
+                                                    }
                                                 }
-                                                @else {
-                                                    <h4 class="text-danger mb-0 fw-bold">
+                                                @else { 
+                                                  
+                                                    @if(item?.card_type == 'hard_card' && item?.is_outside_delivery == 1) {
+                                                        <h4 class="text-danger mb-0 fw-bold"> 
+                                                           {{( ((item?.total_price_after_discount)*(item.quantity)) + (+(item.service.card_price ||0))+ (+(item?.delivery_price || 0)) ).toFixed(2)}} 
+                                                           <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                           <del class="text-secondary ">{{(((item?.total_price_after_discount)*(item.quantity)) +  (+(item.service.card_price ||0)) + (+(item?.delivery_price || 0))).toFixed(2)}} 
+                                                            <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                         </del>
+                                                       </h4>
+                                                   }
+                                                   @else if(item?.card_type == 'hard_card' && item?.is_outside_delivery == 0) {  
+                                                       <h4 class="text-danger mb-0 fw-bold"> 
+                                                          {{ ( ((item?.total_price_after_discount)*(item.quantity)) + (+(item.service.card_price || 0)) ).toFixed(2)}} 
+                                                          <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                          <del class="text-secondary ">{{(  ((item?.total_price_after_discount)*(item.quantity)) + (+(item.service.card_price ||0)) ).toFixed(2)}} 
+                                                            <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                         </del>
+                                                      </h4>
+                                                  }
+                                                   @else if(item?.card_type == 'soft_card' && item?.is_outside_delivery == 1) {  
+                                                       <h4 class="text-danger mb-0 fw-bold"> 
+                                                          {{( ((item?.total_price_after_discount)*(item.quantity)) + (+(item?.delivery_price || 0))).toFixed(2)}} 
+                                                          <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                          <del class="text-secondary ">{{(  ((item?.total_price_after_discount)*(item.quantity))+ (+(item?.delivery_price || 0)) ).toFixed(2)}} 
+                                                            <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                         </del>
+                                                      </h4>
+                                                  }
+                                                  @else if(item?.card_type  == 'soft_card' && item?.is_outside_delivery == 0) {  
+                                                       <h4 class="text-danger mb-0 fw-bold"> 
+                                                           {{( ((item?.total_price_after_discount)*(item.quantity)) ).toFixed(2)}} 
+                                                           <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                           <del class="text-secondary ">{{( ((item?.total_price_after_discount)*(item.quantity)) ).toFixed(2)}} 
+                                                              <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                           </del>
+                                                       </h4>
+                                                   }
+                                                    <!-- <h4 class="text-danger mb-0 fw-bold">
                                                         {{((item?.total_price_after_discount)*(item.quantity)).toFixed(2)}} 
-                                                        <!-- {{'APP.SHORT_SAR'|translate}} -->
+                                                    
                                                         <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                                         <del class="text-secondary ">{{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} 
-                                                            <!-- {{'APP.SHORT_SAR'|translate}}  -->
                                                             <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                                         </del>
-                                                    </h4>   
+                                                    </h4>    -->
                                                 }
                                             </div>
         
@@ -408,7 +464,6 @@
                             </span> 
                         </li>
                         <!-- } -->
-                        @if(order_type!='instant'){  
                         <li class="col-12"> 
                             <h4 class="d-inline">{{'CART.SHIPPING_FEE'|translate}} </h4> 
                             <span class="text-secondary float-end">{{order?.shipping_fee}} 
@@ -416,6 +471,17 @@
                                 <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                              </span> 
                         </li>
+                        @if(order_type!='instant'){  
+                      
+                            @if(order?.packaging_fee !=0){ 
+                            <li class="col-12"> 
+                                <h4 class="d-inline">{{'CART.PACKAGE_FEE'|translate}} </h4> 
+                                <span class="text-secondary float-end">{{order?.packaging_fee}} 
+                                    <!-- {{'APP.SHORT_SAR'|translate}} -->
+                                    <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                </span> 
+                            </li>
+                            }
                         }
                         @if(order?.discount!=0) {  
                         <li class="col-12">  

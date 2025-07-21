@@ -126,7 +126,7 @@ export class VerticalGalleryComponent  implements OnInit{
     this.service_type=this.data?.service_type ;
     this.product_amout =this.data?.amount ; 
     this.collection_id=this.data?.collection_id ;
-    console.log("SDSDSDSADsadasdasdsadasdsdsad",this.data  )
+    console.log("data",this.data  )
     if(this.data.service_type&&this.data.service_type=='both') {
       this.service_type='soft_card'
     }
@@ -201,7 +201,8 @@ export class VerticalGalleryComponent  implements OnInit{
             product_id :this.id, 
             product_quantity:1,
             session_id:session?session:null,
-            city_id:city_id
+            city_id:city_id,
+            
           }
           this.addCart(form)
           break ;
@@ -212,7 +213,8 @@ export class VerticalGalleryComponent  implements OnInit{
             service_id :this.id, 
             service_quantity:1,
             session_id:session?session:null,
-            city_id:city_id
+            city_id:city_id,
+            is_outside_delivery:this.service.service_in_out().type ?  this.service.service_in_out().type :0
           }
           this.addCart(form)
           break ;
