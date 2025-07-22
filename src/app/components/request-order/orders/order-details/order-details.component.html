@@ -228,7 +228,7 @@
                             @if(item?.product!=null) { <!--product--> 
                                 <div class="row py-3 order">
                                     
-                                    <div class="col-xl-2 col-md-3 col-12  text-center align-self-center"> 
+                                    <div class="col-xl-2 col-md-3 col-12  text-center align-self-center" [routerLink]="['/product',item?.product?.id]"> 
                                         <div class="order_items position-relative" [style.background-image]="'url('+item?.product?.imagePath+')'"> 
                                         @if(item?.product?.type == 'ready_made_gifts') { 
                                             <div class="overlay"> <img src="assets/shared/gift.svg" alt="gift" loading="lazy"> {{'BUTTONS.READY_MADE'|translate}} </div>
@@ -237,7 +237,7 @@
                                     </div>
                         
                                     <div class="col-xl-10 col-md-9 col-12 align-self-center"> 
-                                        <div class="row">
+                                        <div class="row"> 
                                             <!-- <div class="col-md-8 col-12 align-self-center"> 
                                                 <div class="store_name">
                                                     <h2 class="fw-bold mb-2"> {{item?.product?.name|titlecase}}  <small class="text-secondary"> ({{ (item?.product?.type == 'ready_made_gifts') ? 'Ready made' : 'Unready made' }}) </small> </h2>
@@ -251,7 +251,7 @@
                                             </div> -->
         
                                             <div class="col-md-12 align-self-center selected_items"> 
-                                                <div class="store_name">
+                                                <div class="store_name"  [routerLink]="['/product',item?.product?.id]">
                                                     <h2 class="fw-bold mb-0"> {{item?.product?.name|titlecase}} </h2>
                                                 </div>
                                                 @if(item?.selected_products_list_items_names.length) {
@@ -297,12 +297,12 @@
                                 <div class="row py-3 order">
                                     
                                     <div class="col-xl-2 col-md-3 col-12  text-center align-self-center"> 
-                                        <div class="order_items" [style.background-image]="'url('+item?.service.imagePath+')'"></div>
+                                        <div class="order_items" [style.background-image]="'url('+item?.service.imagePath+')'" [routerLink]="['/service',item?.service?.id]"></div>
                                     </div>
                         
                                     <div class="col-xl-10 col-md-9 col-12 align-self-center"> 
                                         <div class="row">
-                                            <div class="col-md-12 col-12 align-self-center"> 
+                                            <div class="col-md-12 col-12 align-self-center" [routerLink]="['/service',item?.service?.id]"> 
                                                 <div class="store_name">
                                                     <h2 class="fw-bold mb-0"> {{item?.service?.name|titlecase}}  </h2>
                                                 </div>
@@ -425,7 +425,6 @@
         </div>
 
         <div class="col-xl-3 col-lg-5 col-12">
-            
             <div class="col-12 order_info align-self-center"> 
                 <div class="card">
                     <h2 class="fw-bold mb-0 p-2">{{'ORDERS.RECIPIENT_INFO'|translate}} </h2>

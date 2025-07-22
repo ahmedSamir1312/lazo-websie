@@ -60,6 +60,8 @@ form {
     &::-webkit-scrollbar-thumb:hover {
       background:$danger ;
     }
+
+    border:none !important;
 }
 
 .empty_collection {

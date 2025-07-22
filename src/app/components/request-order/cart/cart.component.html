@@ -76,7 +76,7 @@
                         </div>
                     } 
                     @else { 
-                        {{item?.service.card_type}}  {{item?.service.is_outside_delivery}}
+                        <!-- {{item?.service.card_type}}  {{item?.service.is_outside_delivery}} -->
                         <div class="row" (click)="goDetails(item?.service?.id,'service')"> 
                             <div class="col-xxl-3 col-lg-4 col-md-4 col-12 align-self-center mb-2">
                                 <div class="items_image" [style.background-image]="'url('+item?.service?.imagePath+')'"> </div>
