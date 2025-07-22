@@ -53,8 +53,15 @@ export class OrderDetailsComponent implements OnInit {
 
     this.modalRef = this.modalService.show(CancelOrderComponent, { initialState, class: 'modal-md modal-dialog-centered'});
     this.modalRef.content.event.subscribe((id:any) => {
-    this.getOrderDetails();
-    // console.log("event_emmited")
+      this.toogle_tabs=true;
+      this.service.orderDetails(this.order_id).subscribe((res:any)=>{
+      this.toogle_tabs=false;
+      this.order=res?.data;
+      //console.log("order details",this.order)
+      },(err:any)=>{
+      this.spinner.hide()
+      this.toogle_tabs=false;
+    })
    });
   }
 
@@ -63,6 +70,20 @@ export class OrderDetailsComponent implements OnInit {
       data:{items:this.order?.order_items,is_rated:this.order?.rating}
     };
     this.modalRef = this.modalService.show(RateOrderProductsComponent, { initialState, class: 'modal-lg modal-dialog-centered'});
+    this.modalRef.onHidden?.subscribe(() => {
+    const componentInstance: any = this.modalRef?.content;
+      if (componentInstance?.isSavedSuccessfully) {
+        this.toogle_tabs=true;
+        this.service.orderDetails(this.order_id).subscribe((res:any)=>{
+        this.toogle_tabs=false;
+        this.order=res?.data;
+        //console.log("order details",this.order)
+        },(err:any)=>{
+        this.spinner.hide()
+        this.toogle_tabs=false;
+      })
+      }
+    });
   }
  
 }

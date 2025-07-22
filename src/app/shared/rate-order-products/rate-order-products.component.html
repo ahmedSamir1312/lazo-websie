@@ -12,7 +12,7 @@
             <h2 class="fw-bold">{{ 'ORDERS.RATE_PRODUCT' | translate }}</h2>
           </div>
   
-          <form [formGroup]="form" class="col-12" [ngClass]="{ 'my-4': is_rated == null, 'my-0': is_rated != null }">
+          <!-- <form [formGroup]="form" class="col-12" [ngClass]="{ 'my-4': is_rated == null, 'my-0': is_rated != null }">
             <div class="p-3" formArrayName="lists" >
             
               @for (flatItem of flatOrderItems ;track flatItem ) { 
@@ -67,8 +67,71 @@
                 </div>
               }
             </div>
+          </form> -->
+          <form [formGroup]="form" class="col-12">
+            <div class="p-3" formArrayName="lists">
+              @for (group of data.items; track group;let i = $index) {
+                <h2> {{group?.name | titlecase}}</h2>
+                @for (item of group.order_items ; track item; let j = $index) {
+                  <div [formGroupName]="getFormIndex(item.id)">
+                    <div class="row my-3">
+                      <div class="col-lg-2 col-md-12 col-12 align-self-center mb-3">
+                        <div class="items_image"
+                          [style.background-image]="'url(' + (item.product?.imagePath || item.service?.imagePath) + ')'">
+                        </div>
+                      </div>
+                      <div class="col-lg-10 col-md-12 col-12 align-self-baseline mb-2">
+                        <div class="items_description">
+                          <div class="row">
+                            <div class="col-12 align-self-center">
+                              <h2 class="mb-1 fw-bold text-secondary">
+                                {{ (item.product?.name || item.service?.name) | titlecase }}
+                              </h2>
+          
+                              @if (item.selected_products_list_items_names?.length || item.selected_services_list_items_names?.length) {
+                                <p class="text-secondary">
+                                  {{ 'RATING.EXTRA' | translate }}
+                                  @for (selected of (item.selected_products_list_items_names || item.selected_services_list_items_names); track selected) {
+                                    (<span>{{ selected | titlecase }}</span>)
+                                  }
+                                </p>
+                              }
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+          
+                     
+                      <div class="col-12 my-2">
+                        <h3>{{ 'RATING.HOW_DO_YOU_RATE_THIS_PRODUCT' | translate }}</h3>
+                        <ngx-stars
+                          [wholeStars]="true"
+                          [readonly]="is_rated ? true : false"
+                          [color]="'#ffc107'"
+                          [size]="2"
+                          (ratingOutput)="onRatingSet(getFormIndex(item.id), $event)"
+                          [initialStars]="item.rating">
+                        </ngx-stars>
+                      </div>
+          
+                    
+                      <div class="col-12 align-self-center">
+                        <h3>{{ 'RATING.WHAT_WOULD_YOU_LIKE_TO_HIGHLIGHT' | translate }}</h3>
+                        <div class="form-group position-relative">
+                          <textarea class="form-control" formControlName="comments"
+                            placeholder="{{ 'RATING.SHARE_YOUR_FEEDBACK' | translate }}"></textarea>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- <hr class="my-3" /> -->
+                  </div>
+                }
+              }
+            </div>
+          
+         
           </form>
-  
+
           @if (is_rated == null) {
             <div class="col-12 my-3 text-center">
               <button class="btn btn-danger w-100 p-2" (click)="saveRating()" [disabled]="!form.valid">
