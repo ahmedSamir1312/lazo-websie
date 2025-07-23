@@ -338,7 +338,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
 
   cartCalculationInstant(form:any) {
     this.cart.cartInstantCalculate(form).subscribe((res:any)=>{
-      console.log("form instant checkout ",res)
+     console.log("form instant checkout ",res)
       this.subtotal_price = res?.data?.total_before_discount
       this.discount= res?.data?.discount
       this.total_price= res?.data?.total
@@ -460,7 +460,10 @@ export class RefactorCheckoutCartComponent implements OnInit {
         service_selected_list_ids: soft.service_selected_list_ids || null ,
         service_selected_list_items_ids:  soft.service_selected_list_items_ids||  null,
         promocode: this.code || null ,
+        is_outside_delivery: this.details_service.service_in_out().type ? this.details_service.service_in_out().type :0
+        
       }
+ 
       this.cartCalculationInstant(soft_form)
 
       }
@@ -494,9 +497,9 @@ export class RefactorCheckoutCartComponent implements OnInit {
               this.cart_items.forEach((providers:any,index:any) => {
                 if(provider_id == providers?.id) {
                   this.cart_items[index].items.forEach((item:any ,i:any)=>{
-                    console.log("productproductproduct",item?.product== id ,item?.product , id)
+                   //console.log("product",item?.product== id ,item?.product , id)
                     if(item.product?.id == id) { 
-                      console.log("resss",res)
+                      //console.log("res",res)
                       item.product.in_wishlist=res?.data?.in_wishlist;
                       item.product.wishlist_collection_id =res?.data?.collection_id;
                     }

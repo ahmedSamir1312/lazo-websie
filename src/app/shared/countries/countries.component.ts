@@ -145,9 +145,9 @@ export class CountriesComponent implements OnInit {
 
   const session_id =localStorage.getItem('session_id') || null ;
   this.cart_service.cartShow(session_id,this.form.value.city_id).subscribe((res:any)=>{
-    console.log("res",res)
+   // console.log("res",res)
     if(res) {
-      console.log("cart_items",res,res?.data?.ccart_items_count)
+     // console.log("cart_items",res,res?.data?.ccart_items_count)
       this.public_service.setCartNotificationRefresh(res?.data?.cart_items_count)
     }
   })

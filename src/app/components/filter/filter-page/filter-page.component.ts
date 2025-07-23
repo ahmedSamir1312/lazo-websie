@@ -403,7 +403,7 @@ export class FilterPageComponent  implements OnInit {
    this.viewPortScroller.scrollToPosition([0, 0]);
    this.pageIndex=event.page 
    this.scroll_form.page=this.pageIndex ;
-   console.log(this.pageIndex)
+   //console.log(this.pageIndex)
    if(this.scroll_form?.type &&  this.managePagination==false ) { //if(this.filterType=='product' &&  this.managePagination==false ) {
      this.filterProductService(this.scroll_form)
    }

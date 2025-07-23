@@ -242,7 +242,7 @@ export class RefactorCheckoutComponent implements OnInit {
     getSoftForm(event:any){
       this.soft_cart_output_form=event.form
       this.form_status=event.status
-      console.log("getSoftForm",event.form)
+     // console.log("getSoftForm",event.form)
     }
  
     gethardForm(event:any){
@@ -496,7 +496,7 @@ export class RefactorCheckoutComponent implements OnInit {
              is_outside_delivery: this.service_details.service_in_out().type
             }
 
-            console.log("SSDASDASdsdasdsadasd",this.service_details.service_in_out() )
+            // console.log("service_details",this.service_details.service_in_out() )
             this.refactor_service.setFormValidation(this.form_status)
             //console.log("type====>instant",form)
             this.order_service.instantOrder(send_form).subscribe((res:any)=>{

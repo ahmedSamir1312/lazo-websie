@@ -111,7 +111,7 @@ export class RateOrderProductsComponent implements OnInit {
   // }
 
   saveRating() {
-    console.log("this.form.value.lists",this.form.value.lists)
+   // console.log("this.form.value.lists",this.form.value.lists)
     this.order.ratingOrder(this.form.value.lists).subscribe(
       (res: any) => {
         if (res?.status === true) {

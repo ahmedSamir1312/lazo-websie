@@ -201,7 +201,7 @@ export class ProductDetailsComponent implements OnInit {
             }
       
             this.feedBack = reviewsRes?.data;
-            console.log("serviceReviews", this.feedBack?.ratings);
+            //console.log("serviceReviews", this.feedBack?.ratings);
           },
           error: (err:any) => {
             this.spinner.hide();

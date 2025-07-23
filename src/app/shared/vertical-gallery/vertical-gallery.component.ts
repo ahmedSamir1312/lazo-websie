@@ -77,7 +77,7 @@ export class VerticalGalleryComponent  implements OnInit{
   this.cart.getRefreshSelectedList().subscribe((res:any)=>{
     if(Object.keys(res?.list).length!=0) {
       this.list_form=res?.list;
-      console.log("list_form",this.list_form)
+      //console.log("list_form",this.list_form)
     }
     else {
       this.list_form={};
@@ -126,7 +126,7 @@ export class VerticalGalleryComponent  implements OnInit{
     this.service_type=this.data?.service_type ;
     this.product_amout =this.data?.amount ; 
     this.collection_id=this.data?.collection_id ;
-    console.log("data",this.data  )
+    //console.log("data",this.data  )
     if(this.data.service_type&&this.data.service_type=='both') {
       this.service_type='soft_card'
     }

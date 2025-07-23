@@ -227,7 +227,7 @@ export class HardCheckoutFormComponent implements OnInit {
   addess_id:any=0
   selectAddress(address:any) {
     this.addess_id =address?.id
-    console.log("add",address)
+   // console.log("address",address)
     this.form.patchValue({
       receiver_name:address?.recipient_name   ,
       receiver_phone:address?.recipient_phone  ,

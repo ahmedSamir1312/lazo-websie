@@ -168,7 +168,7 @@
             </div>
 
             <!--Cancelled Reasons-->
-            @if(order?.status_id=='10' || order?.status_id=='11' || order?.status_id=='12' || order?.status_id=='13' || order?.status_id=='14') {
+            @if(order?.status_id=='10' || order?.status_id=='11' || order?.status_id=='12' || order?.status_id=='14') { <!--|| order?.status_id=='13'-->
                 <div class="mt-4" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
                     <div class="col-12 order_info bg-white align-self-center"> 
                         <h2 class="fw-bold px-2">{{'ORDERS.CANCELLED_ON'|translate}}</h2>
@@ -264,20 +264,24 @@
                                             </div>
                                             <div class="col-12 align-self-center price my-1"> 
                                                 @if(item?.total_price_before_discount == item?.total_price_after_discount){
-                                                    <h4 class="text-danger mb-0 fw-bold"> {{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} 
-                                                        <!-- {{'APP.SHORT_SAR'|translate}} -->
-                                                         <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                    <h4 class="text-danger mb-0 fw-bold">
+                                                        <!-- {{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}}  -->
+                                                        {{ item?.total_price_before_discount }} 
+                                                        <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                                     </h4>
                                                 } 
                                                 @else {  
                                                     <h4 class="text-danger mb-0 fw-bold">
-                                                        {{((item?.total_price_after_discount)*(item.quantity)).toFixed(2)}} 
-                                                        <!-- {{'APP.SHORT_SAR'|translate}} -->
+                                                        <!-- {{((item?.total_price_after_discount)*(item.quantity)).toFixed(2)}}  -->
+                                                        {{ item?.total_price_after_discount }} 
                                                         <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
-                                                        <del class="text-secondary">{{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} 
-                                                            <!-- {{'APP.SHORT_SAR'|translate}}  -->
+                                                        <!-- <del class="text-secondary">{{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} 
+                                                           <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                        </del> -->
+                                                        <del class="text-secondary">
+                                                            {{ item?.total_price_before_discount }} 
                                                             <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
-                                                        </del>
+                                                         </del>
                                                     </h4>   
                                                 }
                                             </div>
@@ -330,7 +334,8 @@
        
                                             <div class="col-md-12 col-12 align-self-center price"> 
                                                 @if(item?.total_price_before_discount == item?.total_price_after_discount){ 
-                                                    @if(item?.card_type == 'hard_card' && item?.is_outside_delivery == 1) {
+                                                    {{item?.total_price_before_discount}}
+                                                    <!-- @if(item?.card_type == 'hard_card' && item?.is_outside_delivery == 1) {
                                                          <h4 class="text-danger mb-0 fw-bold"> 
                                                             {{(((item?.total_price_before_discount)*(item.quantity)) + (+(item.service.card_price ||0)) + (+(item?.delivery_price || 0)) ).toFixed(2)}} 
                                                             <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
@@ -353,10 +358,10 @@
                                                             {{(((item?.total_price_before_discount)*(item.quantity))).toFixed(2)}} 
                                                             <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                                         </h4>
-                                                    }
+                                                    } -->
                                                 }
                                                 @else { 
-                                                  
+<!--                                                   
                                                     @if(item?.card_type == 'hard_card' && item?.is_outside_delivery == 1) {
                                                         <h4 class="text-danger mb-0 fw-bold"> 
                                                            {{( ((item?.total_price_after_discount)*(item.quantity)) + (+(item.service.card_price ||0))+ (+(item?.delivery_price || 0)) ).toFixed(2)}} 
@@ -392,15 +397,15 @@
                                                               <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                                            </del>
                                                        </h4>
-                                                   }
-                                                    <!-- <h4 class="text-danger mb-0 fw-bold">
-                                                        {{((item?.total_price_after_discount)*(item.quantity)).toFixed(2)}} 
+                                                   } -->
+                                                    <h4 class="text-danger mb-0 fw-bold">
+                                                        {{ item?.total_price_after_discount }} 
                                                     
                                                         <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
-                                                        <del class="text-secondary ">{{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} 
+                                                        <del class="text-secondary ">{{ item?.total_price_before_discount }} 
                                                             <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                                         </del>
-                                                    </h4>    -->
+                                                    </h4>   
                                                 }
                                             </div>
         

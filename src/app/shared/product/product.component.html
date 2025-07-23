@@ -15,7 +15,7 @@
                             
                             <div class="type" [hidden]="items?.type != 'ready_made_gifts'" >
                                 <img src="assets/shared/gift.svg"  height="20px" width="20px" title="product" alt="product" loading="lazy"> 
-                                <span class="mx-1 mb-1">{{'BUTTONS.READY_MADE'|translate}}</span>
+                                <span class="mx-1 ">{{'BUTTONS.READY_MADE'|translate}}</span>  <!-- mb-1-->
                             </div>
                           
                             <div  [ngClass]="{'rating':(items?.type == 'ready_made_gifts') ,'mobile_rating':(items?.type != 'ready_made_gifts')}" >
@@ -33,9 +33,9 @@
         </div> 
        
        
-        <div class="details mt-2" (click)="viewItemsDetails($event,items?.id)"> 
-            <h2 class="mb-1 name"> {{items?.name |titlecase}}</h2>
-            <h3 class="text-secondary name mb-1"> {{'PRODUCT_DETAILS.BY'|translate}} {{items?.provider_name|titlecase}} </h3>
+        <div class="details mt-2 scroll-wrapper" (click)="viewItemsDetails($event,items?.id)"> 
+            <h2 class="mb-1 name  scrollable-text" overflowNames> {{items?.name |titlecase}}</h2>
+            <h3 class="text-secondary name mb-1  scrollable-text" overflowNames> {{'PRODUCT_DETAILS.BY'|translate}} {{items?.provider_name|titlecase}} </h3>
             <h3 class="text-danger mb-1 price">
                  
                 @if(items?.amount!=0) {  
@@ -46,11 +46,11 @@
                         </span>
                     }
                     @else if(items?.price != items?.price_after_discount){
-                        <span class="fw-bold"> {{items?.price_after_discount}}
+                        <span class="fw-bold mx-2"> {{items?.price_after_discount}}
                              <!-- {{'APP.SHORT_SAR'|translate}} -->
                              <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px" title="product">
                         </span>
-                        <span class="mx-1"> 
+                        <span> 
                             <del class="text-secondary">
                              {{items?.price}}
                              <!-- {{'APP.SHORT_SAR'|translate}} -->
@@ -69,7 +69,7 @@
 }
 
 @else if(items && type == 'seller') {   
-    <section class="seller position-relative" (click)="viewStoreDetails(0,items?.id)"> 
+    <section class="seller position-relative scroll-wrapper" (click)="viewStoreDetails(0,items?.id)"> 
         <div class="coverPhoto seller_photo" [lazyBackground]="items?.coverImagePath"> </div> 
         <div class="overlay"></div> 
         <div class="content"> 
@@ -84,7 +84,7 @@
                 <span class="text-white">({{items?.ratings_count ? (items?.ratings_count) : 0}})</span>
             </div>
         </div>
-        <h2 class="mt-2 name mb-0"> {{(items?.name|titlecase)}}</h2> 
+        <h2 class="mt-2 name mb-0 scrollable-text" overflowNames> {{(items?.name|titlecase)}}</h2> 
     </section>
 }
 

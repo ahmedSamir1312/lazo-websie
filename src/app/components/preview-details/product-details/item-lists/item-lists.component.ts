@@ -55,11 +55,11 @@ export class ItemListsComponent implements OnInit {
   ngOnInit(): void {
     setTimeout(() => {
       this.form.patchValue({
-        service_card_type: 'soft_card',
+        service_card_type: (this.is_edit && this.data?.item?.card_type && this.type=='service' ) ? ((this.data?.item?.card_type == 'both' ? 'hard_card':this.data?.item?.card_type)) : 'soft_card',
         is_outside_delivery: ((this.is_edit && this.data?.item?.is_service_deliverable_outside_store && this.type=='service' ) ? Number(this.data?.item?.is_service_deliverable_outside_store) : 0)
       });
     },100);
-    console.log("is_service_deliverable_outside_store", (this.data ))
+    //console.log("is_service_deliverable_outside_store", (this.data ))
      this.detail_lists=this.data?.data ;
    // console.log("item",this.data ,this.data.cart_item_id ,this.detail_lists)
     this.service.setServiceLocation({type:0 ,price:Number(this.data.item?.delivery_price ? this.data.item?.delivery_price: 0)})
@@ -123,13 +123,12 @@ export class ItemListsComponent implements OnInit {
     this.cart.getRefreshSelectedList().subscribe((res:any)=>{  //here last
       this.item_in_cart=res?.in_cart;
       
-      if(Object.keys(res?.list).length==0 ) {
-        // this.data.in_cart=false ;
-        if(this.data.item?.id==res.id){
-          this.form.reset()
-        }
-        
-      }
+      // if(Object.keys(res?.list).length==0 ) {
+      //   // this.data.in_cart=false ;
+      //   if(this.data.item?.id==res.id){
+      //     this.form.reset()
+      //   }
+      // }
     })
    
     timer(500).subscribe(() => {

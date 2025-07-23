@@ -173,7 +173,7 @@ body[lang="ar"]{
  }
 
  //////////////Side Filter Pages/////////////////
- .reset {
+  .reset {
     text-align: left !important;
     top: 14px !important;
   }
@@ -447,6 +447,33 @@ body[lang="ar"]{
       text-align: right !important;
     }
   }
+ 
+  .scroll-shake-on-hover {
+    animation: scroll-shake 6s ease-in-out 1 forwards !important;
+  }
+  
+  .scroll-return {
+    animation: return-to-start 1s ease-out forwards !important;
+  } 
+
+  @keyframes scroll-shake-rtl {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(var(--scroll-distance, 100px)); /* لاحظ: موجب */
+    }
+  }
+  
+  @keyframes return-to-start-rtl {
+    from {
+      transform: translateX(var(--scroll-distance));
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  
 }
 
 // small_gallery. main_gallery. order_item

@@ -91,7 +91,7 @@ export class CartComponent implements OnInit {
     // if(this.route_id!='checkout'){
       // if(this.cart_type=="ready_made") {
         // this.router.navigate(['/checkout'], {queryParams: { 'type': "packaged"}});
-     console.log("cart_type",this.cart_type)
+     //console.log("cart_type",this.cart_type)
      this.router.navigate([`/${this.cart_type}`]);
      this.cart.setRefreshGift({is_deleted:true,gift:{},card:{},cart_item_id:this.cart_item})
       // }

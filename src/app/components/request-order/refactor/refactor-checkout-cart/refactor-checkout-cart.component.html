@@ -121,19 +121,20 @@
                                                 
                                                 <h2 class="text-danger fs-6 mb-1"> 
                                                     @if(item?.cart_item_total_after_discount && (item?.cart_item_total_after_discount != item?.cart_item_total_before_discount ) ){
-                                                    {{(+(item?.cart_item_total_after_discount)+ (+(item?.delivery_price) ||0 ) + (+(item?.card_price) || 0)).toFixed(2) }} 
-                                                    <!-- {{'APP.SHORT_SAR'|translate}}  -->
+                                                    <!-- {{(+(item?.cart_item_total_after_discount)+ (+(item?.delivery_price) ||0 ) + (+(item?.card_price) || 0)).toFixed(2) }}  -->
+                                                    {{ item?.cart_item_total_after_discount }} 
                                                     <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                                     <span class="text-secondary mx-1"> 
-                                                        <del class="fs-6">{{(+(item?.cart_item_total_before_discount) + (+(item?.delivery_price) ||0 ) + (+(item?.card_price) || 0)).toFixed(2) }} 
-                                                            <!-- {{'APP.SHORT_SAR'|translate}}  -->
+                                                        <del class="fs-6">
+                                                            <!-- {{(+(item?.cart_item_total_before_discount) + (+(item?.delivery_price) ||0 ) + (+(item?.card_price) || 0)).toFixed(2) }}  -->
+                                                            {{ item?.cart_item_total_before_discount  }} 
                                                             <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                                         </del> 
                                                     </span> 
                                                     }
                                                     @else {
-                                                    {{(+(item?.cart_item_total_before_discount )+ (+(item?.delivery_price) ||0 ) + (+(item?.card_price) || 0)).toFixed(2)}} 
-                                                    <!-- {{'APP.SHORT_SAR'|translate}}  -->
+                                                    <!-- {{(+(item?.cart_item_total_before_discount )+ (+(item?.delivery_price) ||0 ) + (+(item?.card_price) || 0)).toFixed(2)}}  -->
+                                                    {{ item?.cart_item_total_before_discount }} 
                                                     <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                                     }
                                                 </h2>
@@ -261,18 +262,18 @@
                                 <div class="col-12">   
                                     <h3 class="text-danger"> 
                                         @if(data?.detail?.price_after_discount && (data?.detail?.price_after_discount != data?.detail?.price)){
-                                         {{((+(data?.detail?.price_after_discount)) + (+(item_price)) + (+(data?.detail?.delivery_price))).toFixed(2)}} 
+                                         {{((+(data?.detail?.price_after_discount)) + (+(item_price || 0 )) + (+(data?.detail?.delivery_price || 0))).toFixed(2)}} 
                                          <!-- {{'APP.SAR'|translate}}  -->
                                          <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                          <span class="text-secondary mx-1"> 
-                                            <del> {{( (+(data?.detail?.price)) + (+(item_price)) + (+(data?.detail?.delivery_price)) ).toFixed(2)}} 
+                                            <del> {{( (+(data?.detail?.price)) + (+(item_price || 0)) + (+(data?.detail?.delivery_price || 0)) ).toFixed(2)}} 
                                                 <!-- {{'APP.SAR'|translate}}  -->
                                                 <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                             </del> 
                                         </span> 
                                         }
                                         @else {
-                                        {{((+(data?.detail?.price)) + (+(item_price)) + (+(data?.detail?.delivery_price))).toFixed(2)}}
+                                        {{((+(data?.detail?.price)) + (+(item_price || 0)) + (+(data?.detail?.delivery_price || 0))).toFixed(2)}}
                                          <!-- {{'APP.SAR'|translate}}  -->
                                          <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                         }
