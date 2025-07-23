@@ -462,7 +462,7 @@
                         <!-- @if(order_type!='instant' && (order?.total != order?.total_before_discount) ) {  -->
                         <li class="col-12"> 
                             <h4 class="d-inline"> {{'CART.ORDER_PRICE'|translate}} </h4> 
-                            <span class="text-secondary float-end">{{order?.total}} 
+                            <span class="text-secondary float-end">{{order?.total_before_discount}} 
                                 <!-- {{'APP.SHORT_SAR'|translate}}  -->
                                 <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                             </span> 
