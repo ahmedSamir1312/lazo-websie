@@ -436,10 +436,10 @@ export class FilterPageComponent  implements OnInit {
  
     this.selected_values = Object.values(event).flat();
    
-    if( this.selected_values.length!=0&& this.selected_values[0]!='all'&& this.selected_values[0]!=null) {
+    if( this.selected_values.length!=0 && this.selected_values[0]!='all'&& this.selected_values[0]!=null) {
       this.hide_clear_btn = true ;
     }
-   // console.log("selected_values ",this.selected_values ,this.mob_toggle_filter)
+   console.log("selected_values ",this.selected_values ,this.mob_toggle_filter)
     if(this.selected_values.length==0 && this.mob_toggle_filter==true) { //here
       this.resetForm();
     }
@@ -490,7 +490,9 @@ export class FilterPageComponent  implements OnInit {
 
   resetForm() {
     this.hide_clear_btn = false 
+    
     this.selected_values =[]
+    console.log("resetFormresetFormresetFormresetFormresetForm")
     sessionStorage.removeItem('SubSelectedForm')
     let storedWeb:any = sessionStorage.getItem('web');
     if(storedWeb) {  // incase of using sidebar 

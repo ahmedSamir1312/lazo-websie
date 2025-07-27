@@ -102,11 +102,11 @@ export class NewWishlistFolderComponent implements OnInit {
   saveSelectedFolder(){ 
     timer(100).subscribe(()=>{
       this.modalService.hide();
-      this.snackBar.open('Item was successfully added to the selected collection', 'Close', {
-        duration: 5000,
-        horizontalPosition:'start',
-        verticalPosition: 'bottom',
-      })
+      // this.snackBar.open('Item was successfully added to the selected collection', 'Close', {
+      //   duration: 5000,
+      //   horizontalPosition:'start',
+      //   verticalPosition: 'bottom',
+      // })
      }) 
   }
 

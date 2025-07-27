@@ -468,6 +468,7 @@
                             </span> 
                         </li>
                         <!-- } -->
+                        @if(order?.shipping_fee !=0){ 
                         <li class="col-12"> 
                             <h4 class="d-inline">{{'CART.SHIPPING_FEE'|translate}} </h4> 
                             <span class="text-secondary float-end">{{order?.shipping_fee}} 
@@ -475,6 +476,7 @@
                                 <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                              </span> 
                         </li>
+                       }
                         @if(order_type!='instant'){  
                       
                             @if(order?.packaging_fee !=0){ 

@@ -333,6 +333,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
       this.total_price= res?.data?.total_after
       this.shipping_fee=res?.data?.shipping_fee
       this.packaging_fee = res?.data?.packaging_fee
+     
     })
   }
 
@@ -344,6 +345,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
       this.total_price= res?.data?.total
       this.shipping_fee= 0
       this.packaging_fee = 0
+     
     })
   }
  

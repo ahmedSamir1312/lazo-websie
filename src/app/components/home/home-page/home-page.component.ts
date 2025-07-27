@@ -14,10 +14,11 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { LazyBackgroundDirective } from '../../../directives/lazy-background.directive';
 import Aos from 'aos';
  
+ 
 @Component({  
   selector: 'app-home-page', 
   standalone: true,
-  imports:[HttpClientModule , TranslateModule,  RouterModule ,CommonModule, CarouselModule ,ProductComponent ,LazyBackgroundDirective,EmptyProductComponent , MobileCategortyOccasionComponent ],    
+  imports:[HttpClientModule , TranslateModule,  RouterModule ,CommonModule, CarouselModule ,ProductComponent,LazyBackgroundDirective,EmptyProductComponent , MobileCategortyOccasionComponent ],    
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.scss',
   encapsulation: ViewEncapsulation.None

@@ -295,21 +295,22 @@
                     </div>
                 </div>
                 <div class="col-12">
-                    <h2 class="fw-bold py-2"> {{'CART.PAYMENT_SUMMARY'|translate}} </h2>
+                    <h2 class="fw-bold py-2"> {{'CART.PAYMENT_SUMMARY'|translate}}</h2>
                     <div class="card mt-2 mb-5 p-3">
                     
                         <ul class="payment mb-0 list-unstyled"> 
                             @if(( refactor_type!='instant') || (refactor_type=='instant' && discount != 0)){  <!-- hide order price in case no discount because order_price==total_price -->
-                            <li class="row">
+                            <li class="row"> 
                                 <h3 class="col-lg-4 col-md-6 col-6"> {{'CART.ORDER_PRICE'|translate}} </h3>
                                 <h3 class="col-lg-8 col-md-6 col-6 text-end text-secondary">{{ subtotal_price }}
                                     <!-- {{'APP.SAR'|translate}} -->
                                     <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                 </h3>
                             </li>
+            
                             @if(packaging_fee!=0) {  
                             <li class="row">
-                                <h3 class="col-md-8 col-8"> {{'CART.PACKAGE_FEE'|translate}} </h3>
+                                <h3 class="col-md-8 col-8"> {{'CART.PACKAGE_FEE'|translate}} </h3> 
                                 <h3 class="col-md-4 col-4 text-end text-secondary"> {{packaging_fee}} 
                                     <!-- {{'APP.SAR'|translate}} -->
                                     <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
@@ -319,7 +320,7 @@
                            } 
                             @if(shipping_fee!=0){ <!-- no shipping fee for instant order-->
                             <li class="row">
-                                <h3 class="col-lg-5 col-md-8 col-8">{{'CART.SHIPPING_FEE'|translate}} </h3>
+                                <h3 class="col-lg-5 col-md-8 col-8">{{'CART.SHIPPING_FEE'|translate}}</h3>
                                 <h3 class="col-lg-7 col-md-4 col-4 text-end text-secondary">{{shipping_fee}}  
                                     <!-- {{'APP.SAR'|translate}} -->
                                     <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
