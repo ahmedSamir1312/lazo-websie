@@ -46,20 +46,17 @@ body[lang="ar"]{
 //     }
 //  } 
   
-.owl-carousel.owl-rtl {
-  direction: rtl !important;
-
-  .owl-stage {
+  .owl-carousel.owl-rtl {
     direction: rtl !important;
 
-    .owl-item {
-      float: right !important;
+    .owl-stage {
+      direction: rtl !important;
+
+      .owl-item {
+        float: right !important;
+      }
     }
   }
-}
-
- 
-
  
   // .product_carousel button.owl-prev, .product_carousel button.owl-next, 
   // .seller_carousel button.owl-prev, .seller_carousel button.owl-next, 
@@ -203,7 +200,11 @@ body[lang="ar"]{
   .checkbox:has(.stars) label > span  {
      margin-left: 0px !important;
   }
-
+ 
+  .checkbox input:checked + label > span:nth-of-type(1)::before {
+    right: 10px !important;
+  }
+ 
   .radio label input.input-radio {
     margin-right: 5px !important; 
     margin-left: 12px !important;
@@ -473,7 +474,7 @@ body[lang="ar"]{
       transform: translateX(0);
     }
   }
-  
+   
 }
 
 // small_gallery. main_gallery. order_item

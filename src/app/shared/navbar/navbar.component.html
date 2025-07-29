@@ -24,10 +24,11 @@
                             </ul>
                         </button>
                     </mat-menu> -->
-
-                    <a class="nav-link" href="javascript:void(0);" role="button" (click)="changeLanguage(lang)"> 
-                        <img src="assets/icons/Language_icon.svg"  alt="lang"  loading="lazy"/> <span class="text-dark" loading="lazy"> {{ lang == 'ar' ? 'English' : 'العربية' }}</span>
-                    </a>
+                    <!-- @if(is_home_page){  -->
+                        <a class="nav-link" href="javascript:void(0);" role="button" (click)="changeLanguage(lang)"> 
+                            <img src="assets/icons/Language_icon.svg"  alt="lang"  loading="lazy"/> <span class="text-dark" loading="lazy"> {{ lang == 'ar' ? 'English' : 'العربية' }}</span>
+                        </a>
+                    <!-- } -->
                     <a class="nav-link" (click)="categoryMenuToggle(menuToggle)" href="javascript:void(0);" role="button"> 
                         <img src="assets/icons/tabler_menu.svg"  alt="menu" loading="lazy"/> <span class="text-dark" loading="lazy"> {{'PLACEHOLDERS.MENU'|translate}} </span>
                     </a>
@@ -123,7 +124,7 @@
                                     </li>   
                                     
                                     <li> 
-                                       <a class="text-secondary" href="javascript:void(0);" role="button"> version 3.6</a>
+                                       <a class="text-secondary" href="javascript:void(0);" role="button"> version 3.8</a>
                                     </li>
                                 </ul> 
                             </button>

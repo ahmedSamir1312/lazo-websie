@@ -439,7 +439,7 @@ export class FilterPageComponent  implements OnInit {
     if( this.selected_values.length!=0 && this.selected_values[0]!='all'&& this.selected_values[0]!=null) {
       this.hide_clear_btn = true ;
     }
-   console.log("selected_values ",this.selected_values ,this.mob_toggle_filter)
+  console.log("selected_values ",this.selected_values ,this.mob_toggle_filter)
     if(this.selected_values.length==0 && this.mob_toggle_filter==true) { //here
       this.resetForm();
     }
@@ -448,11 +448,11 @@ export class FilterPageComponent  implements OnInit {
   removeItems(item:any) {
     let form:any =JSON.parse(sessionStorage.getItem('web')||'{}')
     const updatedData = Object.fromEntries(Object.entries(this.send_object).map(([key, values]) => [
-          key,
-          Array.isArray(values) ? values.filter(value => value !== item) : values
-        ])
-        // .filter(([_, values]) => !(Array.isArray(values) && values.length === 0))
-    );
+      key,
+      Array.isArray(values) ? values.filter(value => value !== item) : values
+    ])
+   );
+    
     this.send_object = updatedData
     this.selected_values = Object.values(this.send_object).flat();
     
@@ -470,7 +470,7 @@ export class FilterPageComponent  implements OnInit {
       this.filter_service.setSideFilterRefresh(this.send_object)
       form.categories_ids=this.send_object?.categories_ids?.map((item:any) => item.id);
       form.occasions_ids=this.send_object?.occasions_ids?.map((item:any) => item.id);
-      form.ratings=this.send_object?.ratings?.map((item:any) => item.value);
+      form.ratings=this.send_object?.ratings?.map((item:any) => item.id);
       form.shipment_type=this.send_object?.shipment_type;//[0]; 
       sessionStorage.setItem('web',JSON.stringify(form))
     if(Object.keys(form).length!=0) {

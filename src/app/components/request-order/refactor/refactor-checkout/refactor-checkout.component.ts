@@ -447,7 +447,7 @@ export class RefactorCheckoutComponent implements OnInit {
               this.order_service.makeOrder(send_form).subscribe((res:any)=>{
                 //console.log("type====>ready-made" , send_form, res) 
                 localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
-                window.location.href = res?.data?.payment_link;
+              // window.location.href = res?.data?.payment_link;
               },(err:any)=>{
                 this.toastr.error(err?.error?.errors[0],'Error')
               })
@@ -476,7 +476,7 @@ export class RefactorCheckoutComponent implements OnInit {
                 this.order_service.makeOrder(send_form).subscribe((res:any)=>{
                   //console.log("type====>unready-made",send_form,res)
                   localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
-                  window.location.href = res?.data?.payment_link;
+                  //window.location.href = res?.data?.payment_link;
                 },(err:any)=>{
                   this.toastr.error(err?.error?.errors[0],'Error')
                 })

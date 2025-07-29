@@ -1,11 +1,11 @@
  
 import { CommonModule } from "@angular/common";
 import { HttpClientModule } from "@angular/common/http";
-import { Component, OnInit  ,  HostListener, ViewEncapsulation, EventEmitter, Output, TemplateRef } from "@angular/core";
+import { Component, OnInit  ,  HostListener, ViewEncapsulation, EventEmitter, Output, TemplateRef, ChangeDetectorRef } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatMenuModule } from "@angular/material/menu";
-import { Router, RouterModule } from "@angular/router";
+import { NavigationEnd, NavigationStart, Router, RouterModule } from "@angular/router";
 import { TranslateModule, TranslateService } from "@ngx-translate/core";
 import { AuthService } from "../../services/auth.service";
 import { CartService } from "../../services/cart.service";
@@ -14,7 +14,7 @@ import { TopService } from "../../services/top.service";
 import { BsModalRef, BsModalService } from "ngx-bootstrap/modal";
 import { TopbarFilterComponent } from "../../components/filter/topbar-filter/topbar-filter.component";
 import { CountriesComponent } from "../countries/countries.component";
-import { timer } from "rxjs";
+import { filter, timer } from "rxjs";
 // import { ResetCartComponent } from "../reset-cart/reset-cart.component";
  
 @Component({
@@ -46,14 +46,23 @@ export class NavbarComponent implements OnInit {
   count:number=0;
   modalRef!: BsModalRef;
   public selected_city:any;
-  constructor(private auth:AuthService ,private cart:CartService , private top_service:TopService, public service:PublicService,private router:Router ,public modalService: BsModalService , private translate:TranslateService) { 
-   
+  is_home_page:boolean=false;
+  constructor(private auth:AuthService ,private cart:CartService ,private cdr: ChangeDetectorRef , private top_service:TopService, public service:PublicService,private router:Router ,public modalService: BsModalService , private translate:TranslateService) { 
+    
     this.auth.currentUser.subscribe((currentUserSubject:any) => {
       this.user = currentUserSubject ; 
-     // console.log("userrrr",this.user)
     })
+
+    this.router.events.pipe(filter(event => event instanceof NavigationStart)).subscribe((event: any) => {
+      if(event.urlAfterRedirects == '/') {
+        this.is_home_page=true;
+      }
+      else{
+        this.is_home_page=false;
+      }
+      this.cdr.detectChanges(); 
+    });
     
- 
     this.service.getCountriesRefresh().subscribe((data:any)=>{
      if(data) {
       this.selected_city=data;

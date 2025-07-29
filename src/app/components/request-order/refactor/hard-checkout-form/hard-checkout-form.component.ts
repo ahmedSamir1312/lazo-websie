@@ -163,13 +163,18 @@ export class HardCheckoutFormComponent implements OnInit {
       this.f['lat_lng'].setValidators([Validators.required]);
       this.f['lat_lng'].updateValueAndValidity();
  
-    
-    } else {
+    } 
+    else {
       this.f['receiver_address'].clearValidators();
       this.f['receiver_address'].updateValueAndValidity();
 
       this.f['lat_lng'].clearValidators(); 
       this.f['lat_lng'].updateValueAndValidity();
+      this.form.patchValue({
+        receiver_address:null,
+        lat_lng:null,
+        receiver_address_details:null
+      })
     }
   }
  
