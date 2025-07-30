@@ -650,7 +650,7 @@ export class SideFilterComponent implements OnInit {
     this.filterDateEvent.emit({categories_ids:selectedCategoriesObj,occasions_ids:selectedOccasionsObj,ratings:selectedRatingsObj,shipment_type:[this.form.value.shipment_type]})
     sessionStorage.setItem('SubSelectedForm',JSON.stringify({categories_ids:selectedCategoriesObj,occasions_ids:selectedOccasionsObj,ratings:selectedRatingsObj,shipment_type:this.form.value.shipment_type})||'{}')
     this.filter_service.setRefreshSideFilter({categories_ids:selectedCategoriesObj,occasions_ids:selectedOccasionsObj,ratings:selectedRatingsObj,shipment_type:[this.form.value.shipment_type]})
-  console.log("selectedRatingsObj",selectedRatingsObj)
+   // console.log("selectedRatingsObj",selectedRatingsObj)
   }
   
 } 

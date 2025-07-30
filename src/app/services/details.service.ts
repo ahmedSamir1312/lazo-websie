@@ -18,6 +18,7 @@ export class DetailsService {
        
   constructor(private http:HttpClient) { }
 
+
   setServiceType(signal_type:any) {
     this.service_card_type.set(signal_type); 
   }

@@ -34,6 +34,7 @@
         background-repeat: no-repeat ;
         background-size: cover ;
         object-fit: cover; 
+        cursor: pointer;
         // background-image:url('../../../../../assets/test/no-image.svg') ;
 
         .overlay {
@@ -93,6 +94,7 @@ small {
 
 .store_name {
     text-align: start; 
+    cursor: pointer;
     @media (max-width:500px) { 
         text-align: center; 
         margin-top: 12px;

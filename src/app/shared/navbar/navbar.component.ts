@@ -5,7 +5,7 @@ import { Component, OnInit  ,  HostListener, ViewEncapsulation, EventEmitter, Ou
 import { FormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatMenuModule } from "@angular/material/menu";
-import { NavigationEnd, NavigationStart, Router, RouterModule } from "@angular/router";
+import { ActivatedRoute, NavigationEnd, NavigationStart, Router, RouterModule } from "@angular/router";
 import { TranslateModule, TranslateService } from "@ngx-translate/core";
 import { AuthService } from "../../services/auth.service";
 import { CartService } from "../../services/cart.service";
@@ -47,14 +47,21 @@ export class NavbarComponent implements OnInit {
   modalRef!: BsModalRef;
   public selected_city:any;
   is_home_page:boolean=false;
-  constructor(private auth:AuthService ,private cart:CartService ,private cdr: ChangeDetectorRef , private top_service:TopService, public service:PublicService,private router:Router ,public modalService: BsModalService , private translate:TranslateService) { 
+  constructor(private auth:AuthService ,private route:ActivatedRoute ,private cart:CartService ,private cdr: ChangeDetectorRef , private top_service:TopService, public service:PublicService,private router:Router ,public modalService: BsModalService , private translate:TranslateService) { 
     
     this.auth.currentUser.subscribe((currentUserSubject:any) => {
       this.user = currentUserSubject ; 
     })
+    
+    if(this.router.url =='/') {
+      this.is_home_page=true;
+    }
+    else {
+      this.is_home_page=false;
+    }
 
-    this.router.events.pipe(filter(event => event instanceof NavigationStart)).subscribe((event: any) => {
-      if(event.urlAfterRedirects == '/') {
+    this.router.events.pipe(filter(event => event instanceof NavigationEnd)).subscribe((event: any) => {
+      if(event.url == '/') {
         this.is_home_page=true;
       }
       else{
@@ -166,8 +173,6 @@ export class NavbarComponent implements OnInit {
 
   goHome() {
     this.top_service.setPublicSearchRefresh(null) ;
- 
-   
     // if(this.router.url!='/') { 
       this.router.navigate(['/']).then(()=>{
         this.service.Home().subscribe((res:any)=>{

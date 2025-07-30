@@ -53,8 +53,15 @@ export class MobileNavbarComponent implements OnInit {
       }
     })
 
+    if(this.router.url =='/') {
+      this.is_home_page=true;
+    }
+    else {
+      this.is_home_page=false;
+    }
+
     this.router.events.pipe(filter(event => event instanceof NavigationEnd)).subscribe((event: any) => {
-      if(event.urlAfterRedirects == '/') {
+      if(event.url == '/') {
         this.is_home_page=true;
       }
       else{

@@ -105,6 +105,18 @@ export class HardCheckoutFormComponent implements OnInit {
     this.form.valueChanges.subscribe((value) => {
       this.hard.emit({form:this.form.value,status:this.form.valid})
      // console.log('hard Form value changed:',{form:this.form.value,status:this.form.valid});
+     if(this.form.value.order_type == 'receiver_order' && this.form.value.receiver_address==null && this.form.value.lat_lng==null && this.showMap == false ) {
+      this.refactor_service.changeStopOrderCase(false) 
+     }
+     else if ((this.form.value.order_type == 'receiver_order' && this.form.value.receiver_address!=null && this.form.value.lat_lng!=null && this.showMap == false) || (this.form.value.order_type == 'self_order')){
+      this.refactor_service.changeStopOrderCase(true) 
+     } 
+     if(this.form.value.order_type == 'receiver_order' && this.showMap == true ) {
+      this.refactor_service.changeStopOrderCase(true) 
+     }
+      // console.log("check form values",this.form.value.order_type , this.form.value.receiver_address , this.form.value.lat_lng)
+     // this.refactor_service.changeStopOrderCase(false) 
+     // changeStopOrderCase stop_someone_case_order
     });
   }
  
@@ -162,7 +174,7 @@ export class HardCheckoutFormComponent implements OnInit {
 
       this.f['lat_lng'].setValidators([Validators.required]);
       this.f['lat_lng'].updateValueAndValidity();
- 
+
     } 
     else {
       this.f['receiver_address'].clearValidators();
@@ -170,11 +182,22 @@ export class HardCheckoutFormComponent implements OnInit {
 
       this.f['lat_lng'].clearValidators(); 
       this.f['lat_lng'].updateValueAndValidity();
-      this.form.patchValue({
-        receiver_address:null,
-        lat_lng:null,
-        receiver_address_details:null
-      })
+
+      if(((this.form.value?.order_type == 'receiver_order') && (this.showMap == true))) { 
+
+        this.addess_id =0
+         
+         this.form.patchValue({
+           receiver_name:null,
+           receiver_phone:null  ,
+           intl_phone:null,
+           lat_lng:null,
+           receiver_address:null  ,
+           receiver_address_details :null ,
+         })
+        
+      }
+     
     }
   }
  
@@ -195,7 +218,7 @@ export class HardCheckoutFormComponent implements OnInit {
    
   }
 
-  selected_date_time:any =''
+  selected_date_time:any ='';
   openCalenderModel(){
  
     this.modalRef = this.modalService.show(TimeDateCalenderComponent,

@@ -300,7 +300,7 @@
       "ASK_DESCRIPTION":"We'll collect the recipient's address. Delivery may be delayed if they're unreachable.",
       "SELF_ORDER":"Self Order",
       "RECIEVER_ORDER":"Someone",
-      "SELECT_LOCATION":"Recipient Address*",
+      "SELECT_LOCATION":"Recipient Address",
       "SECRET_IDENTITY":"Keep my identity secret",
       "SECRET_IDENTITY_DETAILS":"By checking this box, we will not share any of your personal details with the recipient even if they call to ask.",
       "AVAILABLE_QUANITY":"The available quantity in store is",
