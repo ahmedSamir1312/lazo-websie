@@ -32,7 +32,6 @@ export class HardCheckoutFormComponent implements OnInit {
   public modalRef?: BsModalRef;
   addresses:any=[]
   @Output()hard = new EventEmitter<any>();
- 
   user:any;
   CountryISO = CountryISO;
   constructor(private profile_service:ProfileService,private refactor_service:RefactorCheckoutService , private auth:AuthService ,private toastr:ToastrService ,private formBuilder:FormBuilder ,public modalService: BsModalService ) {
@@ -67,16 +66,17 @@ export class HardCheckoutFormComponent implements OnInit {
     })
  
     const home_adresses =JSON.parse(localStorage.getItem('selected_countries')|| '{}')
-    if(Object.keys(home_adresses).length!=0) {
+    const hard=JSON.parse(localStorage.getItem('checkout_hard_form')||'{}')
+
+    if(Object.keys(home_adresses).length!=0 ) {
       //console.log("selected_countries",home_adresses)
       this.form.patchValue({
-        receiver_address:home_adresses?.name || null  ,
+        // receiver_address:home_adresses?.name || null  
         lat_lng:home_adresses?.lat +','+home_adresses?.lng || null  ,
         city_id:home_adresses?.city_id
       })
-    }
+    } 
 
-    const hard=JSON.parse(localStorage.getItem('checkout_hard_form')||'{}')
     if(Object.keys(hard).length!=0) {
       this.form.patchValue({
         order_type:hard?.order_type || null  ,
@@ -121,8 +121,14 @@ export class HardCheckoutFormComponent implements OnInit {
   }
  
   openMapModel() {
+    let form_address:any;
+    const home_adresses =JSON.parse(localStorage.getItem('selected_countries')|| '{}')
+    if(Object.keys(home_adresses).length!=0){
+      form_address=home_adresses?.name
+    }
+   
     const initialState :any= {
-      data:{location:this.form.value.receiver_address, latlong:this.form.value.lat_lng}
+      data:{location:(this.form.value.receiver_address || form_address), latlong:this.form.value.lat_lng}
     };
     this.modalRef = this.modalService.show(MapComponent, {initialState,class:'modal-lg modal-dialog-centered'}); //,backdrop:'static' ,keyboard:false
     this.modalRef.content.event.subscribe((address:any) => {

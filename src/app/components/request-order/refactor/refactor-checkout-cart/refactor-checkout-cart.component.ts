@@ -417,12 +417,18 @@ export class RefactorCheckoutCartComponent implements OnInit {
 
   getPromoCode(event:any){
     this.code=event.target.value
-    
-    if(!this.code){
+     if(!this.code){
       this.codeError=false;
       this.discount=0 ;
       // this.total_price=this.subtotal_price + this.shipping_fee - this.discount ;
       sessionStorage.removeItem('promo_code')
+      let form :any = {
+        cart_id :  this.cart_id ,
+        promocode: this.code || null ,
+        gift_box_id:this.gift_box_id ||  null,
+        gift_card_id : this.gift_card_id ||  null  
+      }
+     this.cartCalculations(form)
     }
   }
  

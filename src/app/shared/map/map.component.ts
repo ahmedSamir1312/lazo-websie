@@ -36,7 +36,7 @@ export class MapComponent implements OnInit{
     disableDefaultUI: false, 
   };
  
-  map_target:any;
+  map_target:any='checkout'
   constructor(private http:HttpClient , public modalRef: BsModalRef) {
     this.loadGoogleMapsAPI();
   }
@@ -45,47 +45,50 @@ export class MapComponent implements OnInit{
   }
  
   ngAfterViewInit() {
-    if(this.data) { // from checkout
+    if(this.data ) { // from checkout
       this.address=this.data.location;
       const lat=Number(this.data.latlong.split(',')[0]);
       const lng=Number(this.data.latlong.split(',')[1]);
       this.position={lat:lat,lng:lng}
       this.markerPositions[0]={lat:lat,lng:lng} ;  
       this.options.center= this.position;
-      this.options.zoom = 4;
+      // this.options.zoom = 4;
       this.map_target='checkout'
     }
 
-    if(this.address_data) { // from addresses
-     this.position= {lat:Number(this.address_data.lat),lng:Number(this.address_data.lng)} ;
+    if(this.address_data?.lat && this.address_data?.lng) { // from addresses
+     this.position= {lat:Number(this.address_data?.lat),lng:Number(this.address_data?.lng)} ;
       this.markerPositions[0]= this.position;
       this.options.center=this.position ;
-      this.options.zoom = 4;
+      // this.options.zoom = 4;
       this.map_target='addresses'  
     }
-
+    this.options.zoom = 8;
     timer(1500).subscribe(()=>{
       const geocoder  = new google.maps.Geocoder() ;
       if (!geocoder) {
         return;
       }
       else {
+       if(this.position) {
         const geocoder = new google.maps.Geocoder();
-        const latlng = { lat: +this.position.lat, lng: +this.position.lng };
-        
-        geocoder.geocode({ location: latlng }).then((response) => {
-          const results = response.results;
-
-          for (const component of results[0].address_components) {
-            if (component.types.includes('administrative_area_level_1')) {
-              this.governorate = component.long_name;
-              break;
+        const latlng = { lat: +this.position?.lat, lng: +this.position?.lng };
+       
+        if(latlng) {
+          geocoder.geocode({ location: latlng }).then((response) => {
+            const results = response.results;
+  
+            for (const component of results[0].address_components) {
+              if (component.types.includes('administrative_area_level_1')) {
+                this.governorate = component.long_name;
+                break;
+              }
             }
-          }
-        });
+          });
+        }
+      }
       }
     })
-     
   }
   
   getLocationName(latLng: google.maps.LatLngLiteral): void {
@@ -210,12 +213,13 @@ export class MapComponent implements OnInit{
     this.addressEvent.emit(form)
     this.event.emit(form) ;
     this.modalRef.content = form;
+ 
     if(this.map_target=='checkout') {
       timer(500).subscribe(()=>{
         this.modalRef.hide()
       })
     }
     
-     
+    console.log(this.map_target ,form)
   }
 }

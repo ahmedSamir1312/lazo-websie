@@ -260,6 +260,8 @@
      "CANCEL_ORDER":"Cancel Order?",
      "CONFIRM_CANCEL_ORDER":"Are you sure you want to cancel order?",
      
+     "COMPLETE_ORDER":"Complete Order?",
+     "CONFIRM_COMPLETE_ORDER":"Are you sure you want to Complete order?",
      "CALENDER_TITLE":"Delivery Date & Time ",
      "SELECT_DATE":"Select a delivery date",
      "PICK_DATE":"Pick a date",
