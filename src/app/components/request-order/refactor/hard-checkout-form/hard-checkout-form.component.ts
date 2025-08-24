@@ -155,6 +155,13 @@ export class HardCheckoutFormComponent implements OnInit {
 
       this.f['receiver_name'].setValidators([]);
       this.f['receiver_name'].updateValueAndValidity();
+
+      if((this.form.value?.order_type == 'self_order')){
+        this.form.patchValue({
+          receiver_name:this.user?.client?.name,
+          receiver_phone:'+'+this.user.client?.country_code+this.user?.client?.phone  
+        })
+      }
      
     }
     else {
@@ -164,15 +171,20 @@ export class HardCheckoutFormComponent implements OnInit {
       // this.f['receiver_name'].setValidators([Validators.required]);
       // this.f['receiver_name'].updateValueAndValidity();
 
-      // this.form.patchValue({ 
-      //   receiver_name:null,
-      //   receiver_phone:null 
-      // })
+      this.form.patchValue({ 
+        receiver_name:null,
+        receiver_phone:null  ,
+        intl_phone:null,
+        lat_lng:null,
+        receiver_address:null  ,
+        receiver_address_details :null ,
+      })
     }
     
   }
 
   changeRecipientStatus(event:any) {
+    console.log("changeRecipientStatus",this.form.value?.order_type , this.showMap , this.user)
     this.showMap=!this.showMap ;
     if(((this.form.value?.order_type == 'receiver_order') && (this.showMap == false))) {  
       this.f['receiver_address'].setValidators([Validators.required]);
@@ -180,7 +192,6 @@ export class HardCheckoutFormComponent implements OnInit {
 
       this.f['lat_lng'].setValidators([Validators.required]);
       this.f['lat_lng'].updateValueAndValidity();
-
     } 
     else {
       this.f['receiver_address'].clearValidators();
@@ -202,9 +213,9 @@ export class HardCheckoutFormComponent implements OnInit {
            receiver_address_details :null ,
          })
         
-      }
-     
+      } 
     }
+ 
   }
  
   identityChange(event:any){
