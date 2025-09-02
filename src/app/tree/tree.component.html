@@ -1,0 +1,121 @@
+<div class="container mt-4">
+    <!-- زرار إنشاء شجرة -->
+    <button class="btn btn-primary mb-3" (click)="openTreePopup()">+ Create Tree</button>
+  
+    <div *ngFor="let tree of trees; let i = index" class="mb-3 border p-2 rounded">
+      <div class="d-flex align-items-center gap-2">
+        <strong>{{ tree.name }}</strong>
+  
+        <!-- زرار إضافة Branch -->
+        <button class="btn btn-sm btn-outline-primary" (click)="openNodePopup(tree)">+ Add Branch</button>
+  
+        <!-- زرار تعديل اسم الشجرة -->
+        <button class="btn btn-sm btn-outline-dark" (click)="openEditPopup(tree)">✏️ Edit</button>
+  
+        <!-- زرار حذف الشجرة -->
+        <button class="btn btn-sm btn-outline-danger" (click)="deleteTree(i)">🗑 Delete Tree</button>
+  
+        <!-- زرار Toggle -->
+        <button class="btn btn-sm btn-outline-secondary" (click)="toggleExpand(tree)">
+          {{ tree.expanded ? 'Hide' : 'Show' }}
+        </button>
+      </div>
+  
+      <!-- Recursive Children -->
+      <ul *ngIf="tree.expanded" class="mt-2 ps-4">
+        <ng-container *ngFor="let branch of tree.children; let j = index">
+          <li>
+            <div class="d-flex align-items-center gap-2">
+              • {{ branch.name }}
+  
+              <button class="btn btn-sm btn-outline-success" (click)="openNodePopup(branch)">+ Add Child</button>
+              <button class="btn btn-sm btn-outline-dark" (click)="openEditPopup(branch)">✏️ Edit</button>
+              <button class="btn btn-sm btn-outline-danger" (click)="deleteNode(tree, j)">🗑 Delete</button>
+              <button class="btn btn-sm btn-outline-secondary" (click)="toggleExpand(branch)">
+                {{ branch.expanded ? 'Hide' : 'Show' }}
+              </button>
+            </div>
+  
+            <!-- Sub children -->
+            <ul *ngIf="branch.expanded" class="mt-1 ps-4">
+              <ng-container *ngFor="let child of branch.children; let k = index">
+                <li>
+                  <div class="d-flex align-items-center gap-2">
+                    - {{ child.name }}
+  
+                    <button class="btn btn-sm btn-outline-success" (click)="openNodePopup(child)">+ Add Child</button>
+                    <button class="btn btn-sm btn-outline-dark" (click)="openEditPopup(child)">✏️ Edit</button>
+                    <button class="btn btn-sm btn-outline-danger" (click)="deleteNode(branch, k)">🗑 Delete</button>
+                    <button class="btn btn-sm btn-outline-secondary" (click)="toggleExpand(child)">
+                      {{ child.expanded ? 'Hide' : 'Show' }}
+                    </button>
+                  </div>
+  
+                  <!-- Nested children (recursive) -->
+                  <ul *ngIf="child.expanded" class="mt-1 ps-4">
+                    <ng-container *ngFor="let sub of child.children; let m = index">
+                      <li>
+                        <div class="d-flex align-items-center gap-2">
+                          - {{ sub.name }}
+  
+                          <!-- <button class="btn btn-sm btn-outline-success" (click)="openNodePopup(sub)">+ Add Child</button> -->
+                          <button class="btn btn-sm btn-outline-dark" (click)="openEditPopup(sub)">✏️ Edit</button>
+                          <button class="btn btn-sm btn-outline-danger" (click)="deleteNode(child, m)">🗑 Delete</button>
+                          <!-- <button class="btn btn-sm btn-outline-secondary" (click)="toggleExpand(sub)">
+                            {{ sub.expanded ? 'Hide' : 'Show' }}
+                          </button> -->
+                        </div>
+                      </li>
+                    </ng-container>
+                    <li *ngIf="child.children.length === 0" class="text-muted small">No children yet</li>
+                  </ul>
+                </li>
+              </ng-container>
+              <li *ngIf="branch.children.length === 0" class="text-muted small">No children yet</li>
+            </ul>
+          </li>
+        </ng-container>
+        <li *ngIf="tree.children.length === 0" class="text-muted small">No branches yet</li>
+      </ul>
+    </div>
+  </div>
+  
+  <!-- Popup: Create Tree -->
+  <div class="popup-backdrop" *ngIf="showTreePopup">
+    <div class="popup">
+      <h3>Create Tree</h3>
+      <input type="text" [(ngModel)]="newTreeName" placeholder="Enter tree name" class="form-control"
+        (keydown.enter)="saveTree()" autofocus />
+      <div class="mt-2 text-end">
+        <button class="btn btn-secondary me-2" (click)="closeTreePopup()">Cancel</button>
+        <button class="btn btn-success" (click)="saveTree()">Save</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Popup: Add Node -->
+  <div class="popup-backdrop" *ngIf="showNodePopup">
+    <div class="popup">
+      <h3>Add Node</h3>
+      <input type="text" [(ngModel)]="newNodeName" placeholder="Enter name" class="form-control"
+        (keydown.enter)="saveNode()" autofocus />
+      <div class="mt-2 text-end">
+        <button class="btn btn-secondary me-2" (click)="closeNodePopup()">Cancel</button>
+        <button class="btn btn-success" (click)="saveNode()">Save</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Popup: Edit Node -->
+  <div class="popup-backdrop" *ngIf="showEditPopup">
+    <div class="popup">
+      <h3>Edit Node</h3>
+      <input type="text" [(ngModel)]="editNodeName" placeholder="Enter new name" class="form-control"
+        (keydown.enter)="saveEdit()" autofocus />
+      <div class="mt-2 text-end">
+        <button class="btn btn-secondary me-2" (click)="closeEditPopup()">Cancel</button>
+        <button class="btn btn-success" (click)="saveEdit()">Save</button>
+      </div>
+    </div>
+  </div>
+  
