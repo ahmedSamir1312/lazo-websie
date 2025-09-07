@@ -8,9 +8,9 @@
   <div class="container-fluid">
     <div class="row"> 
         <div class="col-12 text-center">
-            <h2 class="fw-bold mb-1">{{((data?.status_id ==12) ? 'ORDERS.CANCEL_ORDER' : 'ORDERS.COMPLETE_ORDER')|translate}}</h2>
+            <h2 class="fw-bold mb-1">{{((data?.status_id ==13) ? 'ORDERS.COMPLETE_ORDER': 'ORDERS.CANCEL_ORDER' )|translate}}</h2>
             <img src="assets/orders/cancel.svg" alt="cancel" loading="lazy"> 
-            <h2 class="text-secondary">{{((data?.status_id == 12) ? 'ORDERS.CONFIRM_CANCEL_ORDER' : 'ORDERS.CONFIRM_COMPLETE_ORDER') |translate}}</h2> 
+            <h2 class="text-secondary">{{((data?.status_id == 13) ? 'ORDERS.CONFIRM_COMPLETE_ORDER':'ORDERS.CONFIRM_CANCEL_ORDER') |translate}}</h2> 
             <div class="row justify-content-center">
                 <div class="col-md-6 col-12 text-end"> 
                     <button class="btn btn-danger w-50 mb-3" (click)="manageOrder()"> {{'BUTTONS.YES'|translate}} </button>
