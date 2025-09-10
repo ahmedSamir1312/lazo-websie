@@ -25,7 +25,7 @@ import { CheckoutStepsComponent } from '../checkout-steps/checkout-steps.compone
 import { HardCheckoutFormComponent } from '../hard-checkout-form/hard-checkout-form.component';
 import { RefactorCheckoutCartComponent } from '../refactor-checkout-cart/refactor-checkout-cart.component';
 import { SoftCheckoutFormComponent } from '../soft-checkout-form/soft-checkout-form.component';
-
+import { timer } from 'rxjs';
  
 @Component({
   selector: 'app-refactor-checkout',
@@ -449,6 +449,10 @@ export class RefactorCheckoutComponent implements OnInit {
                   console.log("type====>ready-made" ,  res.data.checkout_id , res ) 
                   localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
                   // window.location.href = res?.data?.payment_link;
+                  sessionStorage.setItem('checkoutId', res.data.checkout_id);
+                  this.router.navigate(['/hyper-pay'], { 
+                    queryParams: { checkoutId: res.data.checkout_id } 
+                  });
                 },(err:any)=>{
                   this.toastr.error(err?.error?.errors[0],'Error')
                 })
@@ -482,6 +486,10 @@ export class RefactorCheckoutComponent implements OnInit {
                     console.log("type====>unready-made",  res.data.checkout_id,res)
                     localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
                     // window.location.href = res?.data?.payment_link;
+                    sessionStorage.setItem('checkoutId', res.data.checkout_id);
+                   this.router.navigate(['/hyper-pay'], { 
+                    queryParams: { checkoutId: res.data.checkout_id } 
+                  });
                   },(err:any)=>{
                     this.toastr.error(err?.error?.errors[0],'Error')
                   })
@@ -515,7 +523,12 @@ export class RefactorCheckoutComponent implements OnInit {
                 // sessionStorage.removeItem("soft_list_prices")
                 // sessionStorage.setItem('status','0')
                 console.log("instantOrder",res)
-              // window.location.href = res?.data?.payment_link;
+               // window.location.href = res?.data?.payment_link;
+               sessionStorage.setItem('checkoutId', res.data.checkout_id);
+               this.router.navigate(['/hyper-pay'], { 
+                queryParams: { checkoutId: res.data.checkout_id } 
+               });
+             
               },(err:any)=>{
               this.toastr.error(err.error.errors[0],'Error')
             })

@@ -11,6 +11,7 @@ import { EmptyCartComponent } from './empty-cart/empty-cart.component';
  
  
 import { RefactorCheckoutComponent } from './refactor/refactor-checkout/refactor-checkout.component';
+import { HyperPayPaymentComponent } from './refactor/hyper-pay-payment/hyper-pay-payment.component';
  
  
 
@@ -20,10 +21,12 @@ const routes: Routes = [
  // { path:'checkout', component: CheckoutPageComponent } ,
   { path:'payment', component: PaymentSuccessComponent ,  canActivate: [authGuard]},
   {path:'cart',component:EmptyCartComponent},
-
+ 
 
   //refactor
+  {path:'hyper-pay',component:HyperPayPaymentComponent ,  canActivate: [authGuard]},
   {path:':type',component:RefactorCheckoutComponent},
+ 
    
 ];
  

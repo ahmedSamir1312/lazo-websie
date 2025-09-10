@@ -1,0 +1,34 @@
+@import '../../../../../assets/variables.scss';
+
+:host ::ng-deep {
+    .wpwl-label, .wpwl-wrapper, .wpwl-brand-card {
+        font-weight:bold;
+    }
+
+    //input  {
+        // padding: 16px !important;
+        // border-radius: 5px !important;
+        // border: 1px solid #cecece !important;
+        // box-shadow: none !important;
+        // &:focus {
+        //     border-color:$danger !important;
+
+        // }
+    //}
+
+    button {
+        border: 1px solid transparent !important;
+        border-radius: 5px !important;
+        background-color : $danger !important;
+        &:hover {
+            background-color : $danger !important;
+            border: 1px solid transparent !important;
+        }
+        &:active , &:focus-visible {
+            background-color : $danger !important;
+            border: 1px solid transparent !important;
+            outline: none !important;
+        }
+    }
+ 
+}

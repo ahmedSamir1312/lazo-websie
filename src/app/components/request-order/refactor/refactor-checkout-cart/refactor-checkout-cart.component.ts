@@ -440,39 +440,32 @@ export class RefactorCheckoutCartComponent implements OnInit {
         this.codeError=false;
         this.code=res?.data?.code;
         sessionStorage.setItem('promo_code',this.code)
-        // if(res?.data?.type=="percent") {
-        //   this.discount=(this.subtotal_price*(res?.data?.value))/100 ;
-        //   this.discount=Number((this.discount).toFixed(2)) 
-        // }
-        // else {
-        //   this.discount=res?.data?.value;
-        // }
-        // this.total_price=this.subtotal_price  - this.discount ;
-      if(this.refactor_type !='instant') {
-        let form :any = {
-          cart_id : this.cart_id  ,
-          promocode: this.code || null ,
-          gift_box_id:this.gift_box_id ||  null,
-          gift_card_id : this.gift_card_id ||  null   
+       
+        if(this.refactor_type !='instant') {
+          let form :any = {
+            cart_id : this.cart_id  ,
+            promocode: this.code || null ,
+            gift_box_id:this.gift_box_id ||  null,
+            gift_card_id : this.gift_card_id ||  null   
+          }
+        this.cartCalculations(form)
         }
-       this.cartCalculations(form)
-      }
-      else { 
-        //console.log("data",this.data)
-        let soft  = JSON.parse(sessionStorage.getItem('soft_list_ids')||'{}')
-        let soft_form :any = {
-        service_id : this.data?.detail?.id  ,
-        service_quantity:1,
-        service_selected_list_ids: soft.service_selected_list_ids || null ,
-        service_selected_list_items_ids:  soft.service_selected_list_items_ids||  null,
-        promocode: this.code || null ,
-        is_outside_delivery: this.details_service.service_in_out().type ? this.details_service.service_in_out().type :0
-        
-      }
- 
-      this.cartCalculationInstant(soft_form)
+        else { 
+          //console.log("data",this.data)
+          let soft  = JSON.parse(sessionStorage.getItem('soft_list_ids')||'{}')
+          let soft_form :any = {
+          service_id : this.data?.detail?.id  ,
+          service_quantity:1,
+          service_selected_list_ids: soft.service_selected_list_ids || null ,
+          service_selected_list_items_ids:  soft.service_selected_list_items_ids||  null,
+          promocode: this.code || null ,
+          is_outside_delivery: this.details_service.service_in_out().type ? this.details_service.service_in_out().type :0
+          
+        }
+  
+        this.cartCalculationInstant(soft_form)
 
-      }
+        }
       },(err:any)=>{
         this.codeError=true;
         this.toastr.error(err?.error?.errors[0],'Error')
