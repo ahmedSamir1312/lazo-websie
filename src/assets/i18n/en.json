@@ -260,6 +260,8 @@
      "CANCEL_ORDER":"Cancel Order?",
      "CONFIRM_CANCEL_ORDER":"Are you sure you want to cancel order?",
      
+     "COMPLETE_ORDER":"Complete Order?",
+     "CONFIRM_COMPLETE_ORDER":"Are you sure you want to Complete order?",
      "CALENDER_TITLE":"Delivery Date & Time ",
      "SELECT_DATE":"Select a delivery date",
      "PICK_DATE":"Pick a date",
@@ -284,7 +286,7 @@
       "NO_ITEM":"No Items Added",
       "NO_ITEM_DESCRIPTION":"When you add Items in cart , they will appear here" ,
 
-      "ALL_PRODUCTS":"Myself",
+      "ALL_PRODUCTS":"MyCart",
       "SAVE_ORDER":"Save on your order",
 
       "REQUIRED_GIFT":"You have to choose gift box",
@@ -300,7 +302,7 @@
       "ASK_DESCRIPTION":"We'll collect the recipient's address. Delivery may be delayed if they're unreachable.",
       "SELF_ORDER":"Self Order",
       "RECIEVER_ORDER":"Someone",
-      "SELECT_LOCATION":"Recipient Address*",
+      "SELECT_LOCATION":"Recipient Address",
       "SECRET_IDENTITY":"Keep my identity secret",
       "SECRET_IDENTITY_DETAILS":"By checking this box, we will not share any of your personal details with the recipient even if they call to ask.",
       "AVAILABLE_QUANITY":"The available quantity in store is",
@@ -457,7 +459,8 @@
     "RATING": {
       "EXTRA": "Extra",
       "HOW_DO_YOU_RATE_THIS_PRODUCT": "How do you rate this product?",
-      "WHAT_WOULD_YOU_LIKE_TO_HIGHLIGHT": "What would you like to highlight?"
+      "WHAT_WOULD_YOU_LIKE_TO_HIGHLIGHT": "What would you like to highlight?",
+      "SHARE_YOUR_FEEDBACK":"share your feedback"
     }
     
     

@@ -14,11 +14,12 @@ import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { StopParentOndragDirective } from '../../directives/stop-parent-ondrag.directive';
 import {MatSnackBar, MatSnackBarModule} from '@angular/material/snack-bar';
 import { NewWishlistFolderComponent } from '../../components/account/wishlist-collections/new-wishlist-folder/new-wishlist-folder.component';
+import { OverflowNamesDirective } from '../../directives/overflow-names.directive';
 // import Aos from 'aos';
 @Component({
   selector: 'app-product',
   standalone: true,
-  imports: [CommonModule ,HttpClientModule , RouterModule ,TranslateModule ,MatSnackBarModule,CarouselModule ,LazyBackgroundDirective ,StopParentOndragDirective] ,  
+  imports: [CommonModule ,HttpClientModule , RouterModule ,TranslateModule ,MatSnackBarModule,CarouselModule ,OverflowNamesDirective ,LazyBackgroundDirective ,StopParentOndragDirective] ,  
   templateUrl: './product.component.html',
   styleUrl: './product.component.scss'
 })

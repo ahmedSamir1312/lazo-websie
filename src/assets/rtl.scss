@@ -46,20 +46,17 @@ body[lang="ar"]{
 //     }
 //  } 
   
-.owl-carousel.owl-rtl {
-  direction: rtl !important;
-
-  .owl-stage {
+  .owl-carousel.owl-rtl {
     direction: rtl !important;
 
-    .owl-item {
-      float: right !important;
+    .owl-stage {
+      direction: rtl !important;
+
+      .owl-item {
+        float: right !important;
+      }
     }
   }
-}
-
- 
-
  
   // .product_carousel button.owl-prev, .product_carousel button.owl-next, 
   // .seller_carousel button.owl-prev, .seller_carousel button.owl-next, 
@@ -173,7 +170,7 @@ body[lang="ar"]{
  }
 
  //////////////Side Filter Pages/////////////////
- .reset {
+  .reset {
     text-align: left !important;
     top: 14px !important;
   }
@@ -203,7 +200,11 @@ body[lang="ar"]{
   .checkbox:has(.stars) label > span  {
      margin-left: 0px !important;
   }
-
+ 
+  .checkbox input:checked + label > span:nth-of-type(1)::before {
+    right: 10px !important;
+  }
+ 
   .radio label input.input-radio {
     margin-right: 5px !important; 
     margin-left: 12px !important;
@@ -447,6 +448,33 @@ body[lang="ar"]{
       text-align: right !important;
     }
   }
+ 
+  .scroll-shake-on-hover {
+    animation: scroll-shake 6s ease-in-out 1 forwards !important;
+  }
+  
+  .scroll-return {
+    animation: return-to-start 1s ease-out forwards !important;
+  } 
+
+  @keyframes scroll-shake-rtl {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(var(--scroll-distance, 100px)); /* لاحظ: موجب */
+    }
+  }
+  
+  @keyframes return-to-start-rtl {
+    from {
+      transform: translateX(var(--scroll-distance));
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+   
 }
 
 // small_gallery. main_gallery. order_item

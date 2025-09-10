@@ -134,8 +134,7 @@ export class CartService {
       }
     }
     return this.http.post(`${environment.endpoint}/client/wishlist/toggle`,formData)
-  }
- 
+  } 
  ////////////////////NEW APIs////////////////
   collectionShow() {
     return this.http.get(`${environment.endpoint}/client/wishlist/collections`)

@@ -41,7 +41,7 @@ export class SoftCheckoutFormComponent implements OnInit {
     const parsed = JSON.parse(sessionStorage.getItem('soft_list_ids') || '{}');
     if (Object.keys(parsed).length !== 0) {
       this.soft_list_id = parsed;
-      console.log("soft_list_id", this.soft_list_id);
+     //console.log("soft_list_id", this.soft_list_id);
     }
 
     this.form = this.formBuilder.group({

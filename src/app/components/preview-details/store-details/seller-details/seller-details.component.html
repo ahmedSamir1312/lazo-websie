@@ -9,7 +9,10 @@
                     @for(item of [].constructor(details?.overall_rating) ; track item) {
                         <img class="me-1" src="assets/icons/Star.svg" height="13px" width="13px" alt="star" loading="lazy"> 
                     }
-                    <p class="mx-1 d-inline">{{details?.overall_rating}}</p> 
+                    @for(item of [].constructor(5-(+details?.overall_rating)) ; track item) {
+                        <img class="me-1" src="assets/icons/empty_star.svg" height="13px" width="13px" alt="epmty star" loading="lazy"> 
+                    }
+                    <p class="mx-1 d-inline">{{details?.overall_rating}}/5</p> 
                     @if(details?.ratings_count) {
                         <span>({{details?.ratings_count}})</span> 
                     } 

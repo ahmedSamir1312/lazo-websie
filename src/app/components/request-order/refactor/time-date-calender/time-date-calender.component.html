@@ -28,7 +28,8 @@
                     <mat-calendar
                         [selected]="selectedDate"
                         (selectedChange)="changeDeliveryDate($event)"
-                        [minDate]="maxDate">
+                        [minDate]="maxDate"
+                        [startAt]="selectedDate">
                     </mat-calendar> 
                 </div> 
             </div>

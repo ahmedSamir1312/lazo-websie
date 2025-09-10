@@ -1,0 +1,59 @@
+
+$primary:#4B4B4B;
+$success:#02B730;
+$info: #009BC5;
+$warning: #FFB58B;
+$danger: #A00400;
+$light: #E9EAEF;
+$grey:#FAFAFA;
+$secondary:#999;
+$white: #ffffff;
+$dark: #000000;
+$yellow:#F3B700; 
+
+$soft-primary: #B0BAC3;
+$soft-success:#ECF5F1 ;
+$soft-info:rgba(0, 155, 197, 0.10);
+$soft-warning:#FEF3EA ;
+$soft-danger:#FDE9EB;
+$soft-dark: #212121;
+
+$theme-colors: (
+  "primary": $primary,
+  "success": $success,
+  "info": $info,
+  "warning": $warning,
+  "danger": $danger,
+  "light": $light,
+  "secondary": $secondary,
+  "grey":$grey,
+  "white" : $white,
+  "dark": $dark,
+  "yellow":$yellow,
+  "soft-primary":$soft-primary,
+  "soft-success":$soft-success ,
+  "soft-info":$soft-info, 
+  "soft-warning":$soft-warning,
+  "soft-danger":$soft-danger,
+  "soft-dark":$soft-dark,
+);
+ 
+.bg-soft-yellow {
+  background-color:#FEF8E6;
+  color:#F3B700; 
+} 
+
+.bg-soft-info {
+  background-color:rgba(0, 155, 197, 0.10) !important ;
+  color:#009BC5 !important ;
+} 
+
+.bg-soft-success {
+  background: rgba(65, 200, 99, 0.10) !important ;
+  color: #41C863 !important;
+}
+
+.bg-soft-danger {
+  background:rgba(198, 5, 0, 0.08);
+  color: #C60500 !important;
+}

@@ -1,0 +1,469 @@
+{
+    "products":"products",
+    "services":"services",
+    "stores":"stores" ,
+
+    "product":"product",
+    "service":"service",
+    "store":"store" ,
+     
+    "APP": {
+      "NAME":"LAZO",
+      "LOCATION":"Delivery To",
+      "LANG":"Language",
+      "CONTACT_US":"Contact Us",
+      "FAQ":"FAQ",
+      "TERMS_CONDITIONS":"Terms & Conditions",
+      "PRIVACY_POLICY":"Privacy Policy",
+      "SAR":"SAR",
+      "SHORT_SAR":"SAR",
+      "FREE":"Free"   
+    },
+  
+    "AUTH_SLIDER": {
+
+      "TITLE_ONE":" Welcome to",
+      "DESCRIPTION_ONE":"Find the perfect gift for every occasion! From flowers to office essentials – we’ve got it all.",
+     
+      "TITLE_TWO":"Customize your perfect Gift",
+      "DESCRIPTION_TWO":"Choose gifts from different stores, and we’ll wrap them elegantly for your loved one!",
+      
+      "TITLE_THREE":"More Than Gifts ",
+      "DESCRIPTION_THREE":"Choose from ready-made gifts or service cards, a seamless purchasing experience and fast delivery."
+    },
+     
+    "AUTH_POPUP":{
+      "UNAUTH_TITLE":"You need to login / Sign Up first",
+      "UNAUTH_DESCRIPTION":"You can see your notifications when you login."
+    },
+
+    "LOGIN": {
+        "TITLE":"Login",
+        "WELCOME_MESSAGE":"Welcome Back!",
+        "WELCOME_DESCRIPTION":"Hala! Let's get started",
+        "DONT_HAVE_ACCOUNT":"Don’t have an account?"
+    },
+
+    "SIGNUP": {
+        "TITLE":"Signup",
+        "WELCOME_MESSAGE":"Welcome Friend!",
+        "HAVE_ACCOUNT":"Already have an account? "
+    },
+
+    "VERIFY": {
+        "TITLE":"Verification Code",
+        "DESCRIPTION":"Please enter the 4-diget code we’ve send to ",
+        "BACK_LOGIN":"Back To Log in",
+        "BACK_SIGNUP":"Back To Sign up",
+         "RESEND":"Resend code",
+        "SEND":"Send"
+    },
+    
+    "BUTTONS": { 
+      "CANCEL_BTN":"Cancel",
+      "CONFIRM_BTN":"Confirm",
+      "FILTERS":"Filters",
+      "RESET_BTN":"Reset",
+      "CONFIRM":"Confirm Location",
+      "VIEW_MORE":"View More",
+      "VIEW_LESS":"View Less",
+      "Clear":"Clear",
+      "CLEAR_ALL":"Clear All",
+      "LOGIN":"Login",
+      "SIGN_OUT":"Sign Out",
+      "ACCOUNT":"Account",
+      "SEE_ALL":"View All",
+      "PRODUCT_TYPE":"Product Type",
+      "CATEGORIES":"Categories",
+      "OCCAIONS":"Occasions",
+      "PRODUCTS":"Products",
+      "SERVICES":"Services",
+
+      "PRODUCT":"Product",
+      "SERVICE":"Service",
+
+      "STORES":"Stores",
+      "RATINGS":"Ratings",
+      "VIEW_DETAILS":"View Details",
+      "VIEW_STORE":"View Store",
+       
+      "ORDER_NOW":"Order Now",
+      "ADDED":"Added",
+      "SAVED":"Saved",
+      "OUT_STOCK":"Out Of Stock",
+      "IN_STOCK":"In Stock",
+      "ADD_TO_CART":"Add To Cart",
+      "SAVE_CHANGES":"Save Changes",
+      "SAVE":"SAVE",
+      "MORE":"More",
+      "LESS":"Less",
+      "EDIT":"Edit",
+      "ADD":"Add",
+      "DELETE":"Delete",
+      "APPLY":"Apply",
+      "RESET":"Reset Filter",
+      "FILTER":"Filter",
+      "PRICE":"Price",
+      "PROMOTION":"Promotion",
+      "PROMOT":"Promoted",
+      "NOT_PROMOT":"Not Promoted",
+      "CANCEL_ORDER":"Cancel Order",
+       
+      "RATE_ITEMS":"Rate Items",
+      "RATED":"Rated",
+      "SAVE_RATING":"Save Rating",
+      "HERE":"here",
+      "YES":"Yes",
+      "NO":"No",
+      "LOCATE_ME":"Locate Me",
+      "SET_LOCATION":"Set Location",
+      "SUBMIT":"Apply",
+      "REVIEW":"Reviews",
+      "ALL":"All",
+      "READY_MADE":"Ready Gifts",
+      "VARIOUS_MADE":"Various Gifts",
+      "CONTINUE_PAYMENT":"Continue to payment",
+      "CONTINUE_DELIVERY":"Continue to delivery"
+    }, 
+    
+    "MAP":{
+     "UNKNOWN_LOCATION":"Unknown location",
+     "SEARCH_ERROR":"Error in geocoding search :",
+     "SEARCH":"Search for a location ...",
+     "GEOCODE_ERROR":"Error in geocoding :"
+    },
+     
+    "VALIDATION": {
+      "REQUIRED_MESSAGE":"*This field is required",
+      "PHONE_PATTERN":"*This field must be 9 number and start with 5",
+      "IMAGE_SIZE":"Image size must be less than 600KB",
+      "PHONE_VALIDATION":"*This field is required with correct format",
+      "NO_DATA":"Sorry , No Data Found"
+    },
+ 
+    "PLACEHOLDERS": {
+      "TYPE":"Type :",
+      "PACKAGE":"These gift will be delivered with packaging.",
+      "NO_PACKAGE":"These gift will be delivered with no packaging.",
+      "FILTER_NO_RESULT_ONE":"Oops! Use different keywords to",
+      "FILTER_NO_RESULT_TWO":"see more results.",
+      "MENU":"Menu",
+      "FULL_NAME":"Full Name",
+      "PHONE":"Phone Number",
+      "PHONE_EX":"536******",
+      "REQUIRED_EMAIL":"Email Address",
+      "EMAIL":"Email Address (optional)",
+      "CITY":"City",
+      "SEARCH_BY":"Search by",
+      "SEARCH":"Search",
+      "FROM":"From",
+      "TO":"To",
+      "WRITE_MESSAGE":"Write your review",
+      "COMMENT":"Type your message and express your feeling",
+      "CODE":"Enter Voucher code",
+      "OPTIONAL":"Optional",
+      "TIME_FROM":"9:00 AM to 3:00 PM",
+      "TIME_TO":"3:00 PM to 12:00 AM",
+      "FROM_OPTIONAL":"From: (optional)",
+      "TO_OPTIONAL":"To: (optional)",
+      "MESSAGE":"Message",
+      "ORDER_TYPE":"Choose Order Type",
+      "ADDRESS_DETAILS":"Additional Address Details",
+      "SEARCH_IN_RESULT":"Search in filter result"
+     },
+
+    "HOME": {
+      "CATEGORIES":"Categories",
+      "SELLERS":"Top Sellers",
+      "OCCAIONS":"Occasions' Gifts",
+      "PRODUCTS":"Best products",
+      "SERVICES":"Best Services",
+
+      "NO_STORES":"No Stores Yet",
+      "NO_PRODUCTS":"No Products Yet",
+      "NO_SERVICES":"No Services Yet",
+      "SOON":"soon",
+      "SEARCH_LOCATION":"Search for a location..."
+    },
+    
+    "PROFILE": {
+     "TITLE":"Profile",
+     "EDIT_PROFILE":"Edit Profile",
+     "DELETE_ACCOUNT":"Delete Account",
+     "MY_PROFILE": "My Profile",
+     "FULL_NAME": "Full Name",
+     "EMAIL": "Email",
+     "PHONE": "Phone",
+     "CHANGE": "Change",
+     "CITY": "City",
+     "EDIT": "Edit",
+     "EDIT_PHONE_NUMBER": "Edit Phone Number",
+     "CONTINUE": "Continue",
+     "VERIFY": "Verify"
+    },
+
+    "ADDRESSES" : {
+      "TITLE":"Addresses"
+    },
+    
+    "ORDERS": {
+     "TITLE":"Orders",
+     "ORDER":"Order",
+     "DETAILS":"Order details",
+     "PROGRESS":"In Progress",
+     "NEW":"New",
+     "CURRENT":"Current",
+     "FINISHED":"Delivered",
+     "CANCELLED":"Cancelled",
+     "COMPLETED":"Completed",
+     "PENDING":"Pending",
+     "PREPARING":"Preparing",
+     "SHIPPED":"Shipped",
+
+     "ORDER_INFO":"Order Details",
+     "STORE_NAME":"Store Name",
+     "MULTIPLE_STORE":"More than store",
+     "ORDER_ID":"Order ID",
+     "PRICE":"Price",
+     "TOTAL_PRICE":"Total Price",
+     "ITEMS_NO":"No. of Items",
+     "ITEMS":"Items",
+     "ITEM":"Item",
+     "DATE":"Date",
+     "TIME":"Time",
+     "STATUS":"Status",
+    
+     "COMPLETE":"Complete",
+     "CANCEL":"Cancel",
+
+     "CANCELLED_ON":"Cancelled on",
+     "CANCELLED_BY":"Cancelled By ",
+     "CANCELLED_REASON":"Reason for Cancelation",
+
+     "RECIPIENT_INFO":"Recipient Details",
+     "RECIPIENT_NAME":"Recipient Name",
+     "RECIPIENT_PHONE":"Recipient Phone",
+     "RECIPIENT_LOCATION":"Location",
+
+     "PAYMENT_DETAILS":"Payment Details",
+     "PAYMENT_METHOD":"Payment Method",
+
+     "ORDER_ITEM":"Order item",
+     "ORDER_ITEMS":"Order Summary",
+     "CANCEL_MESSAGE":"is cancelled . Keep other items & complete order, or cancel?",
+
+     "TRACK_ORDER":"Now you can track your order from",
+     "MAKE_ORDER":"Try to make a new order again from",
+
+     "RATE_PRODUCT":"Rate Products",
+
+     "CANCEL_ORDER":"Cancel Order?",
+     "CONFIRM_CANCEL_ORDER":"Are you sure you want to cancel order?",
+     
+     "CALENDER_TITLE":"Delivery Date & Time ",
+     "SELECT_DATE":"Select a delivery date",
+     "PICK_DATE":"Pick a date",
+     "DELIVERY_TIME":"Select a delivery time",
+     "AM_SHIFT":"9:00AM to 3:00PM",
+     "PM_SHIFT":"3:00 PM to 12:00 AM",
+
+     "NO_ORDERS":" No Orders Added",
+     "NO_ORDERS_DESCRIPTION":"When you make any order, it will appears here" 
+    },
+     
+    "CART":{
+      "TITLE":"Cart",
+      "ORDER_PRICE":"Order Price",
+      "DISCOUNT":"Discount",
+      "SHIPPING_FEE":"Shipping Fee",
+      "PACKAGE_FEE":"Packaging Fee",
+      "TOTAL_PRICE":"Total Price",
+      "PAYMENT_SUMMARY":"Payment Summary",
+      "CHECKOUT":"CheckOut",
+      "CONTINUE_SHOPPING":"Continue Shopping",
+      "NO_ITEM":"No Items Added",
+      "NO_ITEM_DESCRIPTION":"When you add Items in cart , they will appear here" ,
+
+      "ALL_PRODUCTS":"Myself",
+      "SAVE_ORDER":"Save on your order",
+
+      "REQUIRED_GIFT":"You have to choose gift box",
+      "DELIVEY_DETAILS":"Delivery Details",
+      "DELIVERY_INFO":"Delivery info",
+      "WRAP_GIFT":"Wrap your gift",
+      "CHOOSE_CARD":"Choose your gift card",
+
+      "RECIEVER_NAME":"Receiver Name",
+      "ADD_MESAGE":"Add a personal message",
+
+      "ASK_ADDRESS":"Ask the recipient for the address",
+      "ASK_DESCRIPTION":"We'll collect the recipient's address. Delivery may be delayed if they're unreachable.",
+      "SELF_ORDER":"Self Order",
+      "RECIEVER_ORDER":"Someone",
+      "SELECT_LOCATION":"Recipient Address*",
+      "SECRET_IDENTITY":"Keep my identity secret",
+      "SECRET_IDENTITY_DETAILS":"By checking this box, we will not share any of your personal details with the recipient even if they call to ask.",
+      "AVAILABLE_QUANITY":"The available quantity in store is",
+      "HINT":"Please note that ready gift items will be delivered with no Wrap or card",
+      "VIEW_CART":"View Cart",
+      "TIME_DATE":"Delivery Date & Time",
+      "RESET_CART":"Changing your country or city will clear your cart."
+    },
+
+    "WHISHLIST" : {
+     "TITLE":"Wishlist",
+     "NO_MATCH":"No items match your filters",
+     "NO_PRODUCT":"No Product Found",
+     "NO_SERVICE":"No Service Found",
+     "ADJUST_FILTER":"Try broadening your search terms or adjusting your filters.",
+     "ADD_PRODUCT":"When you add any product to your Wishlist, it will appear here",
+     "ADD_SERVICE":"When you add any service to your Wishlist, it will appear here" 
+    },
+
+    "NOTIFICATIONS":{
+      "TITLE":"Notifications",
+      "EMPTY_MESSAGE": "You're all caught up! No notifications for now."
+    },
+    
+    "PRODUCT_DETAILS" : {
+      "OVERALL_RATES":"Overall rating",
+      "BY":"By",
+      "DETAILS":"Details",
+      "HINT":"price include vat.",
+      "DESCRIPTION":"Description",
+      "ABOUT":"About",
+      "EXPECTED_TIME":"Expected Time for processing :",
+      "CARD_TYPE":"Card Type :",
+      "HARD_PRICE":"Price for hard card :",
+      "CARD_DATE":"Card Duration :",
+      "CARD_DATE_HINT":"Card will be valid from purchasing date",
+      "ONLINE_STORE":"provide this service out of the store :",
+
+      "CATEGORIES":"Categories :",
+      "NO_AVAILABLE_CATEGORIES":"No categories available",
+
+      "OCCASIONS":"Occasions :",
+      "NO_AVAILABLE_OCCASIONS":"No occasions available",
+
+      "COLOR":"Color :",
+      "NO_AVAILABLE_COLOR":"No colors available", 
+      "SIZE":"Size :",
+      "NO_AVAILABLE_SIZE":"No sizes available", 
+      "NO_AVAILABLE_DATA":"No data available", 
+      "SOLD_BY":"Sold By",
+      "RATING_REVIEWS":"Ratings & Reviews",
+      "BASED_ON":"Based on",
+      "RELATED_PRODUCTS":"Related",
+      "RATE":"ratings",
+
+      "REVIEWS":"reviews",
+      "VIEW":"View",
+ 
+      "RADIO_ITEM":"Choose one item only",
+      "CHECK_ITEM":"Choose more than one item",
+      
+      "CHOOSE_CARD":"Choose card type",
+      "SOFT_CARD":"Soft Card",
+      "HARD_CARD":"Hard Card",
+      "CHOOSE_LOCATION":"Choose service location",
+      "INSIDE_LOCATION":"Inside the store",
+      "OUTSIDE_LOCATION":"Outside the store"
+   
+    }, 
+     
+    "STORE_DETAILS": {
+      "ABOUT":"About Store",
+      "FILTER":"Filter by Category",
+      "RATING_REVIEWS":"Ratings & Reviews",
+      "NO_REVIEWS":"Sorry , No Reviews For This Store", 
+      "NO_PRODUCT_REVIEWS":"No available reviews right now!",
+      "NO_TYPE":"Sorry , No",
+      "NO_STORE":"For This Store"
+    },
+    
+    "ADDRESS":{
+      "SELECT_LOCATION":"Select Location",
+      "SAVE_CHECKOUT_ADDRESS":"Save this address for future orders",
+
+      "MY_ADDRESSES": "My Addresses",
+      "RECIPIENTS_DETAILS": "Recipients details",
+      "ADD_NEW_ADDRESS": "Add New Address",
+      "NO_ADDRESSES": "No addresses available",
+      "EDIT": "Edit",
+      "DELETE": "Delete",
+      "NAME": "Name",
+      "PHONE": "Phone",
+ 
+      "ACCURACY_HINT": "Please ensure all the below details are accurate.",
+      "RECIPIENT_NAME": "Recipient Name",
+      "RECIPIENT_ADDRESS": "Recipient Address",
+      "RECIPIENT_LANDMARK": "Recipient Landmark",
+      "SAVE_ADDRESS": "Save Address",
+      "FILL_ADDRESS": "Fill out your address"
+    },
+
+    "FOOTER" : { 
+      "ABOUT": "About",
+      "ABOUT_US": "About Us",
+      "PARTNER_WITH_US": "Partner With Us",
+      "PRIVACY_POLICY": "Privacy & Policy",
+      "TERMS_CONDITIONS": "Terms & Conditions",
+      "MY_ACCOUNT": "My Account",
+      "LOGIN": "Login",
+      "BASKET": "Basket",
+      "MY_ORDERS": "My Orders",
+      "WISHLIST": "Wishlist",
+      "NAVIGATION": "Navigation",
+      "PRODUCTS": "Products",
+      "SERVICES": "Services",
+      "SELLERS": "Sellers",
+      "CUSTOMER_SERVICE": "Customer Service",
+      "CONTACT_US": "Contact Us",
+      "FAQ": "FAQ",
+      "FOLLOW_US": "Follow Us",
+      "DOWNLOAD_APP": "Download App",
+      "PAYMENT_METHODS": "Payment Methods"
+    },
+
+    "WISHLIST": {
+      "EDIT_COLLECTIONS": "Edit Collections",
+      "EMPTY_HINT": "Your wishlist is empty. Add something special!",
+      "ITEM": "Item",
+      "NEW_COLLECTION": "New Collection",
+      "GO_TO_WISHLIST": "wishlist",
+      "SAVE": "Save",
+      "NEW_COLLECTIONS": "New Collections",
+      "COLLECTION_NAME": "Collection name",
+      "DONE": "Done",
+      "TITLE": "Wishlist",
+      "CREATE_COLLECTION": "Create Collection",
+      "MORE": "More",
+      "DELETE": "Delete Wishlist",
+      "EDIT_TITLE": "Edit title",
+      "EMPTY": "Empty Wishlist",
+      "ALL": "All",
+      "READY": "Ready Gifts",
+      "UNREADY": "Unready Gifts",
+      "EMPTY_MESSAGE": "Your wishlist is empty. Add something special!"
+    },
+
+    "COUNTRIES": {
+      "SELECT_DELIVERY_AREA": "Select delivery area",
+      "PLACEHOLDER_COUNTRY": "Select country",
+      "PLACEHOLDER_CITY": "Select city",
+      "BUTTON_CONFIRM": "Confirm"
+    },
+
+    "RATING": {
+      "EXTRA": "Extra",
+      "HOW_DO_YOU_RATE_THIS_PRODUCT": "How do you rate this product?",
+      "WHAT_WOULD_YOU_LIKE_TO_HIGHLIGHT": "What would you like to highlight?",
+      "SHARE_YOUR_FEEDBACK":"share your feedback"
+    }
+    
+    
+   
+
+}
+
+ 

@@ -94,7 +94,7 @@
         <img class="icon" src="assets/icons/Search.svg" alt="search" loading="lazy"   (click)="onChangeSearch(searchText) ; modalService.hide()"> 
         
         <div  (mouseenter)="showHistoryList=true && results.length!=0"> <!--(mouseleave)="showHistoryList=false"  (mouseenter)="showHistoryList=true && results.length!=0"-->  
-        <form> 
+        <form class="border-0"> 
           <mat-form-field class="example-form-field"> 
             <input matInput type="search" enterkeyhint="search" inputmode="search" aria-label="Search" autocomplete="off"  name="searchText" placeholder="{{'PLACEHOLDERS.SEARCH_BY'|translate}} {{searchSelect|translate}}"  
             [(ngModel)]="searchText"

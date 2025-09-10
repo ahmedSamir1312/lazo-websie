@@ -106,6 +106,7 @@
       "PROMOT": "مروج",
       "NOT_PROMOT": "غير مروج",
       "CANCEL_ORDER": "إلغاء الطلب",
+     
       "NO_ORDERS": "لا توجد طلبات مضافة",
       "NO_ORDERS_DESCRIPTION": "عند إنشاء طلب، سيظهر هنا",
   
@@ -262,7 +263,9 @@
   
       "CANCEL_ORDER": "إلغاء الطلب؟",
       "CONFIRM_CANCEL_ORDER": "هل أنت متأكد أنك تريد إلغاء الطلب؟",
-
+      
+      "COMPLETE_ORDER":"تأكيد الطلب",
+      "CONFIRM_COMPLETE_ORDER":"هل أنت متأكد أنك تريد تأكيد الطلب؟",
       "CALENDER_TITLE": "تاريخ ووقت التوصيل",
       "SELECT_DATE": "اختر تاريخ التوصيل",
       "PICK_DATE": "اختر التاريخ",
@@ -454,7 +457,8 @@
     "RATING": {
       "EXTRA": "إضافي",
       "HOW_DO_YOU_RATE_THIS_PRODUCT": "كيف تقيم هذا المنتج؟",
-      "WHAT_WOULD_YOU_LIKE_TO_HIGHLIGHT": "ما الذي تودّ أن تبرزه؟"
+      "WHAT_WOULD_YOU_LIKE_TO_HIGHLIGHT": "ما الذي تودّ أن تبرزه؟",
+      "SHARE_YOUR_FEEDBACK":"اكتب تعليقك"
     }
 
   }

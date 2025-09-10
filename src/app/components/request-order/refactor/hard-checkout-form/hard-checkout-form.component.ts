@@ -32,7 +32,6 @@ export class HardCheckoutFormComponent implements OnInit {
   public modalRef?: BsModalRef;
   addresses:any=[]
   @Output()hard = new EventEmitter<any>();
- 
   user:any;
   CountryISO = CountryISO;
   constructor(private profile_service:ProfileService,private refactor_service:RefactorCheckoutService , private auth:AuthService ,private toastr:ToastrService ,private formBuilder:FormBuilder ,public modalService: BsModalService ) {
@@ -67,16 +66,17 @@ export class HardCheckoutFormComponent implements OnInit {
     })
  
     const home_adresses =JSON.parse(localStorage.getItem('selected_countries')|| '{}')
-    if(Object.keys(home_adresses).length!=0) {
+    const hard=JSON.parse(localStorage.getItem('checkout_hard_form')||'{}')
+
+    if(Object.keys(home_adresses).length!=0 ) {
       //console.log("selected_countries",home_adresses)
       this.form.patchValue({
-        receiver_address:home_adresses?.name || null  ,
+        // receiver_address:home_adresses?.name || null  
         lat_lng:home_adresses?.lat +','+home_adresses?.lng || null  ,
         city_id:home_adresses?.city_id
       })
-    }
+    } 
 
-    const hard=JSON.parse(localStorage.getItem('checkout_hard_form')||'{}')
     if(Object.keys(hard).length!=0) {
       this.form.patchValue({
         order_type:hard?.order_type || null  ,
@@ -105,12 +105,30 @@ export class HardCheckoutFormComponent implements OnInit {
     this.form.valueChanges.subscribe((value) => {
       this.hard.emit({form:this.form.value,status:this.form.valid})
      // console.log('hard Form value changed:',{form:this.form.value,status:this.form.valid});
+     if(this.form.value.order_type == 'receiver_order' && this.form.value.receiver_address==null && this.form.value.lat_lng==null && this.showMap == false ) {
+      this.refactor_service.changeStopOrderCase(false) 
+     }
+     else if ((this.form.value.order_type == 'receiver_order' && this.form.value.receiver_address!=null && this.form.value.lat_lng!=null && this.showMap == false) || (this.form.value.order_type == 'self_order')){
+      this.refactor_service.changeStopOrderCase(true) 
+     } 
+     if(this.form.value.order_type == 'receiver_order' && this.showMap == true ) {
+      this.refactor_service.changeStopOrderCase(true) 
+     }
+      // console.log("check form values",this.form.value.order_type , this.form.value.receiver_address , this.form.value.lat_lng)
+     // this.refactor_service.changeStopOrderCase(false) 
+     // changeStopOrderCase stop_someone_case_order
     });
   }
  
   openMapModel() {
+    let form_address:any;
+    const home_adresses =JSON.parse(localStorage.getItem('selected_countries')|| '{}')
+    if(Object.keys(home_adresses).length!=0){
+      form_address=home_adresses?.name
+    }
+   
     const initialState :any= {
-      data:{location:this.form.value.receiver_address, latlong:this.form.value.lat_lng}
+      data:{location:(this.form.value.receiver_address || form_address), latlong:this.form.value.lat_lng}
     };
     this.modalRef = this.modalService.show(MapComponent, {initialState,class:'modal-lg modal-dialog-centered'}); //,backdrop:'static' ,keyboard:false
     this.modalRef.content.event.subscribe((address:any) => {
@@ -137,6 +155,13 @@ export class HardCheckoutFormComponent implements OnInit {
 
       this.f['receiver_name'].setValidators([]);
       this.f['receiver_name'].updateValueAndValidity();
+
+      if((this.form.value?.order_type == 'self_order')){
+        this.form.patchValue({
+          receiver_name:this.user?.client?.name,
+          receiver_phone:'+'+this.user.client?.country_code+this.user?.client?.phone  
+        })
+      }
      
     }
     else {
@@ -146,15 +171,20 @@ export class HardCheckoutFormComponent implements OnInit {
       // this.f['receiver_name'].setValidators([Validators.required]);
       // this.f['receiver_name'].updateValueAndValidity();
 
-      // this.form.patchValue({ 
-      //   receiver_name:null,
-      //   receiver_phone:null 
-      // })
+      this.form.patchValue({ 
+        receiver_name:null,
+        receiver_phone:null  ,
+        intl_phone:null,
+        lat_lng:null,
+        receiver_address:null  ,
+        receiver_address_details :null ,
+      })
     }
     
   }
 
   changeRecipientStatus(event:any) {
+    console.log("changeRecipientStatus",this.form.value?.order_type , this.showMap , this.user)
     this.showMap=!this.showMap ;
     if(((this.form.value?.order_type == 'receiver_order') && (this.showMap == false))) {  
       this.f['receiver_address'].setValidators([Validators.required]);
@@ -162,15 +192,30 @@ export class HardCheckoutFormComponent implements OnInit {
 
       this.f['lat_lng'].setValidators([Validators.required]);
       this.f['lat_lng'].updateValueAndValidity();
- 
-    
-    } else {
+    } 
+    else {
       this.f['receiver_address'].clearValidators();
       this.f['receiver_address'].updateValueAndValidity();
 
       this.f['lat_lng'].clearValidators(); 
       this.f['lat_lng'].updateValueAndValidity();
+
+      if(((this.form.value?.order_type == 'receiver_order') && (this.showMap == true))) { 
+
+        this.addess_id =0
+         
+         this.form.patchValue({
+           receiver_name:null,
+           receiver_phone:null  ,
+           intl_phone:null,
+           lat_lng:null,
+           receiver_address:null  ,
+           receiver_address_details :null ,
+         })
+        
+      } 
     }
+ 
   }
  
   identityChange(event:any){
@@ -190,7 +235,7 @@ export class HardCheckoutFormComponent implements OnInit {
    
   }
 
-  selected_date_time:any =''
+  selected_date_time:any ='';
   openCalenderModel(){
  
     this.modalRef = this.modalService.show(TimeDateCalenderComponent,
@@ -227,7 +272,7 @@ export class HardCheckoutFormComponent implements OnInit {
   addess_id:any=0
   selectAddress(address:any) {
     this.addess_id =address?.id
-    console.log("add",address)
+   // console.log("address",address)
     this.form.patchValue({
       receiver_name:address?.recipient_name   ,
       receiver_phone:address?.recipient_phone  ,

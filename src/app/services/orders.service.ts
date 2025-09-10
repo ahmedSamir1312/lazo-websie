@@ -34,7 +34,7 @@ export class OrdersService {
     for (const [key, rawValue] of Object.entries(form)) {
       const value: any = rawValue;
   
-      if (value != null && key !== 'delivery_date') {
+      if (value != null && value !='' && key !== 'delivery_date') {
         formData.append(key, `${value}`);
       }
   

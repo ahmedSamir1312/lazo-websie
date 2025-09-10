@@ -16,15 +16,15 @@ export class CancelOrderComponent implements OnInit {
   public event: EventEmitter<any> = new EventEmitter();
   constructor(private order:OrdersService ,public modalService: BsModalService , private toastr:ToastrService) {}
   ngOnInit(): void {
-   // console.log(this.data)
+    console.log(this.data)
   }
-   
-
+ 
   manageOrder() {
      let form = {
       order_id: this.data?.order_id,
       status_id:this.data?.status_id
     }
+
     this.order.manageOrder(form).subscribe((res:any)=>{
    // console.log("manageOrder",res?.data)
     if(res?.status){

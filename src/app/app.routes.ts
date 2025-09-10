@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { AppLayoutComponent } from './layout/app-layout/app-layout.component';
 import { AuthLayoutComponent } from './layout/auth-layout/auth-layout.component';
+import { TreeComponent } from './tree/tree.component';
 
 export const routes: Routes = [
   // {
@@ -17,6 +18,7 @@ export const routes: Routes = [
     path:'',
     component:AppLayoutComponent,
     children:[
+      {path:'tree', component:TreeComponent},
       {
         path:'',
         loadChildren: () => import('./components/home/home-routing-module').then(m => m.HomeRoutingModule)

@@ -77,7 +77,7 @@ export class VerticalGalleryComponent  implements OnInit{
   this.cart.getRefreshSelectedList().subscribe((res:any)=>{
     if(Object.keys(res?.list).length!=0) {
       this.list_form=res?.list;
-      console.log("list_form",this.list_form)
+      //console.log("list_form",this.list_form)
     }
     else {
       this.list_form={};
@@ -126,7 +126,7 @@ export class VerticalGalleryComponent  implements OnInit{
     this.service_type=this.data?.service_type ;
     this.product_amout =this.data?.amount ; 
     this.collection_id=this.data?.collection_id ;
-    console.log("data",this.data  )
+    //console.log("data",this.data  )
     if(this.data.service_type&&this.data.service_type=='both') {
       this.service_type='soft_card'
     }
@@ -191,9 +191,9 @@ export class VerticalGalleryComponent  implements OnInit{
     else {
     let city_id;
     const selected_countries= JSON.parse(localStorage.getItem('selected_countries')||'{}')
-    if(Object.keys(selected_countries).length!=0) { 
-     city_id =selected_countries?.city_id;
-    }
+      if(Object.keys(selected_countries).length!=0) { 
+      city_id =selected_countries?.city_id;
+      }
       switch(this.type) {
         case 'product': {
           form = {
@@ -321,20 +321,20 @@ export class VerticalGalleryComponent  implements OnInit{
             case 'product' : {
               this.service.productDetails(this.id).subscribe((res:any)=>{
                  this.addedWishlist=res?.data?.in_wishlist;
-                 //  console.log("rrrrrrrr",res)
+                 //  console.log("res",res)
                  if(res?.data?.in_wishlist) {
-                  this.snackBar.open('Added to Default!', 'Edit', {
-                    duration: 3000,
-                    horizontalPosition:'start',
-                    verticalPosition: 'bottom',
-                  }).onAction().subscribe(() => {
+                  // this.snackBar.open('Added to Default!', 'Edit', {
+                  //   duration: 3000,
+                  //   horizontalPosition:'start', 
+                  //   verticalPosition: 'bottom',
+                  // }).onAction().subscribe(() => {
                     // this.modalRef = this.modalService.show(NewWishlistFolderComponent, {class:'modal-md modal-dialog-centered'});
                     this.modalRef = this.modalService.show(NewWishlistFolderComponent, {class:'modal-md modal-dialog-centered',
                       initialState: {
                         data:{type:'product' ,item_id:this.id  , collection_id:this.collection_id }    
                       } 
                     });
-                  });
+                  // });
                 }
               }) 
               break; 
@@ -343,17 +343,17 @@ export class VerticalGalleryComponent  implements OnInit{
                this.service.serviceDetails(this.id).subscribe((res:any)=>{
                 this.addedWishlist=res?.data?.in_wishlist;
                 if(res?.data?.in_wishlist) {
-                  this.snackBar.open('Added to Default!', 'Edit', {
-                    duration: 3000,
-                    horizontalPosition:'start',
-                    verticalPosition: 'bottom',
-                  }).onAction().subscribe(() => {
+                  // this.snackBar.open('Added to Default!', 'Edit', {
+                  //   duration: 3000,
+                  //   horizontalPosition:'start',
+                  //   verticalPosition: 'bottom',
+                  // }).onAction().subscribe(() => {
                     this.modalRef = this.modalService.show(NewWishlistFolderComponent, {class:'modal-md modal-dialog-centered',
-                    initialState: {
-                      data:{type:'service'  ,item_id:this.id  , collection_id:this.collection_id}
-                    } 
-                  });
-                  });
+                      initialState: {
+                        data:{type:'service'  ,item_id:this.id  , collection_id:this.collection_id}
+                      } 
+                    });
+                  // });
                 }
               }) 
               break; 

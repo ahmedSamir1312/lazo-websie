@@ -85,7 +85,7 @@
                     </a>
                 </li>   
             }
-
+            @if(is_home_page){ 
             <li class="row justify-content-between  p-0" (click)="changeLanguage(lang)"> 
                 <a class="col-6 align-self-center" href="javascript:void(0);" role="button"> 
                     <img class="me-2 me-1" src="assets/menu/lang.svg" alt="lang" loading="lazy">   
@@ -96,7 +96,8 @@
                 </a>
                 
             </li>   
-
+            }
+            
             <li> 
                 <a href="javascript:void(0);" role="button"> 
                     <img class="ms-2 me-1" src="assets/menu/contact.svg" alt="contact" loading="lazy"> {{'APP.CONTACT_US'|translate}}
@@ -117,7 +118,7 @@
 
             <li>  
                 <a href="javascript:void(0);" role="button"> 
-                    <img class="ms-2 me-1" src="assets/menu/privacy.svg" alt="privacy" loading="lazy" >  {{'APP.PRIVACY_POLICY'|translate}} 
+                    <img class="ms-2 me-1" src="assets/menu/privacy.svg" alt="privacy" loading="lazy"> {{'APP.PRIVACY_POLICY'|translate}} 
                 </a>
             </li>     
             

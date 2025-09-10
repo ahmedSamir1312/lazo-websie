@@ -1,0 +1,71 @@
+table {
+	width: 100%;
+	border-collapse: collapse;
+	border: 1px solid #ddd;
+  }
+
+  thead {
+	background: #f7f7f7;
+  }
+
+  th, td {
+	border: 1px solid #eee;
+	text-align: left;
+	vertical-align: top;
+	padding: 8px;
+	min-height: 100px;
+  }
+
+  th {
+	text-align: end;
+	font-weight: bold;
+	padding: 10px 5px;
+  }
+
+  .date {
+	font-weight: bold;
+	color: #333;
+  }
+
+  .task {
+	color: #007bff;
+	font-size: 13px;
+	cursor: pointer;
+  }
+
+ 
+  @media (max-width: 500px) {
+	thead {
+	  display: none; 
+	}
+
+	table, tbody, tr, td {
+	  display: block;
+	  width: 100%;
+	}
+
+	tr {
+	  margin-bottom: 10px;
+	  border: 1px solid #ddd;
+	  border-radius: 6px;
+	  padding: 8px;
+	}
+
+	td {
+	 
+	  padding: 10px 10px 10px 40px;
+	  position: relative;
+	  border: 1px solid #eee !important;
+	  min-height: 60px;
+	}
+
+	td::before {
+	  content: attr(data-day); 
+	  position: absolute;
+	  left: 10px;
+	  top: 10px;
+	  font-weight: bold;
+	  font-size: 13px;
+	  color: #666;
+	}
+  }

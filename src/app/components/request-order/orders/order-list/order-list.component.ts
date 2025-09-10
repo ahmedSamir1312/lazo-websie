@@ -117,7 +117,7 @@ export class OrderListComponent implements OnInit{
   onPaginateChange(event:any){
     this.pageIndex=event.pageIndex+1;
 
-    console.log(" this.pageIndex",event.pageIndex+1)
+    //console.log("pageIndex",event.pageIndex+1)
     this.getOrders(this.tab_name,this.pageIndex)
     // this.scroll_form.page=this.pageIndex ;
   } 

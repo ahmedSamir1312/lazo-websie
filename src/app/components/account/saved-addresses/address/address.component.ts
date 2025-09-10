@@ -87,7 +87,7 @@ export class AddressComponent implements OnInit {
     this.form.patchValue({
       recipient_phone:this.form.value.intl_phone?.internationalNumber
     }) 
-    console.log("DDD",this.form.value.intl_phone)
+   // console.log("intl_phone",this.form.value.intl_phone)
   }
    
   resultData:any

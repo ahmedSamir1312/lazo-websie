@@ -1,14 +1,14 @@
  
 import { CommonModule } from "@angular/common";
 import { HttpClientModule } from "@angular/common/http";
-import { Component, OnInit  , EventEmitter, Output } from "@angular/core";
+import { Component, OnInit  , EventEmitter, Output, ChangeDetectorRef } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatMenuModule } from "@angular/material/menu";
-import { Router, RouterModule } from "@angular/router";
+import { NavigationEnd, Router, RouterModule } from "@angular/router";
 import { TranslateModule } from "@ngx-translate/core";
 import { BsModalRef, BsModalService } from "ngx-bootstrap/modal";
-import { timer } from "rxjs";
+import { filter, timer } from "rxjs";
 import { TopbarFilterComponent } from "../../components/filter/topbar-filter/topbar-filter.component";
 import { AuthService } from "../../services/auth.service";
 import { CartService } from "../../services/cart.service";
@@ -38,12 +38,12 @@ export class MobileNavbarComponent implements OnInit {
   lang:any='en';
   modalRef!: BsModalRef;
   public selected_city:any;
-  constructor(private auth:AuthService ,private cart:CartService , public service:PublicService,private router:Router ,public modalService: BsModalService) { 
+  is_home_page:boolean=false;
+  constructor(private auth:AuthService ,private cdr: ChangeDetectorRef ,private cart:CartService , public service:PublicService,private router:Router ,public modalService: BsModalService) { 
     this.auth.currentUser.subscribe((currentUserSubject:any) => {
       this.user = currentUserSubject ; 
     })
-
-
+ 
     this.service.getCartNotificationRefresh().subscribe((res:any)=>{
       if(res) {
         this.count=res
@@ -52,6 +52,23 @@ export class MobileNavbarComponent implements OnInit {
         this.count=0
       }
     })
+
+    if(this.router.url =='/') {
+      this.is_home_page=true;
+    }
+    else {
+      this.is_home_page=false;
+    }
+
+    this.router.events.pipe(filter(event => event instanceof NavigationEnd)).subscribe((event: any) => {
+      if(event.url == '/') {
+        this.is_home_page=true;
+      }
+      else{
+        this.is_home_page=false;
+      }
+      this.cdr.detectChanges(); 
+    });
   }
  
   ngOnInit() {

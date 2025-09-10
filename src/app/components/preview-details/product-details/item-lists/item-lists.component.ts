@@ -55,10 +55,11 @@ export class ItemListsComponent implements OnInit {
   ngOnInit(): void {
     setTimeout(() => {
       this.form.patchValue({
-        service_card_type: 'soft_card',
-        is_outside_delivery:0
+        service_card_type: (this.is_edit && this.data?.item?.card_type && this.type=='service' ) ? ((this.data?.item?.card_type == 'both' ? 'hard_card':this.data?.item?.card_type)) : 'soft_card',
+        is_outside_delivery: ((this.is_edit && this.data?.item?.is_service_deliverable_outside_store && this.type=='service' ) ? Number(this.data?.item?.is_service_deliverable_outside_store) : 0)
       });
-    });
+    },100);
+    //console.log("is_service_deliverable_outside_store", (this.data ))
      this.detail_lists=this.data?.data ;
    // console.log("item",this.data ,this.data.cart_item_id ,this.detail_lists)
     this.service.setServiceLocation({type:0 ,price:Number(this.data.item?.delivery_price ? this.data.item?.delivery_price: 0)})
@@ -114,10 +115,10 @@ export class ItemListsComponent implements OnInit {
         break;
       }
     }
-  }  
-  else {
+   }  
+   else {
     this.public_service.setCount(this.product_price)
-  }
+   }
  
     this.cart.getRefreshSelectedList().subscribe((res:any)=>{  //here last
       this.item_in_cart=res?.in_cart;
@@ -127,43 +128,52 @@ export class ItemListsComponent implements OnInit {
       //   if(this.data.item?.id==res.id){
       //     this.form.reset()
       //   }
-        
       // }
     })
-  
-    timer(500).subscribe((res:any)=>{
-      if(this.item_in_cart==true){
-        if( this.detail_lists && this.detail_lists.length != 0 ) {    
-          for(let i=0 ; i<this.detail_lists.length ; i++) {
-            if(this.detail_lists[i]?.is_multi_selectable=='1') { 
-              if(this.observable_lists[i]?.client_selected_items_in_cart?.length!=0 && this.detail_lists[i]?.items?.length!=0) {
-              for (let t = 0; t < this.detail_lists[i]?.items?.length; t++) {
-                for (let j = 0; j < this.observable_lists[i]?.client_selected_items_in_cart?.length; j++) {
-                  if ( this.detail_lists[i]?.items[t]?.id == this.observable_lists[i]?.client_selected_items_in_cart[j]?.id) {
-                    this.f['lists']['controls'][i]['controls']['items']['controls'][t].value=true 
-                    this.form.value.lists[i].items[t]=true;
-                    } 
-                  }
+   
+    timer(500).subscribe(() => {
+      if (this.item_in_cart == true) {
+        if (this.detail_lists && this.detail_lists.length != 0) {
+          for (let i = 0; i < this.detail_lists.length; i++) {
+            const detailList = this.detail_lists[i];
+            const selectedItems = this.observable_lists[i]?.client_selected_items_in_cart || [];
+    
+            if (detailList?.is_multi_selectable == '1') {
+              
+              for (let t = 0; t < detailList.items.length; t++) {
+                const item = detailList.items[t];
+                const isChecked = selectedItems.some((s: any) => s.id === item.id);
+                const checkboxControl = this.f['lists']['controls'][i]['controls']['items']['controls'][t];
+                if (checkboxControl) {
+                  checkboxControl.setValue(isChecked, { emitEvent: false });
                 }
               }
-            }
-            else { 
-              if(this.observable_lists[i]?.client_selected_items_in_cart?.length!=0 && this.detail_lists[i]?.items?.length!=0) {
-                for (let t = 0; t < this.detail_lists[i]?.items?.length; t++) {
-                  for (let j = 0; j < this.observable_lists[i]?.client_selected_items_in_cart?.length; j++) {
-                    if ( this.detail_lists[i]?.items[t]?.id == this.observable_lists[i]?.client_selected_items_in_cart[j]?.id) {
-                      this.f['lists']['controls'][i]['controls']['radios']['controls'][t].value=true;
-                      this.form.value.lists[i].radios[t]=true;
-                    }
-                  }
+            } else {
+              
+              for (let t = 0; t < detailList.items.length; t++) {
+                const item = detailList.items[t];
+                const isChecked = selectedItems.some((s: any) => s.id === item.id);
+                const radioControl = this.f['lists']['controls'][i]['controls']['radios']['controls'][t];
+                if (radioControl) {
+                  radioControl.setValue(isChecked, { emitEvent: false });
                 }
               }
             }
           }
+     
+          this.checkValue();
         }
-        this.checkValue()  
+
+        // if (this.detail_lists.is_service_deliverable_outside_store == '1') {
+        //   // setTimeout(() => {
+        //   this.form.patchValue({
+        //     is_outside_delivery:1
+        //   })
+        // // },100)
+        // }
       }
-    })
+    });
+    
   }
  
   lists():any {

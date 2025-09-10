@@ -168,7 +168,7 @@
             </div>
 
             <!--Cancelled Reasons-->
-            @if(order?.status_id=='10' || order?.status_id=='11' || order?.status_id=='12' || order?.status_id=='13' || order?.status_id=='14') {
+            @if(order?.status_id=='10' || order?.status_id=='11' || order?.status_id=='12' || order?.status_id=='14') { <!--|| order?.status_id=='13'-->
                 <div class="mt-4" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out">
                     <div class="col-12 order_info bg-white align-self-center"> 
                         <h2 class="fw-bold px-2">{{'ORDERS.CANCELLED_ON'|translate}}</h2>
@@ -228,7 +228,7 @@
                             @if(item?.product!=null) { <!--product--> 
                                 <div class="row py-3 order">
                                     
-                                    <div class="col-xl-2 col-md-3 col-12  text-center align-self-center"> 
+                                    <div class="col-xl-2 col-md-3 col-12  text-center align-self-center" [routerLink]="['/product',item?.product?.id]"> 
                                         <div class="order_items position-relative" [style.background-image]="'url('+item?.product?.imagePath+')'"> 
                                         @if(item?.product?.type == 'ready_made_gifts') { 
                                             <div class="overlay"> <img src="assets/shared/gift.svg" alt="gift" loading="lazy"> {{'BUTTONS.READY_MADE'|translate}} </div>
@@ -237,7 +237,7 @@
                                     </div>
                         
                                     <div class="col-xl-10 col-md-9 col-12 align-self-center"> 
-                                        <div class="row">
+                                        <div class="row"> 
                                             <!-- <div class="col-md-8 col-12 align-self-center"> 
                                                 <div class="store_name">
                                                     <h2 class="fw-bold mb-2"> {{item?.product?.name|titlecase}}  <small class="text-secondary"> ({{ (item?.product?.type == 'ready_made_gifts') ? 'Ready made' : 'Unready made' }}) </small> </h2>
@@ -251,7 +251,7 @@
                                             </div> -->
         
                                             <div class="col-md-12 align-self-center selected_items"> 
-                                                <div class="store_name">
+                                                <div class="store_name"  [routerLink]="['/product',item?.product?.id]">
                                                     <h2 class="fw-bold mb-0"> {{item?.product?.name|titlecase}} </h2>
                                                 </div>
                                                 @if(item?.selected_products_list_items_names.length) {
@@ -264,20 +264,24 @@
                                             </div>
                                             <div class="col-12 align-self-center price my-1"> 
                                                 @if(item?.total_price_before_discount == item?.total_price_after_discount){
-                                                    <h4 class="text-danger mb-0 fw-bold"> {{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} 
-                                                        <!-- {{'APP.SHORT_SAR'|translate}} -->
-                                                         <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                    <h4 class="text-danger mb-0 fw-bold">
+                                                        <!-- {{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}}  -->
+                                                        {{ item?.total_price_before_discount }} 
+                                                        <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                                     </h4>
                                                 } 
                                                 @else {  
                                                     <h4 class="text-danger mb-0 fw-bold">
-                                                        {{((item?.total_price_after_discount)*(item.quantity)).toFixed(2)}} 
-                                                        <!-- {{'APP.SHORT_SAR'|translate}} -->
+                                                        <!-- {{((item?.total_price_after_discount)*(item.quantity)).toFixed(2)}}  -->
+                                                        {{ item?.total_price_after_discount }} 
                                                         <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
-                                                        <del class="text-secondary">{{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} 
-                                                            <!-- {{'APP.SHORT_SAR'|translate}}  -->
+                                                        <!-- <del class="text-secondary">{{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} 
+                                                           <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                                        </del> -->
+                                                        <del class="text-secondary">
+                                                            {{ item?.total_price_before_discount }} 
                                                             <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
-                                                        </del>
+                                                         </del>
                                                     </h4>   
                                                 }
                                             </div>
@@ -297,12 +301,12 @@
                                 <div class="row py-3 order">
                                     
                                     <div class="col-xl-2 col-md-3 col-12  text-center align-self-center"> 
-                                        <div class="order_items" [style.background-image]="'url('+item?.service.imagePath+')'"></div>
+                                        <div class="order_items" [style.background-image]="'url('+item?.service.imagePath+')'" [routerLink]="['/service',item?.service?.id]"></div>
                                     </div>
                         
                                     <div class="col-xl-10 col-md-9 col-12 align-self-center"> 
                                         <div class="row">
-                                            <div class="col-md-12 col-12 align-self-center"> 
+                                            <div class="col-md-12 col-12 align-self-center" [routerLink]="['/service',item?.service?.id]"> 
                                                 <div class="store_name">
                                                     <h2 class="fw-bold mb-0"> {{item?.service?.name|titlecase}}  </h2>
                                                 </div>
@@ -330,7 +334,8 @@
        
                                             <div class="col-md-12 col-12 align-self-center price"> 
                                                 @if(item?.total_price_before_discount == item?.total_price_after_discount){ 
-                                                    @if(item?.card_type == 'hard_card' && item?.is_outside_delivery == 1) {
+                                                    {{item?.total_price_before_discount}}
+                                                    <!-- @if(item?.card_type == 'hard_card' && item?.is_outside_delivery == 1) {
                                                          <h4 class="text-danger mb-0 fw-bold"> 
                                                             {{(((item?.total_price_before_discount)*(item.quantity)) + (+(item.service.card_price ||0)) + (+(item?.delivery_price || 0)) ).toFixed(2)}} 
                                                             <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
@@ -353,10 +358,10 @@
                                                             {{(((item?.total_price_before_discount)*(item.quantity))).toFixed(2)}} 
                                                             <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                                         </h4>
-                                                    }
+                                                    } -->
                                                 }
                                                 @else { 
-                                                  
+<!--                                                   
                                                     @if(item?.card_type == 'hard_card' && item?.is_outside_delivery == 1) {
                                                         <h4 class="text-danger mb-0 fw-bold"> 
                                                            {{( ((item?.total_price_after_discount)*(item.quantity)) + (+(item.service.card_price ||0))+ (+(item?.delivery_price || 0)) ).toFixed(2)}} 
@@ -392,15 +397,15 @@
                                                               <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                                            </del>
                                                        </h4>
-                                                   }
-                                                    <!-- <h4 class="text-danger mb-0 fw-bold">
-                                                        {{((item?.total_price_after_discount)*(item.quantity)).toFixed(2)}} 
+                                                   } -->
+                                                    <h4 class="text-danger mb-0 fw-bold">
+                                                        {{ item?.total_price_after_discount }} 
                                                     
                                                         <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
-                                                        <del class="text-secondary ">{{((item?.total_price_before_discount)*(item.quantity)).toFixed(2)}} 
+                                                        <del class="text-secondary ">{{ item?.total_price_before_discount }} 
                                                             <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                                         </del>
-                                                    </h4>    -->
+                                                    </h4>   
                                                 }
                                             </div>
         
@@ -425,7 +430,6 @@
         </div>
 
         <div class="col-xl-3 col-lg-5 col-12">
-            
             <div class="col-12 order_info align-self-center"> 
                 <div class="card">
                     <h2 class="fw-bold mb-0 p-2">{{'ORDERS.RECIPIENT_INFO'|translate}} </h2>
@@ -458,12 +462,13 @@
                         <!-- @if(order_type!='instant' && (order?.total != order?.total_before_discount) ) {  -->
                         <li class="col-12"> 
                             <h4 class="d-inline"> {{'CART.ORDER_PRICE'|translate}} </h4> 
-                            <span class="text-secondary float-end">{{order?.total}} 
+                            <span class="text-secondary float-end">{{order?.total_before_discount}} 
                                 <!-- {{'APP.SHORT_SAR'|translate}}  -->
                                 <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                             </span> 
                         </li>
                         <!-- } -->
+                        @if(order?.shipping_fee !=0){ 
                         <li class="col-12"> 
                             <h4 class="d-inline">{{'CART.SHIPPING_FEE'|translate}} </h4> 
                             <span class="text-secondary float-end">{{order?.shipping_fee}} 
@@ -471,6 +476,7 @@
                                 <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                              </span> 
                         </li>
+                       }
                         @if(order_type!='instant'){  
                       
                             @if(order?.packaging_fee !=0){ 

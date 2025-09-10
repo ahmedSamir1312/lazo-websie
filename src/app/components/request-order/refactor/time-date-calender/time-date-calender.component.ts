@@ -62,7 +62,7 @@ export class TimeDateCalenderComponent implements OnInit {
   ngOnInit(): void {}
 
   ngAfterViewInit() {
-    console.log("TimeDateCalenderComponent",this.data)
+   // console.log("TimeDateCalenderComponent",this.data)
     if(this.data=='hard') { 
    
     const hard=JSON.parse(localStorage.getItem('checkout_hard_form')||'{}')

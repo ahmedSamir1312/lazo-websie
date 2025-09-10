@@ -58,6 +58,8 @@
 
     .mat-mdc-tab-labels {
     border-bottom:2px solid $light;
+    justify-content: start !important;
+    @media (max-width: 500px) {justify-content: center !important; } 
     }
 
     .mat-mdc-tab-ripple {

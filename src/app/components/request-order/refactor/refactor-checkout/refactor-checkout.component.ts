@@ -242,7 +242,7 @@ export class RefactorCheckoutComponent implements OnInit {
     getSoftForm(event:any){
       this.soft_cart_output_form=event.form
       this.form_status=event.status
-      console.log("getSoftForm",event.form)
+     // console.log("getSoftForm",event.form)
     }
  
     gethardForm(event:any){
@@ -444,20 +444,24 @@ export class RefactorCheckoutComponent implements OnInit {
               this.refactor_service.setFormValidation(this.form_status)
             }
             else {
-              this.order_service.makeOrder(send_form).subscribe((res:any)=>{
-                //console.log("type====>ready-made" , send_form, res) 
-                localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
-                window.location.href = res?.data?.payment_link;
-              },(err:any)=>{
-                this.toastr.error(err?.error?.errors[0],'Error')
-              })
+              if(this.refactor_service.stop_someone_case_order()==true){ 
+                this.order_service.makeOrder(send_form).subscribe((res:any)=>{
+                  console.log("type====>ready-made" ,  res.data.checkout_id , res ) 
+                  localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
+                  // window.location.href = res?.data?.payment_link;
+                },(err:any)=>{
+                  this.toastr.error(err?.error?.errors[0],'Error')
+                })
+              }else{
+                this.toastr.error('You have to choose address from map','error')
+              }
             }
             break;
           }
           
           case 'unready_made': {
         
-            if(this.counter==1&& stepper.selectedIndex==0){ //this.counter==1&& 
+            if(this.counter==1&& stepper.selectedIndex==0){  
               stepper.next();
             }
             else if(this.counter>1&& stepper.selectedIndex==1){
@@ -473,13 +477,18 @@ export class RefactorCheckoutComponent implements OnInit {
                 this.refactor_service.setFormValidation(this.form_status)
               }
               else {
-                this.order_service.makeOrder(send_form).subscribe((res:any)=>{
-                  //console.log("type====>unready-made",send_form,res)
-                  localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
-                  window.location.href = res?.data?.payment_link;
-                },(err:any)=>{
-                  this.toastr.error(err?.error?.errors[0],'Error')
-                })
+                if(this.refactor_service.stop_someone_case_order()==true){ 
+                  this.order_service.makeOrder(send_form).subscribe((res:any)=>{
+                    console.log("type====>unready-made",  res.data.checkout_id,res)
+                    localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
+                    // window.location.href = res?.data?.payment_link;
+                  },(err:any)=>{
+                    this.toastr.error(err?.error?.errors[0],'Error')
+                  })
+                }
+                else {
+                 this.toastr.error('You have to choose address from map','error')
+                }
               }
             } 
             break;
@@ -496,7 +505,7 @@ export class RefactorCheckoutComponent implements OnInit {
              is_outside_delivery: this.service_details.service_in_out().type
             }
 
-            console.log("SSDASDASdsdasdsadasd",this.service_details.service_in_out() )
+            // console.log("service_details",this.service_details.service_in_out() )
             this.refactor_service.setFormValidation(this.form_status)
             //console.log("type====>instant",form)
             this.order_service.instantOrder(send_form).subscribe((res:any)=>{
@@ -505,7 +514,8 @@ export class RefactorCheckoutComponent implements OnInit {
                 // sessionStorage.removeItem("soft_list_ids")
                 // sessionStorage.removeItem("soft_list_prices")
                 // sessionStorage.setItem('status','0')
-              window.location.href = res?.data?.payment_link;
+                console.log("instantOrder",res)
+              // window.location.href = res?.data?.payment_link;
               },(err:any)=>{
               this.toastr.error(err.error.errors[0],'Error')
             })

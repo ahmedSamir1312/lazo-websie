@@ -1,0 +1,74 @@
+<form [formGroup]="form">
+    <div class="board">
+      @for(column of columns.controls; let ci = $index; track ci) {
+        <div class="column" [formGroup]="column">
+          <div class="column-header">
+            <h3>{{ column.value.title }}</h3>
+            <button type="button" (click)="addCard(ci)">+ Add</button>
+          </div>
+  
+          <div class="cards" formArrayName="cards">
+            <div class="card" *ngFor="let card of getCards(ci).controls" [formGroup]="card">
+              <p class="order-id">{{ card.value.id }}</p>
+              <p><strong>{{ card.value.orderName }}</strong></p>
+              <p>Operation Time: {{ card.value.operationTime }}</p>
+              <p>Date: {{ card.value.date }}</p>
+              <p class="priority">{{ card.value.priority }}</p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </form>
+  
+  <!-- 
+{
+  "calendar": "Calendar",
+  "next": "Next",
+  "previous": "Previous",
+  "tabs": {
+    "monthly": "Monthly",
+    "weekly": "Weekly",
+    "board": "Board"
+  },
+  "week": {
+    "sat": "Saturday",
+    "sun": "Sunday",
+    "mon": "Monday",
+    "tue": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday"
+  },
+  "mothes": {
+    "jan": "January",
+    "feb": "February",
+    "march": "March",
+    "april": "April",
+    "may": "May",
+    "june": "June",
+    "july": "July",
+    "august": "August",
+    "september": "September",
+    "october": "October",
+    "november": "November",
+    "december": "December"
+  },
+  "board": {
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "done": "Done",
+      "skipped": "Skipped"
+    },
+    "add": "Add",
+    "order_name": "Order Name",
+    "operation_time": "Operation Time",
+    "sizes": {
+      "medium": "Medium"
+    }
+  }
+}
+
+-->
