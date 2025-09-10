@@ -1,8 +1,8 @@
 export const environment = {
     production: false,
-    endpoint:'https://lazo.sa/backend/public/api' ,
-    url:'https://lazo.sa/backend/public/api' ,
-    files:'https://lazo.sa/backend/public/',
+    endpoint:'https://backend-dev.lazo.sa/public/api' ,  
+    url:'https://backend-dev.lazo.sa/public/api' ,
+    files:'https://backend-dev.lazo.sa/public/api',
     currentUserKey:'current_admin'
   };
 

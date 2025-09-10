@@ -1250,3 +1250,7 @@ owl-carousel-o {
     filter: brightness(0) saturate(100%) invert(100%) sepia(100%) saturate(1%) hue-rotate(111deg) brightness(108%) contrast(101%);
   }
 }
+
+.btn-check:checked + .btn, :not(.btn-check) + .btn:active, .btn:first-child:active, .btn.active, .btn.show {
+  border-color:transparent !important;
+}

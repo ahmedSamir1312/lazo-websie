@@ -1,8 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { PublicService } from './services/public.service';
-import {  LocationStrategy } from '@angular/common';
+import {  DOCUMENT, LocationStrategy } from '@angular/common';
  
 import { NgxSpinnerModule, NgxSpinnerService } from 'ngx-spinner';
 
@@ -24,12 +24,10 @@ export class AppComponent implements OnInit {
   title = 'lazo-website';
   lang='';
  
-  constructor(private service:PublicService ,private translate: TranslateService ,  private spinner: NgxSpinnerService,  private locationStrategy: LocationStrategy,  private router: Router ) { 
-    //  this.HomeData();
-    
-  //  this.backToHome();
-    
-     this.service.getLanguage().subscribe((lang:any)=>{
+  constructor(@Inject(DOCUMENT) private document: Document ,private service:PublicService ,private translate: TranslateService ,  private spinner: NgxSpinnerService,  private locationStrategy: LocationStrategy,  private router: Router ) { 
+   //  this.HomeData();
+   //  this.backToHome();
+    this.service.getLanguage().subscribe((lang:any)=>{
     
       if(lang) {
         this.lang=lang;
@@ -60,8 +58,38 @@ export class AppComponent implements OnInit {
 
   ngOnInit(): void { 
   // this.HomeData();
+    const nonce = this.generateNonce();
+
+    // امسك الميتا tag بتاعة الـ CSP
+    const meta = this.document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+    if (meta) {
+      meta.setAttribute('content', `
+        style-src 'self' https://eu-prod.oppwa.com 'unsafe-inline';
+        frame-src 'self' https://eu-prod.oppwa.com;
+        script-src 'self' https://eu-prod.oppwa.com 'nonce-${nonce}';
+        connect-src 'self' https://eu-prod.oppwa.com;
+        img-src 'self' https://eu-prod.oppwa.com;
+      `);
+    }
+
+    // مثال لإضافة nonce لسكربت داخلي
+    const script = this.document.createElement('script');
+    script.setAttribute('nonce', nonce);
+    script.text = `
+      var wpwlOptions = { style: "plain" };
+    `;
+    this.document.head.appendChild(script);
   }
   
+  generateNonce(length = 16): string {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    let result = '';
+    for (let i = 0; i < length; i++) {
+      result += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return result;
+  }
+
   HomeData() { 
     this.spinner.show();
     this.service.Home().subscribe((res:any)=>{

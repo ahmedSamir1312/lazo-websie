@@ -446,9 +446,9 @@ export class RefactorCheckoutComponent implements OnInit {
             else {
               if(this.refactor_service.stop_someone_case_order()==true){ 
                 this.order_service.makeOrder(send_form).subscribe((res:any)=>{
-                  //console.log("type====>ready-made" , send_form, res) 
+                  console.log("type====>ready-made" ,  res.data.checkout_id , res ) 
                   localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
-                  window.location.href = res?.data?.payment_link;
+                  // window.location.href = res?.data?.payment_link;
                 },(err:any)=>{
                   this.toastr.error(err?.error?.errors[0],'Error')
                 })
@@ -479,9 +479,9 @@ export class RefactorCheckoutComponent implements OnInit {
               else {
                 if(this.refactor_service.stop_someone_case_order()==true){ 
                   this.order_service.makeOrder(send_form).subscribe((res:any)=>{
-                    //console.log("type====>unready-made",send_form,res)
+                    console.log("type====>unready-made",  res.data.checkout_id,res)
                     localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
-                    window.location.href = res?.data?.payment_link;
+                    // window.location.href = res?.data?.payment_link;
                   },(err:any)=>{
                     this.toastr.error(err?.error?.errors[0],'Error')
                   })
@@ -514,7 +514,8 @@ export class RefactorCheckoutComponent implements OnInit {
                 // sessionStorage.removeItem("soft_list_ids")
                 // sessionStorage.removeItem("soft_list_prices")
                 // sessionStorage.setItem('status','0')
-              window.location.href = res?.data?.payment_link;
+                console.log("instantOrder",res)
+              // window.location.href = res?.data?.payment_link;
               },(err:any)=>{
               this.toastr.error(err.error.errors[0],'Error')
             })
