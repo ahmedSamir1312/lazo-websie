@@ -200,10 +200,21 @@ export class RefactorCheckoutCartComponent implements OnInit {
           this.item_price = this.item_price+(+prices[i])  
          }
         }   
-    
-        this.subtotal_price=Number(+this.data?.detail?.price_after_discount) + Number(+this.item_price);
-        this.shipping_fee=0 ; 
-        this.total_price=(this.subtotal_price + this.shipping_fee - this.discount + (+(this.data?.detail?.delivery_price ||0))) ; 
+        let soft  = JSON.parse(sessionStorage.getItem('soft_list_ids')||'{}')
+        let soft_form :any = {
+        service_id : this.data?.detail?.id  ,
+        service_quantity:1,
+        service_selected_list_ids: soft.service_selected_list_ids || null ,
+        service_selected_list_items_ids:  soft.service_selected_list_items_ids||  null,
+        promocode: this.code || null ,
+        is_outside_delivery: this.details_service.service_in_out().type ? this.details_service.service_in_out().type :0
+        
+      }
+ 
+      this.cartCalculationInstant(soft_form)
+        // this.subtotal_price=Number(+this.data?.detail?.price_after_discount) + Number(+this.item_price);
+        // this.shipping_fee=0 ; 
+        // this.total_price=(this.subtotal_price + this.shipping_fee - this.discount + (+(this.data?.detail?.delivery_price ||0))) ; 
        } 
    
       
