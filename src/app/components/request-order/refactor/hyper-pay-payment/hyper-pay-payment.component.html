@@ -1,0 +1,12 @@
+<section class="payment">
+    <h1 class="my-5 text-center"> {{'CART.HyperPay_Payment'|translate}} </h1>
+    @if(widgetLoaded) {
+       <form class="paymentWidgets" data-brands="VISA MASTER AMEX"></form>
+    }
+    @else if(!widgetLoaded) {
+      <div class="text-center">
+        <img src="assets/shared/payment.avif" alt="payment placeholder"/> 
+      </div>
+    }
+   
+</section>

@@ -29,6 +29,7 @@ import { EventEmitterService } from './services/event-emitter.service';
 //   ChevronLeft,
 // };
 import { NgxSpinnerModule } from 'ngx-spinner';
+import { HyperpayLoaderService } from './services/hyperpay-loader.service';
  
 export function HttpLoaderFactory(httpClient: HttpClient) {
   return  new  TranslateHttpLoader(httpClient, './assets/i18n/', '.json');
@@ -48,6 +49,7 @@ export const appConfig: ApplicationConfig = {
      BsModalService,
      TranslateService,
      UrlService ,
+     HyperpayLoaderService,
      PublicService ,
      FilterService , 
      DetailsService ,

@@ -281,6 +281,7 @@
       "PACKAGE_FEE":"Packaging Fee",
       "TOTAL_PRICE":"Total Price",
       "PAYMENT_SUMMARY":"Payment Summary",
+      "HyperPay_Payment":"HyperPay Payment",
       "CHECKOUT":"CheckOut",
       "CONTINUE_SHOPPING":"Continue Shopping",
       "NO_ITEM":"No Items Added",
@@ -313,13 +314,13 @@
     },
 
     "WHISHLIST" : {
-     "TITLE":"Wishlist",
-     "NO_MATCH":"No items match your filters",
-     "NO_PRODUCT":"No Product Found",
-     "NO_SERVICE":"No Service Found",
-     "ADJUST_FILTER":"Try broadening your search terms or adjusting your filters.",
-     "ADD_PRODUCT":"When you add any product to your Wishlist, it will appear here",
-     "ADD_SERVICE":"When you add any service to your Wishlist, it will appear here" 
+      "TITLE":"Wishlist",
+      "NO_MATCH":"No items match your filters",
+      "NO_PRODUCT":"No Product Found",
+      "NO_SERVICE":"No Service Found",
+      "ADJUST_FILTER":"Try broadening your search terms or adjusting your filters.",
+      "ADD_PRODUCT":"When you add any product to your Wishlist, it will appear here",
+      "ADD_SERVICE":"When you add any service to your Wishlist, it will appear here" 
     },
 
     "NOTIFICATIONS":{
@@ -424,7 +425,7 @@
       "FAQ": "FAQ",
       "FOLLOW_US": "Follow Us",
       "DOWNLOAD_APP": "Download App",
-      "PAYMENT_METHODS": "Payment Methods"
+      "PAYMENT_METHODS": "Payment Methods" 
     },
 
     "WISHLIST": {

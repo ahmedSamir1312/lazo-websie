@@ -283,6 +283,7 @@
       "TOTAL_PRICE": "إجمالي السعر",
       "PAYMENT_SUMMARY": "ملخص الدفع",
       "CHECKOUT": "الدفع",
+      "HyperPay_Payment":"الدفع عبر هايبر باي",
       "CONTINUE_SHOPPING": "متابعة التسوق",
       "NO_ITEM": "لا توجد عناصر مضافة",
       "NO_ITEM_DESCRIPTION": "عندما تضيف العناصر إلى السلة، ستظهر هنا",
