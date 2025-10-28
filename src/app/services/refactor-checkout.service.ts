@@ -5,6 +5,8 @@ import { BehaviorSubject, Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class RefactorCheckoutService {
+  public ready_to_pay = signal(false);
+   
   private itemListRefresh:BehaviorSubject<boolean> = new BehaviorSubject<boolean>(true);
   public getFormValidation(): Observable<boolean> { return this.itemListRefresh.asObservable()}  //recieve
   public setFormValidation(value: boolean):void { this.itemListRefresh.next(value)} //send
@@ -13,6 +15,10 @@ export class RefactorCheckoutService {
   
   changeStopOrderCase(status:boolean) {
     this.stop_someone_case_order.set(status); 
+  }
+
+  setPaymentStatus(payment_status:any) {
+    this.ready_to_pay.set(payment_status); 
   }
 
   constructor() { }

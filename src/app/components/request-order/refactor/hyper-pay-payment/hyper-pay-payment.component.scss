@@ -1,49 +1,125 @@
 @import '../../../../../assets/variables.scss';
 
-.payment {
-    min-height:50vh;
-}
+// .payment {
+//     min-height:50vh;
+// }
 
-:host ::ng-deep {
+// :host ::ng-deep {
 
-    .wpwl-container {
+//     .wpwl-container {
       
-        .wpwl-label, .wpwl-wrapper, .wpwl-brand-card {
-            font-weight:bold;
-        }
+//         .wpwl-label, .wpwl-wrapper, .wpwl-brand-card {
+//             font-weight:bold;
+//         }
 
-       button {
-            border: 1px solid transparent !important;
-            border-radius: 5px !important;
-            background-color : $danger !important;
-            &:hover {
-                background-color : $danger !important;
-                border: 1px solid transparent !important;
-            }
-            &:active , &:focus-visible {
-                background-color : $danger !important;
-                border: 1px solid transparent !important;
-                outline: none !important;
-            }
-        }
-    }
+//        button {
+//             border: 1px solid transparent !important;
+//             border-radius: 5px !important;
+//             background-color : $danger !important;
+//             &:hover {
+//                 background-color : $danger !important;
+//                 border: 1px solid transparent !important;
+//             }
+//             &:active , &:focus-visible {
+//                 background-color : $danger !important;
+//                 border: 1px solid transparent !important;
+//                 outline: none !important;
+//             }
+//         }
+//     }
 
-    img {
-        border-radius: 10px;
-        height:380px;
-    }
+//     img {
+//         border-radius: 10px;
+//         height:380px;
+//     }
     
 
-    //input  {
-        // padding: 16px !important;
-        // border-radius: 5px !important;
-        // border: 1px solid #cecece !important;
-        // box-shadow: none !important;
-        // &:focus {
-        //     border-color:$danger !important;
-        // }
-    //}
+//     //input  {
+//         // padding: 16px !important;
+//         // border-radius: 5px !important;
+//         // border: 1px solid #cecece !important;
+//         // box-shadow: none !important;
+//         // &:focus {
+//         //     border-color:$danger !important;
+//         // }
+//     //}
 
    
  
-}
+// }
+
+.payment-option {
+    display: block;
+    border: 1.5px solid #dcdcdc;
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 10px;
+    user-select: none;
+  
+    input[type="radio"] {
+      display: none;
+    }
+  
+    .option-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+  
+    .option-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+  
+    .custom-radio {
+      width: 16px;
+      height: 16px;
+      border: 2px solid #9e9e9e;
+      border-radius: 50%;
+      position: relative;
+      transition: border-color 0.2s ease;
+    }
+  
+    input[type="radio"]:checked + .option-content .custom-radio {
+      border-color: #a40000;  
+    }
+  
+    input[type="radio"]:checked + .option-content .custom-radio::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 8px;
+      height: 8px;
+      background: #a40000;
+      border-radius: 50%;
+    }
+  
+    .label-text {
+      font-size: 15px;
+      font-weight: 500;
+      color: #333;
+    }
+  
+    .option-right img {
+      height: 24px;
+      margin-left: 5px;
+    }
+  
+    &:hover {
+      border-color: #a40000;
+    }
+  
+    input[type="radio"]:checked + .option-content {
+      border-color: #a40000;
+    }
+
+    input[type="radio"]:checked ~ .option-content,
+    input[type="radio"]:checked {
+      border-color: #a40000;
+    }
+  }
+  

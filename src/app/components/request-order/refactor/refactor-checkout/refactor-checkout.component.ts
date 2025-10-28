@@ -23,14 +23,16 @@ import { UnauthWishlistComponent } from '../../../../shared/unauth-wishlist/unau
 import { CheckoutStepsComponent } from '../checkout-steps/checkout-steps.component';
  
 import { HardCheckoutFormComponent } from '../hard-checkout-form/hard-checkout-form.component';
+import { HyperPayPaymentComponent } from '../hyper-pay-payment/hyper-pay-payment.component';
 import { RefactorCheckoutCartComponent } from '../refactor-checkout-cart/refactor-checkout-cart.component';
 import { SoftCheckoutFormComponent } from '../soft-checkout-form/soft-checkout-form.component';
-import { timer } from 'rxjs';
+import { MatSelect } from "@angular/material/select";
+ 
  
 @Component({
   selector: 'app-refactor-checkout',
   standalone: true,
-  imports: [CommonModule ,RouterModule , TranslateModule, FormsModule ,ReactiveFormsModule ,SoftCheckoutFormComponent ,HardCheckoutFormComponent ,RefactorCheckoutCartComponent ,CheckoutStepsComponent ,MatStepperModule ,CarouselModule ,NgSelectModule ,MatDatepickerModule , MatFormFieldModule ,MatNativeDateModule ,MatInputModule ,MatSlideToggleModule],
+  imports: [CommonModule, RouterModule, TranslateModule, FormsModule, ReactiveFormsModule, HyperPayPaymentComponent, SoftCheckoutFormComponent, HardCheckoutFormComponent, RefactorCheckoutCartComponent, CheckoutStepsComponent, MatStepperModule, CarouselModule, NgSelectModule, MatDatepickerModule, MatFormFieldModule, MatNativeDateModule, MatInputModule, MatSlideToggleModule, MatSelect],
   templateUrl: './refactor-checkout.component.html',
   styleUrl: './refactor-checkout.component.scss',
   encapsulation: ViewEncapsulation.None
@@ -114,7 +116,7 @@ export class RefactorCheckoutComponent implements OnInit {
     hard_storage:any={} ; // to save hard form from local storage incase order fail
     soft_storage:any={} // to save soft form from local storage incase order fail
 
-    constructor( private cdr:ChangeDetectorRef, private route:ActivatedRoute,private router:Router ,private refactor_service:RefactorCheckoutService,private public_service:PublicService , private service_details:DetailsService,private order_service:OrdersService,private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService ,private toastr:ToastrService) {
+    constructor( private cdr:ChangeDetectorRef, private route:ActivatedRoute,private router:Router ,public refactor_service:RefactorCheckoutService,private public_service:PublicService , private service_details:DetailsService,private order_service:OrdersService,private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService ,private toastr:ToastrService) {
       this.public_service.getLanguage().subscribe((lang:any)=>{ 
        // console.log("langlanglang",lang)
         if(lang) {
@@ -198,7 +200,6 @@ export class RefactorCheckoutComponent implements OnInit {
       this.cart.getRefreshSelectedList().subscribe((res:any)=>{ //soft service lists
         if(res){
           this.service_lists_ids=res?.list 
-        
         }
       })
  
@@ -406,164 +407,363 @@ export class RefactorCheckoutComponent implements OnInit {
     
     get f():any {return this.form.controls}
    
-    slideStepper(event:any,stepper:MatStepper) {
-      let send_form :any;
-      //console.log("slideStepper" ,event ,this.form_status)
-      this.form.patchValue({
-        promocode:(event?.code) ? event.code :null, 
-      })
+    // slideStepper(event:any,stepper:MatStepper) {
+    //   let send_form :any;
+    //   this.refactor_service.setPaymentStatus(false);
+    //   //console.log("slideStepper" ,event ,this.form_status)
+    //   this.form.patchValue({
+    //     promocode:(event?.code) ? event.code :null, 
+    //   })
 
-      if((localStorage.getItem('token'))) {
+    //   if((localStorage.getItem('token'))) {
 
-        if((!(event?.delete) && event?.type==this.type && this.type=="unready_made")) { // && stepper.selectedIndex==0
-          this.counter++ ;
-        }
-        else if((event?.delete) && (event?.type!=this.type)) {
-          this.router.navigate([`${event?.type}`])
-        }
-        else if((event?.delete) && (event?.type==this.type)) {
-          return ;
-        }
+    //     if((!(event?.delete) && event?.type==this.type && this.type=="unready_made")) { // && stepper.selectedIndex==0
+    //       this.counter++ ;
+    //     }
+    //     else if((event?.delete) && (event?.type!=this.type)) {
+    //       this.router.navigate([`${event?.type}`])
+    //     }
+    //     else if((event?.delete) && (event?.type==this.type)) {
+    //       return ;
+    //     }
         
-        switch(this.type){
+    //     switch(this.type){
 
-          case 'ready_made': {
-
-            if(!event?.type) {
-              return ;
-            }
-            delete this.hard_cart_output_form['gift_box_id'];
-            delete this.hard_cart_output_form['intl_phone'];
-            send_form = {
-              promocode:this.form.value.promocode,
-              payment_method:this.form.value.payment_method,
-              ...this.hard_cart_output_form
-            }
+    //       case 'ready_made': {
            
-            if((this.form_status==false && (Object.keys(this.hard_storage).length==0))) {
-              this.refactor_service.setFormValidation(this.form_status)
-            }
-            else {
-              if(this.refactor_service.stop_someone_case_order()==true){ 
-                this.order_service.makeOrder(send_form).subscribe((res:any)=>{
-                  console.log("type====>ready-made" ,  res.data.checkout_id , res ) 
-                  localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
-                  // window.location.href = res?.data?.payment_link;
-                  sessionStorage.setItem('checkoutId', res.data.checkout_id);
-                  this.router.navigate(['/hyper-pay'], { 
-                    queryParams: { checkoutId: res.data.checkout_id } 
-                  });
-                },(err:any)=>{
-                  this.toastr.error(err?.error?.errors[0],'Error')
-                })
-              }else{
-                this.toastr.error('You have to choose address from map','error')
-              }
-            }
-            break;
-          }
+    //         if(!event?.type) {
+    //           return ;
+    //         }
+    //         delete this.hard_cart_output_form['gift_box_id'];
+    //         delete this.hard_cart_output_form['intl_phone'];
+    //         send_form = {
+    //           promocode:this.form.value.promocode,
+    //           payment_method:this.form.value.payment_method,
+    //           ...this.hard_cart_output_form
+    //         }
+           
+    //         if((this.form_status==false && (Object.keys(this.hard_storage).length==0))) {
+    //           this.refactor_service.setFormValidation(this.form_status)
+    //         }
+    //         else {
+    //           if(this.refactor_service.stop_someone_case_order()==true){ 
+    //             this.order_service.makeOrder(send_form).subscribe((res:any)=>{
+    //               this.refactor_service.setPaymentStatus(true);
+    //               console.log("type====>ready-made" ,  res.data.checkout_id , res ) 
+    //               localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
+    //               // window.location.href = res?.data?.payment_link;
+    //               sessionStorage.setItem('checkoutId', res.data.checkout_id);
+    //               // this.router.navigate(['/hyper-pay'], { 
+    //               //   queryParams: { checkoutId: res.data.checkout_id } 
+    //               // });
+    //             },(err:any)=>{
+    //               this.toastr.error(err?.error?.errors[0],'Error')
+    //             })
+    //           }else{
+    //             this.toastr.error('You have to choose address from map','error')
+    //           }
+    //         }
+    //         break;
+    //       }
           
-          case 'unready_made': {
+    //       case 'unready_made': {
         
-            if(this.counter==1&& stepper.selectedIndex==0){  
-              stepper.next();
-            }
-            else if(this.counter>1&& stepper.selectedIndex==1){
-              delete this.hard_cart_output_form['intl_phone'];
-              send_form = {
-                promocode:this.form.value.promocode,
-                payment_method:this.form.value.payment_method,
-                ...this.form.value.hard_cart,
-                ...this.hard_cart_output_form
-              }
+    //         if(this.counter==1&& stepper.selectedIndex==0){  
+    //           stepper.next();
+    //         }
+    //         else if(this.counter>1&& stepper.selectedIndex==1){
+    //           delete this.hard_cart_output_form['intl_phone'];
+    //           send_form = {
+    //             promocode:this.form.value.promocode,
+    //             payment_method:this.form.value.payment_method,
+    //             ...this.form.value.hard_cart,
+    //             ...this.hard_cart_output_form
+    //           }
 
-              if(this.form_status==false && (Object.keys(this.hard_storage).length==0)){
-                this.refactor_service.setFormValidation(this.form_status)
-              }
-              else {
-                if(this.refactor_service.stop_someone_case_order()==true){ 
-                  this.order_service.makeOrder(send_form).subscribe((res:any)=>{
-                    console.log("type====>unready-made",  res.data.checkout_id,res)
-                    localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
-                    // window.location.href = res?.data?.payment_link;
-                    sessionStorage.setItem('checkoutId', res.data.checkout_id);
-                   this.router.navigate(['/hyper-pay'], { 
-                    queryParams: { checkoutId: res.data.checkout_id } 
-                  });
-                  },(err:any)=>{
-                    this.toastr.error(err?.error?.errors[0],'Error')
-                  })
-                }
-                else {
-                 this.toastr.error('You have to choose address from map','error')
-                }
-              }
-            } 
-            break;
-          }
+    //           if(this.form_status==false && (Object.keys(this.hard_storage).length==0)){
+    //             this.refactor_service.setFormValidation(this.form_status)
+    //           }
+    //           else {
+    //             if(this.refactor_service.stop_someone_case_order()==true){ 
+    //               this.order_service.makeOrder(send_form).subscribe((res:any)=>{
+    //                 this.refactor_service.setPaymentStatus(true);
+    //                 console.log("type====>unready-made",  res.data.checkout_id,res)
+    //                 localStorage.setItem('checkout_hard_form',JSON.stringify(send_form))
+    //                 // window.location.href = res?.data?.payment_link;
+    //                 sessionStorage.setItem('checkoutId', res.data.checkout_id);
+    //                 // this.router.navigate(['/hyper-pay'], { 
+    //                 //   queryParams: { checkoutId: res.data.checkout_id } 
+    //                 // });
+    //               },(err:any)=>{
+    //                 this.toastr.error(err?.error?.errors[0],'Error')
+    //               })
+    //             }
+    //             else {
+    //              this.toastr.error('You have to choose address from map','error')
+    //             }
+    //           }
+    //         } 
+    //         break;
+    //       }
 
-          case 'instant': {
+    //       case 'instant': {
            
-            delete this.soft_cart_output_form['intl_phone'];
-             send_form = {
-              promocode:this.form.value.promocode,
-              payment_method:this.form.value.payment_method,
-              ...this.form.value.soft_cart,
-              ...this.soft_cart_output_form,
-             is_outside_delivery: this.service_details.service_in_out().type
-            }
+    //         delete this.soft_cart_output_form['intl_phone'];
+    //          send_form = {
+    //           promocode:this.form.value.promocode,
+    //           payment_method:this.form.value.payment_method,
+    //           ...this.form.value.soft_cart,
+    //           ...this.soft_cart_output_form,
+    //          is_outside_delivery: this.service_details.service_in_out().type
+    //         }
 
-            // console.log("service_details",this.service_details.service_in_out() )
-            this.refactor_service.setFormValidation(this.form_status)
-            //console.log("type====>instant",form)
-            this.order_service.instantOrder(send_form).subscribe((res:any)=>{
-              localStorage.setItem('checkout_soft_form',JSON.stringify(send_form))
-                // sessionStorage.removeItem("soft_list_names")
-                // sessionStorage.removeItem("soft_list_ids")
-                // sessionStorage.removeItem("soft_list_prices")
-                // sessionStorage.setItem('status','0')
-                console.log("instantOrder",res)
-               // window.location.href = res?.data?.payment_link;
-               sessionStorage.setItem('checkoutId', res.data.checkout_id);
-               this.router.navigate(['/hyper-pay'], { 
-                queryParams: { checkoutId: res.data.checkout_id } 
-               });
+    //         // console.log("service_details",this.service_details.service_in_out() )
+    //         this.refactor_service.setFormValidation(this.form_status)
+    //         //console.log("type====>instant",form)
+    //         this.order_service.instantOrder(send_form).subscribe((res:any)=>{
+    //           this.refactor_service.setPaymentStatus(true);
+    //           localStorage.setItem('checkout_soft_form',JSON.stringify(send_form))
+    //             // sessionStorage.removeItem("soft_list_names")
+    //             // sessionStorage.removeItem("soft_list_ids")
+    //             // sessionStorage.removeItem("soft_list_prices")
+    //             // sessionStorage.setItem('status','0')
+    //             console.log("instantOrder",res)
+    //            // window.location.href = res?.data?.payment_link;
+    //            sessionStorage.setItem('checkoutId', res.data.checkout_id);
+    //           //  this.router.navigate(['/hyper-pay'], { 
+    //           //   queryParams: { checkoutId: res.data.checkout_id } 
+    //           //  });
              
-              },(err:any)=>{
-              this.toastr.error(err.error.errors[0],'Error')
-            })
-            break;
-          }
-        }
-      }
-      else {
-        let initialState:any ;
+    //           },(err:any)=>{
+    //           this.toastr.error(err.error.errors[0],'Error')
+    //         })
+    //         break;
+    //       }
+    //     }
+    //   }
+    //   else {
+    //     let initialState:any ;
 
-        switch(this.type){
-          case 'ready_made': {
-            initialState = {
-              data: 'ready_made',
-            };
-            break;
-          }
+    //     switch(this.type){
+    //       case 'ready_made': {
+    //         initialState = {
+    //           data: 'ready_made',
+    //         };
+    //         break;
+    //       }
           
-          case 'unready_made': {
-            initialState = {
-              data: 'unready_made',
-            };
-            break;
-          }
+    //       case 'unready_made': {
+    //         initialState = {
+    //           data: 'unready_made',
+    //         };
+    //         break;
+    //       }
 
-          case 'instant': {
-            initialState = {
-              data: this.soft_service_id,
-            };
-            break;
+    //       case 'instant': {
+    //         initialState = {
+    //           data: this.soft_service_id,
+    //         };
+    //         break;
+    //       }
+    //     }
+
+    //     this.modalRef = this.modalService.show(UnauthWishlistComponent , { initialState , backdrop:'static', keyboard : false ,class: 'modal-md modal-dialog-centered'});
+    //   }
+    // }
+
+    slideStepper(event: any, stepper: MatStepper) {
+      let send_form: any;
+      this.refactor_service.setPaymentStatus(false);
+    
+      // ✅ تحديث الكود لو فيه كود جديد من الـ event
+      this.form.patchValue({
+        promocode: event?.code || null,
+      });
+    
+      // ✅ لو المستخدم مش عامل تسجيل دخول
+      if (!localStorage.getItem('token')) {
+        this.handleUnauthorized();
+        return;
+      }
+    
+      // ✅ من هنا دخلنا في حالة الـ token موجود
+      if (!(event?.delete) && event?.type == this.type && this.type === 'unready_made') {
+        this.counter++;
+      } else if ((event?.delete) && (event?.type != this.type)) {
+        this.router.navigate([`${event?.type}`]);
+        return;
+      } else if ((event?.delete) && (event?.type == this.type)) {
+        return;
+      }
+    
+      // ==============================
+      // 🎯 MAIN SWITCH لكل نوع
+      // ==============================
+      switch (this.type) {
+    
+        // ====================================================
+        // 🟩 READY MADE (2 steps → send request at last)
+        // ====================================================
+        case 'ready_made': {
+          if (!event?.type) return;
+    
+          delete this.hard_cart_output_form['gift_box_id'];
+          delete this.hard_cart_output_form['intl_phone'];
+    
+          send_form = {
+            promocode: this.form.value.promocode,
+            payment_method: this.form.value.payment_method,
+            ...this.hard_cart_output_form,
+          };
+    
+          if (!this.validateBeforeSend()) return;
+    
+          if (stepper.selectedIndex < 1) {
+            stepper.next();
+          } else {
+            // this.makeHardOrder(send_form, 'ready_made');
           }
+          break;
         }
-
-        this.modalRef = this.modalService.show(UnauthWishlistComponent , { initialState , backdrop:'static', keyboard : false ,class: 'modal-md modal-dialog-centered'});
+    
+        // ====================================================
+        // 🟦 UNREADY MADE (3 steps → send request at last)
+        // ====================================================
+        case 'unready_made': {
+          console.log("Stepper index:", stepper.selectedIndex);
+          let send_form: any = {};
+        
+          // الخطوة الأولى
+          if (stepper.selectedIndex == 0) {
+            stepper.next();
+            return;
+          }
+        
+          // الخطوة الثانية
+          if (stepper.selectedIndex == 1) {
+            if (this.hard_cart_output_form && this.hard_cart_output_form['intl_phone']) {
+              delete this.hard_cart_output_form['intl_phone'];
+            }
+        
+            console.log("step 2");
+        
+            send_form = {
+              promocode: this.form.value.promocode,
+              payment_method: this.form.value.payment_method,
+              ...this.form.value.hard_cart,
+              ...this.hard_cart_output_form,
+            };
+        
+            if (!this.validateBeforeSend()) return;
+            stepper.next();
+            return;
+          }
+        
+          // الخطوة الثالثة أو أكثر
+          if (stepper.selectedIndex >= 2) {
+            console.log("step 3");
+            // this.makeHardOrder(send_form, 'unready_made');
+          }
+        
+          break;
+        }
+        
+    
+        // ====================================================
+        // 🟨 INSTANT (2 steps → always send directly)
+        // ====================================================
+        case 'instant': {
+          delete this.soft_cart_output_form['intl_phone'];
+    
+          send_form = {
+            promocode: this.form.value.promocode,
+            payment_method: this.form.value.payment_method,
+            ...this.form.value.soft_cart,
+            ...this.soft_cart_output_form,
+            is_outside_delivery: this.service_details.service_in_out().type,
+          };
+    
+          this.refactor_service.setFormValidation(this.form_status);
+          if (stepper.selectedIndex < 1) {
+            stepper.next();
+          } else {
+          // this.makeSoftOrder(send_form, 'instant');
+          }
+          break;
+        }
       }
     }
+
+    // ✅ تحقق من الفورم والعنوان قبل الإرسال
+    validateBeforeSend(): boolean {
+      if (!this.form_status && Object.keys(this.hard_storage).length == 0) {
+        this.refactor_service.setFormValidation(this.form_status);
+        return false;
+      }
+
+      if (!this.refactor_service.stop_someone_case_order()) {
+        this.toastr.error('You have to choose address from map', 'error');
+        return false;
+      }
+
+      return true;
+    } 
+   
+    // ✅ طلب للـ hard services (ready_made / unready_made)
+    makeHardOrder(send_form: any, type: string) {
+      this.order_service.makeOrder(send_form).subscribe({
+        next: (res: any) => {
+          this.refactor_service.setPaymentStatus(true);
+          console.log(`✅ type => ${type}`, res.data.checkout_id, res);
+
+          localStorage.setItem('checkout_hard_form', JSON.stringify(send_form));
+          sessionStorage.setItem('checkoutId', res.data.checkout_id);
+        },
+        error: (err: any) => {
+          this.toastr.error(err?.error?.errors?.[0], 'Error');
+        },
+      });
+    }
+ 
+    // ✅ طلب للـ soft services (instant)
+    makeSoftOrder(send_form: any, type: string) {
+      this.order_service.instantOrder(send_form).subscribe({
+        next: (res: any) => {
+          this.refactor_service.setPaymentStatus(true);
+          localStorage.setItem('checkout_soft_form', JSON.stringify(send_form));
+          sessionStorage.setItem('checkoutId', res.data.checkout_id);
+          console.log(`✅ ${type} order success`, res);
+        },
+        error: (err: any) => {
+          this.toastr.error(err?.error?.errors?.[0], 'Error');
+        },
+      });
+    }
+
+    // ✅ لو المستخدم مش عامل تسجيل دخول
+    handleUnauthorized() {
+      let initialState: any;
+      switch (this.type) {
+        case 'ready_made':
+          initialState = { data: 'ready_made' };
+          break;
+        case 'unready_made':
+          initialState = { data: 'unready_made' };
+          break;
+        case 'instant':
+          initialState = { data: this.soft_service_id };
+          break;
+      }
+
+      this.modalRef = this.modalService.show(UnauthWishlistComponent, {
+        initialState,
+        backdrop: 'static',
+        keyboard: false,
+        class: 'modal-md modal-dialog-centered',
+      });
+    }
+
+
+    
 }
   

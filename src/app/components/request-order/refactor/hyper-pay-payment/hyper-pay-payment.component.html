@@ -1,5 +1,5 @@
 <section class="payment">
-    <h1 class="my-5 text-center"> {{'CART.HyperPay_Payment'|translate}} </h1>
+    <!-- <h1 class="my-5 text-center"> {{'CART.HyperPay_Payment'|translate}} </h1>
     @if(widgetLoaded) {
        <form class="paymentWidgets" data-brands="VISA MASTER AMEX"></form>
     }
@@ -7,6 +7,22 @@
       <div class="text-center">
         <img src="assets/shared/payment.avif" alt="payment placeholder"/> 
       </div>
-    }
-   
-</section>
+    } 
+    --> 
+    <div class="method" >
+      <label class="payment-option p-3">
+        <input type="radio" name="payment" value="credit_card" />
+        <div class="option-content">
+          <div class="option-left">
+            <span class="custom-radio"></span>
+            <span class="label-text">Credit Card</span>
+          </div>
+          <div class="option-right">
+            <img src="assets/images/icons/mastercard.svg" alt="Mastercard" />
+            <img src="assets/images/icons/visa.svg" alt="Visa" />
+          </div>
+        </div>
+      </label>
+      
+    </div>
+</section> 
