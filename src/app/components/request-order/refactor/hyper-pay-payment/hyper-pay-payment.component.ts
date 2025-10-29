@@ -4,6 +4,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
+import { BsModalRef } from 'ngx-bootstrap/modal';
 
 @Component({
   selector: 'hyper-pay-payment',
@@ -15,10 +16,10 @@ import { TranslateModule } from '@ngx-translate/core';
 export class HyperPayPaymentComponent implements OnInit {
   checkoutId:any =null;
   widgetLoaded = false; 
-
-  constructor( private hyperpay:HyperpayLoaderService , private router:Router , private route:ActivatedRoute) { }
+  data:any;
+  constructor( private hyperpay:HyperpayLoaderService , private router:Router , private route:ActivatedRoute , public modalRef: BsModalRef) { }
   ngOnInit(): void {
- 
+   console.log("checkoutId",this.data)
   }
 
   ngAfterViewInit(): void {
@@ -26,38 +27,73 @@ export class HyperPayPaymentComponent implements OnInit {
   }
 
   private async loadHyperpay() {
-    this.checkoutId = sessionStorage.getItem('checkoutId') || this.route.snapshot.queryParamMap.get('checkoutId');
+    this.checkoutId = sessionStorage.getItem('checkoutId');
     if (!this.checkoutId) return;
-
+  
     const scriptOptions = document.createElement('script');
     scriptOptions.text = `
       var wpwlOptions = {
         checkoutId: "${this.checkoutId}",
-        style: "plain",
+        shopperResultUrl: "https://lazo.sa/payment",
+        style: {
+          // 🔹 تخصيص ألوان وأزرار وحقول
+          formButton: {
+            backgroundColor: '#28a745',
+            color: '#fff',
+            borderRadius: '6px',
+            border: 'none',
+            padding: '12px 20px',
+            fontSize: '16px'
+          },
+          labels: {
+            color: '#444',
+            fontSize: '14px'
+          },
+          input: {
+            border: '1px solid #ccc',
+            borderRadius: '6px',
+            padding: '10px'
+          }
+        },  // ✅ أغلقي style هنا صح — مفيش فاصلة بعد كده
+  
         onReady: function() {
-          // ⚡ لما يكون الـ widget جاهز، نحدث الحالة
           window.dispatchEvent(new CustomEvent('hyperpay-ready'));
+        },
+        onPaymentCompleted: function(result) {
+          console.log('✅ Payment completed:', result);
+          if (result?.status === 'success' || result?.status === 'pending') {
+            window.location.href = '/payment';
+          } else {
+            window.location.href = '/payment';
+          }
         }
       };
     `;
     document.head.appendChild(scriptOptions);
-
+  
     try {
       await this.hyperpay.loadWidgetScript(this.checkoutId);
       console.log('Hyperpay widget loaded!');
       this.widgetLoaded = true;
     } catch (err) {
-     this.widgetLoaded = false;
+      this.widgetLoaded = false;
       console.error('Failed to load Hyperpay widget', err);
     }
- 
+  
     window.addEventListener('hyperpay-ready', () => {
-      this.widgetLoaded = true; 
+      this.widgetLoaded = true;
     });
-
-   
-    window.addEventListener('hyperpay-success', () => {
-      this.router.navigate(['/payment']);
+  
+    window.addEventListener('hyperpay-done', (event: any) => {
+      const result = event.detail;
+      console.log('🎯 Payment done event:', result);
+  
+      if (result?.status === 'success' || result?.status === 'pending') {
+        this.router.navigate(['/payment']);
+      } else {
+        this.router.navigate(['/payment']);
+      }
     });
   }
+  
 }

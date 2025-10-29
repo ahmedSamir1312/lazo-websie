@@ -1,0 +1,52 @@
+<form [formGroup]="form" class="method p-3">
+    <h2 class="fw-bold mx-2">{{'CART.PAYMENT_OPTIONS'|translate}}</h2> 
+    <label class="payment-option p-3 mb-3">
+      <input type="radio" formControlName="payment_method" value="APPLEPAY"/>
+      <div class="option-content">
+        <div class="option-left">
+          <span class="custom-radio"></span>
+          <span class="label-text">Apple Pay</span>
+        </div>
+        <div class="option-right">
+          <img src="assets/payment/applepay.svg" alt="Applepay" height="22px"/>
+        </div>
+      </div>
+    </label>
+    <label class="payment-option p-3 mb-3">
+      <input type="radio" formControlName="payment_method" value="MASTER"/>
+      <div class="option-content">
+        <div class="option-left">
+          <span class="custom-radio"></span>
+          <span class="label-text">Mastercard</span>
+        </div>
+        <div class="option-right">
+          <img src="assets/payment/mastercard.svg" alt="Master" height="26px"/>
+         </div>
+      </div>
+    </label>
+    <label class="payment-option p-3 mb-3">
+      <input type="radio" formControlName="payment_method" value="VISA"/>
+      <div class="option-content">
+        <div class="option-left">
+          <span class="custom-radio"></span>
+          <span class="label-text">Visa</span>
+        </div>
+        <div class="option-right">
+           <img src="assets/payment/visa.svg" alt="Visa" height="17px"/>
+        </div>
+      </div>
+    </label>
+    <label class="payment-option p-3 mb-3">
+      <input type="radio" formControlName="payment_method" value="MADA"/>
+      <div class="option-content">
+        <div class="option-left">
+          <span class="custom-radio"></span>
+          <span class="label-text">Mada</span>
+        </div>
+        <div class="option-right">
+          <img src="assets/payment/mada.svg" alt="Mada" height="22px"/>
+        </div>
+      </div>
+    </label>
+</form>
+  

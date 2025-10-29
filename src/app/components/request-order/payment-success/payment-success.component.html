@@ -12,8 +12,8 @@
                 <path class="a3" d="M0 40 L30 72 L60 40"></path>
             </svg>
 
-            <h1 class="fw-bold mt-3">{{status?' Your payment proccess was successful':'Your payment proccess faild'}} </h1>
-            <!-- <h2 class="text-secondary mt-2">{{status?'Now you can track your order from':'Try to make a new order again from'}} <a  [routerLink]="'/orders'" [ngClass]="{'text-success':status ,'text-danger':!status }"> here</a></h2>  -->
+            <!-- <h1 class="fw-bold mt-3">{{status?' Your payment proccess was successful':'Your payment proccess faild'}} </h1>
+            
             @if(status) {
                <h2 class="text-secondary mt-2"> {{'ORDERS.TRACK_ORDER'|translate}} <a class="text-success" [routerLink]="'/orders'" href="javascript:void(0);" role="button"> {{'BUTTONS.HERE'|translate}} </a> </h2> 
             }
@@ -24,7 +24,7 @@
                 @else {
                     <h2 class="text-secondary mt-2"> {{'ORDERS.MAKE_ORDER'|translate}} <a class="text-danger" (click)="backToOrders('soft')" href="javascript:void(0);" role="button"> {{'BUTTONS.HERE'|translate}} </a> </h2> 
                 }
-            }
+            } -->
         </div>
    <!--  }
     @else {

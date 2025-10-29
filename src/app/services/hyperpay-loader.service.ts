@@ -25,6 +25,8 @@ export class HyperpayLoaderService {
     document.body.appendChild(script);
   });
 }
+ 
+
 
 
 }

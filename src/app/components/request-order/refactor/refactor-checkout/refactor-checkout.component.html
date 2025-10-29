@@ -17,6 +17,7 @@
                         <a href="javascript:void(0);" role="button">  {{'CART.DELIVEY_DETAILS'|translate}} </a>  
                     } 
                 } -->
+                <!-- <a href="javascript:void(0);" role="button">  {{'CART.PAYMENT_OPTIONS'|translate}} </a>   -->
             }
             </h1>  
         </div>
@@ -30,7 +31,7 @@
                                 <hard-checkout-form (hard)="gethardForm($event)"></hard-checkout-form>
                             </mat-step>
                             <mat-step label="payment" aria-selected="true">
-                                <hyper-pay-payment></hyper-pay-payment>
+                                <payment-options (paymentEvent)="getPaymentMethod($event)"></payment-options>
                             </mat-step>
                         </mat-stepper>
                         }
@@ -98,7 +99,7 @@
                                 </mat-step>
 
                                 <mat-step label="tab3" aria-selected="true">
-                                    <hyper-pay-payment></hyper-pay-payment>
+                                    <payment-options (paymentEvent)="getPaymentMethod($event)"></payment-options>
                                 </mat-step>
                             </mat-stepper>
                         }
@@ -109,7 +110,7 @@
                                 <soft-checkout-form (soft)="getSoftForm($event)"></soft-checkout-form>
                             </mat-step>
                             <mat-step label="payment" aria-selected="true">
-                                <hyper-pay-payment></hyper-pay-payment>
+                                <payment-options (paymentEvent)="getPaymentMethod($event)"></payment-options>
                             </mat-step>
                        </mat-stepper>
                 } 
