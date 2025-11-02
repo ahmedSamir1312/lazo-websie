@@ -36,7 +36,6 @@ export class HyperPayPaymentComponent implements OnInit {
         checkoutId: "${this.checkoutId}",
         shopperResultUrl: "https://lazo.sa/payment",
         style: {
-          // 🔹 تخصيص ألوان وأزرار وحقول
           formButton: {
             backgroundColor: '#28a745',
             color: '#fff',
@@ -49,16 +48,21 @@ export class HyperPayPaymentComponent implements OnInit {
             color: '#444',
             fontSize: '14px'
           },
-          input: {
-            border: '1px solid #ccc',
-            borderRadius: '6px',
-            padding: '10px'
+          "input": {
+            "font-weight": "400",
+            "font-size": "14px",
+            "color": "#333"
+          },
+          "placeholder": {
+            "color": "#aaa",
+            "font-weight": "400 !important" 
           }
-        },  // ✅ أغلقي style هنا صح — مفيش فاصلة بعد كده
+        },  
   
         onReady: function() {
           window.dispatchEvent(new CustomEvent('hyperpay-ready'));
         },
+
         onPaymentCompleted: function(result) {
           console.log('✅ Payment completed:', result);
           if (result?.status === 'success' || result?.status === 'pending') {
@@ -67,6 +71,7 @@ export class HyperPayPaymentComponent implements OnInit {
             window.location.href = '/payment';
           }
         }
+
       };
     `;
     document.head.appendChild(scriptOptions);

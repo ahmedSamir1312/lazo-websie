@@ -772,7 +772,24 @@ export class RefactorCheckoutComponent implements OnInit {
     });
   }
 
-
+  goBack(stepper: MatStepper) {
+    // لو مفيش ستيبر (احتياطي)
+    if (!stepper) return;
+  
+    // لو إحنا مش في أول خطوة
+    if (stepper.selectedIndex > 0) {
+      stepper.previous();
+    }
+  
+    // لو النوع ready_made أو instant → ملوش علاقة بعد كده
+    if (this.type === 'ready_made' || this.type === 'instant') return;
+  
+    // لو النوع unready_made → reset بعض القيم لو رجعت لأول خطوة
+    if (this.type === 'unready_made' && stepper.selectedIndex === 0) {
+      this.counter = 0;
+    }
+  }
+  
   
 }
   
