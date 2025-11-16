@@ -27,6 +27,7 @@
       }
     }
   </h1> 
+  <!-- {{widgetLoaded  }} {{  data.paymentMethod}} -->
   @if(widgetLoaded && data.paymentMethod) {
       <form class="paymentWidgets" [attr.data-brands]="data.paymentMethod" action="https://lazo.sa/payment"></form>
   }

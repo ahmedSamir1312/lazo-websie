@@ -625,8 +625,7 @@ export class RefactorCheckoutComponent implements OnInit {
         if (stepper.selectedIndex < 1) {
           stepper.next();
         } else {
-
-          // this.makeHardOrder(send_form, 'ready_made');
+           this.makeHardOrder(send_form, 'ready_made');
         }
         break;
       }
@@ -693,7 +692,7 @@ export class RefactorCheckoutComponent implements OnInit {
         if (stepper.selectedIndex < 1) {
           stepper.next();
         } else {
-        // this.makeSoftOrder(send_form, 'instant');
+         this.makeSoftOrder(send_form, 'instant');
         }
         break;
       }
@@ -742,6 +741,10 @@ export class RefactorCheckoutComponent implements OnInit {
         localStorage.setItem('checkout_soft_form', JSON.stringify(send_form));
         sessionStorage.setItem('checkoutId', res.data.checkout_id);
         console.log(`✅ ${type} order success`, res);
+        const initialState :any= {
+          data:{checkout_id:res.data.checkout_id , paymentMethod:this.form.value.payment_method}
+        };
+        this.modalRef = this.modalService.show(HyperPayPaymentComponent, {initialState,class:'modal-lg modal-dialog-centered'});
       },
       error: (err: any) => {
         this.toastr.error(err?.error?.errors?.[0], 'Error');
