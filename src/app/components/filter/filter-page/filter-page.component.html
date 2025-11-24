@@ -48,31 +48,39 @@
               </div>
             }
         
-            @for(item of selected_values ; track item) { 
-              @if(item !='all' && item) {  
-                <div class="item align-self-center"  (click)="removeItems(item)">
+            @for(item of selected_values ; track $index) { 
+              @if(item && item !== 'all' && item !== null) {  
+                <div class="item align-self-center" (click)="removeItems(item)">
                   <p class="d-inline mx-1 text-danger"> 
-                    @if (item?.name) {
-                      {{item.name|titlecase}}
+                    <!-- عرض الاسم بناء على نوع البيانات -->
+                    @if (item.type === 'category' && item.name) {
+                      {{item.name | titlecase}}
                     }
-                    @else if(item?.value) {
-                      {{item.value|titlecase}}
+                    @else if (item.type === 'occasion' && item.name) {
+                      {{item.name | titlecase}}
                     }
-                    @else {
-                      @if (item =='ready_made_gifts') { 
-                        <!-- {{'Ready Gifts'|titlecase}}  -->
-                          {{'BUTTONS.READY_MADE'|translate}}
+                    @else if (item.type === 'rating' && item.value) {
+                      {{item.value}}
+                    }
+                    @else if (item.type === 'shipment' && item.value) {
+                      @if (item.value == 'ready_made_gifts') { 
+                        {{'BUTTONS.READY_MADE' | translate}}
                       }
-                      @else if (item =='various_gifts') {
-                        <!-- {{'Various Gifts'|titlecase}} -->
-                        {{'BUTTONS.VARIOUS_MADE'|translate}}
+                      @else if (item.value == 'various_gifts') {
+                        {{'BUTTONS.VARIOUS_MADE' | translate}}
                       }
-                      <!-- @else if( !item){
-                        {{'All Gifts'|titlecase}}
-                      } -->
+                      @else {
+                        {{item.value | titlecase}}
+                      }
+                    }
+                    @else if (item.name) {
+                      {{item.name | titlecase}}
+                    }
+                    @else if (item.value) {
+                      {{item.value | titlecase}}
                     }
                   </p>
-                  <img src="assets/icons/wrong.svg" height="18px" alt="wrong"  loading="lazy"/>
+                  <img src="assets/icons/wrong.svg" height="18px" alt="wrong" loading="lazy"/>
                 </div>
               }
             }

@@ -138,7 +138,8 @@
       "PHONE_PATTERN":"*This field must be 9 number and start with 5",
       "IMAGE_SIZE":"Image size must be less than 600KB",
       "PHONE_VALIDATION":"*This field is required with correct format",
-      "NO_DATA":"Sorry , No Data Found"
+      "NO_DATA":"Sorry , No Data Found",
+      "ONLYNUMBERS":"*This field accept only numbers"
     },
  
     "PLACEHOLDERS": {

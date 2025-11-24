@@ -1,4 +1,4 @@
-import { Component, EventEmitter , OnInit, Output, ViewEncapsulation } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewEncapsulation, OnDestroy } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AccordionModule } from 'ngx-bootstrap/accordion';
 import { debounceTime, map, merge, Subject, switchMap, timer } from 'rxjs';
@@ -11,384 +11,386 @@ import { FilterService } from '../../../services/filter.service';
 import { TopService } from '../../../services/top.service';
 import { TranslateModule } from '@ngx-translate/core';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
- 
+
 @Component({
   selector: 'side-filter',
   standalone: true,
-  imports: [ CommonModule ,MatCheckboxModule,AccordionModule ,TranslateModule, FormsModule , ReactiveFormsModule ,AccordionRotateImageDirective , RouterModule],
+  imports: [CommonModule, MatCheckboxModule, AccordionModule, TranslateModule, FormsModule, ReactiveFormsModule, AccordionRotateImageDirective, RouterModule],
   templateUrl: './side-filter.component.html',
   styleUrl: './side-filter.component.scss',
   encapsulation: ViewEncapsulation.None
 })
-export class SideFilterComponent implements OnInit {
+export class SideFilterComponent implements OnInit, OnDestroy {
   @Output() filterDateEvent = new EventEmitter<any>();
   
-  toggleShowOccasion:boolean=true;
-  toggleShowCategory:boolean=true;
-  public form:FormGroup;
+  toggleShowOccasion: boolean = true;
+  toggleShowCategory: boolean = true;
+  public form!: FormGroup;
  
-  public categories:any=[];
-  public occasions:any=[];
-  public rates:any=[{id:1,value:'1/5',rate:1},{id:2,value:'2/5',rate:2},{id:3,value:'3/5',rate:3},{id:4,value:'4/5',rate:4},{id:5,value:'5/5',rate:5}]
-  public rolecategories:any = [];
-  public roleoccasions:any= [];
-  public rolerates:any=[]
-  public values:any=[];
-  public type_field:any='' ;
-  public searchInputValue:any;
-  public searchSelection:any;
-  public tabValue:any ='products';
-  public cats=[]
-  public occa=[]
-  public rate=[]
-  public shipment_type:any;
-  public tab:any;
-  mob_toggle_filter:boolean=false;
+  public categories: any = [];
+  public occasions: any = [];
+  public rates: any = [{id: 1, value: '1/5', rate: 1}, {id: 2, value: '2/5', rate: 2}, {id: 3, value: '3/5', rate: 3}, {id: 4, value: '4/5', rate: 4}, {id: 5, value: '5/5', rate: 5}];
+  public rolecategories: any = [];
+  public roleoccasions: any = [];
+  public rolerates: any = [];
+  public values: any = [];
+  public type_field: any = '';
+  public searchInputValue: any;
+  public searchSelection: any;
+  public tabValue: any = 'products';
+  public cats: any[] = [];
+  public occa: any[] = [];
+  public rate: any[] = [];
+  public shipment_type: any;
+  public tab: any;
+  mob_toggle_filter: boolean = false;
 
   private changeSubject = new Subject<boolean>();
   private priceChangeSubject = new Subject<boolean>();
-  subSelectedForm:any=[]
-  sendForm :any= {}
-  selectedCategoriesId:any = [] ;//this.rolecategories 
-  selectedOccasionsId:any = []//this.roleoccasions  
-  selectedRatingsId:any = []// this.rolerates
-  constructor(private observer: BreakpointObserver ,private public_service:PublicService ,private filter_service:FilterService ,private top_service:TopService ,private formBuilder:FormBuilder , private route:ActivatedRoute ,private router:Router) {
-    
-    this.observer.observe([ Breakpoints.XSmall, Breakpoints.Small   ] ).subscribe((screenSizes: any) => { // ['(max-width:800px)']
-      if (screenSizes.matches) {
-       
-        if (screenSizes.breakpoints[Breakpoints.Small] || screenSizes.breakpoints[Breakpoints.XSmall]) { // mobile and tablet
-          this.mob_toggle_filter=true
-        }
-        else {
-          this.mob_toggle_filter=false
-        }
-      }
-    })
+  private destroy$ = false;
 
-    this.rate = this.rates.map((control:any) => this.formBuilder.control(false));
+  subSelectedForm: any = [];
+  sendForm: any = {};
+  selectedCategoriesId: any = [];
+  selectedOccasionsId: any = [];
+  selectedRatingsId: any = [];
+
+  constructor(
+    private observer: BreakpointObserver,
+    private public_service: PublicService,
+    private filter_service: FilterService,
+    private top_service: TopService,
+    private formBuilder: FormBuilder,
+    private route: ActivatedRoute,
+    private router: Router
+  ) {
+    this.initializeForm();
+    this.setupObservables();
+    this.setupRouteListener();
+  }
+
+  private initializeForm(): void {
+    this.rate = this.rates.map((control: any) => this.formBuilder.control(false));
      
     this.form = this.formBuilder.group({ 
-      price_from:[null,Validators.required],
-      price_to:[null,Validators.required],
-      is_promoted:[null,Validators.required],
-      shipment_type:['all',Validators.required],
+      price_from: [null, Validators.required],
+      price_to: [null, Validators.required],
+      is_promoted: [null, Validators.required],
+      shipment_type: ['all', Validators.required],
       categories_ids: this.formBuilder.array(this.cats), 
       occasions_ids: this.formBuilder.array(this.occa), 
-      ratings:this.formBuilder.array(this.rate),
-    })
+      ratings: this.formBuilder.array(this.rate),
+    });
+  }
 
-    this.public_service.getLanguage().subscribe((lang:any)=>{ 
-      if(lang) {
-         this.Categories().clear();
-         this.Occasions().clear();
+  private setupObservables(): void {
+    this.setupBreakpointObserver();
+    this.setupLanguageObserver();
+    this.setupSearchObserver();
+    this.setupTopFilterObserver();
+    this.setupSideFilterObserver();
+    this.setupRefreshSideFilterObserver();
+  }
+
+  private setupBreakpointObserver(): void {
+    this.observer.observe([Breakpoints.XSmall, Breakpoints.Small]).subscribe((screenSizes: any) => {
+      if (screenSizes.matches) {
+        if (screenSizes.breakpoints[Breakpoints.Small] || screenSizes.breakpoints[Breakpoints.XSmall]) {
+          this.mob_toggle_filter = true;
+        } else {
+          this.mob_toggle_filter = false;
+        }
       }
-    })
+    });
+  }
 
-    this.categoryList();
-    this.occasionsList();
-
-    this.top_service.getPublicSearchRefresh().subscribe((res)=>{
-      if(res) {
-        this.searchInputValue=res;
-      }else {
-        this.searchInputValue='';
+  private setupLanguageObserver(): void {
+    this.public_service.getLanguage().subscribe((lang: any) => { 
+      if (lang && !this.destroy$) {
+        this.Categories().clear();
+        this.Occasions().clear();
       }
-    }) 
- 
-    this.top_service.getTopFilterRefresh().subscribe((res:any)=>{ // refresh sidebar on topbar [cat - occ] change
+    });
+  }
+
+  private setupSearchObserver(): void {
+    this.top_service.getPublicSearchRefresh().subscribe((res) => {
+      if (this.destroy$) return;
+      
+      this.searchInputValue = res || '';
+    });
+  }
+
+  private setupTopFilterObserver(): void {
+    this.top_service.getTopFilterRefresh().subscribe((res: any) => {
+      if (this.destroy$) return;
+
       switch(res?.title) {
-        
-        case "category" : {
-          this.rolecategories=res?.value;
-          this.roleoccasions=[]
+        case "category": {
+          this.rolecategories = res?.value || [];
+          this.roleoccasions = [];
           this.form.controls['occasions_ids'].reset();
           break; 
         };
-
         case "occasion": {
-          this.roleoccasions=res?.value;
-          this.rolecategories=[]
+          this.roleoccasions = res?.value || [];
+          this.rolecategories = [];
           this.form.controls['categories_ids'].reset();
           break;
         }
-       
         default: {
-          this.rolecategories=[]
+          this.rolecategories = [];
+          this.roleoccasions = [];
           this.form.controls['categories_ids'].reset();
-
-          this.rolecategories=[]
-          this.form.controls['categories_ids'].reset();
+          this.form.controls['occasions_ids'].reset();
           break;
         }
       }
-    })
-    
-    this.route.queryParams.subscribe((params:any) => {  
-     
-      this.values=Object.values(params)  
-      this.values=[Number(...this.values)]
- 
-      if(Object.keys(params)[0]!='type'){ 
-
-        switch(Object.keys(params)[0]){ 
-
-          case 'category': {
-            this.form.controls['categories_ids'].reset();
-            this.form.controls['ratings'].reset();
-            this.rolecategories=[];
-            this.rolerates=[];
-            this.searchSelection =null;
-            this.type_field='category';
-            
-            this.rolecategories=this.values;
-            this.form.patchValue({
-              price_from:null,
-              price_to:null ,
-              // is_promoted:null 
-            }) 
-            break ;
-          };
-        
-          case 'occasion': {
-            this.searchSelection =null;
-            this.form.controls['occasions_ids'].reset();
-            this.form.controls['ratings'].reset();
-            this.roleoccasions=[];
-            this.rolerates=[];
-            this.type_field='occasion';
-            this.roleoccasions= this.values;
-            this.form.patchValue({
-              is_promoted:null ,
-              shipment_type:'all'
-            })
-            break ;
-          };
-        
-          case 'web': { 
-            let storedWeb:any = sessionStorage.getItem('web');
-          
-            // switch(this.tab) {
-            //   case 0 : {
-            //     this.shipment_type=null
-            //     break;
-            //   }
-            //   case 1 : {
-            //     this.shipment_type='ready_made_gifts'
-            //     break;
-            //   }
-            //   case 2 : {
-            //     this.shipment_type='various_gifts'
-            //     break;
-            //   }
-            // }     
-
-            if(storedWeb) {
-              let storedForm=JSON.parse(storedWeb)  
-              // this.shipment_type=storedForm.shipment_type ? storedForm.shipment_type : null
-              this.type_field ='filter_result';
-              this.searchSelection = null; 
-              this.filter_service.setRefreshTitle({title:'filter_result', value:this.searchInputValue})
-              this.form.patchValue({
-                price_from : storedForm?.price_from ,
-                price_to : storedForm?.price_to  ,
-                is_promoted: storedForm?.is_promoted ,
-                shipment_type :storedForm?.shipment_type ,
-              })
-              this.rolecategories=[];
-              this.form.controls['categories_ids'].reset();
-              this.roleoccasions=[];
-              this.form.controls['occasions_ids'].reset();
-              for (const [key, value] of Object.entries(storedForm)) {
-                switch( key ) {
-                  case 'categories_ids' : {
-                    this.rolecategories= value ;
-                    
-                    break ;
-                  }
-                  case 'occasions_ids' : {
-                    this.roleoccasions = value ;
-                   
-                    break ;
-                  }
-                  case 'ratings' : { 
-                    this.rolerates = value;
-                    break ;
-                  }
-                  case 'type' : { 
-                    this.searchSelection = value;
-                    break ;
-                  }
-                }
-              }
-            }
-            else {  
-              this.resetForm()
-            }
-         
-            break ;
-          }
-        }
-
-        this.patchValues();
-      }
-
-      else { 
-        this.form.reset();
-
-        switch(Object.values(params)[0]) { 
-        
-          case 'top_seller' :
-          case 'stores' : {
-            this.searchSelection ='stores';
-            this.type_field = this.searchInputValue ? 'search_results': Object.values(params)[0] ;
-             
-            this.form.patchValue({
-              price_from:null,
-              price_to:null
-            }) 
-          
-            break ;
-          }; 
-        
-          case 'best_products' :
-          case 'products' : {
-            
-            this.type_field = this.searchInputValue ? 'search_results': Object.values(params)[0] ;
-            this.searchSelection ='products';
-            this.tabValue='products'; //here
-            this.form.patchValue({
-              is_promoted:null,
-              shipment_type:'all'
-            })
-        
-            break ;
-          };
-        
-          case 'best_services' :
-          case 'services' :  {
-            this.type_field = this.searchInputValue  ? 'search_results': Object.values(params)[0] ;
-            this.searchSelection ='services'
-            this.tabValue='services'; //here
-            this.roleoccasions=[];
-            this.form.controls['occasions_ids'].reset();
-
-            this.form.patchValue({
-              is_promoted:null
-            })
-            
-            break ;
-          }
-        }
-      }
- 
+      this.patchValues();
     });
-   
-    this.filter_service.getSideFilterRefresh().subscribe((res:any)=>{
-      let new_web_form = JSON.parse(sessionStorage.getItem('web') || '{}')
-      if(res) {  
-        this.filterDateEvent.emit(res)
-         Object.entries(res).forEach(([key, value] :any) => {
-          switch(key) {
-            case 'categories_ids' :{
-              this.form.controls['categories_ids'].reset();
-              this.rolecategories= value.map((res:any)=>{return res.id})
-              break ;
-            }
-            case 'occasions_ids' :{
-              this.form.controls['occasions_ids'].reset();
-              this.roleoccasions= value.map((res:any)=>{return res.id})
-              break ;
-            }
-            case 'ratings' :{
-              this.form.controls['ratings'].reset();
-              this.rolerates= value.map((res:any)=>{return res.value})
-              break ;
-            }
-            case 'shipment_type' :{
-              // console.log("res.shipment_type[0]",res.shipment_type )
-              if(res?.shipment_type?.length!=0 && res?.shipment_type!='all') { //res.shipment_type[0]
-                this.form.patchValue({
-                  shipment_type:res.shipment_type 
-                })
-              }
-              else {
-                this.form.patchValue({
-                  shipment_type:'all'
-                })
-              }
-              new_web_form.shipment_type=this.form.value.shipment_type
-            }
-          }
+  }
 
-          if(Object.keys(sessionStorage.getItem('web')||'{}').length!=0) {
-            // let new_web_form = JSON.parse(sessionStorage.getItem('web') || '{}')
-            if(Object.keys(new_web_form).length!=0) {
-              for (const [key, value] of Object.entries(new_web_form)) {
-                switch( key ) {
-                  case 'categories_ids' : {
-                    new_web_form['categories_ids'] = this.rolecategories  ;
-                    break ;
-                  }
+  private setupSideFilterObserver(): void {
+    this.filter_service.getSideFilterRefresh().subscribe((res: any) => {
+      if (this.destroy$) return;
 
-                  case 'occasions_ids' : {
-                    new_web_form['occasions_ids'] = this.roleoccasions  ;
-                    break ;
-                  }
-
-                  case 'ratings' : { 
-                    new_web_form['ratings'] = this.rolerates  ;
-                    break ;
-                  }
-
-                  case 'shipment_type' :{
-                   
-                    if((res?.shipment_type.length!=0 ) ) { //  && res.shipment_type!='all' && res.shipment_type[0]!='all'
-                      this.form.patchValue({
-                        shipment_type:new_web_form.shipment_type
-                      })
-                    }
-                    else {
-                      this.form.patchValue({
-                        shipment_type:'all'
-                      })
-                    }
-                  }
-                }
-              }
-            }
-             
-            sessionStorage.setItem('web',JSON.stringify(new_web_form))
-          }
-        });
-        this.patchValues(); 
+      if (res) {
+        this.updateFormFromSideFilter(res);
       }
-    })
+    });
+  }
 
-    this.filter_service.getRefreshSideFilter().subscribe((res:any)=>{
-     if(res==null) {
-      this.form.reset();
-      this.rolecategories  = [];
-      this.roleoccasions = [];
-      this.rolerates =[]
-     
+  private setupRefreshSideFilterObserver(): void {
+    this.filter_service.getRefreshSideFilter().subscribe((res: any) => {
+      if (this.destroy$) return;
+
+      if (res == null) {
+        this.resetForm();
+      }
+    });
+  }
+
+  private updateFormFromSideFilter(res: any): void {
+    let new_web_form = JSON.parse(localStorage.getItem('web') || '{}');
+
+    Object.entries(res).forEach(([key, value]: any) => {
+      switch(key) {
+        case 'categories_ids': {
+          this.form.controls['categories_ids'].reset();
+          this.rolecategories = value.map((res: any) => res.id);
+          break;
+        }
+        case 'occasions_ids': {
+          this.form.controls['occasions_ids'].reset();
+          this.roleoccasions = value.map((res: any) => res.id);
+          break;
+        }
+        case 'ratings': {
+          this.form.controls['ratings'].reset();
+          this.rolerates = value.map((res: any) => res.value || res.id);
+          break;
+        }
+        case 'shipment_type': {
+          if (value && value !== 'all') {
+            this.form.patchValue({
+              shipment_type: value
+            });
+          } else {
+            this.form.patchValue({
+              shipment_type: 'all'
+            });
+          }
+          new_web_form.shipment_type = this.form.value.shipment_type;
+          break;
+        }
+      }
+    });
+
+    this.updateWebForm(new_web_form);
+    this.patchValues();
+    this.filterDateEvent.emit(res);
+  }
+
+  private updateWebForm(new_web_form: any): void {
+    if (Object.keys(new_web_form).length !== 0) {
+      new_web_form.categories_ids = this.rolecategories;
+      new_web_form.occasions_ids = this.roleoccasions;
+      new_web_form.ratings = this.rolerates;
+      new_web_form.shipment_type = this.form.value.shipment_type;
+
+      localStorage.setItem('web', JSON.stringify(new_web_form));
+    }
+  }
+
+  private setupRouteListener(): void {
+    this.route.queryParams.subscribe((params: any) => {
+      if (this.destroy$) return;
+
+      this.values = Object.values(params);
+      this.values = [Number(...this.values)];
+
+      if (Object.keys(params)[0] !== 'type') {
+        this.handleNonTypeParams(params);
+      } else {
+        this.handleTypeParams(params);
+      }
+    });
+  }
+
+  private handleNonTypeParams(params: any): void {
+    const paramType = Object.keys(params)[0];
+
+    switch(paramType) {
+      case 'category':
+        this.handleCategoryParams();
+        break;
+      case 'occasion':
+        this.handleOccasionParams();
+        break;
+      case 'web':
+        this.handleWebParams();
+        break;
+    }
+  }
+
+  private handleCategoryParams(): void {
+    this.form.controls['categories_ids'].reset();
+    this.form.controls['ratings'].reset();
+    this.rolecategories = [];
+    this.rolerates = [];
+    this.searchSelection = null;
+    this.type_field = 'category';
+    
+    this.rolecategories = this.values;
+    this.form.patchValue({
+      price_from: null,
+      price_to: null,
+    });
+    this.patchValues();
+  }
+
+  private handleOccasionParams(): void {
+    this.searchSelection = null;
+    this.form.controls['occasions_ids'].reset();
+    this.form.controls['ratings'].reset();
+    this.roleoccasions = [];
+    this.rolerates = [];
+    this.type_field = 'occasion';
+    this.roleoccasions = this.values;
+    this.form.patchValue({
+      is_promoted: null,
+      shipment_type: 'all'
+    });
+    this.patchValues();
+  }
+
+  private handleWebParams(): void {
+    let storedForm: any = JSON.parse(localStorage.getItem('web') || '{}');
+
+    if (Object.keys(storedForm).length !== 0) {
+      this.type_field = 'filter_result';
+      this.searchSelection = null;
+      this.filter_service.setRefreshTitle({ title: 'filter_result', value: this.searchInputValue });
+
       this.form.patchValue({
-        is_promoted:null,
-        shipment_type:'all'
-      })
-      this.filterDateEvent.emit([])
-     }
-    })
- 
-  } 
-  
+        price_from: storedForm?.price_from,
+        price_to: storedForm?.price_to,
+        is_promoted: storedForm?.is_promoted,
+        shipment_type: storedForm?.shipment_type || 'all',
+      });
+
+      this.rolecategories = [];
+      this.roleoccasions = [];
+      this.rolerates = [];
+      this.form.controls['categories_ids'].reset();
+      this.form.controls['occasions_ids'].reset();
+      this.form.controls['ratings'].reset();
+
+      for (const [key, value] of Object.entries(storedForm)) {
+        switch(key) {
+          case 'categories_ids':
+            this.rolecategories = value as any[];
+            break;
+          case 'occasions_ids':
+            this.roleoccasions = value as any[];
+            break;
+          case 'ratings':
+            this.rolerates = value as any[];
+            break;
+          case 'type':
+            this.searchSelection = value;
+            break;
+        }
+      }
+      this.patchValues();
+    } else {
+      this.resetForm();
+    }
+  }
+
+  private handleTypeParams(params: any): void {
+    this.form.reset();
+
+    const typeValue = Object.values(params)[0];
+
+    switch(typeValue) {
+      case 'top_seller':
+      case 'stores':
+        this.handleStoresType();
+        break;
+      case 'best_products':
+      case 'products':
+        this.handleProductsType();
+        break;
+      case 'best_services':
+      case 'services':
+        this.handleServicesType();
+        break;
+    }
+  }
+
+  private handleStoresType(): void {
+    this.searchSelection = 'stores';
+    this.type_field = this.searchInputValue ? 'search_results' : Object.values(this.route.snapshot.queryParams)[0];
+    this.form.patchValue({
+      price_from: null,
+      price_to: null,
+      shipment_type: 'all'
+    });
+  }
+
+  private handleProductsType(): void {
+    this.type_field = this.searchInputValue ? 'search_results' : Object.values(this.route.snapshot.queryParams)[0];
+    this.searchSelection = 'products';
+    this.tabValue = 'products';
+    this.form.patchValue({
+      is_promoted: null,
+      shipment_type: 'all'
+    });
+  }
+
+  private handleServicesType(): void {
+    this.type_field = this.searchInputValue ? 'search_results' : Object.values(this.route.snapshot.queryParams)[0];
+    this.searchSelection = 'services';
+    this.tabValue = 'services';
+    this.roleoccasions = [];
+    this.form.controls['occasions_ids'].reset();
+    this.form.patchValue({
+      is_promoted: null,
+      shipment_type: 'all'
+    });
+  }
+
   ngOnInit(): void {
-   
+    this.categoryList();
+    this.occasionsList();
+
     merge(
       this.changeSubject.pipe(map(() => ({ type: 'normal' }))),
       this.priceChangeSubject.pipe(map(() => ({ type: 'price' })))
     )
-    .pipe(switchMap((e:any) => {
+    .pipe(
+      switchMap((e: any) => {
         const waitTime = e.type === 'price' ? 3000 : 1500;
         return timer(waitTime).pipe(map(() => e.type));
       })
@@ -397,260 +399,259 @@ export class SideFilterComponent implements OnInit {
       this.applyForm();
     });
   }
- 
+
   ngAfterViewInit() {
-    timer(100).subscribe(()=>{
-      let SubSelectedForm:any =JSON.parse(sessionStorage.getItem('SubSelectedForm')|| '{}');
-      if(SubSelectedForm.length!=0) {
-        this.filterDateEvent.emit(SubSelectedForm)
+    timer(100).subscribe(() => {
+      let SubSelectedForm: any = JSON.parse(localStorage.getItem('SubSelectedForm') || '{}');
+      if (Object.keys(SubSelectedForm).length !== 0) {
+        this.filterDateEvent.emit(SubSelectedForm);
       }
-    })
+    });
   }
-   
-  Categories():FormArray {
+
+  ngOnDestroy() {
+    this.destroy$ = true;
+  }
+
+  Categories(): FormArray {
     return this.form.get('categories_ids') as FormArray;
   }
 
-  Occasions():FormArray {
+  Occasions(): FormArray {
     return this.form.get('occasions_ids') as FormArray;
   }
 
-  Rates():FormArray {
+  Rates(): FormArray {
     return this.form.get('ratings') as FormArray;
   }
 
-  categoryList(){
-    this.public_service.homeCategories.subscribe((categories:any)=>{
-      this.categories=categories;
-      this.categories.map((control:any,i:any) => {
-        if (this.rolecategories.indexOf(control.id) !== -1) {
-          this.Categories().push(this.formBuilder.control(true)) 
-        }
-        else {
-          this.Categories().push(this.formBuilder.control(false))
+  categoryList() {
+    this.public_service.homeCategories.subscribe((categories: any) => {
+      if (this.destroy$) return;
+
+      this.categories = categories;
+      this.Categories().clear();
+      
+      this.categories.forEach((category: any, i: number) => {
+        const isSelected = this.rolecategories.includes(category.id);
+        this.Categories().push(this.formBuilder.control(isSelected));
+      });
+    });
+  }
+
+  occasionsList() {
+    this.public_service.homeOccasions.pipe(map((response: any) => response)).subscribe((occasions: any) => {
+      if (this.destroy$) return;
+
+      this.occasions = occasions;
+      this.Occasions().clear();
+      
+      this.occasions.forEach((occasion: any, i: number) => {
+        const isSelected = this.roleoccasions.includes(occasion.id);
+        this.Occasions().push(this.formBuilder.control(isSelected));
+      });
+    });
+  }
+
+  patchValues() {
+    // تحديث الفورم بناء على القيم المحددة
+    if (this.categories && this.categories.length > 0) {
+      this.categories.forEach((category: any, i: number) => {
+        const isSelected = this.rolecategories.includes(category.id);
+        if (this.Categories().length > i) {
+          this.Categories().at(i).patchValue(isSelected);
         }
       });
-    })
-  } 
-  
-  occasionsList() {
-    this.public_service.homeOccasions.pipe(map((response:any)=>response)).subscribe((occasions:any)=>{
-    this.occasions=occasions;
-    this.occasions.map((control:any,i:any) => {
-      if (this.roleoccasions.indexOf(control.id) !== -1) {
-        this.Occasions().push(this.formBuilder.control(true)) 
-      }
-      else {
-        this.Occasions().push(this.formBuilder.control(false))
-      }
-    });
-    })
-  }
-  
-  patchValues() {
-    this.categories.map((perm:any, i:any) => {
-      if (this.rolecategories.indexOf(perm.id) !== -1) {
-        this.Categories().at(i).patchValue(true)
-      }
-    })
+    }
 
-    this.occasions.map((perm:any, i:any) => {
-      if (this.roleoccasions.indexOf(perm.id) !== -1) {
-        this.Occasions().at(i).patchValue(true)
-      }
-    })
+    if (this.occasions && this.occasions.length > 0) {
+      this.occasions.forEach((occasion: any, i: number) => {
+        const isSelected = this.roleoccasions.includes(occasion.id);
+        if (this.Occasions().length > i) {
+          this.Occasions().at(i).patchValue(isSelected);
+        }
+      });
+    }
 
-    this.rates.map((perm:any, i:any) => {
-      if (this.rolerates.indexOf(perm.id) !== -1) {
-        this.Rates().at(i).patchValue(true)
-      }
-    })
+    if (this.rates && this.rates.length > 0) {
+      this.rates.forEach((rate: any, i: number) => {
+        const isSelected = this.rolerates.includes(rate.id);
+        if (this.Rates().length > i) {
+          this.Rates().at(i).patchValue(isSelected);
+        }
+      });
+    }
   }
- 
+
   applyForm() {
-    this.filter_service.setRefreshTitle({title:'filter_result', value:this.searchInputValue})
-    this.selectedCategoriesId= this.form.value.categories_ids.map((checked:any, i:any) => checked ? this.categories[i].id : null).filter((value:any) => value !== null);
-    this.selectedOccasionsId= this.form.value.occasions_ids.map((checked:any, i:any) => checked ? this.occasions[i].id : null).filter((value:any) => value !== null);
-    this.selectedRatingsId= this.form.value.ratings.map((checked:any, i:any) => checked ? this.rates[i].id: null).filter((value:any) => value !== null);
+    if (this.destroy$) return;
+
+    this.filter_service.setRefreshTitle({ title: 'filter_result', value: this.searchInputValue });
+    
+    this.selectedCategoriesId = this.form.value.categories_ids
+      .map((checked: any, i: any) => checked ? this.categories[i]?.id : null)
+      .filter((value: any) => value !== null);
+
+    this.selectedOccasionsId = this.form.value.occasions_ids
+      .map((checked: any, i: any) => checked ? this.occasions[i]?.id : null)
+      .filter((value: any) => value !== null);
+
+    this.selectedRatingsId = this.form.value.ratings
+      .map((checked: any, i: any) => checked ? this.rates[i]?.id : null)
+      .filter((value: any) => value !== null);
+
     this.sendForm = {
-      categories_ids: this.selectedCategoriesId, 
+      categories_ids: this.selectedCategoriesId,
       occasions_ids: this.selectedOccasionsId,
       ratings: this.selectedRatingsId,
-      shipment_type :this.form.value.shipment_type ,
-      is_promoted:this.form.value.is_promoted ,
-      price_from : this.form.value.price_from ,
-      price_to : this.form.value.price_to ,
-      type:null,
-      from_web:1,
-      search_by_name:this.searchInputValue?this.searchInputValue:null,
-      // shipment_type:this.shipment_type || null
-    }
- 
+      shipment_type: this.form.value.shipment_type,
+      is_promoted: this.form.value.is_promoted,
+      price_from: this.form.value.price_from,
+      price_to: this.form.value.price_to,
+      type: null,
+      from_web: 1,
+      search_by_name: this.searchInputValue ? this.searchInputValue : null,
+    };
+
+    // تنظيف الفورم من القيم الفارغة
+    this.cleanForm();
+
+    this.setFormType();
+
+    this.navigateAndSave();
+  }
+
+  private cleanForm(): void {
     for (const [key, value] of Object.entries(this.sendForm)) {
-      if(value==null && !Array.isArray(value)) {
-       delete this.sendForm[key]
-      }
-      else if(Array.isArray(value) ) {
-        if(value.length==0) {
-          delete this.sendForm[key]  
+      if (value == null && !Array.isArray(value)) {
+        delete this.sendForm[key];
+      } else if (Array.isArray(value)) {
+        if (value.length == 0) {
+          delete this.sendForm[key];
         }
       }
     }
-    
+  }
+
+  private setFormType(): void {
     switch(this.type_field) {
-      case 'occasion' :  {
-        this.sendForm.type=this.tabValue;  //get type from tabs
-        // this.form.patchValue({
-        //   is_promoted:null
-        // })
-        break ;
-      };
-     
-      case 'products' :
-      case 'services' :
-      case 'best_products' :
-      case 'best_services' : {
-        this.sendForm.type=this.searchSelection ;  //get type from select box
-        // this.form.patchValue({
-        //   is_promoted:null
-        // })
-        break ;
-      };
-       
-      case 'category' :  
-      case 'stores' :
-      case 'top_seller': {
-        this.sendForm.type=null
-        // this.form.patchValue({
-        //   price_from : null,
-        //   price_to :  null,
-        // })
-        break ;
-      };
-
-      case 'search_results' :{
-        if(this.searchSelection=='products' || this.searchSelection=='services') {
-          this.sendForm.type=this.searchSelection   //get type from select box
-          // this.form.patchValue({
-          //   is_promoted:null
-          // })
+      case 'occasion':
+        this.sendForm.type = this.tabValue;
+        break;
+      case 'products':
+      case 'services':
+      case 'best_products':
+      case 'best_services':
+        this.sendForm.type = this.searchSelection;
+        break;
+      case 'category':
+      case 'stores':
+      case 'top_seller':
+        this.sendForm.type = null;
+        break;
+      case 'search_results':
+        if (this.searchSelection === 'products' || this.searchSelection === 'services') {
+          this.sendForm.type = this.searchSelection;
+        } else if (this.searchSelection === 'stores') {
+          this.sendForm.type = null;
         }
-        else if(this.searchSelection=='stores'){
-          this.sendForm.type=null
-          this.form.patchValue({
-            price_from : null,
-            price_to :  null,
-          })
-        }
-        break ;
-      };
+        break;
+      case 'filter_result':
+        this.sendForm.type = this.searchSelection;
+        break;
+    }
+  }
 
-      case 'filter_result' :{
-        //  if(this.sendForm.is_promoted) { //store so no type
-        //   this.searchSelection =null;
-        //  }
-        //  if(!this.sendForm.is_promoted) { // type
-      
-          this.type_field=='filter_result' 
-        //  if(this.sendForm?.search_by_name) { // search type
-           this.sendForm.type=this.searchSelection  
-           
-        //  }
-       //   else { // occasion type
-         //    this.sendForm.type=this.tabValue  
-        //  }
-        
-        // }
-        break ;
-      };
+  private navigateAndSave(): void {
+    if (this.searchInputValue) {
+      this.router.navigate(['/filter'], { queryParams: { 'web': (10 * Math.random()).toFixed(), 'key': this.searchInputValue } });
+    } else {
+      this.router.navigate(['/filter'], { queryParams: { 'web': (10 * Math.random()).toFixed() } });
     }
-   
-    if(this.searchInputValue) {
-      this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() , 'key':this.searchInputValue } }) 
-      // this.top_service.setLocalSearchRefresh(this.searchInputValue)
-      // this.top_service.setPublicSearchRefresh(null)
-    }
-    else {
-      // timer(1000).subscribe((res:any)=>{
-       this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() } }) 
-      // this.top_service.setPublicSearchRefresh(null)
-      // })
-    }
-    // this.router.navigate(['/filter'], {queryParams: { 'web': (10*Math.random()).toFixed() } }) |
-  
-    sessionStorage.setItem('web',JSON.stringify(this.sendForm))
-    // this.viewPortScroller.scrollToPosition([0, 0]);
+
+    localStorage.setItem('web', JSON.stringify(this.sendForm));
 
     window.scrollTo({
-      top:  0,
+      top: 0,
       behavior: 'smooth',
-    }) ;
-    
+    });
   }
- 
-  resetForm(){
+
+  resetForm() {
     this.form.reset();
-    this.rolecategories  = [];
+    this.rolecategories = [];
     this.roleoccasions = [];
-    this.rolerates =[]
+    this.rolerates = [];
    
     this.form.patchValue({
-      is_promoted:null,
-      shipment_type:'all'
-    })
-    this.filterDateEvent.emit([])
-     
-    sessionStorage.removeItem('SubSelectedForm')
-    let storedWeb:any = sessionStorage.getItem('web');
-    if(storedWeb) { 
-      let storedForm=JSON.parse(storedWeb)  
-      if(storedForm?.type) { 
-        if(this.searchInputValue) {
-          this.router.navigate(['/filter'], {queryParams: { type : storedForm?.type , 'search':this.searchInputValue} }) 
+      is_promoted: null,
+      shipment_type: 'all'
+    });
+
+    this.filterDateEvent.emit([]);
+
+    localStorage.removeItem('SubSelectedForm');
+    
+    let storedWeb: any = localStorage.getItem('web');
+    if (storedWeb) {
+      let storedForm = JSON.parse(storedWeb);
+      if (storedForm?.type) {
+        if (this.searchInputValue) {
+          this.router.navigate(['/filter'], { queryParams: { type: storedForm?.type, 'search': this.searchInputValue } });
+        } else {
+          this.router.navigate(['/filter'], { queryParams: { type: storedForm?.type } });
         }
-        else {
-          this.router.navigate(['/filter'], {queryParams: { type : storedForm?.type}}) 
+        localStorage.removeItem('web');
+      } else {
+        if (this.searchInputValue) {
+          this.router.navigate(['/filter'], { queryParams: { type: 'stores', 'search': this.searchInputValue } });
+        } else {
+          this.router.navigate(['/filter'], { queryParams: { type: 'stores' } });
         }
-       
-        sessionStorage.removeItem('web');
-      }
-      else { 
-        if(this.searchInputValue) { 
-          this.router.navigate(['/filter'], {queryParams: { type:'stores' , 'search':this.searchInputValue} }) 
-        }
-        else {
-          this.router.navigate(['/filter'], {queryParams: { type:'stores' } }) 
-        }
-        
-        sessionStorage.removeItem('web');
+        localStorage.removeItem('web');
       }
     }
-   
+
     window.scrollTo({
-      top:  0,
+      top: 0,
       behavior: 'smooth',
-    }) ;
-  }
- 
-  changeFilter() {
-    this.changeSubject.next(true); 
-    this.getFormDate();
-  }
- 
-  changePriceFilter(){
-    this.priceChangeSubject.next(true)
-    this.getFormDate();
-   
+    });
   }
 
-  getFormDate(){   
-    const selectedCategoriesObj= this.form.value.categories_ids.map((checked:any, i:any) => checked ? this.categories[i] : null).filter((value:any) => value !== null);
-    const selectedOccasionsObj= this.form.value.occasions_ids.map((checked:any, i:any) => checked ? this.occasions[i] : null).filter((value:any) => value !== null);
-    const selectedRatingsObj= this.form.value.ratings.map((checked:any, i:any) => checked ? this.rates[i] : null).filter((value:any) => value !== null); 
-    this.filterDateEvent.emit({categories_ids:selectedCategoriesObj,occasions_ids:selectedOccasionsObj,ratings:selectedRatingsObj,shipment_type:[this.form.value.shipment_type]})
-    sessionStorage.setItem('SubSelectedForm',JSON.stringify({categories_ids:selectedCategoriesObj,occasions_ids:selectedOccasionsObj,ratings:selectedRatingsObj,shipment_type:this.form.value.shipment_type})||'{}')
-    this.filter_service.setRefreshSideFilter({categories_ids:selectedCategoriesObj,occasions_ids:selectedOccasionsObj,ratings:selectedRatingsObj,shipment_type:[this.form.value.shipment_type]})
-   // console.log("selectedRatingsObj",selectedRatingsObj)
+  changeFilter() {
+    this.changeSubject.next(true);
+    this.getFormDate();
   }
+
+  changePriceFilter() {
+    this.priceChangeSubject.next(true);
+    this.getFormDate();
+  }
+
+  getFormDate() {
+    const selectedCategoriesObj = this.form.value.categories_ids
+      .map((checked: any, i: any) => checked ? this.categories[i] : null)
+      .filter((value: any) => value !== null);
   
-} 
+    const selectedOccasionsObj = this.form.value.occasions_ids
+      .map((checked: any, i: any) => checked ? this.occasions[i] : null)
+      .filter((value: any) => value !== null);
+  
+    const selectedRatingsObj = this.form.value.ratings
+      .map((checked: any, i: any) => checked ? this.rates[i] : null)
+      .filter((value: any) => value !== null);
+  
+    const filterData = {
+      categories_ids: selectedCategoriesObj,
+      occasions_ids: selectedOccasionsObj,
+      ratings: selectedRatingsObj,
+      shipment_type: this.form.value.shipment_type
+    };
+  
+    console.log('Sending filter data:', filterData); // إضافة console.log
+    
+    this.filterDateEvent.emit(filterData);
+    localStorage.setItem('SubSelectedForm', JSON.stringify(filterData));
+    this.filter_service.setRefreshSideFilter(filterData);
+  }
+}

@@ -55,7 +55,7 @@ export class SignupComponent implements OnInit {
       name:[null,Validators.required] ,
       country_code:[null,  Validators.required ],
       phone:[ null,  Validators.required ],
-      intl_phone:[null,  Validators.required ],
+      intl_phone:[null, Validators.required ],
       // phone:[(this.phone ? this.phone :null) , [ Validators.required , Validators.pattern("^(5)([0-9]){8}$") ]], // 9 numbers start with 5
       city_id:[null,Validators.required] ,
       email:[null,Validators.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.com$/)] ,
@@ -79,6 +79,13 @@ export class SignupComponent implements OnInit {
     }
 
     this.allCities();
+  }
+  
+  blockInvalidPaste(e: ClipboardEvent) {
+    const text = e.clipboardData?.getData('text') ?? '';
+    if (/\D/.test(text)) {
+      e.preventDefault(); // يمنع اللصق كله
+    }
   }
   
   // onProfileChange(event:any) {
