@@ -93,6 +93,13 @@ export class SoftCheckoutFormComponent implements OnInit {
     });
   }
   
+  blockInvalidPaste(e: ClipboardEvent) {
+    const text = e.clipboardData?.getData('text') ?? '';
+    if (/\D/.test(text)) {
+      e.preventDefault(); // يمنع اللصق كله
+    }
+  }
+  
   getPhoneNumber() {
     this.form.patchValue({
       receiver_phone_number:this.form.value.intl_phone?.internationalNumber

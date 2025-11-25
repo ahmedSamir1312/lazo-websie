@@ -1,7 +1,7 @@
 <form [formGroup]="form" class="mb-3 position-relative side_filter">  
     <accordion>  
         @if(mob_toggle_filter) {  
-        <p class="reset">  
+        <p class="reset">   
             <a class="text-danger w-100 mt-2" (click)="resetForm()" href="javascript:void(0);" role="button"> {{'BUTTONS.RESET'|translate}} </a>
         </p> 
     }

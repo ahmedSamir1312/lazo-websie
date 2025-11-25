@@ -23,7 +23,7 @@
                 [separateDialCode]="false" 
                 [selectedCountryISO]="CountryISO.SaudiArabia"  
                 [phoneValidation]="true" 
-                formControlName="intl_phone" (input)="getPhoneNumber()" #phoneInputWrapper> </ngx-intl-tel-input>
+                formControlName="intl_phone" (input)="getPhoneNumber()" #phoneInputWrapper (paste)="blockInvalidPaste($event)"> </ngx-intl-tel-input>
         
                 @if( f.intl_phone.touched && f.intl_phone.errors) { 
                     <div class="errors">

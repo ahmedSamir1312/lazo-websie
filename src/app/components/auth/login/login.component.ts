@@ -72,6 +72,13 @@ export class LoginComponent implements OnInit {
   //   }
   // }
 
+  blockInvalidPaste(e: ClipboardEvent) {
+    const text = e.clipboardData?.getData('text') ?? '';
+    if (/\D/.test(text)) {
+      e.preventDefault(); // يمنع اللصق كله
+    }
+  }
+  
   goSignUp() {
     if(this.phone!='' && this.path!='') {
       this.router.navigate(['/auth/signup'], {queryParams: {phone:this.itel_phone ,path:this.path}});  

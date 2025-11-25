@@ -222,14 +222,17 @@ export class SignupComponent implements OnInit {
         this.toastr.success(res?.message ,'Success');
         // this.router.navigate(['/','signup',this.form.value.phone]) 
         sessionStorage.setItem('signup_form',JSON.stringify(this.form.value))
-
-        if (this.path=='') {
-          this.router.navigate(['/auth','signup',this.form.value.intl_phone?.internationalNumber]) 
-         }
-         else {
-          this.router.navigate(['/auth','signup',this.form.value.intl_phone?.internationalNumber], {queryParams: {path:this.path}}); 
-         }
-
+        if(res?.is_exist==true) {
+          this.router.navigate(['/auth','login',this.form.value.intl_phone?.internationalNumber]) 
+        }else {
+          if (this.path=='') {
+            this.router.navigate(['/auth','signup',this.form.value.intl_phone?.internationalNumber]) 
+           }
+           else {
+            this.router.navigate(['/auth','signup',this.form.value.intl_phone?.internationalNumber], {queryParams: {path:this.path}}); 
+           }
+        }
+         
       }
       else {
         this.toastr.error(res?.errors[0],'Error');

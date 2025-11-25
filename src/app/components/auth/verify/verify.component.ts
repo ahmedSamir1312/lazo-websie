@@ -52,10 +52,10 @@ export class VerifyComponent implements OnInit  {
     Aos.init();  
     if(this.data) {
      //console.log('verify' ,this.data)
-      this.verify_profile=true;
-      this.itel_phone=this.data?.phone
+      this.verify_profile = true;
+      this.itel_phone = this.data?.phone
       this.phone  = (this.data?.phone)?.replace('+', '')?.split(' ')?.slice(1)?.join(''); 
-      this.country_code =(this.data?.phone)?.replace('+', '')?.split(' ')[0] ;
+      this.country_code = (this.data?.phone)?.replace('+', '')?.split(' ')[0] ;
     }
     else {
       this.itel_phone =(this.route.snapshot.params['phone'])  ;
@@ -121,8 +121,7 @@ export class VerifyComponent implements OnInit  {
             }
          }
          else {
-         
-          this.verify.emit(res?.status);
+           this.verify.emit(res?.status);
          }
       }
       else {

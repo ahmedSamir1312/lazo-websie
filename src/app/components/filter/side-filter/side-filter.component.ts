@@ -153,11 +153,118 @@ export class SideFilterComponent implements OnInit, OnDestroy {
   private setupSideFilterObserver(): void {
     this.filter_service.getSideFilterRefresh().subscribe((res: any) => {
       if (this.destroy$) return;
-
-      if (res) {
+  
+      console.log('Received side filter update:', res);
+  
+      if (res && Object.keys(res).length === 0) {
+        // إذا كانت البيانات فارغة، امسح الفورم
+        this.resetForm();
+      } else if (res && res.type === 'removal') {
+        // إذا كان تحديث حذف عنصر
+        this.handleItemRemoval(res);
+      } else if (res && res.type === 'url_params') {
+        // إذا كان تحديث من URL parameters
+        this.handleUrlParamsUpdate(res);
+      } else if (res) {
         this.updateFormFromSideFilter(res);
       }
     });
+  }
+  private handleUrlParamsUpdate(urlParamsData: any): void {
+    const params = urlParamsData.params;
+    const updatedSendObject = urlParamsData.send_object;
+    
+    console.log('Handling URL params update:', params);
+    console.log('Updated send object:', updatedSendObject);
+  
+    // تحديث القيم المحددة بناءً على الـ URL parameters
+    if (params['category']) {
+      const categoryId = params['category'];
+      if (updatedSendObject.categories_ids) {
+        this.rolecategories = updatedSendObject.categories_ids.map((cat: any) => cat.id);
+      } else {
+        this.rolecategories = [categoryId];
+      }
+    }
+    
+    if (params['occasion']) {
+      const occasionId = params['occasion'];
+      if (updatedSendObject.occasions_ids) {
+        this.roleoccasions = updatedSendObject.occasions_ids.map((occ: any) => occ.id);
+      } else {
+        this.roleoccasions = [occasionId];
+      }
+    }
+  
+    // تحديث الفورم مع القيم الجديدة
+    this.patchValues();
+    
+    console.log('After URL params update - rolecategories:', this.rolecategories);
+    console.log('After URL params update - roleoccasions:', this.roleoccasions);
+  }
+  // أضف هذه الدالة الجديدة لمعالجة حذف العناصر
+  private handleItemRemoval(removalData: any): void {
+    const removedItem = removalData.item;
+    const updatedSendObject = removalData.send_object;
+    
+    console.log('Handling item removal:', removedItem);
+    console.log('Updated send object:', updatedSendObject);
+  
+    // تحديث القيم المحددة بناءً على العنصر المحذوف
+    switch(removedItem.type) {
+      case 'category':
+        if (updatedSendObject.categories_ids) {
+          this.rolecategories = updatedSendObject.categories_ids.map((cat: any) => cat.id);
+        } else {
+          this.rolecategories = [];
+        }
+        break;
+        
+      case 'occasion':
+        if (updatedSendObject.occasions_ids) {
+          this.roleoccasions = updatedSendObject.occasions_ids.map((occ: any) => occ.id);
+        } else {
+          this.roleoccasions = [];
+        }
+        break;
+        
+      case 'rating':
+        if (updatedSendObject.ratings) {
+          this.rolerates = updatedSendObject.ratings.map((rating: any) => rating.id);
+        } else {
+          this.rolerates = [];
+        }
+        break;
+        
+      case 'shipment':
+        this.form.patchValue({
+          shipment_type: 'all'
+        });
+        break;
+    }
+  
+    // تحديث الفورم مع القيم الجديدة
+    this.patchValues();
+    
+    console.log('After removal - rolecategories:', this.rolecategories);
+    console.log('After removal - roleoccasions:', this.roleoccasions);
+    console.log('After removal - rolerates:', this.rolerates);
+  }
+  
+  // وأضف هذه الدالة لمسح الفورم
+  resetForm(): void {
+    this.form.reset();
+    this.rolecategories = [];
+    this.roleoccasions = [];
+    this.rolerates = [];
+    
+    this.form.patchValue({
+      is_promoted: null,
+      shipment_type: 'all'
+    });
+  
+    // إعادة تعيين الـ checkboxes
+    this.patchValues();
   }
 
   private setupRefreshSideFilterObserver(): void {
@@ -276,12 +383,19 @@ export class SideFilterComponent implements OnInit, OnDestroy {
     this.roleoccasions = [];
     this.rolerates = [];
     this.type_field = 'occasion';
+    
+    // استخدام القيم من الـ URL مباشرة
     this.roleoccasions = this.values;
+    
     this.form.patchValue({
       is_promoted: null,
       shipment_type: 'all'
     });
+    
+    // تأكد من تحديث الواجهة مباشرة
     this.patchValues();
+    
+    console.log('Handled occasion params - roleoccasions:', this.roleoccasions);
   }
 
   private handleWebParams(): void {
@@ -325,7 +439,7 @@ export class SideFilterComponent implements OnInit, OnDestroy {
       this.patchValues();
     } else {
       this.resetForm();
-    }
+    } 
   }
 
   private handleTypeParams(params: any): void {
@@ -463,7 +577,7 @@ export class SideFilterComponent implements OnInit, OnDestroy {
         }
       });
     }
-
+  
     if (this.occasions && this.occasions.length > 0) {
       this.occasions.forEach((occasion: any, i: number) => {
         const isSelected = this.roleoccasions.includes(occasion.id);
@@ -472,7 +586,7 @@ export class SideFilterComponent implements OnInit, OnDestroy {
         }
       });
     }
-
+  
     if (this.rates && this.rates.length > 0) {
       this.rates.forEach((rate: any, i: number) => {
         const isSelected = this.rolerates.includes(rate.id);
@@ -481,8 +595,9 @@ export class SideFilterComponent implements OnInit, OnDestroy {
         }
       });
     }
+  
+    console.log('Form values after patching:', this.form.value);
   }
-
   applyForm() {
     if (this.destroy$) return;
 
@@ -576,47 +691,7 @@ export class SideFilterComponent implements OnInit, OnDestroy {
       behavior: 'smooth',
     });
   }
-
-  resetForm() {
-    this.form.reset();
-    this.rolecategories = [];
-    this.roleoccasions = [];
-    this.rolerates = [];
-   
-    this.form.patchValue({
-      is_promoted: null,
-      shipment_type: 'all'
-    });
-
-    this.filterDateEvent.emit([]);
-
-    localStorage.removeItem('SubSelectedForm');
-    
-    let storedWeb: any = localStorage.getItem('web');
-    if (storedWeb) {
-      let storedForm = JSON.parse(storedWeb);
-      if (storedForm?.type) {
-        if (this.searchInputValue) {
-          this.router.navigate(['/filter'], { queryParams: { type: storedForm?.type, 'search': this.searchInputValue } });
-        } else {
-          this.router.navigate(['/filter'], { queryParams: { type: storedForm?.type } });
-        }
-        localStorage.removeItem('web');
-      } else {
-        if (this.searchInputValue) {
-          this.router.navigate(['/filter'], { queryParams: { type: 'stores', 'search': this.searchInputValue } });
-        } else {
-          this.router.navigate(['/filter'], { queryParams: { type: 'stores' } });
-        }
-        localStorage.removeItem('web');
-      }
-    }
-
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
-  }
+ 
 
   changeFilter() {
     this.changeSubject.next(true);

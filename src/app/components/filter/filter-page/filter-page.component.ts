@@ -1120,130 +1120,141 @@ export class FilterPageComponent implements OnInit, OnDestroy {
       this.sub_address = data?.value || '';
     }
   }
-
   private setupRouteListener(): void {
     this.route.queryParams.subscribe((params: any) => {
       if (this.destroy$) return;
-
+  
       this.managePagination = true;
       
       if (Object.keys(params).length == 0) {
         this.router.navigate((['/']));
         return;
       }
-
+  
       console.log('Route params changed:', params);
       
-      // معالجة الـ URL parameters أولاً
-      this.handleRouteParams(params);
+      // إذا كان في URL parameters جديدة (ليست web)، عالجها بشكل خاص
+      if (params['category'] || params['occasion']) {
+        this.handleUrlParamsOnInit(params);
+      }
       
-      // ثم عمل sync للـ selected_values
-      setTimeout(() => {
-        this.syncSelectedValuesWithParams(params);
-      }, 100);
+      // معالجة الـ URL parameters للفلترة
+      this.handleRouteParams(params);
     });
   }
+  // private syncSelectedValuesWithParams(params: any): void {
+  //   console.log('Syncing selected values with URL params:', params);
+    
+  //   // إذا كان في URL parameters جديدة، نبدأ من جديد
+  //   if (params['category'] || params['occasion'] || params['type']) {
+  //     console.log('New URL parameters detected, resetting selected values');
+  //     this.selected_values = [];
+  //     this.send_object = {};
+  //     this.hide_clear_btn = false;
+  //   }
+    
+  //   // معالجة الـ category parameter
+  //   if (params['category']) {
+  //     const categoryId = params['category'];
+  //     console.log('Processing category from URL:', categoryId);
+      
+  //     // تحقق إذا الـ category موجودة بالفعل في selected_values
+  //     const existingCategory = this.selected_values.find((item:any) => 
+  //       item.type === 'category' && item.id == categoryId
+  //     );
+      
+  //     if (!existingCategory) {
+  //       this.loadCategoryName(categoryId).then(categoryName => {
+  //         if (categoryName) {
+  //           const newCategory = {
+  //             id: parseInt(categoryId),
+  //             name: categoryName,
+  //             type: 'category'
+  //           };
+            
+  //           this.selected_values.push(newCategory);
+            
+  //           // تحديث send_object
+  //           if (!this.send_object.categories_ids) {
+  //             this.send_object.categories_ids = [];
+  //           }
+            
+  //           // تحقق إذا الـ category موجودة بالفعل في send_object
+  //           const existingInSendObject = this.send_object.categories_ids.find((cat: any) => cat.id == categoryId);
+  //           if (!existingInSendObject) {
+  //             this.send_object.categories_ids.push(newCategory);
+  //           }
+            
+  //           this.hide_clear_btn = true;
+  //           this.saveSelectedValuesToStorage();
+            
+  //           console.log('Added category from URL:', newCategory);
+  //           console.log('Updated selected_values:', this.selected_values);
+  //         }
+  //       }).catch(error => {
+  //         console.error('Error loading category name:', error);
+  //       });
+  //     }
+  //   }
+    
+  //   // معالجة الـ occasion parameter
+  //   if (params['occasion']) {
+  //     const occasionId = params['occasion'];
+  //     console.log('Processing occasion from URL:', occasionId);
+      
+  //     const existingOccasion = this.selected_values.find((item:any) => 
+  //       item.type === 'occasion' && item.id == occasionId
+  //     );
+      
+  //     if (!existingOccasion) {
+  //       this.loadOccasionName(occasionId).then(occasionName => {
+  //         if (occasionName) {
+  //           const newOccasion = {
+  //             id: parseInt(occasionId),
+  //             name: occasionName,
+  //             type: 'occasion'
+  //           };
+            
+  //           this.selected_values.push(newOccasion);
+            
+  //           // تحديث send_object
+  //           if (!this.send_object.occasions_ids) {
+  //             this.send_object.occasions_ids = [];
+  //           }
+            
+  //           // تحقق إذا الـ occasion موجودة بالفعل في send_object
+  //           const existingInSendObject = this.send_object.occasions_ids.find((occ: any) => occ.id == occasionId);
+  //           if (!existingInSendObject) {
+  //             this.send_object.occasions_ids.push(newOccasion);
+  //           }
+            
+  //           this.hide_clear_btn = true;
+  //           this.saveSelectedValuesToStorage();
+            
+  //           console.log('Added occasion from URL:', newOccasion);
+  //           console.log('Updated selected_values:', this.selected_values);
+  
+  //           // تحديث الـ side menu أيضاً
+  //           this.updateSideMenuForUrlParams(params);
+  //         }
+  //       }).catch(error => {
+  //         console.error('Error loading occasion name:', error);
+  //       });
+  //     }
+  //   }
+  // }
 
-  // إضافة الدالة المطلوبة هنا
-  private syncSelectedValuesWithParams(params: any): void {
-    console.log('Syncing selected values with URL params:', params);
+  private updateSideMenuForUrlParams(params: any): void {
+    // إرسال تحديث للـ side menu لضمان التزامن
+    const updateData = {
+      type: 'url_params',
+      params: params,
+      send_object: this.send_object
+    };
     
-    // إذا كان في URL parameters جديدة، نبدأ من جديد
-    if (params['category'] || params['occasion'] || params['type']) {
-      console.log('New URL parameters detected, resetting selected values');
-      this.selected_values = [];
-      this.send_object = {};
-      this.hide_clear_btn = false;
-    }
-    
-    // معالجة الـ category parameter
-    if (params['category']) {
-      const categoryId = params['category'];
-      console.log('Processing category from URL:', categoryId);
-      
-      // تحقق إذا الـ category موجودة بالفعل في selected_values
-      const existingCategory = this.selected_values.find((item:any) => 
-        item.type === 'category' && item.id == categoryId
-      );
-      
-      if (!existingCategory) {
-        this.loadCategoryName(categoryId).then(categoryName => {
-          if (categoryName) {
-            const newCategory = {
-              id: parseInt(categoryId),
-              name: categoryName,
-              type: 'category'
-            };
-            
-            this.selected_values.push(newCategory);
-            
-            // تحديث send_object
-            if (!this.send_object.categories_ids) {
-              this.send_object.categories_ids = [];
-            }
-            
-            // تحقق إذا الـ category موجودة بالفعل في send_object
-            const existingInSendObject = this.send_object.categories_ids.find((cat: any) => cat.id == categoryId);
-            if (!existingInSendObject) {
-              this.send_object.categories_ids.push(newCategory);
-            }
-            
-            this.hide_clear_btn = true;
-            this.saveSelectedValuesToStorage();
-            
-            console.log('Added category from URL:', newCategory);
-            console.log('Updated selected_values:', this.selected_values);
-          }
-        }).catch(error => {
-          console.error('Error loading category name:', error);
-        });
-      }
-    }
-    
-    // معالجة الـ occasion parameter
-    if (params['occasion']) {
-      const occasionId = params['occasion'];
-      console.log('Processing occasion from URL:', occasionId);
-      
-      const existingOccasion = this.selected_values.find((item:any) => 
-        item.type === 'occasion' && item.id == occasionId
-      );
-      
-      if (!existingOccasion) {
-        this.loadOccasionName(occasionId).then(occasionName => {
-          if (occasionName) {
-            const newOccasion = {
-              id: parseInt(occasionId),
-              name: occasionName,
-              type: 'occasion'
-            };
-            
-            this.selected_values.push(newOccasion);
-            
-            // تحديث send_object
-            if (!this.send_object.occasions_ids) {
-              this.send_object.occasions_ids = [];
-            }
-            
-            // تحقق إذا الـ occasion موجودة بالفعل في send_object
-            const existingInSendObject = this.send_object.occasions_ids.find((occ: any) => occ.id == occasionId);
-            if (!existingInSendObject) {
-              this.send_object.occasions_ids.push(newOccasion);
-            }
-            
-            this.hide_clear_btn = true;
-            this.saveSelectedValuesToStorage();
-            
-            console.log('Added occasion from URL:', newOccasion);
-            console.log('Updated selected_values:', this.selected_values);
-          }
-        }).catch(error => {
-          console.error('Error loading occasion name:', error);
-        });
-      }
-    }
+    this.filter_service.setSideFilterRefresh(updateData);
+    console.log('Sent URL params update to side menu:', updateData);
   }
-
   // دالة لتحميل اسم الـ category من الـ ID
   private async loadCategoryName(categoryId: string): Promise<string> {
     return new Promise((resolve, reject) => {
@@ -1280,34 +1291,40 @@ export class FilterPageComponent implements OnInit, OnDestroy {
   }
 
   // دالة لتحميل اسم الـ occasion من الـ ID
-  private async loadOccasionName(occasionId: string): Promise<string> {
-    return new Promise((resolve, reject) => {
-      // جرب أولاً من الـ occasions الموجود في الذاكرة
-      if (this.occasions && this.occasions.length > 0) {
-        const occasion = this.occasions.find(occ => occ.id == occasionId);
-        if (occasion) {
-          resolve(occasion.name);
-          return;
-        }
+private async loadOccasionName(occasionId: string): Promise<string> {
+  return new Promise((resolve, reject) => {
+    // جرب أولاً من الـ occasions الموجود في الذاكرة
+    if (this.occasions && this.occasions.length > 0) {
+      const occasion = this.occasions.find(occ => occ.id == occasionId);
+      if (occasion) {
+        console.log('Found occasion in memory:', occasion);
+        resolve(occasion.name);
+        return;
       }
-      
-      // إذا مش موجود، استخدم الـ service
-      this.public_service.homeOccasions.subscribe({
-        next: (occasions: any[]) => {
-          const occasion = occasions.find(occ => occ.id == occasionId);
-          if (occasion) {
-            resolve(occasion.name);
-          } else {
-            resolve(`Occasion ${occasionId}`);
-          }
-        },
-        error: (error) => {
-          console.error('Error loading occasions:', error);
+    }
+    
+    // إذا مش موجود، استخدم الـ service
+    console.log('Loading occasion from service...');
+    this.public_service.homeOccasions.subscribe({
+      next: (occasions: any[]) => {
+        console.log('Occasions loaded from service:', occasions);
+        const occasion = occasions.find(occ => occ.id == occasionId);
+        if (occasion) {
+          console.log('Found occasion:', occasion);
+          resolve(occasion.name);
+        } else {
+          console.warn('Occasion not found, using default name');
           resolve(`Occasion ${occasionId}`);
         }
-      });
+      },
+      error: (error) => {
+        console.error('Error loading occasions:', error);
+        resolve(`Occasion ${occasionId}`);
+      }
     });
-  }
+  });
+}
+ 
 
   private loadCategoriesAndOccasions(): void {
     // تحميل الـ categories
@@ -1315,24 +1332,56 @@ export class FilterPageComponent implements OnInit, OnDestroy {
       next: (categories: any[]) => {
         this.categories = categories;
         console.log('Loaded categories:', this.categories);
+        
+        // بعد تحميل الـ categories، حدث الـ selected_values إذا كان فيها categories
+        this.updateSelectedValuesWithNames();
       },
       error: (error) => {
         console.error('Error loading categories:', error);
       }
     });
-
+  
     // تحميل الـ occasions
     this.public_service.homeOccasions.subscribe({
       next: (occasions: any[]) => {
         this.occasions = occasions;
         console.log('Loaded occasions:', this.occasions);
+        
+        // بعد تحميل الـ occasions، حدث الـ selected_values إذا كان فيها occasions
+        this.updateSelectedValuesWithNames();
       },
       error: (error) => {
         console.error('Error loading occasions:', error);
       }
     });
   }
-
+  
+  // دالة لتحديث الأسماء في selected_values بعد تحميل البيانات
+  private updateSelectedValuesWithNames(): void {
+    if (this.selected_values.length > 0) {
+      const updatedValues = this.selected_values.map((item:any) => {
+        if (item.type === 'category' && this.categories.length > 0) {
+          const category = this.categories.find(cat => cat.id == item.id);
+          if (category && category.name !== item.name) {
+            return { ...item, name: category.name };
+          }
+        } else if (item.type === 'occasion' && this.occasions.length > 0) {
+          const occasion = this.occasions.find(occ => occ.id == item.id);
+          if (occasion && occasion.name !== item.name) {
+            return { ...item, name: occasion.name };
+          }
+        }
+        return item;
+      });
+      
+      // تحديث فقط إذا تغيرت الأسماء
+      if (JSON.stringify(updatedValues) !== JSON.stringify(this.selected_values)) {
+        this.selected_values = updatedValues;
+        this.saveSelectedValuesToStorage();
+        console.log('Updated selected_values with names:', this.selected_values);
+      }
+    }
+  }
   private handleRouteParams(params: any): void {
     this.values = Object.values(params);
     this.values = [Number(...this.values)];
@@ -1393,14 +1442,80 @@ export class FilterPageComponent implements OnInit, OnDestroy {
     this.refreshSideBarTitle = false;
     this.showLocalSearch = false;
     this.occaion_value = this.values;
-    this.scroll_form = { 
-      occasions_ids: this.occaion_value, 
-      shipment_type: this.shipment_type, 
-      type: this.tabValue, 
-      from_web: 1, 
-      search_by_name: null 
-    };
-    this.filterProductService(this.scroll_form);
+    
+    // تأخير إنشاء scroll_form حتى يتم تحميل اسم الـ occasion
+    this.loadOccasionName(this.values[0]).then(occasionName => {
+      this.scroll_form = { 
+        occasions_ids: this.occaion_value, 
+        shipment_type: this.shipment_type, 
+        type: this.tabValue, 
+        from_web: 1, 
+        search_by_name: null 
+      };
+      
+      console.log('Occasion loaded, filtering with:', this.scroll_form);
+      this.filterProductService(this.scroll_form);
+    }).catch(error => {
+      console.error('Error loading occasion name:', error);
+      // إذا فشل تحميل الاسم، استمر بالفلترة باستخدام الـ ID فقط
+      this.scroll_form = { 
+        occasions_ids: this.occaion_value, 
+        shipment_type: this.shipment_type, 
+        type: this.tabValue, 
+        from_web: 1, 
+        search_by_name: null 
+      };
+      this.filterProductService(this.scroll_form);
+    });
+  }
+
+  private handleUrlParamsOnInit(params: any): void {
+    console.log('Handling URL params on init:', params);
+    
+    // مسح الـ selected_values القديمة
+    this.selected_values = [];
+    this.send_object = {};
+    
+    // معالجة الـ category parameter
+    if (params['category']) {
+      const categoryId = params['category'];
+      this.loadCategoryName(categoryId).then(categoryName => {
+        const newCategory = {
+          id: parseInt(categoryId),
+          name: categoryName,
+          type: 'category'
+        };
+        
+        this.selected_values.push(newCategory);
+        this.send_object.categories_ids = [newCategory];
+        this.hide_clear_btn = true;
+        
+        console.log('Added category from URL on init:', newCategory);
+        this.saveSelectedValuesToStorage();
+      });
+    }
+    
+    // معالجة الـ occasion parameter
+    if (params['occasion']) {
+      const occasionId = params['occasion'];
+      this.loadOccasionName(occasionId).then(occasionName => {
+        const newOccasion = {
+          id: parseInt(occasionId),
+          name: occasionName,
+          type: 'occasion'
+        };
+        
+        this.selected_values.push(newOccasion);
+        this.send_object.occasions_ids = [newOccasion];
+        this.hide_clear_btn = true;
+        
+        console.log('Added occasion from URL on init:', newOccasion);
+        this.saveSelectedValuesToStorage();
+        
+        // تحديث الـ side menu أيضاً
+        this.updateSideMenuForUrlParams(params);
+      });
+    }
   }
 
   private handleWebParams(): void {
@@ -1503,10 +1618,65 @@ export class FilterPageComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     Aos.init();
+    
+    // تحميل الـ categories و occasions أولاً
     this.loadCategoriesAndOccasions();
-    this.loadSelectedValuesFromStorage();
+    
+    // ثم تحميل الـ selected_values بعد تأكد تحميل البيانات
+    setTimeout(() => {
+      this.loadSelectedValuesFromStorage();
+      
+      // إذا كان في URL parameters، عالجها بعد تحميل البيانات
+      const initialParams = this.route.snapshot.queryParams;
+      if (initialParams['category'] || initialParams['occasion']) {
+        this.handleUrlParamsOnInit(initialParams);
+      }
+    }, 500); // تأخير بسيط لضمان تحميل البيانات
   }
 
+  private loadSelectedValuesFromStorageWithUrlCheck(urlParams: any): void {
+    try {
+      const savedData = localStorage.getItem('filterState');
+      
+      console.log('URL params on load:', urlParams);
+      console.log('Stored data:', savedData);
+      
+      // إذا كان في URL parameters، تجاهل البيانات المحفوظة وابدأ من جديد
+      if (urlParams['category'] || urlParams['occasion']) {
+        console.log('URL parameters detected, ignoring stored values');
+        this.selected_values = [];
+        this.send_object = {};
+        this.hide_clear_btn = false;
+        
+        // معالجة الـ URL parameters مباشرة
+        this.handleUrlParamsOnInit(urlParams);
+        return;
+      }
+      
+      // إذا مافيش URL parameters، حمل البيانات المحفوظة
+      if (savedData) {
+        const parsedData = JSON.parse(savedData);
+        
+        if (parsedData.selected_values && parsedData.selected_values.length > 0) {
+          this.selected_values = parsedData.selected_values;
+          this.send_object = parsedData.send_object || {};
+          this.hide_clear_btn = parsedData.hide_clear_btn || false;
+          
+          console.log('Loaded stored values:', {
+            selected_values: this.selected_values,
+            send_object: this.send_object,
+            hide_clear_btn: this.hide_clear_btn
+          });
+        }
+      }
+    } catch (error) {
+      console.error('Error loading filter state:', error);
+      this.selected_values = [];
+      this.send_object = {};
+      this.hide_clear_btn = false;
+    }
+  }
+ 
   // حفظ selected_values في localStorage
   private saveSelectedValuesToStorage(): void {
     const dataToSave = {
@@ -1748,6 +1918,21 @@ export class FilterPageComponent implements OnInit, OnDestroy {
     this.filter_service.setRefreshSideFilter(true);
   }
 
+  // دالة لإرسال تحديث للـ side menu عند حذف عنصر
+  private updateSideMenuAfterRemoval(removedItem: any): void {
+    // إنشاء كائن تحديث يحتوي على المعلومات المطلوبة
+    const updateData = { 
+      type: 'removal',
+      item: removedItem,
+      send_object: this.send_object 
+    };
+    
+    // إرسال التحديث للـ side menu
+    this.filter_service.setSideFilterRefresh(updateData);
+    
+    console.log('Sent removal update to side menu:', updateData);
+  }
+
   showSubFilter(event: any) {
     console.log('Received filter data:', event);
     
@@ -1770,7 +1955,7 @@ export class FilterPageComponent implements OnInit, OnDestroy {
       this.resetForm();
     }
   }
-
+ 
   removeItems(item: any) {
     console.log('Removing item:', item);
     console.log('Before removal - send_object:', this.send_object);
@@ -1839,7 +2024,9 @@ export class FilterPageComponent implements OnInit, OnDestroy {
   
     // حفظ البيانات في localStorage
     localStorage.setItem('SubSelectedForm', JSON.stringify(this.send_object));
-    this.filter_service.setSideFilterRefresh(this.send_object);
+    
+    // إرسال تحديث للـ side menu لإلغاء تحديد الـ checkbox
+    this.updateSideMenuAfterRemoval(item);
   
     // تحديث نموذج الفلترة الرئيسي
     this.updateFilterForm(form);
@@ -1855,27 +2042,34 @@ export class FilterPageComponent implements OnInit, OnDestroy {
     this.hide_clear_btn = false;
     this.selected_values = [];
     this.send_object = {};
-
+  
     // مسح البيانات المحفوظة
     localStorage.removeItem('filterState');
     localStorage.removeItem('SubSelectedForm');
-
+  
+    // إعلام الـ side menu بالمسح
+    this.filter_service.setSideFilterRefresh({});
+  
     let storedWeb: any = localStorage.getItem('web');
     if (storedWeb) {
       let storedForm = JSON.parse(storedWeb);
       if (storedForm?.type) {
+        // ابقى في نفس الصفحة بدلاً من الذهاب للـ home
         this.router.navigate(['/filter'], { queryParams: { type: storedForm?.type } });
         localStorage.removeItem('web');
       } else {
+        // ابقى في صفحة الفلترة
         this.router.navigate(['/filter'], { queryParams: { type: 'stores' } });
         localStorage.removeItem('web');
       }
     } else {
       const currentParams = this.route.snapshot.queryParams;
       
-      // إذا كان في URL parameters، نروح للصفحة الرئيسية
+      // إذا كان في URL parameters، ابقى في نفس الصفحة
       if (Object.keys(currentParams).length > 0) {
-        this.router.navigate(['/']);
+        // بدلاً من الذهاب للـ home، ابقى مع نفس الـ type
+        const currentType = currentParams['type'] || 'products';
+        this.router.navigate(['/filter'], { queryParams: { type: currentType } });
       } else {
         switch (this.address_result) {
           case 'category':
@@ -1885,18 +2079,18 @@ export class FilterPageComponent implements OnInit, OnDestroy {
             this.router.navigate(['/filter'], { queryParams: { 'type': 'products' } });
             break;
           default:
-            this.router.navigate(['/']);
+            // افتراضي ابقى في صفحة المنتجات
+            this.router.navigate(['/filter'], { queryParams: { 'type': 'products' } });
         }
       }
     }
-
+  
     this.top_service.setPublicSearchRefresh(null);
     window.scrollTo({
       top: 0,
       behavior: 'smooth',
     });
   }
-
   // دالة لتحديث نموذج الفلترة
   private updateFilterForm(form: any): void {
     // تحديث categories_ids
