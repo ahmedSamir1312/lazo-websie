@@ -114,6 +114,10 @@ export class OrdersService {
     }
     return this.http.post(`${environment.endpoint}/client/order/rating`,formData)
   }
+
+  confirmPayment(checkoutId:any) {
+   return this.http.get(`${environment.endpoint}/payment/verify?checkoutId=${checkoutId}`)
+  }
 }
 
  

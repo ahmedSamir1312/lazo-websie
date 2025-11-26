@@ -16,20 +16,17 @@ import { RefactorCheckoutComponent } from './refactor/refactor-checkout/refactor
  
 
 const routes: Routes = [
-  { path:'orders', component: OrderTabsComponent  ,  canActivate: [authGuard]},
-  { path:':name/:type/:id', component: OrderDetailsComponent  ,  canActivate: [authGuard]} ,
- // { path:'checkout', component: CheckoutPageComponent } ,
-  { path:'payment', component: PaymentSuccessComponent ,  canActivate: [authGuard]},
-  {path:'cart',component:EmptyCartComponent},
- 
+  { path:'orders', component: OrderTabsComponent, canActivate: [authGuard] },
 
-  //refactor
-  
-  // {path:'hyper-pay',component:HyperPayPaymentComponent ,  canActivate: [authGuard]},
-  {path:':type',component:RefactorCheckoutComponent},
- 
-   
+  { path:'payment', component: PaymentSuccessComponent },
+
+  { path:'cart', component: EmptyCartComponent },
+
+  { path:':name/:type/:id', component: OrderDetailsComponent, canActivate: [authGuard] },
+
+  { path:':type', component: RefactorCheckoutComponent },
 ];
+
  
 @NgModule({
   imports: [RouterModule.forChild(routes)],

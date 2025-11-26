@@ -1133,10 +1133,8 @@ export class FilterPageComponent implements OnInit, OnDestroy {
   
       console.log('Route params changed:', params);
       
-      // إذا كان في URL parameters جديدة (ليست web)، عالجها بشكل خاص
-      if (params['category'] || params['occasion']) {
-        this.handleUrlParamsOnInit(params);
-      }
+      // تطبيق الفلتر مباشرة من الـ URL parameters
+      this.applyFilterFromUrlParams(params);
       
       // معالجة الـ URL parameters للفلترة
       this.handleRouteParams(params);
@@ -1626,54 +1624,64 @@ private async loadOccasionName(occasionId: string): Promise<string> {
     setTimeout(() => {
       this.loadSelectedValuesFromStorage();
       
-      // إذا كان في URL parameters، عالجها بعد تحميل البيانات
+      // إذا كان في URL parameters، طبق الفلتر مباشرة
       const initialParams = this.route.snapshot.queryParams;
       if (initialParams['category'] || initialParams['occasion']) {
-        this.handleUrlParamsOnInit(initialParams);
+        this.applyFilterFromUrlParams(initialParams);
       }
-    }, 500); // تأخير بسيط لضمان تحميل البيانات
+    }, 500);
   }
 
-  private loadSelectedValuesFromStorageWithUrlCheck(urlParams: any): void {
-    try {
-      const savedData = localStorage.getItem('filterState');
+  private applyFilterFromUrlParams(params: any): void {
+    console.log('Applying filter from URL params:', params);
+    
+    // إذا كان هناك occasion في الـ URL، طبق الفلتر مباشرة
+    if (params['occasion']) {
+      const occasionId = params['occasion'];
       
-      console.log('URL params on load:', urlParams);
-      console.log('Stored data:', savedData);
-      
-      // إذا كان في URL parameters، تجاهل البيانات المحفوظة وابدأ من جديد
-      if (urlParams['category'] || urlParams['occasion']) {
-        console.log('URL parameters detected, ignoring stored values');
-        this.selected_values = [];
-        this.send_object = {};
-        this.hide_clear_btn = false;
-        
-        // معالجة الـ URL parameters مباشرة
-        this.handleUrlParamsOnInit(urlParams);
-        return;
-      }
-      
-      // إذا مافيش URL parameters، حمل البيانات المحفوظة
-      if (savedData) {
-        const parsedData = JSON.parse(savedData);
-        
-        if (parsedData.selected_values && parsedData.selected_values.length > 0) {
-          this.selected_values = parsedData.selected_values;
-          this.send_object = parsedData.send_object || {};
-          this.hide_clear_btn = parsedData.hide_clear_btn || false;
+      // تأكد من تحميل الـ occasions أولاً
+      if (this.occasions && this.occasions.length > 0) {
+        this.loadOccasionName(occasionId).then(occasionName => {
+          // إنشاء نموذج الفلترة
+          this.scroll_form = { 
+            occasions_ids: [parseInt(occasionId)], 
+            shipment_type: this.shipment_type, 
+            type: this.tabValue, 
+            from_web: 1, 
+            search_by_name: null 
+          };
           
-          console.log('Loaded stored values:', {
-            selected_values: this.selected_values,
-            send_object: this.send_object,
-            hide_clear_btn: this.hide_clear_btn
-          });
-        }
+          console.log('Applying occasion filter:', this.scroll_form);
+          this.filterProductService(this.scroll_form);
+        });
+      } else {
+        // إذا الـ occasions لم تُحمَّل بعد، انتظر قليلاً ثم حاول مرة أخرى
+        setTimeout(() => {
+          this.applyFilterFromUrlParams(params);
+        }, 500);
       }
-    } catch (error) {
-      console.error('Error loading filter state:', error);
-      this.selected_values = [];
-      this.send_object = {};
-      this.hide_clear_btn = false;
+    }
+    
+    // نفس الشيء للـ category
+    if (params['category']) {
+      const categoryId = params['category'];
+      
+      if (this.categories && this.categories.length > 0) {
+        this.loadCategoryName(categoryId).then(categoryName => {
+          this.scroll_form = { 
+            categories_ids: [parseInt(categoryId)], 
+            from_web: 1, 
+            search_by_name: null 
+          };
+          
+          console.log('Applying category filter:', this.scroll_form);
+          this.filterSellers(this.scroll_form);
+        });
+      } else {
+        setTimeout(() => {
+          this.applyFilterFromUrlParams(params);
+        }, 500);
+      }
     }
   }
  

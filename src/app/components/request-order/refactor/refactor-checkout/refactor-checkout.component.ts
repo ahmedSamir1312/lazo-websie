@@ -620,7 +620,7 @@ export class RefactorCheckoutComponent implements OnInit {
           ...this.hard_cart_output_form,
         };
   
-        if (!this.validateBeforeSend()) return;
+        if (!this.validateBeforeSend('hard')) return;
   
         if (stepper.selectedIndex < 1) {
           stepper.next();
@@ -652,7 +652,7 @@ export class RefactorCheckoutComponent implements OnInit {
           console.log("step 2", { ...this.form.value.hard_cart,
             ...this.hard_cart_output_form});
   
-          if (!this.validateBeforeSend()) return;
+          if (!this.validateBeforeSend('hard')) return;
           stepper.next();
           return;
         }
@@ -665,7 +665,7 @@ export class RefactorCheckoutComponent implements OnInit {
             ...this.form.value.hard_cart,
             ...this.hard_cart_output_form,
           };
-          if (!this.validateBeforeSend()) return;
+          if (!this.validateBeforeSend('hard')) return;
           console.log("step 3" ,send_form);
           this.makeHardOrder(send_form, 'unready_made');
         }
@@ -678,6 +678,7 @@ export class RefactorCheckoutComponent implements OnInit {
       // 🟨 INSTANT (2 steps → always send directly)
       // ====================================================
       case 'instant': {
+        console.log("ASDSADSADSADASDSDSASDASDASDASDASDASDASDASDASDSAASDASDASDSASDASDSA")
         delete this.soft_cart_output_form['intl_phone'];
   
         send_form = {
@@ -687,8 +688,9 @@ export class RefactorCheckoutComponent implements OnInit {
           ...this.soft_cart_output_form,
           is_outside_delivery: this.service_details.service_in_out().type,
         };
-  
+        
         this.refactor_service.setFormValidation(this.form_status);
+        if (!this.validateBeforeSend('soft')) return;
         if (stepper.selectedIndex < 1) {
           stepper.next();
         } else {
@@ -700,16 +702,21 @@ export class RefactorCheckoutComponent implements OnInit {
   }
 
   // ✅ تحقق من الفورم والعنوان قبل الإرسال
-  validateBeforeSend(): boolean {
-    if (!this.form_status && Object.keys(this.hard_storage).length == 0) {
+  validateBeforeSend(type:any): boolean {
+    console.log("validateBeforeSend",this.form_status  , Object.keys(this.soft_storage).length  , type )
+    if (!this.form_status && Object.keys(this.hard_storage).length == 0 && type=='hard') {
+      this.refactor_service.setFormValidation(this.form_status);
+      return false;
+    }
+    if (!this.form_status && Object.keys(this.soft_storage).length == 0 && type=='soft') {
       this.refactor_service.setFormValidation(this.form_status);
       return false;
     }
 
-    if (!this.refactor_service.stop_someone_case_order()) {
-      this.toastr.error('You have to choose address from map', 'error');
-      return false;
-    }
+    // if (!this.refactor_service.stop_someone_case_order()) {
+    //   this.toastr.error('You have to choose address from map', 'error');
+    //   return false;
+    // }
 
     return true;
   } 
