@@ -1,7 +1,7 @@
 import { Component, EventEmitter , OnInit, Output, ViewEncapsulation } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AccordionModule } from 'ngx-bootstrap/accordion';
-import { debounceTime, map, merge, Subject, switchMap, timer } from 'rxjs';
+import { map, merge, Subject, switchMap, timer } from 'rxjs';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { AccordionRotateImageDirective } from '../../../directives/accordion-rotate-image';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
