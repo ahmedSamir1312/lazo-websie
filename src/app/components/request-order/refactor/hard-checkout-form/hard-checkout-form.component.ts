@@ -120,6 +120,13 @@ export class HardCheckoutFormComponent implements OnInit {
     });
   }
  
+  blockInvalidPaste(e: ClipboardEvent) {
+    const text = e.clipboardData?.getData('text') ?? '';
+    if (/\D/.test(text)) {
+      e.preventDefault(); // يمنع اللصق كله
+    }
+  }
+  
   openMapModel() {
     let form_address:any;
     const home_adresses =JSON.parse(localStorage.getItem('selected_countries')|| '{}')

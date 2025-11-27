@@ -262,18 +262,18 @@
                                 <div class="col-12">   
                                     <h3 class="text-danger"> 
                                         @if(data?.detail?.price_after_discount && (data?.detail?.price_after_discount != data?.detail?.price)){
-                                         {{((+(data?.detail?.price_after_discount)) + (+(item_price || 0 )) + (+(data?.detail?.delivery_price || 0))).toFixed(2)}} 
+                                         {{((+(data?.detail?.price_after_discount)) + (+(item_price || 0 ))).toFixed(2)}} <!-- + (+(data?.detail?.delivery_price || 0))-->
                                          <!-- {{'APP.SAR'|translate}}  -->
                                          <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                          <span class="text-secondary mx-1"> 
-                                            <del> {{( (+(data?.detail?.price)) + (+(item_price || 0)) + (+(data?.detail?.delivery_price || 0)) ).toFixed(2)}} 
+                                            <del> {{( (+(data?.detail?.price)) + (+(item_price || 0))).toFixed(2)}}  <!-- + (+(data?.detail?.delivery_price || 0)) -->
                                                 <!-- {{'APP.SAR'|translate}}  -->
                                                 <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                             </del> 
                                         </span> 
                                         }
                                         @else {
-                                        {{((+(data?.detail?.price)) + (+(item_price || 0)) + (+(data?.detail?.delivery_price || 0))).toFixed(2)}}
+                                        {{((+(data?.detail?.price)) + (+(item_price || 0))).toFixed(2)}} <!-- + (+(data?.detail?.delivery_price || 0))-->
                                          <!-- {{'APP.SAR'|translate}}  -->
                                          <img class="img-danger-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                         }
@@ -290,8 +290,13 @@
                     <h2 class="fw-bold mb-0 pt-3">{{'CART.SAVE_ORDER'|translate}}</h2>
                     <div class="form-group mb-0" > 
                         <!-- <img src="assets/icons/promo_code.svg" alt="promo" loading="lazy" class="promo_icon" height="25px" [ngStyle]= "{'filter': codeError ? 'brightness(0) saturate(100%) invert(18%) sepia(75%) saturate(6306%) hue-rotate(346deg) brightness(93%) contrast(91%)':''}">   -->
-                        <input type="text" class="form-control" id="promocode" placeholder="{{'PLACEHOLDERS.CODE'|translate}}" [(ngModel)]="code" [ngClass]="{'is-invalid':codeError}"  (keyup)="getPromoCode($event)">  
+                        <input type="text" class="form-control" id="promocode" placeholder="{{'PLACEHOLDERS.CODE'|translate}}" [(ngModel)]="code" [ngClass]="{'is-invalid':codeError}"  (keyup.enter)="checkPromoCode()">  <!--getPromoCode($event)-->
+                        @if(!show_delete_link){
                         <a class="text-danger promo_submit" (click)="checkPromoCode()" [ngStyle]="{'right': codeError ? '30px' : '20px' }" href="javascript:void(0);" role="button"> {{'BUTTONS.SUBMIT'|translate}} </a>
+                        }
+                        @else {
+                            <a class="text-danger promo_submit" [ngStyle]="{'right': codeError ? '30px' : '20px' }" href="javascript:void(0);" role="button" (click)="removePromoCode()">Remove</a>   
+                        }
                     </div>
                 </div>
                 <div class="col-12">
@@ -299,7 +304,7 @@
                     <div class="card mt-2 mb-5 p-3">
                     
                         <ul class="payment mb-0 list-unstyled"> 
-                            @if(( refactor_type!='instant') || (refactor_type=='instant' && discount != 0)){  <!-- hide order price in case no discount because order_price==total_price -->
+                          @if(( refactor_type!='instant') || (refactor_type=='instant' && discount != 0)){  <!-- hide order price in case no discount because order_price==total_price -->
                             <li class="row"> 
                                 <h3 class="col-lg-4 col-md-6 col-6"> {{'CART.ORDER_PRICE'|translate}} </h3>
                                 <h3 class="col-lg-8 col-md-6 col-6 text-end text-secondary">{{ subtotal_price }}
@@ -340,7 +345,7 @@
                                 <h3 class="col-md-6 col-6 fw-bold mb-0">{{'CART.TOTAL_PRICE'|translate}} </h3>
                                 <h3 class="col-md-6 col-6 text-end fw-bold mb-0"> {{total_price }} 
                                     <!-- {{'APP.SAR'|translate}}  -->
-                                    <img src="assets/icons/sar.svg" alt="sar" height="16px">
+                                    <img src="assets/icons/sar.svg" alt="sar" height="16px"> 
                                 </h3>
                             </li>
                         </ul>

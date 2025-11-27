@@ -17,7 +17,7 @@
             [selectedCountryISO]="CountryISO.SaudiArabia"  
             [phoneValidation]="true" 
             (keydown.enter)="SendOtp()"
-            formControlName="intl_phone" (input)="getPhoneNumber()" #phoneInputWrapper> </ngx-intl-tel-input>
+            formControlName="intl_phone" (input)="getPhoneNumber()" #phoneInputWrapper (paste)="blockInvalidPaste($event)"> </ngx-intl-tel-input>
       
             @if(submitted && f.intl_phone.errors) { 
                 <div class="errors">

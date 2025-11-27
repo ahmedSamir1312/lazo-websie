@@ -146,6 +146,12 @@ export class ProfileComponent implements OnInit{
        
     }
   }
+  blockInvalidPaste(e: ClipboardEvent) {
+    const text = e.clipboardData?.getData('text') ?? '';
+    if (/\D/.test(text)) {
+      e.preventDefault(); // يمنع اللصق كله
+    }
+  }
 
   SendOtp(stepper:MatStepper) {
     // let send_form:any ={
@@ -169,7 +175,7 @@ export class ProfileComponent implements OnInit{
        if(res?.errors) { 
           this.toastr.error(res?.errors[0],'Error');
         }else {
-          this.toastr.error(res?.message,'Error');
+          this.toastr.success(res?.message,'Success');
         }
        
       }

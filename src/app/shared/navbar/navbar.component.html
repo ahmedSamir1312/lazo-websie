@@ -101,7 +101,7 @@
                                     <li [routerLink]="['/address']"> <!--(click)="openAddress()"-->
                                         <a href="javascript:void(0);" role="button"> <img class="mx-2" src="assets/menu/address.svg"  alt="profile" loading="lazy"> <span> {{'ADDRESSES.TITLE'|translate}} </span> </a> 
                                     </li>
-                                    <li [routerLink]="['/orders']" (click)="setOrderTab()"> 
+                                    <li [routerLink]="['/orders']" (click)="setOrderTab($event)"> 
                                        <a href="javascript:void(0);" role="button"> <img class="mx-2" src="assets/menu/order.svg"  alt="order" loading="lazy"> <span> {{'ORDERS.TITLE'|translate}} </span> </a>
                                     </li> 
                                     <li (click)="goWishlist()">   
@@ -124,7 +124,7 @@
                                     </li>   
                                     
                                     <li> 
-                                       <a class="text-secondary" href="javascript:void(0);" role="button"> version 4.5 </a>
+                                       <a class="text-secondary" href="javascript:void(0);" role="button"> version 26.11 </a>
                                     </li>
                                 </ul> 
                             </button>
@@ -142,5 +142,3 @@
         </div>
     </div>
 </nav>
- 
- 

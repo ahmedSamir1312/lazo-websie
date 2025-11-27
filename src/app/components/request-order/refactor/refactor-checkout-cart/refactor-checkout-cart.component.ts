@@ -200,13 +200,22 @@ export class RefactorCheckoutCartComponent implements OnInit {
           this.item_price = this.item_price+(+prices[i])  
          }
         }   
-    
-        this.subtotal_price=Number(+this.data?.detail?.price_after_discount) + Number(+this.item_price);
-        this.shipping_fee=0 ; 
-        this.total_price=(this.subtotal_price + this.shipping_fee - this.discount + (+(this.data?.detail?.delivery_price ||0))) ; 
+        let soft  = JSON.parse(sessionStorage.getItem('soft_list_ids')||'{}')
+        let soft_form :any = {
+        service_id : this.data?.detail?.id  ,
+        service_quantity:1,
+        service_selected_list_ids: soft.service_selected_list_ids || null ,
+        service_selected_list_items_ids:  soft.service_selected_list_items_ids||  null,
+        promocode: this.code || null ,
+        is_outside_delivery: this.details_service.service_in_out().type ? this.details_service.service_in_out().type :0
+        
+      }
+ 
+      this.cartCalculationInstant(soft_form)
+        // this.subtotal_price=Number(+this.data?.detail?.price_after_discount) + Number(+this.item_price);
+        // this.shipping_fee=0 ; 
+        // this.total_price=(this.subtotal_price + this.shipping_fee - this.discount + (+(this.data?.detail?.delivery_price ||0))) ; 
        } 
-   
-      
    
   }
 
@@ -229,13 +238,16 @@ export class RefactorCheckoutCartComponent implements OnInit {
         
         this.cart_items=items['cart_items'];
         this.cart_id= items?.id
-        let form :any = {
-          cart_id :this.cart_id ,
-          promocode: this.code || null ,
-          gift_box_id:this.gift_box_id ||  null,
-          gift_card_id : this.gift_card_id ||  null  
+        if(items?.id) {
+          let form :any = {
+            cart_id :this.cart_id ,
+            promocode: this.code || null ,
+            gift_box_id:this.gift_box_id ||  null,
+            gift_card_id : this.gift_card_id ||  null  
+          }
+         this.cartCalculations(form)
         }
-       this.cartCalculations(form)
+       
       //   this.cart_items.forEach((cart:any) => {
          
       //   this.subtotal_price += (Number(cart?.cart_item_total_after_discount)* Number(cart?.quantity));
@@ -333,6 +345,8 @@ export class RefactorCheckoutCartComponent implements OnInit {
       this.shipping_fee=res?.data?.shipping_fee
       this.packaging_fee = res?.data?.packaging_fee
      
+    },(err:any)=>{
+      this.toastr.error(err?.error?.errors[0],'Error')
     })
   }
 
@@ -414,57 +428,93 @@ export class RefactorCheckoutCartComponent implements OnInit {
   isEmptyObject(obj:any) {
     return (obj && (Object.keys(obj).length!= 0));
   }
-
-  getPromoCode(event:any){
-    this.code=event.target.value
-     if(!this.code){
-      this.codeError=false;
-      this.discount=0 ;
-      // this.total_price=this.subtotal_price + this.shipping_fee - this.discount ;
-      sessionStorage.removeItem('promo_code')
+  
+ 
+  // getPromoCode(event:any){
+  //   this.code=event.target.value
+  //   console.log("code code code code" ,this.code)
+  //    if(this.code.length!=0){
+  //     this.codeError=false;
+  //     this.discount=0 ;
+  //     // this.total_price=this.subtotal_price + this.shipping_fee - this.discount ;
+  //     sessionStorage.removeItem('promo_code')
+  //   }
+  //     let form :any = {
+  //       cart_id :  this.cart_id ,
+  //       promocode: (this.code.length!=0) ? this.code : null ,
+  //       gift_box_id:this.gift_box_id ||  null,
+  //       gift_card_id : this.gift_card_id ||  null  
+  //     }
+  //    this.cartCalculations(form)
+  //   // }
+  // }
+  
+  removePromoCode(){
+    this.code='',
+    this.discount=0;
+    console.log("this.refactor_type",this.refactor_type)
+    this.show_delete_link=false
+    this.codeError=false
+    if(this.refactor_type =='instant')  { 
+      //console.log("data",this.data)
+      let soft  = JSON.parse(sessionStorage.getItem('soft_list_ids')||'{}')
+      let soft_form :any = {
+      service_id : this.data?.detail?.id  ,
+      service_quantity:1,
+      service_selected_list_ids: soft.service_selected_list_ids || null ,
+      service_selected_list_items_ids:  soft.service_selected_list_items_ids||  null,
+      promocode: this.code || null ,
+      is_outside_delivery: this.details_service.service_in_out().type ? this.details_service.service_in_out().type :0
+    
+    }
+    this.cartCalculationInstant(soft_form)
+    }
+    else{
       let form :any = {
-        cart_id :  this.cart_id ,
+        cart_id : this.cart_id  ,
         promocode: this.code || null ,
         gift_box_id:this.gift_box_id ||  null,
-        gift_card_id : this.gift_card_id ||  null  
+        gift_card_id : this.gift_card_id ||  null   
       }
-     this.cartCalculations(form)
+    this.cartCalculations(form)
     }
-  }
  
+  }
+  show_delete_link:boolean=false;
   checkPromoCode(){
     this.submitted=true;
     this.discount=0;
+    this.show_delete_link=true
     if(this.code) {
       this.service.promoCode(this.code).subscribe((res:any)=>{
         this.codeError=false;
         this.code=res?.data?.code;
         sessionStorage.setItem('promo_code',this.code)
        
-        if(this.refactor_type !='instant') {
+        if(this.refactor_type =='instant') {
+            //console.log("data",this.data)
+            let soft  = JSON.parse(sessionStorage.getItem('soft_list_ids')||'{}')
+            let soft_form :any = {
+            service_id : this.data?.detail?.id  ,
+            service_quantity:1,
+            service_selected_list_ids: soft.service_selected_list_ids || null ,
+            service_selected_list_items_ids:  soft.service_selected_list_items_ids||  null,
+            promocode: this.code || null ,
+            is_outside_delivery: this.details_service.service_in_out().type ? this.details_service.service_in_out().type :0
+            
+          }
+    
+          this.cartCalculationInstant(soft_form)
+        }
+        else { 
+      
           let form :any = {
             cart_id : this.cart_id  ,
             promocode: this.code || null ,
             gift_box_id:this.gift_box_id ||  null,
             gift_card_id : this.gift_card_id ||  null   
           }
-        this.cartCalculations(form)
-        }
-        else { 
-          //console.log("data",this.data)
-          let soft  = JSON.parse(sessionStorage.getItem('soft_list_ids')||'{}')
-          let soft_form :any = {
-          service_id : this.data?.detail?.id  ,
-          service_quantity:1,
-          service_selected_list_ids: soft.service_selected_list_ids || null ,
-          service_selected_list_items_ids:  soft.service_selected_list_items_ids||  null,
-          promocode: this.code || null ,
-          is_outside_delivery: this.details_service.service_in_out().type ? this.details_service.service_in_out().type :0
-          
-        }
-  
-        this.cartCalculationInstant(soft_form)
-
+          this.cartCalculations(form)
         }
       },(err:any)=>{
         this.codeError=true;

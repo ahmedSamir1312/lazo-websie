@@ -1,12 +1,39 @@
-<section class="payment">
-    <h1 class="my-5 text-center"> {{'CART.HyperPay_Payment'|translate}} </h1>
-    @if(widgetLoaded) {
-       <form class="paymentWidgets" data-brands="VISA MASTER AMEX"></form>
+<section class="payment m-3">
+  <h1 class="text-start mx-4 mb-4">     <!-- {{'CART.HyperPay_Payment'|translate}}-->  
+    @switch(data?.paymentMethod){
+      @case('VISA') {
+        <div>  
+          <img src="assets/payment/visa.svg" alt="visa" height="17px"/>
+          <!-- <span class="mx-1">{{'Visa'}}</span> -->
+        </div>
+      }
+      @case('MADA') {
+       <div>  
+        <img src="assets/payment/mada.svg" alt="mada" height="22px"/>
+        <!-- <span class="mx-1">{{'Mada'}}</span> -->
+       </div>
+      }
+      @case('APPLEPAY') {
+        <div>  
+          <img src="assets/payment/applepay.svg" alt="applepay" height="22px"/>
+          <!-- <span class="mx-1">{{'Mada'}}</span> -->
+        </div>
+      }
+      @case('MASTER') {
+        <div>
+          <img src="assets/payment/mastercard.svg" alt="mastercard" height="26px"/>
+          <!-- <span class="mx-1">{{'Mastercard'}}</span> -->
+        </div>
+      }
     }
-    @else if(!widgetLoaded) {
-      <div class="text-center">
-        <img src="assets/shared/payment.avif" alt="payment placeholder"/> 
-      </div>
-    }
-   
-</section>
+  </h1> 
+  <!-- {{widgetLoaded  }} {{  data.paymentMethod}} -->
+  @if(widgetLoaded && data.paymentMethod) {
+      <form class="paymentWidgets" [attr.data-brands]="data.paymentMethod" action="https://lazo.sa/payment"></form>
+  }
+  @else if(!widgetLoaded) {
+    <div class="text-center">
+       <img src="assets/shared/payment.avif" alt="payment placeholder" height="300px"/> 
+    </div>
+  }   
+</section> 

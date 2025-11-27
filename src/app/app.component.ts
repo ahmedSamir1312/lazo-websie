@@ -95,7 +95,8 @@ export class AppComponent implements OnInit {
     this.service.Home().subscribe((res:any)=>{
     this.data=res['data'];
     this.spinner.hide();
-      console.log("Home",this.data)
+      console.log("Home",res?.data)
+      sessionStorage.setItem('cart_count',res?.data?.cart_items_count)
       this.service.homeTopRatedProviders.next(res?.data?.top_rated_providers)
       this.service.homeTopRatedProducts.next(res?.data?.top_rated_products)
       this.service.homeTopRatedServices.next(res?.data?.top_rated_services)

@@ -214,11 +214,16 @@ export class NavbarComponent implements OnInit {
     this.navbarOpen = !this.navbarOpen;
   }
  
-  @HostListener('document:click', ['event'])
-  clickedOutside(event:any): void {
+  @HostListener('document:click', ['$event'])
+  clickedOutside(event: any): void {
     if (this.clicked) {
       this._el.nativeElement.querySelector('.dropdown-menu').classList.toggle('show');
     }
+  }
+
+  @HostListener('window:scroll', ['$event'])
+  setOrderTab(event: any): void {
+    sessionStorage.setItem('status', '0');
   }
 
   cartMenuToggle(status:any){
@@ -235,12 +240,7 @@ export class NavbarComponent implements OnInit {
     this.menuToggle=!this.menuToggle;
     this.categoryMenuEvent.emit(status)
   }
-
-  @HostListener('window:scroll', ['$event'])
-  
-  setOrderTab() {
-    sessionStorage.setItem('status','0')
-  }
+ 
 
   @Output() filterDateEvent = new EventEmitter<any>();
   openSearch() {

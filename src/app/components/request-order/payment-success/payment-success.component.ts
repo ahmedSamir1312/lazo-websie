@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { OrdersService } from '../../../services/orders.service';
 import { PublicService } from '../../../services/public.service';
 import { UnauthWishlistComponent } from '../../../shared/unauth-wishlist/unauth-wishlist.component';
 
@@ -13,62 +14,66 @@ import { UnauthWishlistComponent } from '../../../shared/unauth-wishlist/unauth-
   templateUrl: './payment-success.component.html',
   styleUrl: './payment-success.component.scss'
 })
-export class PaymentSuccessComponent implements OnInit{
-  respMessage!:any;
+export class PaymentSuccessComponent implements OnInit {
+  checkoutId!:any;
+  respMessage:any = 'success';
   type:any;
-  status!:boolean;
+  status:boolean=true;
   service_id:any;
   shipment_type:any;
   public modalRef?: BsModalRef;
-  constructor(public modalService: BsModalService ,public route:ActivatedRoute , public router:Router , private public_service:PublicService) {
+  constructor(public modalService: BsModalService ,public route:ActivatedRoute , public router:Router , private public_service:PublicService, private service:OrdersService) {
     this.route.queryParams.subscribe((params:any) => {
       // console.log("params",params)
-        if(params['respMessage']) {
-         this.respMessage = params['respMessage']
-        }else {
-         this.router.navigate(['/orders']);
+        if(params['id']) {
+         this.checkoutId = params['id']
         }
-
-        if(params['type']=='hard') {
-          this.type='hard'
-          this.shipment_type=params['shipment_type']
-        }else {
-          this.type='soft'
-          this.service_id=params['service_id']
-        }
+        this.service.confirmPayment(this.checkoutId).subscribe((res:any)=>{ 
+          console.log(res?.data , res?.data?.status)
+          this.respMessage = res?.data?.status;
+          this.type = res?.data?.type || null;
+          this.service_id= res?.data?.service_id || null;
+          this.shipment_type?.data?.shipment_type || null;
+    
+          console.log("checkoutId checkoutId checkoutId",this.respMessage , res?.data)
+          sessionStorage.setItem('status','0')
+          switch(this.respMessage) {
+            case 'success' : 
+            case 'pending' :{
+              this.status=true ;
+              sessionStorage.removeItem('gift')
+              sessionStorage.removeItem('card')
+              sessionStorage.removeItem('promo_code')
+        
+              localStorage.removeItem('checkout_hard_form')
+              localStorage.removeItem('checkout_soft_form')
+      
+              sessionStorage.removeItem("soft_list_names")
+              sessionStorage.removeItem("soft_list_ids")
+              sessionStorage.removeItem("soft_list_prices")
+             
+              if(this.type=='hard') { 
+              sessionStorage.removeItem('cart_count')
+              this.public_service.setCartNotificationRefresh(0)
+              }
+              break ;
+            };
+            case 'failed' : {
+              this.status=false;
+              this.public_service.setCartNotificationRefresh(sessionStorage.getItem('cart_count'))
+              // sessionStorage.removeItem("soft_list_names")
+              // sessionStorage.removeItem("soft_list_ids")
+              // sessionStorage.removeItem("soft_list_prices")
+              break ;
+            }
+          }
+        })
       })
-     // console.log("respMessage",this.respMessage)
+    
   }
   ngOnInit(): void {
-    sessionStorage.setItem('status','0')
-    switch(this.respMessage) {
-      case 'Successful' : {
-        this.status=true ;
-        sessionStorage.removeItem('gift')
-        sessionStorage.removeItem('card')
-        sessionStorage.removeItem('promo_code')
-  
-        localStorage.removeItem('checkout_hard_form')
-        localStorage.removeItem('checkout_soft_form')
-
-        sessionStorage.removeItem("soft_list_names")
-        sessionStorage.removeItem("soft_list_ids")
-        sessionStorage.removeItem("soft_list_prices")
-
-        sessionStorage.removeItem('cart_count')
-        this.public_service.setCartNotificationRefresh(0)
-     
-        break ;
-      };
-      case 'Rejected' : {
-        this.status=false;
-        this.public_service.setCartNotificationRefresh(sessionStorage.getItem('cart_count'))
-        // sessionStorage.removeItem("soft_list_names")
-        // sessionStorage.removeItem("soft_list_ids")
-        // sessionStorage.removeItem("soft_list_prices")
-        break ;
-      }
-    }
+    
+    
   }
  
   backToOrders(type:any) {

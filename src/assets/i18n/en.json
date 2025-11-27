@@ -138,7 +138,8 @@
       "PHONE_PATTERN":"*This field must be 9 number and start with 5",
       "IMAGE_SIZE":"Image size must be less than 600KB",
       "PHONE_VALIDATION":"*This field is required with correct format",
-      "NO_DATA":"Sorry , No Data Found"
+      "NO_DATA":"Sorry , No Data Found",
+      "ONLYNUMBERS":"*This field accept only numbers"
     },
  
     "PLACEHOLDERS": {
@@ -286,7 +287,7 @@
       "CONTINUE_SHOPPING":"Continue Shopping",
       "NO_ITEM":"No Items Added",
       "NO_ITEM_DESCRIPTION":"When you add Items in cart , they will appear here" ,
-
+      "PAYMENT_OPTIONS":"Payment options",
       "ALL_PRODUCTS":"MyCart",
       "SAVE_ORDER":"Save on your order",
 

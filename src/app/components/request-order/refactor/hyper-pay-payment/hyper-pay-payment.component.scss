@@ -1,49 +1,109 @@
 @import '../../../../../assets/variables.scss';
-
-.payment {
-    min-height:50vh;
-}
-
 :host ::ng-deep {
-
-    .wpwl-container {
-      
-        .wpwl-label, .wpwl-wrapper, .wpwl-brand-card {
-            font-weight:bold;
-        }
-
-       button {
-            border: 1px solid transparent !important;
-            border-radius: 5px !important;
-            background-color : $danger !important;
-            &:hover {
-                background-color : $danger !important;
-                border: 1px solid transparent !important;
-            }
-            &:active , &:focus-visible {
-                background-color : $danger !important;
-                border: 1px solid transparent !important;
-                outline: none !important;
-            }
-        }
+  .wpwl-container {
+    .wpwl-label,
+    .wpwl-wrapper,
+    .wpwl-brand-card {
+      font-weight: bold;
     }
 
-    img {
-        border-radius: 10px;
-        height:380px;
+    button {
+      border: 1px solid transparent !important;
+      border-radius: 5px !important;
+      background-color: $danger !important;
+      text-align: end !important;
+      padding: 8px 10px !important;
+      color: #fff !important;
+
+      &:hover,
+      &:active,
+      &:focus-visible {
+        background-color: $danger !important;
+        outline: none !important;
+      }
     }
-    
+  }
 
-    //input  {
-        // padding: 16px !important;
-        // border-radius: 5px !important;
-        // border: 1px solid #cecece !important;
-        // box-shadow: none !important;
-        // &:focus {
-        //     border-color:$danger !important;
-        // }
-    //}
+  .wpwl-control {
+    border: 1px solid #ccc !important;
+    border-radius: 6px !important;
+    padding: 10px !important;
+    height: 40px !important;
+    width: 100% !important;
+    margin-bottom: 10px !important;
+    background-color: #fff !important;
+    color: #333 !important;
+    font-size: 15px !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
-   
+    &::placeholder {
+      color: #aaa !important;
+      font-size: 14px !important;
+      font-weight: normal !important; // ✅ خلي كل الـ placeholders عادية
+    }
+
+    &:focus {
+      border-color: $danger !important;
+      outline: none !important;
+    }
+
+    &.wpwl-has-error {
+      border-color: #dc3545 !important;
+    }
+  }
  
+  .wpwl-control {
+    &::placeholder {
+      color: #aaa !important;
+      font-size: 14px !important;
+      font-weight: 400 !important; // ✅ خليه وزن عادي تمامًا
+    }
+  }
+ 
+  .wpwl-control-cardNumber::placeholder,
+  .wpwl-control-expiry::placeholder,
+  .wpwl-control-cvv::placeholder,
+  .wpwl-control-cardHolder::placeholder {
+    font-weight: 400 !important; // ✅ يغطي أي override داخلي
+  }
+ 
+  @media (min-width: 768px) {
+    .wpwl-form {
+      background: #f4f4f4;
+      padding: 15px;
+      border-radius: 10px;
+    }
+  }
+
+  .wpwl-label {
+    color: #333 !important;
+    font-weight: bold !important;
+    margin-bottom: 6px;
+  }
+
+  .wpwl-wrapper {
+    width: 100% !important;
+  }
+
+  .wpwl-group.wpwl-group-brand {
+    display: none !important;
+  }
+
+  .wpwl-button {
+    background-color: $danger !important;
+    border-radius: 8px !important;
+  }
+
+  @media (max-width: 500px) {
+    .payment {
+      h1 {
+        margin: 0 !important;
+      }
+    }
+  }
+
+  .wpwl-wrapper.wpwl-wrapper-submit {
+    text-align: right !important;
+  }
 }
+     
