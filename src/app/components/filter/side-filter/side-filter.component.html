@@ -1,10 +1,10 @@
 <form [formGroup]="form" class="mb-3 position-relative side_filter">  
     <accordion>  
-        @if(mob_toggle_filter) {  
+        <!-- @if(mob_toggle_filter) {  
         <p class="reset">   
             <a class="text-danger w-100 mt-2" (click)="resetForm()" href="javascript:void(0);" role="button"> {{'BUTTONS.RESET'|translate}} </a>
         </p> 
-    }
+    } -->
         <accordion-group [heading]="'BUTTONS.FILTER'|translate" [isOpen]="true" class="filter_title" [attr.name]="'Filter'" >  
           
             @if ((searchSelection=='products') || (type_field=='occasion')) {  

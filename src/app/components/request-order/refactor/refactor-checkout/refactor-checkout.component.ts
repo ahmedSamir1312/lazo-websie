@@ -688,13 +688,14 @@ export class RefactorCheckoutComponent implements OnInit {
           ...this.soft_cart_output_form,
           is_outside_delivery: this.service_details.service_in_out().type,
         };
+        console.log("DDDDDDDD",send_form)
         
         this.refactor_service.setFormValidation(this.form_status);
         if (!this.validateBeforeSend('soft')) return;
         if (stepper.selectedIndex < 1) {
           stepper.next();
         } else {
-         this.makeSoftOrder(send_form, 'instant');
+        this.makeSoftOrder(send_form, 'instant');
         }
         break;
       }
