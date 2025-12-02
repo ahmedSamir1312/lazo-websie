@@ -256,24 +256,24 @@ export class RefactorCheckoutComponent implements OnInit {
 
   stepprt_ready:boolean=false;
   ngAfterViewInit() {
-    this.stepprt_ready =true;
-    this.cdr.detectChanges();
-    if(this.type=='instant' && this.soft_service_id) {  
-      this.getServiceDetails(this.soft_service_id)
-      sessionStorage.removeItem('gift')
-      sessionStorage.removeItem('card')
-      this.cart.setRefreshGift({is_deleted:true,gift:{},card:{}})
-    
-      let selected_ids:any=sessionStorage.getItem("soft_list_ids")
-      if(JSON.parse(selected_ids) && Object.keys(JSON.parse(selected_ids)).length!=0) {
-        this.service_lists_ids=JSON.parse(selected_ids)
-      }
-    } 
-    else if (this.type=='ready_made') { 
-      sessionStorage.removeItem('gift')
-      sessionStorage.removeItem('card')
-      this.cart.setRefreshGift({is_deleted:true,gift:{},card:{}})
-    }
+      this.stepprt_ready = true;
+  this.cdr.detectChanges();
+  
+  // تحميل البيانات من الـ Storage أولاً
+  this.loadDataFromStorage();
+  
+  if(this.type == 'instant' && this.soft_service_id) {  
+    this.getServiceDetails(this.soft_service_id);
+    sessionStorage.removeItem('gift');
+    sessionStorage.removeItem('card');
+    this.cart.setRefreshGift({is_deleted: true, gift: {}, card: {}});
+  } 
+  else if (this.type == 'ready_made') { 
+    sessionStorage.removeItem('gift');
+    sessionStorage.removeItem('card');
+    this.cart.setRefreshGift({is_deleted: true, gift: {}, card: {}});
+  }
+     
     if(!localStorage.getItem('token')) {
       let initialState:any ;
 
@@ -302,7 +302,52 @@ export class RefactorCheckoutComponent implements OnInit {
 
       this.modalRef = this.modalService.show(UnauthWishlistComponent , { initialState , backdrop:'static', keyboard : false ,class: 'modal-md modal-dialog-centered'});
     }
+
+    this.stepprt_ready =true;
+    this.cdr.detectChanges();
+    
   }
+
+
+  loadDataFromStorage() {
+  // تحميل بيانات soft lists من sessionStorage
+  const softListIds = sessionStorage.getItem("soft_list_ids");
+  if (softListIds && softListIds !== 'null' && softListIds !== 'undefined') {
+    try {
+      this.service_lists_ids = JSON.parse(softListIds);
+      console.log("Loaded from sessionStorage:", this.service_lists_ids);
+    } catch (e) {
+      console.error("Error parsing soft_list_ids:", e);
+      this.service_lists_ids = null;
+    }
+  }
+
+  // تحميل بيانات soft form من localStorage
+  const softStorage = localStorage.getItem('checkout_soft_form');
+  if (softStorage && softStorage !== 'null' && softStorage !== 'undefined') {
+    try {
+      this.soft_storage = JSON.parse(softStorage);
+      if (Object.keys(this.soft_storage).length != 0) {
+        this.soft_cart_output_form = this.soft_storage;
+        
+        // تحديث الفورم بالبيانات المحفوظة
+        this.form.patchValue({
+          payment_method: null,
+          promocode: this.soft_storage?.promocode || null
+        });
+
+        this.f['soft_cart'].patchValue({ 
+          service_id: this.soft_storage?.service_id || null,
+          service_quantity: this.soft_storage?.service_quantity || null,
+          service_selected_list_ids: this.soft_storage?.service_selected_list_ids || null, 
+          service_selected_list_items_ids: this.soft_storage?.service_selected_list_items_ids || null, 
+        });
+      }
+    } catch (e) {
+      console.error("Error parsing checkout_soft_form:", e);
+    }
+  }
+}
 
   getServiceDetails(id:any){
     this.service_details.serviceDetails(id).subscribe((res:any)=>{
@@ -672,30 +717,53 @@ export class RefactorCheckoutComponent implements OnInit {
         break;
       }
       
-  
-      // ====================================================
-      // 🟨 INSTANT (2 steps → always send directly)
-      // ====================================================
+   
       case 'instant': {
-       delete this.soft_cart_output_form['intl_phone'];
-  
-        send_form = {
-          promocode: this.form.value.promocode,
-          payment_method: this.form.value.payment_method,
-          ...this.form.value.soft_cart,
-          ...this.soft_cart_output_form,
-          is_outside_delivery: this.service_details.service_in_out().type,
-        };
-        
-        this.refactor_service.setFormValidation(this.form_status);
-        if (!this.validateBeforeSend('soft')) return;
-        if (stepper.selectedIndex < 1) {
-          stepper.next();
-        } else {
-         this.makeSoftOrder(send_form, 'instant');
-        }
-        break;
-      }
+
+  // حذف أي حقول مش لازمة
+  delete this.soft_cart_output_form['intl_phone'];
+
+  // 🔥 ضمان إن soft list IDs دايماً موجودة في send_form
+  send_form = {
+    promocode: this.form.value.promocode,
+    payment_method: this.form.value.payment_method,
+    ...this.form.value.soft_cart,
+
+    // هنا أهم تعديل :
+    service_selected_list_ids:
+      this.soft_cart_output_form?.service_selected_list_ids ||
+      this.form.value.soft_cart.service_selected_list_ids ||
+      this.service_lists_ids || 
+      [],
+
+    service_selected_list_items_ids:
+      this.soft_cart_output_form?.service_selected_list_items_ids ||
+      this.form.value.soft_cart.service_selected_list_items_ids ||
+      [],
+
+    ...this.soft_cart_output_form,
+
+    is_outside_delivery: this.service_details.service_in_out().type,
+  };
+
+  console.log("Instant final send_form:", send_form);
+
+  this.refactor_service.setFormValidation(this.form_status);
+
+  if (!this.validateBeforeSend('soft')) return;
+
+  // الخطوة الأولى → روح للبعدها
+  if (stepper.selectedIndex < 1) {
+    stepper.next();
+  } 
+  // الخطوة الثانية → اعمل الطلب
+  else {
+    this.makeSoftOrder(send_form, 'instant');
+  }
+
+  break;
+}
+
     }
   }
 

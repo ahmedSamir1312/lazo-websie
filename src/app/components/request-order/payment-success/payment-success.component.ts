@@ -34,7 +34,8 @@ export class PaymentSuccessComponent implements OnInit {
           this.type = res?.data?.type || null;
           this.service_id= res?.data?.service_id || null;
           this.shipment_type?.data?.shipment_type || null;
-    
+           sessionStorage.setItem('cart_count',res?.data?.cart_items_count)
+          this.public_service.setCartNotificationRefresh(res?.data?.cart_items_count)
           console.log("checkoutId checkoutId checkoutId",this.respMessage , res?.data)
           sessionStorage.setItem('status','0')
           switch(this.respMessage) {
