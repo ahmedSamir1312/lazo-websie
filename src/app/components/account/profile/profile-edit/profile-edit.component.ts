@@ -11,12 +11,13 @@ import { ProfileService } from '../../../../services/profile.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
- 
+import { ModalModule } from 'ngx-bootstrap/modal';
+import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 
 @Component({
   selector: 'app-profile-edit',
   standalone: true,
-  imports: [CommonModule , FormsModule , ReactiveFormsModule ,TranslateModule, NgSelectModule , RouterModule,MatSelectModule ,MatInputModule,MatFormFieldModule],
+  imports: [CommonModule , FormsModule , ReactiveFormsModule ,ModalModule,TranslateModule, NgSelectModule , RouterModule,MatSelectModule ,MatInputModule,MatFormFieldModule],
   templateUrl: './profile-edit.component.html',
   styleUrl: './profile-edit.component.scss'
 })
@@ -30,7 +31,7 @@ export class ProfileEditComponent implements OnInit{
   public form!:FormGroup ;
   submitted:boolean=false;
  
-  constructor( private formBuilder:FormBuilder  ,  private service:ProfileService , private public_service:PublicService,private toastr:ToastrService , private router:Router , private route:ActivatedRoute ,private translate:TranslateService) {
+  constructor( private formBuilder:FormBuilder  ,private  modalService: BsModalService,  private service:ProfileService , private public_service:PublicService,private toastr:ToastrService , private router:Router , private route:ActivatedRoute ,private translate:TranslateService) {
     this.form = this.formBuilder.group({ 
      // image:[null,Validators.required],
       name:[null,Validators.required],
@@ -131,7 +132,13 @@ export class ProfileEditComponent implements OnInit{
   get f():any {
     return this.form.controls;
   }
-  deleteAccount(){ 
+
+  modalRef?: BsModalRef;
+  openDeleteAccount(template: any){ 
+    this.modalRef = this.modalService.show(template);
+  }
+
+  deleteAccount() {
     this.service.deleteUserAccount().subscribe((res:any)=>{
        this.toastr.success(res?.message , 'success')
        localStorage.removeItem('current_admin')
@@ -141,5 +148,4 @@ export class ProfileEditComponent implements OnInit{
       this.toastr.error(err?.error?.errors[0],'error'); 
     })
   }
- 
 }

@@ -3,18 +3,17 @@
       <div class="col-12 align-self-center mb-4"> 
         <h1 class="fw-bold mb-0 mt-2">  
           @if(!refactor_service.ready_to_pay()){
+            <!--  (click)="goBack(stepper)"-->
             <a
               class="lazo_title"
               href="javascript:void(0);"
-              role="button"
-              (click)="goBack(stepper)"
-            >
-              <img
+              role="button">
+              <!-- <img
                 src="assets/icons/Arrow_Left.svg"
                 [hidden]="stepper?.selectedIndex == 0"
                 alt="arrow"
                 loading="lazy"
-              >
+              > -->
               <span>
                 {{
                   (stepper?.selectedIndex != 0)

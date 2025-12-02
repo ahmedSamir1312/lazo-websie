@@ -1,6 +1,11 @@
 <section class="cart"> 
     <div class="container-fluid">  
-        <h2 class="fw-bold p-3 mb-0"> <a class="lazo_title my-4" (click)="cartMenuToggle(false) " href="javascript:void(0);" role="button">  <img src="assets/icons/Arrow_Left.svg"  alt="arrow" loading="lazy">  <span>{{'CART.TITLE'|translate}}</span></a> </h2> 
+        <h2 class="fw-bold p-3 mb-0"> 
+            <a class="lazo_title my-4" (click)="cartMenuToggle(false) " href="javascript:void(0);" role="button">  
+                <img src="assets/icons/Arrow_Left.svg"  alt="arrow" loading="lazy">  
+                <span>{{'CART.TITLE'|translate}}</span>
+            </a>
+        </h2> 
            
         @if(cart_items.length!=0 && !toggle) {
             <div class="py-3 m-3 mt-0 cart_hint"> 

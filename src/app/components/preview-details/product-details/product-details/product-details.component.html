@@ -3,8 +3,8 @@
   <div class="row"> 
       <div class="col-12 align-self-center " [ngClass]="{'my-2': isMobile , 'mt-3 mb-4':!isMobile}"> 
         <h1 class="fw-bold mb-0">   
-          <a class="lazo_title" (click)="back()" href="javascript:void(0);" role="button"> <!--[routerLink]="['/']"   [routerLink]="['/filter']" [queryParams]="{ type:type+'s' }"-->    
-            <img src="assets/icons/Arrow_Left.svg" alt="arrow" loading="lazy">  
+          <a class="lazo_title" href="javascript:void(0);" role="button"> <!--[routerLink]="['/'] (click)="back()"   [routerLink]="['/filter']" [queryParams]="{ type:type+'s' }"-->    
+            <!-- <img src="assets/icons/Arrow_Left.svg" alt="arrow" loading="lazy">   -->
             {{((type=='product')?'BUTTONS.PRODUCT':'BUTTONS.SERVICE')|translate}} {{'PRODUCT_DETAILS.DETAILS'|translate}}
           </a>
          </h1>

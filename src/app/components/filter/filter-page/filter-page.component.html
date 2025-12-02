@@ -3,8 +3,8 @@
     <div class="col-12 align-self-center" [ngClass]="{'col-md-9':mob_toggle_filter ,'col-md-12':!mob_toggle_filter }"> 
       <h1 class="fw-bold mb-0 title">   
         @if(address){ 
-          <a class="lazo_title" href="javascript:void(0);" role="button">   
-            <!-- <img src="assets/icons/Arrow_Left.svg" [routerLink]="['/']" alt="arrow"  loading="lazy">   -->
+          <a class="lazo_title" href="javascript:void(0);" role="button">  <!--[routerLink]="['/']"-->
+            <!-- <img src="assets/icons/Arrow_Left.svg" alt="arrow"  loading="lazy">   -->
             <span>  {{address|titlecase}}  </span>
             @if(sub_address) {
               <span class="text-danger">{{sub_address|titlecase}}</span>  

@@ -112,9 +112,10 @@ export class RefactorCheckoutCartComponent implements OnInit {
       }
      
       if(this.refactor_type !='instant') {
-        if(res?.cart_item_id || this.cart_id ) { 
+        console.log(res?.cart_item_id , this.cart_id )
+        if(res.cart_item_id ) { //|| this.cart_id 
           let form :any = {
-            cart_id :  res?.cart_item_id || this.cart_id ,
+            cart_id :  res?.cart_item_id , //|| this.cart_id 
             promocode: this.code || null ,
             gift_box_id:this.gift_box_id ||  null,
             gift_card_id : this.gift_card_id ||  null  

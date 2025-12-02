@@ -634,7 +634,7 @@ export class RefactorCheckoutComponent implements OnInit {
       // 🟦 UNREADY MADE (3 steps → send request at last)
       // ====================================================
       case 'unready_made': {
-        console.log("Stepper index:", stepper.selectedIndex);
+       // console.log("Stepper index:", stepper.selectedIndex);
         let send_form: any = {};
       
         // الخطوة الأولى
@@ -649,8 +649,7 @@ export class RefactorCheckoutComponent implements OnInit {
             delete this.hard_cart_output_form['intl_phone'];
           }
       
-          console.log("step 2", { ...this.form.value.hard_cart,
-            ...this.hard_cart_output_form});
+         // console.log("step 2", { ...this.form.value.hard_cart, ...this.hard_cart_output_form});
   
           if (!this.validateBeforeSend('hard')) return;
           stepper.next();
@@ -666,7 +665,7 @@ export class RefactorCheckoutComponent implements OnInit {
             ...this.hard_cart_output_form,
           };
           if (!this.validateBeforeSend('hard')) return;
-          console.log("step 3" ,send_form);
+         // console.log("step 3" ,send_form);
           this.makeHardOrder(send_form, 'unready_made');
         }
       
@@ -678,8 +677,7 @@ export class RefactorCheckoutComponent implements OnInit {
       // 🟨 INSTANT (2 steps → always send directly)
       // ====================================================
       case 'instant': {
-        console.log("ASDSADSADSADASDSDSASDASDASDASDASDASDASDASDASDSAASDASDASDSASDASDSA")
-        delete this.soft_cart_output_form['intl_phone'];
+       delete this.soft_cart_output_form['intl_phone'];
   
         send_form = {
           promocode: this.form.value.promocode,
@@ -703,7 +701,7 @@ export class RefactorCheckoutComponent implements OnInit {
 
   // ✅ تحقق من الفورم والعنوان قبل الإرسال
   validateBeforeSend(type:any): boolean {
-    console.log("validateBeforeSend",this.form_status  , Object.keys(this.soft_storage).length  , type )
+   // console.log("validateBeforeSend",this.form_status  , Object.keys(this.soft_storage).length  , type )
     if (!this.form_status && Object.keys(this.hard_storage).length == 0 && type=='hard') {
       this.refactor_service.setFormValidation(this.form_status);
       return false;
@@ -726,7 +724,7 @@ export class RefactorCheckoutComponent implements OnInit {
     this.order_service.makeOrder(send_form).subscribe({
       next: (res: any) => {
         this.refactor_service.setPaymentStatus(true);
-        console.log(`✅ type => ${type}`, res.data.checkout_id, res);
+        //console.log(`✅ type => ${type}`, res.data.checkout_id, res);
         localStorage.setItem('checkout_hard_form', JSON.stringify(send_form));
         sessionStorage.setItem('checkoutId', res.data.checkout_id);
         const initialState :any= {
@@ -747,7 +745,7 @@ export class RefactorCheckoutComponent implements OnInit {
         this.refactor_service.setPaymentStatus(true);
         localStorage.setItem('checkout_soft_form', JSON.stringify(send_form));
         sessionStorage.setItem('checkoutId', res.data.checkout_id);
-        console.log(`✅ ${type} order success`, res);
+       // console.log(`✅ ${type} order success`, res);
         const initialState :any= {
           data:{checkout_id:res.data.checkout_id , paymentMethod:this.form.value.payment_method}
         };
