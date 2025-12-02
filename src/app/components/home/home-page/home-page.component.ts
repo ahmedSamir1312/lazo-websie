@@ -86,166 +86,159 @@ export class HomePageComponent implements OnInit {
     
     this.public_service.getLanguage().subscribe((lang:any)=>{ 
       if(lang) {
-      this.lang=lang;
-      console.log("laaaaaaaang",lang)
-      // this.customOptions.rtl = (this.lang=='en') ? false : true  ;
-      // this.SellerOptions.rtl= (this.lang=='en') ? false : true  ;
-      // this.ProductOptions.rtl= (this.lang=='en') ? false : true  ;
-      this.ProductOptions = {
-        rtl:(this.lang=='en') ? false : true ,
-        loop: false,
-        rewind: false,
-        center:false,
-        mouseDrag:false, 
-        touchDrag: true, 
-        pullDrag:false, 
-        margin:10,
-        navSpeed: 700,
-        dots: false,
-        autoHeight: true,
-        autoWidth: true,
-        navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
-        responsive: {
-          0: {
-            items: 2
-          },
-          400: {
-            items: 2
-          },
-          550: {
-            items: 3
-          },
-          740: {
-            items: 4
-          },
-          940: {
-            items: 4
-          },
-          1200: {  
-            items: 6 
-          },
-        } ,
-        nav: true  
-      }
-    
-      this.SellerOptions  = {
-        rtl:(this.lang=='en') ? false : true ,
-        loop: false,
-        rewind: false,
-        center:false,
-        autoWidth: true,
-        mouseDrag: true,
-        touchDrag: true,
-        pullDrag: true,
-        margin:12,
-        navSpeed: 700,
-        navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
-        dots: false,
-        autoHeight: true,
-        responsive: {
-          0: {
-            items: 2
-          },
-          400: {
-            items: 2
-          },
-          550: {
-            items: 3
-          },
-          740: {
-            items: 4
-          },
-          940: {
-            items: 4
-          },
-          1200: {  
-            items: 5 
-          },
-        },
-        nav: true ,
-      }
-      }else{
+        this.lang=lang;
         
-          this.lang= sessionStorage.getItem('lang');
-          console.log("laaaaaaaang",  this.lang)
-          // this.customOptions.rtl = (this.lang=='en') ? false : true  ;
-          // this.SellerOptions.rtl= (this.lang=='en') ? false : true  ;
-          // this.ProductOptions.rtl= (this.lang=='en') ? false : true  ;
-          this.ProductOptions = {
-            rtl: (this.lang=='en') ? false : true ,
-            loop:false,
-            rewind:false,
-            center:false,
-            mouseDrag:false, 
-            touchDrag: true, 
-            pullDrag:false, 
-            margin:10,
-            navSpeed: 700,
-            dots: false,
-            autoHeight: true,
-            autoWidth: true,
-            navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
-            responsive: {
-              0: {
-                items: 2
-              },
-              400: {
-                items: 2
-              },
-              550: {
-                items: 3
-              },
-              740: {
-                items: 4
-              },
-              940: {
-                items: 4
-              },
-              1200: {  
-                items: 6 
-              },
-            } ,
-            nav: true  
-          }
-        
-          this.SellerOptions  = {
-            rtl: (this.lang=='en') ? false : true ,
-            loop: false,
-            rewind: false,
-            center:false,
-            autoWidth: true,
-            mouseDrag: true,
-            touchDrag: true,
-            pullDrag: true,
-            margin:12,
-            navSpeed: 700,
-            navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
-            dots: false,
-            autoHeight: true,
-            responsive: {
-              0: {
-                items: 2
-              },
-              400: {
-                items: 2
-              },
-              550: {
-                items: 3
-              },
-              740: {
-                items: 4
-              },
-              940: {
-                items: 4
-              },
-              1200: {  
-                items: 5 
-              },
+        this.ProductOptions = {
+          rtl:(this.lang=='en') ? false : true ,
+          loop: false,
+          rewind: false,
+          center:false,
+          mouseDrag:false, 
+          touchDrag: true, 
+          pullDrag:false, 
+          margin:10,
+          navSpeed: 700,
+          dots: false,
+          autoHeight: true,
+          autoWidth: true,
+          navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
+          responsive: {
+            0: {
+              items: 2
             },
-            nav: true ,
-          }
+            400: {
+              items: 2
+            },
+            550: {
+              items: 3
+            },
+            740: {
+              items: 4
+            },
+            940: {
+              items: 4
+            },
+            1200: {  
+              items: 6 
+            },
+          } ,
+          nav: true  
+        }
+      
+        this.SellerOptions  = {
+          rtl:(this.lang=='en') ? false : true ,
+          loop: false,
+          rewind: false,
+          center:false,
+          autoWidth: true,
+          mouseDrag: true,
+          touchDrag: true,
+          pullDrag: true,
+          margin:12,
+          navSpeed: 700,
+          navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
+          dots: false,
+          autoHeight: true,
+          responsive: {
+            0: {
+              items: 2
+            },
+            400: {
+              items: 2
+            },
+            550: {
+              items: 3
+            },
+            740: {
+              items: 4
+            },
+            940: {
+              items: 4
+            },
+            1200: {  
+              items: 5 
+            },
+          },
+          nav: true ,
+        }
+      }
+      else{
+        this.lang= sessionStorage.getItem('lang');
+        console.log("lang",  this.lang)
         
-        console.log("localStoragelocalStoragelocalStoragelocalStorage",sessionStorage.getItem('lang'))
+        this.ProductOptions = {
+          rtl: (this.lang=='en') ? false : true ,
+          loop:false,
+          rewind:false,
+          center:false,
+          mouseDrag:false, 
+          touchDrag: true, 
+          pullDrag:false, 
+          margin:10,
+          navSpeed: 700,
+          dots: false,
+          autoHeight: true,
+          autoWidth: true,
+          navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
+          responsive: {
+            0: {
+              items: 2
+            },
+            400: {
+              items: 2
+            },
+            550: {
+              items: 3
+            },
+            740: {
+              items: 4
+            },
+            940: {
+              items: 4
+            },
+            1200: {  
+              items: 6 
+            },
+          } ,
+          nav: true  
+        }
+      
+        this.SellerOptions  = {
+          rtl: (this.lang=='en') ? false : true ,
+          loop: false,
+          rewind: false,
+          center:false,
+          autoWidth: true,
+          mouseDrag: true,
+          touchDrag: true,
+          pullDrag: true,
+          margin:12,
+          navSpeed: 700,
+          navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
+          dots: false,
+          autoHeight: true,
+          responsive: {
+            0: {
+              items: 2
+            },
+            400: {
+              items: 2
+            },
+            550: {
+              items: 3
+            },
+            740: {
+              items: 4
+            },
+            940: {
+              items: 4
+            },
+            1200: {  
+              items: 5 
+            },
+          },
+          nav: true ,
+        }
       }
       this.homeBanners();
       this.topSeller();

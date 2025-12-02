@@ -28,50 +28,7 @@ export class MobileCategortyOccasionComponent implements OnInit {
   searchText:any;
   @Input('type') type:any ;
   mob_toggle:boolean=false;
-  ProductOptions: OwlOptions = {
-    rtl:false,
-    loop: false,
-    rewind: false,
-    center:false,
-    mouseDrag: true,
-    touchDrag: true,
-    pullDrag: true,
-    margin:12,
-    navSpeed: 700,
-    navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
-    dots: false,
-    autoHeight: true,
-    autoWidth: true,
-    nav: true ,
-    items:2,
-    // stagePadding: 50,
-    responsive: {
-      0: {
-        items:2,
-      
-      },
-      400: {
-        items:2,
-        
-      },
-      550: {
-        items: 3,
-     
-      
-      },
-      740: {
-        items: 4,
-        stagePadding: 50 
-     
-      },
-      940: {
-        items: 4
-      },
-      1200: {  
-        items: 6 
-      },
-    } 
-  }
+  ProductOptions!: OwlOptions  ;
   
   constructor(private public_service:PublicService , private filter_service:FilterService ,private top_service:TopService , private router:Router , private observer:BreakpointObserver) {
     this.observer.observe(['(max-width:800px)']).subscribe((screenSizes: any) => {
@@ -85,9 +42,103 @@ export class MobileCategortyOccasionComponent implements OnInit {
 
     this.public_service.getLanguage().subscribe((lang:any)=>{ 
       if(lang) {
-        this.categoryList();
-        this.occasionsList();
+        const language:any= lang 
+        this.ProductOptions = {
+          rtl:(language=='en') ? false : true ,
+          loop: false,
+          rewind: false,
+          center:false,
+          mouseDrag: true,
+          touchDrag: true,
+          pullDrag: true,
+          margin:12,
+          navSpeed: 700,
+          navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
+          dots: false,
+          autoHeight: true,
+          autoWidth: true,
+          nav: true ,
+          items:2,
+          // stagePadding: 50,
+          responsive: {
+            0: {
+              items:2,
+            
+            },
+            400: {
+              items:2,
+              
+            },
+            550: {
+              items: 3,
+           
+            
+            },
+            740: {
+              items: 4,
+              stagePadding: 50 
+           
+            },
+            940: {
+              items: 4
+            },
+            1200: {  
+              items: 6 
+            },
+          } 
+        }
       }
+      else {
+        const language:any= sessionStorage.getItem('lang');
+        this.ProductOptions = {
+          rtl:(language=='en') ? false : true ,
+          loop: false,
+          rewind: false,
+          center:false,
+          mouseDrag: true,
+          touchDrag: true,
+          pullDrag: true,
+          margin:12,
+          navSpeed: 700,
+          navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
+          dots: false,
+          autoHeight: true,
+          autoWidth: true,
+          nav: true ,
+          items:2,
+          // stagePadding: 50,
+          responsive: {
+            0: {
+              items:2,
+            
+            },
+            400: {
+              items:2,
+              
+            },
+            550: {
+              items: 3,
+          
+            
+            },
+            740: {
+              items: 4,
+              stagePadding: 50 
+          
+            },
+            940: {
+              items: 4
+            },
+            1200: {  
+              items: 6 
+            },
+          } 
+        }
+      }
+
+      this.categoryList();
+      this.occasionsList();
+      
     })
   }
   ngOnInit(): void {

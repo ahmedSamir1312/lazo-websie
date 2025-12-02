@@ -16,6 +16,7 @@ import { DetailsService } from '../../services/details.service';
 import { MobileCategoryFilterComponent } from '../../shared/mobile-category-filter/mobile-category-filter.component';
 import { NewTopbarCategeoryOccasionComponent } from '../../components/filter/new-topbar-categeory-occasion/new-topbar-categeory-occasion.component';
 import { FooterComponent } from '../../shared/footer/footer.component';
+import { PublicService } from '../../services/public.service';
 // import { TopbarFilterComponent } from '../../components/filter/topbar-filter/topbar-filter.component';
  
 @Component({ 
@@ -37,7 +38,7 @@ export class AppLayoutComponent implements OnInit{
   mob_toggle_filter:boolean=false;
   isDetailsPage:boolean=false
   // categories:any=[];
-  constructor( private router:Router ,private observer: BreakpointObserver ,public eventEmitterService: EventEmitterService ,private filter_service:FilterService , private details_service:DetailsService) {
+  constructor( private router:Router ,private observer: BreakpointObserver ,public eventEmitterService: EventEmitterService  , private public_service:PublicService,private filter_service:FilterService , private details_service:DetailsService) {
     window.scrollTo({
       top:  0,
       behavior: 'smooth',
@@ -124,7 +125,7 @@ export class AppLayoutComponent implements OnInit{
   })
     })
   }
-
+  private firstLoad = true;
   ngOnInit(): void {
     // this.eventEmitterService.setEmitterCallback((value: boolean) => {
     //   this.filterHide = value;
@@ -139,8 +140,31 @@ export class AppLayoutComponent implements OnInit{
     //   this.filterHide=false;
     // }
     // });
+    
+
+    if (this.firstLoad) {
+      this.firstLoad = false;
+      this.loadHomeData();
+    }
+  
+  
   }
- 
+
+  loadHomeData() {
+    this.public_service.Home().subscribe((res: any) => {
+      console.log("HomeData Loaded", res?.data);
+
+      this.public_service.homeTopRatedProviders.next(res.data.top_rated_providers);
+      this.public_service.homeTopRatedProducts.next(res.data.top_rated_products);
+      this.public_service.homeTopRatedServices.next(res.data.top_rated_services);
+
+      this.public_service.homeCategories.next(res.data.categories);
+      this.public_service.homeOccasions.next(res.data.occasions);
+      this.public_service.homeBanners.next(res.data.banners);
+
+      sessionStorage.setItem('cart_count', res.data.cart_items_count);
+    });
+  }
   cartMenuToggle(event:any){
     if(event) {
       document.body.style.overflowY = 'hidden';

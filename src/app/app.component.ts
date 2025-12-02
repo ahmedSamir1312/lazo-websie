@@ -25,8 +25,7 @@ export class AppComponent implements OnInit {
   lang='';
  
   constructor(@Inject(DOCUMENT) private document: Document ,private service:PublicService ,private translate: TranslateService ,  private spinner: NgxSpinnerService,  private locationStrategy: LocationStrategy,  private router: Router ) { 
-   //  this.HomeData();
-   //  this.backToHome();
+  
     this.service.getLanguage().subscribe((lang:any)=>{
     
       if(lang) {
@@ -52,12 +51,12 @@ export class AppComponent implements OnInit {
         this.translate.setDefaultLang('en');
         this.translate.use('en');
       }
-     this.HomeData();
+    //  this.HomeData();
     })
   }
 
   ngOnInit(): void { 
-  // this.HomeData();
+  
     const nonce = this.generateNonce();
 
     // امسك الميتا tag بتاعة الـ CSP
@@ -90,24 +89,24 @@ export class AppComponent implements OnInit {
     return result;
   }
 
-  HomeData() { 
-    this.spinner.show();
-    this.service.Home().subscribe((res:any)=>{
-    this.data=res['data'];
-    this.spinner.hide();
-      console.log("Home",res?.data)
-      sessionStorage.setItem('cart_count',res?.data?.cart_items_count)
-      this.service.homeTopRatedProviders.next(res?.data?.top_rated_providers)
-      this.service.homeTopRatedProducts.next(res?.data?.top_rated_products)
-      this.service.homeTopRatedServices.next(res?.data?.top_rated_services)
+  // HomeData() { 
+  //   this.spinner.show();
+  //   this.service.Home().subscribe((res:any)=>{
+  //   this.data=res['data'];
+  //   this.spinner.hide();
+  //     console.log("Home",res?.data)
+  //     sessionStorage.setItem('cart_count',res?.data?.cart_items_count)
+  //     this.service.homeTopRatedProviders.next(res?.data?.top_rated_providers)
+  //     this.service.homeTopRatedProducts.next(res?.data?.top_rated_products)
+  //     this.service.homeTopRatedServices.next(res?.data?.top_rated_services)
       
-      this.service.homeBanners.next(res?.data?.banners)
-      this.service.homeCategories.next(res?.data?.categories);
-      this.service.homeOccasions.next(res?.data?.occasions)
-    },(err:any)=>{
-      this.spinner.hide()
-    }) 
-  }
+  //     this.service.homeBanners.next(res?.data?.banners)
+  //     this.service.homeCategories.next(res?.data?.categories);
+  //     this.service.homeOccasions.next(res?.data?.occasions)
+  //   },(err:any)=>{
+  //     this.spinner.hide()
+  //   }) 
+  // }
  
   // @HostListener('window:popstate', ['$event'])
   // onPopState(event: Event) {
