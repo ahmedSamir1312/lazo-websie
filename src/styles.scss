@@ -238,6 +238,10 @@ input::-webkit-inner-spin-button {
          width:auto !important ;
          display: inline !important ;
       }
+
+      .owl-theme .owl-nav {
+        bottom: 180px !important;
+      }
     }
    
     .owl-carousel .owl-nav.disabled  { //, .owl-carousel .owl-dots.disabled
