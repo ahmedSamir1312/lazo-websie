@@ -144,6 +144,7 @@ export class ProfileEditComponent implements OnInit{
        localStorage.removeItem('current_admin')
        localStorage.removeItem('token')
        this.router.navigate(['/auth'])
+       this.modalRef?.hide()
     },(err:any)=>{
       this.toastr.error(err?.error?.errors[0],'error'); 
     })

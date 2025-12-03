@@ -11,6 +11,7 @@ import { map } from 'rxjs';
 import { CartService } from '../../../../services/cart.service';
 import { DetailsService } from '../../../../services/details.service';
 import { OrdersService } from '../../../../services/orders.service';
+import { PublicService } from '../../../../services/public.service';
 import { RefactorCheckoutService } from '../../../../services/refactor-checkout.service';
 import { UnauthWishlistComponent } from '../../../../shared/unauth-wishlist/unauth-wishlist.component';
  
@@ -50,7 +51,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
   public cart_id:number=0;
   public modalRef!:BsModalRef;
   button_title:any ='Checkout'; 
-  constructor( private snackBar:MatSnackBar ,public refactor_service:RefactorCheckoutService,private modalService:BsModalService,private cart:CartService , private service:OrdersService  ,private translate:TranslateService,private toastr: ToastrService ,private router:Router , private route:ActivatedRoute , public details_service:DetailsService){
+  constructor( private snackBar:MatSnackBar ,public refactor_service:RefactorCheckoutService,private modalService:BsModalService,private cart:CartService , private service:OrdersService  ,private translate:TranslateService,private toastr: ToastrService ,private router:Router , private route:ActivatedRoute , public public_service:PublicService, public details_service:DetailsService){
    // console.log("refactor_type",this.refactor_type !='instant')
     if(localStorage.getItem('session_id')){
       this.session_id=localStorage.getItem('session_id')
@@ -419,7 +420,11 @@ export class RefactorCheckoutCartComponent implements OnInit {
       if((res?.items_count==0)) {
         this.service.setdeleteRefresh('delete')
         sessionStorage.removeItem('promo_code')
+        this.public_service.setCartNotificationRefresh(0)
+      }else {
+        this.public_service.setCartNotificationRefresh(this.cart_items.length-1)
       }
+     
     //  console.log("cart_itemscart_itemscart_itemscart_items",this.cart_items.length )
     },(err:any)=>{
 

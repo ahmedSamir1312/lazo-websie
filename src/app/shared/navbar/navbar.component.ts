@@ -123,21 +123,22 @@ export class NavbarComponent implements OnInit {
     this.translate.use(this.lang);
     })
 
-    // this.router.events.subscribe((event:any) => {  
-    //   if((event instanceof NavigationEnd)) { //to hide cart icon in checkout page
-    //     console.log("event")  
-    //     const url =event.url.split('/')[1];
-    //     if(url=='ready_made' || url=='unready_made' || url=='instant') {
-    //        this.showCart=false;
-    //     }
-    //     else {
-    //      this.showCart=true;
-    //     }
-    //   } 
-    // });
+    this.router.events.subscribe((event:any) => {  
+      if((event instanceof NavigationEnd)) { //to hide cart icon in checkout page
+        const url =this.router.url.split('/')[1];
+        console.log("event" , url)  
+        if(url=='ready_made' || url=='unready_made' || url=='instant') {
+           this.showCart=false;
+        }
+        else {
+         this.showCart=true;
+        }
+      } 
+    });
   }
  
   ngOnInit() {
+    console.log("user",this.user)
     if(this.user && Object.keys(this.user).length!=0){
       this.collectionList();
     }
@@ -251,9 +252,7 @@ export class NavbarComponent implements OnInit {
   }
  
   addLocation() {
-   
    this.modalRef =this.modalService.show(CountriesComponent, {class:'modal-lg' ,backdrop: 'static', keyboard: false}); // modal-dialog-centered
-    
    this.modalRef.onHidden?.subscribe(() => {
     timer(1000).subscribe(()=>{
        this.router.navigate(['/'])
@@ -287,6 +286,9 @@ export class NavbarComponent implements OnInit {
   }
 
   refreshCollection() {
-    this.collectionList()
+    if(this.user && Object.keys(this.user).length!=0){
+      this.collectionList();
+    }
+   
   }
 }

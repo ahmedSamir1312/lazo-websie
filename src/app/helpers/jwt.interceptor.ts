@@ -13,11 +13,17 @@ export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
   const isLoggedInSession = localStorage.getItem('session_id');
   let lang :any= localStorage.getItem('lang') || 'en';
   service.getLanguage().subscribe((res:any)=>{
+    console.log("getLanguage",res)
     if(res) {
       lang=res
     }
+
+    else if(localStorage.getItem('lang')) {
+      lang=localStorage.getItem('lang');
+    }
+     
   })
-  //console.log('Interceptor LANG:', lang);
+  console.log('Interceptor LANG:', lang);
 
   const headers: Record<string, string> = {
     'Cache-Control': 'no-cache',
