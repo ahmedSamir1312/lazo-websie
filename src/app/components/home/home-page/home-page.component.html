@@ -25,13 +25,14 @@
     </owl-carousel-o>
    }
 </section>
+ 
 <section class="occasions">
     <div class="product_carousel"> 
         <mobile-categorty-occasion [type]="'occasion'"></mobile-categorty-occasion>  
     </div>
 </section> 
 
-
+ 
 <section class="sellers"> 
     <div class="seller_carousel" [ngClass]="{'empty_carousel':seller_arr.length <= 5}" >   
         @if(seller_arr.length!=0  && list_show == false ) { 
@@ -77,6 +78,7 @@
 </section>
 
 <section class="products">  
+    @if(ProductOptions && ProductOptions.nav !== undefined) {
     <div class="product_carousel" [ngClass]="{'empty_carousel':product_arr.length <= 5}" > 
         @if(product_arr.length!=0 && list_show == false) { 
             <div class="row" [ngClass]="{' my-3' : mob_toggle , 'my-4' : !mob_toggle}"> 
@@ -109,6 +111,7 @@
         }
         <!-- @else if(product_arr.length==0 && list_show == false) { {{'HOME.NO_PRODUCTS'|translate}} } -->
     </div>  
+    }
 </section>
  
 <section class="products">  

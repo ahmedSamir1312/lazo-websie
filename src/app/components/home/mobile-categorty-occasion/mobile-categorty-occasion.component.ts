@@ -7,7 +7,7 @@ import { FilterService } from '../../../services/filter.service';
 import { TopService } from '../../../services/top.service';
 import { CommonModule } from '@angular/common';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { OwlButtonsDirective } from '../../../directives/owl-buttons.directive';
 import { PreventClickDragDirective } from '../../../directives/prevent-click-drag.directive';
 import { BreakpointObserver } from '@angular/cdk/layout';
@@ -29,8 +29,8 @@ export class MobileCategortyOccasionComponent implements OnInit {
   @Input('type') type:any ;
   mob_toggle:boolean=false;
   ProductOptions!: OwlOptions  ;
-  
-  constructor(private public_service:PublicService , private filter_service:FilterService ,private top_service:TopService , private router:Router , private observer:BreakpointObserver) {
+  lang:any='en';
+  constructor(private public_service:PublicService , private translate:TranslateService , private filter_service:FilterService ,private top_service:TopService , private router:Router , private observer:BreakpointObserver) {
     this.observer.observe(['(max-width:800px)']).subscribe((screenSizes: any) => {
       if (screenSizes.matches) {
        this.mob_toggle=true
@@ -42,9 +42,9 @@ export class MobileCategortyOccasionComponent implements OnInit {
 
     this.public_service.getLanguage().subscribe((lang:any)=>{ 
       if(lang) {
-        const language:any= lang 
+        this.lang= lang 
         this.ProductOptions = {
-          rtl:(language=='en') ? false : true ,
+          rtl:(this.lang=='en') ? false : true ,
           loop: false,
           rewind: false,
           center:false,
@@ -71,8 +71,6 @@ export class MobileCategortyOccasionComponent implements OnInit {
             },
             550: {
               items: 3,
-           
-            
             },
             740: {
               items: 4,
@@ -88,10 +86,10 @@ export class MobileCategortyOccasionComponent implements OnInit {
           } 
         }
       }
-      else {
-        const language:any= sessionStorage.getItem('lang');
+      else if(sessionStorage.getItem('lang')) {
+       this.lang= sessionStorage.getItem('lang');
         this.ProductOptions = {
-          rtl:(language=='en') ? false : true ,
+          rtl:(this.lang=='en') ? false : true ,
           loop: false,
           rewind: false,
           center:false,
@@ -119,7 +117,51 @@ export class MobileCategortyOccasionComponent implements OnInit {
             550: {
               items: 3,
           
+            },
+            740: {
+              items: 4,
+              stagePadding: 50 
+          
+            },
+            940: {
+              items: 4
+            },
+            1200: {  
+              items: 6 
+            },
+          } 
+        }
+      }else{
+        this.lang= this.translate.getBrowserLang() || 'en';
+        this.ProductOptions = {
+          rtl:(this.lang=='en') ? false : true ,
+          loop: false,
+          rewind: false,
+          center:false,
+          mouseDrag: true,
+          touchDrag: true,
+          pullDrag: true,
+          margin:12,
+          navSpeed: 700,
+          navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
+          dots: false,
+          autoHeight: true,
+          autoWidth: true,
+          nav: true ,
+          items:2,
+          // stagePadding: 50,
+          responsive: {
+            0: {
+              items:2,
             
+            },
+            400: {
+              items:2,
+              
+            },
+            550: {
+              items: 3,
+          
             },
             740: {
               items: 4,

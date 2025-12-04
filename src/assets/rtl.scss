@@ -175,6 +175,12 @@ body[lang="ar"]{
     top: 14px !important;
   }
 
+  .space_right {
+    .reset {
+      text-align: right !important;
+    }
+  }
+
   .search {
     .filter {
       left: 0px !important;
@@ -310,7 +316,8 @@ body[lang="ar"]{
   }
  
   .iti--allow-dropdown input, .iti--allow-dropdown input[type=tel] {
-    text-indent: 0 !important;
+    text-indent: 25px !important;
+    direction: rtl ;
     padding: 12px;
     &::placeholder {
       text-align: right;
@@ -328,6 +335,9 @@ body[lang="ar"]{
     left: 10px !important;
   }
 
+  .ngx-otp-input-form {
+    flex-direction: row-reverse;
+  }
 //////////////product details//////////////////
   .go {
     img {
