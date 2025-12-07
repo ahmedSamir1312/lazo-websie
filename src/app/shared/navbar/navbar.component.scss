@@ -55,10 +55,12 @@
            justify-content: center;
            line-height: 1;
            span {
-             position: static;
+             position: relative;
              font-size: inherit; 
              padding: 0;
              margin: 0;
+             right:0.6px;
+             left: auto !important;
            }
          }
        }
@@ -209,5 +211,18 @@
    .navbar-toggler {
       .navbar-toggler-icon {
          filter: brightness(0) saturate(100%) invert(28%) sepia(32%) saturate(7136%) hue-rotate(338deg) brightness(85%) contrast(109%);
+      }
+   }
+
+
+   body[lang="ar"]{
+      direction: rtl;
+      .cart_badge {
+        span {
+          transform: translateY(0.5px);
+          position: relative;
+          left: 0px !important;
+          right: auto !important;
+        }
       }
    }

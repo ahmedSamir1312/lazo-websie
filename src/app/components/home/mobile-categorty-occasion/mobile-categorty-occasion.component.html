@@ -35,7 +35,7 @@
         <div class="col-md-6 col-12 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.OCCAIONS'|translate}} </h1> </div>
     </div>
 
-    <owl-carousel-o [options]="ProductOptions" owlButtons [ngClass]="{'empty_carousel': occasions.length <= 6}"> 
+    <owl-carousel-o [options]="ProductOptions" owlButtons [ngClass]="{'empty_carousel': occasions.length <= 6}" (drag)="$event.preventDefault() ; $event.stopPropagation()" owlButtons> 
         @for(occasion of occasions ; track occasion) {
             <ng-template carouselSlide>
                 <div class="mobile_item" preventClickDrag (dragDetected)="onDragCheck($event)" (click)="filterOccaionHomePage($event,occasion)" [style.backgroundImage]="'url(' + occasion?.coverImagePath + ')'">  <!--(mousedown)="onMouseDown($event)" (mouseup)="onMouseMove($event)" -->

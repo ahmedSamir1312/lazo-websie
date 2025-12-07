@@ -1,10 +1,9 @@
- 
-  <div class="container-fluid">
+<div class="container-fluid">
     <div class="row justify-content-center">
-        <!--  payment success -->
-       @if(status) {    
+        
+    @if(status) {    
         <div class="col-12 text-center">
-            <img src="assets/orders/{{status?'payment_success':'payment_fail'}}.svg" height="300px" width="auto" alt="payment" loading="lazy"> 
+            <img src="assets/orders/payment_success.svg" height="300px" width="auto" alt="payment" loading="lazy"> 
             <br>
             <svg class="arrows mt-2">
                 <path class="a1" d="M0 0 L30 32 L60 0"></path>
@@ -12,19 +11,11 @@
                 <path class="a3" d="M0 40 L30 72 L60 40"></path>
             </svg>
 
-            <h1 class="fw-bold mt-3">{{status?' Your payment proccess was successful':'Your payment proccess faild'}} </h1>
+            <h1 class="fw-bold mt-3">   Your payment proccess was successful  </h1>
             
-            @if(status) {
-               <h2 class="text-secondary mt-2"> {{'ORDERS.TRACK_ORDER'|translate}} <a class="text-success" [routerLink]="'/orders'" href="javascript:void(0);" role="button"> {{'BUTTONS.HERE'|translate}} </a> </h2> 
-            }
-            @else {
-                @if(type=='hard') { 
-                    <h2 class="text-secondary mt-2"> {{'ORDERS.MAKE_ORDER'|translate}}  <a class="text-danger" (click)="backToOrders('hard')" href="javascript:void(0);" role="button"> {{'BUTTONS.HERE'|translate}} </a> </h2> 
-                }
-                @else {
-                    <h2 class="text-secondary mt-2"> {{'ORDERS.MAKE_ORDER'|translate}} <a class="text-danger" (click)="backToOrders('soft')" href="javascript:void(0);" role="button"> {{'BUTTONS.HERE'|translate}} </a> </h2> 
-                }
-            }
+            <h2 class="text-secondary mt-2"> {{'ORDERS.TRACK_ORDER'|translate}} <a class="text-success" [routerLink]="'/orders'" href="javascript:void(0);" role="button"> {{'BUTTONS.HERE'|translate}} </a> </h2> 
+             
+            
         </div>
     }
     @else {
@@ -42,8 +33,12 @@
 
             <h1 class="fw-bold mt-3">Your payment proccess faild</h1>
 
-            <h2 class="text-secondary mt-2"> Try to make a new order again from  <a class="text-danger" [routerLink]="'/orders'" href="javascript:void(0);" role="button"> here</a></h2> 
-
+            @if(type=='hard') { 
+                <h2 class="text-secondary mt-2"> {{'ORDERS.MAKE_ORDER'|translate}}  <a class="text-danger" (click)="backToOrders('hard')" href="javascript:void(0);" role="button"> {{'BUTTONS.HERE'|translate}} </a> </h2> 
+            }
+            @else {
+                <h2 class="text-secondary mt-2"> {{'ORDERS.MAKE_ORDER'|translate}} <a class="text-danger" (click)="backToOrders('soft')" href="javascript:void(0);" role="button"> {{'BUTTONS.HERE'|translate}} </a> </h2> 
+            }
         </div>
     }
     </div>

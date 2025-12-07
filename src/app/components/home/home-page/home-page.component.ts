@@ -35,31 +35,7 @@ export class HomePageComponent implements OnInit {
     {path:'assets/main_banner.svg' ,id:'3' ,alt:'3',title:'test'} ,
   ]
  
-  customOptions: OwlOptions = {
-    rtl:false,
-    loop: false,
-    rewind: false,
-    mouseDrag: true,
-    touchDrag: true,
-    pullDrag: true,
-    navSpeed: 700,
-    navText: ['',''],
-    dots: true,
-    autoHeight: true,
-    autoWidth: true,
-    responsive: {
-      0: {
-        items: 1,
-      },
-      600: {
-        items: 1,
-      },
-      1000: {
-        items: 1,
-      }
-    },
-    nav: false
-  }
+  customOptions !: OwlOptions ;
  
   ProductOptions!: OwlOptions ;
 
@@ -87,7 +63,32 @@ export class HomePageComponent implements OnInit {
     this.public_service.getLanguage().subscribe((lang:any)=>{ 
       if(lang) {
         this.lang=lang;
-        
+        this.customOptions = {
+          rtl:(this.lang=='en') ? false : true ,
+          loop: false,
+          rewind: false,
+          mouseDrag: true,
+          touchDrag: true,
+          pullDrag: true,
+          navSpeed: 700,
+          navText: ['',''],
+          dots: true,
+          autoHeight: true,
+          autoWidth: true,
+          responsive: {
+            0: {
+              items: 1,
+            },
+            600: {
+              items: 1,
+            },
+            1000: {
+              items: 1,
+            }
+          },
+          nav: false
+        }
+       
         this.ProductOptions = {
           rtl:(this.lang=='en') ? false : true ,
           loop: false,
@@ -164,7 +165,32 @@ export class HomePageComponent implements OnInit {
       }
       else if(sessionStorage.getItem('lang')){
         this.lang= sessionStorage.getItem('lang');
-      
+        this.customOptions = {
+          rtl:(this.lang=='en') ? false : true ,
+          loop: false,
+          rewind: false,
+          mouseDrag: true,
+          touchDrag: true,
+          pullDrag: true,
+          navSpeed: 700,
+          navText: ['',''],
+          dots: true,
+          autoHeight: true,
+          autoWidth: true,
+          responsive: {
+            0: {
+              items: 1,
+            },
+            600: {
+              items: 1,
+            },
+            1000: {
+              items: 1,
+            }
+          },
+          nav: false
+        }
+
         this.ProductOptions = {
           rtl: (this.lang=='en') ? false : true ,
           loop:false,
@@ -241,7 +267,33 @@ export class HomePageComponent implements OnInit {
       }
       else {
        this.lang= this.translate.getBrowserLang() || 'en';
-         
+        
+       this.customOptions = {
+        rtl:(this.lang=='en') ? false : true ,
+        loop: false,
+        rewind: false,
+        mouseDrag: true,
+        touchDrag: true,
+        pullDrag: true,
+        navSpeed: 700,
+        navText: ['',''],
+        dots: true,
+        autoHeight: true,
+        autoWidth: true,
+        responsive: {
+          0: {
+            items: 1,
+          },
+          600: {
+            items: 1,
+          },
+          1000: {
+            items: 1,
+          }
+        },
+        nav: false
+       }
+
         this.ProductOptions = {
           rtl: (this.lang=='en') ? false : true ,
           loop:false,

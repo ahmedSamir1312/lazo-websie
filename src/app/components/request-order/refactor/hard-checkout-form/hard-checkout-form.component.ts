@@ -48,7 +48,7 @@ export class HardCheckoutFormComponent implements OnInit {
       intl_phone:[null,Validators.required],
       card_to:[null], 
       card_from:[null], //name
-      card_message :[null, Validators.required], 
+      card_message :[null], //, Validators.required 
       receiver_address:[null], //from map required incase of self_order 
       lat_lng:[null],
       receiver_address_details:[null], //, Validators.required 
@@ -166,7 +166,8 @@ export class HardCheckoutFormComponent implements OnInit {
       if((this.form.value?.order_type == 'self_order')){
         this.form.patchValue({
           receiver_name:this.user?.client?.name,
-          receiver_phone:'+'+this.user.client?.country_code+this.user?.client?.phone  
+          receiver_phone:'+'+this.user.client?.country_code+this.user?.client?.phone ,
+          intl_phone:'+'+this.user.client?.country_code+this.user?.client?.phone
         })
       }
      

@@ -99,13 +99,12 @@
             <input matInput type="search" enterkeyhint="search" inputmode="search" aria-label="Search" autocomplete="off"  name="searchText" placeholder="{{'PLACEHOLDERS.SEARCH_BY'|translate}} {{searchSelect|translate}}"  
             [(ngModel)]="searchText"
             (keyup.enter)="onChangeSearch(searchText)  ; modalService.hide()" 
-            (keyup)="showHistoryList=true ;getHistory(searchText); showHistoryList=true"   
-            (focus)="getHistory(searchText)"  
+            (focus)="getHistory()"  
             (blur)="(searchText=='' || showHistoryList==false) ? showResults=false : showResults=true"> 
-          </mat-form-field>  
-        </form>
+          </mat-form-field>   
+        </form> <!-- (keyup)="showHistoryList=true ;getHistory() "  -->
           <!--searchText!=' ' ? onChangeSearch(searchText) :' ' ;-->
-          <ul class="results_list"  [hidden]="!showHistoryList" > <!--[ngStyle]="{'display': (showResults== true) ? 'block' : 'none'}"-->
+          <ul class="results_list" [hidden]="!showHistoryList"> <!--  [hidden]="!showHistoryList" -->
             <li> <span> {{'Your recent searches'|titlecase}}</span> <a class="text-danger" (click)="clearHistory()" class="text-danger float-end" href="javascript:void(0);" role="button"> Clear all </a> </li>
             @for(result of results  ;track result) { <!--|search:searchText-->
               <li (click)=" showResults=false; showHistoryList=false; searchText=result ; onChangeSearch(searchText) " 

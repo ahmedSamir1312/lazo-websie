@@ -46,7 +46,7 @@ export class MobileCategortyOccasionComponent implements OnInit {
         this.ProductOptions = {
           rtl:(this.lang=='en') ? false : true ,
           loop: false,
-          rewind: false,
+          rewind: true,
           center:false,
           mouseDrag: true,
           touchDrag: true,
@@ -91,7 +91,7 @@ export class MobileCategortyOccasionComponent implements OnInit {
         this.ProductOptions = {
           rtl:(this.lang=='en') ? false : true ,
           loop: false,
-          rewind: false,
+          rewind: true,
           center:false,
           mouseDrag: true,
           touchDrag: true,
@@ -136,7 +136,7 @@ export class MobileCategortyOccasionComponent implements OnInit {
         this.ProductOptions = {
           rtl:(this.lang=='en') ? false : true ,
           loop: false,
-          rewind: false,
+          rewind: true,
           center:false,
           mouseDrag: true,
           touchDrag: true,

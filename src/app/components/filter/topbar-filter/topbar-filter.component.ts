@@ -135,7 +135,7 @@ export class TopbarFilterComponent implements OnInit {
     //   console.clear()
     //   console.log('flower',res)
     // })
-     
+   // this.getHistory(); 
   }
    
   ngOnInit(): void {
@@ -284,30 +284,37 @@ export class TopbarFilterComponent implements OnInit {
     }
   }
 
-  getHistory(value:any) {
+  getHistory() {
+    this.showHistoryList=true;
     let history_pipe =sessionStorage.getItem('history_pipe')
     let stored_history:any =localStorage.getItem('history') ;
     if(stored_history) { 
       this.results=JSON.parse(stored_history)
     }
-   
-    if((this.results.length!=0  && this.searchText!='') && (this.results[this.results.length-1] != this.searchText) && history_pipe && history_pipe !='false') {
+    if(this.results.length!=0){
       this.showResults=true;
-      this.showHistoryList=true;
+     this.showHistoryList=true;
+    }else{
+     this.showResults=false;
+     this.showHistoryList=false;
     }
+    // if((this.results.length!=0  && this.searchText!='') && (this.results[this.results.length-1] != this.searchText) && history_pipe && history_pipe !='false') {
+    //   this.showResults=true;
+    //   this.showHistoryList=true;
+    // }
 
-    else if (this.searchText=='') {
-     // console.log("empty")
-      this.showResults=false;
-      this.showHistoryList=false;
-      // this.top_service.setPublicSearchRefresh(null) 
-     // this.router.navigate(['/filter'], {queryParams: { type:this.selectedValue} }); 
-    }
+    // else if (this.searchText=='') {
+    //  // console.log("empty")
+    //   this.showResults=false;
+    //   this.showHistoryList=false;
+    //   // this.top_service.setPublicSearchRefresh(null) 
+    //  // this.router.navigate(['/filter'], {queryParams: { type:this.selectedValue} }); 
+    // }
 
-    else {
-      this.showResults=false;
-      this.showHistoryList=false;
-    }
+    // else {
+    //   this.showResults=false;
+    //   this.showHistoryList=false;
+    // }
     // console.log("results",this.results)
   }
 
