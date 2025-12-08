@@ -33,14 +33,14 @@ export class PaymentSuccessComponent implements OnInit {
           this.respMessage = res?.data?.status;
           this.type = res?.data?.type || null;
           this.service_id= res?.data?.service_id || null;
-          this.shipment_type?.data?.shipment_type || null;
+          this.shipment_type =res?.data?.shipment_type || null;
            sessionStorage.setItem('cart_count',res?.data?.cart_items_count)
           this.public_service.setCartNotificationRefresh(res?.data?.cart_items_count)
           console.log("checkoutId checkoutId checkoutId",this.respMessage , res?.data)
           sessionStorage.setItem('status','0')
           switch(this.respMessage) {
-            case 'success' : 
-            case 'pending' :{
+            case 'success': 
+            case 'pending':{
               this.status=true ;
               sessionStorage.removeItem('gift')
               sessionStorage.removeItem('card')
@@ -59,7 +59,8 @@ export class PaymentSuccessComponent implements OnInit {
               }
               break ;
             };
-            case 'failed' : {
+            case 'error':
+            case 'failed': {
               this.status=false;
               this.public_service.setCartNotificationRefresh(sessionStorage.getItem('cart_count'))
               // sessionStorage.removeItem("soft_list_names")
@@ -79,10 +80,10 @@ export class PaymentSuccessComponent implements OnInit {
  
   backToOrders(type:any) {
     if((localStorage.getItem('token'))) {
-      if(type=='hard') {
+      if(type=='hard' && this.shipment_type) {
         this.router.navigate(['/',this.shipment_type])
       }
-      else {
+      else if(this.service_id) { 
         this.router.navigate(['/instant'], {queryParams: { 'id': this.service_id}})
       }
     }

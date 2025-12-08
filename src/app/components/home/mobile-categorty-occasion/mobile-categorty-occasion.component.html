@@ -2,7 +2,11 @@
 <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
     <div class="col-md-6 col-12 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.CATEGORIES'|translate}} </h1> </div>
 </div>
-<owl-carousel-o  [ngClass]="{'empty_carousel': smallCategories.length <= 6}" [options]="ProductOptions" (drag)="$event.preventDefault() ; $event.stopPropagation()" owlButtons> <!-- [owlCarousel]="owlCarouselInstance" (initialized)="onOwlInit(owlCarousel)"-->
+<owl-carousel-o  
+[ngClass]="{'empty_carousel': smallCategories.length <= 6, 'product_carousel':occasions.length>6}" 
+[options]="ProductOptions" (drag)="$event.preventDefault() ; $event.stopPropagation()" 
+owlButtons #owlElement (translated)="checkCarousel($event)"
+> <!-- [owlCarousel]="owlCarouselInstance" (initialized)="onOwlInit(owlCarousel)"-->
    @for(category of smallCategories ; track category) { 
      <ng-template carouselSlide>
       <div class="carousel-item">  
@@ -35,7 +39,7 @@
         <div class="col-md-6 col-12 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.OCCAIONS'|translate}} </h1> </div>
     </div>
 
-    <owl-carousel-o [options]="ProductOptions" owlButtons [ngClass]="{'empty_carousel': occasions.length <= 6}" (drag)="$event.preventDefault() ; $event.stopPropagation()" owlButtons> 
+    <owl-carousel-o [options]="ProductOptions" owlButtons [ngClass]="{'empty_carousel': occasions.length <=6 , 'product_carousel':occasions.length>6}" (drag)="$event.preventDefault() ; $event.stopPropagation()"  > 
         @for(occasion of occasions ; track occasion) {
             <ng-template carouselSlide>
                 <div class="mobile_item" preventClickDrag (dragDetected)="onDragCheck($event)" (click)="filterOccaionHomePage($event,occasion)" [style.backgroundImage]="'url(' + occasion?.coverImagePath + ')'">  <!--(mousedown)="onMouseDown($event)" (mouseup)="onMouseMove($event)" -->

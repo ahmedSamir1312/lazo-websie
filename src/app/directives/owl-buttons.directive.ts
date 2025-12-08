@@ -13,7 +13,7 @@ export class OwlButtonsDirective  implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     // Ensure owl-carousel buttons are accessible
-    const owlCarouselElement = this.el.nativeElement.closest('.owl-carousel');
+    const owlCarouselElement = this.el.nativeElement.closest('.owl-carousel-o');
     if (owlCarouselElement) {
       this.nextButton = owlCarouselElement.querySelector('.owl-next');
       this.prevButton = owlCarouselElement.querySelector('.owl-prev');

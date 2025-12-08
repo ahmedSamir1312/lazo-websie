@@ -20,7 +20,7 @@ const routes: Routes = [
 
   { path:'payment', component: PaymentSuccessComponent },
 
-  { path:'cart', component: EmptyCartComponent },
+  // { path:'cart', component: EmptyCartComponent },
 
   { path:':name/:type/:id', component: OrderDetailsComponent, canActivate: [authGuard] },
 

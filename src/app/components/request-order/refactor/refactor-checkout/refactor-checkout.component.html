@@ -45,7 +45,7 @@
                   @defer {
                     <div class="gift_carousel px-3 my-2 pb-3" [ngClass]="{'empty_carousel':gifts.length <= 4}">  
                       <h2 class="fw-bold pt-3 px-1 mb-0"> {{'CART.WRAP_GIFT'|translate}} </h2>
-                      <owl-carousel-o [options]="giftOptions">
+                      <owl-carousel-o [options]="giftOptions" owlButtons>
                         @for(gift of gifts; track gift.id; let index=$index) {
                           <ng-template carouselSlide>  
                             <checkout-steps [data]="{gifts:gift , index:index}" (giftBox)="getGiftBox($event)"></checkout-steps>  

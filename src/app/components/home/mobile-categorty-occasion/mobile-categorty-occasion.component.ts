@@ -46,7 +46,7 @@ export class MobileCategortyOccasionComponent implements OnInit {
         this.ProductOptions = {
           rtl:(this.lang=='en') ? false : true ,
           loop: false,
-          rewind: true,
+          rewind: false,
           center:false,
           mouseDrag: true,
           touchDrag: true,
@@ -91,7 +91,7 @@ export class MobileCategortyOccasionComponent implements OnInit {
         this.ProductOptions = {
           rtl:(this.lang=='en') ? false : true ,
           loop: false,
-          rewind: true,
+          rewind: false,
           center:false,
           mouseDrag: true,
           touchDrag: true,
@@ -136,7 +136,7 @@ export class MobileCategortyOccasionComponent implements OnInit {
         this.ProductOptions = {
           rtl:(this.lang=='en') ? false : true ,
           loop: false,
-          rewind: true,
+          rewind: false,
           center:false,
           mouseDrag: true,
           touchDrag: true,
@@ -240,7 +240,7 @@ export class MobileCategortyOccasionComponent implements OnInit {
     }
     this.isDragging = false; 
   }
-
+  
   
   convertTo2DArray(arr:any, size:any) {
     const result = [];
@@ -254,5 +254,17 @@ export class MobileCategortyOccasionComponent implements OnInit {
   onDragCheck(isDragging: any) {
    this.isDragging = isDragging; 
   }
+
+  @ViewChild('owlElement', { static: false }) owlElement:any;
+  checkCarousel(event: any) {
+    // const currentIndex = event.startPosition;
+    // const totalItems = event.slides.length;
+
+    // this.disablePrev = currentIndex === 0;
  
+    // this.disableNext = currentIndex > totalItems - event.slides.length;
+ 
+   
+  }
+
 }

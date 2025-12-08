@@ -604,3 +604,11 @@
   top: 15px; 
   right: 10px;
 } 
+
+::ng-deep {
+  @media (max-width: 500px) {  
+    .mat-mdc-form-field:not(.mat-form-field-no-animations) .mdc-text-field__input {
+      font-size: 15px !important;
+    }
+  }
+}

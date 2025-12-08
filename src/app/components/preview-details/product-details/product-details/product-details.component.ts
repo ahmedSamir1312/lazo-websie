@@ -13,17 +13,18 @@ import { UrlService } from '../../../../services/url.service';
 import { FilterService } from '../../../../services/filter.service';
 import { DetailsService } from '../../../../services/details.service';
 import { CartService } from '../../../../services/cart.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { PublicService } from '../../../../services/public.service';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { LazyBackgroundDirective } from '../../../../directives/lazy-background.directive';
 import { ProductDetailsPlaceholderComponent } from '../../../../shared/product-details-placeholder/product-details-placeholder.component';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { OwlButtonsDirective } from '../../../../directives/owl-buttons.directive';
  
 @Component({
   selector: 'app-product-details',
   standalone: true,
-  imports: [ CommonModule,RouterModule ,TranslateModule ,CarouselModule,FormsModule ,VerticalGalleryComponent ,RatingReviewComponent ,LazyBackgroundDirective ,ProductDetailsPlaceholderComponent ,ProductComponent ,ItemListsComponent], 
+  imports: [ CommonModule,RouterModule ,TranslateModule ,OwlButtonsDirective,CarouselModule,FormsModule ,VerticalGalleryComponent ,RatingReviewComponent ,LazyBackgroundDirective ,ProductDetailsPlaceholderComponent ,ProductComponent ,ItemListsComponent], 
   templateUrl: './product-details.component.html',
   styleUrl: './product-details.component.scss',
   encapsulation: ViewEncapsulation.None
@@ -43,70 +44,10 @@ export class ProductDetailsComponent implements OnInit {
  quantityParam:any;
  isMobile:boolean=false;  
 
- ProductOptions: OwlOptions = {
-  rtl:false,
-  loop: true,
-  rewind: true,
-  center:false,
-  mouseDrag: false,
-  touchDrag: true,
-  pullDrag: false,
-  margin:12,
-  navSpeed: 700,
-  navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
-  dots: false,
-  autoHeight: true,
-  autoWidth: true,
-  nav: true ,
-  responsive: {
-    0: {
-      items: 2
-    },
-    400: {
-      items: 2
-    },
-    550: {
-      items: 3
-    },
-    740: {
-      items: 4
-    },
-    940: {
-      items: 4
-    },
-    1200: {  
-      items: 6 
-    },
-  } 
- }
+ ProductOptions!: OwlOptions  
+ customOptions!: OwlOptions  ;
  
- customOptions: OwlOptions = {
-  rtl:false,
-  loop: false,
-  rewind: true,
-  mouseDrag: true,
-  touchDrag: true,
-  pullDrag: true,
-  navSpeed: 700,
-  navText: ['',''],
-  dots: true,
-  autoHeight: true,
-  autoWidth: true,
-  responsive: {
-    0: {
-      items: 1,
-    },
-    600: {
-      items: 1,
-    },
-    1000: {
-      items: 1,
-    }
-  },
-  nav: false
-}
- 
-  constructor(private route:ActivatedRoute , private observer:BreakpointObserver ,private public_service:PublicService,private service:DetailsService , private cart:CartService, private router:Router , private filter_service:FilterService,  private urlService:UrlService,private viewPortScroller:ViewportScroller ,private spinner:NgxSpinnerService   ){ 
+  constructor(private route:ActivatedRoute , private observer:BreakpointObserver ,private public_service:PublicService,private service:DetailsService , private cart:CartService, private router:Router , private filter_service:FilterService,  private urlService:UrlService,private viewPortScroller:ViewportScroller ,private spinner:NgxSpinnerService , private translate:TranslateService  ){ 
     this.observer.observe([Breakpoints.XSmall] ).subscribe((screenSizes: any) => { //['(max-width:800px)'] // , Breakpoints.Small , Breakpoints.Medium , Breakpoints.Large ,Breakpoints.XLarge 
       if (screenSizes.matches) { 
         if (screenSizes.breakpoints[Breakpoints.XSmall] ) {  //  mobile and tablet 
@@ -213,28 +154,209 @@ export class ProductDetailsComponent implements OnInit {
       }
       
     }
-      
-    // this.route.data.subscribe((res:any)=>{ 
-    // // this.details= res?.data?.a?.data;
-    //   this.feedBack=res?.data?.data;
-    // // console.log("feedBack",this.feedBack)
-    // // console.log("routerouteroute",res?.data)
-    // //  if(this.details?.categories) {  
-    // //   this.category_ids =this.details?.categories.map((category:any)=>{
-    // //     return category?.id
-    // //   })   
-    // //  this.relatedProducts({categories_ids:this.category_ids , form_web:1 , type:this.type=='product'?'products':'services'})
-    // // }
-    // })
-   
+     
     this.public_service.getLanguage().subscribe((lang:any)=>{ 
       if(lang) {
-        // console.log("langlanglanglang",lang)
-        this.lang=lang;
-        this.ProductOptions.rtl = (this.lang=='en') ? false : true  ;
+        this.lang = lang;
+        this.customOptions = {
+          rtl:(this.lang=='en') ? false : true ,
+          loop: false,
+          rewind: false,
+          mouseDrag: true,
+          touchDrag: true,
+          pullDrag: true,
+          navSpeed: 700,
+          navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
+          dots: true,
+          autoHeight: true,
+          autoWidth: true,
+          nav: true,
+          responsive: {
+            0: {
+              items: 1,
+            },
+            600: {
+              items: 1,
+            },
+            1000: {
+              items: 1,
+            }
+          }
+        }
+       
+        this.ProductOptions = {
+          rtl:(this.lang=='en') ? false : true ,
+          loop: false,
+          rewind: false,
+          center:false,
+          mouseDrag:false, 
+          touchDrag: true, 
+          pullDrag:false, 
+          margin:10,
+          navSpeed: 700,
+          dots: false,
+          autoHeight: true,
+          autoWidth: true,
+          navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
+          nav: true,
+          responsive: {
+            0: {
+              items: 2
+            },
+            400: {
+              items: 2
+            },
+            550: {
+              items: 3
+            },
+            740: {
+              items: 4
+            },
+            940: {
+              items: 4
+            },
+            1200: {  
+              items: 6 
+            },
+          } 
+          
+        }
+       
       }
+      else if(sessionStorage.getItem('lang')){
+        this.lang = sessionStorage.getItem('lang');
+        this.customOptions = {
+          rtl:(this.lang=='en') ? false : true ,
+          loop: false,
+          rewind: false,
+          mouseDrag: true,
+          touchDrag: true,
+          pullDrag: true,
+          navSpeed: 700,
+          navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
+          dots: true,
+          autoHeight: true,
+          autoWidth: true,
+          responsive: {
+            0: {
+              items: 1,
+            },
+            600: {
+              items: 1,
+            },
+            1000: {
+              items: 1,
+            }
+          },
+          nav: true,
+        }
+       
+        this.ProductOptions = {
+          rtl:(this.lang=='en') ? false : true ,
+          loop: false,
+          rewind: false,
+          center:false,
+          mouseDrag:false, 
+          touchDrag: true, 
+          pullDrag:false, 
+          margin:10,
+          navSpeed: 700,
+          dots: false,
+          autoHeight: true,
+          autoWidth: true,
+          navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
+          nav: true,
+          responsive: {
+            0: {
+              items: 2
+            },
+            400: {
+              items: 2
+            },
+            550: {
+              items: 3
+            },
+            740: {
+              items: 4
+            },
+            940: {
+              items: 4
+            },
+            1200: {  
+              items: 6 
+            },
+          } 
+        }
+      }
+      else {
+       this.lang= this.translate.getBrowserLang() || 'en';
+        
+        this.customOptions = {
+        rtl:(this.lang=='en') ? false : true ,
+        loop: false,
+        rewind: false,
+        mouseDrag: true,
+        touchDrag: true,
+        pullDrag: true,
+        navSpeed: 700,
+        navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
+        dots: true,
+        autoHeight: true,
+        autoWidth: true,
+        nav: true,
+        responsive: {
+          0: {
+            items: 1,
+          },
+          600: {
+            items: 1,
+          },
+          1000: {
+            items: 1,
+          }
+        }
+        }
+      
+        this.ProductOptions = {
+          rtl:(this.lang=='en') ? false : true ,
+          loop: false,
+          rewind: false,
+          center:false,
+          mouseDrag:false, 
+          touchDrag: true, 
+          pullDrag:false, 
+          margin:10,
+          navSpeed: 700,
+          dots: false,
+          autoHeight: true,
+          autoWidth: true,
+          nav: true,
+          navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
+          responsive: {
+            0: {
+              items: 2
+            },
+            400: {
+              items: 2
+            },
+            550: {
+              items: 3
+            },
+            740: {
+              items: 4
+            },
+            940: {
+              items: 4
+            },
+            1200: {  
+              items: 6 
+          },
+          }   
+        }
+       
+      }
+     
     })
-
   //  this.cart.getRefreshEditedList().subscribe((res:any)=>{ 
   //   if(res.length!=0){
   //     this.selected_data=res

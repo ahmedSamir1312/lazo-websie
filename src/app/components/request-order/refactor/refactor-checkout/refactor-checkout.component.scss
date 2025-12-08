@@ -130,7 +130,8 @@
          position: relative;
          top: 25%;
     }
- 
+     
+    
 }
  
 .form-group {
@@ -238,3 +239,35 @@
 }
 
  
+
+
+body[lang=ar] .owl-carousel .owl-nav .owl-prev {
+    right: -4px !important;
+    float: right;
+    z-index: 99;
+    border-top-right-radius: 0px !important;
+    border-top-left-radius: 8px;
+    // border-bottom-right-radius: 0px !important;
+    // border-bottom-left-radius: 0px !important;
+}
+
+body[lang=ar] .owl-carousel .owl-nav .owl-next {
+    left: -4px !important;
+    float: left;
+    z-index: 99;
+    border-top-left-radius: 0px !important;
+    border-top-right-radius: 8px;
+    // border-bottom-left-radius: 0px !important;
+    // border-bottom-right-radius: 0px !important;
+}
+
+
+// body[lang=en] .owl-carousel .owl-nav .owl-prev {
+//     right: 51% !important;
+//     z-index: 99;
+// }
+
+// body[lang=en] .owl-carousel .owl-nav .owl-next {
+//     left: 51% !important;
+//     z-index: 99;
+// }

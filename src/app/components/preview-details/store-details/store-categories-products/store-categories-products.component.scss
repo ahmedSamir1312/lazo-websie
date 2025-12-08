@@ -28,5 +28,25 @@
     .product_carousel .owl-carousel .owl-nav.disabled {
        @media (max-width:768px) { display: none !important; } 
     }
- 
+
+    // body[lang=ar] .owl-carousel .owl-nav  {
+    //   z-index: 99;
+    //   .owl-next {
+    //     left: 50% !important;
+    //   }
+    // }
+
+    // body[lang=ar] .owl-carousel .owl-nav  {
+    //   z-index: 99;
+    //   bottom:215px;
+    //   .owl-prev {
+    //     right: 50% !important;
+    //   }
+    // }
+    body[lang=ar]  {
+      .owl-item{
+        margin-right: 10px !important;
+      }
+    }
+     
 }

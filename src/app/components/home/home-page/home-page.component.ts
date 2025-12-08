@@ -418,14 +418,12 @@ export class HomePageComponent implements OnInit {
   }
   
   @ViewChild('owlElement', { static: false }) owlElement:any;
-   handleParentSlide(disable: boolean) {
+  handleParentSlide(disable: boolean) {
     this.parentSlideDisabled =disable
     if (this.parentSlideDisabled) {
-     
       this.ProductOptions.mouseDrag=false;
       this.ProductOptions.touchDrag=false;
       this.ProductOptions.pullDrag= false;
-   
     }
     this.cdRef.detectChanges();
     timer(100).subscribe(() => {

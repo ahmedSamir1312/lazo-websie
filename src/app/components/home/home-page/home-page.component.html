@@ -27,9 +27,9 @@
 </section>
  
 <section class="occasions">
-    <div class="product_carousel"> 
+    
         <mobile-categorty-occasion [type]="'occasion'"></mobile-categorty-occasion>  
-    </div>
+    
 </section> 
 
  
@@ -72,9 +72,9 @@
         <div class="col-md-6 col-12 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.CATEGORIES'|translate}} </h1> </div>
     </div> -->
  
-    <div class="product_carousel"> 
+    
        <mobile-categorty-occasion [type]="'category'"></mobile-categorty-occasion> 
-    </div>
+ 
 </section>
 
 <section class="products">  
@@ -91,7 +91,7 @@
                 @for(product of product_arr ; track product) {
                     <ng-template carouselSlide>
                         <div class="card">  
-                            <app-product  (disableParentSlide)="handleParentSlide($event)" [data]="{type:'products',values:product}"> </app-product>
+                            <app-product (disableParentSlide)="handleParentSlide($event)" [data]="{type:'products',values:product}"> </app-product>
                         </div>
                     </ng-template> 
                 }

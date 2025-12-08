@@ -9,10 +9,11 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatStepper, MatStepperModule } from '@angular/material/stepper';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { NgSelectModule } from '@ng-select/ng-select';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { ToastrService } from 'ngx-toastr';
+import { OwlButtonsDirective } from '../../../../directives/owl-buttons.directive';
 import { CartService } from '../../../../services/cart.service';
 import { DetailsService } from '../../../../services/details.service';
 import { OrdersService } from '../../../../services/orders.service';
@@ -31,7 +32,7 @@ import { SoftCheckoutFormComponent } from '../soft-checkout-form/soft-checkout-f
 @Component({
   selector: 'app-refactor-checkout',
   standalone: true,
-  imports: [CommonModule, RouterModule, TranslateModule, FormsModule, ReactiveFormsModule, PaymentOptionsComponent, SoftCheckoutFormComponent, HardCheckoutFormComponent, RefactorCheckoutCartComponent, CheckoutStepsComponent, MatStepperModule, CarouselModule, NgSelectModule, MatDatepickerModule, MatFormFieldModule, MatNativeDateModule, MatInputModule, MatSlideToggleModule],
+  imports: [CommonModule, RouterModule, TranslateModule, FormsModule, ReactiveFormsModule, PaymentOptionsComponent, SoftCheckoutFormComponent, HardCheckoutFormComponent, RefactorCheckoutCartComponent, CheckoutStepsComponent, MatStepperModule, CarouselModule, NgSelectModule, MatDatepickerModule, MatFormFieldModule, MatNativeDateModule, MatInputModule ,OwlButtonsDirective, MatSlideToggleModule],
   templateUrl: './refactor-checkout.component.html',
   styleUrl: './refactor-checkout.component.scss',
   encapsulation: ViewEncapsulation.None
@@ -48,43 +49,7 @@ export class RefactorCheckoutComponent implements OnInit {
   //  @ViewChild('stepper') stepper!: MatStepper;
   @ViewChild('stepper', { static: false }) stepper!: MatStepper;
   // navText: ['<img src="https://d1ycj7j4cqq4r8.cloudfront.net/20bd4ea61b53e89f4d8c6531d59f19ab.svg" />','<img src="https://d1ycj7j4cqq4r8.cloudfront.net/bbb447994b253bea1bb81b002e3413b2.svg" />'],
-  giftOptions: OwlOptions = {
-    rtl:false,
-    loop: false,
-    rewind: true,
-    center:false,
-    mouseDrag: true,
-    touchDrag: true,
-    pullDrag: true,
-    margin:12,
-    navSpeed: 700,
-    navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
-    dots: false,
-    autoHeight: true,
-    autoWidth: true,
-    nav: true ,
-    items:1,
-    responsive: {
-      0: {
-        items: 2
-      },
-      400: {
-        items: 2
-      },
-      550: {
-        items: 3
-      },
-      740: {
-        items: 4
-      },
-      940: {
-        items: 4
-      },
-      1200: {  
-        items: 6 
-      },
-    } 
-  }
+  giftOptions!: OwlOptions ;
   
   form!:FormGroup ;
 
@@ -115,19 +80,157 @@ export class RefactorCheckoutComponent implements OnInit {
   hard_storage:any={} ; // to save hard form from local storage incase order fail
   soft_storage:any={} // to save soft form from local storage incase order fail
 
-  constructor( private cdr:ChangeDetectorRef, private route:ActivatedRoute,private router:Router ,public refactor_service:RefactorCheckoutService,private public_service:PublicService , private service_details:DetailsService,private order_service:OrdersService,private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService ,private toastr:ToastrService) {
+  constructor( private cdr:ChangeDetectorRef, private translate:TranslateService, private route:ActivatedRoute,private router:Router ,public refactor_service:RefactorCheckoutService,private public_service:PublicService , private service_details:DetailsService,private order_service:OrdersService,private formBuilder:FormBuilder ,private cart:CartService ,public modalService: BsModalService ,private toastr:ToastrService) {
+    // this.public_service.getLanguage().subscribe((lang:any)=>{ 
+    //   // console.log("langlanglang",lang)
+    //   if(lang) {
+    //     this.lang=lang;
+    //     this.giftOptions.rtl = (this.lang=='en') ? false : true  ;
+    //   }
+    //   else {
+    //     this.giftOptions.rtl =false;
+    //   }
+    
+   // })
     this.public_service.getLanguage().subscribe((lang:any)=>{ 
-      // console.log("langlanglang",lang)
       if(lang) {
-        this.lang=lang;
-        this.giftOptions.rtl = (this.lang=='en') ? false : true  ;
+        this.lang= lang 
+        this.giftOptions = {
+          rtl:(this.lang=='en') ? false : true ,
+          loop: false,
+          rewind: false,
+          center:false,
+          mouseDrag: true,
+          touchDrag: true,
+          pullDrag: true,
+          margin:12,
+          navSpeed: 700,
+          navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
+          dots: false,
+          autoHeight: true,
+          autoWidth: true,
+          nav: true ,
+          items:2,
+          // stagePadding: 50,
+          responsive: {
+            0: {
+              items:2,
+            
+            },
+            400: {
+              items:2,
+              
+            },
+            550: {
+              items: 3,
+            },
+            740: {
+              items: 4,
+              stagePadding: 50 
+           
+            },
+            940: {
+              items: 4
+            },
+            1200: {  
+              items: 6 
+            },
+          } 
+        }
       }
-      else {
-        this.giftOptions.rtl =false;
+      else if(sessionStorage.getItem('lang')) {
+       this.lang= sessionStorage.getItem('lang');
+        this.giftOptions = {
+          rtl:(this.lang=='en') ? false : true ,
+          loop: false,
+          rewind: false,
+          center:false,
+          mouseDrag: true,
+          touchDrag: true,
+          pullDrag: true,
+          margin:12,
+          navSpeed: 700,
+          navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
+          dots: false,
+          autoHeight: true,
+          autoWidth: true,
+          nav: true ,
+          items:2,
+          // stagePadding: 50,
+          responsive: {
+            0: {
+              items:2,
+            
+            },
+            400: {
+              items:2,
+              
+            },
+            550: {
+              items: 3,
+          
+            },
+            740: {
+              items: 4,
+              stagePadding: 50 
+          
+            },
+            940: {
+              items: 4
+            },
+            1200: {  
+              items: 6 
+            },
+          } 
+        }
+      }else{
+        this.lang= this.translate.getBrowserLang() || 'en';
+        this.giftOptions = {
+          rtl:(this.lang=='en') ? false : true ,
+          loop: false,
+          rewind: false,
+          center:false,
+          mouseDrag: true,
+          touchDrag: true,
+          pullDrag: true,
+          margin:12,
+          navSpeed: 700,
+          navText:['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
+          dots: false,
+          autoHeight: true,
+          autoWidth: true,
+          nav: true ,
+          items:2,
+          // stagePadding: 50,
+          responsive: {
+            0: {
+              items:2,
+            
+            },
+            400: {
+              items:2,
+              
+            },
+            550: {
+              items: 3,
+          
+            },
+            740: {
+              items: 4,
+              stagePadding: 50 
+          
+            },
+            940: {
+              items: 4
+            },
+            1200: {  
+              items: 6 
+            },
+          } 
+        }
       }
-    
+ 
     })
-    
     this.refactor_service.setFormValidation(true)
     this.selected_gift=JSON.parse(sessionStorage.getItem('gift')|| '{}');
     this.selected_card=JSON.parse(sessionStorage.getItem('card')|| '{}');
