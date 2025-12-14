@@ -246,6 +246,7 @@
       "CANCELLED_REASON": "سبب الإلغاء",
   
       "RECIPIENT_INFO": "معلومات المستلم",
+      "CARD_MESSAGE":"الرسالة الشخصية",
       "RECIPIENT_NAME": "اسم المستلم",
       "RECIPIENT_PHONE": "هاتف المستلم",
       "RECIPIENT_LOCATION": "الموقع",

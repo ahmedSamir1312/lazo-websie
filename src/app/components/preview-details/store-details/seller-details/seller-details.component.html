@@ -31,10 +31,17 @@
 
     <div class="row justify-content-between mb-5"> 
         <div class="tabs col-xl-4 col-md-6 col-12">
-          <mat-tab-group (selectedTabChange)="resetShowItem($event)" [(selectedIndex)]="matTabGroup">  
+          <mat-tab-group (selectedTabChange)="resetShowItem($event)">   <!-- [(selectedIndex)]="matTabGroup"-->
+            @if(details?.products_count!=0){ 
             <mat-tab label="{{'BUTTONS.PRODUCTS'|translate}}"></mat-tab>
+            }
+            @if(details?.services_count!=0){ 
             <mat-tab label="{{'BUTTONS.SERVICES'|translate}}"></mat-tab>
-            <mat-tab label="{{'BUTTONS.REVIEW'|translate}}"></mat-tab>
+            }
+             @if(details?.ratings_count!=0){ 
+             <mat-tab label="{{'BUTTONS.REVIEW'|translate}}"></mat-tab>
+            }
+           
            </mat-tab-group> 
         </div>
         

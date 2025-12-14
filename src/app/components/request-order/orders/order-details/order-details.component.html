@@ -332,7 +332,7 @@
                                             <h4 class="text-danger mb-0 fw-bold"> {{(item?.lists_total_price!=null ? ((item?.lists_total_price+item?.price)*(item?.quantity)) : ((item?.price)*(item?.quantity))).toFixed(2)}} {{'APP.SAR'|translate}} </h4>
                                             </div> -->
        
-                                            <div class="col-md-12 col-12 align-self-center price"> dddddddd
+                                            <div class="col-md-12 col-12 align-self-center price">  
                                                 @if(item?.total_price_before_discount == item?.total_price_after_discount){ 
                                                     {{item?.total_price_before_discount}}
                                                     <!-- @if(item?.card_type == 'hard_card' && item?.is_outside_delivery == 1) {
@@ -428,7 +428,7 @@
             </div>
 
         </div>
-
+ 
         <div class="col-xl-3 col-lg-5 col-12">
             <div class="col-12 order_info align-self-center"> 
                 <div class="card">
@@ -451,6 +451,19 @@
                     </ul>
                 </div>
             </div>
+
+            @if(order?.card_message) { 
+            <div class="col-12 order_info align-self-center mt-4"> 
+                <div class="card">
+                    <h2 class="fw-bold mb-0 p-2">{{'ORDERS.CARD_MESSAGE'|translate}} </h2>
+                    <ul class="row list-unstyled recipient p-2">
+                        <li class="col-12"> 
+                           <span class="text-secondary mx-1">{{order?.card_message || 'No Data'}} </span> 
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            }
             <div class="col-12 align-self-center order_info"> 
                 <div class="card p-2 mt-4">
                     <h2 class="fw-bold mb-0 p-2"> {{'ORDERS.PAYMENT_DETAILS'|translate}} </h2>

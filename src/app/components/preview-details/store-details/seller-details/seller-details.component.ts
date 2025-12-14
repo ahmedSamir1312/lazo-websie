@@ -10,7 +10,7 @@ import { MatButtonModule } from '@angular/material/button';
 // import { SearchByNamePipe } from '../../../../pipes/search-by-name.pipe';
 // import { ReadMoreDescriptionComponent } from '../../../../shared/read-more-description/read-more-description.component';
 import { RatingReviewComponent } from '../../product-details/rating-review/rating-review.component';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { FilterStoreCategoriesComponent } from '../filter-store-categories/filter-store-categories.component';
 import { BreakpointObserver } from '@angular/cdk/layout';
 // import { FilterService } from '../../../../services/filter.service';
@@ -35,14 +35,15 @@ export class SellerDetailsComponent implements OnInit {
   public details:any ;
   public categories:any=[]
   statusIndex:any;
-  matTabGroup:any =this.route.snapshot.params['type']
+   matTabGroup:any =0;
+  // this.route.snapshot.params['type']
   public form!: FormGroup;
   public feedBack:any ;
   searchText:any ;
   searchArr:any=[]
   
-  isMobile:boolean=false;
-  constructor(private route:ActivatedRoute , private router:Router , private formbuilder:FormBuilder , private observer:BreakpointObserver , private details_service:DetailsService) {
+  isMobile:boolean=false; 
+  constructor(private route:ActivatedRoute , private router:Router , private formbuilder:FormBuilder , private observer:BreakpointObserver , private details_service:DetailsService , private translate:TranslateService) {
     this.observer.observe(['(max-width:800px)'] ).subscribe((screenSizes: any) => {  
         if (screenSizes.matches) { 
           this.isMobile=true;
@@ -66,6 +67,8 @@ export class SellerDetailsComponent implements OnInit {
         this.type='reviews' ;
         break;
       }
+
+      
     }
 
     this.details_service.getRefreshSideCategoriesFilter().subscribe((value:any)=>{
@@ -85,15 +88,41 @@ export class SellerDetailsComponent implements OnInit {
   }
  
   ngOnInit(): void {
-    this.route.data.subscribe((res:any)=>{ 
+   this.route.data.subscribe((res:any)=>{ 
       this.reciever=false 
       this.details= res?.data?.data ;
       this.categories=this.details?.categories ;
-      
+      // if(this.details?.products_count!=0 && this.details?.services_count!=0){
+      //   this.router.navigate(['/store',0,this.id] )
+      //   this.router.routeReuseStrategy.shouldReuseRoute = function () {
+      //     return false;
+      //   };
+      // }
+      // else if(this.details?.products==0 && this.details?.services_count!=0){
+      //   this.router.navigate(['/store',1,this.id] )
+      //   this.router.routeReuseStrategy.shouldReuseRoute = function () {
+      //     return false;
+      //   };
+      // }
+      // else if(this.details?.products!=0 && this.details?.services_count==0){
+      //   this.router.navigate(['/store',0,this.id] )
+      //   this.router.routeReuseStrategy.shouldReuseRoute = function () {
+      //     return false;
+      //   };
+      // }
+      // else if(this.details?.products==0 && this.details?.services_count==0){
+      //   this.router.navigate(['/store',2,this.id] )
+      //   this.router.routeReuseStrategy.shouldReuseRoute = function () {
+      //     return false;
+      //   };
+      // }
+    // ratings_count
+      console.log("details",this.details)
       if (this.type=='reviews'){
         this.feedBack=this.details
       }
-    })  
+   })  
+ 
   }
    
   isEmptyObject(obj:any) {
@@ -102,10 +131,35 @@ export class SellerDetailsComponent implements OnInit {
   
   resetShowItem(event:any) {
     this.statusIndex =event.index
-    this.router.navigate(['/store',this.statusIndex,this.id] )
-    this.router.routeReuseStrategy.shouldReuseRoute = function () {
-      return false;
-    };
+    console.log("resetShowItem",this.details ,event?.tab?.textLabel)
+    switch(event?.tab?.textLabel) {
+      case this.translate.instant('BUTTONS.PRODUCTS') :{
+       
+        this.router.navigate(['/store',0,this.id] )
+        this.router.routeReuseStrategy.shouldReuseRoute = function () {
+          return false;
+        };
+        console.log("PRODUCTS")
+        break;
+      }
+       case this.translate.instant('BUTTONS.SERVICES') :{
+        this.router.navigate(['/store',1,this.id] )
+        
+        this.router.routeReuseStrategy.shouldReuseRoute = function () {
+          return false;
+        };
+         console.log("SERVICES")
+        break;
+      }
+      case this.translate.instant('BUTTONS.REVIEW') :{
+        this.router.navigate(['/store',2,this.id] )
+        this.router.routeReuseStrategy.shouldReuseRoute = function () {
+          return false;
+        };
+          console.log("REVIEW")
+        break;
+      }
+    }
   }
 
   filterMenuToggle(event:any){

@@ -242,6 +242,7 @@
      "CANCELLED_REASON":"Reason for Cancelation",
 
      "RECIPIENT_INFO":"Recipient Details",
+     "CARD_MESSAGE":"Personal Message",
      "RECIPIENT_NAME":"Recipient Name",
      "RECIPIENT_PHONE":"Recipient Phone",
      "RECIPIENT_LOCATION":"Location",
