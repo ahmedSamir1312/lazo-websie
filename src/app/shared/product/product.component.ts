@@ -137,7 +137,23 @@ export class ProductComponent implements OnInit {
     }
   }
 
-  viewStoreDetails(type:any,id:any) {
+  viewStoreDetails(item:any,id:any) {
+    let type ;
+    // "products_count": 52, 
+    // "services_count": 23  
+    // "providers_count": 5
+    if(item?.products_count!=0 && item?.services_count!=0){ //start from product
+      type=0
+    }
+    else if(item?.products_count==0 && item?.services_count!=0){ //start from service
+      type=1
+    }
+    else if(item?.products_count!=0 && item?.services_count==0){//start from product
+      type=0
+    }
+    else if(item?.products_count==0 && item?.services_count==0){//start from product
+      type=2
+    }
     this.router.navigate(['/store',type,id]).then(()=>{
       window.scrollTo({
         top:  0,

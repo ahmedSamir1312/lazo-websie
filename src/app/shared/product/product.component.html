@@ -68,8 +68,14 @@
     </section> 
 }
 
-@else if(items && type == 'seller') {   
-    <section class="seller position-relative scroll-wrapper" (click)="viewStoreDetails(0,items?.id)"> 
+@else if(items && type == 'seller') { 
+    <!--
+
+        "products_count": 52, 
+        "services_count": 23  
+        "providers_count": 5
+    -->  
+    <section class="seller position-relative scroll-wrapper" (click)="viewStoreDetails(items,items?.id)"> 
         <div class="coverPhoto seller_photo" [lazyBackground]="items?.coverImagePath"> </div> 
         <div class="overlay"></div> 
         <div class="content"> 
