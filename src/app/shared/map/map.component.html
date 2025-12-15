@@ -2,7 +2,10 @@
 <section>
   <div class="form-group search_input position-relative">
     <input #searchBoxInput class="form-control search_box" type="text" placeholder="{{'HOME.SEARCH_LOCATION'|translate}}" (keyup)="initializeSearchBox()"/>
-     <a class="text-danger locate_user" (click)="locateUser()"> {{'BUTTONS.LOCATE_ME'|translate}} </a> 
+     <a class="text-danger locate_user" (click)="locateUser()"> 
+      <img src="assets/icons/location.svg" alt="location" loading="lazy" width="25px" height="100%"> 
+      <span> {{'BUTTONS.LOCATE_ME'|translate}} </span>
+    </a> 
   </div>
 
   @if(apiLoaded) {  
