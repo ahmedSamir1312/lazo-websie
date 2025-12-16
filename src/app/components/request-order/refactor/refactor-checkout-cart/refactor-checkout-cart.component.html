@@ -13,7 +13,7 @@
                     @for(item of provider?.items; track item) {   
                     <div class="p-3"> <!--mb-3  card-->
                         @if(item?.product) { 
-                            <div class="row"> 
+                            <div class="row go_details" [routerLink]="['/product',item?.product?.id]"> 
                                 <div class="col-lg-5 col-md-12 col-12 align-self-center mb-2 pe-1">
                                     <div class="items_image position-relative" [style.background-image]="'url('+item?.product?.imagePath+')'"> 
                                     @if(item?.product?.type == 'ready_made_gifts') {
@@ -30,10 +30,20 @@
                                                 <h2 class="mb-0 fs-6 name">{{item?.product?.name|titlecase}}</h2>
                                             </div>
                                             
-                                            <div class="col-3 align-self-baseline text-end delete_checkout_item">  
+                                            <!-- <div class="col-3 align-self-baseline text-end delete_checkout_item">  
                                                 <a class="" role="button" (click)="editItem(item?.product ,item?.id,item?.quantity , 'product')"> 
                                                     <img src="assets/icons/edit_cart.svg" class="edit" alt="cart_edit" loading="lazy">
                                                 </a>
+                                            </div> -->
+
+                                            <div class="col-3 align-self-baseline text-end delete_checkout_item">  
+                                                <div class="tooltip-wrapper">
+                                                    <a class="edit-link"  role="button" (click)="$event.stopPropagation() ;editItem(item?.product ,item?.id,item?.quantity , 'product')">
+                                                        <!-- <img src="assets/icons/edit_cart.svg" class="edit" alt="cart_edit" loading="lazy"> -->
+                                                        <img src="assets/icons/edit_pen.svg" class="edit" alt="cart_edit" loading="lazy" height="30px">
+                                                        <span class="tooltip">{{'BUTTONS.EDIT' | translate}}</span>
+                                                    </a>
+                                                </div>
                                             </div>
                                             
                                             <div class="col-12 ps-1"> 
@@ -66,9 +76,9 @@
                                     
                                     </div>
                                 </div>
-                            </div>
+                            <!-- </div>
 
-                            <div class="row justify-content-between"> 
+                            <div class="row justify-content-between">  -->
                                 <div class="col-lg-8 col-md-6 col-7 align-self-center">
                                     <div class="qty-container">
                                         <a class="qty-btn-minus mr-1" role="button" (click)="updateItem(item?.id,item?.quantity,false,'product',item?.product?.amount)"> <!-- [disabled]="item?.quantity==1" -->
@@ -92,7 +102,7 @@
                             </div>
                         } 
                         @else { 
-                            <div class="row"> 
+                            <div class="row go_details" [routerLink]="['/service',item?.service?.id]"> 
                                 <div class="col-lg-5 col-md-12 col-12 align-self-center mb-2 pe-1">
                                     <div class="items_image" [style.background-image]="'url('+item?.service?.imagePath+')'"> </div>
                                 </div>
@@ -104,12 +114,22 @@
                                                 <h2 class="mb-0 fs-6 name">{{item?.service?.name|titlecase}}</h2>
                                             </div>
 
-                                            <div class="col-3 align-self-baseline text-end delete_checkout_item">  
+                                            <!-- <div class="col-3 align-self-baseline text-end delete_checkout_item">  
                                                 <a role="button" (click)="editItem(item?.service  , item?.id,item?.quantity, 'service')"> 
                                                     <img src="assets/icons/edit_cart.svg" class="edit" alt="cart_edit" loading="lazy">
                                                 </a>
-                                            </div>
+                                            </div> -->
 
+                                             <div class="col-3 align-self-baseline text-end delete_checkout_item">  
+                                                <div class="tooltip-wrapper">
+                                                    <a class="edit-link"  role="button" (click)="$event.stopPropagation() ;editItem(item?.service  , item?.id,item?.quantity, 'service')">
+                                                        <!-- <img src="assets/icons/edit_cart.svg" class="edit" alt="cart_edit" loading="lazy"> -->
+                                                        <img src="assets/icons/edit_pen.svg" class="edit" alt="cart_edit" loading="lazy" height="30px">
+                                                        <span class="tooltip">{{'BUTTONS.EDIT' | translate}}</span>
+                                                    </a>
+                                                </div>
+                                            </div>
+ 
                                             <div class="col-12 ps-1"> 
                                                 <p class="text-secondary mb-1">
                                                 @for(list of item?.service?.lists ; track list) { 
@@ -144,9 +164,9 @@
                                     
                                     </div>
                                 </div>
-                            </div>
+                            <!-- </div>
 
-                            <div class="row justify-content-between"> 
+                            <div class="row justify-content-between">  -->
                                 <div class="col-lg-8 col-md-6 col-7 align-self-center">
                                     <div class="qty-container">
                                         <a class="qty-btn-minus mr-1" role="button" (click)="updateItem(item?.id,item?.quantity,false,'service','')"> <!--[disabled]="item?.quantity==1"-->

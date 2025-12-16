@@ -81,7 +81,8 @@
 
               ({{details?.ratings_count}})  <a class="text-decoration-underline text-secondary" (click)="scrollToSection()" href="javascript:void(0);" role="button"> {{'PRODUCT_DETAILS.REVIEWS'|translate}} </a> 
               </span>
-              <a class="d-block mt-2" [routerLink]="['/store',0,details?.provider?.id]" href="javascript:void(0);" role="button"> {{'PRODUCT_DETAILS.BY'|translate}}  <span class="text-danger"> {{details?.provider?.name |titlecase}} </span></a>
+              <!-- [routerLink]="['/store',0,details?.provider?.id]"-->
+              <a class="d-block mt-2" (click)="viewStoreDetails(details?.provider)" href="javascript:void(0);" role="button"> {{'PRODUCT_DETAILS.BY'|translate}}  <span class="text-danger"> {{details?.provider?.name |titlecase}} </span></a>
             </div>    
         
             <div class="col-lg-4 col-12 align-self-baseline">

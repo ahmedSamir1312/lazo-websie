@@ -19,6 +19,13 @@
       
     .owl-carousel .owl-stage {
       display: flex !important;
+      gap: 12px !important;
+    }
+
+    body:lang(ar) {
+     .owl-carousel .owl-stage {
+        gap:0px !important;
+      }
     }
     
     .owl-carousel .owl-item {

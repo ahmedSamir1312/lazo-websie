@@ -20,7 +20,8 @@
         width:95%;
     }
     
-    .card {
+
+    .card , .go_details  {
       cursor: pointer;
     }
 
@@ -226,5 +227,49 @@
     border-bottom: 1px solid #D9D9D9;
     span {
         color:#606060
+    }
+}
+
+.tooltip-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.edit-link {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    
+    &:hover .tooltip {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0);
+    }
+}
+
+.tooltip {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translate(-50%, 10px);
+    background: #000;
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    
+    &::after {
+        content: '';
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 5px solid transparent;
+        border-top-color: #000;
     }
 }

@@ -435,7 +435,7 @@
                     <h2 class="fw-bold mb-0 p-2">{{'ORDERS.RECIPIENT_INFO'|translate}} </h2>
                     <ul class="row list-unstyled recipient p-2">
                         <li class="col-12"> 
-                           <span class="text-secondary mx-1">{{order?.receiver_name || 'No Data'}} </span> 
+                           <span class="text-secondary mx-1">{{order?.receiver_name ?? ('PLACEHOLDERS.NO_DATA' |translate)}} </span> 
                         </li>
                         <li class="col-12"> 
                            <span class="text-secondary mx-1"> {{order?.receiver_phone_number}} </span> 
@@ -457,8 +457,20 @@
                 <div class="card">
                     <h2 class="fw-bold mb-0 p-2">{{'ORDERS.CARD_MESSAGE'|translate}} </h2>
                     <ul class="row list-unstyled recipient p-2">
+                        @if(order?.card_from ){ 
+                        <li class="col-12">
+                            <span>{{'PLACEHOLDERS.FROM_OPTIONAL'|translate}} :</span>
+                            <span> {{order?.card_from  }}</span>
+                        </li>
+                        } 
+                        @if(order?.card_to){  
+                        <li class="col-12">     
+                            <span>{{'PLACEHOLDERS.TO_OPTIONAL'|translate}} :</span>
+                            <span> {{order?.card_to }}</span> 
+                        </li>
+                        }
                         <li class="col-12"> 
-                           <span class="text-secondary mx-1">{{order?.card_message || 'No Data'}} </span> 
+                           <span class="mx-1">{{order?.card_message  }} </span> 
                         </li>
                     </ul>
                 </div>

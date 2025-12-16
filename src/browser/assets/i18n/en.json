@@ -140,7 +140,7 @@
       "PHONE_VALIDATION":"*This field is required with correct format",
       "NO_DATA":"Sorry , No Data Found"
     },
- 
+   
     "PLACEHOLDERS": {
       "TYPE":"Type :",
       "PACKAGE":"These gift will be delivered with packaging.",
@@ -169,7 +169,8 @@
       "MESSAGE":"Message",
       "ORDER_TYPE":"Choose Order Type",
       "ADDRESS_DETAILS":"Additional Address Details",
-      "SEARCH_IN_RESULT":"Search in filter result"
+      "SEARCH_IN_RESULT":"Search in filter result",
+      "NO_DATA":"No Data"
      },
 
     "HOME": {

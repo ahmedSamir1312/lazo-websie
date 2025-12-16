@@ -1,99 +1,106 @@
- 
-<section class="product_details"> 
-    <div class="row mt-3 mb-2">
-        <div class="col-12 mt-4 text-end align-self-center">
-            <div class="bg-box row" [style.background-image]="'url('+details?.coverImagePath+')'">
-                <div class="col-md-8 col-10 content">
-                    <img [src]="details?.imagePath" class="store_logo" height="80px" width="80px" alt="store_logo" loading="lazy"/>
-                    <p class=" fs-3 fw-semibold mt-3 mb-2">   {{details?.name}}</p>
-                    @for(item of [].constructor(details?.overall_rating) ; track item) {
-                        <img class="me-1" src="assets/icons/Star.svg" height="13px" width="13px" alt="star" loading="lazy"> 
-                    }
-                    @for(item of [].constructor(5-(+details?.overall_rating)) ; track item) {
-                        <img class="me-1" src="assets/icons/empty_star.svg" height="13px" width="13px" alt="epmty star" loading="lazy"> 
-                    }
-                    <p class="mx-1 d-inline">{{details?.overall_rating}}/5</p> 
-                    @if(details?.ratings_count) {
-                        <span>({{details?.ratings_count}})</span> 
-                    } 
-                    <div class="about_store text-start mt-2">
-                        <h2 class="mb-1">{{'STORE_DETAILS.ABOUT'|translate}}</h2>
-                        @if(details?.bio) {  
-                          <!-- <read-more-description [data]="details?.bio"></read-more-description> -->
-                         <p class="mb-0">{{details?.bio}}</p> 
-                        }
-                    </div>
-                </div>
-              </div>
+<section class="product_details">
+  <div class="row mt-3 mb-2">
+    <div class="col-12 mt-4 text-end align-self-center">
+      <div class="bg-box row" [style.background-image]="'url('+details?.coverImagePath+')'">
+        <div class="col-md-8 col-10 content">
+          <img [src]="details?.imagePath" class="store_logo" height="80px" width="80px" alt="store_logo"
+            loading="lazy" />
+          <p class=" fs-3 fw-semibold mt-3 mb-2"> {{details?.name}}</p>
+          @for(item of [].constructor(details?.overall_rating) ; track item) {
+          <img class="me-1" src="assets/icons/Star.svg" height="13px" width="13px" alt="star" loading="lazy">
+          }
+          @for(item of [].constructor(5-(+details?.overall_rating)) ; track item) {
+          <img class="me-1" src="assets/icons/empty_star.svg" height="13px" width="13px" alt="epmty star"
+            loading="lazy">
+          }
+          <p class="mx-1 d-inline">{{details?.overall_rating}}/5</p>
+          @if(details?.ratings_count) {
+          <span>({{details?.ratings_count}})</span>
+          }
+          <div class="about_store text-start mt-2">
+            <h2 class="mb-1">{{'STORE_DETAILS.ABOUT'|translate}}</h2>
+            @if(details?.bio) {
+            <p class="mb-0">{{details?.bio}}</p>
+            }
+          </div>
         </div>
+      </div>
     </div>
-   
+  </div>
 
-    <div class="row justify-content-between mb-5"> 
-        <div class="tabs col-xl-4 col-md-6 col-12">
-          <mat-tab-group (selectedTabChange)="resetShowItem($event)">   <!-- [(selectedIndex)]="matTabGroup"-->
-            @if(details?.products_count!=0){ 
-            <mat-tab label="{{'BUTTONS.PRODUCTS'|translate}}"></mat-tab>
-            }
-            @if(details?.services_count!=0){ 
-            <mat-tab label="{{'BUTTONS.SERVICES'|translate}}"></mat-tab>
-            }
-             @if(details?.ratings_count!=0){ 
-             <mat-tab label="{{'BUTTONS.REVIEW'|translate}}"></mat-tab>
-            }
-           
-           </mat-tab-group> 
-        </div>
-        
-        @if(categories.length!=0 && isMobile) {
-        <div class="col-xl-8 col-md-4 col-12"> 
-            <button class="btn btn-outline-danger mobile_filter p-2 my-2 w-100 d-block d-lg-none" (click)="filterMenuToggle($event)"> <img src="assets/menu/filter.svg" height="20px"/>  {{'STORE_DETAILS.FILTER'|translate}} </button>
-        </div>
+  <div class="row justify-content-between mb-5">
+    <div class="tabs col-xl-4 col-md-6 col-12">
+      <mat-tab-group (selectedTabChange)="resetShowItem($event)" [selectedIndex]="getTabIndex()">
+        <!-- تبويب المنتجات -->
+        @if(showProductsTab && details?.products_count > 0) {
+        <mat-tab label="{{'BUTTONS.PRODUCTS'|translate}}"></mat-tab>
         }
         
-        @else if(categories.length!=0 && !isMobile) { 
-        <div class="col-xl-8 col-md-6 col-12"> 
-            <div class="text-end w-100">
-                <button mat-button [matMenuTriggerFor]="menu" class="filter"> <img class="mx-1" src="assets/icons/Filter_icon.svg"> <span> {{'STORE_DETAILS.FILTER'|translate}}</span></button>
-                <mat-menu #menu="matMenu" panelClass="custom-menu-width">
-                    <button class="btn btn-danger" mat-menu-item (click)="$event.stopPropagation()" style="padding: 5px 5px 0px 8px !important;">  
-                       <filter-store-categories [data]="categories" (changeCategoriesEvent)="getCategoriesFilter($event)"></filter-store-categories>
-                    </button>
-                </mat-menu>  
-            </div>
-        </div>
-        } 
-         
-
-        @if(!reciever && categories.length!=0 && type!='reviews') {  
-            <store-categories-products [data]="{reciever:reciever ,categories: categories , type:type , titles:[]}"> </store-categories-products>
-        }
-
-        @else if(reciever && checked_categories.length!=0 && type!='reviews') {
-            <store-categories-products [data]="{reciever:reciever ,categories: checked_categories , type:type}"> </store-categories-products>
+        <!-- تبويب الخدمات -->
+        @if(showServicesTab && details?.services_count > 0) {
+        <mat-tab label="{{'BUTTONS.SERVICES'|translate}}"></mat-tab>
         }
         
-        @else if(type=='reviews') { 
-            <div>  
-                <!-- @if(this.details?.ratings?.length==0) {
-                    <div class="text-center mt-3">
-                        <img src="assets/shared/no-reviews.svg">  
-                        <h3 class="text-secondary fw-bold"> {{'STORE_DETAILS.NO_REVIEWS'|translate}}</h3>
-                    </div>
-                }
-                @else { -->
-                   <h2 class="fw-bold text-start review_title my-4">{{'STORE_DETAILS.RATING_REVIEWS'|translate}} </h2>
-                   <rating-review [data]="feedBack"> </rating-review>
-                <!-- } -->
-            </div>
+        <!-- تبويب المراجعات -->
+        @if(showReviewsTab && details?.ratings_count > 0) {
+        <mat-tab label="{{'BUTTONS.REVIEW'|translate}}"></mat-tab>
         }
-        
-        @else { 
-            <div class="text-center mt-3">
-                <img src="assets/shared/no-item.svg"  alt="no-item" loading="lazy"> 
-                <h3 class="text-secondary fw-bold"> {{'STORE_DETAILS.NO_TYPE'|translate}} {{type|translate}} {{'STORE_DETAILS.NO_STORE'|translate}}  </h3>
-            </div>
-        }
+      </mat-tab-group>
     </div>
-   
+
+    <!-- باقي الكود بدون تغيير -->
+    @if(categories.length!=0 && isMobile) {
+    <div class="col-xl-8 col-md-4 col-12">
+      <button class="btn btn-outline-danger mobile_filter p-2 my-2 w-100 d-block d-lg-none"
+        (click)="filterMenuToggle($event)">
+        <img src="assets/menu/filter.svg" height="20px" /> {{'STORE_DETAILS.FILTER'|translate}}
+      </button>
+    </div>
+    }
+
+    @else if(categories.length!=0 && !isMobile) {
+    <div class="col-xl-8 col-md-6 col-12">
+      <div class="text-end w-100">
+        <button mat-button [matMenuTriggerFor]="menu" class="filter">
+          <img class="mx-1" src="assets/icons/Filter_icon.svg">
+          <span> {{'STORE_DETAILS.FILTER'|translate}}</span>
+        </button>
+        <mat-menu #menu="matMenu" panelClass="custom-menu-width">
+          <button class="btn btn-danger" mat-menu-item (click)="$event.stopPropagation()"
+            style="padding: 5px 5px 0px 8px !important;">
+            <filter-store-categories [data]="categories"
+              (changeCategoriesEvent)="getCategoriesFilter($event)"></filter-store-categories>
+          </button>
+        </mat-menu>
+      </div>
+    </div>
+    }
+
+    @if(!reciever && categories.length!=0 && type!='reviews') {
+    <store-categories-products
+      [data]="{reciever:reciever ,categories: categories , type:type , titles:[]}">
+    </store-categories-products>
+    }
+
+    @else if(reciever && checked_categories.length!=0 && type!='reviews') {
+    <store-categories-products
+      [data]="{reciever:reciever ,categories: checked_categories , type:type}">
+    </store-categories-products>
+    }
+
+    @else if(type=='reviews') {
+    <div>
+      <h2 class="fw-bold text-start review_title my-4">{{'STORE_DETAILS.RATING_REVIEWS'|translate}} </h2>
+      <rating-review [data]="feedBack"> </rating-review>
+    </div>
+    }
+
+    @else {
+    <div class="text-center mt-3">
+      <img src="assets/shared/no-item.svg" alt="no-item" loading="lazy">
+      <h3 class="text-secondary fw-bold"> {{'STORE_DETAILS.NO_TYPE'|translate}} {{type|translate}}
+        {{'STORE_DETAILS.NO_STORE'|translate}} </h3>
+    </div>
+    }
+  </div>
 </section>

@@ -17,7 +17,7 @@
                 @for(item of provider?.items; track item) {   
                     <div class="p-3">  <!--mb-2 -->
                     @if(item?.product) {  
-                        <div class="row" (click)="goDetails(item?.product?.id,'product')"> 
+                        <div class="row go_details" (click)="goDetails(item?.product?.id,'product')"> 
                             <div class="col-xxl-3 col-lg-4 col-md-4 col-12 align-self-center mb-2">
                                 <div class="items_image position-relative" [style.background-image]="'url('+item?.product?.imagePath+')'"> 
                                     @if(item?.product?.type == 'ready_made_gifts') {
@@ -44,10 +44,20 @@
                                             </h2>
                                         </div>
 
-                                        <div class="col-xl-3 col-md-4 col-2 text-end"> 
+                                        <!-- <div class="col-xl-3 col-md-4 col-2 text-end"> 
                                             <a class=" " (click)="$event.stopPropagation() ; editItem(item?.product ,item?.quantity, 'product',item.id)"> 
                                                 <img src="assets/icons/edit_cart.svg" class="edit" alt="cart_edit" loading="lazy">
                                             </a>
+                                        </div> -->
+                                       <div class="col-xl-3 col-md-4 col-2 text-end"> 
+                                            <div class="tooltip-wrapper">
+                                                <a class="edit-link" 
+                                                (click)="$event.stopPropagation() ; editItem(item?.product ,item?.quantity, 'product',item.id)">
+                                                    <!-- <img src="assets/icons/edit_cart.svg" class="edit" alt="cart_edit" loading="lazy"> -->
+                                                    <img src="assets/icons/edit_pen.svg" class="edit" alt="cart_edit" loading="lazy" height="30px">
+                                                    <span class="tooltip">{{'BUTTONS.EDIT' | translate}}</span>
+                                                </a>
+                                            </div>
                                         </div>
                                     </div>
                                     
@@ -82,7 +92,7 @@
                     } 
                     @else { 
                         <!-- {{item?.service.card_type}}  {{item?.service.is_outside_delivery}} -->
-                        <div class="row" (click)="goDetails(item?.service?.id,'service')"> 
+                        <div class="row go_details" (click)="goDetails(item?.service?.id,'service')"> 
                             <div class="col-xxl-3 col-lg-4 col-md-4 col-12 align-self-center mb-2">
                                 <div class="items_image" [style.background-image]="'url('+item?.service?.imagePath+')'"> </div>
                             </div>
@@ -123,10 +133,20 @@
                                                     }
                                             </h2>
                                         </div>
-                                        <div class="col-xl-3 col-md-4 col-2 text-end"> 
+                                        <!-- <div class="col-xl-3 col-md-4 col-2 text-end"> 
                                             <a class="" (click)="$event.stopPropagation() ;editItem(item?.service ,item?.quantity ,'service',item.id)">
                                                 <img src="assets/icons/edit_cart.svg" class="edit" alt="cart_edit" loading="lazy">
                                             </a>
+                                        </div> -->
+                                        <div class="col-xl-3 col-md-4 col-2 text-end"> 
+                                            <div class="tooltip-wrapper">
+                                                <a class="edit-link" 
+                                                (click)="$event.stopPropagation() ;editItem(item?.service ,item?.quantity ,'service',item.id)">
+                                                    <!-- <img src="assets/icons/edit_cart.svg" class="edit" alt="cart_edit" loading="lazy"> -->
+                                                    <img src="assets/icons/edit_pen.svg" class="edit" alt="cart_edit" loading="lazy" height="30px">
+                                                    <span class="tooltip">{{'BUTTONS.EDIT' | translate}}</span>
+                                                </a>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

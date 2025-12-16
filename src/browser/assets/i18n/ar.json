@@ -171,7 +171,8 @@
       "MESSAGE": "الرسالة",
       "ORDER_TYPE": "اختر نوع الطلب",
       "ADDRESS_DETAILS": "تفاصيل إضافيه للعنوان",
-      "SEARCH_IN_RESULT":"البحث في نتيجة الفلتر"
+      "SEARCH_IN_RESULT":"البحث في نتيجة الفلتر",
+      "NO_DATA":"لا توجد بيانات"
     },
      
     "HOME": {
