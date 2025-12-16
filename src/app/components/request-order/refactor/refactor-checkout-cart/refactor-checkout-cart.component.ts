@@ -7,7 +7,7 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { ToastrService } from 'ngx-toastr';
-import { map } from 'rxjs';
+import { map, take } from 'rxjs';
 import { CartService } from '../../../../services/cart.service';
 import { DetailsService } from '../../../../services/details.service';
 import { OrdersService } from '../../../../services/orders.service';
@@ -69,7 +69,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
       this.card_price=this.card_item?.price || 0;
     }
  
-    this.cart.getRefreshGift().subscribe((res:any)=>{
+    this.cart.getRefreshGift().pipe(take(1)).subscribe((res:any)=>{
       if(res.is_deleted==false) {
         Object.entries(res).forEach((item:any)=>{
           switch(item[0]){
@@ -113,17 +113,17 @@ export class RefactorCheckoutCartComponent implements OnInit {
       }
      
       if(this.refactor_type !='instant') {
-        console.log(res?.cart_item_id , this.cart_id )
-        if(res.cart_item_id ) { //|| this.cart_id 
+        const card_item_id:any=sessionStorage.getItem('cart_id')
+        if(card_item_id) { //|| this.cart_id   //res.cart_item_id || this.cart_id
           let form :any = {
-            cart_id :  res?.cart_item_id , //|| this.cart_id 
+            cart_id : card_item_id , // res?.cart_item_id , //|| this.cart_id 
             promocode: this.code || null ,
             gift_box_id:this.gift_box_id ||  null,
             gift_card_id : this.gift_card_id ||  null  
           }
           this.cartCalculations(form)
         }
-      }
+      } 
      
     })
     

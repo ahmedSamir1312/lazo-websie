@@ -351,6 +351,8 @@ export class CartComponent implements OnInit {
   }
 
   cartCalculations(form:any) {
+    console.log("form",form)
+    sessionStorage.setItem('cart_id',form?.cart_id)
     this.cart.cartCalculate(form).subscribe((res:any)=>{
       this.subtotal_price = res?.data?.total_before
       this.discount= res?.data?.discount_total

@@ -45,7 +45,8 @@ export class PaymentSuccessComponent implements OnInit {
               sessionStorage.removeItem('gift')
               sessionStorage.removeItem('card')
               sessionStorage.removeItem('promo_code')
-        
+              sessionStorage.removeItem('cart_id')
+              
               localStorage.removeItem('checkout_hard_form')
               localStorage.removeItem('checkout_soft_form')
       
