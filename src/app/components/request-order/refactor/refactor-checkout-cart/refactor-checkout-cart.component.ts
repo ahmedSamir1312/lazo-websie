@@ -70,6 +70,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
     }
  
     this.cart.getRefreshGift().pipe(take(1)).subscribe((res:any)=>{
+     // console.log("CCCCCCCCCC",res)
       if(res.is_deleted==false) {
         Object.entries(res).forEach((item:any)=>{
           switch(item[0]){
@@ -368,6 +369,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
  
   goNextStep(){
     this.count++;
+    console.log(this.gift_item , this.refactor_type)
    if(!this.isEmptyObject(this.gift_item) && (this.refactor_type=='unready_made') ){
     this.toastr.error(this.translate.instant("CART.REQUIRED_GIFT"),'Error')
    }

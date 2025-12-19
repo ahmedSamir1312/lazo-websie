@@ -530,6 +530,7 @@ export class RefactorCheckoutComponent implements OnInit {
     });
 
     this.selected_gift = event.gifts
+    console.log(":this.selected_gift", this.selected_gift)
     sessionStorage.setItem('gift',JSON.stringify(event.gifts))
     this.cart.setRefreshGift({is_deleted:false,gift:this.selected_gift ,card:this.selected_card})
   }

@@ -93,7 +93,7 @@ export class CartComponent implements OnInit {
         // this.router.navigate(['/checkout'], {queryParams: { 'type': "packaged"}});
      //console.log("cart_type",this.cart_type)
      this.router.navigate([`/${this.cart_type}`]);
-     this.cart.setRefreshGift({is_deleted:true,gift:{},card:{},cart_item_id:this.cart_item})
+      // this.cart.setRefreshGift({is_deleted:false,gift:{},card:{},cart_item_id:this.cart_item}) //delete this line
       // }
       // else { //collective cart so user should select gift 
        // this.router.navigate(['/checkout']);
