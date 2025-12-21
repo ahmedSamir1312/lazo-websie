@@ -4,8 +4,6 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { CartService } from '../../../../services/cart.service';
  
- 
- 
 @Component({
   selector: 'checkout-steps',
   standalone: true,

@@ -69,8 +69,8 @@ export class RefactorCheckoutCartComponent implements OnInit {
       this.card_price=this.card_item?.price || 0;
     }
  
-    this.cart.getRefreshGift().pipe(take(1)).subscribe((res:any)=>{
-     // console.log("CCCCCCCCCC",res)
+    this.cart.getRefreshGift().subscribe((res:any)=>{ //.pipe(take(1))
+      console.log("CCCCCCCCCC",res  ,this.refactor_type )
       if(res.is_deleted==false) {
         Object.entries(res).forEach((item:any)=>{
           switch(item[0]){
@@ -122,6 +122,8 @@ export class RefactorCheckoutCartComponent implements OnInit {
             gift_box_id:this.gift_box_id ||  null,
             gift_card_id : this.gift_card_id ||  null  
           }
+
+          console.log("instant",res  ,this.refactor_type )
           this.cartCalculations(form)
         }
       } 
