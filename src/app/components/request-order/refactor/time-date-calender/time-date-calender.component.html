@@ -38,18 +38,25 @@
             </div>
             <div class="col-12 mt-3">
                     <p class="text-secondary"> {{'ORDERS.DELIVERY_TIME'|translate}}</p> 
-
                     <div class="row">
-                    <div class="col-md-6 col-12 my-1" [ngStyle]= "{'cursor':am_time?'not-allowed':'pointer'}" > 
-                        <button class="text-center btn w-100" [ngClass]="{'btn-outline-danger':shift_one , 'btn-outline-secondary':!shift_one}" (click)="shift_two=false ; shift_one=true" [disabled]="am_time">
-                            {{'ORDERS.AM_SHIFT'|translate}}   
-                        </button>
-                    </div>
+                        <!-- <div class="col-md-6 col-12 my-1" [ngStyle]= "{'cursor':am_time?'not-allowed':'pointer'}" > 
+                            <button class="text-center btn w-100" [ngClass]="{'btn-outline-danger':shift_one , 'btn-outline-secondary':!shift_one}" (click)="shift_two=false ; shift_one=true" [disabled]="am_time">
+                                {{'ORDERS.AM_SHIFT'|translate}}   
+                            </button>
+                        </div>
                         <div class="col-md-6 col-12 my-1" [ngStyle]= "{'cursor':pm_time?'not-allowed':'pointer'}" >
-                        <button class="text-center  btn w-100 " [ngClass]="{'btn-outline-danger':shift_two , 'btn-outline-secondary':!shift_two}" (click)="shift_two=true ; shift_one=false" [disabled]="pm_time">
-                            {{'ORDERS.PM_SHIFT'|translate}}    
-                        </button>
-                    </div>
+                            <button class="text-center  btn w-100 " [ngClass]="{'btn-outline-danger':shift_two , 'btn-outline-secondary':!shift_two}" (click)="shift_two=true ; shift_one=false" [disabled]="pm_time">
+                                {{'ORDERS.PM_SHIFT'|translate}}    
+                            </button>
+                        </div> -->
+                        @for(period of time_periods ; track period) {
+                            <div class="col-md-6 col-12 my-1">
+                                {{period?.is_current_day_included}}
+                                <button class="text-center  btn w-100 btn-outline-secondary" (click)="updateCalender(true)">
+                                    {{period?.from}} - {{period?.to}}
+                                </button>
+                            </div>
+                        }
                     </div>
             </div>
         </div>

@@ -93,7 +93,7 @@
 
                                 <div class="col-lg-4 col-md-6 col-5 align-self-center text-end edit">
                                     <a role="button" (click)=" $event.stopPropagation() ; addWishlistItem('product',item?.product?.id ,item?.product?.in_wishlist , item?.product?.wishlist_collection_id, provider?.id)">
-                                        <img class="delete mx-3"  src="assets/icons/{{(item?.product?.in_wishlist)?('wishlist'):('selected_wishlist')}}.svg"  alt="wishlist" loading="lazy" > 
+                                        <img class="delete mx-3"  src="assets/icons/{{(item?.product?.in_wishlist)?('selected_wishlist'):('wishlist')}}.svg"  alt="wishlist" loading="lazy" > 
                                     </a>
                                     <a role="button" (click)="deleteCartItem(item?.id)"> 
                                         <img class="delete" src="assets/icons/delete_cart.svg"  alt="delete" loading="lazy" >   
