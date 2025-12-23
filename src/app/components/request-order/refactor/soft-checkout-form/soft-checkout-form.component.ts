@@ -329,7 +329,7 @@ export class SoftCheckoutFormComponent implements OnInit, OnDestroy {
     this.modalRef = this.modalService.show(TimeDateCalenderComponent, { class:'modal-md modal-dialog-centered' , initialState: { data:'soft'}});
     this.modalRef.content.dateEvent.subscribe((date:any) => {
       if(date && Object.keys(date).length != 0){
-        this.form.patchValue({
+        this.form.patchValue({ 
           delivery_time: date?.time,
           delivery_date: date?.date
         });

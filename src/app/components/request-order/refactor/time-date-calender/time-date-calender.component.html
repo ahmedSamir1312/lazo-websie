@@ -3,7 +3,7 @@
         <div class="justify-content-between pb-0 modal-header">
             <h2 class="modal-title pull-left mb-0 d-inline fw-semibold"> {{'ORDERS.CALENDER_TITLE'|translate}} </h2>  
             <a role="button" class="close pull-right" aria-label="Close" (click)="modalService.hide()">
-                <span aria-hidden="true">&times;</span>
+                <span aria-hidden="true" class="fw-normal fs-2">&times;</span>
             </a>
         </div>
         
@@ -12,12 +12,12 @@
                 <p class="text-secondary"> {{'ORDERS.SELECT_DATE'|translate}}</p>
             </div>
             <div class="col-md-5 col-6 mb-3 align-self-center">
-                <div class="justify-content-center d-flex px-1 py-3" [ngClass]="{'selected_dates':pick_date , 'pick_dates':!pick_date}" (click)="available=false ; pick_date=true">
-                    <p class="m-auto"> {{available_date}}</p>
+                <div class="justify-content-center d-flex px-1 py-3" [ngClass]="{'selected_dates':pick_date , 'pick_dates':!pick_date}"  (click)="selectToday()">
+                    <p class="m-auto"> {{(availableDateText)}}</p>
                 </div>
             </div>
             <div class="col-md-5 col-6 mb-3">
-                <div class="text-center px-1 py-3" [ngClass]="{'selected_dates':available , 'pick_dates':!available}" (click)="available=true ; pick_date=false">
+                <div class="text-center px-1 py-3" [ngClass]="{'selected_dates':available , 'pick_dates':!available}" (click)="selectPickDate()">
                     <img src="assets/icons/calendar.svg">
                     <p class="mb-0 mt-2"> {{'ORDERS.PICK_DATE'|translate}}</p>
                 </div>
@@ -39,20 +39,10 @@
             <div class="col-12 mt-3">
                     <p class="text-secondary"> {{'ORDERS.DELIVERY_TIME'|translate}}</p> 
                     <div class="row">
-                        <!-- <div class="col-md-6 col-12 my-1" [ngStyle]= "{'cursor':am_time?'not-allowed':'pointer'}" > 
-                            <button class="text-center btn w-100" [ngClass]="{'btn-outline-danger':shift_one , 'btn-outline-secondary':!shift_one}" (click)="shift_two=false ; shift_one=true" [disabled]="am_time">
-                                {{'ORDERS.AM_SHIFT'|translate}}   
-                            </button>
-                        </div>
-                        <div class="col-md-6 col-12 my-1" [ngStyle]= "{'cursor':pm_time?'not-allowed':'pointer'}" >
-                            <button class="text-center  btn w-100 " [ngClass]="{'btn-outline-danger':shift_two , 'btn-outline-secondary':!shift_two}" (click)="shift_two=true ; shift_one=false" [disabled]="pm_time">
-                                {{'ORDERS.PM_SHIFT'|translate}}    
-                            </button>
-                        </div> -->
-                        @for(period of time_periods ; track period) {
+                         @for(period of time_periods ; track period) {
                             <div class="col-md-6 col-12 my-1">
-                                {{period?.is_current_day_included}}
-                                <button class="text-center  btn w-100 btn-outline-secondary" (click)="updateCalender(true)">
+                                <button class="text-center btn w-100"   
+                                [ngClass]="{ 'btn-outline-danger': selectedPeriod === period , 'btn-outline-secondary': selectedPeriod !== period }" (click)="selectPeriod(period)">
                                     {{period?.from}} - {{period?.to}}
                                 </button>
                             </div>
