@@ -61,7 +61,7 @@ export class TimeDateCalenderComponent implements OnInit {
   public selectedDate: Date | null = null;
   public today!: Date;
   availableDateText:string='';
-  data: 'hard' | 'soft' | 'instant' = 'soft';
+  data:any;
 
   public currentTimePeriod = dayjs().local();
   public time_periods: any;
@@ -91,10 +91,43 @@ export class TimeDateCalenderComponent implements OnInit {
     });
   }
  
+  // selectPeriod(period: any) {
+  //   this.selectedPeriod = period; // خلي هذه هي المختارة
+  //   this.updateCalender(period.is_current_day_included);
+  // }
+
   selectPeriod(period: any) {
-    this.selectedPeriod = period; // خلي هذه هي المختارة
+  this.selectedPeriod = period;
+
+  if (!this.selectedDate || !this.available_date) {
+    // fallback آمن
+    this.updateCalender(period.is_current_day_included);
+    return;
+  }
+
+  const selectedDay = dayjs(this.selectedDate).startOf('day');
+  const availableDay = dayjs(this.available_date).startOf('day');
+
+  // ✅ لو التاريخ المختار هو نفس available_date
+  if (selectedDay.isSame(availableDay, 'day')) {
+    // كمّلي نفس اللوجيك القديم (expected_processing_time + current_day_included)
+    this.updateCalender(period.is_current_day_included);
+  } 
+  // ✅ لو التاريخ المختار بعد available_date
+  else if (selectedDay.isAfter(availableDay, 'day')) {
+    // سيبي التاريخ المختار زي ما هو
+    this.available = true;
+    this.pick_date = false;
+
+    // تحديث العرض فقط
+    this.availableDateText = dayjs(this.available_date).format('D MMM');
+  } 
+  // 🔁 أي حالة تانية (احتياطي)
+  else {
     this.updateCalender(period.is_current_day_included);
   }
+}
+
 
   selectPickDate() {
     this.pick_date = false;
@@ -137,71 +170,161 @@ export class TimeDateCalenderComponent implements OnInit {
   }
   
   ngAfterViewInit() {
-    this.today = dayjs().startOf('day').toDate();
-    this.maxDate = dayjs(this.today).add(366, 'day').startOf('day').toDate();
+  this.today = dayjs().startOf('day').toDate();
+  this.maxDate = dayjs(this.today).add(366, 'day').startOf('day').toDate();
 
-    if (this.data === 'hard') {
-      // الافتراضي: لا تحسب النهارده
-      this.updateCalender(false);
-    } else {
-      // soft / instant
-      this.minDate = this.today;
-      this.selectedDate = this.today;
-      this.available_date = dayjs(this.today).format('D MMM');
-      this.availableDateText =(dayjs(this.today).format('D MMM')).toString();
-      this.changeDeliveryDate(this.today);
-    }
+  if (this.data == 'hard') {
+    // الحساب الحقيقي يتم من updateCalender حسب الفترة
+    this.updateCalender(this.selectedPeriod?.is_current_day_included ?? false);
+  } else {
+    // soft / instant
+    const isTodayIncluded = this.selectedPeriod?.is_current_day_included ?? true;
+
+    const baseDate = isTodayIncluded
+      ? this.today
+      : dayjs(this.today).add(1, 'day').toDate();
+
+    this.minDate = baseDate;
+    this.selectedDate = baseDate;
+    this.available_date = baseDate;
+    this.availableDateText = dayjs(baseDate).format('D MMM');
+
+    this.changeDeliveryDate(baseDate);
   }
+}
 
-  // 🔹 الدالة الأساسية المطلوبة
-  updateCalender(current_day_included: boolean) {
-    this.currentDayIncluded = current_day_included;
-  
+updateCalender(current_day_included: boolean) {
+  this.currentDayIncluded = current_day_included;
+
+  let firstAvailableDate: Date;
+
+  // ✅ HARD → فيه processing time
+  if (this.data == 'hard') {
     const expected_processing_time =
       Number(sessionStorage.getItem('expected_processing_time')) || 0;
-  
-    const daysToAdd = this.currentDayIncluded
+
+    const daysToAdd = current_day_included
       ? expected_processing_time
       : expected_processing_time + 1;
-  
-    const firstAvailableDate = dayjs(this.today)
+
+    firstAvailableDate = dayjs(this.today)
       .add(daysToAdd, 'day')
       .startOf('day')
       .toDate();
-  
-    this.minDate = firstAvailableDate;
-    this.selectedDate = firstAvailableDate;
-  
-    // ✅ خزني Date حقيقي
-    this.available_date = firstAvailableDate;
-    this.availableDateText =(dayjs(this.available_date).format('D MMM')).toString();
-    // ✅ string للعرض فقط
-    // this.available_date = dayjs(firstAvailableDate).format('D MMM');
-  
-    this.changeDeliveryDate(this.selectedDate);
+  } 
+  // ✅ SOFT / INSTANT → مفيش processing time
+  else {
+    firstAvailableDate = current_day_included
+      ? this.today
+      : dayjs(this.today).add(1, 'day').startOf('day').toDate();
   }
-  
-  dateRangeFilter = (d: Date | null): boolean => {
-    if (!d) return false;
 
-    const date = dayjs(d).startOf('day');
+  this.minDate = firstAvailableDate;
+  this.selectedDate = firstAvailableDate;
+  this.available_date = firstAvailableDate;
+  this.availableDateText = dayjs(firstAvailableDate).format('D MMM');
 
+  this.changeDeliveryDate(firstAvailableDate);
+}
+
+dateRangeFilter = (d: Date | null): boolean => {
+  if (!d) return false;
+
+  const date = dayjs(d).startOf('day');
+  let firstAvailableDate: dayjs.Dayjs;
+
+  // ✅ HARD
+  if (this.data == 'hard') {
     const expected_processing_time =
-      Number(sessionStorage.getItem('expected_processing_time')) || 3;
+      Number(sessionStorage.getItem('expected_processing_time')) || 0;
 
     const startDate = this.currentDayIncluded
       ? dayjs(this.today)
       : dayjs(this.today).add(1, 'day');
 
-    const firstAvailableDate = startDate
+    firstAvailableDate = startDate
       .add(expected_processing_time, 'day')
       .startOf('day');
+  } 
+  // ✅ SOFT / INSTANT
+  else {
+    firstAvailableDate = this.currentDayIncluded
+      ? dayjs(this.today)
+      : dayjs(this.today).add(1, 'day');
+  }
 
-    return (
-      date.isSame(firstAvailableDate, 'day') ||
-      date.isAfter(firstAvailableDate, 'day')
-    );
-  };
+  return (
+    date.isSame(firstAvailableDate, 'day') ||
+    date.isAfter(firstAvailableDate, 'day')
+  );
+};
+
+  // ngAfterViewInit() {
+  //   this.today = dayjs().startOf('day').toDate();
+  //   this.maxDate = dayjs(this.today).add(366, 'day').startOf('day').toDate();
+
+  //   if (this.data == 'hard') {
+  //     // الافتراضي: لا تحسب النهارده
+  //     this.updateCalender(false);
+  //   } else {
+  //     // soft / instant
+  //     this.minDate = this.today;
+  //     this.selectedDate = this.today;
+  //     this.available_date = dayjs(this.today).format('D MMM');
+  //     this.availableDateText =(dayjs(this.today).format('D MMM')).toString();
+  //     this.changeDeliveryDate(this.today);
+  //   }
+  // }
+
+  // 🔹 الدالة الأساسية المطلوبة
+  // updateCalender(current_day_included: boolean) {
+  //   this.currentDayIncluded = current_day_included;
+  
+  //   const expected_processing_time =
+  //     Number(sessionStorage.getItem('expected_processing_time')) || 0;
+  
+  //   const daysToAdd = this.currentDayIncluded
+  //     ? expected_processing_time
+  //     : expected_processing_time + 1;
+  
+  //   const firstAvailableDate = dayjs(this.today)
+  //     .add(daysToAdd, 'day')
+  //     .startOf('day')
+  //     .toDate();
+  
+  //   this.minDate = firstAvailableDate;
+  //   this.selectedDate = firstAvailableDate;
+  
+  //   // ✅ خزني Date حقيقي
+  //   this.available_date = firstAvailableDate;
+  //   this.availableDateText =(dayjs(this.available_date).format('D MMM')).toString();
+  //   // ✅ string للعرض فقط
+  //   // this.available_date = dayjs(firstAvailableDate).format('D MMM');
+  
+  //   this.changeDeliveryDate(this.selectedDate);
+  // }
+  
+  // dateRangeFilter = (d: Date | null): boolean => {
+  //   if (!d) return false;
+
+  //   const date = dayjs(d).startOf('day');
+
+  //   const expected_processing_time =
+  //     Number(sessionStorage.getItem('expected_processing_time')) || 3;
+
+  //   const startDate = this.currentDayIncluded
+  //     ? dayjs(this.today)
+  //     : dayjs(this.today).add(1, 'day');
+
+  //   const firstAvailableDate = startDate
+  //     .add(expected_processing_time, 'day')
+  //     .startOf('day');
+
+  //   return (
+  //     date.isSame(firstAvailableDate, 'day') ||
+  //     date.isAfter(firstAvailableDate, 'day')
+  //   );
+  // };
 
   changeDeliveryDate(date: any) {
     this.selectedDate = date;
@@ -226,14 +349,12 @@ export class TimeDateCalenderComponent implements OnInit {
    
   confirm() {
     if (!this.selectedDate) return;
-
-    // this.dateEvent.emit({
-    //   date: dayjs(this.selectedDate).format('DD MMM YYYY'),
-    //   time: this.am_time
-    //     ? '9:00 AM to 3:00 PM'
-    //     : '3:00 PM to 12:00 AM'
-    // });
-
+    console.log(this.selectedPeriod , this.selectedDate)
+      this.dateEvent.emit({
+      date: dayjs(this.selectedDate).format('DD MMM YYYY'),
+      time: this.selectedPeriod
+    });
+   
     timer(500).subscribe(() => this.modalService.hide());
   }
 

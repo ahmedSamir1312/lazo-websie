@@ -253,13 +253,13 @@ export class HardCheckoutFormComponent implements OnInit {
       
       })  //,backdrop:'static' ,keyboard:false
       this.modalRef.content.dateEvent.subscribe((date:any) => {
-      //console.log("date",date)
+      console.log("date",date)
       if(date && Object.keys(date).length!=0){
         this.form.patchValue({
           delivery_time: date?.time,
           delivery_date: date?.date
         })
-        this.selected_date_time=date?.date +' , '+ date?.time
+        this.selected_date_time=date?.date +' , '+ date?.time?.from +'-'+date?.time?.to
         // this.hard.emit({form:this.form.value,status:this.form.valid})
       }
     });

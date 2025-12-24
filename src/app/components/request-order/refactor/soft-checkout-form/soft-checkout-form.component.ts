@@ -333,7 +333,8 @@ export class SoftCheckoutFormComponent implements OnInit, OnDestroy {
           delivery_time: date?.time,
           delivery_date: date?.date
         });
-        this.selected_date_time = date?.date +' , '+ date?.time;
+        // this.selected_date_time = date?.date +' , '+ date?.time;
+        this.selected_date_time=date?.date +' , '+ date?.time?.from +'-'+date?.time?.to
       }
     });
   }

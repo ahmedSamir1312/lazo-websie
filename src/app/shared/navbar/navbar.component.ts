@@ -123,19 +123,44 @@ export class NavbarComponent implements OnInit {
     this.translate.use(this.lang);
     })
 
-    this.router.events.subscribe((event:any) => {  
-      if((event instanceof NavigationEnd)) { //to hide cart icon in checkout page
-        const url =this.router.url.split('/')[1];
-        console.log("event" , url)  
-        if(url=='ready_made' || url=='unready_made' || url=='instant') {
-           this.showCart=false;
-        }
-        else {
-         this.showCart=true;
-        }
-      } 
+    //  this.router.events.subscribe((event:any) => {  
+    //    if((event instanceof NavigationEnd)) { //to hide cart icon in checkout page
+    //     const url =this.router.url.split('/')[1];
+    //     console.log("event" , url)  
+    //     if(url=='ready_made' || url=='unready_made' || url=='instant') {
+    //        this.showCart=false;
+    //     }
+    //     else {
+    //      this.showCart=true;
+    //     }
+    //   } 
+    //  });
+    
+    // ✅ نفذيها أول مرة (وقت reload)
+    this.handleCartVisibility(this.router.url);
+
+    // ✅ وبعد كده مع أي navigation
+    this.router.events.subscribe((event: any) => {
+      if (event instanceof NavigationEnd) {
+        this.handleCartVisibility(event.urlAfterRedirects);
+      }
     });
+
+ 
   }
+
+  
+private handleCartVisibility(url: string) {
+  const mainRoute = url.split('/')[1];
+  console.log('route:', mainRoute);
+
+  this.showCart = !(
+    mainRoute === 'ready_made' ||
+    mainRoute === 'unready_made' ||
+    mainRoute === 'instant'
+  );
+}
+
  
   ngOnInit() {
     console.log("user",this.user)
