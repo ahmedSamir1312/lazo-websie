@@ -13,7 +13,7 @@
                     @for(item of provider?.items; track item) {   
                     <div class="p-3"> <!--mb-3  card-->
                         @if(item?.product) { 
-                            <div class="row go_details" [routerLink]="['/product',item?.product?.id]"> 
+                            <div class="row go_details" (click)="goDetails('product',item?.product?.id) ; $event.stopPropagation()"> 
                                 <div class="col-lg-5 col-md-12 col-12 align-self-center mb-2 pe-1">
                                     <div class="items_image position-relative" [style.background-image]="'url('+item?.product?.imagePath+')'"> 
                                     @if(item?.product?.type == 'ready_made_gifts') {
@@ -75,11 +75,11 @@
                             <div class="row justify-content-between">  -->
                                 <div class="col-lg-8 col-md-6 col-7 align-self-center">
                                     <div class="qty-container">
-                                        <a class="qty-btn-minus mr-1" role="button" (click)="updateItem(item?.id,item?.quantity,false,'product',item?.product?.amount)"> <!-- [disabled]="item?.quantity==1" -->
+                                        <a class="qty-btn-minus mr-1" role="button" (click)="updateItem(item?.id,item?.quantity,false,'product',item?.product?.amount); $event.stopPropagation()"> <!-- [disabled]="item?.quantity==1" -->
                                          <img src="assets/icons/minus.svg" alt="minus" loading="lazy">
                                         </a>
                                         <input type="text" name="qty" [value]="item?.quantity" class="input-qty" disabled/>
-                                        <a class="qty-btn-plus ml-1" role="button" (click)="updateItem(item?.id,item?.quantity,true,'product',item?.product?.amount)"> 
+                                        <a class="qty-btn-plus ml-1" role="button" (click)="updateItem(item?.id,item?.quantity,true,'product',item?.product?.amount); $event.stopPropagation()"> 
                                             <img src="assets/icons/plus.svg"> 
                                         </a>
                                     </div>
@@ -96,7 +96,7 @@
                             </div>
                         } 
                         @else { 
-                            <div class="row go_details" [routerLink]="['/service',item?.service?.id]"> 
+                            <div class="row go_details" (click)="goDetails('service',item?.service?.id); $event.stopPropagation()"> 
                                 <div class="col-lg-5 col-md-12 col-12 align-self-center mb-2 pe-1">
                                     <div class="items_image" [style.background-image]="'url('+item?.service?.imagePath+')'"> </div>
                                 </div>
@@ -163,11 +163,11 @@
                             <div class="row justify-content-between">  -->
                                 <div class="col-lg-8 col-md-6 col-7 align-self-center">
                                     <div class="qty-container">
-                                        <a class="qty-btn-minus mr-1" role="button" (click)="updateItem(item?.id,item?.quantity,false,'service','')"> <!--[disabled]="item?.quantity==1"-->
+                                        <a class="qty-btn-minus mr-1" role="button" (click)="updateItem(item?.id,item?.quantity,false,'service',''); $event.stopPropagation()"> <!--[disabled]="item?.quantity==1"-->
                                             <img src="assets/icons/minus.svg" alt="minus" loading="lazy"> 
                                         </a>
                                         <input type="text" name="qty" [value]="item?.quantity" class="input-qty" disabled/>
-                                        <a class="qty-btn-plusml-1" role="button" (click)="updateItem(item?.id,item?.quantity,true,'service','')"> 
+                                        <a class="qty-btn-plusml-1" role="button" (click)="updateItem(item?.id,item?.quantity,true,'service',''); $event.stopPropagation()"> 
                                             <img src="assets/icons/plus.svg" alt="plus" loading="lazy"> 
                                         </a>
                                     </div>

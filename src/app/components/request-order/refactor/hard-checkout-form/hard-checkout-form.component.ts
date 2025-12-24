@@ -256,7 +256,7 @@ export class HardCheckoutFormComponent implements OnInit {
       console.log("date",date)
       if(date && Object.keys(date).length!=0){
         this.form.patchValue({
-          delivery_time: date?.time,
+          delivery_time: date?.time?.from +'-'+date?.time?.to,
           delivery_date: date?.date
         })
         this.selected_date_time=date?.date +' , '+ date?.time?.from +'-'+date?.time?.to

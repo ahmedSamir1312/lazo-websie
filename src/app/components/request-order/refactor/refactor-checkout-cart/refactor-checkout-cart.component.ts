@@ -593,6 +593,10 @@ export class RefactorCheckoutCartComponent implements OnInit {
       this.modalRef = this.modalService.show(UnauthWishlistComponent, {class:'modal-md modal-dialog-centered'});
     }
   }
+
+  goDetails(type:any, id:any) {
+   this.router.navigate([`/${type}`,id])
+  }
 }
 
  
