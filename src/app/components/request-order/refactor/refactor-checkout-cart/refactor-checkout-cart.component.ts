@@ -318,7 +318,7 @@ export class RefactorCheckoutCartComponent implements OnInit {
         this.cart_id=  res?.data?.id
         if (res?.status) {
           this.cart_items.forEach((cart:any) => {
-            this.slide.emit(res?.data?.shipment_type);
+            this.slide.emit({delete:true,type:res?.data?.shipment_type});
             // this.subtotal_price += (Number(cart?.cart_item_total_after_discount)* Number(cart?.quantity));
             // this.subtotal_price=Number((this.subtotal_price).toFixed(2)) 
             // if(this.subtotal_price>500){

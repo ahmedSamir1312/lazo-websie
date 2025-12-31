@@ -73,13 +73,13 @@
                             <!-- </div>
 
                             <div class="row justify-content-between">  -->
-                                <div class="col-lg-8 col-md-6 col-7 align-self-center">
+                                <div class="col-lg-8 col-md-6 col-7 align-self-center" (click)="$event.stopPropagation()">
                                     <div class="qty-container">
-                                        <a class="qty-btn-minus mr-1" role="button" (click)="updateItem(item?.id,item?.quantity,false,'product',item?.product?.amount); $event.stopPropagation()"> <!-- [disabled]="item?.quantity==1" -->
+                                        <a class="qty-btn-minus mr-1" role="button" (click)="updateItem(item?.id,item?.quantity,false,'product',item?.product?.amount) ; $event.stopPropagation()"> <!-- [disabled]="item?.quantity==1" -->
                                          <img src="assets/icons/minus.svg" alt="minus" loading="lazy">
                                         </a>
                                         <input type="text" name="qty" [value]="item?.quantity" class="input-qty" disabled/>
-                                        <a class="qty-btn-plus ml-1" role="button" (click)="updateItem(item?.id,item?.quantity,true,'product',item?.product?.amount); $event.stopPropagation()"> 
+                                        <a class="qty-btn-plus ml-1" role="button" (click)="updateItem(item?.id,item?.quantity,true,'product',item?.product?.amount) ; $event.stopPropagation()"> 
                                             <img src="assets/icons/plus.svg"> 
                                         </a>
                                     </div>
@@ -89,7 +89,7 @@
                                     <a role="button" (click)=" $event.stopPropagation() ; addWishlistItem('product',item?.product?.id ,item?.product?.in_wishlist , item?.product?.wishlist_collection_id, provider?.id)">
                                         <img class="delete mx-3"  src="assets/icons/{{(item?.product?.in_wishlist)?('selected_wishlist'):('wishlist')}}.svg"  alt="wishlist" loading="lazy" > 
                                     </a>
-                                    <a role="button" (click)="deleteCartItem(item?.id)"> 
+                                    <a role="button" (click)="deleteCartItem(item?.id);$event.stopPropagation()"> 
                                         <img class="delete" src="assets/icons/delete_cart.svg"  alt="delete" loading="lazy" >   
                                     </a>
                                 </div>
@@ -161,13 +161,13 @@
                             <!-- </div>
 
                             <div class="row justify-content-between">  -->
-                                <div class="col-lg-8 col-md-6 col-7 align-self-center">
+                                <div class="col-lg-8 col-md-6 col-7 align-self-center" (click)="$event.stopPropagation()">
                                     <div class="qty-container">
-                                        <a class="qty-btn-minus mr-1" role="button" (click)="updateItem(item?.id,item?.quantity,false,'service',''); $event.stopPropagation()"> <!--[disabled]="item?.quantity==1"-->
+                                        <a class="qty-btn-minus mr-1" role="button" (click)="updateItem(item?.id,item?.quantity,false,'service','');$event.stopPropagation()"> <!--[disabled]="item?.quantity==1"-->
                                             <img src="assets/icons/minus.svg" alt="minus" loading="lazy"> 
                                         </a>
                                         <input type="text" name="qty" [value]="item?.quantity" class="input-qty" disabled/>
-                                        <a class="qty-btn-plusml-1" role="button" (click)="updateItem(item?.id,item?.quantity,true,'service',''); $event.stopPropagation()"> 
+                                        <a class="qty-btn-plusml-1" role="button" (click)="updateItem(item?.id,item?.quantity,true,'service','');$event.stopPropagation()"> 
                                             <img src="assets/icons/plus.svg" alt="plus" loading="lazy"> 
                                         </a>
                                     </div>
@@ -177,7 +177,7 @@
                                     <a role="button" (click)=" $event.stopPropagation() ; addWishlistItem('service',item?.service?.id ,item?.service?.in_wishlist , item?.service?.wishlist_collection_id, provider?.id)">
                                         <img class="delete mx-3"  src="assets/icons/{{(item?.service?.in_wishlist)?('wishlist'):('selected_wishlist')}}.svg"  alt="wishlist" loading="lazy" > 
                                     </a>
-                                    <a role="button" (click)="deleteCartItem(item?.id)"> 
+                                    <a role="button" (click)="deleteCartItem(item?.id) ;$event.stopPropagation()"> 
                                         <img class="delete"  src="assets/icons/delete_cart.svg"  alt="delete" loading="lazy" >  
                                     </a>
                                 </div>

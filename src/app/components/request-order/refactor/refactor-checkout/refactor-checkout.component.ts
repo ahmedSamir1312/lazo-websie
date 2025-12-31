@@ -742,10 +742,12 @@ export class RefactorCheckoutComponent implements OnInit {
     // ✅ من هنا دخلنا في حالة الـ token موجود
     if (!(event?.delete) && event?.type == this.type && this.type === 'unready_made') {
       this.counter++;
-    } else if ((event?.delete) && (event?.type != this.type)) {
+    } 
+    else if ((event?.delete) && (event?.type != this.type)) {
       this.router.navigate([`${event?.type}`]);
       return;
-    } else if ((event?.delete) && (event?.type == this.type)) {
+    } 
+    else if ((event?.delete) && (event?.type == this.type)) {
       return;
     }
   
