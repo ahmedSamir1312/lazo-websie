@@ -1091,20 +1091,22 @@ export class FilterPageComponent implements OnInit, OnDestroy {
     this.filter_service.setSideFilterRefresh({});
   
     let storedWeb: any = localStorage.getItem('web');
+   // console.log("storedFormstoredFormstoredFormstoredFormstoredFormstoredForm",storedWeb)
     if (storedWeb) {
       let storedForm = JSON.parse(storedWeb);
       if (storedForm?.type) {
         // ابقى في نفس الصفحة بدلاً من الذهاب للـ home
         this.router.navigate(['/filter'], { queryParams: { type: storedForm?.type } });
         localStorage.removeItem('web');
-      } else {
+      } 
+      else {
+     
         // ابقى في صفحة الفلترة
         this.router.navigate(['/filter'], { queryParams: { type: 'stores' } });
         localStorage.removeItem('web');
       }
     } else {
       const currentParams = this.route.snapshot.queryParams;
-      
       // إذا كان في URL parameters، ابقى في نفس الصفحة
       if (Object.keys(currentParams).length > 0) {
         // بدلاً من الذهاب للـ home، ابقى مع نفس الـ type
