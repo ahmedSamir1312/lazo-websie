@@ -36,12 +36,14 @@ export class RefactorCheckoutCartComponent implements OnInit {
   public subtotal_price:number=0;
   public total_price:number=0;
   public shipping_fee:number=0 ;
+  public collection_fee:number=0;
+  public wrapping_fee:number =0
   public discount:any=0;
   gift_item:any={};
   card_item:any={};
   public gift_price:number=0;   
   public card_price:number=0;
-  public packaging_fee:number =0
+ 
   item_price:number=0;
   cart_type:any ;
   counter:any=0;
@@ -348,7 +350,8 @@ export class RefactorCheckoutCartComponent implements OnInit {
       this.discount= res?.data?.discount_total
       this.total_price= res?.data?.total_after
       this.shipping_fee=res?.data?.shipping_fee
-      this.packaging_fee = res?.data?.packaging_fee
+      this.wrapping_fee = res?.data?.wrapping_fee
+      this.collection_fee = res?.data?.collection_fee
      
     },(err:any)=>{
       this.toastr.error(err?.error?.errors[0],'Error')
@@ -362,8 +365,8 @@ export class RefactorCheckoutCartComponent implements OnInit {
       this.discount= res?.data?.discount
       this.total_price= res?.data?.total
       this.shipping_fee= 0
-      this.packaging_fee = 0
-     
+      this.wrapping_fee = 0
+      this.collection_fee=0
     })
   }
  

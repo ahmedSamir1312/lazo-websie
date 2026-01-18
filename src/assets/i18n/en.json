@@ -281,6 +281,7 @@
       "DISCOUNT":"Discount",
       "SHIPPING_FEE":"Shipping Fee",
       "PACKAGE_FEE":"Packaging Fee",
+      "COLLECTION_FEE":"Collection Fee",
       "TOTAL_PRICE":"Total Price",
       "PAYMENT_SUMMARY":"Payment Summary",
       "HyperPay_Payment":"HyperPay Payment",
