@@ -170,6 +170,7 @@ export class SideFilterComponent implements OnInit, OnDestroy {
       }
     });
   }
+
   private handleUrlParamsUpdate(urlParamsData: any): void {
     const params = urlParamsData.params;
     const updatedSendObject = urlParamsData.send_object;
@@ -202,7 +203,7 @@ export class SideFilterComponent implements OnInit, OnDestroy {
     console.log('After URL params update - rolecategories:', this.rolecategories);
     console.log('After URL params update - roleoccasions:', this.roleoccasions);
   }
-  // أضف هذه الدالة الجديدة لمعالجة حذف العناصر
+  
   private handleItemRemoval(removalData: any): void {
     const removedItem = removalData.item;
     const updatedSendObject = removalData.send_object;
@@ -251,7 +252,6 @@ export class SideFilterComponent implements OnInit, OnDestroy {
     console.log('After removal - rolerates:', this.rolerates);
   }
   
-  // وأضف هذه الدالة لمسح الفورم
   resetForm(): void {
     this.form.reset();
     this.rolecategories = [];

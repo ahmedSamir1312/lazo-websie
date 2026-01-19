@@ -996,6 +996,109 @@ export class FilterPageComponent implements OnInit, OnDestroy {
     }
   }
   
+  // removeItems(item: any) {
+  //   console.log('Removing item:', item);
+  //   console.log('Before removal - send_object:', this.send_object);
+  
+  //   let form: any = JSON.parse(localStorage.getItem('web') || '{}');
+    
+  //   // إنشاء كائن محدث بدون العنصر المراد إزالته
+  //   const updatedData: any = { ...this.send_object };
+    
+  //   // إزالة العنصر بناء على نوعه
+  //   switch(item.type) {
+  //     case 'category':
+  //       if (updatedData.categories_ids) {
+  //         updatedData.categories_ids = updatedData.categories_ids.filter((cat: any) => 
+  //           (cat.id || cat) !== item.id
+  //         );
+  //         if (updatedData.categories_ids.length === 0) {
+  //           delete updatedData.categories_ids;
+  //         }
+  //       }
+  //       break;
+        
+  //     case 'occasion':
+  //       if (updatedData.occasions_ids) {
+  //         updatedData.occasions_ids = updatedData.occasions_ids.filter((occ: any) => 
+  //           (occ.id || occ) !== item.id
+  //         );
+  //         if (updatedData.occasions_ids.length === 0) {
+  //           delete updatedData.occasions_ids;
+  //         }
+  //       }
+  //       break;
+        
+  //     case 'rating':
+  //       if (updatedData.ratings) {
+  //         updatedData.ratings = updatedData.ratings.filter((rating: any) => 
+  //           (rating.id || rating) !== item.id
+  //         );
+  //         if (updatedData.ratings.length === 0) {
+  //           delete updatedData.ratings;
+  //         }
+  //       }
+  //       break;
+        
+  //     case 'shipment':
+  //       updatedData.shipment_type = 'all';
+  //       if (updatedData.shipment_type === 'all') {
+  //         delete updatedData.shipment_type;
+  //       }
+  //       break;
+  //   }
+  
+  //   this.send_object = updatedData;
+  //   this.selected_values = this.convertSubSelectedFormToSelectedValues(this.send_object);
+  
+  //   console.log('After removal - send_object:', this.send_object);
+  //   console.log('After removal - selected_values:', this.selected_values);
+  
+  //   // تحديث حالة الزر
+  //   this.hide_clear_btn = this.selected_values.length > 0 && 
+  //                        this.selected_values[0] !== 'all' && 
+  //                        this.selected_values[0] !== null;
+  
+  //   // حفظ الحالة المحدثة
+  //   this.saveSelectedValuesToStorage();
+  
+  //   // حفظ البيانات في localStorage
+  //   localStorage.setItem('SubSelectedForm', JSON.stringify(this.send_object));
+    
+  //   // إرسال تحديث للـ side menu لإلغاء تحديد الـ checkbox
+  //   this.updateSideMenuAfterRemoval(item);
+  
+  //   // تحديث نموذج الفلترة الرئيسي
+  //   this.updateFilterForm(form);
+    
+  //   // التحقق إذا كان هذا العنصر هو الأخير في القائمة كلها
+  //   const isLastItemInAllList = this.selected_values.length === 0;
+    
+  //   // تطبيق المنطق الجديد فقط إذا كان آخر عنصر في القائمة كلها
+  //   if (isLastItemInAllList) {
+  //     if (item.type === 'occasion') {
+  //       // تأكد من أن الـ form يحتوي على type = 'products'
+  //       form.type = 'products';
+  //       console.log('Last item removed (occasion), setting type to products in form');
+  //     } else if (item.type === 'category') {
+  //       // إزالة الـ type من الـ form إذا كان موجوداً
+  //       if (form.type) {
+  //         delete form.type;
+  //         console.log('Last item removed (category), removing type from form');
+  //       }
+  //     }
+  //   } else {
+  //     // المنطق القديم - الحفاظ على الـ type كما هو
+  //     console.log('Not the last item, keeping existing type in form:', form.type);
+  //   }
+  
+  //   // حفظ النموذج المحدث في localStorage
+  //   localStorage.setItem('web', JSON.stringify(form));
+  
+  //   // تطبيق الفلترة
+  //   this.applyFilter(form);
+  // }
+
   removeItems(item: any) {
     console.log('Removing item:', item);
     console.log('Before removal - send_object:', this.send_object);
@@ -1076,6 +1179,7 @@ export class FilterPageComponent implements OnInit, OnDestroy {
     
     // تطبيق المنطق الجديد فقط إذا كان آخر عنصر في القائمة كلها
     if (isLastItemInAllList) {
+      // منطق الـ type يبقى كما هو
       if (item.type === 'occasion') {
         // تأكد من أن الـ form يحتوي على type = 'products'
         form.type = 'products';
@@ -1087,9 +1191,28 @@ export class FilterPageComponent implements OnInit, OnDestroy {
           console.log('Last item removed (category), removing type from form');
         }
       }
+      
+      // تغيير الـ URL إلى web فقط مع رقم عشوائي (بدون أي query params أخرى)
+      const randomNum = Math.floor(Math.random() * 100) + 1;
+      this.router.navigate(['/filter'], { 
+        queryParams: { 'web': randomNum }
+        // لا نستخدم queryParamsHandling هنا حتى يكون web فقط
+      });
+      console.log('Last item in all list removed, changing route to ONLY web:', randomNum);
+      
     } else {
       // المنطق القديم - الحفاظ على الـ type كما هو
       console.log('Not the last item, keeping existing type in form:', form.type);
+      
+      // في الحالات الأخرى، نغير الـ route لـ web مع الحفاظ على الـ query params الحالية
+      if (Object.keys(form).length > 0) {
+        const randomNum = Math.floor(Math.random() * 100) + 1;
+        this.router.navigate(['/filter'], { 
+          queryParams: { 'web': randomNum },
+          queryParamsHandling: 'merge' // نحافظ على باقي الـ query params
+        });
+        console.log('Form has data, changing route to web (keeping other params):', randomNum);
+      }
     }
   
     // حفظ النموذج المحدث في localStorage
@@ -1112,7 +1235,7 @@ export class FilterPageComponent implements OnInit, OnDestroy {
     this.filter_service.setSideFilterRefresh({});
   
     let storedWeb: any = localStorage.getItem('web');
-   // console.log("storedFormstoredFormstoredFormstoredFormstoredFormstoredForm",storedWeb)
+   
     if (storedWeb) {
       let storedForm = JSON.parse(storedWeb);
       if (storedForm?.type) {
