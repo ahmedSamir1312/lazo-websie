@@ -1,92 +1,4 @@
-<!--  
-<div id="mega-menu" class="hide-on-med-and-down ">  
-  <div class="container"> 
-    <div class="navy w-100">   
-      <ul class="sub-nav mb-0"> 
-        <li>
-          <a>{{'BUTTONS.OCCAIONS'|translate}} <img src="assets/icons/down-arrow.svg" height="20px"> </a>
-          <div class="mega-menu-container">
-            <div class="mega-menu-grid">
-              <div class="sub-nav-column container">
-                <ul class="collection row">
-                  @for(occasion of occasions ; track occasion ){
-                    <li class="collection-item col-md-4"> 
-                      <a  (click)="filterTopbar('occasion',occasion)">  
-                        <span>{{(occasion?.name || '') | titlecase}}</span> 
-                        <img src="assets/icons/down-arrow.svg" height="16px"> 
-                      </a>
-                    </li>
-                  } 
-                </ul>
-              </div>
-            </div>
-          </div>
-        </li> 
-        <li>
-          <a>{{'BUTTONS.CATEGORIES'|translate}} <img src="assets/icons/down-arrow.svg" height="20px"> </a>
-          <div class="mega-menu-container">
-            <div class="mega-menu-grid">
-              <div class="sub-nav-column container">
-                <ul class="collection row">
-                  @for(category of categories ; track category ){
-                    <li class="collection-item col-md-4">
-                        <a (click)="filterTopbar('category',category)"> 
-                          <span>{{(category?.name || '') | titlecase}}</span> 
-                          <img src="assets/icons/down-arrow.svg" height="16px"> 
-                        </a>
-                    </li>
-                  } 
-                </ul>  
-              </div>
-            </div>
-          </div>
-        </li>
-      </ul>
-  
-      <div class="search">  
-        <div class="filter text-end">   
-          <ng-select [(ngModel)]="searchSelect" #ngSelect (change)="searchInputFilterValue($event) ;onChangeSearch(searchText)">  
-            <ng-option [value]="'products'"> {{'BUTTONS.PRODUCTS'|translate}} </ng-option>   
-            <ng-option [value]="'services'">{{'BUTTONS.SERVICES'|translate}} </ng-option>   
-            <ng-option [value]="'stores'"> {{'BUTTONS.STORES'|translate}} </ng-option>   
-          </ng-select>
-        </div>
-        <div class="form-group">
-
-          <img class="icon" src="assets/icons/Search.svg" alt="search"> 
-         
-          <div (mouseleave)="showHistoryList=false" (mouseenter)="showHistoryList=true && results.length!=0">  
-  
-            <mat-form-field class="example-form-field"> 
-              <input matInput type="text" aria-label="Search" autocomplete="off"  name="searchText" placeholder="{{'PLACEHOLDERS.SEARCH_BY'|translate}} {{searchSelect|translate}}"  
-              [(ngModel)]="searchText"
-              (keyup.enter)="onChangeSearch(searchText)" 
-              (keyup)="searchText==' ' ? onChangeSearch(searchText) :' '" 
-              (keyup)="getHistory(searchText)"
-              (focus)="getHistory(searchText) "
-              (blur)="(searchText==' ' || showHistoryList==false) ? showResults=false : showResults=true" 
-              > 
-             
-            </mat-form-field> 
-            
-            <ul class="results_list"  [ngStyle]="{'display': (showResults== true) ? 'block' : 'none'}" > 
-              <li> <span> {{'Your recent searches'|titlecase}}</span> <a class="text-danger" (click)="clearHistory()" class="text-danger float-end"> Clear all </a> </li>
-              @for(result of results|search:searchText ;track result) {
-                <li (click)=" showResults=false; showHistoryList=false; searchText=result ; onChangeSearch(searchText) " 
-                   [ngStyle]="{'pointer-events': result== 'no result found' ? 'none' : 'auto' , 'color': result== 'no result found' ? '#8088A4' : '#000' }"> 
-                  <a> {{result |titlecase}} </a> 
-                </li>
-              }
-            </ul>
-          </div>
-        </div>
-     </div>
-    </div>    
-  </div>
-</div>
-  -->
-
-  <div class="container">  
+<div class="container">  
     <div class="row search">  
   
       <div class="form-group input_list ">
@@ -96,10 +8,12 @@
         <div  (mouseenter)="showHistoryList=true && results.length!=0"> <!--(mouseleave)="showHistoryList=false"  (mouseenter)="showHistoryList=true && results.length!=0"-->  
         <form class="border-0"> 
           <mat-form-field class="example-form-field"> 
-            <input matInput type="search" enterkeyhint="search" inputmode="search" aria-label="Search" autocomplete="off"  name="searchText" placeholder="{{'PLACEHOLDERS.SEARCH_BY'|translate}} {{searchSelect|translate}}"  
+            <!-- <input matInput type="search" enterkeyhint="search" inputmode="search" aria-label="Search" autocomplete="off"  name="searchText" placeholder="{{'PLACEHOLDERS.SEARCH_BY'|translate}} {{searchSelect|translate}}"   -->
+            <input matInput type="text" inputmode="search" aria-label="Search"  enterkeyhint="search" autocomplete="off"  name="searchText" placeholder="{{'PLACEHOLDERS.SEARCH_BY'|translate}} {{searchSelect|translate}}"
             [(ngModel)]="searchText"
-            (keyup.enter)="onChangeSearch(searchText)  ; modalService.hide()" 
+            (keydown.enter)="onChangeSearch(searchText)  ; modalService.hide()" 
             (focus)="getHistory()"  
+            (search)="onSearch()"
             (blur)="(searchText=='' || showHistoryList==false) ? showResults=false : showResults=true"> 
           </mat-form-field>   
         </form> <!-- (keyup)="showHistoryList=true ;getHistory() "  -->

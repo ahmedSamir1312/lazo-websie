@@ -182,6 +182,12 @@ export class TopbarFilterComponent implements OnInit {
     this.top_service.setTopFilterRefresh({title:this.searchSelect,value:null})
   }
   
+  onSearch() {
+    if (!this.searchText) return;
+    this.onChangeSearch(this.searchText);
+    this.modalService.hide();
+  }
+
   onChangeSearch(value:any){
     this.setHistory(this.searchText);
     this.searchArr = this.results.filter((val:any) => {
