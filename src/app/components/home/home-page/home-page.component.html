@@ -91,7 +91,7 @@
                 @for(product of product_arr ; track product) {
                     <ng-template carouselSlide>
                         <div class="card">  
-                            <app-product (disableParentSlide)="handleParentSlide($event)" [data]="{type:'products',values:product}"> </app-product>
+                            <app-product  [data]="{type:'products',values:product}"> </app-product> <!--(disableParentSlide)="handleParentSlide($event)"-->
                         </div>
                     </ng-template> 
                 }
@@ -129,7 +129,7 @@
             @for(service of service_arr ; track service ) {
                 <ng-template carouselSlide>
                     <div class="card"> 
-                        <app-product (disableParentSlide)="handleParentSlide($event)" [data]="{type:'services',values:service}" > </app-product>
+                        <app-product  [data]="{type:'services',values:service}" > </app-product> <!--(disableParentSlide)="handleParentSlide($event)"-->
                     </div>
                 </ng-template> 
             }

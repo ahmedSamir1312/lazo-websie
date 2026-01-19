@@ -1,8 +1,7 @@
 @if(items && type!='seller') {
     
     <section class="product">  
-        <!-- <ng-container  (click)="viewItemsDetails($event,items?.id)">  -->
-        <div class="product_banner"  stopParentOndrag   (dragDetected)="onDragDetected($event)" > 
+   <!-- <div class="product_banner"  stopParentOndrag   (dragDetected)="onDragDetected($event)" > 
             <owl-carousel-o [options]="customOptions" >
                 @for(banner of items?.images ; track banner ) {
                     <ng-template carouselSlide>
@@ -15,7 +14,7 @@
                             
                             <div class="type" [hidden]="items?.type != 'ready_made_gifts'" >
                                 <img src="assets/shared/gift.svg"  height="20px" width="20px" title="product" alt="product" loading="lazy"> 
-                                <span class="mx-1 ">{{'BUTTONS.READY_MADE'|translate}}</span>  <!-- mb-1-->
+                                <span class="mx-1 ">{{'BUTTONS.READY_MADE'|translate}}</span>  
                             </div>
                           
                             <div  [ngClass]="{'rating':(items?.type == 'ready_made_gifts') ,'mobile_rating':(items?.type != 'ready_made_gifts')}" >
@@ -28,11 +27,31 @@
                        </div>
                     </ng-template> 
                 }
-            </owl-carousel-o>
-            
-        </div> 
-       
-       
+            </owl-carousel-o>  
+        </div>  -->
+
+             
+        <div (click)="viewItemsDetails($event,items?.id)"> 
+            <div class="overlay"></div>  
+            <div class="content"> 
+                <div class="wish_heart" (click)="addToWishList((items?.in_wishlist == false ) ? (null) :(items?.wishlist_collection_id)); $event.stopPropagation()">
+                    <img src="assets/shared/{{items?.in_wishlist?'wishlist_icon':'not_wishlist_icon'}}.svg" title="product" alt="product" loading="lazy" [ngClass]="{'img_puls':items?.in_wishlist}">
+                </div>
+                
+                <div class="type" [hidden]="items?.type != 'ready_made_gifts'" >
+                    <img src="assets/shared/gift.svg"  height="20px" width="20px" title="product" alt="product" loading="lazy"> 
+                    <span class="mx-1 ">{{'BUTTONS.READY_MADE'|translate}}</span> 
+                </div>
+                
+                <div  [ngClass]="{'rating':(items?.type == 'ready_made_gifts') ,'mobile_rating':(items?.type != 'ready_made_gifts')}" >
+                    <span>{{items?.overall_rating ?(items?.overall_rating) : 0 }}.0 </span> 
+                    <img class="mb-1 me-1" src="assets/icons/Star.svg" height="15px" width="15px" title="product" alt="star" loading="lazy">  
+                    <span class="text-white">({{items?.ratings_count ? (items?.ratings_count) : 0}})</span>
+                </div>
+            </div>  
+            <div class="coverPhoto"  [lazyBackground]="items?.imagePath"></div>
+        </div>
+         
         <div class="details mt-2 scroll-wrapper" (click)="viewItemsDetails($event,items?.id)"> 
             <h2 class="mb-1 name  scrollable-text" overflowNames> {{items?.name |titlecase}}</h2>
             <h3 class="text-secondary name mb-1  scrollable-text" overflowNames> {{'PRODUCT_DETAILS.BY'|translate}} {{items?.provider_name|titlecase}} </h3>
