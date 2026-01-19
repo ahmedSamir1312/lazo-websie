@@ -216,7 +216,7 @@ export class MobileCategortyOccasionComponent implements OnInit {
     this.top_service.setPublicSearchRefresh(null);
     this.filter_service.setRefreshTitle({title:'category',value:category?.name_en })
     this.router.navigate(['/filter'], {queryParams: { 'category': category?.id}}); 
-    sessionStorage.setItem('SubSelectedForm',JSON.stringify({ categories_ids:[category] })||'{}')
+    localStorage.setItem('SubSelectedForm',JSON.stringify({ categories_ids:[category] })||'{}')
     }
     this.isDragging = false; 
   }
@@ -236,7 +236,7 @@ export class MobileCategortyOccasionComponent implements OnInit {
       this.top_service.setPublicSearchRefresh(null);
       this.filter_service.setRefreshTitle({title:'occasion',value:occasion?.name_en })
       this.router.navigate(['/filter'], {queryParams: { 'occasion': occasion?.id } }) 
-      sessionStorage.setItem('SubSelectedForm',JSON.stringify({ occasions_ids:[occasion] })||'{}')
+      localStorage.setItem('SubSelectedForm',JSON.stringify({ occasions_ids:[occasion] })||'{}')
     }
     this.isDragging = false; 
   }

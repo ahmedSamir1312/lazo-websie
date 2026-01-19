@@ -3,7 +3,7 @@
   <div class="row justify-content-center" [ngClass]="{'sticky_col pb-0': !isMobile , 'fixed_col': isMobile}">
     @if(!isMobile) { 
     
-      <div class="small_gallery col-lg-2 col-md-3 col-3 px-1 text-start">  <!-- m-auto align-self-center-->
+      <div class="small_gallery col-lg-2 col-3 px-1 text-start">  <!--  col-md-3  m-auto align-self-center-->
         @for( small_image of productImages  ; track small_image; let index=$index) { 
         <div class="image-preview" (click)="slider.to(small_image.imagePath); changeimage(index)" [ngClass]="{'active': startPosition == index}">
           <!-- <img [src]="small_image.imagePath">  -->
@@ -12,7 +12,7 @@
         }
       </div> 
     
-      <div class="main_gallery col-lg-10 col-md-9 col-9 m-auto align-self-center px-1"> 
+      <div class="main_gallery col-lg-10 col-9 m-auto align-self-center px-1"> <!-- col-md-9 -->
         <owl-carousel-o [options]="sliderOptions" #slider (dragging)="isDragging($event)"> 
           @for( big_image of productImages  ; track big_image; let index=$index) { 
             <ng-container> 

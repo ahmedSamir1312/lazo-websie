@@ -1,19 +1,41 @@
 @import '../../../../assets/variables.scss';
 
+/* =========================
+   FORM CONTAINER
+========================= */
 form.side_filter {
-  border:1px solid#D9D9D9; 
+  border: 1px solid #D9D9D9;
   border-radius: 5px;
+  position: relative;
+
+  .reset {
+    position: absolute;
+    top: 18px;
+    z-index: 99;
+    text-align: right;
+    width: 95%;
+    margin-bottom: 0;
+  }
 }
 
+/* =========================
+   CHECKBOXES
+========================= */
 .checkbox {
   label {
-    display: flex; 
+    display: flex;
     width: 100%;
-    align-items: center; 
+    align-items: center;
     color: $primary;
     position: relative;
     top: -18px;
     cursor: pointer;
+    transition: font-weight 0.1s ease;
+
+    &:hover {
+      font-weight: 600;
+    }
+
     & > span:nth-of-type(1) {
       width: 20px;
       height: 20px;
@@ -22,24 +44,23 @@ form.side_filter {
       border: 2px solid #707070;
       margin-right: 15px;
       border-radius: 3px;
-      transition: all .3s;
+      transition: all 0.3s;
     }
 
-    &:not(:last-of-type){
-        &::after {
-            content:'';
-            position: absolute;
-            width: 100%;
-            height:1px;
-            top:30px;
-            background-color: $light;
-        }
-    } 
+    &:not(:last-of-type) {
+      &::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 1px;
+        top: 30px;
+        background-color: $light;
+      }
+    }
 
-    span:nth-of-type(2){
+    span:nth-of-type(2) {
       width: calc(100% - 40px);
     }
-  
   }
 
   input {
@@ -47,55 +68,57 @@ form.side_filter {
     height: 0;
     opacity: 0;
 
-    &:checked + label  {
+    &:checked + label {
       color: $danger;
+
       & > span:nth-of-type(1) {
-          border: 10px solid $danger;
-          animation: bounce 250ms;
-          &::before {
-            content: '';
-            position: absolute;
-            top: 6px;
-            left: 3px;
-            padding: 5px 2px;
-            border-right: 3px solid transparent;
-            border-bottom: 3px solid transparent;
-            transform: rotate(45deg);
-            transform-origin: 0% 100%;
-            animation: checked-box 125ms 250ms forwards;
-            filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(7500%) hue-rotate(142deg) brightness(102%) contrast(102%);
-          }
+        border: 10px solid $danger;
+        animation: bounce 250ms;
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: 6px;
+          left: 3px;
+          padding: 5px 2px;
+          border-right: 3px solid transparent;
+          border-bottom: 3px solid transparent;
+          transform: rotate(45deg);
+          transform-origin: 0% 100%;
+          animation: checked-box 125ms 250ms forwards;
+          filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(7500%) hue-rotate(142deg) brightness(102%) contrast(102%);
+        }
       }
     }
   }
-  
+
   @keyframes checked-box {
     0% {
       width: 0;
       height: 0;
       border-color: $soft-dark;
-      transform: translate(0,0) rotate(45deg);
+      transform: translate(0, 0) rotate(45deg);
     }
     33% {
       width: 4px;
       height: 0;
-      border-color:$soft-dark;
-      transform: translate(0,0) rotate(45deg);
+      border-color: $soft-dark;
+      transform: translate(0, 0) rotate(45deg);
     }
     100% {
       width: 4px;
       height: 8px;
-      border-color:$soft-dark;
-      transform: translate(0,-8px) rotate(45deg);
+      border-color: $soft-dark;
+      transform: translate(0, -8px) rotate(45deg);
     }
   }
-  
+
   @keyframes bounce {
     0% {
       transform: scale(1);
     }
     33% {
-      transform: scale(.7);
+      transform: scale(0.7);
     }
     100% {
       transform: scale(1);
@@ -103,16 +126,24 @@ form.side_filter {
   }
 }
 
+/* =========================
+   RADIO BUTTONS
+========================= */
 .radio {
   label {
     cursor: pointer;
-    padding: 5px 0px;
-    
+    padding: 5px 0;
+    transition: font-weight 0.1s ease;
+
+    &:hover {
+      font-weight: 600 !important;
+    }
+
     span.span_radio {
       position: relative;
       bottom: 5px;
-      font-weight: 500;
-      color:#4b4b4b;
+      // font-weight: 500;
+      color: #4b4b4b;
     }
 
     input.input-radio {
@@ -123,62 +154,47 @@ form.side_filter {
       width: 20px;
       height: 20px;
       margin-right: 12px;
-      margin-left: 0px;
       border: 4px solid $white;
       background-clip: border-box;
       border-radius: 50%;
       appearance: none;
       transition: background-color 0.3s, box-shadow 0.3s;
-        &:checked  { 
-          box-shadow: 0px 0px 0px 1px  $danger;
-          background-color: $danger;
+
+      &:checked {
+        box-shadow: 0px 0px 0px 1px $danger;
+        background-color: $danger;
       }
-       
+
       &:checked + span.span_radio {
         color: $danger !important;
       }
     }
   }
- 
 }
 
-
+/* =========================
+   NUMBER INPUTS
+========================= */
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
--webkit-appearance: none;
-margin: 0;
+  -webkit-appearance: none;
+  margin: 0;
 }
 
 input.form-control {
-  background-color:#F4F5F7 ;
-  border:1px solid $light ;
+  background-color: #F4F5F7;
+  border: 1px solid $light;
+
   &::placeholder {
-    color :$secondary ;
+    color: $secondary;
   }
 }
 
+/* =========================
+   NG-DEPTH OVERRIDES
+========================= */
 ::ng-deep {
   .mat-mdc-tab.mdc-tab {
     max-width: fit-content !important;
   }
-
-  // .main_filter accordion-group[name="Filter"] .panel-heading:nth-of-type(1) .accordion-toggle {
-  // justify-content:center;
-  // }
-  
- 
- 
-}
- 
-.reset {
-    position: absolute;
-    top: 18px;
-    z-index: 99;
-    text-align: right;
-    width: 95%;
-    margin-bottom: 0px;
-    
-    // @media (min-width:800px) {   
-    //   display: none;
-    // }
 }

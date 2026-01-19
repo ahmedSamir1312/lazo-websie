@@ -1264,3 +1264,11 @@ owl-carousel-o {
     color:#bcb8b8 !important;
   }
 }
+
+:root{
+  .mobile_product_details_banner {
+    .owl-stage-outer {
+      border-radius: 0px !important;
+    }
+  }
+}

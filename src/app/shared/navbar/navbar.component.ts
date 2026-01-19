@@ -271,7 +271,7 @@ private handleCartVisibility(url: string) {
   @Output() filterDateEvent = new EventEmitter<any>();
   openSearch() {
     this.filterDateEvent.emit([])
-    sessionStorage.removeItem('SubSelectedForm')
+    localStorage.removeItem('SubSelectedForm')
     this.top_service.setPublicSearchRefresh(null) 
     this.modalService.show(TopbarFilterComponent, {class:'modal-lg'}); // modal-dialog-centered
   }

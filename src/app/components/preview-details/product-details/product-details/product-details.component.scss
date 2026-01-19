@@ -96,21 +96,22 @@
    
   
   ::ng-deep {
-  .product_carousel .owl-carousel .owl-nav.disabled {
-      @media (max-width:768px) { display: none !important; } 
-  }
+    .product_carousel .owl-carousel .owl-nav.disabled {
+        @media (max-width:768px) { display: none !important; } 
+    }
 
-  .info .owl-carousel { // for product images slider
-    @media (max-width:425px) { padding:0px !important} 
-  }
-  
-  .product_details {
-    .product_banner {
-      .owl-theme .owl-dots .owl-dot span {
-        display: block  !important; 
+    .info .owl-carousel { // for product images slider
+      @media (max-width:425px) { padding:0px !important} 
+    }
+    
+    .product_details {
+      .product_banner {
+        .owl-theme .owl-dots .owl-dot span {
+          display: block  !important; 
+        }
       }
     }
-  }
+ 
   }
   
   .tooltip-wrapper {

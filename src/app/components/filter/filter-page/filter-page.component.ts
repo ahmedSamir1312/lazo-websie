@@ -995,7 +995,7 @@ export class FilterPageComponent implements OnInit, OnDestroy {
       this.resetForm();
     }
   }
- 
+  
   removeItems(item: any) {
     console.log('Removing item:', item);
     console.log('Before removal - send_object:', this.send_object);
@@ -1070,6 +1070,27 @@ export class FilterPageComponent implements OnInit, OnDestroy {
   
     // تحديث نموذج الفلترة الرئيسي
     this.updateFilterForm(form);
+    
+    // التحقق إذا كان هذا العنصر هو الأخير في القائمة كلها
+    const isLastItemInAllList = this.selected_values.length === 0;
+    
+    // تطبيق المنطق الجديد فقط إذا كان آخر عنصر في القائمة كلها
+    if (isLastItemInAllList) {
+      if (item.type === 'occasion') {
+        // تأكد من أن الـ form يحتوي على type = 'products'
+        form.type = 'products';
+        console.log('Last item removed (occasion), setting type to products in form');
+      } else if (item.type === 'category') {
+        // إزالة الـ type من الـ form إذا كان موجوداً
+        if (form.type) {
+          delete form.type;
+          console.log('Last item removed (category), removing type from form');
+        }
+      }
+    } else {
+      // المنطق القديم - الحفاظ على الـ type كما هو
+      console.log('Not the last item, keeping existing type in form:', form.type);
+    }
   
     // حفظ النموذج المحدث في localStorage
     localStorage.setItem('web', JSON.stringify(form));

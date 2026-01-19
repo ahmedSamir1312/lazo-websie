@@ -1,75 +1,92 @@
-.mobile_item{
-   background-color:#F4F5F7;
-   border:1px solid #E9EAEF ;
-   border-radius: 12px;
-   cursor: pointer;
-  //  min-height: 135px;
-   min-height: 112px; 
-   position: relative;
-   background-size: cover;
-   background-repeat: no-repeat;
-   background-position: center;
-   
-   .overlay {
-    position: absolute; 
-    top: 0; 
-    left: 0; 
-    width: 100%;  
-    height: 100%; 
-    background:linear-gradient(to top, rgb(9 7 7), rgb(205 196 196 / 0%)) ;
-    z-index: 1; 
+.mobile_item {
+  background-color: #F4F5F7;
+  border: 1px solid #E9EAEF;
+  border-radius: 12px;
+  cursor: pointer;
+  min-height: 112px;
+  position: relative;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  will-change: transform;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgb(9 7 7), rgb(205 196 196 / 0%));
+    z-index: 1;
     border-radius: 12px;
   }
-   
+
   .content {
-    position: absolute;  
-    z-index: 2;  
-    color: white; 
+    position: absolute;
+    z-index: 2;
+    color: white;
     bottom: 8%;
-    left: 0px;
+    left: 0;
     width: 100%;
+    text-align: center;
+
+    p {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.2;
+    }
+
+    .text-muted {
+      color: rgba(255, 255, 255, 0.5);
+    }
   }
 
-  @media (max-width:425px) { 
-    min-height:85px;
+  @media (max-width: 425px) {
+    min-height: 85px;
   }
 }
- 
+
+/* =========================
+   CAROUSEL NAVIGATION
+========================= */
 ::ng-deep {
-  
+  .feather-chevron-left,
   .feather-chevron-right {
-    stroke: #ff4081 !important; 
-    width: 24px !important;    
-    height: 24px !important; 
+    width: 24px;
+    height: 24px;
+    stroke: #ff4081;
+    stroke-width: 2;
   }
-  
 
   .categories {
-   
-    .owl-theme .owl-nav { 
-      // position: relative;
-      position:absolute;
-      bottom:103px;
+    .owl-theme .owl-nav {
+      position: absolute;
+      bottom: 103px;
       z-index: 99;
-      // display: none;
     }
   }
 
   .occasions {
-    .owl-theme .owl-nav { 
+    .owl-theme .owl-nav {
+      position: absolute;
       bottom: 30%;
       width: 100%;
-      position: absolute;
-    //  z-index: 99;
-    
     }
   }
-}
 
-.feather-chevron-left,
-.feather-chevron-right {
-  width: 24px;
-  height: 24px;
-  stroke: #ff4081; // اللون اللي إنتي عاوزاه
-  stroke-width: 2;
+  .owl-carousel .owl-item img[title="product"] {
+    width: auto !important;
+    display: inline !important;
+  }
+
+  @media (max-width: 800px) {
+    .owl-carousel {
+      padding: 0 !important;
+    }
+  }
 }

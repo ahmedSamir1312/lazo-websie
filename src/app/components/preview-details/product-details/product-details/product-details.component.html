@@ -13,7 +13,7 @@
 
   <div class="row info" [ngClass]="{'p-0 m-0': isMobile }">
  
-    <div class="col-xl-4 col-lg-5 col-md-6 col-12 pb-0 mt-3" [ngClass]="{'p-0': isMobile }">   
+    <div class="col-xl-4 col-lg-5 col-md-6 col-12 pb-0 mt-3 mobile_product_details_banner" [ngClass]="{'p-0': isMobile }">   
       @if(isMobile) {  
         @if(details?.images.length!=0 ) {
           <owl-carousel-o [options]="customOptions" class="product_banner" owlButtons> <!-- [ngClass]="{'empty_carousel': details?.images.length < 3}"-->
@@ -264,10 +264,10 @@
   </div>
  
   <div #review>  
-  @if(feedBack) {   
-    <h2 class="fw-bold my-3"> {{'PRODUCT_DETAILS.RATING_REVIEWS'|translate}}</h2>
-    <rating-review [data]="feedBack"> </rating-review> 
-  } 
+    @if(feedBack) {   
+      <h2 class="fw-bold my-3"> {{'PRODUCT_DETAILS.RATING_REVIEWS'|translate}}</h2>
+      <rating-review [data]="feedBack"> </rating-review> 
+    } 
   </div>  
 
   @if(related_data.length!=0) {  
@@ -289,7 +289,6 @@
       </div>  
     </div>
   }
- 
 </section>
 
 

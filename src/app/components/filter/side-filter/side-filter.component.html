@@ -8,30 +8,30 @@
         <accordion-group [heading]="'BUTTONS.FILTER'|translate" [isOpen]="true" class="filter_title" [attr.name]="'Filter'" >  
           
             @if ((searchSelection=='products') || (type_field=='occasion')) {  
-            <accordion-group [heading]="'BUTTONS.PRODUCT_TYPE'|translate" class="accordion-child" [isOpen]="true" accordionRotateImage>
-                <span accordion-heading>
-                    <img src="assets/icons/down-arrow.svg" alt="arrow" loading="lazy"> 
-                </span>
-                <div class="radio">
-                    <label class="fs-6">
-                        <input type="radio" class="input-radio off " name="shipment_type" formControlName="shipment_type" [value]="'all'" (change)="changeFilter()">  
-                        <span class="span_radio"> {{'BUTTONS.ALL'|translate}} </span>
-                    </label>
-                </div>
-                <div class="radio">
-                    <label class="fs-6">
-                        <input type="radio" class="input-radio off " name="shipment_type" formControlName="shipment_type" [value]="'ready_made_gifts'" (change)="changeFilter()">  
-                        <span class="span_radio">  {{'BUTTONS.READY_MADE'|translate}}  </span>
-                    </label>
-                </div>
-                <div class="radio">
-                    <label class="fs-6">
-                        <input type="radio" class="input-radio off " name="shipment_type" formControlName="shipment_type" [value]="'various_gifts'" (change)="changeFilter()">  
-                        <span class="span_radio">{{'BUTTONS.VARIOUS_MADE'|translate}}  </span>
-                    </label>
-                </div>
-            </accordion-group>
-           }
+                <accordion-group [heading]="'BUTTONS.PRODUCT_TYPE'|translate" class="accordion-child" [isOpen]="true" accordionRotateImage>
+                    <span accordion-heading>
+                        <img src="assets/icons/down-arrow.svg" alt="arrow" loading="lazy"> 
+                    </span>
+                    <div class="radio">
+                        <label class="fs-6">
+                            <input type="radio" class="input-radio off " name="shipment_type" formControlName="shipment_type" [value]="'all'" (change)="changeFilter()">  
+                            <span class="span_radio"> {{'BUTTONS.ALL'|translate}} </span>
+                        </label>
+                    </div>
+                    <div class="radio">
+                        <label class="fs-6">
+                            <input type="radio" class="input-radio off " name="shipment_type" formControlName="shipment_type" [value]="'ready_made_gifts'" (change)="changeFilter()">  
+                            <span class="span_radio">  {{'BUTTONS.READY_MADE'|translate}}  </span>
+                        </label>
+                    </div>
+                    <div class="radio">
+                        <label class="fs-6">
+                            <input type="radio" class="input-radio off " name="shipment_type" formControlName="shipment_type" [value]="'various_gifts'" (change)="changeFilter()">  
+                            <span class="span_radio">{{'BUTTONS.VARIOUS_MADE'|translate}}  </span>
+                        </label>
+                    </div>
+                </accordion-group>
+            }
            
             <accordion-group [heading]="'BUTTONS.CATEGORIES'|translate" class="accordion-child" [isOpen]="true" accordionRotateImage>
                 <span accordion-heading >

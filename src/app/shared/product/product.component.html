@@ -88,12 +88,6 @@
 }
 
 @else if(items && type == 'seller') { 
-    <!--
-
-        "products_count": 52, 
-        "services_count": 23  
-        "providers_count": 5
-    -->  
     <section class="seller position-relative scroll-wrapper" (click)="viewStoreDetails(items,items?.id)"> 
         <div class="coverPhoto seller_photo" [lazyBackground]="items?.coverImagePath"> </div> 
         <div class="overlay"></div> 
@@ -118,26 +112,4 @@
         <p class="col-12 text-danger">{{'VALIDATION.NO_DATA'|translate}}</p>
     </section>     
 }
- 
-<!--      
-      <div class="card-item">
   
-      
-        <div class="inner-carousel-wrapper">
-          <div class="image-overlay">Overlay ثابت</div>
-  
-          <owl-carousel-o [options]="customOptions">
-            <ng-template carouselSlide *ngFor="let img of items.images">
-              <img [src]="img" alt="img" />
-            </ng-template>
-          </owl-carousel-o>
-        </div>
-  
-     
-        <div class="card-content">
-          <h4>{{' card.title' }}</h4>
-        </div>
-  
-      </div>
-   -->
- 
