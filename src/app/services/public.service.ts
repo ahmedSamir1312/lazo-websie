@@ -110,4 +110,9 @@ export class PublicService {
       }
     });
    }
+
+
+    appInfo() {
+      return this.http.get(`${environment.endpoint}/app-info`)
+    }
 }

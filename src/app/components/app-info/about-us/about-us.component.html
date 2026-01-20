@@ -1,0 +1,31 @@
+<section class="faq">
+    <div class="row">
+        <div class="col-12">
+            <div class="banner">
+                <div class="banner-text">
+                    <h2 class="mb-3">{{'APP-INFO.ABOUT.TITLE'|translate}}</h2>
+                    <h1> {{'APP-INFO.ABOUT.DESCRIPTION'|translate}} </h1> 
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="about-us mt-4"> 
+                @if(show_data) { 
+                  <h3>{{about_data || 'No Data Available Yet'}}</h3>
+                }
+                @else {
+                   <div class="col-12">
+                        <div class="ph-item p-2 mb-3">
+                            <div class="ph-col-12 mb-0 px-1">
+                                @for( item of [].constructor(8) ; track item) {
+                                <div class="ph-picture mb-2" style="height: 20px;"></div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

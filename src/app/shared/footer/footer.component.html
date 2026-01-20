@@ -4,7 +4,7 @@
             <div class="col-lg-2 col-md-4 col-6"> 
                 <h3 class="mb-0 fw-semibold"> {{ 'FOOTER.ABOUT' | translate }}</h3> 
                 <ul class="about_list list-unstyled d-inline-block">
-                    <li> 
+                    <li [routerLink]="['/about-us']"> 
                         <a href="javascript:void(0);" role="button"> {{ 'FOOTER.ABOUT_US' | translate }} </a>
                     </li>
                     <li>
@@ -63,7 +63,7 @@
                             <li> 
                                 <a href="javascript:void(0);" role="button"> {{ 'FOOTER.CONTACT_US' | translate }} </a>
                             </li>
-                            <li>
+                            <li [routerLink]="['/faqs']">
                                <a href="javascript:void(0);" role="button"> {{ 'FOOTER.FAQ' | translate }}</a>  
                             </li>
                         </ul> 

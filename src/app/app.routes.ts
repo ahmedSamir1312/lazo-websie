@@ -2,13 +2,11 @@ import { Routes } from '@angular/router';
 import { AppLayoutComponent } from './layout/app-layout/app-layout.component';
 import { AuthLayoutComponent } from './layout/auth-layout/auth-layout.component';
 import { TreeComponent } from './tree/tree.component';
+import { AboutUsComponent } from './components/app-info/about-us/about-us.component';
+import { FaqComponent } from './components/app-info/faq/faq.component';
 
 export const routes: Routes = [
-  // {
-  //   path: '',
-  //   redirectTo: '',
-  //   pathMatch: 'full'
-  // },
+  
   {
     path: 'auth',
     component: AuthLayoutComponent,  
@@ -18,7 +16,12 @@ export const routes: Routes = [
     path:'',
     component:AppLayoutComponent,
     children:[
-      {path:'tree', component:TreeComponent},
+      {path:'about-us', component: AboutUsComponent},
+      {path:'faqs', component: FaqComponent},
+      // {
+      //   path:'app',
+      //   loadChildren: () => import('./components/app-info/app-info-routing.module').then(m => m.AppInfoRoutingModule) 
+      // },
       {
         path:'',
         loadChildren: () => import('./components/home/home-routing-module').then(m => m.HomeRoutingModule)
@@ -40,11 +43,8 @@ export const routes: Routes = [
         // canActivate: [authGuard],
         loadChildren: () => import('./components/request-order/request-order-routing-module').then(m => m.OrderRoutingModule)
       },
-      //  {
-      //   path:'',
-      //   loadChildren: () => import('./components/saved-addresses/addresses-routing-module').then(m => m.AddressesRoutingModule)
-      // },
-       
+      
+        
     ] 
   },
   
