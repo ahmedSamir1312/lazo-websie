@@ -467,18 +467,28 @@
       "SHARE_YOUR_FEEDBACK":"share your feedback"
     },
 
-  "APP-INFO": {
-    "ABOUT": {
-      "TITLE": "About Us",
-      "DESCRIPTION": "Discover who we are and what we offer"
-    },
-    "FAQ": {
-      "TITLE": "Frequently Asked Questions (FAQ)",
-      "DESCRIPTION": "Quick answers to common questions"
+    "APP-INFO": {
+      "ABOUT": {
+        "TITLE": "About Us",
+        "DESCRIPTION": "Discover who we are and what we offer"
+      },
+      "FAQ": {
+        "TITLE": "Frequently Asked Questions (FAQ)",
+        "DESCRIPTION": "Quick answers to common questions"
+      },
+      "PRIVACY":{
+        "TITLE":"Privacy Policy",
+        "DESCRIPTION": "How we protect and use your data"
+      },
+      "CONDITIONS":{
+        "TITLE":"Terms And Conditions",
+        "DESCRIPTION": "The rules for using our services"
+      },
+      "CONTACT":{
+       "TITLE":"Contact Us",
+       "DESCRIPTION": "Reach out to us anytime"
+      }
     }
-  }
-
-    
     
    
 

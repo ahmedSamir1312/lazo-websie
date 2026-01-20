@@ -27,7 +27,6 @@ export class AboutUsComponent implements OnInit {
        this.show_data=true;
        this.about_data = res?.data?.client_app_info?.about_app
        console.log("aboutUsDetails",res?.data?.client_app_info)
-      //  console.log("faq", this.faqs)
     },(err:any)=>{
        this.show_data=false;
     })

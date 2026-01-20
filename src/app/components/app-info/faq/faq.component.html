@@ -1,5 +1,6 @@
 <section class="faq">
     <div class="row">
+       @if(faqs.length!=0) { 
         <div class="col-12">
             <div class="banner">
                 <div class="banner-text">
@@ -11,7 +12,6 @@
 
         <div class="col-12">
             <div class="faq mt-4"> 
-                @if(faqs.length!=0) { 
                 <mat-accordion>
                     @for(faq of faqs ; track faq) { 
                     <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false">
@@ -22,20 +22,27 @@
                     </mat-expansion-panel>
                     }
                 </mat-accordion>
-                }
-                @else {
-                    @for(faq of [].constructor(5) ; track faq) {  
-                        <div class="col-12">
-                            <div class="ph-item p-2 mb-3">
-                                <div class="ph-col-12 mb-0 px-1">
-                                <div class="ph-picture mb-2" style="height: 20px;"></div>
-                                 <div class="ph-picture mb-0" style="height: 20px;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    }
-                }
             </div>
         </div>
+        }
+        @else {
+            <div class="ph-banner col-12">
+                <div class="ph-item col-12">
+                <div class="ph-col-12">
+                    <div class="ph-picture h-100"></div>
+                    </div>
+                </div>
+            </div>
+            @for(faq of [].constructor(5) ; track faq) {  
+                <div class="col-12">
+                    <div class="ph-item p-2 mb-3">
+                        <div class="ph-col-12 mb-0 px-1">
+                        <div class="ph-picture mb-2" style="height: 20px;"></div>
+                            <div class="ph-picture mb-0" style="height: 20px;"></div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
     </div>
 </section>

@@ -74,5 +74,14 @@
                 margin-left: 16px !important;
              }
         }
-     }
+    }
+
+    
+    .ph-banner { 
+        .ph-item {
+        height:350px;
+        @media (max-width: 800px) {  height:280px; }
+        }
+    }
+  
 }

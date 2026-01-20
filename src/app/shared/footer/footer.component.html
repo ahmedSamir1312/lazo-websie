@@ -10,10 +10,10 @@
                     <li>
                         <a href="https://lazo.sa/provider/signup" role="button"> {{ 'FOOTER.PARTNER_WITH_US' | translate }}</a>  
                     </li>
-                    <li>
+                    <li [routerLink]="['/privacy-policy']">
                         <a href="javascript:void(0);" role="button"> {{ 'FOOTER.PRIVACY_POLICY' | translate }} </a>  
                     </li>
-                    <li>
+                    <li [routerLink]="['/terms-conditions']">
                         <a href="javascript:void(0);" role="button"> {{ 'FOOTER.TERMS_CONDITIONS' | translate }} </a>  
                     </li>
                 </ul> 
@@ -60,7 +60,7 @@
                     <div class="col-lg-6 col-md-6 col-12"> 
                         <h3 class="mb-0 fw-semibold">  {{ 'FOOTER.CUSTOMER_SERVICE' | translate }} </h3>
                         <ul class="about_list list-unstyled">
-                            <li> 
+                            <li [routerLink]="['/contact-us']"> 
                                 <a href="javascript:void(0);" role="button"> {{ 'FOOTER.CONTACT_US' | translate }} </a>
                             </li>
                             <li [routerLink]="['/faqs']">

@@ -44,7 +44,17 @@
 }
 
 .about-us {
+    min-height: 180px;
     @media (max-width: 800px) {  margin-top:10px !important; }
 }
 
+
+::ng-deep {
+    .ph-banner { 
+        .ph-item {
+        height:350px;
+        @media (max-width: 800px) {  height:280px; }
+        }
+    }
+}
  
