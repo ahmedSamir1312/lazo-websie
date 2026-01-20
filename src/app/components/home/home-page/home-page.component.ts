@@ -397,12 +397,15 @@ export class HomePageComponent implements OnInit {
 //  console.log("imageimageimage",image )
    this.public_service.getCountriesRefresh().subscribe((data:any)=>{
      if(data) {
+      this.list_show=true;
       this.public_service.Home().subscribe((res:any)=>{
       this.list_show=false;
       //console.log("topHomeData" ,res)
       this.product_arr=res?.data['top_rated_products']
       this.service_arr=res?.data['top_rated_services']
       this.seller_arr=res?.data['top_rated_providers']
+    },(err:any)=>{
+       this.list_show=false;
     })
     }
     })

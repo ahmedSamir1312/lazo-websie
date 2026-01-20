@@ -63,7 +63,19 @@
                 }
             </owl-carousel-o> 
         }
-        <!-- @else if (seller_arr.length == 0 && list_show == false) { {{'HOME.NO_STORES'|translate}} } -->
+        @else if (seller_arr.length == 0 && list_show == false) { 
+        <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
+            <div class="col-12 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.SELLERS'|translate}} </h1> </div>
+            
+        </div>
+        <owl-carousel-o [options]="SellerOptions"> 
+            @for (item of [].constructor(5); track $index) {
+                <ng-template carouselSlide>
+                    <empty-product></empty-product>
+                </ng-template>
+            }
+        </owl-carousel-o> 
+        }
     </div>
 </section>
  
@@ -71,9 +83,7 @@
     <!-- <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
         <div class="col-md-6 col-12 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.CATEGORIES'|translate}} </h1> </div>
     </div> -->
- 
-    
-       <mobile-categorty-occasion [type]="'category'"></mobile-categorty-occasion> 
+    <mobile-categorty-occasion [type]="'category'"></mobile-categorty-occasion> 
  
 </section>
 
@@ -109,7 +119,18 @@
             }
             </owl-carousel-o>
         }
-        <!-- @else if(product_arr.length==0 && list_show == false) { {{'HOME.NO_PRODUCTS'|translate}} } -->
+        @else if(product_arr.length==0 && list_show == false) { 
+           <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
+                <div class="col-12 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.PRODUCTS'|translate}} </h1> </div>
+            </div>
+            <owl-carousel-o [options]="ProductOptions">  
+            @for (item of [].constructor(5); track $index) {
+                <ng-template carouselSlide>
+                    <empty-product></empty-product>
+                </ng-template>
+            }
+            </owl-carousel-o>
+        }
     </div>  
     }
 </section>
@@ -149,7 +170,20 @@
                 }
             </owl-carousel-o>
         }
-        <!-- @else if(service_arr.length==0 && list_show == false) { {{'HOME.NO_SERVICES'|translate}} } -->
+        @else if(service_arr.length==0 && list_show == false) { 
+            <div class="row" [ngClass]="{' my-3' : mob_toggle ,'my-4' : !mob_toggle}"> 
+                <div class="col-12 align-self-center"> 
+                    <h1 class="fw-bold mb-0">{{'HOME.SERVICES'|translate}} </h1> 
+                </div>
+            </div>
+            <owl-carousel-o [options]="ProductOptions">
+                @for (item of [].constructor(5); track $index) {
+                    <ng-template carouselSlide>
+                        <empty-product></empty-product>
+                    </ng-template>
+                }
+            </owl-carousel-o>
+        }
     </div> 
 
 </section>

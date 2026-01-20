@@ -34,6 +34,21 @@ owlButtons #owlElement (translated)="checkCarousel($event)"
    }
 </owl-carousel-o>
 }
+
+@if(type=='category' && smallCategories.length==0) { 
+<div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
+    <div class="col-12 align-self-center"> <h1 class="fw-bold"> {{'HOME.CATEGORIES'|translate}} </h1> </div>
+    @for(category of [].constructor(6) ; track category) { 
+    <div class="col-2">
+        <div class="ph-item">
+            <div class="ph-col-12">
+               <div class="ph-picture"  style="height: 80px;"></div>
+            </div>
+        </div>
+    </div>
+    }
+</div>
+}
 @else if(type=='occasion' && occasions.length!=0){
     <div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
         <div class="col-md-6 col-12 align-self-center"> <h1 class="fw-bold mb-0"> {{'HOME.OCCAIONS'|translate}} </h1> </div>
@@ -51,4 +66,19 @@ owlButtons #owlElement (translated)="checkCarousel($event)"
             </ng-template> 
         } 
     </owl-carousel-o>
+}
+
+@if(type=='occasion' && occasions.length==0) { 
+<div class="row" [ngClass]="{' my-3' : mob_toggle , ' my-4' : !mob_toggle}"> 
+    <div class="col-12 align-self-center"> <h1 class="fw-bold"> {{'HOME.OCCAIONS'|translate}} </h1> </div>
+    @for(occasion of [].constructor(6) ; track occasion) { 
+    <div class="col-2">
+        <div class="ph-item">
+            <div class="ph-col-12">
+               <div class="ph-picture" style="height: 80px;"></div>
+            </div>
+        </div>
+    </div>
+    }
+</div>
 }
