@@ -107,16 +107,16 @@
                                     <li (click)="goWishlist()">   
                                         <a href="javascript:void(0);" role="button"> <img class="mx-2" src="assets/menu/heart.svg"  alt="heart" loading="lazy"> <span> {{'WHISHLIST.TITLE'|translate}} </span> </a>
                                     </li>    
-                                    <li> 
+                                    <li [routerLink]="['/contact-us']"> 
                                         <a href="javascript:void(0);" role="button"> <img class="mx-2" src="assets/menu/contact.svg"  alt="contact" loading="lazy"> <span> {{'APP.CONTACT_US'|translate}} </span> </a>
                                     </li>   
-                                    <li>  
+                                    <li [routerLink]="['/faqs']">  
                                         <a href="javascript:void(0);" role="button"> <img class="mx-2" src="assets/menu/faq.svg"  alt="faq" loading="lazy"> <span> {{'APP.FAQ'|translate}} </span> </a>
                                     </li>     
-                                    <li> 
+                                    <li [routerLink]="['/terms-conditions']"> 
                                         <a href="javascript:void(0);" role="button"> <img class="mx-2" src="assets/menu/terms.svg"  alt="terms" loading="lazy"> <span> {{'APP.TERMS_CONDITIONS'|translate}} </span> </a>
                                     </li>     
-                                    <li>  
+                                    <li [routerLink]="['/privacy-policy']">  
                                         <a href="javascript:void(0);" role="button"> <img class="mx-2" src="assets/menu/privacy.svg"  alt="privacy" loading="lazy"> <span> {{'APP.PRIVACY_POLICY'|translate}} </span> </a>
                                     </li>     
                                     <li (click)="Logout()">  
@@ -124,7 +124,7 @@
                                     </li>   
                                     
                                     <li> 
-                                       <a class="text-secondary" href="javascript:void(0);" role="button"> Version 20 Jan  </a>
+                                       <a class="text-secondary" href="javascript:void(0);" role="button"> Version 21 Jan - 2  </a>
                                     </li>
                                 </ul> 
                             </button>

@@ -478,8 +478,8 @@
             }
             <div class="col-12 align-self-center order_info"> 
                 <div class="card p-2 mt-4">
-                    <h2 class="fw-bold mb-0 p-2"> {{'ORDERS.PAYMENT_DETAILS'|translate}} </h2>
-                    <ul class="row list-unstyled payment p-2">
+                    <h2 class="fw-bold mb-0 py-2 px-1"> {{'ORDERS.PAYMENT_DETAILS'|translate}} </h2>
+                    <ul class="row list-unstyled payment px-1 py-2">
                         <li class="col-12"> 
                             <h4 class="d-inline">{{'ORDERS.PAYMENT_METHOD'|translate}}  </h4>   
                             <span class="text-secondary float-end"> {{order?.payment_method}} </span> 
@@ -504,16 +504,27 @@
                        }
                         @if(order_type!='instant'){  
                       
-                            @if(order?.packaging_fee !=0){ 
-                            <li class="col-12"> 
-                                <h4 class="d-inline">{{'CART.PACKAGE_FEE'|translate}} </h4> 
-                                <span class="text-secondary float-end">{{order?.packaging_fee}} 
-                                    <!-- {{'APP.SHORT_SAR'|translate}} -->
-                                    <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
-                                </span> 
-                            </li>
+                            @if(order?.wrapping_fee && order?.wrapping_fee !=0){ 
+                                <li class="col-12"> 
+                                    <h4 class="d-inline"> {{'CART.COLLECTION_WRAP'|translate}}  </h4> 
+                                    <span class="text-secondary float-end">{{order?.wrapping_fee}} 
+                                        <!-- {{'APP.SHORT_SAR'|translate}} -->
+                                        <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                    </span> 
+                                </li>
                             }
-                        }
+                        
+                            @if(order?.collection_fee && order?.collection_fee !=0){ 
+                                <li class="col-12"> 
+                                    <h4 class="d-inline"> {{'CART.COLLECTION_FEE'|translate}}  </h4> 
+                                    <span class="text-secondary float-end">{{order?.collection_fee}} 
+                                        <!-- {{'APP.SHORT_SAR'|translate}} -->
+                                        <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                    </span> 
+                                </li>
+                            }
+                        } 
+
                         @if(order?.discount!=0) {  
                         <li class="col-12">  
                             <h4 class="d-inline text-success">{{'CART.DISCOUNT'|translate}} </h4> 

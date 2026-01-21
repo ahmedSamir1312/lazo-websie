@@ -2,8 +2,8 @@
 
 .banner {
     position: relative;
-    background-image: url('https://backend-dev.lazo.sa/public/uploads/files/02-2025/1739797610TChHehS0ij90DK9.jpeg');
-    background-position: center top;
+    background-image: url('../../../../assets/contact-us.png');
+    background-position: center bottom;
     background-size: cover;
     background-repeat: no-repeat;
     height:350px;
@@ -25,7 +25,7 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background-color: rgba(0,0,0,0.5);
+        background-color: rgba(0,0,0,0.3);
         border-radius: 5px;
         z-index: 1;
     }
@@ -49,6 +49,7 @@
     .contact {
         background-color: #f1f1f1;
         border-radius: 10px;
+       // border-radius: 15px 50px;
         border:1px solid transparent;
         .contact-img {
             height: 50px; 
@@ -65,11 +66,13 @@
         }
 
         &:hover {
-            border: 1px solid  $danger;;
+            border: 1px solid  $danger;
+            background-color: transparent;
             .contact-img {
-               background-color: $danger; 
+               background-color: #fbefef; 
                img {
-                filter: brightness(0) saturate(100%) invert(100%) sepia(19%) saturate(0%) hue-rotate(11deg) brightness(103%) contrast(103%);
+                // filter: brightness(0) saturate(100%) invert(100%) sepia(19%) saturate(0%) hue-rotate(11deg) brightness(103%) contrast(103%);
+                filter: brightness(0) saturate(100%) invert(11%) sepia(78%) saturate(4311%) hue-rotate(356deg) brightness(91%) contrast(113%);
                }
             }
         }
