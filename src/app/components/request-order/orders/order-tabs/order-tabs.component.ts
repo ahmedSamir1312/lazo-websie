@@ -41,4 +41,8 @@ export class OrderTabsComponent implements OnInit{
   
   }
 
+  ngOnDestroy(): void {
+   sessionStorage.removeItem('status')
+   this.order.setRefreshOrderStep({})
+  }
 }

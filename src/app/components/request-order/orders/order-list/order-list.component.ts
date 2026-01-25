@@ -14,7 +14,7 @@ import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
   templateUrl: './order-list.component.html',
   styleUrl: './order-list.component.scss'
 })
-export class OrderListComponent implements OnInit{
+export class OrderListComponent implements OnInit  {
   @Input('status') status:any;
   tab_name:any;
   orders:any=[];
@@ -61,7 +61,7 @@ export class OrderListComponent implements OnInit{
       } 
     })
   }
-
+  
   ngOnInit(): void {
     switch(this.status){
       case '0':  {
@@ -121,4 +121,6 @@ export class OrderListComponent implements OnInit{
     this.getOrders(this.tab_name,this.pageIndex)
     // this.scroll_form.page=this.pageIndex ;
   } 
+
+  
 }
