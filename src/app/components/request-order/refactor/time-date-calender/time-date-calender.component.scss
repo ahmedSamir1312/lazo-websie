@@ -24,6 +24,28 @@
    }
 }
 
+.close {
+    height: 40px;
+    width: 40px;
+    padding:10px;
+    border-radius: 50%;
+    position: relative;
+   // background-color: #e2e0e0;
+    span {
+       font-size: 35px;
+       position: absolute;
+       left: 10px;
+       color:#000;
+       transition: color 0.2s ease-in-out;
+    }
+    &:hover {
+       background-color: #f0f0f0;
+       span {
+        color:#929292
+       }
+    }
+}
+
 .selected_dates {
  border:1px solid $danger;
   p {

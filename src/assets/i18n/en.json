@@ -220,7 +220,7 @@
      "PENDING":"Pending",
      "PREPARING":"Preparing",
      "SHIPPED":"Shipped",
-
+     "DELIVERY_DATE":"Delivery Date",
      "ORDER_INFO":"Order Details",
      "STORE_NAME":"Store Name",
      "MULTIPLE_STORE":"More than store",

@@ -3,7 +3,10 @@
         @for(order of orders ; track order) { 
             <div class="card p-2 mt-4" data-aos-once="true" data-aos="zoom-in" data-aos-offset="100" data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-in-out"> 
                 <div class="row justify-content-between"> 
-                    @if(order?.order_family == "ready_made") {   <!-- all items from one provider--> 
+                    <!-- {{ order?.order_items[0]?.provider?.imagePath |json}} -->
+                    <!-- @if(order?.order_family == "ready_made") {-->
+                    @if(order?.is_multi_providers == false) {   
+                    <!-- all items from one provider--> 
                     <div class="col-md-9 col-12 align-self-center">
                         <div class="row">
                             <div class="col-xl-1 col-md-2 col-12 text-center align-self-center"> 
@@ -49,9 +52,9 @@
 
                     <div class="col-12 order_info align-self-center mt-4"> 
                         <!-- <h2 class="fw-bold mb-1 px-2"> Order Info </h2> -->
-                        <ul class="row list-unstyled mb-0 px-2 ">
+                        <!-- <ul class="row list-unstyled mb-0 px-2 ">
                             <li class="col-xl-2 col-md-4 col-12"> 
-                                <!-- <img class="details_img" src="assets/orders/order_status.svg" alt="status" loading="lazy">  -->
+                               
                                 <h4 class="d-inline"> {{'ORDERS.STATUS'|translate}} </h4>
                                 <span class=" mx-1"> 
 
@@ -112,42 +115,97 @@
                                 </span>
                             </li>
                             <li class="col-xl-2 col-md-4 col-12"> 
-                                <!-- <img class="details_img" src="assets/orders/order_id.svg" alt="order" loading="lazy">   -->
+                                
                                 <h4 class="d-inline"> {{'ORDERS.ORDER_ID'|translate}} </h4>   
-                                <span class="text-secondary mx-1"> {{order?.id}} </span> 
+                                <span class="text-secondary"> {{order?.id}} </span> 
                             </li>
 
                             <li class="col-xl-2 col-md-4 col-12"> 
-                                <!-- <img class="details_img" src="assets/orders/total_price.svg" alt="price" loading="lazy">  -->
+                                
                                 <h4 class="d-inline"> {{'ORDERS.TOTAL_PRICE'|translate}} </h4>   
-                                <span class="text-secondary mx-1"> {{order?.total_with_shipping_fee}} 
-                                    <!-- {{'APP.SAR'|translate}}  -->
+                                <span class="text-secondary"> {{order?.total_with_shipping_fee}} 
+                                    >
                                     <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
                                 </span> 
                             </li>
 
                            <li class="col-xl-2 col-md-4 col-12"> 
-                                <!-- <img class="details_img" src="assets/orders/items_num.svg" alt="details" loading="lazy">     -->
+                               
                                 <h4 class="d-inline"> {{'ORDERS.ITEMS_NO'|translate}} </h4>   
-                                <span class="text-secondary mx-1"> {{order?.order_items.length}} {{'ORDERS.ITEMS'|translate}} </span> 
+                                <span class="text-secondary"> {{order?.order_items.length}} {{'ORDERS.ITEMS'|translate}} </span> 
+                            </li>
+ 
+                            <li class="col-xl-2 col-md-4 col-12"> 
+                               
+                                <h4 class="d-inline"> {{'ORDERS.DELIVERY_DATE'|translate}} </h4>   
+                                <span class="text-secondary"> {{(order?.delivery_date|moment:'YYYY-MM-DD')}}</span> 
+                            </li> 
+                             
+                            
+                            <li class="col-xl-2 col-md-4 col-12 ps-0"> 
+                             
+                                <h4 class="d-inline"> {{'ORDERS.TIME'|translate}} </h4>  
+                                <span class="text-secondary"> {{order?.delivery_time}} </span> 
+                            </li> 
+                          
+                        </ul> -->
+                       <ul class="order-details">
+                            <li class="order-item">
+                                <h4>{{ 'ORDERS.STATUS' | translate }}</h4>
+                                <span>
+                                <ng-container [ngSwitch]="order?.status_id">
+                                    <span *ngSwitchCase="'1'" class="badge bg-soft-yellow">{{ 'ORDERS.PENDING' | translate }}</span>
+                                    <span *ngSwitchCase="'2'" class="badge bg-soft-yellow">{{ 'ORDERS.PENDING' | translate }}</span>
+                                    <span *ngSwitchCase="'3'" class="badge bg-soft-yellow">{{ 'ORDERS.PENDING' | translate }}</span>
+                                    <span *ngSwitchCase="'4'" class="badge bg-soft-info">{{ 'ORDERS.PREPARING' | translate }}</span>
+                                    <span *ngSwitchCase="'5'" class="badge bg-soft-info">{{ 'ORDERS.PREPARING' | translate }}</span>
+                                    <span *ngSwitchCase="'5.5'" class="badge bg-soft-info">{{ 'ORDERS.PREPARING' | translate }}</span>
+                                    <span *ngSwitchCase="'8'" class="badge bg-soft-success">{{ 'ORDERS.FINISHED' | translate }}</span>
+                                    <span *ngSwitchCase="'10'" class="badge bg-soft-danger">{{ 'ORDERS.CANCELLED' | translate }}</span>
+                                    <span *ngSwitchCase="'11'" class="badge bg-soft-danger">{{ 'ORDERS.CANCELLED' | translate }}</span>
+                                    <span *ngSwitchCase="'12'" class="badge bg-soft-danger">{{ 'ORDERS.CANCELLED' | translate }}</span>
+                                    <span *ngSwitchCase="'14'" class="badge bg-soft-danger">{{ 'ORDERS.CANCELLED' | translate }}</span>
+                                </ng-container>
+
+                                <ng-container *ngIf="order?.order_family === 'collective'" [ngSwitch]="order?.status_id">
+                                    <span *ngSwitchCase="'6'" class="badge bg-soft-info">{{ 'ORDERS.PREPARING' | translate }}</span>
+                                    <span *ngSwitchCase="'6.5'" class="badge bg-soft-info">{{ 'ORDERS.PREPARING' | translate }}</span>
+                                    <span *ngSwitchCase="'7'" class="badge bg-soft-success">{{ 'ORDERS.SHIPPED' | translate }}</span>
+                                </ng-container>
+                                </span>
                             </li>
 
-                            <!-- @if(order?.delivery_date) {  -->
-                            <li class="col-xl-2 col-md-4 col-12"> 
-                                <!-- <img class="details_img" src="assets/orders/date.svg" alt="date" loading="lazy">  -->
-                                <h4 class="d-inline"> {{'ORDERS.DATE'|translate}} </h4>   
-                                <span class="text-secondary mx-1"> {{(order?.created_at|moment:'YYYY-MM-DD')}}</span> 
-                            </li> 
-                            <!-- } -->
+                            <li class="order-item">
+                                <h4>{{ 'ORDERS.ORDER_ID' | translate }}</h4>
+                                <span>{{ order?.id }}</span>
+                            </li>
 
-                            <!-- @if(order?.delivery_time) {   -->
-                            <li class="col-xl-2 col-md-4 col-12 ps-0"> 
-                                <!-- <img class="details_img" src="assets/orders/time.svg" alt="time" loading="lazy">  -->
-                                <h4 class="d-inline"> {{'ORDERS.TIME'|translate}} </h4>  
-                                <span class="text-secondary"> {{order?.delivery_time}} </span> <!-- mx-1-->
-                            </li> 
-                            <!-- } -->
+                            <li class="order-item">
+                                <h4>{{ 'ORDERS.TOTAL_PRICE' | translate }}</h4>
+                                <span>{{ order?.total_with_shipping_fee }} <img class="img-secondary-filter" src="assets/icons/sar.svg" alt="SAR" height="16"></span>
+                            </li>
+
+                            <li class="order-item">
+                                <h4>{{ 'ORDERS.ITEMS_NO' | translate }}</h4>
+                                <span>{{ order?.order_items.length }} {{ 'ORDERS.ITEMS' | translate }}</span>
+                            </li>
+
+                             <li class="order-item">
+                                <h4>{{ 'ORDERS.DATE' | translate }}</h4>
+                                <span>{{ order?.created_at | moment:'YYYY-MM-DD' }}</span>
+                            </li>
+
+                            <li class="order-item">
+                                <h4>{{ 'ORDERS.DELIVERY_DATE' | translate }}</h4>
+                                <span>{{ order?.delivery_date | moment:'YYYY-MM-DD' }}</span>
+                            </li>
+
+                            <li class="order-item">
+                                <h4>{{ 'ORDERS.TIME' | translate }}</h4>
+                                <span>{{ order?.delivery_time }}</span>
+                            </li>
                         </ul>
+ 
                     </div>
                
                     @if((order?.rejected_providers_ids!=null) && (order?.rejected_order_items!=null) && (tab_name=='pending')) {   <!-- if user deside cancel or complete -->

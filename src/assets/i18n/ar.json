@@ -220,7 +220,7 @@
       "CURRENT": "جاري",
       "FINISHED": "منتهي",
       "CANCELLED": "ملغي",
-  
+      "DELIVERY_DATE":"تاريخ التسليم",
       "PENDING": "قيد الانتظار",
       "PREPARING": "قيد التحضير",
       "SHIPPED": "تم الشحن",
