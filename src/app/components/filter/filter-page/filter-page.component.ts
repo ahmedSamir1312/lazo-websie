@@ -1323,5 +1323,6 @@ export class FilterPageComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.destroy$ = true;
+    this.top_service.setPublicSearchRefresh(null)
   }
 }

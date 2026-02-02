@@ -223,7 +223,7 @@
      "DELIVERY_DATE":"Delivery Date",
      "ORDER_INFO":"Order Details",
      "STORE_NAME":"Store Name",
-     "MULTIPLE_STORE":"More than store",
+     "MULTIPLE_STORE":"Collective Order",
      "ORDER_ID":"Order ID",
      "PRICE":"Price",
      "TOTAL_PRICE":"Total Price",
