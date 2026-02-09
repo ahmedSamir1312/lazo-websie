@@ -153,6 +153,7 @@
                             <li class="order-item">
                                 <h4>{{ 'ORDERS.STATUS' | translate }}</h4>
                                 <span>
+
                                 <ng-container [ngSwitch]="order?.status_id">
                                     <span *ngSwitchCase="'1'" class="badge bg-soft-yellow">{{ 'ORDERS.PENDING' | translate }}</span>
                                     <span *ngSwitchCase="'2'" class="badge bg-soft-yellow">{{ 'ORDERS.PENDING' | translate }}</span>
@@ -161,6 +162,7 @@
                                     <span *ngSwitchCase="'5'" class="badge bg-soft-info">{{ 'ORDERS.PREPARING' | translate }}</span>
                                     <span *ngSwitchCase="'5.5'" class="badge bg-soft-info">{{ 'ORDERS.PREPARING' | translate }}</span>
                                     <span *ngSwitchCase="'8'" class="badge bg-soft-success">{{ 'ORDERS.FINISHED' | translate }}</span>
+                                    <span *ngSwitchCase="'9'" class="badge bg-soft-danger"> {{ 'ORDERS.CANCELLED' | translate }}</span>
                                     <span *ngSwitchCase="'10'" class="badge bg-soft-danger">{{ 'ORDERS.CANCELLED' | translate }}</span>
                                     <span *ngSwitchCase="'11'" class="badge bg-soft-danger">{{ 'ORDERS.CANCELLED' | translate }}</span>
                                     <span *ngSwitchCase="'12'" class="badge bg-soft-danger">{{ 'ORDERS.CANCELLED' | translate }}</span>
@@ -168,9 +170,9 @@
                                 </ng-container>
 
                                 <ng-container *ngIf="order?.order_family === 'collective'" [ngSwitch]="order?.status_id">
-                                    <span *ngSwitchCase="'6'" class="badge bg-soft-info">{{ 'ORDERS.PREPARING' | translate }}</span>
-                                    <span *ngSwitchCase="'6.5'" class="badge bg-soft-info">{{ 'ORDERS.PREPARING' | translate }}</span>
-                                    <span *ngSwitchCase="'7'" class="badge bg-soft-success">{{ 'ORDERS.SHIPPED' | translate }}</span>
+                                    <span *ngSwitchCase="'6'" class="badge bg-soft-info">{{ 'ORDERS.PACKAGING' | translate }}</span>
+                                    <span *ngSwitchCase="'6.5'" class="badge bg-soft-info">{{ 'ORDERS.READY_FOR_SHIPPING' | translate }}</span>
+                                    <span *ngSwitchCase="'7'" class="badge bg-soft-success">{{ 'ORDERS.ON_DELIVERY' | translate }}</span>
                                 </ng-container>
                                 </span>
                             </li>

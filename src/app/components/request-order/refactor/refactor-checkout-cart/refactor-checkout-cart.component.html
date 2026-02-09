@@ -353,15 +353,18 @@
                             </li>
                             }
                            } 
-                            @if(shipping_fee!=0){ <!-- no shipping fee for instant order-->
+                            <!--  @if(shipping_fee!=0){ no shipping fee for instant order-->
                             <li class="row">
                                 <h3 class="col-lg-5 col-md-8 col-8">{{'CART.SHIPPING_FEE'|translate}}</h3>
-                                <h3 class="col-lg-7 col-md-4 col-4 text-end text-secondary">{{shipping_fee}}  
+                                <h3 class="col-lg-7 col-md-4 col-4 text-end text-secondary"> 
+                                    {{(shipping_fee ==0) ? ('CART.FREE'|translate) : shipping_fee}} 
                                     <!-- {{'APP.SAR'|translate}} -->
-                                    <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                    @if(shipping_fee !=0) { 
+                                      <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                    }
                                 </h3>
                             </li>
-                           }
+                           <!-- } -->
                             @if(discount!=0){ <!-- show discount in case of its existense -->
                                 <li class="row">
                                     <h3 class="col-lg-4 col-md-5 col-6 text-danger"> {{'CART.DISCOUNT'|translate}} </h3>

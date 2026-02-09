@@ -42,6 +42,10 @@ a {
     border-top-right-radius: 5px;
     border-top-left-radius: 5px;
     height: 320px;
+    @media (max-width:1025px) { 
+       background-position: center right;
+    }
+    
     @media (max-width:768px) { 
         height: 160px; 
         // height:300px;

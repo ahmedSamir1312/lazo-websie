@@ -72,7 +72,9 @@
                                         @case ('8') {
                                             <span class="badge bg-soft-success"> {{'ORDERS.FINISHED'|translate}}</span>
                                         } 
-
+                                        @case ('9') {
+                                            <span class="badge bg-soft-danger"> {{'ORDERS.CANCELLED'|translate}} </span>
+                                        } 
                                         @case ('10') {
                                             <span class="badge bg-soft-danger"> {{'ORDERS.CANCELLED'|translate}} </span>
                                         } 
@@ -87,16 +89,16 @@
                                         } 
                                     }
 
-                                    @if(order?.order_family=='collective') { 
+                                    @if(order?.order_family=='collective') {  <!--PREPARING-->
                                         @switch(order?.status_id) {
                                             @case ('6') {
-                                                <span class="badge bg-soft-info"> {{'ORDERS.PREPARING'|translate}}</span>
+                                                <span class="badge bg-soft-info"> {{'ORDERS.PACKAGING'|translate}}</span>
                                             } 
                                             @case ('6.5') {
-                                                <span class="badge bg-soft-info"> {{'ORDERS.PREPARING'|translate}}</span>
+                                                <span class="badge bg-soft-info"> {{'ORDERS.READY_FOR_SHIPPING'|translate}}</span>
                                             } 
                                             @case ('7') {
-                                                <span class="badge bg-soft-success"> {{'ORDERS.SHIPPED'|translate}}</span>
+                                                <span class="badge bg-soft-success"> {{'ORDERS.ON_DELIVERY'|translate}}</span>
                                             } 
                                         }
                                     }
@@ -528,15 +530,17 @@
                             </span> 
                         </li>
                         <!-- } -->
-                        @if(order?.shipping_fee !=0){ 
+                        <!-- @if(order?.shipping_fee !=0){  -->
                         <li class="col-12"> 
                             <h4 class="d-inline">{{'CART.SHIPPING_FEE'|translate}} </h4> 
-                            <span class="text-secondary float-end">{{order?.shipping_fee}} 
+                            <span class="text-secondary float-end">{{(order?.shipping_fee ==0) ? ('CART.FREE'|translate) :order?.shipping_fee}} 
                                 <!-- {{'APP.SHORT_SAR'|translate}} -->
-                                <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                @if(order?.shipping_fee !=0){ 
+                                  <img class="img-seconday-filter" src="assets/icons/sar.svg" alt="sar" height="16px">
+                                }
                              </span> 
                         </li>
-                       }
+                       <!-- } -->
                         @if(order_type!='instant'){  
                       
                             @if(order?.wrapping_fee && order?.wrapping_fee !=0){ 
