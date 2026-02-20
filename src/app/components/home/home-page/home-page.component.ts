@@ -389,6 +389,7 @@ export class HomePageComponent implements OnInit {
       }
    
     });
+    
 
 // const openai = new OpenAI();
 

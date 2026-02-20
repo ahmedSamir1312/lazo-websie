@@ -99,17 +99,9 @@ export class PublicService {
     return this.http.post(`${environment.endpoint}/client/notification/read`,formData)
    }
 
-   generateIconFromDescription(description: string): Observable<any> {
-    return this.http.post<any>('https://api.openai.com/v1/images/generations', {
-      prompt: description,
-      n: 1,
-      size: '512x512',
-    }, {
-      headers: {
-        'Authorization': 'Bearer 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' // Replace with your OpenAI API key
-      }
-    });
-   }
+  //  generateIconFromDescription(description: string): Observable<any> {
+
+  //  }
 
 
     appInfo() {

@@ -5,7 +5,7 @@
         @for(banner of banners_arr ; track banner ) {
             <ng-template carouselSlide>
                 <div class="banner">  
-                    <div class="bannerPhoto" [lazyBackground]="banner?.imagePath"> </div>  
+                    <div class="bannerPhoto" [lazyBackground]="mob_toggle ? banner?.mobileImagePath : banner?.imagePath"> </div>  
                 </div>
             </ng-template> 
         }
